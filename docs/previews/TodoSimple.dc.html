@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>오늘 할 일 간단하게 미리보기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font-family:inherit;cursor:pointer}</style>
+</helmet>
+<div style="{{ t.root }}">
+<div style="max-width: 1340px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #fff; background: #b86b00; border-radius: 99px; padding: 4px 12px">미리보기 · 진짜 허브아이 홈에 끼워 넣고 찍은 화면 · 예시 데이터</span>
+<h1 style="{{ t.h1 }}">'오늘 할 일' 간단하게</h1>
+</div>
+<div style="{{ t.note }}">
+<b style="{{ t.noteHead }}">이렇게 줄였어요</b><br>
+· 칸 셋(매일 · 사이트 · 오늘만)을 <b>목록 하나</b>로 합쳤어요. 급한 것(마감 · 품절 · 반품)이 맨 위에 와요.<br>
+· 한 줄에 <b>할 일 이름 + 오른쪽 숫자 하나</b>만 보여요 (예: 13:10까지 · 3/8 · 2개). 설명 글은 뺐어요.<br>
+· <b>다 한 일은 숨겨요.</b> 맨 아래 [✓ 다 한 일 4개 ▾]를 누르면 보여요. 진행 막대도 빼고 "4 / 10 했어요"만 남겼어요.<br>
+· 오른쪽 <b>›</b> 가 있는 줄은 누르면 그 화면(정리 · 재고 · 이슈)으로 가요. 다 되면 저절로 체크돼요.<br>
+· [＋ 할 일 추가]를 누르면 '오늘만 / 매일'을 골라 적어요. 매일 할 일 · 요일 · 알림은 연필(✏) 단추에서 고쳐요.<br>
+<span style="{{ t.small }}">PC는 두 줄로 나란히, 휴대폰은 한 줄로 보여요. 진짜 허브아이 홈에 넣고 찍은 사진이에요 (예시 데이터).</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ setLight }}" style="{{ sLight }}">밝은 화면</button>
+<button type="button" onClick="{{ setDark }}" style="{{ sDark }}">다크 모드</button>
+</div>
+<sc-if value="{{ v1 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
+<figcaption style="{{ t.cap }}">PC 홈 (폭 1280)</figcaption>
+<img src="/_blob/e2e6cf542c3f64443e15b0cf6f2e0bd0" alt="PC 홈 화면에 오늘 할 일 칸이 들어간 모습" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
+<figcaption style="{{ t.cap }}">휴대폰 홈 (폭 390)</figcaption>
+<img src="/_blob/0a556ae2cfa4b6209eef889f532e941c" alt="휴대폰 홈 화면에 오늘 할 일 칸이 들어간 모습" style="{{ t.imgM }}">
+</figure>
+</div>
+</sc-if>
+<sc-if value="{{ v2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
+<figcaption style="{{ t.cap }}">PC 홈 (폭 1280) · 다크</figcaption>
+<img src="/_blob/edad1bc4a760eb046f80080520eb9d12" alt="PC 홈 화면에 오늘 할 일 칸이 들어간 모습" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
+<figcaption style="{{ t.cap }}">휴대폰 홈 (폭 390) · 다크</figcaption>
+<img src="/_blob/187b8fd75135ad6144d85c2181eca1d3" alt="휴대폰 홈 화면에 오늘 할 일 칸이 들어간 모습" style="{{ t.imgM }}">
+</figure>
+</div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: false, full: false }; }
+  renderVals() {
+    const s = this.state, D = s.dark;
+    const c = D ? { page: '#0f1311', card: '#1a1f1c', line: '#2a322d', ink: '#e4e9e5', mute: '#98a29b', acc: '#6cc28f', acc2: 'rgba(147,207,140,.14)' } : { page: '#eef0ec', card: '#fff', line: '#e8eaed', ink: '#1d2329', mute: '#6b7480', acc: '#2f7d55', acc2: '#e8f1e1' };
+    const seg = on => `min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.acc : c.ink}; font-size: 14px; font-weight: 700`;
+    return {
+      t: { root: `min-height: 1500px; box-sizing: border-box; padding: 28px 16px; font-family: 'Noto Sans KR', system-ui, sans-serif; color: ${c.ink}; background: ${c.page}`,
+        h1: `margin: 0; font-size: 20px; font-weight: 800; flex: 1; min-width: 220px; color: ${c.ink}`,
+        note: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 18px; padding: 16px 18px; font-size: 15px; line-height: 1.85; color: ${c.ink}`,
+        noteHead: `font-size: 16px; color: ${c.acc}`, small: `font-size: 13.5px; color: ${c.mute}`,
+        cap: `font-size: 14.5px; font-weight: 800; color: ${c.mute}`,
+        img: `width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid ${c.line}`,
+        imgM: `width: 390px; max-width: 100%; height: auto; display: block; border-radius: 28px; border: 6px solid ${D ? '#2a312c' : '#d9ddd6'}` },
+      v1: !D && !s.full, v2: D && !s.full, v3: !D && s.full, v4: D && s.full,
+      setLight: () => this.setState({ dark: false }), setDark: () => this.setState({ dark: true }), setTop: () => this.setState({ full: false }), setFull: () => this.setState({ full: true }),
+      sLight: seg(!D), sDark: seg(D), sTop: seg(!s.full), sFull: seg(s.full)
+    };
+  }
+}
+</script>
+</body>
+</html>

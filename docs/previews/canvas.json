@@ -290,6 +290,16 @@
       "x": -25320,
       "y": 0,
       "page": "page-1"
+    },
+    "TodoSimple.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "홈 · 오늘 할 일 (간단하게)",
+      "w": 1400,
+      "x": -26800,
+      "y": 0,
+      "page": "page-1"
     }
   },
   "createdOnFiles": {
@@ -298,7 +308,7 @@
   },
   "designSystems": [],
   "launch": {
-    "file": "TodoWhere.dc.html",
+    "file": "TodoSimple.dc.html",
     "view": "focused"
   },
   "notes": {},
@@ -331,6 +341,7 @@
     "FarmMemo.dc.html",
     "TodoHome.dc.html",
     "TodoWhere.dc.html",
+    "TodoSimple.dc.html",
     "Artboard-8yx0.dc.html"
   ],
   "pages": [
