@@ -10472,7 +10472,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && ntOpen) nt
 setInterval(() => { try { ntRender(); } catch (e) {} }, 60000);
 setTimeout(() => { try { ntRender(); } catch (e) {} }, 3000);
 // ---------- 홈 '오늘 할 일' (진행도 + 작은 칸 3개 · 누르면 옆 창) ----------
-// 매일 아침 할 일(고정) · 사이트가 알려 주는 할 일(저절로) · 오늘만 할 일. 공용 저장소 stock/todo 하나에 모아요 (모든 직원이 같이 봐요)
+// 매일 할 일(고정) · 사이트가 알려 주는 할 일(저절로) · 오늘만 할 일. 공용 저장소 stock/todo 하나에 모아요 (모든 직원이 같이 봐요)
 // { kind:'todo', name:'__todo', fixed:[{id,t,days,time}], off:[자동 할 일 끈 것], day:'YYYY-MM-DD', done:{키:{w,at}}, extra:[{id,t,by,at}] } — day가 오늘이 아니면 체크 · 오늘만 할 일은 비어 있는 걸로 봐요
 const TD_ID = 'todo';
 const TD_DAYS = [['all', '매일'], ['wk', '평일'], ['mwf', '월 수 금'], ['tt', '화 목'], ['we', '주말']], TD_DAYN = { all: [0, 1, 2, 3, 4, 5, 6], wk: [1, 2, 3, 4, 5], mwf: [1, 3, 5], tt: [2, 4], we: [0, 6] };
@@ -10527,7 +10527,7 @@ function tdRender() { const box = $('todo'); if (!box) return; const S = tdState
   const left = c => c[1] ? (c[1] - c[0] ? (c[1] - c[0]) + '개 남음' : '다 했어요') : '없어요';
   const h = `<div class="hm-wt"><span class="hm-lb">오늘 할 일 <small class="td-day">· ${now.getMonth() + 1}월 ${now.getDate()}일 (${'일월화수목금토'[now.getDay()]})</small></span>${tdCanEdit() ? '<button type="button" class="td-ed iczno" data-tdtab="f" data-tdedit="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>고치기</button>' : ''}</div>
 <div class="td-top"><b class="td-big">${d} / ${n}</b><div class="td-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-label="오늘 할 일 진행도"><i style="width:${pct}%"></i></div><span class="td-pct">${pct}%</span></div>
-<div class="td-tbs">${tile('f', '매일 아침 할 일', '매일 아침', C.f, S.x.fixed.length ? (late ? '시간 지남 ' + late : left(C.f)) : '＋ 더해 보세요', late)}${tile('a', '사이트가 알려 주는 할 일', '사이트 알림', C.a, urgent ? '마감 임박 ' + urgent : left(C.a), urgent)}${tile('t', '오늘만 할 일', '오늘만', C.t, C.t[1] ? left(C.t) : '＋ 적기', 0)}</div>`;
+<div class="td-tbs">${tile('f', '매일 할 일', '매일', C.f, S.x.fixed.length ? (late ? '시간 지남 ' + late : left(C.f)) : '＋ 더해 보세요', late)}${tile('a', '사이트가 알려 주는 할 일', '사이트 알림', C.a, urgent ? '마감 임박 ' + urgent : left(C.a), urgent)}${tile('t', '오늘만 할 일', '오늘만', C.t, C.t[1] ? left(C.t) : '＋ 적기', 0)}</div>`;
   if (box._h !== h) { box.innerHTML = h; box._h = h; }
   if (tdOpenOn) tdDrawer(S); }
 function tdRenderAll() { try { tdRender(); } catch (e) {} try { ntRender(); } catch (e) {} }
@@ -10535,14 +10535,14 @@ function tdRow(v, extra) { return `<div class="td-r${v.done ? ' done' : ''}"><bu
 const TD_GO = { run: '정리', stock: '재고', hold: '정리', claim: '이슈', crm: '고객', inv: '정리', wx: '날씨', backup: '홈', memo: '홈' };
 function tdDrawer(S) { const b = $('tdx-b'); if (!b) return; S = S || tdState(); if (b.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   const C = { f: tdCnt(S.f), a: tdCnt(S.a), t: tdCnt(S.t) }, ed = tdEdit && tdTab === 'f' && tdCanEdit();
-  $('tdx-t').textContent = { f: '매일 아침 할 일', a: '사이트가 알려 주는 할 일', t: '오늘만 할 일' }[tdTab]; $('tdx-n').textContent = C[tdTab][0] + ' / ' + C[tdTab][1];
-  $('tdx-tabs').innerHTML = [['f', '매일 아침'], ['a', '사이트'], ['t', '오늘만']].map(([k, l]) => `<button type="button" class="iczno${k === tdTab ? ' on' : ''}" data-tdtab="${k}" aria-pressed="${k === tdTab}">${l} ${C[k][0]}/${C[k][1]}</button>`).join('');
+  $('tdx-t').textContent = { f: '매일 할 일', a: '사이트가 알려 주는 할 일', t: '오늘만 할 일' }[tdTab]; $('tdx-n').textContent = C[tdTab][0] + ' / ' + C[tdTab][1];
+  $('tdx-tabs').innerHTML = [['f', '매일'], ['a', '사이트'], ['t', '오늘만']].map(([k, l]) => `<button type="button" class="iczno${k === tdTab ? ' on' : ''}" data-tdtab="${k}" aria-pressed="${k === tdTab}">${l} ${C[k][0]}/${C[k][1]}</button>`).join('');
   let h = '';
   if (tdTab === 'f') {
-    if (ed) { h = '<p class="tdx-d">매일 아침 저절로 나오는 할 일을 고쳐요. 요일 · 알림 단추는 누를 때마다 바뀌어요.</p>' + S.x.fixed.map((v, i) => `<div class="tdx-e" data-tdfid="${esc(v.id)}"><div class="tdx-er"><input type="text" maxlength="60" value="${esc(v.t)}" data-tdname="${esc(v.id)}" aria-label="할 일 이름"><button type="button" class="tdx-sq iczno" data-tdmv="-1" data-id="${esc(v.id)}" aria-label="위로"${i ? '' : ' disabled'}>▲</button><button type="button" class="tdx-sq iczno" data-tdmv="1" data-id="${esc(v.id)}" aria-label="아래로"${i < S.x.fixed.length - 1 ? '' : ' disabled'}>▼</button><button type="button" class="tdx-sq del iczno" data-tddel="${esc(v.id)}" aria-label="지우기">✕</button></div><div class="tdx-chips"><button type="button" class="iczno" data-tddays="${esc(v.id)}">요일: ${(TD_DAYS.find(d => d[0] === v.days) || TD_DAYS[0])[1]}</button><button type="button" class="iczno" data-tdtime="${esc(v.id)}">알림: ${v.time || '끄기'}</button></div></div>`).join('') +
+    if (ed) { h = '<p class="tdx-d">매일 저절로 나오는 할 일을 고쳐요. 요일 · 알림 단추는 누를 때마다 바뀌어요.</p>' + S.x.fixed.map((v, i) => `<div class="tdx-e" data-tdfid="${esc(v.id)}"><div class="tdx-er"><input type="text" maxlength="60" value="${esc(v.t)}" data-tdname="${esc(v.id)}" aria-label="할 일 이름"><button type="button" class="tdx-sq iczno" data-tdmv="-1" data-id="${esc(v.id)}" aria-label="위로"${i ? '' : ' disabled'}>▲</button><button type="button" class="tdx-sq iczno" data-tdmv="1" data-id="${esc(v.id)}" aria-label="아래로"${i < S.x.fixed.length - 1 ? '' : ' disabled'}>▼</button><button type="button" class="tdx-sq del iczno" data-tddel="${esc(v.id)}" aria-label="지우기">✕</button></div><div class="tdx-chips"><button type="button" class="iczno" data-tddays="${esc(v.id)}">요일: ${(TD_DAYS.find(d => d[0] === v.days) || TD_DAYS[0])[1]}</button><button type="button" class="iczno" data-tdtime="${esc(v.id)}">알림: ${v.time || '끄기'}</button></div></div>`).join('') +
         '<button type="button" class="tdx-addw iczno" data-tdaddf="1">＋ 매일 할 일 더하기</button><button type="button" class="btn pri tdx-ok iczno" data-tdedit="0">다 고쳤어요</button>'; }
     else { const hid = S.x.fixed.length - S.f.length;
-      h = '<p class="tdx-d">매일 아침 저절로 나와요. 자정이 지나면 체크가 풀려요.</p>' + (S.f.length ? S.f.map(v => tdRow(v)).join('') : `<p class="hw-foot">${S.x.fixed.length ? '오늘은 할 차례인 일이 없어요' : '아직 매일 할 일이 없어요'}</p>`) + (hid > 0 ? `<p class="tdx-foot">오늘 요일이 아니라 숨은 할 일 ${hid}개</p>` : '') +
+      h = '<p class="tdx-d">매일 저절로 나와요. 자정이 지나면 체크가 풀려요.</p>' + (S.f.length ? S.f.map(v => tdRow(v)).join('') : `<p class="hw-foot">${S.x.fixed.length ? '오늘은 할 차례인 일이 없어요' : '아직 매일 할 일이 없어요'}</p>`) + (hid > 0 ? `<p class="tdx-foot">오늘 요일이 아니라 숨은 할 일 ${hid}개</p>` : '') +
         (tdCanEdit() ? '<button type="button" class="tdx-addw iczno" data-tdedit="1">✏️ 매일 할 일 고치기 · 더하기</button>' : '<p class="tdx-foot">매일 할 일은 관리자가 고쳐요</p>'); } }
   else if (tdTab === 'a') { const off = S.allAuto.filter(v => S.x.off.includes(v.id));
     h = '<p class="tdx-d">사이트가 알아서 보여 줘요. 다 되면 저절로 체크돼요. 오른쪽 단추를 누르면 그 화면으로 가요.</p>' + (S.a.length ? S.a.map(v => tdRow(v, `<button type="button" class="td-go iczno" data-tdgo="${v.go}">${TD_GO[v.go] || ''} ›</button>`)).join('') : '<p class="hw-foot">지금은 사이트가 알려 줄 일이 없어요</p>') +

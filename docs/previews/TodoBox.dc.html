@@ -20,14 +20,14 @@
 <div style="{{ t.note }}">
 <b style="{{ t.noteHead }}">이렇게 바뀌어요</b><br>
 · 홈에는 <b>진행도(7 / 17 · 막대)</b>와 <b>작은 칸 3개</b>만 남겨요. 할 일 목록은 홈에서 뺐어요.<br>
-· 작은 칸: <b>매일 아침 할 일 · 사이트가 알려 주는 할 일 · 오늘만 할 일</b>. 칸마다 몇 개 했는지(2 / 4), 작은 막대, 남은 개수가 보여요. 급한 일이 있으면 주황 글씨(마감 임박 1)로 알려 줘요.<br>
+· 작은 칸: <b>매일 할 일 · 사이트가 알려 주는 할 일 · 오늘만 할 일</b>. 칸마다 몇 개 했는지(2 / 4), 작은 막대, 남은 개수가 보여요. 급한 일이 있으면 주황 글씨(마감 임박 1)로 알려 줘요.<br>
 · 칸을 누르면 <b>오른쪽 옆 창</b>에 그 할 일 목록이 열려요. 체크 · 고치기 · 추가는 옆 창에서 해요. 휴대폰은 화면 전체로 열려요.<br>
-· 휴대폰에서는 칸 이름을 짧게 줄여요: 매일 아침 · 사이트 알림 · 오늘만.<br>
+· 휴대폰에서는 칸 이름을 짧게 줄여요: 매일 · 사이트 알림 · 오늘만.<br>
 <span style="{{ t.small }}">아래 단추로 화면을 바꿔 보세요. 옆 창 위쪽 단추로 다른 칸으로 바로 넘어갈 수 있어요.</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <button type="button" onClick="{{ go_home }}" style="{{ s_home }}">홈 화면</button>
-<button type="button" onClick="{{ go_f }}" style="{{ s_f }}">매일 아침 옆 창</button>
+<button type="button" onClick="{{ go_f }}" style="{{ s_f }}">매일 옆 창</button>
 <button type="button" onClick="{{ go_a }}" style="{{ s_a }}">사이트 옆 창</button>
 <button type="button" onClick="{{ go_t }}" style="{{ s_t }}">오늘만 옆 창</button>
 <button type="button" onClick="{{ go_hd }}" style="{{ s_hd }}">홈 · 다크</button>
@@ -37,11 +37,11 @@
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
 <figcaption style="{{ t.cap }}">PC · 홈 화면</figcaption>
-<img src="/_blob/70eb943c77035d96ba870bc1dde61e30" alt="PC 화면: 홈 화면" style="{{ t.img }}">
+<img src="/_blob/2081de77f57fa056eefc71ac50f90199" alt="PC 화면: 홈 화면" style="{{ t.img }}">
 </figure>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
 <figcaption style="{{ t.cap }}">휴대폰 · 홈 화면</figcaption>
-<img src="/_blob/8557232b4b392dcdbf1b1dadee3da998" alt="휴대폰 화면: 홈 화면" style="{{ t.imgM }}">
+<img src="/_blob/39cc01120e1f23e6ae5310c442e26ffb" alt="휴대폰 화면: 홈 화면" style="{{ t.imgM }}">
 </figure>
 </div>
 </sc-if>
@@ -60,12 +60,12 @@
 <sc-if value="{{ v_f }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
-<figcaption style="{{ t.cap }}">PC · [매일 아침 할 일]을 눌렀을 때</figcaption>
-<img src="/_blob/aab13bb4f60fbf041392a128f9ec6adb" alt="PC 화면: [매일 아침 할 일]을 눌렀을 때" style="{{ t.img }}">
+<figcaption style="{{ t.cap }}">PC · [매일 할 일]을 눌렀을 때</figcaption>
+<img src="/_blob/867ffb62bcb41c099c152b386120009a" alt="PC 화면: [매일 할 일]을 눌렀을 때" style="{{ t.img }}">
 </figure>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
-<figcaption style="{{ t.cap }}">휴대폰 · [매일 아침 할 일]을 눌렀을 때</figcaption>
-<img src="/_blob/69f866c0053ea4db0f2d758ac205008a" alt="휴대폰 화면: [매일 아침 할 일]을 눌렀을 때" style="{{ t.imgM }}">
+<figcaption style="{{ t.cap }}">휴대폰 · [매일 할 일]을 눌렀을 때</figcaption>
+<img src="/_blob/61023a0062b6ee2cc8e26a7a58efe92f" alt="휴대폰 화면: [매일 할 일]을 눌렀을 때" style="{{ t.imgM }}">
 </figure>
 </div>
 </sc-if>
