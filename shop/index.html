@@ -2161,10 +2161,10 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .td-tb.on{border-color:var(--acc);background:var(--acc2)}.td-tb.on:after{content:'▾'}
 .td-in{margin-top:12px;border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden}.td-in.hidden{display:none}
 .td-in-b{max-height:150px;overflow:auto;padding:2px 14px 6px;overscroll-behavior:contain}
-.td-in.ed .td-in-b{max-height:none}
+.td-in.tded .td-in-b{max-height:none}
 .td-in:after{content:'';position:absolute;left:0;right:0;bottom:0;height:30px;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,0),var(--card))}
 html.dark .td-in:after{background:linear-gradient(to bottom,rgba(26,31,28,0),var(--card))}
-.td-in.end:after,.td-in.ed:after{display:none}
+.td-in.end:after,.td-in.tded:after{display:none}
 .td-in .tdx-d{display:none}.td-in .td-r:last-child{border-bottom:0}
 .td-in .hw-foot{margin:12px 0}
 .tdx-tabs{display:flex;gap:6px;padding:10px 0 2px;overflow-x:auto;flex:none}
@@ -2196,6 +2196,9 @@ html.dark .td-c{border-color:#4a544e}
 .tdx-sq.del{color:#c0392b}.tdx-sq.del.sure{width:auto;padding:0 8px;border-color:#c0392b;font-weight:700}
 .tdx-chips{display:flex;gap:6px;flex-wrap:wrap}.tdx-chips button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .tdx-sw{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}.tdx-sw summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--mute);padding:8px 0;min-height:28px}
+.tdx-sh{margin:16px 0 4px;font-size:15px;font-weight:800;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid var(--line)}.tdx-sh small{font-size:12px;font-weight:500;color:var(--mute)}
+.tdx-xr{padding:6px 0}
+@media(max-width:600px){.tdx-e{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}.tdx-e .tdx-er{display:contents}.tdx-e .tdx-er input{flex-basis:100%}.tdx-e .tdx-chips{order:1;flex:1 1 auto;min-width:0;flex-wrap:nowrap}.tdx-e .tdx-chips button{padding:0 10px;font-size:12.5px;white-space:nowrap}.tdx-e .tdx-chips .lb{display:none}.tdx-e .tdx-er .tdx-sq{order:2;width:32px;height:38px}}
 .tdx-tg{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:2px 0}
 .tdx-swb{flex:none;width:48px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
 .tdx-tg input{flex:1;min-width:0;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;font-weight:600}
@@ -10546,7 +10549,7 @@ const TD_CK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="c
 function tdRender() { const box = $('td-hd'); if (!box) return; const S = tdState(), C = { f: tdCnt(S.f), a: tdCnt(S.a), t: tdCnt(S.t) };
   const d = C.f[0] + C.a[0] + C.t[0], n = C.f[1] + C.a[1] + C.t[1], pct = n ? Math.round(d / n * 100) : 0, now = new Date();
   const urgent = S.a.filter(v => !v.done && v.warn).length, late = S.f.filter(v => !v.done && v.warn).length;
-  const tile = (k, lg, sm, c, extra, w) => `<button type="button" class="td-tb iczno${tdOpenOn && tdTab === k ? ' on' : ''}" data-tdtab="${k}" aria-expanded="${tdOpenOn && tdTab === k}" aria-controls="td-in" aria-label="${lg} ${c[0]} / ${c[1]} · 눌러서 목록 ${tdOpenOn && tdTab === k ? '접기' : '보기'}"><span class="td-tl"><span class="lg">${lg}</span><span class="sm">${sm}</span></span><b>${c[0]}<small> / ${c[1]}</small></b><span class="td-mb"><i style="width:${c[1] ? Math.round(c[0] / c[1] * 100) : 0}%"></i></span><span class="td-x${w ? ' w' : ''}">${extra}</span></button>`;
+  const tile = (k, lg, sm, c, extra, w) => `<button type="button" class="td-tb iczno${tdOpenOn && !tdEdit && tdTab === k ? ' on' : ''}" data-tdtab="${k}" aria-expanded="${tdOpenOn && tdTab === k}" aria-controls="td-in" aria-label="${lg} ${c[0]} / ${c[1]} · 눌러서 목록 ${tdOpenOn && tdTab === k ? '접기' : '보기'}"><span class="td-tl"><span class="lg">${lg}</span><span class="sm">${sm}</span></span><b>${c[0]}<small> / ${c[1]}</small></b><span class="td-mb"><i style="width:${c[1] ? Math.round(c[0] / c[1] * 100) : 0}%"></i></span><span class="td-x${w ? ' w' : ''}">${extra}</span></button>`;
   const left = c => c[1] ? (c[1] - c[0] ? (c[1] - c[0]) + '개 남음' : '다 했어요') : '없어요';
   const h = `<div class="hm-wt"><span class="hm-lb">오늘 할 일 <small class="td-day">· ${now.getMonth() + 1}월 ${now.getDate()}일 (${'일월화수목금토'[now.getDay()]})</small></span>${tdCanEdit() ? '<button type="button" class="td-ed iczno" data-tdtab="f" data-tdedit="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>고치기</button>' : ''}</div>
 <div class="td-top"><b class="td-big">${d} / ${n}</b><div class="td-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-label="오늘 할 일 진행도"><i style="width:${pct}%"></i></div><span class="td-pct">${pct}%</span></div>
@@ -10557,12 +10560,18 @@ function tdRenderAll() { try { tdRender(); } catch (e) {} try { ntRender(); } ca
 function tdRow(v, extra) { return `<div class="td-r${v.done ? ' done' : ''}"><button type="button" class="td-c${v.done ? ' on' : v.warn ? ' w' : ''} iczno" data-tdck="${esc(v.key)}" aria-pressed="${v.done}" aria-label="${v.done ? '체크 풀기' : '했어요'}: ${esc(v.t)}">${v.done ? TD_CK : ''}</button><div class="td-t"><b>${esc(v.t)}${v.bd && !v.done ? `<em class="td-bd${v.warn ? ' w' : ''}">${esc(v.bd)}</em>` : ''}</b><span${v.warn && !v.done ? ' class="w"' : ''}>${esc(v.sub || '')}</span></div>${extra || ''}</div>`; }
 const TD_GO = { run: '정리', stock: '재고', hold: '정리', claim: '이슈', crm: '고객', inv: '정리', wx: '날씨', backup: '홈', memo: '홈' };
 function tdDrawer(S) { const b = $('tdx-b'); if (!b) return; S = S || tdState(); if (b.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  const C = { f: tdCnt(S.f), a: tdCnt(S.a), t: tdCnt(S.t) }, ed = tdEdit && tdTab === 'f' && tdCanEdit();
+  const C = { f: tdCnt(S.f), a: tdCnt(S.a), t: tdCnt(S.t) }, ed = tdEdit && tdCanEdit();
   let h = '';
-  if (tdTab === 'f') {
-    if (ed) { h = '<p class="tdx-d">매일 저절로 나오는 할 일을 고쳐요. 요일 · 알림 단추는 누를 때마다 바뀌어요.</p>' + S.x.fixed.map((v, i) => `<div class="tdx-e" data-tdfid="${esc(v.id)}"><div class="tdx-er"><input type="text" maxlength="60" value="${esc(v.t)}" data-tdname="${esc(v.id)}" aria-label="할 일 이름"><button type="button" class="tdx-sq iczno" data-tdmv="-1" data-id="${esc(v.id)}" aria-label="위로"${i ? '' : ' disabled'}>▲</button><button type="button" class="tdx-sq iczno" data-tdmv="1" data-id="${esc(v.id)}" aria-label="아래로"${i < S.x.fixed.length - 1 ? '' : ' disabled'}>▼</button><button type="button" class="tdx-sq del iczno" data-tddel="${esc(v.id)}" aria-label="지우기">✕</button></div><div class="tdx-chips"><button type="button" class="iczno" data-tddays="${esc(v.id)}">요일: ${(TD_DAYS.find(d => d[0] === v.days) || TD_DAYS[0])[1]}</button><button type="button" class="iczno" data-tdtime="${esc(v.id)}">알림: ${v.time || '끄기'}</button></div></div>`).join('') +
-        '<button type="button" class="tdx-addw iczno" data-tdaddf="1">＋ 매일 할 일 더하기</button><button type="button" class="btn pri tdx-ok iczno" data-tdedit="0">다 고쳤어요</button>'; }
-    else { const hid = S.x.fixed.length - S.f.length;
+  if (ed) { const sw = k => S.x.off.includes(k);
+    h = '<p class="tdx-foot" style="margin-top:6px">세 가지를 한 번에 고쳐요. 칸에서 나가면 저장돼요.</p>'
+      + '<h4 class="tdx-sh">매일 할 일 <small>요일 · 알림 단추는 누를 때마다 바뀌어요</small></h4>' + S.x.fixed.map((v, i) => `<div class="tdx-e" data-tdfid="${esc(v.id)}"><div class="tdx-er"><input type="text" maxlength="60" value="${esc(v.t)}" data-tdname="${esc(v.id)}" aria-label="할 일 이름"><button type="button" class="tdx-sq iczno" data-tdmv="-1" data-id="${esc(v.id)}" aria-label="위로"${i ? '' : ' disabled'}>▲</button><button type="button" class="tdx-sq iczno" data-tdmv="1" data-id="${esc(v.id)}" aria-label="아래로"${i < S.x.fixed.length - 1 ? '' : ' disabled'}>▼</button><button type="button" class="tdx-sq del iczno" data-tddel="${esc(v.id)}" aria-label="지우기">✕</button></div><div class="tdx-chips"><button type="button" class="iczno" data-tddays="${esc(v.id)}"><span class="lb">요일: </span>${(TD_DAYS.find(d => d[0] === v.days) || TD_DAYS[0])[1]}</button><button type="button" class="iczno" data-tdtime="${esc(v.id)}">알림: ${v.time || '끄기'}</button></div></div>`).join('') +
+        '<button type="button" class="tdx-addw iczno" data-tdaddf="1">＋ 매일 할 일 더하기</button>'
+      + '<h4 class="tdx-sh">사이트 알림 <small>끄기 · 이름 바꾸기 (비우면 원래 이름)</small></h4>' + Object.keys(TD_AUTO_NAME).map(k => `<div class="tdx-tg"><button type="button" class="tdx-swb iczno" data-tdoff="${k}" aria-pressed="${!sw(k)}" aria-label="${esc(S.x.names[k] || TD_AUTO_NAME[k])} ${sw(k) ? '켜기' : '끄기'}"><span class="tdx-swi${sw(k) ? ' off' : ''}"></span></button><input type="text" maxlength="30" data-tdaname="${k}" value="${esc(S.x.names[k] || TD_AUTO_NAME[k])}" placeholder="${esc(TD_AUTO_NAME[k])}" aria-label="이름: ${esc(TD_AUTO_NAME[k])}"></div>`).join('')
+      + '<h4 class="tdx-sh">오늘만 할 일 <small>내일이면 사라져요</small></h4>' + (S.x.extra.length ? S.x.extra.map(v => `<div class="tdx-er tdx-xr"><input type="text" maxlength="80" data-tdxname="${esc(v.id)}" value="${esc(v.t)}" aria-label="오늘만 할 일 이름"><button type="button" class="tdx-sq del iczno" data-tdxdel="${esc(v.id)}" aria-label="지우기: ${esc(v.t)}">✕</button></div>`).join('') : '<p class="tdx-foot">아직 없어요</p>')
+      + '<form class="td-add" id="tdx-addf" autocomplete="off"><input type="text" maxlength="80" id="tdx-addt" placeholder="오늘만 할 일 적기" aria-label="오늘만 할 일 적기"><button type="submit" class="btn pri iczno">추가</button></form>'
+      + '<button type="button" class="btn pri tdx-ok iczno" data-tdedit="0">다 고쳤어요</button>'; }
+  else if (tdTab === 'f') {
+    { const hid = S.x.fixed.length - S.f.length;
       h = '<p class="tdx-d">매일 저절로 나와요. 자정이 지나면 체크가 풀려요.</p>' + (S.f.length ? S.f.map(v => tdRow(v)).join('') : `<p class="hw-foot">${S.x.fixed.length ? '오늘은 할 차례인 일이 없어요' : '아직 매일 할 일이 없어요'}</p>`) + (hid > 0 ? `<p class="tdx-foot">오늘 요일이 아니라 숨은 할 일 ${hid}개</p>` : '') +
         (tdCanEdit() ? '<button type="button" class="tdx-addw iczno" data-tdedit="1">✏️ 매일 할 일 고치기 · 더하기</button>' : '<p class="tdx-foot">매일 할 일은 관리자가 고쳐요</p>'); } }
   else if (tdTab === 'a') { const off = S.allAuto.filter(v => S.x.off.includes(v.id));
@@ -10571,7 +10580,7 @@ function tdDrawer(S) { const b = $('tdx-b'); if (!b) return; S = S || tdState();
       (off.length && !tdCanEdit() ? `<p class="tdx-foot">꺼 둔 알림 ${off.length}개</p>` : ''); }
   else { h = '<p class="tdx-d">오늘 하루만 할 일이에요. 내일이 되면 사라져요.</p>' + (S.t.length ? S.t.map(v => tdRow(v, (tdCanEdit() || v.by === saleMe()) ? `<button type="button" class="td-del iczno" data-tdxdel="${esc(v.id)}" aria-label="지우기: ${esc(v.t)}">✕</button>` : '')).join('') : '<p class="hw-foot">아직 없어요</p>') +
     '<form class="td-add" id="tdx-addf" autocomplete="off"><input type="text" maxlength="80" id="tdx-addt" placeholder="예: 반품 상자 우체국에 가져가기" aria-label="오늘만 할 일 적기"><button type="submit" class="btn pri iczno">추가</button></form>'; }
-  $('td-in').classList.toggle('ed', ed || (tdTab === 'a' && tdSwOpen && tdCanEdit())); if (b._h !== h) { b.innerHTML = h; b._h = h; } tdFade(); }
+  $('td-in').classList.toggle('tded', ed || (tdTab === 'a' && tdSwOpen && tdCanEdit())); if (b._h !== h) { b.innerHTML = h; b._h = h; } tdFade(); }
 function tdFade() { const b = $('tdx-b'); if (b) b.parentElement.classList.toggle('end', b.scrollTop + b.clientHeight >= b.scrollHeight - 4); }
 function tdOpen(tab, edit) { const ch = tdTab !== (tab || tdTab); tdTab = tab || tdTab; tdEdit = !!edit; tdOpenOn = true; $('td-in').classList.remove('hidden'); tdRender(); if (ch || edit) { const b = $('tdx-b'); if (b) b.scrollTop = 0; tdFade(); }
   if (ostOn() && Date.now() - tdHoldAt > 10 * 60e3) { tdHoldAt = Date.now(); try { dsLoadHolds().then(() => tdRenderAll()).catch(() => {}); } catch (e) {} } }
@@ -10589,7 +10598,7 @@ document.addEventListener('click', e => { if (!e.target.closest) return;
   const tb = e.target.closest('[data-tdtab]'); if (tb) { const ed = tb.dataset.tdedit === '1'; if (tdOpenOn && !ed && !tdEdit && tdTab === tb.dataset.tdtab) tdClose(); else tdOpen(tb.dataset.tdtab, ed); return; }
   const ck = e.target.closest('[data-tdck]'); if (ck) { const k = ck.dataset.tdck; tdSave(x => { if (x.done[k]) delete x.done[k]; else x.done[k] = { w: saleMe(), at: tdNowHM() }; }); return; }
   const go = e.target.closest('[data-tdgo]'); if (go) { tdGo(go.dataset.tdgo); return; }
-  const ed = e.target.closest('[data-tdedit]'); if (ed) { if (!tdCanEdit()) return; tdEdit = ed.dataset.tdedit === '1'; tdTab = 'f'; tdDrawer(); return; }
+  const ed = e.target.closest('[data-tdedit]'); if (ed) { if (!tdCanEdit()) return; tdEdit = ed.dataset.tdedit === '1'; tdTab = 'f'; tdOpenOn = true; $('td-in').classList.remove('hidden'); tdRender(); const b = $('tdx-b'); if (b) b.scrollTop = 0; tdFade(); return; }
   if (!tdCanEdit()) { const xd = e.target.closest('[data-tdxdel]'); if (xd) tdSave(x => { x.extra = x.extra.filter(v => !(v.id === xd.dataset.tdxdel && v.by === saleMe())); }); return; }
   const xd = e.target.closest('[data-tdxdel]'); if (xd) { tdSave(x => { x.extra = x.extra.filter(v => v.id !== xd.dataset.tdxdel); delete x.done['x:' + xd.dataset.tdxdel]; }); return; }
   const af = e.target.closest('[data-tdaddf]'); if (af) { tdSave(x => { x.fixed.push({ id: 'f' + Date.now().toString(36), t: '새 할 일', days: 'all', time: '' }); }); setTimeout(() => { const L = document.querySelectorAll('[data-tdname]'); const i = L[L.length - 1]; if (i) { i.focus(); i.select(); } }, 80); return; }
@@ -10602,12 +10611,14 @@ document.addEventListener('click', e => { if (!e.target.closest) return;
 // 이름 고치기: 칸에서 나가면 저장 (지운 칸은 '새 할 일'로)
 document.addEventListener('change', e => { const a = e.target.closest && e.target.closest('[data-tdaname]'); if (!a || !tdCanEdit()) return; const k = a.dataset.tdaname, v = a.value.trim().slice(0, 30); a.blur();
   tdSave(x => { if (!v || v === TD_AUTO_NAME[k]) delete x.names[k]; else x.names[k] = v; }); });
-document.addEventListener('keydown', e => { const a = e.target.closest && e.target.closest('[data-tdaname],[data-tdname]'); if (a && e.key === 'Enter') { e.preventDefault(); a.blur(); } });
+document.addEventListener('change', e => { const a = e.target.closest && e.target.closest('[data-tdxname]'); if (!a || !tdCanEdit()) return; const id = a.dataset.tdxname, v = a.value.trim().slice(0, 80); a.blur(); if (!v) return tdRenderAll();
+  tdSave(x => { const t = x.extra.find(z => z.id === id); if (t) t.t = v; }); });
+document.addEventListener('keydown', e => { const a = e.target.closest && e.target.closest('[data-tdaname],[data-tdname],[data-tdxname]'); if (a && e.key === 'Enter') { e.preventDefault(); a.blur(); } });
 document.addEventListener('change', e => { const n = e.target.closest && e.target.closest('[data-tdname]'); if (!n) return; const id = n.dataset.tdname, t = n.value.trim() || '새 할 일'; n.blur(); tdSave(x => { const v = x.fixed.find(v => v.id === id); if (v) v.t = t; }); });
 document.addEventListener('submit', e => { if (e.target.id !== 'tdx-addf') return; e.preventDefault(); const i = $('tdx-addt'), t = i.value.trim(); if (!t) { i.focus(); return; } i.value = ''; i.blur();
   tdSave(x => { x.extra.push({ id: 'x' + Date.now().toString(36), t: t.slice(0, 80), by: saleMe(), at: tdNowHM() }); }); });
 document.addEventListener('scroll', e => { if (e.target && e.target.id === 'tdx-b') tdFade(); }, true);
-document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('tdx-sw')) { tdSwOpen = e.target.open; const d = $('td-in'); if (d) d.classList.toggle('ed', tdSwOpen || tdEdit); tdFade(); } }, true);
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('tdx-sw')) { tdSwOpen = e.target.open; const d = $('td-in'); if (d) d.classList.toggle('tded', tdSwOpen || tdEdit); tdFade(); } }, true);
 // 종 알림: 알림 시간이 지난 매일 할 일 · 마감 임박 · 저녁 6시 남은 할 일
 function tdNt() { const L = []; let S; try { S = tdState(); } catch (e) { return L; }
   S.f.filter(v => !v.done && v.time && tdMinTo(v.time) <= 0).forEach(v => L.push({ k: 'todo', n: 1, cls: 'warn', t: '할 시간이에요 · ' + v.t, d: v.time + ' 알림 · 다 했으면 오늘 할 일에서 체크해요', go: 'home', tab: 'f' }));
