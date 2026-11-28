@@ -300,6 +300,16 @@
       "x": -26800,
       "y": 0,
       "page": "page-1"
+    },
+    "TodoTabs.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "is_interactive": true,
+      "title": "홈 · 오늘 할 일 (세 칸 + 누르면 옆 창)",
+      "w": 1400,
+      "x": -28280,
+      "y": 0,
+      "page": "page-1"
     }
   },
   "createdOnFiles": {
@@ -308,7 +318,7 @@
   },
   "designSystems": [],
   "launch": {
-    "file": "TodoSimple.dc.html",
+    "file": "TodoTabs.dc.html",
     "view": "focused"
   },
   "notes": {},
@@ -342,6 +352,7 @@
     "TodoHome.dc.html",
     "TodoWhere.dc.html",
     "TodoSimple.dc.html",
+    "TodoTabs.dc.html",
     "Artboard-8yx0.dc.html"
   ],
   "pages": [

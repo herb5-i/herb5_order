@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>오늘 할 일 옆 창 미리보기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font-family:inherit;cursor:pointer}</style>
+</helmet>
+<div style="{{ t.root }}">
+<div style="max-width: 1340px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #fff; background: #b86b00; border-radius: 99px; padding: 4px 12px">미리보기 · 진짜 허브아이 홈에 넣고 찍은 화면 · 예시 데이터</span>
+<h1 style="{{ t.h1 }}">오늘 할 일 · 세 칸 + 누르면 옆 창</h1>
+</div>
+<div style="{{ t.note }}">
+<b style="{{ t.noteHead }}">이렇게 바뀌어요</b><br>
+· 홈에는 <b>처음 안</b>처럼 진행 막대(7 / 17)와 세 칸이 보여요: 매일 아침 할 일 · 사이트가 알려 주는 할 일 · 오늘만 할 일.<br>
+· 각 칸 <b>제목 줄(탭)</b>에 "2 / 4 ›"처럼 몇 개 했는지 나오고, <b>누르면 오른쪽에서 옆 창</b>이 열려요. 휴대폰은 화면 전체로 열려요.<br>
+· 옆 창 위쪽 <b>[매일 아침] [사이트] [오늘만]</b> 단추로 다른 칸으로 바로 넘어가요. ✕ 나 바깥을 누르면 닫혀요.<br>
+· <b>매일 아침 옆 창</b>: 할 일마다 요일 · 알림 시간을 보고 고쳐요. [＋ 매일 할 일 더하기].<br>
+· <b>사이트 옆 창</b>: 10가지 전부 · 설명 · 바로 가기 단추. 필요 없는 건 스위치로 꺼요.<br>
+· <b>오늘만 옆 창</b>: 적은 사람 · 시간과 함께 보이고, 아래 칸에 바로 적어서 [추가].<br>
+<span style="{{ t.small }}">아래 단추로 화면을 바꿔 보세요. 홈 칸의 '＋ 5개 더 보기'를 눌러도 사이트 옆 창이 열려요.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ go_home }}" style="{{ s_home }}">홈 화면</button>
+<button type="button" onClick="{{ go_f }}" style="{{ s_f }}">매일 아침 옆 창</button>
+<button type="button" onClick="{{ go_a }}" style="{{ s_a }}">사이트 옆 창</button>
+<button type="button" onClick="{{ go_t }}" style="{{ s_t }}">오늘만 옆 창</button>
+<button type="button" onClick="{{ go_ad }}" style="{{ s_ad }}">다크 모드</button>
+</div>
+<sc-if value="{{ v_home }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
+<figcaption style="{{ t.cap }}">PC · 홈 화면 (옆 창 닫힘)</figcaption>
+<img src="/_blob/d1a340e3d88c60c2a57d6d6829d1bafb" alt="PC 화면: 홈 화면 (옆 창 닫힘)" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
+<figcaption style="{{ t.cap }}">휴대폰 · 홈 화면 (옆 창 닫힘)</figcaption>
+<img src="/_blob/988e4e88434d08d1e337190d9b19d160" alt="휴대폰 화면: 홈 화면 (옆 창 닫힘)" style="{{ t.imgM }}">
+</figure>
+</div>
+</sc-if>
+<sc-if value="{{ v_f }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
+<figcaption style="{{ t.cap }}">PC · [매일 아침 할 일]을 눌렀을 때</figcaption>
+<img src="/_blob/b59295087a0d5e534b5c68a20e54f590" alt="PC 화면: [매일 아침 할 일]을 눌렀을 때" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
+<figcaption style="{{ t.cap }}">휴대폰 · [매일 아침 할 일]을 눌렀을 때</figcaption>
+<img src="/_blob/36c01eaacc443cc4be261f653e970f87" alt="휴대폰 화면: [매일 아침 할 일]을 눌렀을 때" style="{{ t.imgM }}">
+</figure>
+</div>
+</sc-if>
+<sc-if value="{{ v_a }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
+<figcaption style="{{ t.cap }}">PC · [사이트가 알려 주는 할 일]을 눌렀을 때</figcaption>
+<img src="/_blob/f59e8848d34b798e99a6992f98d768f9" alt="PC 화면: [사이트가 알려 주는 할 일]을 눌렀을 때" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
+<figcaption style="{{ t.cap }}">휴대폰 · [사이트가 알려 주는 할 일]을 눌렀을 때</figcaption>
+<img src="/_blob/8fe1925272be31bc0872b5f802af069e" alt="휴대폰 화면: [사이트가 알려 주는 할 일]을 눌렀을 때" style="{{ t.imgM }}">
+</figure>
+</div>
+</sc-if>
+<sc-if value="{{ v_t }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
+<figcaption style="{{ t.cap }}">PC · [오늘만 할 일]을 눌렀을 때</figcaption>
+<img src="/_blob/7f13f807ecf49a19effe86d2e58b87f6" alt="PC 화면: [오늘만 할 일]을 눌렀을 때" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
+<figcaption style="{{ t.cap }}">휴대폰 · [오늘만 할 일]을 눌렀을 때</figcaption>
+<img src="/_blob/b6a1bb14f64d0ae61137236a1ee3c43e" alt="휴대폰 화면: [오늘만 할 일]을 눌렀을 때" style="{{ t.imgM }}">
+</figure>
+</div>
+</sc-if>
+<sc-if value="{{ v_ad }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
+<figcaption style="{{ t.cap }}">PC · [사이트가 알려 주는 할 일] · 다크 모드</figcaption>
+<img src="/_blob/27652659eb7efe2b62c87d5f223b3c84" alt="PC 화면: [사이트가 알려 주는 할 일] · 다크 모드" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
+<figcaption style="{{ t.cap }}">휴대폰 · [사이트가 알려 주는 할 일] · 다크 모드</figcaption>
+<img src="/_blob/712968f8410cce7742ea366dab367ffc" alt="휴대폰 화면: [사이트가 알려 주는 할 일] · 다크 모드" style="{{ t.imgM }}">
+</figure>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { v: 'home' }; }
+  renderVals() {
+    const s = this.state, D = s.v === 'ad';
+    const c = D ? { page: '#0f1311', card: '#1a1f1c', line: '#2a322d', ink: '#e4e9e5', mute: '#98a29b', acc: '#6cc28f', acc2: 'rgba(147,207,140,.14)' } : { page: '#eef0ec', card: '#fff', line: '#e8eaed', ink: '#1d2329', mute: '#6b7480', acc: '#2f7d55', acc2: '#e8f1e1' };
+    const seg = on => `min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.acc : c.ink}; font-size: 14px; font-weight: 700`;
+    const o = { t: { root: `min-height: 1700px; box-sizing: border-box; padding: 28px 16px; font-family: 'Noto Sans KR', system-ui, sans-serif; color: ${c.ink}; background: ${c.page}`,
+        h1: `margin: 0; font-size: 20px; font-weight: 800; flex: 1; min-width: 220px; color: ${c.ink}`,
+        note: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 18px; padding: 16px 18px; font-size: 15px; line-height: 1.85; color: ${c.ink}`,
+        noteHead: `font-size: 16px; color: ${c.acc}`, small: `font-size: 13.5px; color: ${c.mute}`,
+        cap: `font-size: 14.5px; font-weight: 800; color: ${c.mute}`,
+        img: `width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid ${c.line}`,
+        imgM: `width: 390px; max-width: 100%; height: auto; display: block; border-radius: 28px; border: 6px solid ${D ? '#2a312c' : '#d9ddd6'}` } };
+    ['home', 'f', 'a', 't', 'ad'].forEach(k => { o['v_' + k] = s.v === k; o['go_' + k] = () => this.setState({ v: k }); o['s_' + k] = seg(s.v === k); });
+    return o;
+  }
+}
+</script>
+</body>
+</html>
