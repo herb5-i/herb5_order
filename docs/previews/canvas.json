@@ -330,6 +330,16 @@
       "x": -31240,
       "y": 0,
       "page": "page-1"
+    },
+    "TodoInline.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "is_interactive": true,
+      "title": "홈 · 오늘 할 일 (옆 창 대신 칸 안에서 내려 보기)",
+      "w": 1400,
+      "x": -32720,
+      "y": 0,
+      "page": "page-1"
     }
   },
   "createdOnFiles": {
@@ -338,7 +348,7 @@
   },
   "designSystems": [],
   "launch": {
-    "file": "ScrollHide.dc.html",
+    "file": "TodoInline.dc.html",
     "view": "focused"
   },
   "notes": {},
@@ -375,6 +385,7 @@
     "TodoTabs.dc.html",
     "TodoBox.dc.html",
     "ScrollHide.dc.html",
+    "TodoInline.dc.html",
     "Artboard-8yx0.dc.html"
   ],
   "pages": [
