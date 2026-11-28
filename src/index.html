@@ -2072,8 +2072,18 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .td-tb b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}.td-tb b small{font-size:14px;font-weight:700;color:var(--mute)}
 .td-mb{display:block;width:100%;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:3px 0 2px}.td-mb i{display:block;height:100%;background:var(--acc);border-radius:99px}
 .td-x{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.td-x.w{color:#b86b00;font-weight:800}html.dark .td-x.w{color:#e0a050}
+@media(max-width:420px){.td-tb:after{display:none}.td-tl{padding-right:0}}
 @media(max-width:600px){.td-tl .lg{display:none}.td-tl .sm{display:inline}.td-tbs{gap:7px}.td-tb{padding:10px 9px}.td-tl{font-size:12px}.td-tb b{font-size:19px}.td-x{font-size:11.5px}.td-big{font-size:22px}}
-.tdx .sd-h .tdx-n{flex:none;font-size:14px;font-weight:700;color:var(--acc)}
+@media(max-width:350px){.td-tb{padding:10px 7px}.td-tl{font-size:11.5px;letter-spacing:-.4px}}
+.td-tb.on{border-color:var(--acc);background:var(--acc2)}.td-tb.on:after{content:'▾'}
+.td-in{margin-top:12px;border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden}.td-in.hidden{display:none}
+.td-in-b{max-height:150px;overflow:auto;padding:2px 14px 6px;overscroll-behavior:contain}
+.td-in.ed .td-in-b{max-height:none}
+.td-in:after{content:'';position:absolute;left:0;right:0;bottom:0;height:30px;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,0),var(--card))}
+html.dark .td-in:after{background:linear-gradient(to bottom,rgba(26,31,28,0),var(--card))}
+.td-in.end:after,.td-in.ed:after{display:none}
+.td-in .tdx-d{display:none}.td-in .td-r:last-child{border-bottom:0}
+.td-in .hw-foot{margin:12px 0}
 .tdx-tabs{display:flex;gap:6px;padding:10px 0 2px;overflow-x:auto;flex:none}
 .tdx-tabs button{flex:none;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .tdx-tabs button.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
@@ -2847,7 +2857,7 @@ html.dark .mkt{--mkb:#7fa8de;--mkr:#e8798a;--mkg:#6fd09c;--mkrb:rgba(232,121,138
   <section id="v-home">
     <div class="hm-w hm-bak hidden" id="hm-bak"></div>
     <div class="hm-w hmnsw hidden" id="hmnsw"></div>
-    <div class="hm-w td" id="todo" aria-label="오늘 할 일"></div>
+    <div class="hm-w td" id="todo" aria-label="오늘 할 일"><div id="td-hd"></div><div class="td-in hidden" id="td-in"><div class="td-in-b" id="tdx-b" role="region" aria-label="할 일 목록"></div></div></div>
     <div class="hm-w hmfb" id="hmfb">
       <div class="hm-wt"><span class="hm-lb">개선 메모 <small>불편한 점 · 고칠 점 · 바라는 기능을 적어 주세요. 모두 같이 봐요</small></span><span class="hmfb-pin" title="홈에 고정된 칸이에요"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3-1-5Z"/><path d="M12 14v6"/></svg></span></div>
       <form class="hmfb-f" id="hmfb-f" autocomplete="off"><textarea id="hmfb-t" rows="2" maxlength="1000" placeholder="예: 재고 화면에서 품목 찾기가 불편해요 · 마이크를 누르고 말해도 돼요" aria-label="개선 메모"></textarea>
@@ -9894,7 +9904,7 @@ document.addEventListener('click', async e => {
   const g = e.target.closest('[data-ntgo]'); if (g) { const x = ntLast[+g.dataset.ntgo]; if (!x) return; ntShow(false);
     if (x.k === 'nsw') { const t = document.querySelector('.tab[data-t="home"]'); if (t) t.click(); setTimeout(() => $('hmnsw').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); return; }
     if (x.k === 'fbnote') { const t = document.querySelector('.tab[data-t="home"]'); if (t) t.click(); setTimeout(() => { const N = fbnNew(); if (N.length) { const x = (hmfbL || []).find(m => m.no === N[0]); if (x) hmfbF = hmfbStat(x); } hmfbRender(); $('hmfb').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(fbnMarkSeen, 4000); }, 80); return; }
-    if (x.k === 'todo') { const t = document.querySelector('.tab[data-t="home"]'); if (t && !t.classList.contains('on')) t.click(); setTimeout(() => tdOpen(x.tab || 'f'), 80); return; }
+    if (x.k === 'todo') { const t = document.querySelector('.tab[data-t="home"]'); if (t && !t.classList.contains('on')) t.click(); setTimeout(() => { tdOpen(x.tab || 'f'); const c = $('todo'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
     if (x.go === 'home') { const t = document.querySelector('.tab[data-t="home"]'); if (t && !t.classList.contains('on')) t.click(); setTimeout(() => { if (x.k === 'fb') { hmfbF = 'memo'; hmfbRender(); } const h = $('hmfb'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => { fbmMarkSeen(); }, 1500); }, 80); return; }
     const t = document.querySelector('.tab[data-t="' + x.go + '"]'); if (t) t.click(); if (x.go === 'run') subSet('run', 'order', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 });
@@ -9951,10 +9961,10 @@ function tdState() { const x = tdDoc(), dow = new Date().getDay(), stamp = k => 
   return { x, f, a, t, allAuto }; }
 const tdCnt = L => [L.filter(v => v.done).length, L.length];
 const TD_CK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
-function tdRender() { const box = $('todo'); if (!box) return; const S = tdState(), C = { f: tdCnt(S.f), a: tdCnt(S.a), t: tdCnt(S.t) };
+function tdRender() { const box = $('td-hd'); if (!box) return; const S = tdState(), C = { f: tdCnt(S.f), a: tdCnt(S.a), t: tdCnt(S.t) };
   const d = C.f[0] + C.a[0] + C.t[0], n = C.f[1] + C.a[1] + C.t[1], pct = n ? Math.round(d / n * 100) : 0, now = new Date();
   const urgent = S.a.filter(v => !v.done && v.warn).length, late = S.f.filter(v => !v.done && v.warn).length;
-  const tile = (k, lg, sm, c, extra, w) => `<button type="button" class="td-tb iczno" data-tdtab="${k}" aria-label="${lg} ${c[0]} / ${c[1]} · 눌러서 목록 보기"><span class="td-tl"><span class="lg">${lg}</span><span class="sm">${sm}</span></span><b>${c[0]}<small> / ${c[1]}</small></b><span class="td-mb"><i style="width:${c[1] ? Math.round(c[0] / c[1] * 100) : 0}%"></i></span><span class="td-x${w ? ' w' : ''}">${extra}</span></button>`;
+  const tile = (k, lg, sm, c, extra, w) => `<button type="button" class="td-tb iczno${tdOpenOn && tdTab === k ? ' on' : ''}" data-tdtab="${k}" aria-expanded="${tdOpenOn && tdTab === k}" aria-controls="td-in" aria-label="${lg} ${c[0]} / ${c[1]} · 눌러서 목록 ${tdOpenOn && tdTab === k ? '접기' : '보기'}"><span class="td-tl"><span class="lg">${lg}</span><span class="sm">${sm}</span></span><b>${c[0]}<small> / ${c[1]}</small></b><span class="td-mb"><i style="width:${c[1] ? Math.round(c[0] / c[1] * 100) : 0}%"></i></span><span class="td-x${w ? ' w' : ''}">${extra}</span></button>`;
   const left = c => c[1] ? (c[1] - c[0] ? (c[1] - c[0]) + '개 남음' : '다 했어요') : '없어요';
   const h = `<div class="hm-wt"><span class="hm-lb">오늘 할 일 <small class="td-day">· ${now.getMonth() + 1}월 ${now.getDate()}일 (${'일월화수목금토'[now.getDay()]})</small></span>${tdCanEdit() ? '<button type="button" class="td-ed iczno" data-tdtab="f" data-tdedit="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>고치기</button>' : ''}</div>
 <div class="td-top"><b class="td-big">${d} / ${n}</b><div class="td-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-label="오늘 할 일 진행도"><i style="width:${pct}%"></i></div><span class="td-pct">${pct}%</span></div>
@@ -9966,8 +9976,6 @@ function tdRow(v, extra) { return `<div class="td-r${v.done ? ' done' : ''}"><bu
 const TD_GO = { run: '정리', stock: '재고', hold: '정리', claim: '이슈', crm: '고객', inv: '정리', wx: '날씨', backup: '홈', memo: '홈' };
 function tdDrawer(S) { const b = $('tdx-b'); if (!b) return; S = S || tdState(); if (b.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   const C = { f: tdCnt(S.f), a: tdCnt(S.a), t: tdCnt(S.t) }, ed = tdEdit && tdTab === 'f' && tdCanEdit();
-  $('tdx-t').textContent = { f: '매일 할 일', a: '사이트가 알려 주는 할 일', t: '오늘만 할 일' }[tdTab]; $('tdx-n').textContent = C[tdTab][0] + ' / ' + C[tdTab][1];
-  $('tdx-tabs').innerHTML = [['f', '매일'], ['a', '사이트'], ['t', '오늘만']].map(([k, l]) => `<button type="button" class="iczno${k === tdTab ? ' on' : ''}" data-tdtab="${k}" aria-pressed="${k === tdTab}">${l} ${C[k][0]}/${C[k][1]}</button>`).join('');
   let h = '';
   if (tdTab === 'f') {
     if (ed) { h = '<p class="tdx-d">매일 저절로 나오는 할 일을 고쳐요. 요일 · 알림 단추는 누를 때마다 바뀌어요.</p>' + S.x.fixed.map((v, i) => `<div class="tdx-e" data-tdfid="${esc(v.id)}"><div class="tdx-er"><input type="text" maxlength="60" value="${esc(v.t)}" data-tdname="${esc(v.id)}" aria-label="할 일 이름"><button type="button" class="tdx-sq iczno" data-tdmv="-1" data-id="${esc(v.id)}" aria-label="위로"${i ? '' : ' disabled'}>▲</button><button type="button" class="tdx-sq iczno" data-tdmv="1" data-id="${esc(v.id)}" aria-label="아래로"${i < S.x.fixed.length - 1 ? '' : ' disabled'}>▼</button><button type="button" class="tdx-sq del iczno" data-tddel="${esc(v.id)}" aria-label="지우기">✕</button></div><div class="tdx-chips"><button type="button" class="iczno" data-tddays="${esc(v.id)}">요일: ${(TD_DAYS.find(d => d[0] === v.days) || TD_DAYS[0])[1]}</button><button type="button" class="iczno" data-tdtime="${esc(v.id)}">알림: ${v.time || '끄기'}</button></div></div>`).join('') +
@@ -9981,10 +9989,11 @@ function tdDrawer(S) { const b = $('tdx-b'); if (!b) return; S = S || tdState();
       (off.length && !tdCanEdit() ? `<p class="tdx-foot">꺼 둔 알림 ${off.length}개</p>` : ''); }
   else { h = '<p class="tdx-d">오늘 하루만 할 일이에요. 내일이 되면 사라져요.</p>' + (S.t.length ? S.t.map(v => tdRow(v, (tdCanEdit() || v.by === saleMe()) ? `<button type="button" class="td-del iczno" data-tdxdel="${esc(v.id)}" aria-label="지우기: ${esc(v.t)}">✕</button>` : '')).join('') : '<p class="hw-foot">아직 없어요</p>') +
     '<form class="td-add" id="tdx-addf" autocomplete="off"><input type="text" maxlength="80" id="tdx-addt" placeholder="예: 반품 상자 우체국에 가져가기" aria-label="오늘만 할 일 적기"><button type="submit" class="btn pri iczno">추가</button></form>'; }
-  if (b._h !== h) { b.innerHTML = h; b._h = h; } }
-function tdOpen(tab, edit) { tdTab = tab || tdTab; tdEdit = !!edit; tdOpenOn = true; const d = $('tdx'); d.classList.add('on'); d.setAttribute('aria-hidden', 'false'); $('tdback').classList.remove('hidden'); tdDrawer(); setTimeout(() => { const x = $('tdx-x'); if (x) x.focus(); }, 60);
+  $('td-in').classList.toggle('ed', ed); if (b._h !== h) { b.innerHTML = h; b._h = h; } tdFade(); }
+function tdFade() { const b = $('tdx-b'); if (b) b.parentElement.classList.toggle('end', b.scrollTop + b.clientHeight >= b.scrollHeight - 4); }
+function tdOpen(tab, edit) { const ch = tdTab !== (tab || tdTab); tdTab = tab || tdTab; tdEdit = !!edit; tdOpenOn = true; $('td-in').classList.remove('hidden'); tdRender(); if (ch || edit) { const b = $('tdx-b'); if (b) b.scrollTop = 0; tdFade(); }
   if (ostOn() && Date.now() - tdHoldAt > 10 * 60e3) { tdHoldAt = Date.now(); try { dsLoadHolds().then(() => tdRenderAll()).catch(() => {}); } catch (e) {} } }
-function tdClose() { tdOpenOn = false; tdEdit = false; const d = $('tdx'); if (!d) return; d.classList.remove('on'); d.setAttribute('aria-hidden', 'true'); $('tdback').classList.add('hidden'); }
+function tdClose() { tdOpenOn = false; tdEdit = false; const d = $('td-in'); if (d) d.classList.add('hidden'); try { tdRender(); } catch (e) {} }
 function tdGo(go) { tdClose(); const tab = t => { const b = document.querySelector('.tab[data-t="' + t + '"]'); if (b && !b.classList.contains('on')) b.click(); };
   if (go === 'run') { tab('run'); subSet('run', 'order', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (go === 'hold') { tab('run'); subSet('run', 'order', true); setTimeout(() => { try { dsOpen(); } catch (e) {} }, 120); }
@@ -9995,8 +10004,7 @@ function tdGo(go) { tdClose(); const tab = t => { const b = document.querySelect
   else if (go === 'memo') { tab('home'); setTimeout(() => { const h = $('hmfb'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }
   else { tab(go); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
 document.addEventListener('click', e => { if (!e.target.closest) return;
-  if (e.target.closest('#tdx-x') || e.target.closest('#tdback')) { tdClose(); return; }
-  const tb = e.target.closest('[data-tdtab]'); if (tb) { const ed = tb.dataset.tdedit === '1'; if (tdOpenOn && !ed) { tdTab = tb.dataset.tdtab; tdEdit = false; tdDrawer(); } else tdOpen(tb.dataset.tdtab, ed); return; }
+  const tb = e.target.closest('[data-tdtab]'); if (tb) { const ed = tb.dataset.tdedit === '1'; if (tdOpenOn && !ed && !tdEdit && tdTab === tb.dataset.tdtab) tdClose(); else tdOpen(tb.dataset.tdtab, ed); return; }
   const ck = e.target.closest('[data-tdck]'); if (ck) { const k = ck.dataset.tdck; tdSave(x => { if (x.done[k]) delete x.done[k]; else x.done[k] = { w: saleMe(), at: tdNowHM() }; }); return; }
   const go = e.target.closest('[data-tdgo]'); if (go) { tdGo(go.dataset.tdgo); return; }
   const ed = e.target.closest('[data-tdedit]'); if (ed) { if (!tdCanEdit()) return; tdEdit = ed.dataset.tdedit === '1'; tdTab = 'f'; tdDrawer(); return; }
@@ -10013,7 +10021,7 @@ document.addEventListener('click', e => { if (!e.target.closest) return;
 document.addEventListener('change', e => { const n = e.target.closest && e.target.closest('[data-tdname]'); if (!n) return; const id = n.dataset.tdname, t = n.value.trim() || '새 할 일'; n.blur(); tdSave(x => { const v = x.fixed.find(v => v.id === id); if (v) v.t = t; }); });
 document.addEventListener('submit', e => { if (e.target.id !== 'tdx-addf') return; e.preventDefault(); const i = $('tdx-addt'), t = i.value.trim(); if (!t) { i.focus(); return; } i.value = ''; i.blur();
   tdSave(x => { x.extra.push({ id: 'x' + Date.now().toString(36), t: t.slice(0, 80), by: saleMe(), at: tdNowHM() }); }); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && tdOpenOn) tdClose(); });
+document.addEventListener('scroll', e => { if (e.target && e.target.id === 'tdx-b') tdFade(); }, true);
 document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('tdx-sw')) tdSwOpen = e.target.open; }, true);
 // 종 알림: 알림 시간이 지난 매일 할 일 · 마감 임박 · 저녁 6시 남은 할 일
 function tdNt() { const L = []; let S; try { S = tdState(); } catch (e) { return L; }
@@ -11101,7 +11109,7 @@ window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); 
 </script>
 <div class="ntback hidden" id="ntback"></div><aside class="ntdrawer" id="ntdrawer" role="dialog" aria-modal="true" aria-label="알림" aria-hidden="true"><div class="ntd-h"><b>알림</b><span id="ntd-n"></span><button class="ibtn" type="button" id="ntd-x" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="ntd-b" id="hm-nt"></div></aside>
 <div class="sdback hidden" id="stkdback"></div><aside class="sdrawer" id="stkdrawer" role="dialog" aria-modal="true" aria-label="재고 수정" aria-hidden="true"><div class="sd-h"><b id="stkd-t">재고 수정</b><button class="ibtn" type="button" id="stkd-x" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sd-b" id="stkd-b"></div></aside>
-<div class="sdback hidden" id="tdback"></div><aside class="sdrawer tdx" id="tdx" role="dialog" aria-modal="true" aria-label="오늘 할 일" aria-hidden="true"><div class="sd-h"><b id="tdx-t">오늘 할 일</b><span class="tdx-n" id="tdx-n"></span><button class="ibtn iczno" type="button" id="tdx-x" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="tdx-tabs" id="tdx-tabs" role="group" aria-label="할 일 묶음"></div><div class="sd-b" id="tdx-b"></div></aside><div class="sdback hidden" id="dsback"></div><aside class="sdrawer dsdr" id="dsdrawer" role="dialog" aria-modal="true" aria-label="날짜를 정해 둔 주문" aria-hidden="true"><div class="sd-h"><b>📅 날짜를 정해 둔 주문</b><button class="ibtn iczno" type="button" id="ds-x" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sd-b" id="ds-b"></div><div class="ds-f" id="ds-f"></div></aside><div class="sdback hidden" id="saledback"></div><aside class="sdrawer saledr" id="saledrawer" role="dialog" aria-modal="true" aria-label="상품 수정" aria-hidden="true"><div class="sd-h"><b id="saled-t">상품 수정</b><button class="ibtn iczno" type="button" id="saled-x" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sd-b" id="saled-b"></div><div class="saled-f"><span class="msg" id="saled-n"></span><button class="btn" type="button" id="saled-no">취소</button><button class="btn pri" type="button" id="saled-ok">저장</button></div></aside>
+<div class="sdback hidden" id="dsback"></div><aside class="sdrawer dsdr" id="dsdrawer" role="dialog" aria-modal="true" aria-label="날짜를 정해 둔 주문" aria-hidden="true"><div class="sd-h"><b>📅 날짜를 정해 둔 주문</b><button class="ibtn iczno" type="button" id="ds-x" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sd-b" id="ds-b"></div><div class="ds-f" id="ds-f"></div></aside><div class="sdback hidden" id="saledback"></div><aside class="sdrawer saledr" id="saledrawer" role="dialog" aria-modal="true" aria-label="상품 수정" aria-hidden="true"><div class="sd-h"><b id="saled-t">상품 수정</b><button class="ibtn iczno" type="button" id="saled-x" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sd-b" id="saled-b"></div><div class="saled-f"><span class="msg" id="saled-n"></span><button class="btn" type="button" id="saled-no">취소</button><button class="btn pri" type="button" id="saled-ok">저장</button></div></aside>
 <div class="modal hidden salecf" id="salecf" role="dialog" aria-modal="true" aria-labelledby="salecf-t"><div class="mbox"><h2 id="salecf-t"></h2><div class="salecf-b" id="salecf-b"></div><p class="msg">연결된 판매처에 반영되기까지 몇 분 걸릴 수 있어요</p><div class="row mact"><button class="btn" type="button" id="salecf-no">취소</button><button class="btn pri" type="button" id="salecf-yes">확인</button></div></div></div>
 <div class="sdback hidden" id="svdback"></div><aside class="sdrawer" id="svdrawer" role="dialog" aria-modal="true" aria-label="손님 상세" aria-hidden="true"><div class="sd-h"><b id="svd-t">손님 상세</b><button class="ibtn iczno" type="button" id="svd-x" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sd-b" id="svd-b"></div></aside>
 <div class="sdback hidden" id="shdback"></div><aside class="sdrawer" id="shdrawer" role="dialog" aria-modal="true" aria-label="복사 · 공유" aria-hidden="true"><div class="sd-h"><b id="shd-t">복사하기</b><button class="ibtn iczno" type="button" id="shd-x" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sd-b" id="shd-b"></div></aside>
