@@ -2141,8 +2141,8 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 /* ---------- 홈 오늘 할 일 ---------- */
 .td{margin-bottom:24px}
 .td .hm-wt{margin-bottom:6px}.td .td-day{display:inline;font-weight:400;font-size:12.5px;margin:0}
-.td-ed{margin-left:auto;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font:inherit;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;flex:none}
-.td-ed svg{width:15px;height:15px}
+.td-ed{margin-left:auto;width:40px;height:40px;justify-content:center;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--acc);font:inherit;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;flex:none}
+.td-ed svg{width:18px;height:18px}.td-ed.sv{background:var(--acc);border-color:var(--acc);color:#fff}
 .td-top{display:flex;align-items:center;gap:12px;margin:2px 0 4px}
 .td-big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .td-bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.td-bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
@@ -2188,7 +2188,7 @@ html.dark .td-c{border-color:#4a544e}
 .td-add{display:flex;gap:6px;margin-top:12px}.td-add input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:15px}
 .td-add .btn{min-height:44px;padding:0 16px}
 .tdx-addw{width:100%;min-height:44px;margin-top:12px;border-radius:12px;border:1.5px dashed var(--line);background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:700;cursor:pointer;flex:none}
-.tdx-ok{margin-top:10px;min-height:44px}
+.tdx-okr{display:flex;justify-content:flex-end;margin-top:12px}.tdx-ok{width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}.tdx-ok svg{width:22px;height:22px}
 .tdx-foot{margin:10px 0 0;font-size:12.5px;color:var(--mute)}
 .tdx-e{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .tdx-er{display:flex;gap:6px;align-items:center}.tdx-er input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:15px}
@@ -10551,7 +10551,7 @@ function tdRender() { const box = $('td-hd'); if (!box) return; const S = tdStat
   const urgent = S.a.filter(v => !v.done && v.warn).length, late = S.f.filter(v => !v.done && v.warn).length;
   const tile = (k, lg, sm, c, extra, w) => `<button type="button" class="td-tb iczno${tdOpenOn && !tdEdit && tdTab === k ? ' on' : ''}" data-tdtab="${k}" aria-expanded="${tdOpenOn && tdTab === k}" aria-controls="td-in" aria-label="${lg} ${c[0]} / ${c[1]} · 눌러서 목록 ${tdOpenOn && tdTab === k ? '접기' : '보기'}"><span class="td-tl"><span class="lg">${lg}</span><span class="sm">${sm}</span></span><b>${c[0]}<small> / ${c[1]}</small></b><span class="td-mb"><i style="width:${c[1] ? Math.round(c[0] / c[1] * 100) : 0}%"></i></span><span class="td-x${w ? ' w' : ''}">${extra}</span></button>`;
   const left = c => c[1] ? (c[1] - c[0] ? (c[1] - c[0]) + '개 남음' : '다 했어요') : '없어요';
-  const h = `<div class="hm-wt"><span class="hm-lb">오늘 할 일 <small class="td-day">· ${now.getMonth() + 1}월 ${now.getDate()}일 (${'일월화수목금토'[now.getDay()]})</small></span>${tdCanEdit() ? '<button type="button" class="td-ed iczno" data-tdtab="f" data-tdedit="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>고치기</button>' : ''}</div>
+  const h = `<div class="hm-wt"><span class="hm-lb">오늘 할 일 <small class="td-day">· ${now.getMonth() + 1}월 ${now.getDate()}일 (${'일월화수목금토'[now.getDay()]})</small></span>${tdCanEdit() ? (tdEdit && tdOpenOn ? '<button type="button" class="td-ed sv iczno" data-tdedit="0" aria-label="저장" title="저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg></button>' : '<button type="button" class="td-ed iczno" data-tdtab="f" data-tdedit="1" aria-label="고치기" title="고치기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>') : ''}</div>
 <div class="td-top"><b class="td-big">${d} / ${n}</b><div class="td-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-label="오늘 할 일 진행도"><i style="width:${pct}%"></i></div><span class="td-pct">${pct}%</span></div>
 <div class="td-tbs">${tile('f', '매일 할 일', '매일', C.f, S.x.fixed.length ? (late ? '시간 지남 ' + late : left(C.f)) : '＋ 더해 보세요', late)}${tile('a', '사이트가 알려 주는 할 일', '사이트 알림', C.a, urgent ? '마감 임박 ' + urgent : left(C.a), urgent)}${tile('t', '오늘만 할 일', '오늘만', C.t, C.t[1] ? left(C.t) : '＋ 적기', 0)}</div>`;
   if (box._h !== h) { box.innerHTML = h; box._h = h; }
@@ -10569,7 +10569,7 @@ function tdDrawer(S) { const b = $('tdx-b'); if (!b) return; S = S || tdState();
       + '<h4 class="tdx-sh">사이트 알림 <small>끄기 · 이름 바꾸기 (비우면 원래 이름)</small></h4>' + Object.keys(TD_AUTO_NAME).map(k => `<div class="tdx-tg"><button type="button" class="tdx-swb iczno" data-tdoff="${k}" aria-pressed="${!sw(k)}" aria-label="${esc(S.x.names[k] || TD_AUTO_NAME[k])} ${sw(k) ? '켜기' : '끄기'}"><span class="tdx-swi${sw(k) ? ' off' : ''}"></span></button><input type="text" maxlength="30" data-tdaname="${k}" value="${esc(S.x.names[k] || TD_AUTO_NAME[k])}" placeholder="${esc(TD_AUTO_NAME[k])}" aria-label="이름: ${esc(TD_AUTO_NAME[k])}"></div>`).join('')
       + '<h4 class="tdx-sh">오늘만 할 일 <small>내일이면 사라져요</small></h4>' + (S.x.extra.length ? S.x.extra.map(v => `<div class="tdx-er tdx-xr"><input type="text" maxlength="80" data-tdxname="${esc(v.id)}" value="${esc(v.t)}" aria-label="오늘만 할 일 이름"><button type="button" class="tdx-sq del iczno" data-tdxdel="${esc(v.id)}" aria-label="지우기: ${esc(v.t)}">✕</button></div>`).join('') : '<p class="tdx-foot">아직 없어요</p>')
       + '<form class="td-add" id="tdx-addf" autocomplete="off"><input type="text" maxlength="80" id="tdx-addt" placeholder="오늘만 할 일 적기" aria-label="오늘만 할 일 적기"><button type="submit" class="btn pri iczno">추가</button></form>'
-      + '<button type="button" class="btn pri tdx-ok iczno" data-tdedit="0">다 고쳤어요</button>'; }
+      + '<div class="tdx-okr"><button type="button" class="tdx-ok iczno" data-tdedit="0" aria-label="저장" title="저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg></button></div>'; }
   else if (tdTab === 'f') {
     { const hid = S.x.fixed.length - S.f.length;
       h = '<p class="tdx-d">매일 저절로 나와요. 자정이 지나면 체크가 풀려요.</p>' + (S.f.length ? S.f.map(v => tdRow(v)).join('') : `<p class="hw-foot">${S.x.fixed.length ? '오늘은 할 차례인 일이 없어요' : '아직 매일 할 일이 없어요'}</p>`) + (hid > 0 ? `<p class="tdx-foot">오늘 요일이 아니라 숨은 할 일 ${hid}개</p>` : '') +
