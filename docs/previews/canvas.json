@@ -280,6 +280,16 @@
       "x": -23840,
       "y": 0,
       "page": "page-1"
+    },
+    "TodoWhere.dc.html": {
+      "expand": "fill",
+      "h": 2300,
+      "is_interactive": true,
+      "title": "홈 · 오늘 할 일이 PC · 휴대폰 홈에서 보이는 모습",
+      "w": 1400,
+      "x": -25320,
+      "y": 0,
+      "page": "page-1"
     }
   },
   "createdOnFiles": {
@@ -288,7 +298,7 @@
   },
   "designSystems": [],
   "launch": {
-    "file": "TodoHome.dc.html",
+    "file": "TodoWhere.dc.html",
     "view": "focused"
   },
   "notes": {},
@@ -320,6 +330,7 @@
     "Polish.dc.html",
     "FarmMemo.dc.html",
     "TodoHome.dc.html",
+    "TodoWhere.dc.html",
     "Artboard-8yx0.dc.html"
   ],
   "pages": [
