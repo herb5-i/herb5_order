@@ -2196,7 +2196,10 @@ html.dark .td-c{border-color:#4a544e}
 .tdx-sq.del{color:#c0392b}.tdx-sq.del.sure{width:auto;padding:0 8px;border-color:#c0392b;font-weight:700}
 .tdx-chips{display:flex;gap:6px;flex-wrap:wrap}.tdx-chips button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .tdx-sw{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}.tdx-sw summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--mute);padding:8px 0;min-height:28px}
-.tdx-tg{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer;padding:0 2px}
+.tdx-tg{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:2px 0}
+.tdx-swb{flex:none;width:48px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.tdx-tg input{flex:1;min-width:0;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;font-weight:600}
+.tdx-tg input:focus{outline:2px solid var(--acc);outline-offset:0}
 .tdx-swi{flex:none;width:38px;height:22px;border-radius:99px;background:var(--acc);position:relative}.tdx-swi:after{content:'';position:absolute;top:3px;left:19px;width:16px;height:16px;border-radius:50%;background:#fff}
 .tdx-swi.off{background:#cfd5cd}.tdx-swi.off:after{left:3px}html.dark .tdx-swi.off{background:#3a443e}
 
@@ -10502,7 +10505,7 @@ const tdCanEdit = () => { const b = document.body.classList; return !b.contains(
 const tdNowHM = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 function tdDoc() { const d = stock[TD_ID], today = isoDate(new Date());
   const x = d && d.kind === 'todo' ? JSON.parse(JSON.stringify(d)) : { kind: 'todo', name: '__todo', fixed: [], off: ['memo'] };
-  x.fixed = Array.isArray(x.fixed) ? x.fixed : []; x.off = Array.isArray(x.off) ? x.off : [];
+  x.fixed = Array.isArray(x.fixed) ? x.fixed : []; x.off = Array.isArray(x.off) ? x.off : []; x.names = x.names && typeof x.names === 'object' ? x.names : {};
   if (x.day !== today) { x.day = today; x.done = {}; x.extra = []; } x.done = x.done || {}; x.extra = Array.isArray(x.extra) ? x.extra : []; return x; }
 async function tdSave(fn) { const x = tdDoc(); fn(x); x.updatedAt = new Date().toISOString(); try { await stockWrite(TD_ID, x); } catch (e) { alert('저장하지 못했어요: ' + (e.message || e)); } tdRenderAll(); }
 const tdMinTo = hm => { if (!hm) return null; const [h, m] = String(hm).split(':').map(Number), t = new Date(); t.setHours(h, m || 0, 0, 0); return Math.round((t - new Date()) / 60e3); };
@@ -10534,7 +10537,7 @@ const TD_AUTO_NAME = { am: '오전 주문 불러오기', pm: '오후 주문 불�
 function tdState() { const x = tdDoc(), dow = new Date().getDay(), stamp = k => x.done[k];
   const f = x.fixed.filter(v => (TD_DAYN[v.days] || TD_DAYN.all).includes(dow)).map(v => { const s = stamp('f:' + v.id);
     return { key: 'f:' + v.id, id: v.id, t: v.t, done: !!s, sub: s ? '✓ ' + s.w + ' · ' + s.at : (TD_DAYS.find(d => d[0] === v.days) || TD_DAYS[0])[1] + (v.time ? ' · ' + v.time + ' 알림' : ''), warn: !s && v.time && tdMinTo(v.time) <= 0, time: v.time }; });
-  const allAuto = tdAuto(), a = allAuto.filter(v => v.show && !x.off.includes(v.id)).map(v => { const s = stamp('a:' + v.id), done = v.auto || !!s;
+  const allAuto = tdAuto().map(v => x.names[v.id] ? Object.assign({}, v, { t: x.names[v.id] }) : v), a = allAuto.filter(v => v.show && !x.off.includes(v.id)).map(v => { const s = stamp('a:' + v.id), done = v.auto || !!s;
     return Object.assign({}, v, { key: 'a:' + v.id, done, sub: v.auto ? '✓ 저절로 · ' + v.sub : s ? '✓ ' + s.w + ' · ' + s.at : v.sub }); });
   const t = x.extra.map(v => { const s = stamp('x:' + v.id); return { key: 'x:' + v.id, id: v.id, t: v.t, by: v.by, done: !!s, sub: s ? '✓ ' + s.w + ' · ' + s.at : (v.by || '') + (v.at ? ' · ' + v.at : '') }; });
   return { x, f, a, t, allAuto }; }
@@ -10564,11 +10567,11 @@ function tdDrawer(S) { const b = $('tdx-b'); if (!b) return; S = S || tdState();
         (tdCanEdit() ? '<button type="button" class="tdx-addw iczno" data-tdedit="1">✏️ 매일 할 일 고치기 · 더하기</button>' : '<p class="tdx-foot">매일 할 일은 관리자가 고쳐요</p>'); } }
   else if (tdTab === 'a') { const off = S.allAuto.filter(v => S.x.off.includes(v.id));
     h = '<p class="tdx-d">사이트가 알아서 보여 줘요. 다 되면 저절로 체크돼요. 오른쪽 단추를 누르면 그 화면으로 가요.</p>' + (S.a.length ? S.a.map(v => tdRow(v, `<button type="button" class="td-go iczno" data-tdgo="${v.go}">${TD_GO[v.go] || ''} ›</button>`)).join('') : '<p class="hw-foot">지금은 사이트가 알려 줄 일이 없어요</p>') +
-      (tdCanEdit() ? `<details class="tdx-sw"${tdSwOpen ? ' open' : ''}><summary>켜기 · 끄기 (필요 없는 건 꺼요)</summary>${Object.keys(TD_AUTO_NAME).map(k => `<button type="button" class="tdx-tg iczno" data-tdoff="${k}" aria-pressed="${!S.x.off.includes(k)}"><span class="tdx-swi${S.x.off.includes(k) ? ' off' : ''}"></span>${TD_AUTO_NAME[k]}</button>`).join('')}</details>` : '') +
+      (tdCanEdit() ? `<details class="tdx-sw"${tdSwOpen ? ' open' : ''}><summary>켜기 · 끄기 · 이름 바꾸기</summary><p class="tdx-foot">이름 칸을 눌러 고치면 저장돼요. 비우면 원래 이름으로 돌아가요.</p>${Object.keys(TD_AUTO_NAME).map(k => `<div class="tdx-tg"><button type="button" class="tdx-swb iczno" data-tdoff="${k}" aria-pressed="${!S.x.off.includes(k)}" aria-label="${esc(S.x.names[k] || TD_AUTO_NAME[k])} ${S.x.off.includes(k) ? '켜기' : '끄기'}"><span class="tdx-swi${S.x.off.includes(k) ? ' off' : ''}"></span></button><input type="text" maxlength="30" data-tdaname="${k}" value="${esc(S.x.names[k] || TD_AUTO_NAME[k])}" placeholder="${esc(TD_AUTO_NAME[k])}" aria-label="이름: ${esc(TD_AUTO_NAME[k])}"></div>`).join('')}</details>` : '') +
       (off.length && !tdCanEdit() ? `<p class="tdx-foot">꺼 둔 알림 ${off.length}개</p>` : ''); }
   else { h = '<p class="tdx-d">오늘 하루만 할 일이에요. 내일이 되면 사라져요.</p>' + (S.t.length ? S.t.map(v => tdRow(v, (tdCanEdit() || v.by === saleMe()) ? `<button type="button" class="td-del iczno" data-tdxdel="${esc(v.id)}" aria-label="지우기: ${esc(v.t)}">✕</button>` : '')).join('') : '<p class="hw-foot">아직 없어요</p>') +
     '<form class="td-add" id="tdx-addf" autocomplete="off"><input type="text" maxlength="80" id="tdx-addt" placeholder="예: 반품 상자 우체국에 가져가기" aria-label="오늘만 할 일 적기"><button type="submit" class="btn pri iczno">추가</button></form>'; }
-  $('td-in').classList.toggle('ed', ed); if (b._h !== h) { b.innerHTML = h; b._h = h; } tdFade(); }
+  $('td-in').classList.toggle('ed', ed || (tdTab === 'a' && tdSwOpen && tdCanEdit())); if (b._h !== h) { b.innerHTML = h; b._h = h; } tdFade(); }
 function tdFade() { const b = $('tdx-b'); if (b) b.parentElement.classList.toggle('end', b.scrollTop + b.clientHeight >= b.scrollHeight - 4); }
 function tdOpen(tab, edit) { const ch = tdTab !== (tab || tdTab); tdTab = tab || tdTab; tdEdit = !!edit; tdOpenOn = true; $('td-in').classList.remove('hidden'); tdRender(); if (ch || edit) { const b = $('tdx-b'); if (b) b.scrollTop = 0; tdFade(); }
   if (ostOn() && Date.now() - tdHoldAt > 10 * 60e3) { tdHoldAt = Date.now(); try { dsLoadHolds().then(() => tdRenderAll()).catch(() => {}); } catch (e) {} } }
@@ -10597,11 +10600,14 @@ document.addEventListener('click', e => { if (!e.target.closest) return;
   const of = e.target.closest('[data-tdoff]'); if (of) { const k = of.dataset.tdoff; tdSave(x => { x.off = x.off.includes(k) ? x.off.filter(v => v !== k) : x.off.concat([k]); }); return; }
 });
 // 이름 고치기: 칸에서 나가면 저장 (지운 칸은 '새 할 일'로)
+document.addEventListener('change', e => { const a = e.target.closest && e.target.closest('[data-tdaname]'); if (!a || !tdCanEdit()) return; const k = a.dataset.tdaname, v = a.value.trim().slice(0, 30); a.blur();
+  tdSave(x => { if (!v || v === TD_AUTO_NAME[k]) delete x.names[k]; else x.names[k] = v; }); });
+document.addEventListener('keydown', e => { const a = e.target.closest && e.target.closest('[data-tdaname],[data-tdname]'); if (a && e.key === 'Enter') { e.preventDefault(); a.blur(); } });
 document.addEventListener('change', e => { const n = e.target.closest && e.target.closest('[data-tdname]'); if (!n) return; const id = n.dataset.tdname, t = n.value.trim() || '새 할 일'; n.blur(); tdSave(x => { const v = x.fixed.find(v => v.id === id); if (v) v.t = t; }); });
 document.addEventListener('submit', e => { if (e.target.id !== 'tdx-addf') return; e.preventDefault(); const i = $('tdx-addt'), t = i.value.trim(); if (!t) { i.focus(); return; } i.value = ''; i.blur();
   tdSave(x => { x.extra.push({ id: 'x' + Date.now().toString(36), t: t.slice(0, 80), by: saleMe(), at: tdNowHM() }); }); });
 document.addEventListener('scroll', e => { if (e.target && e.target.id === 'tdx-b') tdFade(); }, true);
-document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('tdx-sw')) tdSwOpen = e.target.open; }, true);
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('tdx-sw')) { tdSwOpen = e.target.open; const d = $('td-in'); if (d) d.classList.toggle('ed', tdSwOpen || tdEdit); tdFade(); } }, true);
 // 종 알림: 알림 시간이 지난 매일 할 일 · 마감 임박 · 저녁 6시 남은 할 일
 function tdNt() { const L = []; let S; try { S = tdState(); } catch (e) { return L; }
   S.f.filter(v => !v.done && v.time && tdMinTo(v.time) <= 0).forEach(v => L.push({ k: 'todo', n: 1, cls: 'warn', t: '할 시간이에요 · ' + v.t, d: v.time + ' 알림 · 다 했으면 오늘 할 일에서 체크해요', go: 'home', tab: 'f' }));
