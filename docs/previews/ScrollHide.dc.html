@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>스크롤 막대 숨기기 미리보기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font-family:inherit;cursor:pointer}</style>
+</helmet>
+<div style="{{ t.root }}">
+<div style="max-width: 1340px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #fff; background: #b86b00; border-radius: 99px; padding: 4px 12px">미리보기 · 진짜 허브아이 화면 · 예시 데이터</span>
+<h1 style="{{ t.h1 }}">안쪽 스크롤 막대 숨기기</h1>
+</div>
+<div style="{{ t.note }}">
+<b style="{{ t.noteHead }}">이렇게 바뀌어요</b><br>
+· 표 · 옆 창 · 위젯 목록처럼 <b>칸 안에서 따로 스크롤되는 곳</b>의 회색 스크롤 막대를 <b>모두 숨겨요</b>. 사이트 전체에 한 번에 적용돼요.<br>
+· 숨겨도 스크롤은 그대로 돼요: 마우스 휠 · 터치패드 · 휴대폰 손가락으로 밀면 움직여요.<br>
+· <b>PC에서 마우스를 그 칸에 올리면</b> 아주 얇은(6px) 반투명 막대가 잠깐 보여요. 옆으로 긴 표가 더 있다는 걸 알 수 있게요.<br>
+· 휴대폰은 원래 막대가 거의 안 보여서 달라지는 게 없어요. 화면 오른쪽의 <b>페이지 전체 스크롤 막대는 그대로</b> 둬요.<br>
+<span style="{{ t.small }}">아래 단추로 비교해 보세요. 윈도우 PC처럼 스크롤 막대가 늘 보이는 화면으로 찍었어요.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ go_before }}" style="{{ s_before }}">지금</button>
+<button type="button" onClick="{{ go_after }}" style="{{ s_after }}">숨김</button>
+<button type="button" onClick="{{ go_hover }}" style="{{ s_hover }}">마우스 올렸을 때 (PC)</button>
+<button type="button" onClick="{{ go_dark }}" style="{{ s_dark }}">숨김 · 다크</button>
+</div>
+<sc-if value="{{ v_before }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 860px">
+<figcaption style="{{ t.cap }}">정리 탭 · 주문 표 — 지금</figcaption>
+<img src="/_blob/ac48c51a1877f52c11d89739e20e48a5" alt="주문 표 지금" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 380px">
+<figcaption style="{{ t.cap }}">옆 창 (오늘 할 일) — 지금</figcaption>
+<img src="/_blob/8cc5a9ea18bbf5359fa844cd2d2850a1" alt="옆 창 지금" style="{{ t.imgS }}">
+</figure>
+</div>
+</sc-if>
+<sc-if value="{{ v_after }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 860px">
+<figcaption style="{{ t.cap }}">정리 탭 · 주문 표 — 숨김 (평소)</figcaption>
+<img src="/_blob/34ce4bf7472f08c55451ead1e5765db0" alt="주문 표 숨김 (평소)" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 380px">
+<figcaption style="{{ t.cap }}">옆 창 (오늘 할 일) — 숨김 (평소)</figcaption>
+<img src="/_blob/0cef931f22b089c28f8a6c1930e74169" alt="옆 창 숨김 (평소)" style="{{ t.imgS }}">
+</figure>
+</div>
+</sc-if>
+<sc-if value="{{ v_hover }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 860px">
+<figcaption style="{{ t.cap }}">정리 탭 · 주문 표 — PC에서 마우스를 올렸을 때</figcaption>
+<img src="/_blob/c8dcd56e3fd0c9dee6e1cffb69a351a6" alt="주문 표 PC에서 마우스를 올렸을 때" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 380px">
+<figcaption style="{{ t.cap }}">옆 창 (오늘 할 일) — PC에서 마우스를 올렸을 때</figcaption>
+<img src="/_blob/f00716321ecacb064658396047d5a60a" alt="옆 창 PC에서 마우스를 올렸을 때" style="{{ t.imgS }}">
+</figure>
+</div>
+</sc-if>
+<sc-if value="{{ v_dark }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 860px">
+<figcaption style="{{ t.cap }}">정리 탭 · 주문 표 — 숨김 · 다크 모드</figcaption>
+<img src="/_blob/5d5f61619dbad955a4b230f80bccb1e5" alt="주문 표 숨김 · 다크 모드" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 380px">
+<figcaption style="{{ t.cap }}">옆 창 (오늘 할 일) — 숨김 · 다크 모드</figcaption>
+<img src="/_blob/84311ec68a4afa11edafbf69715921db" alt="옆 창 숨김 · 다크 모드" style="{{ t.imgS }}">
+</figure>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1250}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { v: 'before' }; }
+  renderVals() {
+    const s = this.state, D = s.v === 'dark';
+    const c = D ? { page: '#0f1311', card: '#1a1f1c', line: '#2a322d', ink: '#e4e9e5', mute: '#98a29b', acc: '#6cc28f', acc2: 'rgba(147,207,140,.14)' } : { page: '#eef0ec', card: '#fff', line: '#e8eaed', ink: '#1d2329', mute: '#6b7480', acc: '#2f7d55', acc2: '#e8f1e1' };
+    const seg = on => `min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.acc : c.ink}; font-size: 14px; font-weight: 700`;
+    const o = { t: { root: `min-height: 1250px; box-sizing: border-box; padding: 28px 16px; font-family: 'Noto Sans KR', system-ui, sans-serif; color: ${c.ink}; background: ${c.page}`,
+      h1: `margin: 0; font-size: 20px; font-weight: 800; flex: 1; min-width: 220px; color: ${c.ink}`,
+      note: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 18px; padding: 16px 18px; font-size: 15px; line-height: 1.85; color: ${c.ink}`,
+      noteHead: `font-size: 16px; color: ${c.acc}`, small: `font-size: 13.5px; color: ${c.mute}`,
+      cap: `font-size: 14.5px; font-weight: 800; color: ${c.mute}`,
+      img: `width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid ${c.line}`,
+      imgS: `width: 380px; max-width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid ${c.line}` } };
+    ['before', 'after', 'hover', 'dark'].forEach(k => { o['v_' + k] = s.v === k; o['go_' + k] = () => this.setState({ v: k }); o['s_' + k] = seg(s.v === k); });
+    return o;
+  }
+}
+</script>
+</body>
+</html>

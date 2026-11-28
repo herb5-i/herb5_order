@@ -320,6 +320,16 @@
       "x": -29760,
       "y": 0,
       "page": "page-1"
+    },
+    "ScrollHide.dc.html": {
+      "expand": "fill",
+      "h": 1250,
+      "is_interactive": true,
+      "title": "안쪽 스크롤 막대 숨기기 (지금 · 숨김 · 마우스 올렸을 때)",
+      "w": 1400,
+      "x": -31240,
+      "y": 0,
+      "page": "page-1"
     }
   },
   "createdOnFiles": {
@@ -328,7 +338,7 @@
   },
   "designSystems": [],
   "launch": {
-    "file": "TodoBox.dc.html",
+    "file": "ScrollHide.dc.html",
     "view": "focused"
   },
   "notes": {},
@@ -364,6 +374,7 @@
     "TodoSimple.dc.html",
     "TodoTabs.dc.html",
     "TodoBox.dc.html",
+    "ScrollHide.dc.html",
     "Artboard-8yx0.dc.html"
   ],
   "pages": [
