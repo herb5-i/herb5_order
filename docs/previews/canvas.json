@@ -310,6 +310,16 @@
       "x": -28280,
       "y": 0,
       "page": "page-1"
+    },
+    "TodoBox.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "is_interactive": true,
+      "title": "홈 · 오늘 할 일 (진행도 + 작은 칸 3개 · 누르면 옆 창)",
+      "w": 1400,
+      "x": -29760,
+      "y": 0,
+      "page": "page-1"
     }
   },
   "createdOnFiles": {
@@ -318,7 +328,7 @@
   },
   "designSystems": [],
   "launch": {
-    "file": "TodoTabs.dc.html",
+    "file": "TodoBox.dc.html",
     "view": "focused"
   },
   "notes": {},
@@ -353,6 +363,7 @@
     "TodoWhere.dc.html",
     "TodoSimple.dc.html",
     "TodoTabs.dc.html",
+    "TodoBox.dc.html",
     "Artboard-8yx0.dc.html"
   ],
   "pages": [
