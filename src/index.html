@@ -2045,6 +2045,16 @@ html.dark .ntdrawer{background:#1b221d}.hmnt-it{display:flex;align-items:center;
 .hmfb{margin-bottom:24px}.hmfb .hm-lb small{display:block;font-weight:400;font-size:12.5px;margin-top:2px}.hmfb-pin{color:var(--acc);flex:none}.hmfb-pin svg{width:18px;height:18px;display:block}
 .hmfb-f textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--line);padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);background:var(--card);resize:vertical;min-height:64px}
 .hmfb-b{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+/* ---------- 안쪽 스크롤 막대 숨기기 (표 · 옆 창 · 위젯 목록 등 칸 안 스크롤. 스크롤은 그대로 돼요, 페이지 전체 막대는 그대로) ---------- */
+body *{scrollbar-width:none}
+body *::-webkit-scrollbar{width:0;height:0;display:none}
+@media (hover:hover) and (pointer:fine){
+body *:hover{scrollbar-width:auto}
+@supports not selector(::-webkit-scrollbar){body *:hover{scrollbar-width:thin;scrollbar-color:rgba(120,130,120,.45) transparent}}
+body *:hover::-webkit-scrollbar{display:block;width:6px;height:6px}
+body *:hover::-webkit-scrollbar-thumb{background:rgba(120,130,120,.45);border-radius:99px}
+body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{background:transparent}
+}
 /* ---------- 홈 오늘 할 일 ---------- */
 .td{margin-bottom:24px}
 .td .hm-wt{margin-bottom:6px}.td .td-day{display:inline;font-weight:400;font-size:12.5px;margin:0}
