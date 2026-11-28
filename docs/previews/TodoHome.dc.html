@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>오늘 할 일 미리보기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font-family:inherit;cursor:pointer}input{font-family:inherit}</style>
+</helmet>
+<div style="{{ t.root }}">
+<div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #fff; background: #b86b00; border-radius: 99px; padding: 4px 12px">미리보기 · 예시 데이터 · 지금 12:40이라고 할게요</span>
+<h1 style="{{ t.h1 }}">홈 · 오늘 할 일</h1>
+</div>
+
+<div style="{{ t.note }}">
+<b style="{{ t.noteHead }}">이렇게 만들어요</b><br>
+1. <b>매일 아침 할 일</b>: 날마다 똑같이 하는 일을 한 번 적어 두면 매일 아침 저절로 나와요. 요일 · 알림 시간도 정할 수 있어요.<br>
+2. <b>사이트가 알려 주는 할 일</b>: 주문 불러오기 · 송장 · 재고 · 품절처럼 사이트가 아는 일은 <b>저절로</b> 나오고, 다 되면 <b>저절로 체크</b>돼요. 누르면 그 화면으로 가요.<br>
+3. <b>오늘만 할 일</b>: 오늘 하루만 할 일을 그때그때 적어요.<br>
+4. 체크하면 <b>누가 언제 했는지</b> 남고, 모든 직원 휴대폰 · PC에 같이 보여요. 자정이 지나면 체크가 풀리고 새 하루가 시작돼요.<br>
+5. 정한 시간까지 안 하면 <b>종 알림</b>이 떠요 (맨 아래).<br>
+<span style="{{ t.small }}">동그라미를 눌러 체크해 보세요. [고치기]를 누르면 매일 할 일을 바꿀 수 있어요.</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ setMob }}" style="{{ segMob }}">휴대폰 폭</button>
+<button type="button" onClick="{{ setPc }}" style="{{ segPc }}">PC 폭</button>
+<button type="button" onClick="{{ toggleDark }}" style="{{ segDark }}">{{ darkLabel }}</button>
+</div>
+
+<div style="{{ t.frame }}">
+
+<!-- 오늘 할 일 칸 -->
+<section aria-label="오늘 할 일" style="{{ t.card }}">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span style="{{ t.lb }}">오늘 할 일</span>
+<span style="{{ t.date }}">11월 28일 (토)</span>
+<span style="flex: 1"></span>
+<button type="button" onClick="{{ toggleEdit }}" style="{{ t.editBtn }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>{{ editLabel }}</button>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 10px">
+<b style="{{ t.big }}">{{ doneN }} / {{ allN }}</b>
+<div style="{{ t.barBg }}"><div style="{{ t.bar }}"></div></div>
+<span style="{{ t.pct }}">{{ pct }}%</span>
+</div>
+<sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}"><div style="{{ t.cheer }}">오늘 할 일을 다 했어요. 수고하셨어요!</div></sc-if>
+
+<sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px; margin-top: 14px">
+
+<div>
+<div style="{{ t.secHead }}"><span>매일 아침 할 일</span><span style="{{ t.secSub }}">매일 저절로 나와요</span></div>
+<sc-for list="{{ fixedRows }}" as="r" hint-placeholder-count="3">
+<div style="{{ r.row }}">
+<button type="button" onClick="{{ r.check }}" aria-label="{{ r.aria }}" style="{{ r.box }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ r.tick }}"><path d="M5 12l5 5 9-10"/></svg></button>
+<div style="flex: 1; min-width: 0"><div style="{{ r.title }}">{{ r.t }}</div><div style="{{ r.meta }}">{{ r.sub }}</div></div>
+</div>
+</sc-for>
+</div>
+
+<div>
+<div style="{{ t.secHead }}"><span>사이트가 알려 주는 할 일</span><span style="{{ t.secSub }}">다 되면 저절로 체크돼요</span></div>
+<sc-for list="{{ autoRows }}" as="r" hint-placeholder-count="5">
+<div style="{{ r.row }}">
+<button type="button" onClick="{{ r.check }}" aria-label="{{ r.aria }}" style="{{ r.box }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ r.tick }}"><path d="M5 12l5 5 9-10"/></svg></button>
+<div style="flex: 1; min-width: 0"><div style="{{ r.title }}">{{ r.t }} <span style="{{ r.badgeSt }}">{{ r.badge }}</span></div><div style="{{ r.meta }}">{{ r.sub }}</div></div>
+<button type="button" onClick="{{ r.go }}" style="{{ r.goSt }}">{{ r.goL }}</button>
+</div>
+</sc-for>
+</div>
+
+<div>
+<div style="{{ t.secHead }}"><span>오늘만 할 일</span><span style="{{ t.secSub }}">내일이면 사라져요</span></div>
+<sc-for list="{{ todayRows }}" as="r" hint-placeholder-count="1">
+<div style="{{ r.row }}">
+<button type="button" onClick="{{ r.check }}" aria-label="{{ r.aria }}" style="{{ r.box }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ r.tick }}"><path d="M5 12l5 5 9-10"/></svg></button>
+<div style="flex: 1; min-width: 0"><div style="{{ r.title }}">{{ r.t }}</div><div style="{{ r.meta }}">{{ r.sub }}</div></div>
+<button type="button" onClick="{{ r.del }}" aria-label="지우기" style="{{ r.delSt }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+</sc-for>
+<div style="display: flex; gap: 8px; margin-top: 8px">
+<input type="text" aria-label="오늘만 할 일 적기" placeholder="예: 반품 상자 우체국에 가져가기" value="{{ draft }}" onInput="{{ onDraft }}" style="{{ t.input }}">
+<button type="button" onClick="{{ addToday }}" style="{{ t.addBtn }}">추가</button>
+</div>
+</div>
+
+<span style="{{ t.small }}">자정(밤 12시)이 지나면 체크가 풀리고 새 하루가 시작돼요. 모든 직원이 같은 목록을 봐요.</span>
+</div>
+</sc-if>
+
+<!-- 고치기 -->
+<sc-if value="{{ isEdit }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; margin-top: 14px">
+<div>
+<div style="{{ t.secHead }}"><span>매일 아침 할 일 고치기</span><span style="{{ t.secSub }}">관리자만 고칠 수 있어요</span></div>
+<sc-for list="{{ editRows }}" as="e" hint-placeholder-count="3">
+<div style="{{ e.wrap }}">
+<div style="display: flex; gap: 6px; align-items: center">
+<input type="text" aria-label="할 일 이름" value="{{ e.t }}" onInput="{{ e.onInput }}" style="{{ e.inp }}">
+<button type="button" onClick="{{ e.up }}" aria-label="위로" style="{{ e.sq }}">▲</button>
+<button type="button" onClick="{{ e.down }}" aria-label="아래로" style="{{ e.sq }}">▼</button>
+<button type="button" onClick="{{ e.del }}" aria-label="지우기" style="{{ e.sqDel }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<button type="button" onClick="{{ e.cycDays }}" style="{{ e.chip }}">요일: {{ e.days }}</button>
+<button type="button" onClick="{{ e.cycTime }}" style="{{ e.chip }}">알림: {{ e.time }}</button>
+</div>
+</div>
+</sc-for>
+<button type="button" onClick="{{ addFixed }}" style="{{ t.addWide }}">＋ 매일 할 일 더하기</button>
+</div>
+<div>
+<div style="{{ t.secHead }}"><span>사이트가 알려 주는 할 일 켜기 · 끄기</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ autoToggles }}" as="a" hint-placeholder-count="5">
+<button type="button" onClick="{{ a.toggle }}" style="{{ a.st }}"><span style="{{ a.sw }}"><span style="{{ a.knob }}"></span></span><span style="flex: 1; text-align: left">{{ a.t }}</span><span style="{{ a.whenSt }}">{{ a.when }}</span></button>
+</sc-for>
+</div>
+</div>
+<button type="button" onClick="{{ toggleEdit }}" style="{{ t.addBtn }}">다 고쳤어요</button>
+</div>
+</sc-if>
+</section>
+
+<!-- 종 알림 -->
+<section aria-label="종 알림 예시" style="{{ t.card }}">
+<div style="display: flex; align-items: center; gap: 8px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ t.bellIc }}"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span style="{{ t.lb }}">종 알림 (오늘 할 일에서 오는 것)</span><span style="{{ t.bellN }}">{{ notiN }}</span></div>
+<div style="display: flex; flex-direction: column; margin-top: 8px">
+<sc-for list="{{ notis }}" as="n" hint-placeholder-count="4">
+<div style="{{ n.row }}"><span style="{{ n.timeSt }}">{{ n.time }}</span><span style="{{ n.txtSt }}">{{ n.txt }}</span></div>
+</sc-for>
+</div>
+<span style="{{ t.small }}">할 일을 체크하면 그 알림은 사라져요. 휴대폰에 앱으로 깔아 두면 앱 아이콘 숫자로도 보여요.</span>
+</section>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: false, pc: false, edit: false, draft: '',
+    fixed: [
+      { id: 'f1', t: '냉장고 온도 확인 (2~4도)', days: '매일', time: '09:00', done: '사장님 · 08:55' },
+      { id: 'f2', t: '허브 물 주기 · 시든 잎 따기', days: '매일', time: '10:00', done: '직원 A · 09:40' },
+      { id: 'f3', t: '택배 상자 · 보냉팩 채워 두기', days: '월 수 금', time: '끄기', done: '' },
+      { id: 'f4', t: '가게 단톡방 공지 확인', days: '평일', time: '끄기', done: '' }
+    ],
+    auto: [
+      { id: 'am', t: '오전 주문 불러오기', sub: '08:00 마감 · 08:03에 불러왔어요', badge: '', tab: '정리', when: '08:00', on: true, done: '자동 · 08:03', auto: true },
+      { id: 'pm', t: '오후 주문 불러오기', sub: '13:10 마감까지 30분 남았어요', badge: '새 주문 9건', tab: '정리', when: '13:10', on: true, done: '', warn: true },
+      { id: 'stock', t: '재고 입력', sub: '8개 품목 중 3개 입력했어요', badge: '3/8', tab: '재고', when: '11:00', on: true, done: '' },
+      { id: 'soldout', t: '품절 품목 확인', sub: '로즈마리 30g · 애플민트 랜덤', badge: '2개', tab: '재고', when: '아침', on: true, done: '' },
+      { id: 'hold', t: '날짜 지정 주문 보내기', sub: '오늘 보낼 날로 적힌 주문이에요 (새벽 3시에 보류를 풀었어요)', badge: '1건', tab: '정리', when: '아침', on: true, done: '' },
+      { id: 'claim', t: '취소 · 반품 확인', sub: '카페24에 새로 들어왔어요', badge: '1건', tab: '이슈', when: '바로', on: true, done: '' },
+      { id: 'call', t: '손님 연락 약속', sub: '오늘 연락하기로 한 손님이에요', badge: '2명', tab: '고객', when: '아침', on: true, done: '' },
+      { id: 'inv', t: '송장 등록', sub: '오전 주문 중 송장이 없는 주문', badge: '2건', tab: '정리', when: '17:00', on: true, done: '' },
+      { id: 'cold', t: '보냉 포장 (내일 아침 영하 11도)', sub: '날씨에서 알려 줘요', badge: '', tab: '날씨', when: '아침', on: true, done: '' },
+      { id: 'backup', t: '오늘 백업', sub: '아직 안 했어요', badge: '', tab: '홈', when: '18:00', on: true, done: '' },
+      { id: 'memo', t: '개선 메모 처리 내용 확인', sub: '새로 올라온 처리 내용이 있어요', badge: '1건', tab: '홈', when: '바로', on: false, done: '' }
+    ],
+    today: [ { id: 't1', t: '쿠팡 반품 상자 우체국에 가져가기', by: '사장님이 적음', done: '' } ] }; }
+  renderVals() {
+    const s = this.state, D = s.dark;
+    const c = D ? { bg: '#121614', card: '#1a1f1c', line: '#2a322d', ink: '#e4e9e5', mute: '#98a29b', acc: '#3f9a6c', accT: '#6cc28f', acc2: 'rgba(147,207,140,.14)', warn: '#e0a050', warnBg: 'rgba(208,138,58,.14)', red: '#f08a7e', redBg: 'rgba(192,57,43,.16)', soft: '#151a17', page: '#0f1311' }
+                : { bg: '#f6f7f8', card: '#ffffff', line: '#e8eaed', ink: '#1d2329', mute: '#6b7480', acc: '#2f7d55', accT: '#2f7d55', acc2: '#e8f1e1', warn: '#a35f00', warnBg: '#fdf1df', red: '#c0392b', redBg: 'rgba(192,57,43,.07)', soft: '#f6f7f8', page: '#eef0ec' };
+    const fixedOn = s.fixed, autoOn = s.auto.filter(a => a.on), all = fixedOn.length + autoOn.length + s.today.length;
+    const doneN = fixedOn.filter(x => x.done).length + autoOn.filter(x => x.done).length + s.today.filter(x => x.done).length, pct = all ? Math.round(doneN / all * 100) : 0;
+    const now = () => '12:40';
+    const t = {
+      root: `min-height: 1900px; box-sizing: border-box; padding: 28px 16px; font-family: 'Noto Sans KR', system-ui, sans-serif; color: ${c.ink}; background: ${c.page}`,
+      h1: `margin: 0; font-size: 20px; font-weight: 800; color: ${c.ink}; flex: 1; min-width: 200px`,
+      note: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 18px; padding: 16px 18px; font-size: 15px; line-height: 1.85; color: ${c.ink}`,
+      noteHead: `font-size: 16px; color: ${c.accT}`,
+      small: `font-size: 13px; color: ${c.mute}; line-height: 1.6`,
+      frame: `width: 100%; max-width: ${s.pc ? '900px' : '390px'}; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; padding: ${s.pc ? '0' : '12px'}; box-sizing: border-box; background: ${s.pc ? 'transparent' : c.bg}; border-radius: ${s.pc ? '0' : '28px'}; border: ${s.pc ? '0' : '8px solid ' + (D ? '#2a312c' : '#d9ddd6')}`,
+      card: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 12px; padding: 17px; display: flex; flex-direction: column; gap: 4px`,
+      lb: `font-size: 13.5px; font-weight: 600; color: ${c.mute}`,
+      date: `font-size: 13px; color: ${c.mute}`,
+      editBtn: `min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid ${c.line}; background: ${s.edit ? c.acc2 : c.card}; color: ${c.accT}; font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px`,
+      big: `font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; color: ${c.ink}; white-space: nowrap`,
+      barBg: `flex: 1; height: 10px; border-radius: 99px; background: ${D ? '#232a26' : '#eef0ee'}; overflow: hidden`,
+      bar: `height: 100%; width: ${pct}%; background: ${c.acc}; border-radius: 99px`,
+      pct: `font-size: 14px; font-weight: 700; color: ${c.accT}`,
+      cheer: `margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: ${c.acc2}; color: ${c.accT}; font-weight: 700; font-size: 14.5px`,
+      secHead: `display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 14.5px; font-weight: 800; color: ${c.ink}; padding-bottom: 6px; border-bottom: 1px solid ${c.line}`,
+      secSub: `font-size: 12.5px; font-weight: 500; color: ${c.mute}`,
+      input: `flex: 1; min-width: 0; min-height: 44px; border-radius: 12px; border: 1px solid ${c.line}; background: ${D ? 'rgba(0,0,0,.18)' : '#fff'}; color: ${c.ink}; padding: 0 12px; font-size: 15px`,
+      addBtn: `min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: ${c.acc}; color: #fff; font-size: 15px; font-weight: 700`,
+      addWide: `width: 100%; min-height: 44px; margin-top: 8px; border-radius: 12px; border: 1.5px dashed ${c.line}; background: transparent; color: ${c.accT}; font-size: 14.5px; font-weight: 700`,
+      bellIc: `color: ${c.warn}`,
+      bellN: `margin-left: auto; min-width: 22px; height: 22px; border-radius: 99px; background: #d9483b; color: #fff; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px`
+    };
+    const seg = on => `min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.accT : c.ink}; font-size: 14px; font-weight: 700`;
+    const rowBase = (done, warn) => ({
+      row: `display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 0; border-bottom: 1px solid ${c.line}`,
+      box: `width: 30px; height: 30px; flex: none; border-radius: 50%; border: 2px solid ${done ? c.acc : (warn ? c.warn : (D ? '#4a544e' : '#c5ccc4'))}; background: ${done ? c.acc : 'transparent'}; color: #fff; display: grid; place-items: center; padding: 0; margin: 0 4px 0 0`,
+      tick: `opacity: ${done ? 1 : 0}`,
+      title: `font-size: 15px; font-weight: 600; color: ${done ? c.mute : c.ink}; text-decoration: ${done ? 'line-through' : 'none'}; line-height: 1.4`,
+      meta: `font-size: 12.5px; color: ${warn && !done ? c.warn : c.mute}; font-weight: ${warn && !done ? 700 : 400}; margin-top: 1px`
+    });
+    const stamp = () => '나 · ' + now();
+    const flip = (key, id) => () => this.setState({ [key]: s[key].map(x => x.id === id ? Object.assign({}, x, { done: x.done ? '' : stamp() }) : x) });
+    const fixedRows = fixedOn.map(x => Object.assign(rowBase(!!x.done, false), { t: x.t, aria: (x.done ? '체크 풀기: ' : '했어요: ') + x.t, check: flip('fixed', x.id),
+      sub: x.done ? '✓ ' + x.done : (x.days + (x.time !== '끄기' ? ' · ' + x.time + ' 알림' : '')) }));
+    const autoRows = autoOn.map(x => Object.assign(rowBase(!!x.done, x.warn), { t: x.t, aria: (x.done ? '체크 풀기: ' : '했어요: ') + x.t, check: flip('auto', x.id),
+      sub: x.done ? '✓ ' + x.done + (x.done.startsWith('자동') ? ' (사이트가 체크했어요)' : '') : x.sub, badge: x.done ? '' : x.badge,
+      badgeSt: `display: ${x.badge && !x.done ? 'inline-block' : 'none'}; font-size: 12px; font-weight: 800; border-radius: 99px; padding: 1px 8px; margin-left: 4px; vertical-align: 1px; color: ${x.warn ? c.warn : c.red}; background: ${x.warn ? c.warnBg : c.redBg}`,
+      goL: x.tab + ' ›', go: () => {}, goSt: `flex: none; min-height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.accT}; font-size: 13px; font-weight: 700; white-space: nowrap` }));
+    const todayRows = s.today.map(x => Object.assign(rowBase(!!x.done, false), { t: x.t, aria: (x.done ? '체크 풀기: ' : '했어요: ') + x.t, check: flip('today', x.id), sub: x.done ? '✓ ' + x.done : x.by,
+      del: () => this.setState({ today: s.today.filter(v => v.id !== x.id) }), delSt: `flex: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.mute}; display: grid; place-items: center; padding: 0` }));
+    const DAYS = ['매일', '평일', '월 수 금', '화 목', '주말'], TIMES = ['끄기', '08:30', '09:00', '10:00', '11:00', '14:00', '17:00'];
+    const upd = (id, f) => this.setState({ fixed: s.fixed.map(x => x.id === id ? Object.assign({}, x, f(x)) : x) });
+    const mv = (i, d) => () => { const a = s.fixed.slice(), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; this.setState({ fixed: a }); };
+    const editRows = s.fixed.map((x, i) => ({ t: x.t, days: x.days, time: x.time,
+      onInput: e => upd(x.id, () => ({ t: e.target.value })),
+      cycDays: () => upd(x.id, v => ({ days: DAYS[(DAYS.indexOf(v.days) + 1) % DAYS.length] })),
+      cycTime: () => upd(x.id, v => ({ time: TIMES[(TIMES.indexOf(v.time) + 1) % TIMES.length] })),
+      up: mv(i, -1), down: mv(i, 1), del: () => this.setState({ fixed: s.fixed.filter(v => v.id !== x.id) }),
+      wrap: `display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-bottom: 1px solid ${c.line}`,
+      inp: `flex: 1; min-width: 0; min-height: 44px; border-radius: 12px; border: 1px solid ${c.line}; background: ${D ? 'rgba(0,0,0,.18)' : '#fff'}; color: ${c.ink}; padding: 0 12px; font-size: 15px`,
+      sq: `width: 40px; height: 44px; flex: none; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.mute}; font-size: 12px; padding: 0`,
+      sqDel: `width: 40px; height: 44px; flex: none; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.red}; display: grid; place-items: center; padding: 0`,
+      chip: `min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1px solid ${c.line}; background: ${c.soft}; color: ${c.ink}; font-size: 13.5px; font-weight: 600` }));
+    const autoToggles = s.auto.map(x => ({ t: x.t, when: x.when === '바로' ? '생기면 바로' : x.when === '아침' ? '아침에' : x.when + '까지',
+      toggle: () => this.setState({ auto: s.auto.map(v => v.id === x.id ? Object.assign({}, v, { on: !v.on }) : v) }),
+      st: `display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: ${c.ink}; font-size: 14.5px; font-weight: 600`,
+      sw: `width: 40px; height: 24px; flex: none; border-radius: 99px; background: ${x.on ? c.acc : (D ? '#3a443e' : '#cfd5cd')}; position: relative; display: block`,
+      knob: `position: absolute; top: 3px; left: ${x.on ? '19px' : '3px'}; width: 18px; height: 18px; border-radius: 50%; background: #fff; display: block`,
+      whenSt: `font-size: 12.5px; color: ${c.mute}` }));
+    const N = [];
+    const fx = id => s.fixed.find(x => x.id === id), au = id => s.auto.find(x => x.id === id && x.on);
+    s.fixed.forEach(x => { if (!x.done && x.time !== '끄기' && x.time <= '12:40') N.push([x.time, x.t + ' 할 시간이 지났어요']); });
+    if (au('pm') && !au('pm').done) N.push(['12:40', '오후 주문 마감(13:10) 30분 전이에요. 아직 안 불러왔어요']);
+    if (au('stock') && !au('stock').done) N.push(['11:00', '재고 입력이 5개 품목 남았어요']);
+    if (au('claim') && !au('claim').done) N.push(['10:21', '취소 · 반품 1건이 새로 들어왔어요']);
+    if (au('soldout') && !au('soldout').done) N.push(['08:00', '품절 품목 2개를 확인해 주세요']);
+    N.push(['예정 18:00', '저녁 6시에 남은 할 일을 한 번 더 알려 드려요']);
+    const notis = N.sort((a, b) => a[0] < b[0] ? 1 : -1).map(([time, txt]) => ({ time, txt,
+      row: `display: flex; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid ${c.line}`,
+      timeSt: `flex: none; width: 74px; font-size: 12.5px; font-weight: 700; color: ${time.startsWith('예정') ? c.mute : c.warn}; font-variant-numeric: tabular-nums`,
+      txtSt: `font-size: 14px; color: ${c.ink}; line-height: 1.5` }));
+    return {
+      t, fixedRows, autoRows, todayRows, editRows, autoToggles, notis, notiN: Math.max(0, notis.length - 1),
+      doneN, allN: all, pct, allDone: all > 0 && doneN === all,
+      isEdit: s.edit, notEdit: !s.edit, editLabel: s.edit ? '다 고쳤어요' : '고치기', toggleEdit: () => this.setState({ edit: !s.edit }),
+      setMob: () => this.setState({ pc: false }), setPc: () => this.setState({ pc: true }), segMob: seg(!s.pc), segPc: seg(s.pc),
+      toggleDark: () => this.setState({ dark: !D }), segDark: seg(D), darkLabel: D ? '밝은 화면' : '다크 모드',
+      draft: s.draft, onDraft: e => this.setState({ draft: e.target.value }),
+      addToday: () => { const tx = s.draft.trim(); if (!tx) return; this.setState({ draft: '', today: s.today.concat([{ id: 't' + Date.now(), t: tx, by: '내가 적음 · ' + now(), done: '' }]) }); },
+      addFixed: () => this.setState({ fixed: s.fixed.concat([{ id: 'f' + Date.now(), t: '새 할 일', days: '매일', time: '끄기', done: '' }]) })
+    };
+  }
+}
+</script>
+</body>
+</html>

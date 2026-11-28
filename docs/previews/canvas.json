@@ -270,6 +270,16 @@
       "x": -22760,
       "y": 0,
       "page": "page-1"
+    },
+    "TodoHome.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "is_interactive": true,
+      "title": "홈 · 오늘 할 일 (매일 고정 · 체크 · 사이트 연동 알림)",
+      "w": 1000,
+      "x": -23840,
+      "y": 0,
+      "page": "page-1"
     }
   },
   "createdOnFiles": {
@@ -278,7 +288,7 @@
   },
   "designSystems": [],
   "launch": {
-    "file": "FarmMemo.dc.html",
+    "file": "TodoHome.dc.html",
     "view": "focused"
   },
   "notes": {},
@@ -309,6 +319,7 @@
     "CrmFlow.dc.html",
     "Polish.dc.html",
     "FarmMemo.dc.html",
+    "TodoHome.dc.html",
     "Artboard-8yx0.dc.html"
   ],
   "pages": [
