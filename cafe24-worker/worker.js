@@ -35,6 +35,9 @@ export default {
       if (url.pathname === '/hold' && req.method === 'POST') { needAdmin(who); return json(await holdSet(env, await req.json()), cors); }   // 날짜 지정 주문: 배송보류 + 희망배송일 (관리자만)
       if (url.pathname === '/hold/release' && req.method === 'POST') { needAdmin(who); return json(await holdRelease(env, (await req.json()).ids, '직접'), cors); }
       if (url.pathname === '/holds') return json(await holdList(env), cors);
+      if (url.pathname === '/oaddr' && req.method === 'POST') { needAdmin(who); return json(await oAddr(env, await req.json(), who), cors); }   // 주문 배송지 바꾸기 (관리자만 · 택배 나가기 전까지)
+      if (url.pathname === '/omemo' && req.method === 'POST') return json(await oMemoAdd(env, await req.json(), who), cors);   // 주문 메모 남기기 (카페24 관리자 메모)
+      if (url.pathname === '/omemo') return json(await oMemoList(env, url.searchParams.get('order_id')), cors);
       if (url.pathname === '/ostmove' && req.method === 'POST') { needAdmin(who); return json(await ostMove(env, await req.json()), cors); }   // 입금전 · 상품준비중 → 배송준비중 (관리자만)
       if (url.pathname === '/ostorders') return json(await ostOrders(env, url.searchParams.get('code')), cors);   // 그 상태(배송준비중)인 주문 전부 (화면에만 보여 주고 저장 안 해요)
       if (url.pathname === '/ostids') return json(await ostIds(env, url.searchParams.get('code')), cors);   // 상태별 주문 번호 · 결제 시각만 (이름 · 연락처 없음)
@@ -613,6 +616,35 @@ async function holdOrders(env, token, ids) {
   const d = await c24get(env, token, '/admin/orders', { order_id: ids.join(','), start_date: day(now - 89 * 864e5), end_date: day(now), date_type: 'order_date', embed: 'items,receivers', limit: 100 }, '주문(Order) 읽기');
   const M = {}; (d.orders || []).forEach(o => { if (o.canceled === 'T') return; M[o.order_id] = { items: (o.items || []).map(i => ({ c: i.order_item_code, s: i.order_status || '' })), rc: (o.receivers || []).map(r => r.shipping_code).filter(Boolean) }; }); return M;
 }
+// ---------- 주문 상세: 배송지 바꾸기 · 메모 (손님 이름 · 주소는 카페24에만 있고 여기 저장하지 않아요) ----------
+const oidOk = o => /^\d{8}-\d{7}$/.test(String(o || ''));
+const whoName = who => String((who && who.email) || '').split('@')[0] || '직원';
+async function c24post(env, token, path, body) { for (let i = 0; i < 4; i++) {
+  const r = await fetch(base(env) + path, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'X-Cafe24-Api-Version': API_VERSION }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 429 && i < 3) { await new Promise(res => setTimeout(res, 1200 * (i + 1))); continue; }
+  if (r.status === 401 || r.status === 403) throw fail(403, 'scope_order', '카페24 앱에 [주문 쓰기] 권한이 없어요. 개발자센터 → 앱 → 권한에서 주문(쓰기)을 추가하고, 사이트에서 [카페24 연결]을 다시 눌러 주세요 (' + ((d.error && d.error.message) || r.status) + ')');
+  return { ok: r.ok, d, st: r.status, msg: (d.error && d.error.message) || ('오류 ' + r.status) }; } }
+async function oMemoList(env, oid) { if (!oidOk(oid)) throw fail(400, 'oid', '주문번호를 확인해 주세요');
+  const token = await accessToken(env), d = await c24get(env, token, '/admin/orders/' + encodeURIComponent(oid) + '/memos', { shop_no: 1 }, '주문(Order) 읽기');
+  return { memos: (d.memos || []).map(m => ({ no: m.memo_no, at: m.created_date || m.write_date || '', by: m.author_id || '', t: m.content || '' })) }; }
+async function oMemoAdd(env, b, who) { const oid = b && b.order_id, t = String((b && b.text) || '').trim().slice(0, 1000);
+  if (!oidOk(oid)) throw fail(400, 'oid', '주문번호를 확인해 주세요'); if (!t) throw fail(400, 'empty', '메모를 적어 주세요');
+  const token = await accessToken(env), r = await c24post(env, token, '/admin/orders/' + encodeURIComponent(oid) + '/memos', { shop_no: 1, request: { content: '[' + whoName(who) + '] ' + t, use_customer_inquiry: 'F', topfix: 'F' } });
+  if (!r.ok) throw fail(r.st || 500, 'cafe24', '메모를 남기지 못했어요: ' + r.msg);
+  return Object.assign({ ok: true }, await oMemoList(env, oid)); }
+async function oAddr(env, b, who) { const oid = b && b.order_id, R = (b && b.receiver) || {}, cut = (v, n) => String(v || '').trim().slice(0, n);
+  if (!oidOk(oid)) throw fail(400, 'oid', '주문번호를 확인해 주세요');
+  const req = { name: cut(R.name, 30), cellphone: cut(R.cellphone, 20), zipcode: cut(R.zipcode, 10), address1: cut(R.address1, 200), address2: cut(R.address2, 200), shipping_message: cut(R.shipping_message, 200) };
+  if (!req.name || !req.address1) throw fail(400, 'addr', '받는 분과 주소를 적어 주세요'); if (req.cellphone && !/^[0-9-]{9,14}$/.test(req.cellphone)) throw fail(400, 'addr', '휴대전화 번호를 확인해 주세요');
+  const token = await accessToken(env), M = await holdOrders(env, token, [oid]), m = M[oid];
+  if (!m) throw fail(404, 'none', '카페24에서 주문을 못 찾았어요 (취소된 주문이거나 3개월이 지났어요)');
+  if (m.items.some(i => /^N[3-5]/.test(i.s))) throw fail(400, 'shipped', '이미 택배가 나간 주문이라 배송지를 바꿀 수 없어요');
+  if (!m.rc.length) throw fail(400, 'rc', '이 주문의 배송 정보를 찾지 못했어요');
+  for (const sc of m.rc.slice(0, 2)) { const r = await c24put(env, token, '/admin/orders/' + encodeURIComponent(oid) + '/receivers/' + encodeURIComponent(sc), { shop_no: 1, request: req }); if (!r.ok) throw fail(r.st || 500, 'cafe24', '배송지를 바꾸지 못했어요: ' + r.msg); }
+  const note = String((b && b.note) || '').slice(0, 600);
+  if (note) await c24post(env, token, '/admin/orders/' + encodeURIComponent(oid) + '/memos', { shop_no: 1, request: { content: '[' + whoName(who) + '] ' + note, use_customer_inquiry: 'F', topfix: 'F' } }).catch(() => null);
+  return { ok: true }; }
 async function c24put(env, token, path, body) { for (let i = 0; i < 4; i++) {
   const r = await fetch(base(env) + path, { method: 'PUT', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'X-Cafe24-Api-Version': API_VERSION }, body: JSON.stringify(body) });
   const d = await r.json().catch(() => ({}));

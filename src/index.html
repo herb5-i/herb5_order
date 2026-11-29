@@ -2055,6 +2055,27 @@ body *:hover::-webkit-scrollbar{display:block;width:6px;height:6px}
 body *:hover::-webkit-scrollbar-thumb{background:rgba(120,130,120,.45);border-radius:99px}
 body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{background:transparent}
 }
+.oe-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.oe-btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font:inherit;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.oe-btn svg{width:16px;height:16px}.oe-lock{font-size:12px;color:var(--mute);margin:0}
+.oe-f{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:12px;border:1.5px solid var(--acc);border-radius:12px;background:var(--acc2)}
+.oe-f label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--mute);min-width:0}.oe-f .w{grid-column:1/-1}
+.oe-f input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14.5px;min-width:0;width:100%;box-sizing:border-box}
+.oe-zip{display:flex;gap:6px}.oe-zip input{flex:1}.oe-zip .oe-btn{flex:none}
+.oe-act{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;align-items:center}.oe-act small{margin-right:auto;font-size:12px;color:var(--mute)}
+.oe-act .oe-btn{width:44px;padding:0;justify-content:center;font-size:16px}
+.oe-act .sv{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}.oe-act .sv svg{width:20px;height:20px}
+@media(max-width:560px){.oe-f{grid-template-columns:1fr}}
+.om{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.om-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.om-h b{font-size:14px}.om-h small{margin-left:auto;font-size:12px;color:var(--mute)}
+.om .msg{margin:2px 0}
+.om-it{font-size:14px;line-height:1.5;padding:6px 0;border-top:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.om-it small{display:block;font-size:12px;color:var(--mute)}
+.om-f{display:flex;gap:6px;margin-top:4px}.om-f textarea{flex:1;min-width:0;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;font:inherit;font-size:14px;resize:vertical;box-sizing:border-box}
+.om-f button{flex:none;width:44px;border-radius:10px;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;cursor:pointer}.om-f button:disabled{opacity:.5}.om-f svg{width:20px;height:20px}
+.cfx{position:fixed;inset:0;z-index:3000;background:rgba(20,25,20,.45);display:grid;place-items:center;padding:16px}
+.cfx-b{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;max-width:420px;width:100%;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.cfx-b h3{margin:0 0 10px;font-size:17px}.cfx-b .d{font-size:14px;line-height:1.7;background:var(--bg);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}.cfx-b .d s{color:var(--mute)}
+.cfx-n{font-size:12.5px;color:var(--mute);margin:10px 0 0;line-height:1.5}.cfx-b .a{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 /* ---------- 홈 오늘 할 일 ---------- */
 .td{margin-bottom:24px}
 .td .hm-wt{margin-bottom:6px}.td .td-day{display:inline;font-weight:400;font-size:12.5px;margin:0}
@@ -4325,6 +4346,7 @@ async function histSaveUpload(rows, fname, opt) {
     const allRows = []; Object.keys(byDate).forEach(d => byDate[d].forEach(x => allRows.push(Object.assign({ d }, x, dsH.has(x.o) ? { ns: 1 } : {}))));
     if (!old) { srcKeys = keysOf; lastUp = { day: upDay, slot }; }
     const mb = uplMerge(prevU[slot], slot, fid, fname, now, allRows); if (old) mb.files = mb.files.map(f => f.id === fid ? Object.assign({}, f, { old: 1 }) : f);
+    if (!old) { mb.ldAt = now; mb.ldBy = (typeof saleMe === 'function' ? saleMe() : ''); mb.ldVia = /카페24/.test(fname) ? '카페24에서 바로 불러오기' : '엑셀 올리기'; }   // 종 알림 '주문을 불러왔어요'에 써요
     await uplWrite(upDay, Object.assign({}, prevU, { [slot]: mb, updatedAt: now }));
     if (old) { try { stkRowCache.clear(); stkEvSig = ''; histCache.clear(); } catch (e) {} renderHist(); return { days: Object.keys(byDate).sort(), orders: new Set(allRows.map(x => x.o)).size, lines: allRows.length }; }
     lastFid = fid;
@@ -5248,14 +5270,30 @@ document.addEventListener('click', e => { if (!e.target.closest) return; let b;
     let o = null; if (k === 'N20') o = ((incD && incD.orders) || []).find(x => String(x.order_id) === id); else { const ks = Object.keys(hoL).sort((x, y) => (y.startsWith(k + '|') ? 1 : 0) - (x.startsWith(k + '|') ? 1 : 0)); ks.some(kk => (o = ((hoL[kk] || {}).orders || []).find(x => String(x.order_id) === id))); }
     if (o) { hoPop = { o, k }; hoPopRender(); } return; }
   if ((b = e.target.closest('[data-hocl]'))) { const x = hoClaims().find(y => y.id === b.dataset.hocl); if (x) { hoPop = { cl: x }; hoPopRender(); } return; }
-  if (e.target.id === 'hoModal' || e.target.closest('[data-hopx]')) { hoPop = null; const m = $('hoModal'); if (m) m.classList.add('hidden'); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && hoPop) { hoPop = null; const m = $('hoModal'); if (m) m.classList.add('hidden'); } });
+  if (e.target.id === 'hoModal' || e.target.closest('[data-hopx]')) { if ($('oecf')) return; hoPop = null; oeEdit = null; oeDraft = null; omDraft = ''; const m = $('hoModal'); if (m) m.classList.add('hidden'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('oecf')) { $('oecf').remove(); return; } if (e.key === 'Escape' && hoPop) { hoPop = null; oeEdit = null; oeDraft = null; omDraft = ''; const m = $('hoModal'); if (m) m.classList.add('hidden'); } });
 function hoPayHtml(oid) { const m = claimOrdMem.get(oid); if (!m) { setTimeout(() => claimOrdLoad(oid), 0); return '<p class="msg">결제 정보를 불러오는 중…</p>'; } if (m.busy) return '<p class="msg">결제 정보를 불러오는 중…</p>'; if (m.err) return `<p class="msg err">${esc(m.err)}</p>`;
   const o = m.o, won = v => v === null || v === undefined || v === '' ? '-' : Number(v).toLocaleString('ko-KR'), dt = v => v ? String(v).replace('T', ' ').slice(0, 19).replace(/\+.*$/, '') : '-';
   return `<b class="cord-h">결제 정보</b><div class="ho-pay">${[['상품구매금액', o.price], ['배송비', o.shipping_fee], ['할인', o.discount], ['총 실결제금액', o.payment]].map(([k, v]) => `<div><span>${k}</span><b>${won(v)}</b></div>`).join('')}</div>
     <div class="ho-pm"><span>주문자 <b>${esc(o.payer || '-')}</b></span><span>결제수단 <b>${esc((o.payment_method_name || []).join(', ') || '-')}</b></span><span>결제일 ${esc(dt(o.payment_date))}</span></div>`; }
+// ---------- 주문 상세: 배송지 바꾸기(관리자 · 택배 나가기 전) · 메모(카페24 관리자 메모) ----------
+let oeEdit = null, oeDraft = null, omDraft = '', omBusy = false; const omMem = new Map();
+const oeCan = (o, k) => { const st = String(((o.items || [])[0] || {}).order_status || k || ''); return /^N[0-2]/.test(st); };
+function omLoad(oid, force) { const m = omMem.get(oid); if (m && (m.busy || (!force && Date.now() - m.at < 60e3))) return; omMem.set(oid, { busy: 1, at: Date.now(), list: m && m.list });
+  c24Call('/omemo?order_id=' + encodeURIComponent(oid)).then(d => omMem.set(oid, { at: Date.now(), list: d.memos || [] }))
+    .catch(e => omMem.set(oid, { at: Date.now(), err: /404|찾지 못한 경로|Not Found/i.test(String(e.message || e)) ? '새 worker.js를 Cloudflare에 붙여 넣어 배포하면 메모를 쓸 수 있어요' : (e.message || '메모를 불러오지 못했어요') }))
+    .finally(() => { if (hoPop && hoPop.o && String(hoPop.o.order_id) === oid) hoPopRender(); }); }
+function omHtml(oid) { const m = omMem.get(oid); if (!m) setTimeout(() => omLoad(oid), 0);
+  const L = (m && m.list) || [], dt = v => { const d = new Date(v); return isNaN(d) ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  return `<div class="om"><div class="om-h"><b>메모 (비고)</b><small>카페24 관리자 메모에도 저장돼요</small></div>
+    ${!m || (m.busy && !m.list) ? '<p class="msg">메모를 불러오는 중…</p>' : m.err ? `<p class="msg err">${esc(m.err)}</p>` : !L.length ? '<p class="msg">아직 메모가 없어요</p>' : L.map(x => { const w = String(x.t || '').match(/^\[([^\]]{1,30})\]\s*/); return `<div class="om-it">${esc(w ? x.t.slice(w[0].length) : x.t)}<small>${esc([w ? w[1] : '카페24', dt(x.at)].filter(Boolean).join(' · '))}</small></div>`; }).join('')}
+    ${m && m.err ? '' : `<form class="om-f" id="om-f" autocomplete="off"><textarea id="om-t" maxlength="1000" rows="2" placeholder="이 주문에 메모 남기기 (예: 서비스로 허브 조금 더 넣음)" aria-label="주문 메모">${esc(omDraft)}</textarea><button type="submit" aria-label="메모 저장" title="메모 저장"${omBusy ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg></button></form>`}</div>`; }
+function oeFormHtml(r) { const v = oeDraft || { name: r.name || '', cellphone: r.cellphone || r.phone || '', zipcode: r.zipcode || '', address1: r.address1 || '', address2: r.address2 || '', shipping_message: r.shipping_message || '' }, f = (k, l, w) => `<label class="${w ? 'w' : ''}">${l}<input data-oe="${k}" value="${esc(v[k] || '')}" maxlength="${k.startsWith('address') || k === 'shipping_message' ? 200 : 30}"${k === 'cellphone' ? ' inputmode="tel"' : k === 'zipcode' ? ' inputmode="numeric"' : ''}></label>`;
+  return `<div class="oe-f" id="oe-f">${f('name', '받는 분')}${f('cellphone', '휴대전화')}<label class="w">우편번호<span class="oe-zip"><input data-oe="zipcode" value="${esc(v.zipcode || '')}" maxlength="10" inputmode="numeric" aria-label="우편번호"><button class="oe-btn" type="button" data-oezip="1">주소 찾기</button></span></label>${f('address1', '주소', 1)}${f('address2', '상세 주소', 1)}${f('shipping_message', '배송 메모', 1)}
+    <div class="oe-act"><small>저장하면 카페24 주문의 배송지가 바뀌어요</small><button class="oe-btn" type="button" data-oex="1" aria-label="취소" title="취소">✕</button><button class="sv" type="button" data-oesave="1" aria-label="저장" title="저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg></button></div></div>`; }
+function oeKeep() { const t = $('om-t'); if (t) omDraft = t.value; const f = $('oe-f'); if (f) { oeDraft = {}; f.querySelectorAll('[data-oe]').forEach(i => { oeDraft[i.dataset.oe] = i.value; }); } }
 function hoPopRender() {
-  if (!hoPop) return; let m = $('hoModal'); if (!m) { m = document.createElement('div'); m.className = 'modal hidden'; m.id = 'hoModal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '주문 상세'); document.body.appendChild(m); }
+  if (!hoPop) return; try { oeKeep(); } catch (e) {} let m = $('hoModal'); if (!m) { m = document.createElement('div'); m.className = 'modal hidden'; m.id = 'hoModal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '주문 상세'); document.body.appendChild(m); }
   let h = '';
   if (hoPop.cl) { const x = hoPop.cl, pos = (() => { try { return claimPosLine(x); } catch (e) { return ''; } })(), who = (() => { try { return claimWho(x); } catch (e) { return ''; } })();
     h = `<div class="ho-ph"><span class="ho-ct ${({ '취소': 'c', '반품': 'r', '교환': 'e' })[x.ctype] || 'c'}">${esc(x.ctype || '클레임')}</span><b>${esc(x.item || '')}</b><span class="sp"></span>${x.oid ? `<small>주문 ${esc(x.oid)}</small>` : ''}<button class="ibtn" type="button" data-hopx="1" aria-label="닫기">✕</button></div>
@@ -5268,8 +5306,32 @@ function hoPopRender() {
       <div class="ho-box">${it.map(x => `<div class="pi"><span class="nm"><b>${esc(x.product_name)}</b>${x.option_value ? `<small>- 옵션 : ${esc(incOpt(x.option_value))}</small>` : ''}</span><span class="q">/ ${Number(x.quantity) || 0}개</span></div>`).join('')}</div>
       <div class="ho-box rc"><span><b>수령자</b> ${esc(r.name || '-')}</span><span><b>일반전화</b> ${esc(r.phone || r.virtual_phone_no || '-')}</span><span><b>휴대전화</b> ${esc(r.cellphone || r.virtual_phone_no || r.phone || '-')}</span><span>${esc(hoAddr(r) || '-')}</span>${r.shipping_message ? `<span class="memo"><b>배송 메모</b> ${esc(r.shipping_message)}</span>` : ''}</div>
       ${sh ? `<div class="ho-tk"><span>${esc(i0.shipping_company_name || '택배사')}</span><b>${esc(i0.tracking_no || '송장 전')}</b></div><small class="ho-tkd">${[i0.shipped_date ? '배송일 ' + hoDt(i0.shipped_date) : '', i0.tracking_no_updated_date ? '송장 입력 ' + hoDt(i0.tracking_no_updated_date) : '', i0.shipping_code ? '배송번호 ' + i0.shipping_code : ''].filter(Boolean).map(esc).join(' · ')}</small>` : ''}
+      ${ostOn() ? (String(oeEdit) === String(o.order_id) ? oeFormHtml(r) : document.body.classList.contains('is-admin') ? (oeCan(o, hoPop.k) ? `<div class="oe-row"><button class="oe-btn" type="button" data-oeopen="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>배송지 바꾸기</button><span class="oe-lock">택배 나가기 전(배송준비중까지)만 바꿀 수 있어요</span></div>` : '<p class="oe-lock">택배가 나간 주문이라 배송지를 바꿀 수 없어요</p>') : '') + omHtml(String(o.order_id)) : ''}
       ${hoPayHtml(String(o.order_id))}<p class="ho-note">🔒 이름 · 전화 · 주소는 화면에만 보이고 저장하지 않아요</p>`; }
-  m.innerHTML = `<div class="mbox ho-pop">${h}</div>`; m.classList.remove('hidden'); }
+  const sc = m.querySelector('.ho-pop') ? m.querySelector('.ho-pop').scrollTop : 0, fo = document.activeElement && document.activeElement.id;
+  m.innerHTML = `<div class="mbox ho-pop">${h}</div>`; m.classList.remove('hidden'); const np = m.querySelector('.ho-pop'); if (np) np.scrollTop = sc; if (fo === 'om-t' && $('om-t')) { const t = $('om-t'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
+const oeAddrTxt = r => [r.zipcode ? '[' + r.zipcode + ']' : '', r.address1, r.address2].filter(Boolean).join(' ');
+document.addEventListener('click', async e => { if (!e.target.closest || !hoPop || !hoPop.o) return; const o = hoPop.o, oid = String(o.order_id), r = o.receiver || {};
+  if (e.target.closest('[data-oeopen]')) { if (!document.body.classList.contains('is-admin')) return; oeEdit = oid; oeDraft = null; hoPopRender(); const i = document.querySelector('#oe-f [data-oe="address1"]'); if (i) i.focus(); return; }
+  if (e.target.closest('[data-oex]')) { oeEdit = null; oeDraft = null; hoPopRender(); return; }
+  if (e.target.closest('[data-oezip]')) { oeKeep(); const go = () => new window.daum.Postcode({ oncomplete: d => { oeDraft = Object.assign(oeDraft || {}, { zipcode: d.zonecode || '', address1: d.roadAddress || d.address || '' }); hoPopRender(); const a2 = document.querySelector('#oe-f [data-oe="address2"]'); if (a2) a2.focus(); } }).open();
+    if (window.daum && window.daum.Postcode) return go(); const sc = document.createElement('script'); sc.src = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'; sc.onload = go; sc.onerror = () => alert('주소 찾기를 열지 못했어요. 주소를 직접 적어 주세요'); document.head.appendChild(sc); return; }
+  if (e.target.closest('[data-oesave]')) { oeKeep(); const v = oeDraft || {}; if (!String(v.name || '').trim() || !String(v.address1 || '').trim()) { alert('받는 분과 주소를 적어 주세요'); return; }
+    if (['name', 'cellphone', 'zipcode', 'address1', 'address2', 'shipping_message'].every(k => String(v[k] || '').trim() === String((k === 'cellphone' ? (r.cellphone || r.phone) : r[k]) || '').trim())) { alert('바뀐 게 없어요'); return; }
+    const d = document.createElement('div'); d.className = 'cfx'; d.id = 'oecf'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = `<div class="cfx-b"><h3>카페24 주문의 배송지를 바꿀까요?</h3><div class="d">주문 ${esc(oid)}<br><s>${esc(r.name || '')} · ${esc(oeAddrTxt(r))}</s><br><b>→ ${esc(v.name)} · ${esc(oeAddrTxt(v))}</b>${v.cellphone !== (r.cellphone || r.phone || '') ? `<br><b>→ 휴대전화 ${esc(v.cellphone)}</b>` : ''}</div><p class="cfx-n">바꾼 뒤에는 송장 · 택배에도 새 주소로 나가요. 바꾼 기록이 메모에 저절로 남아요.</p><p class="msg err" id="oecf-m"></p><div class="a"><button class="btn" type="button" data-oecfx="1">취소</button><button class="btn pri" type="button" data-oecfok="1">바꾸기</button></div></div>`;
+    document.body.appendChild(d); d.querySelector('[data-oecfok]').focus(); return; }
+  if (e.target.closest('[data-oecfx]') || e.target.id === 'oecf') { $('oecf').remove(); return; }
+  if (e.target.closest('[data-oecfok]')) { const b = e.target.closest('[data-oecfok]'), v = oeDraft || {}; b.disabled = true; b.textContent = '바꾸는 중…';
+    try { await c24Call('/oaddr', { method: 'POST', body: JSON.stringify({ order_id: oid, receiver: v, note: '배송지 바꿈: ' + (r.name || '') + ' ' + oeAddrTxt(r) + ' → ' + v.name + ' ' + oeAddrTxt(v) }) });
+      o.receiver = Object.assign({}, r, v); oeEdit = null; oeDraft = null; $('oecf').remove(); omLoad(oid, true); hoPopRender(); }
+    catch (er) { b.disabled = false; b.textContent = '바꾸기'; const m = $('oecf-m'); if (m) m.textContent = /404|찾지 못한 경로|Not Found/i.test(String(er.message || er)) && !/주문/.test(String(er.message)) ? '새 worker.js를 Cloudflare에 붙여 넣어 배포해야 바꿀 수 있어요' : String(er.message || er); }
+    return; } });
+document.addEventListener('submit', async e => { if (e.target.id !== 'om-f' || !hoPop || !hoPop.o) return; e.preventDefault(); const oid = String(hoPop.o.order_id), t = $('om-t'), v = t.value.trim(); if (!v) { t.focus(); return; }
+  omBusy = true; omDraft = v; hoPopRender();
+  try { const d = await c24Call('/omemo', { method: 'POST', body: JSON.stringify({ order_id: oid, text: v }) }); omDraft = ''; const tt = $('om-t'); if (tt) tt.value = ''; omMem.set(oid, { at: Date.now(), list: d.memos || [] }); }
+  catch (er) { alert('메모를 남기지 못했어요: ' + (er.message || er)); }
+  finally { omBusy = false; hoPopRender(); } });
 // 주문 처리 현황 위젯 아래: 들어온 주문 (칸 안에서만 스크롤)
 let incHmTop = {};
 let incHmV = 'o';   // 휴대폰에서 보는 칸 (o: 주문, i: 품목). PC는 두 칸을 나란히 보여요
@@ -9887,6 +9949,8 @@ function ntItems() {
       if (min <= 60 && min > 0) L.push({ k: 'pm', n: 1, cls: 'warn', t: '오후 주문 마감 ' + cut + ' · ' + min + '분 남았어요', d: '마감 뒤에 오후 주문을 불러와 정리해 주세요', go: 'run' });
       else if (min <= 0 && min > -240) L.push({ k: 'pm', n: 1, cls: 'warn', t: '오후 주문 받을 시간이에요 (마감 ' + cut + ')', d: '아직 오후 주문을 안 불러왔어요', go: 'run' }); } } catch (e) {}
   try { const miss = (ktList || []).filter(o => o.st === 'saved' && o.day < today); if (miss.length) L.push({ k: 'kt', n: miss.length, cls: 'bad', t: '안 보낸 카톡 주문 ' + miss.length + '건', d: '배송일이 지났어요 · 정리 → 주문 정리 ③에서 확인', go: 'run' }); } catch (e) {}
+  try { const U = upl[today] || {}, S = ldSeen(); ['am', 'pm'].forEach(sl => { const u = U[sl]; if (!u || !u.ldAt || S.includes(today + '|' + sl + '|' + u.ldAt)) return; let n = 0; try { n = uplOrders(today, sl); } catch (e) {}
+    L.unshift({ k: 'load', n: 1, cls: '', t: (sl === 'am' ? '오전' : '오후') + ' 주문을 불러왔어요' + (n ? ' · ' + n + '건' : ''), d: [hhmm(u.ldAt), u.ldBy, u.ldVia].filter(Boolean).join(' · ') + ' · 눌러서 정리 화면 보기', go: 'run', key: today + '|' + sl + '|' + u.ldAt }); }); } catch (e) {}
   try { tdNt().forEach(x => L.push(x)); } catch (e) {}
   try { if (document.body.classList.contains('is-admin') && hmfbL) { const N = fbmNew(); if (N.length) L.push({ k: 'fb', n: N.length, cls: '', t: '새 개선 메모 ' + N.length + '건', d: N.slice(0, 5).map(n => '#' + n).join(' · ') + ' · 눌러서 확인해요', go: 'home' }); } } catch (e) {}
   return L;
@@ -9910,11 +9974,15 @@ document.addEventListener('click', async e => {
   const g = e.target.closest('[data-ntgo]'); if (g) { const x = ntLast[+g.dataset.ntgo]; if (!x) return; ntShow(false);
     if (x.k === 'nsw') { const t = document.querySelector('.tab[data-t="home"]'); if (t) t.click(); setTimeout(() => $('hmnsw').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); return; }
     if (x.k === 'fbnote') { const t = document.querySelector('.tab[data-t="home"]'); if (t) t.click(); setTimeout(() => { const N = fbnNew(); if (N.length) { const x = (hmfbL || []).find(m => m.no === N[0]); if (x) hmfbF = hmfbStat(x); } hmfbRender(); $('hmfb').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(fbnMarkSeen, 4000); }, 80); return; }
+    if (x.k === 'load') ldMark([x.key]);
     if (x.k === 'todo') { const t = document.querySelector('.tab[data-t="home"]'); if (t && !t.classList.contains('on')) t.click(); setTimeout(() => { tdOpen(x.tab || 'f'); const c = $('todo'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
     if (x.go === 'home') { const t = document.querySelector('.tab[data-t="home"]'); if (t && !t.classList.contains('on')) t.click(); setTimeout(() => { if (x.k === 'fb') { hmfbF = 'memo'; hmfbRender(); } const h = $('hmfb'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => { fbmMarkSeen(); }, 1500); }, 80); return; }
     const t = document.querySelector('.tab[data-t="' + x.go + '"]'); if (t) t.click(); if (x.go === 'run') subSet('run', 'order', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 });
-function ntShow(on) { ntOpen = on; $('ntdrawer').classList.toggle('on', on); $('ntdrawer').setAttribute('aria-hidden', String(!on)); $('ntback').classList.toggle('hidden', !on); $('hm-notib').setAttribute('aria-expanded', String(on)); ntRender(); if (on) setTimeout(() => $('ntd-x').focus(), 50); }
+// 주문 불러오기 알림: 이 기기에서 알림 창을 닫거나 누르면 봤어요로 쳐요
+const LD_KEY = 'h5_ldseen', ldSeen = () => { try { return JSON.parse(localStorage.getItem(LD_KEY) || '[]'); } catch (e) { return []; } };
+function ldMark(keys) { if (!keys.length) return; try { localStorage.setItem(LD_KEY, JSON.stringify(ldSeen().concat(keys).slice(-40))); } catch (e) {} }
+function ntShow(on) { if (!on && ntOpen) ldMark((ntLast || []).filter(x => x.k === 'load').map(x => x.key)); ntOpen = on; $('ntdrawer').classList.toggle('on', on); $('ntdrawer').setAttribute('aria-hidden', String(!on)); $('ntback').classList.toggle('hidden', !on); $('hm-notib').setAttribute('aria-expanded', String(on)); ntRender(); if (on) setTimeout(() => $('ntd-x').focus(), 50); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ntOpen) ntShow(false); });
 setInterval(() => { try { ntRender(); } catch (e) {} }, 60000);
 setTimeout(() => { try { ntRender(); } catch (e) {} }, 3000);
