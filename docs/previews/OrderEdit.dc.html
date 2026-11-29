@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>주문 상세 배송지 메모 미리보기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font-family:inherit;cursor:pointer}</style>
+</helmet>
+<div style="{{ t.root }}">
+<div style="max-width: 1340px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #fff; background: #b86b00; border-radius: 99px; padding: 4px 12px">미리보기 · 진짜 허브아이 화면에 넣고 찍은 사진 · 가짜 손님</span>
+<h1 style="{{ t.h1 }}">주문 상세 · 배송지 바꾸기 · 메모 / 종 알림 · 주문 불러오기</h1>
+</div>
+<div style="{{ t.note }}">
+<b style="{{ t.noteHead }}">이렇게 바뀌어요</b><br>
+① <b>주문 처리 현황</b>에서 주문을 누르면 나오는 상세 창에 <b>[배송지 바꾸기]</b> 단추와 <b>메모 (비고)</b> 칸이 생겨요.<br>
+② [배송지 바꾸기]를 누르면 받는 분 · 휴대전화 · 우편번호([주소 찾기]) · 주소 · 상세 주소 · 배송 메모를 고칠 수 있어요. <b>배송준비중까지만</b>(택배 나가기 전) 바꿀 수 있고, <b>관리자만</b> 할 수 있어요.<br>
+③ 저장 아이콘을 누르면 <b>확인 창</b>이 떠요 (예전 주소 → 새 주소). [바꾸기]를 누르면 카페24 주문의 배송지가 바뀌고, 바꾼 기록이 메모에 저절로 남아요.<br>
+· <b>메모</b>: 누구나 이 주문에 메모를 남길 수 있어요. 누가 · 언제 썼는지 보이고, <b>카페24 관리자 메모</b>에도 같이 저장돼서 카페24 화면에서도 보여요.<br>
+④ 원본 엑셀 올리기나 카페24에서 바로 불러오기로 <b>주문을 불러오면</b> 모든 직원의 <b>종 알림</b>에 "오후 주문을 불러왔어요 · 23건"(시간 · 누가 · 어떻게)이 떠요. 누르면 정리 화면으로 가요.<br>
+<span style="{{ t.small }}">손님 이름 · 전화 · 주소는 예시예요. 실제처럼 이름 · 주소는 화면에만 보이고 사이트에 저장하지 않아요.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ go_a }}" style="{{ s_a }}">① 주문 상세</button>
+<button type="button" onClick="{{ go_b }}" style="{{ s_b }}">② 배송지 바꾸기</button>
+<button type="button" onClick="{{ go_c }}" style="{{ s_c }}">③ 확인 창 · 다크</button>
+<button type="button" onClick="{{ go_d }}" style="{{ s_d }}">④ 종 알림</button>
+</div>
+<sc-if value="{{ v_a }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
+<figcaption style="{{ t.cap }}">PC · 주문 상세 창 (배송지 바꾸기 단추 · 메모)</figcaption>
+<img src="/_blob/e8f37cf53f2afd7798eacb9370724cc4" alt="PC 화면: 주문 상세 창 (배송지 바꾸기 단추 · 메모)" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
+<figcaption style="{{ t.cap }}">휴대폰 · 주문 상세 창 (배송지 바꾸기 단추 · 메모)</figcaption>
+<img src="/_blob/feaa9cd263c7920b7a2003680da1943d" alt="휴대폰 화면: 주문 상세 창 (배송지 바꾸기 단추 · 메모)" style="{{ t.imgM }}">
+</figure>
+</div>
+</sc-if>
+<sc-if value="{{ v_b }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
+<figcaption style="{{ t.cap }}">PC · [배송지 바꾸기]를 눌렀을 때</figcaption>
+<img src="/_blob/cb94d5649a47355cdaf8386b95908048" alt="PC 화면: [배송지 바꾸기]를 눌렀을 때" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
+<figcaption style="{{ t.cap }}">휴대폰 · [배송지 바꾸기]를 눌렀을 때</figcaption>
+<img src="/_blob/dba50b193f80294eb17f20e00a823918" alt="휴대폰 화면: [배송지 바꾸기]를 눌렀을 때" style="{{ t.imgM }}">
+</figure>
+</div>
+</sc-if>
+<sc-if value="{{ v_c }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
+<figcaption style="{{ t.cap }}">PC · 저장 전 확인 창 (PC) · 다크 모드 (휴대폰)</figcaption>
+<img src="/_blob/68929c01dcb630c1305a093c63d389eb" alt="PC 화면: 저장 전 확인 창 (PC) · 다크 모드 (휴대폰)" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
+<figcaption style="{{ t.cap }}">휴대폰 · 저장 전 확인 창 (PC) · 다크 모드 (휴대폰)</figcaption>
+<img src="/_blob/bd5162c37cd3dae250731f15df94081d" alt="휴대폰 화면: 저장 전 확인 창 (PC) · 다크 모드 (휴대폰)" style="{{ t.imgM }}">
+</figure>
+</div>
+</sc-if>
+<sc-if value="{{ v_d }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 1 1 640px; max-width: 900px">
+<figcaption style="{{ t.cap }}">PC · 종 알림 · 주문을 불러왔어요</figcaption>
+<img src="/_blob/c99c2d414f3806912f338ec9481e7a8b" alt="PC 화면: 종 알림 · 주문을 불러왔어요" style="{{ t.img }}">
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; flex: 0 1 390px">
+<figcaption style="{{ t.cap }}">휴대폰 · 종 알림 · 주문을 불러왔어요</figcaption>
+<img src="/_blob/8da347d06ac3bcb4d67cc82b3b3d3f53" alt="휴대폰 화면: 종 알림 · 주문을 불러왔어요" style="{{ t.imgM }}">
+</figure>
+</div>
+</sc-if>
+
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { v: 'a' }; }
+  renderVals() {
+    const s = this.state, D = false;
+    const c = D ? { page: '#0f1311', card: '#1a1f1c', line: '#2a322d', ink: '#e4e9e5', mute: '#98a29b', acc: '#6cc28f', acc2: 'rgba(147,207,140,.14)' } : { page: '#eef0ec', card: '#fff', line: '#e8eaed', ink: '#1d2329', mute: '#6b7480', acc: '#2f7d55', acc2: '#e8f1e1' };
+    const seg = on => `min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.acc : c.ink}; font-size: 14px; font-weight: 700`;
+    const o = { t: { root: `min-height: 1700px; box-sizing: border-box; padding: 28px 16px; font-family: 'Noto Sans KR', system-ui, sans-serif; color: ${c.ink}; background: ${c.page}`,
+        h1: `margin: 0; font-size: 20px; font-weight: 800; flex: 1; min-width: 220px; color: ${c.ink}`,
+        note: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 18px; padding: 16px 18px; font-size: 15px; line-height: 1.85; color: ${c.ink}`,
+        noteHead: `font-size: 16px; color: ${c.acc}`, small: `font-size: 13.5px; color: ${c.mute}`,
+        cap: `font-size: 14.5px; font-weight: 800; color: ${c.mute}`,
+        img: `width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid ${c.line}`,
+        imgM: `width: 390px; max-width: 100%; height: auto; display: block; border-radius: 28px; border: 6px solid ${D ? '#2a312c' : '#d9ddd6'}` } };
+    ['a', 'b', 'c', 'd'].forEach(k => { o['v_' + k] = s.v === k; o['go_' + k] = () => this.setState({ v: k }); o['s_' + k] = seg(s.v === k); });
+    return o;
+  }
+}
+</script>
+</body>
+</html>

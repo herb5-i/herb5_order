@@ -340,6 +340,16 @@
       "x": -32720,
       "y": 0,
       "page": "page-1"
+    },
+    "OrderEdit.dc.html": {
+      "expand": "fill",
+      "h": 1800,
+      "is_interactive": true,
+      "title": "주문 상세 · 배송지 바꾸기 · 메모 / 종 알림 · 주문 불러오기",
+      "w": 1400,
+      "x": -34200,
+      "y": 0,
+      "page": "page-1"
     }
   },
   "createdOnFiles": {
@@ -348,7 +358,7 @@
   },
   "designSystems": [],
   "launch": {
-    "file": "TodoInline.dc.html",
+    "file": "OrderEdit.dc.html",
     "view": "focused"
   },
   "notes": {},
@@ -386,6 +396,7 @@
     "TodoBox.dc.html",
     "ScrollHide.dc.html",
     "TodoInline.dc.html",
+    "OrderEdit.dc.html",
     "Artboard-8yx0.dc.html"
   ],
   "pages": [
