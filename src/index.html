@@ -617,6 +617,7 @@ html.dark .navs .tab:hover{background:rgba(255,255,255,.06);color:var(--ink)}
 .ibtn.on,.ibtn-acc.on,.ibtn.done{background:linear-gradient(180deg,#72b07a,#3c7550);color:#fff;border-color:transparent}
 .ibtn-bad{color:#c4506d}.ibtn-bad:hover{color:#c4506d;border-color:rgba(196,80,109,.4)}
 .ibtn.danger{background:#c4506d!important;color:#fff!important;border-color:transparent!important;animation:ibShake .35s ease}
+html body button[data-sure].danger,html body button.btn[data-sure].danger{background:#c4506d!important;color:#fff!important;border-color:#c4506d!important;animation:ibShake .35s ease}   /* 한 번 더 누르기: 글자는 그대로 두고 빨갛게 + 아래 알림 (사용자 요청 2026-12-01) */
 @keyframes ibShake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
 .ibtn.hidden{display:none}
 #hsales .pgrp summary{grid-template-columns:96px 1fr 130px 84px}#hsales .pq{text-align:right}#hsales .pq small{display:block}
@@ -6357,7 +6358,7 @@ document.addEventListener('click', e => {
   if (t.closest('#hm-done')) { hmSetEdit(false); return; }
   if (t.closest('#hm-add')) { hmAddApp = null; hmAddRender(); $('hmAdd').classList.remove('hidden'); document.querySelector('.hmabox').scrollTop = 0; return; }
   const rs = t.closest('#hm-reset');
-  if (rs) { if (!rs.dataset.sure) { rs.dataset.sure = 1; rs.textContent = '한 번 더 누르면 처음 모양으로'; rs.classList.add('danger'); setTimeout(() => { if (rs.isConnected) { delete rs.dataset.sure; rs.textContent = '기본으로'; rs.classList.remove('danger'); } }, 3500); return; }
+  if (rs) { if (!confirmTap(rs, 'reset', '한 번 더 누르면 처음 모양으로 돌아가요')) return;
     const memos = hmL.items.filter(x => x.t === 'w' && x.w === 'memo' && x.text); hmL = hmDefault(); hmL.items.push(...memos); hmRefresh(); return; }
   if (t.closest('#hma-close') || t.id === 'hmAdd') { $('hmAdd').classList.add('hidden'); return; }
   const aw = t.closest('[data-hmaddw]');
@@ -6474,7 +6475,7 @@ function renderRedate() {
 }
 async function histRedate(btn) {
   const L = histMisfiled(); if (!L.length) return;
-  if (!btn.dataset.sure) { btn.dataset.sure = 1; btn.textContent = '한 번 더 누르면 옮겨요'; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.sure; btn.textContent = '주문일로 다시 나누기'; } }, 4000); return; }
+  if (!confirmTap(btn, 'split', '한 번 더 누르면 주문일로 다시 나눠요')) return;
   btn.disabled = true; btn.textContent = '옮기는 중…'; const now = new Date().toISOString(), touched = new Set();
   const D = {}; const get = d => D[d] || (D[d] = JSON.parse(JSON.stringify(hist[d] || { rows: [], files: [], batches: {} })));
   for (const [from, to, x] of L) {
@@ -6924,7 +6925,7 @@ document.addEventListener('change', e => { const c = e.target.closest('[data-ufi
 document.addEventListener('click', async e => {
   const del = e.target.closest('#ufdel');
   if (del && ufPick.size) {
-    if (!del.dataset.sure) { del.dataset.sure = 1; del.classList.add('sure'); del.querySelector('span').textContent = '한 번 더 누르면 지워요 (집계 · 재고 · 기록에서 빠져요)'; clearTimeout(del._t); del._t = setTimeout(() => { if (del.isConnected) renderUFiles(); }, 4000); return; }
+    if (!confirmTap(del, 'del', '한 번 더 누르면 지워요 (집계 · 재고 · 기록에서 빠져요)')) return;
     clearTimeout(del._t);
     const picks = [...ufPick].map(k => { const i = k.indexOf('|'); return { slot: k.slice(0, i), id: k.slice(i + 1) }; }), day = sumSel;
     del.disabled = true;
@@ -6938,7 +6939,7 @@ document.addEventListener('click', async e => {
   const u = e.target.closest('#undoup');
   if (u && u.dataset.ufile) {
     const lbl = u.querySelector('span');
-    if (!u.dataset.sure) { u.dataset.sure = 1; u.classList.add('sure'); lbl.textContent = '한 번 더 누르면 되돌려요'; clearTimeout(u._t); u._t = setTimeout(() => { delete u.dataset.sure; u.classList.remove('sure'); lbl.textContent = '방금 올린 것 되돌리기'; }, 4000); return; }
+    if (!confirmTap(u, 'undo', '한 번 더 누르면 방금 올린 것을 되돌려요')) return;
     clearTimeout(u._t);
     const [day, slot, id] = u.dataset.ufile.split('|');
     try {
@@ -7542,7 +7543,7 @@ async function stkRename(from, to) {
   return kw.size;
 }
 document.addEventListener('click', async e => { const b = e.target.closest && e.target.closest('#stk-rn-go'); if (!b) return; const m = $('stk-rn-msg'), from = $('stk-n').value, to = $('stk-rn').value;
-  if (!b.dataset.sure) { if (!stkK(to)) { m.className = 'msg err'; m.textContent = '새 이름을 적어 주세요'; return; } b.dataset.sure = 1; b.textContent = '한 번 더 누르면 바꿔요'; b.classList.add('danger'); m.className = 'msg'; m.textContent = stkK(from) + ' → ' + stkK(to); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = '이름 바꾸기'; b.classList.remove('danger'); } }, 4000); return; }
+  if (!b.dataset.sure) { if (!stkK(to)) { m.className = 'msg err'; m.textContent = '새 이름을 적어 주세요'; return; } m.className = 'msg'; m.textContent = stkK(from) + ' → ' + stkK(to); if (!confirmTap(b, 'ren', '한 번 더 누르면 이름을 바꿔요')) return; }
   delete b.dataset.sure; b.textContent = '이름 바꾸기'; b.classList.remove('danger'); b.disabled = true;
   try { const n = await stkRename(from, to); $('stk-n').value = stkK(to); $('stk-rn').value = ''; $('stkd-t').textContent = stkK(to) + ' 재고'; m.className = 'msg ok'; m.textContent = '이름을 바꿨어요' + (n ? ' · 주문 문구 ' + n + '개를 새 이름에 고정했어요' : ''); try { stkCurLine(); renderStock(); } catch (er) {} }
   catch (er) { m.className = 'msg err'; m.textContent = er.message || String(er); } b.disabled = false; });
@@ -8208,8 +8209,8 @@ document.addEventListener('click', async e => {
   if (send) {
     const d = JSON.parse(JSON.stringify(retDoc())), it = d.items || []; if (!it.length) return;
     const ded = $('ret-deduct').checked;
-    if (!send.dataset.sure) { send.dataset.sure = 1; send.textContent = it.length + '품목 처리 완료 · 한 번 더 누르기' + (ded ? ' (재고에 반영)' : ''); clearTimeout(send._t); send._t = setTimeout(() => { delete send.dataset.sure; send.textContent = '처리 완료'; }, 4000); return; }
-    clearTimeout(send._t); delete send.dataset.sure; send.disabled = true;
+    if (!confirmTap(send, 'done', it.length + '품목 처리 완료 · 한 번 더 누르면 끝나요' + (ded ? ' (재고에 반영)' : ''))) return;
+    send.disabled = true;
     const now = new Date().toISOString(), day = isoDate(new Date()), msg = $('ret-msg'); let skip = [];
     try {
       if (ded) for (const r of it) {
@@ -8230,7 +8231,7 @@ document.addEventListener('click', async e => {
   }
   const ch = t.closest('[data-retcopyh]'); if (ch) { const h = (retDoc().sent || []).find(x => x.id === ch.dataset.retcopyh); if (h) retCopy(retText(h.items, h.day)); return; }
   const dh = t.closest('[data-retdelh]');
-  if (dh) { if (!dh.dataset.sure) { dh.dataset.sure = 1; dh.textContent = '한 번 더 누르면 지워요'; setTimeout(() => { if (dh.isConnected) { delete dh.dataset.sure; dh.textContent = '기록 지우기'; } }, 3500); return; }
+  if (dh) { if (!confirmTap(dh, 'delh', '한 번 더 누르면 이 기록을 지워요')) return;
     const d = JSON.parse(JSON.stringify(retDoc())); d.sent = (d.sent || []).filter(x => x.id !== dh.dataset.retdelh); try { await retSave(d); renderRet(); } catch (er) {} return; }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('.ret-add')) { e.preventDefault(); $('ret-addbtn').click(); } });
@@ -8281,8 +8282,8 @@ document.addEventListener('click', async e => {
   const del = t.closest('[data-wstdel]'); if (del) { const d = JSON.parse(JSON.stringify(wstDoc())); d.items = (d.items || []).filter(r => r.id !== del.dataset.wstdel); try { await wstSave(d); renderWst(); } catch (er) {} return; }
   const send = t.closest('#wst-send');
   if (send) { const d = JSON.parse(JSON.stringify(wstDoc())), it = d.items || []; if (!it.length) return; const ded = $('wst-deduct').checked;
-    if (!send.dataset.sure) { send.dataset.sure = 1; send.textContent = it.length + '품목 폐기 완료 · 한 번 더 누르기'; clearTimeout(send._t); send._t = setTimeout(() => { delete send.dataset.sure; send.textContent = '폐기 완료'; }, 4000); return; }
-    clearTimeout(send._t); delete send.dataset.sure; send.disabled = true;
+    if (!confirmTap(send, 'waste', it.length + '품목 폐기 완료 · 한 번 더 누르면 끝나요')) return;
+    send.disabled = true;
     const now = new Date().toISOString(), day = isoDate(new Date()), msg = $('wst-msg'), skip = [];
     try {
       if (ded) for (const r of it) { const x = retItemOf(r.key); if (!x || !x.rec || (x.unit && stkIsW(x.unit) !== stkIsW(r.unit))) { skip.push(r.key); continue; }
@@ -8294,7 +8295,7 @@ document.addEventListener('click', async e => {
     return; }
   const ch = t.closest('[data-wstcopyh]'); if (ch) { const h = (wstDoc().sent || []).find(x => x.id === ch.dataset.wstcopyh); if (h) { try { await navigator.clipboard.writeText(wstText(h.items, h.day)); shareToast('폐기 기록을 복사했어요'); } catch (er) {} } return; }
   const dh = t.closest('[data-wstdelh]');
-  if (dh) { if (!dh.dataset.sure) { dh.dataset.sure = 1; dh.textContent = '한 번 더 누르면 지워요'; setTimeout(() => { if (dh.isConnected) { delete dh.dataset.sure; dh.textContent = '기록 지우기'; } }, 3500); return; }
+  if (dh) { if (!confirmTap(dh, 'delh', '한 번 더 누르면 이 기록을 지워요')) return;
     const d = JSON.parse(JSON.stringify(wstDoc())); d.sent = (d.sent || []).filter(x => x.id !== dh.dataset.wstdelh); try { await wstSave(d); renderWst(); } catch (er) {} return; }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest && e.target.closest('.wst-add')) { e.preventDefault(); e.stopPropagation(); wstAdd(); } });
@@ -9791,7 +9792,7 @@ document.addEventListener('click', async e => {
   const { todo, done } = c24ShipItems();
   if (!todo.length) { box.innerHTML = `<p class="msg">${done.length}건 모두 이 기기에서 이미 등록했어요</p>`; return; }
   const stTxt = $('invapist').value === 'standby' ? '배송대기' : '배송중';
-  if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.classList.add('sure'); btn.textContent = `정말 ${todo.length}건을 ${stTxt}(으)로 등록할까요? 한 번 더 누르세요`; box.innerHTML = done.length ? `<p class="msg">이미 등록한 ${done.length}건은 빼고 보내요</p>` : ''; setTimeout(() => { if (btn.isConnected && btn.dataset.sure) { delete btn.dataset.sure; btn.classList.remove('sure'); btn.textContent = `카페24에 ${invLast.out.length}건 바로 등록`; } }, 6000); return; }
+  if (!confirmTap(btn, 'go', `${todo.length}건을 ${stTxt}(으)로 카페24에 등록해요 · 한 번 더 누르세요`)) { box.innerHTML = done.length ? `<p class="msg">이미 등록한 ${done.length}건은 빼고 보내요</p>` : ''; return; }
   delete btn.dataset.sure; btn.classList.remove('sure'); btn.disabled = true; btn.textContent = '카페24에 등록하는 중…';
   try {
     const d = await c24Call('/shipments', { method: 'POST', body: JSON.stringify({ status: $('invapist').value, items: todo.map(({ who, ...x }) => x) }) });
@@ -10436,7 +10437,7 @@ document.addEventListener('click', e => { if (!e.target.closest) return; let b;
   if ((b = e.target.closest('[data-tdreyes]')) && tdRe && !tdRe.busy) { tdReship(); return; }
   // 고치기
   if (!tdCanEdit()) return;
-  if ((b = e.target.closest('[data-tddel]'))) { if (!b.dataset.sure) { b.dataset.sure = 1; b.classList.add('sure'); b.textContent = '지울까요?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.classList.remove('sure'); b.textContent = '✕'; } }, 3000); return; } tdSave(x => { x.fixed = x.fixed.filter(v => v.id !== b.dataset.tddel); }); return; }
+  if ((b = e.target.closest('[data-tddel]'))) { if (!confirmTap(b, b.dataset.tddel, '한 번 더 누르면 이 할 일을 지워요')) return; tdSave(x => { x.fixed = x.fixed.filter(v => v.id !== b.dataset.tddel); }); return; }
   if ((b = e.target.closest('[data-tdmv]'))) { tdSave(x => { const i = x.fixed.findIndex(v => v.id === b.dataset.id), j = i + Number(b.dataset.tdmv); if (i < 0 || j < 0 || j >= x.fixed.length) return; [x.fixed[i], x.fixed[j]] = [x.fixed[j], x.fixed[i]]; }); return; }
   if ((b = e.target.closest('[data-tdoff]'))) { const k = b.dataset.tdoff; tdSave(x => { x.off = x.off.includes(k) ? x.off.filter(v => v !== k) : x.off.concat([k]); }); return; }
 });

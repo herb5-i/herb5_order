@@ -221,7 +221,7 @@ function membersBind() {
   });
   document.addEventListener('click', async e => {
     const b = e.target.closest('[data-mdel]'); if (!b) return;
-    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '정말 뺄까요?'; b.classList.add('danger'); return; }
+    if (!confirmTap(b, b.dataset.mdel, '한 번 더 누르면 ' + showId(b.dataset.mdel) + ' 계정을 빼요')) return;   // 글자로 바꾸지 않고 빨간 아이콘 + 아래 알림
     try { await fbStore.doc('members/' + b.dataset.mdel).delete(); } catch (er) { $('mmsg').className = 'msg err'; $('mmsg').textContent = '빼지 못했어요: ' + fbErr(er); }
   });
 }
