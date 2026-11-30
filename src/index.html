@@ -2076,6 +2076,42 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .cfx-b{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;max-width:420px;width:100%;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .cfx-b h3{margin:0 0 10px;font-size:17px}.cfx-b .d{font-size:14px;line-height:1.7;background:var(--bg);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}.cfx-b .d s{color:var(--mute)}
 .cfx-n{font-size:12.5px;color:var(--mute);margin:10px 0 0;line-height:1.5}.cfx-b .a{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+/* ---------- 거래명세서 ---------- */
+body.stm-on{overflow:hidden}
+.stm-bg{position:fixed;inset:0;z-index:300;background:rgba(15,20,17,.5);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto}
+.stm-w{background:var(--card);color:var(--ink);border-radius:20px;width:100%;max-width:1220px;padding:18px 20px;box-sizing:border-box;box-shadow:0 18px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:12px}
+.stm-h{display:flex;align-items:center;gap:8px}.stm-h b{flex:1;min-width:0;font-size:18px}.stm-h .btn{white-space:nowrap}.stm-h .btn.on{border-color:var(--acc);color:var(--acc)}
+.stm-tabs{display:none;grid-template-columns:1fr 1fr;gap:6px}.stm-tabs button{min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}.stm-tabs button.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.stm-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:18px;align-items:start}
+.stm-form{display:flex;flex-direction:column;gap:12px;min-width:0}
+.stm-box{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.stm-bh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--acc)}.stm-bh .linkbtn{margin-left:auto;font-size:12.5px}
+.stm-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;padding:0;margin:0;min-width:0}.stm-g .w,.stm-fl.w{grid-column:1/-1}
+.stm-fl{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mute);min-width:0}
+.stm-fl input,.stm-r input,.stm-day input,.stm-pv input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;box-sizing:border-box;width:100%;min-width:0}
+.stm-day{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}.stm-day input{width:150px;min-height:36px}
+.stm-rh,.stm-r{display:grid;grid-template-columns:minmax(0,1.6fr) 70px 62px 82px 90px minmax(0,.8fr) 30px;gap:6px;align-items:center}
+.stm-rh{font-size:11.5px;font-weight:700;color:var(--mute);padding:0 2px}.stm-rh span:nth-child(n+3):nth-child(-n+5){text-align:right}
+.stm-r .q,.stm-r .p{text-align:right}.stm-r .n{font-weight:700}.stm-r .a{text-align:right;font-size:14px;white-space:nowrap}
+.stm-r .x{width:30px;height:36px;border:0;background:none;color:#c0392b;font-size:14px;padding:0;cursor:pointer}
+.stm-adds{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.stm-adds .btn{white-space:nowrap}
+.stm-add{min-height:34px;padding:0 14px;border-radius:99px;border:1.5px dashed var(--acc);background:var(--acc2);color:var(--acc);font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.stm-sr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;font-size:14px}.stm-sr b.r{color:#d2453a;font-size:15px}html.dark .stm-sr b.r{color:#e0675d}
+.stm-pv{display:flex;align-items:center;gap:4px}.stm-pv input{width:140px;text-align:right}
+.stm-view{min-width:0;position:sticky;top:0}.stm-paper{background:#e9ecef;border-radius:14px;padding:12px}html.dark .stm-paper{background:#0b0e0c}
+.stm-paper canvas{display:block;width:100%;height:auto;box-shadow:0 4px 16px rgba(0,0,0,.14);background:#fff}
+.stm-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:10px}.stm-acts .btn{min-height:44px;padding:0 18px;white-space:nowrap}
+.stm-pane{border:1.5px solid var(--acc);background:var(--acc2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stm-ph{display:flex;align-items:baseline;gap:8px}.stm-ph small{font-size:12px;color:var(--mute)}.stm-pa{display:flex;justify-content:flex-end;gap:8px}
+.stm-stamp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.stm-stamp img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--line)}.stm-stamp span{font-weight:500}
+.stm-logs{display:flex;flex-direction:column;max-height:260px;overflow:auto;background:var(--card);border-radius:12px;border:1px solid var(--line)}
+.stm-lg{display:grid;grid-template-columns:92px minmax(0,1fr) auto auto;gap:10px;align-items:center;min-height:44px;padding:0 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+.stm-lg b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stm-lg em{font-style:normal;font-weight:700}.stm-lg small{color:var(--mute)}
+@media(max-width:900px){.stm-bg{padding:0}.stm-w{border-radius:0;min-height:100%;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}.stm-tabs{display:grid}.stm-split{grid-template-columns:minmax(0,1fr)}.stm-w .stm-view{display:none;position:static}.stm-w.v .stm-view{display:block}.stm-w.v .stm-form{display:none}
+  .stm-rh{display:none}.stm-r{grid-template-columns:minmax(0,1fr) 64px 72px 30px;grid-template-areas:"n n n x" "s q p p" "a a r r";row-gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .stm-r .n{grid-area:n}.stm-r .s{grid-area:s}.stm-r .q{grid-area:q}.stm-r .p{grid-area:p}.stm-r .x{grid-area:x}.stm-r .r{grid-area:r}.stm-r .a{grid-area:a;text-align:left;font-size:13px;color:var(--mute)}.stm-r .a:not(:empty)::before{content:"공급가액 "}
+  .stm-day input{width:140px}.stm-lg{grid-template-columns:84px minmax(0,1fr) auto}.stm-lg small{display:none}}
+@media(max-width:420px){.stm-h b{white-space:nowrap}.stm-h b .lf{display:none}.stm-h{gap:6px}.stm-h .btn{padding-left:10px;padding-right:10px}.stm-g{grid-template-columns:minmax(0,1fr)}.stm-bh{flex-wrap:wrap}.stm-day{margin-left:0}.stm-h b{font-size:16px}}
 /* ---------- 홈 To Do (달력) ---------- */
 .td-grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}.td-grid.nocal{grid-template-columns:minmax(0,1fr)}
 @media(max-width:760px){.td-grid{grid-template-columns:minmax(0,1fr)}}
@@ -7627,7 +7663,7 @@ function crmRender() {
   const fs = $('crm-flt'), fh = CRM_F.map(([k, l]) => `<option value="${k}">${l}</option>`).join(''); if (fs._h !== fh) { fs.innerHTML = fh; fs._h = fh; } fs.value = crmF;
   $('crm-geob').innerHTML = `<button type="button" data-crmview="list" class="${isMap ? '' : 'on'}" aria-pressed="${!isMap}">목록</button><button type="button" data-crmview="map" class="${isMap ? 'on' : ''}" aria-pressed="${isMap}">지도</button>`;
   $('crm-geo').classList.toggle('hidden', !isMap); $('crm-list').classList.toggle('hidden', isMap); document.querySelector('.crm-sumrow').classList.toggle('hidden', isMap);
-  $('crm-share').innerHTML = isMap ? '' : `<button class="btn sm" id="crm-copy" type="button" title="지금 보이는 목록을 엑셀 · 구글 시트용 표로 복사">표 복사</button><span class="crm-more"><button class="ibtn" type="button" id="crm-morem" aria-haspopup="true" aria-expanded="${crmMoreM}" aria-label="더보기" title="더보기">⋯</button>${crmMoreM ? `<div class="crm-menu" role="menu"><button type="button" role="menuitem" data-share="crm">표 이미지로 복사</button>${navigator.share ? '<button type="button" role="menuitem" data-share="crm" data-sharevia="1">표 이미지 보내기 (카톡 · 메일)</button>' : ''}</div>` : ''}</span>`;
+  $('crm-share').innerHTML = isMap ? '' : `<button class="btn sm" id="crm-copy" type="button" title="지금 보이는 목록을 엑셀 · 구글 시트용 표로 복사">표 복사</button><button class="btn sm icz icz-o iczno" id="crm-stm" type="button" title="거래명세서 만들기" aria-label="거래명세서 만들기"><svg class="bic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></button><span class="crm-more"><button class="ibtn" type="button" id="crm-morem" aria-haspopup="true" aria-expanded="${crmMoreM}" aria-label="더보기" title="더보기">⋯</button>${crmMoreM ? `<div class="crm-menu" role="menu"><button type="button" role="menuitem" data-share="crm">표 이미지로 복사</button>${navigator.share ? '<button type="button" role="menuitem" data-share="crm" data-sharevia="1">표 이미지 보내기 (카톡 · 메일)</button>' : ''}</div>` : ''}</span>`;
   if (isMap) { crmGeo(); return; }
   let L = crmSort(crmFiltered(D, q)); const T = D.today, Wk = '일월화수목금토';
   const FU = crmP === 'call' ? crmSort(D.list.filter(c => c.fu && c.fu.d && c.fu.d <= T && (CRM_F.find(f => f[0] === crmF) || CRM_F[0])[2](c, D) && crmMatch(c, q))).sort((a, b) => a.fu.d.localeCompare(b.fu.d)) : [];
@@ -10278,6 +10314,126 @@ function tdNt() { const L = []; let S; tdSel = tdSel || ''; try { const keep = t
 function tdOpen(tab) { tdTab = tab || 'f'; tdSel = ''; tdMon = ''; tdRender(); }
 // 날이 바뀌면(자정) 오늘로 돌아와요
 setInterval(() => { try { if (tdSel && tdSel < tdToday() && !$('tddlg')) { /* 다른 날을 보고 있으면 그대로 둬요 */ } tdRender(); } catch (e) {} }, 60e3);
+// ---------- 거래명세서 (고객 관리 📄 아이콘) ----------
+// 사용자 요청(2026-11-30): 업체(사업자) 거래처 정보와 만든 명세서 기록은 여러 기기에서 같이 쓰도록 공용 저장소에 저장해요.
+//   stock/stmme  = 우리(공급자) 정보 { reg, co, ceo, addr, biz, item, tel, bank, stamp(도장 사진) } — 관리자만 고쳐요
+//   stock/stmbiz = 받는 업체 { list:[{ id, co, reg, ceo, addr, biz, item, tel }] }
+//   stock/stmlog = 만든 명세서 { list:[{ id, at, by, day, bid, co, rows:[{ n, s, q, p, r }], prev, sum, tot, qty }] } — 최근 300장
+const STM_ME = 'stmme', STM_BIZ = 'stmbiz', STM_LOG = 'stmlog', STM_W = 1240;
+let stmMeD = null, stmF = null, stmView = 'e', stmPane = '', stmImg = null, stmImgSrc = '', stmRaf = 0;
+const stmAdm = () => { const b = document.body.classList; return !b.contains('fbmode') || b.contains('is-admin'); };
+const stmMe = () => Object.assign({ reg: '', co: '', ceo: '', addr: '', biz: '', item: '', tel: '', bank: '', stamp: '' }, stock[STM_ME] || {});
+const stmBizL = () => ((stock[STM_BIZ] && stock[STM_BIZ].list) || []).slice();
+const stmLogL = () => ((stock[STM_LOG] && stock[STM_LOG].list) || []).slice();
+const stmN = v => { const n = Number(String(v == null ? '' : v).replace(/[^0-9.-]/g, '')); return isFinite(n) ? n : 0; };
+const stmNum = n => Number(n || 0).toLocaleString('ko-KR'), stmWon = n => '₩' + stmNum(n);
+const stmRow = () => ({ n: '', s: '', q: '', p: '', r: '' });
+function stmNew() { stmF = { id: '', day: tdToday(), bid: '', co: '', reg: '', ceo: '', addr: '', biz: '', item: '', tel: '', rows: [stmRow(), stmRow(), stmRow()], prev: '' }; }
+function stmCalc(F) { const rows = F.rows.filter(r => String(r.n).trim() || stmN(r.q) || stmN(r.p)); const sum = rows.reduce((a, r) => a + Math.round(stmN(r.q) * stmN(r.p)), 0), qty = rows.reduce((a, r) => a + stmN(r.q), 0), prev = stmN(F.prev);
+  return { rows, sum, qty, prev, tot: sum + prev }; }
+const stmLastOf = F => { const k = (F.co || '').trim(); if (!k) return null; return stmLogL().filter(v => v.co === k && v.id !== F.id).sort((a, b) => String(b.day + b.at).localeCompare(String(a.day + a.at)))[0] || null; };
+// ---- 그리기 (미리 보기 · 이미지 · 인쇄가 모두 같은 그림이에요) ----
+function stmDraw(cv, F, k) { const M = stmMe(), C = stmCalc(F), n = Math.max(10, F.rows.length), RH = 38, tTop = 458, tEnd = tTop + 38 + n * RH, H = Math.max(1754, tEnd + 420);
+  cv.width = Math.round(STM_W * k); cv.height = Math.round(H * k); const x = cv.getContext('2d'); x.setTransform(k, 0, 0, k, 0, 0);
+  const FONT = getComputedStyle(document.body).getPropertyValue('--body') || 'sans-serif', BL = '#2b8be6', BD = '#1a6fd0', RD = '#e0453a', FILL = '#e8f3fd';
+  x.fillStyle = '#fff'; x.fillRect(0, 0, STM_W, H); x.textBaseline = 'middle';
+  const font = (sz, w) => { x.font = (w || 400) + ' ' + sz + 'px ' + FONT; };
+  const txt = (s, X, Y, o = {}) => { s = String(s == null ? '' : s); let sz = o.sz || 19; font(sz, o.w); if (o.max) while (sz > 11 && x.measureText(s).width > o.max) { sz -= 1; font(sz, o.w); } x.fillStyle = o.c || '#111'; x.textAlign = o.a || 'left'; x.fillText(s, X, Y); };
+  const box = (X, Y, W, Hh, fill, col) => { if (fill) { x.fillStyle = fill; x.fillRect(X, Y, W, Hh); } x.strokeStyle = col || BL; x.lineWidth = 1.6; x.strokeRect(X, Y, W, Hh); };
+  x.strokeStyle = BL; x.lineWidth = 2; x.strokeRect(41, 41, STM_W - 82, H - 82);
+  txt('거래일: ' + (F.day || ''), 83, 113, { sz: 22, w: 700 }); txt('거래명세서', 652, 112, { sz: 52, w: 800, c: BD, a: 'center' });
+  const side = (X0, X1, L, V) => { const rh = 42.5; L.forEach((l, i) => { const Y = 182 + i * rh; box(X0, Y, 110, rh, FILL); box(X0 + 110, Y, X1 - X0 - 110, rh); txt(l, X0 + 10, Y + rh / 2, { sz: 19, max: 92 }); txt(V[i], X0 + 120, Y + rh / 2, { sz: 19, max: X1 - X0 - 132 }); }); };
+  side(83, 615, ['공급받는자', '상호', '사업장주소', '업태', '업종', '연락처'], ['등록번호: ' + (F.reg || ''), (F.co || '') + (F.ceo ? '  성명: ' + F.ceo : ''), F.addr, F.biz, F.item, F.tel]);
+  side(656, 1157, ['공급자', '상호', '사업장주소', '업태', '종목', '연락처'], ['등록번호: ' + (M.reg || ''), (M.co || '') + (M.ceo ? '        성명:' + M.ceo : ''), M.addr, M.biz, M.item, M.tel]);
+  if (stmImg && stmImg.complete && stmImg.naturalWidth) { const s = 92, r = Math.min(s / stmImg.naturalWidth, s / stmImg.naturalHeight), w = stmImg.naturalWidth * r, h = stmImg.naturalHeight * r; x.globalCompositeOperation = 'multiply'; x.globalAlpha = .9; x.drawImage(stmImg, 1112 - w / 2, 233 - h / 2, w, h); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
+  const cols = [83, 141, 441, 556, 672, 810, 984, 1157], head = ['No', '품목', '규격', '수량', '단가', '공급가액', '비고'];
+  head.forEach((h, i) => { box(cols[i], tTop, cols[i + 1] - cols[i], 38); txt(h, (cols[i] + cols[i + 1]) / 2, tTop + 19, { a: 'center' }); });
+  for (let i = 0; i < n; i++) { const Y = tTop + 38 + i * RH, r = F.rows[i] || stmRow(), has = String(r.n).trim() || stmN(r.q) || stmN(r.p), cy = Y + RH / 2;
+    for (let j = 0; j < 7; j++) box(cols[j], Y, cols[j + 1] - cols[j], RH);
+    txt(i + 1, 112, cy, { a: 'center' }); if (!has) continue;
+    txt(r.n, 149, cy, { max: 284 }); txt(r.s, 498, cy, { a: 'center', max: 106 }); txt(r.q === '' ? '' : stmNum(stmN(r.q)), 664, cy, { a: 'right', max: 100 }); txt(r.p === '' ? '' : stmNum(stmN(r.p)), 802, cy, { a: 'right', max: 124 });
+    txt(r.q === '' && r.p === '' ? '' : stmNum(Math.round(stmN(r.q) * stmN(r.p))), 976, cy, { a: 'right', max: 160 }); txt(r.r, 992, cy, { max: 158 }); }
+  const sY = tEnd + 31; [['합계금액', stmWon(C.sum), '#111'], ['전미수금', stmWon(C.prev), '#111'], ['총미수잔액', stmWon(C.tot), RD]].forEach(([l, v, c], i) => { const Y = sY + i * 38.5, col = i === 2 ? RD : BL; box(83, Y, 528, 38.5, null, col); box(611, Y, 546, 38.5, null, col); txt(l, 92, Y + 19, { c }); txt(v, 1148, Y + 19, { c, a: 'right' }); });
+  txt('총수량: ' + stmNum(C.qty), 83, sY + 3 * 38.5 + 43);
+  const lY = sY + 3 * 38.5 + 75; x.strokeStyle = BL; x.lineWidth = 2; x.beginPath(); x.moveTo(83, lY); x.lineTo(1157, lY); x.stroke();
+  if (M.bank) txt(M.bank, 620, lY + 27, { sz: 26, c: BD, a: 'center', max: 1000 });
+  txt('Page 1/1', 1147, H - 102, { sz: 19, a: 'right' }); return cv; }
+function stmStampLoad() { const s = stmMe().stamp || ''; if (s === stmImgSrc) return; stmImgSrc = s; stmImg = null; if (!s) return; const im = new Image(); im.onload = () => stmPaint(); im.src = s; stmImg = im; }
+function stmPaint() { cancelAnimationFrame(stmRaf); stmRaf = requestAnimationFrame(() => { const cv = $('stm-cv'); if (!cv || !stmF) return; stmStampLoad(); stmDraw(cv, stmF, 1); const C = stmCalc(stmF), s = $('stm-sum');
+  if (s) s.innerHTML = `<div class="stm-sr"><span>합계금액</span><b>${stmWon(C.sum)}</b></div><div class="stm-sr"><span>총미수잔액</span><b class="r">${stmWon(C.tot)}</b></div><div class="stm-sr"><span>총수량</span><b>${stmNum(C.qty)}</b></div>`;
+  stmAmt(); }); }
+function stmAmt() { document.querySelectorAll('[data-stmamt]').forEach(e => { const r = stmF.rows[Number(e.dataset.stmamt)]; if (r) e.textContent = r.q === '' && r.p === '' ? '' : stmNum(Math.round(stmN(r.q) * stmN(r.p))); }); }
+// ---- 창 ----
+function stmOpen() { if (!stmF) stmNew(); stmView = 'e'; stmPane = ''; let w = $('stm'); if (!w) { w = document.createElement('div'); w.id = 'stm'; w.className = 'stm-bg'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', '거래명세서 만들기'); document.body.appendChild(w); }
+  document.body.classList.add('stm-on'); stmHtml(); setTimeout(() => { const i = $('stm-co'); if (i && !stmF.co) i.focus(); }, 40); }
+function stmClose() { const w = $('stm'); if (w) w.remove(); document.body.classList.remove('stm-on'); }
+const stmFld = (id, l, v, o = {}) => `<label class="stm-fl${o.cls ? ' ' + o.cls : ''}">${l}<input type="${o.type || 'text'}" id="${id}" value="${esc(v || '')}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}${o.list ? ` list="${o.list}"` : ''} maxlength="${o.max || 80}" autocomplete="off"></label>`;
+function stmHtml() { const w = $('stm'); if (!w) return; const F = stmF, B = stmBizL(), adm = stmAdm(); let items = []; try { items = stkCompute().items.map(v => v.key); } catch (e) {}
+  const M = stmPane === 'me' ? (stmMeD = stmMeD || stmMe()) : stmMe(), logs = stmLogL().sort((a, b) => String(b.day + b.at).localeCompare(String(a.day + a.at)));
+  const pane = stmPane === 'me' ? `<div class="stm-pane"><div class="stm-ph"><b>우리 정보 (공급자)</b>${adm ? '' : '<small>관리자만 고칠 수 있어요</small>'}</div><fieldset ${adm ? '' : 'disabled'} class="stm-g">
+      ${stmFld('stm-mreg', '등록번호', M.reg, { ph: '000-00-00000' })}${stmFld('stm-mco', '상호', M.co)}${stmFld('stm-mceo', '대표자(성명)', M.ceo)}${stmFld('stm-mtel', '연락처', M.tel, { ph: 'Tel.02-000-0000 Fax.02-000-0000' })}
+      ${stmFld('stm-maddr', '사업장 주소', M.addr, { cls: 'w' })}${stmFld('stm-mbiz', '업태', M.biz)}${stmFld('stm-mitem', '종목', M.item)}${stmFld('stm-mbank', '계좌 (명세서 맨 아래)', M.bank, { cls: 'w', ph: '은행(예금주) 000-0000-0000' })}
+      <div class="stm-fl w">도장 사진<div class="stm-stamp">${M.stamp ? `<img src="${esc(M.stamp)}" alt="도장">` : '<span>없음</span>'}<label class="btn sm">사진 고르기<input type="file" id="stm-mstamp" accept="image/*" hidden></label>${M.stamp ? '<button type="button" class="btn sm" data-stmstampx="1">지우기</button>' : ''}</div></div></fieldset>
+      <div class="stm-pa"><button type="button" class="btn" data-stmpane="">닫기</button>${adm ? '<button type="button" class="btn pri" data-stmmesave="1">저장</button>' : ''}</div></div>`
+    : stmPane === 'log' ? `<div class="stm-pane"><div class="stm-ph"><b>만든 명세서</b><small>누르면 그대로 불러와요</small></div>${logs.length ? '<div class="stm-logs">' + logs.slice(0, 80).map(v => `<button type="button" class="stm-lg" data-stmload="${esc(v.id)}"><span>${esc(v.day)}</span><b>${esc(v.co || '(업체 없음)')}</b><em>${stmWon(v.sum)}</em><small>${esc(v.by || '')}</small></button>`).join('') + '</div>' : '<p class="hw-foot">아직 만든 명세서가 없어요</p>'}<div class="stm-pa"><button type="button" class="btn" data-stmpane="">닫기</button></div></div>` : '';
+  w.innerHTML = `<div class="stm-w${stmView === 'v' ? ' v' : ''}"><div class="stm-h"><b><span class="lf">거래</span>명세서 만들기</b><button type="button" class="btn sm${stmPane === 'me' ? ' on' : ''}" data-stmpane="me">⚙ 우리 정보</button><button type="button" class="btn sm${stmPane === 'log' ? ' on' : ''}" data-stmpane="log">기록</button><button type="button" class="ibtn iczno" data-stmx="1" aria-label="닫기">✕</button></div>
+    ${pane}<div class="stm-tabs" role="group" aria-label="보기"><button type="button" class="${stmView === 'e' ? 'on' : ''}" data-stmview="e">적기</button><button type="button" class="${stmView === 'v' ? 'on' : ''}" data-stmview="v">미리 보기</button></div>
+    <div class="stm-split"><div class="stm-form">
+      <section class="stm-box"><div class="stm-bh">받는 곳<button type="button" class="linkbtn iczno" data-stmnew="1">새로 쓰기</button></div>
+        ${stmFld('stm-co', '상호', F.co, { list: 'stm-bl', ph: '업체 이름 (전에 쓴 업체는 골라요)', cls: 'w' })}<datalist id="stm-bl">${B.map(b => `<option value="${esc(b.co)}"></option>`).join('')}</datalist>
+        <div class="stm-g">${stmFld('stm-reg', '등록번호', F.reg, { ph: '000-00-00000' })}${stmFld('stm-ceo', '대표자(성명)', F.ceo)}${stmFld('stm-addr', '사업장 주소', F.addr, { cls: 'w' })}${stmFld('stm-biz', '업태', F.biz)}${stmFld('stm-item', '업종', F.item)}${stmFld('stm-tel', '연락처', F.tel, { type: 'tel' })}</div></section>
+      <section class="stm-box"><div class="stm-bh">품목<label class="stm-day">거래일<input type="date" id="stm-day" value="${esc(F.day)}"></label></div>
+        <div class="stm-rh" aria-hidden="true"><span>품목</span><span>규격</span><span>수량</span><span>단가</span><span>공급가액</span><span>비고</span><span></span></div>
+        <datalist id="stm-il">${items.map(k => `<option value="${esc(k)}"></option>`).join('')}</datalist>
+        ${F.rows.map((r, i) => `<div class="stm-r"><input class="n" data-stmr="${i}" data-stmk="n" value="${esc(r.n)}" list="stm-il" placeholder="품목" aria-label="${i + 1}번 품목" maxlength="40"><input class="s" data-stmr="${i}" data-stmk="s" value="${esc(r.s)}" placeholder="규격" aria-label="${i + 1}번 규격" maxlength="20"><input class="q" data-stmr="${i}" data-stmk="q" value="${esc(r.q)}" inputmode="decimal" placeholder="수량" aria-label="${i + 1}번 수량" maxlength="10"><input class="p" data-stmr="${i}" data-stmk="p" value="${esc(r.p)}" inputmode="numeric" placeholder="단가" aria-label="${i + 1}번 단가" maxlength="12"><b class="a" data-stmamt="${i}"></b><input class="r" data-stmr="${i}" data-stmk="r" value="${esc(r.r)}" placeholder="비고" aria-label="${i + 1}번 비고" maxlength="20"><button type="button" class="x iczno" data-stmdel="${i}" aria-label="${i + 1}번 줄 지우기">✕</button></div>`).join('')}
+        <div class="stm-adds"><button type="button" class="stm-add iczno" data-stmadd="1"${F.rows.length >= 30 ? ' disabled' : ''}>＋ 줄</button><button type="button" class="btn sm" data-stmlast="1">지난 명세서 불러오기</button><button type="button" class="btn sm" data-stmquick="택배">＋ 택배비</button><button type="button" class="btn sm" data-stmquick="보온">＋ 보온 포장</button></div><p class="msg" id="stm-msg"></p></section>
+      <section class="stm-box"><div class="stm-sr"><span>전미수금</span><span class="stm-pv">₩<input id="stm-prev" inputmode="numeric" value="${esc(F.prev)}" aria-label="전미수금" maxlength="14" placeholder="0"></span></div><div id="stm-sum"></div></section>
+    </div><div class="stm-view"><div class="stm-paper"><canvas id="stm-cv" role="img" aria-label="거래명세서 미리 보기"></canvas></div>
+      <div class="stm-acts"><button type="button" class="btn" data-stmout="img">이미지 저장</button><button type="button" class="btn pri" data-stmout="print">인쇄 · PDF</button></div></div></div></div>`;
+  stmPaint(); }
+function stmMeKeep() { if (!stmMeD) return; ['reg', 'co', 'ceo', 'tel', 'addr', 'biz', 'item', 'bank'].forEach(k => { const i = $('stm-m' + k); if (i) stmMeD[k] = i.value.trim(); }); }
+function stmKeep() { if (!stmF) return; ['co', 'reg', 'ceo', 'addr', 'biz', 'item', 'tel', 'day', 'prev'].forEach(k => { const e = $('stm-' + k); if (e) stmF[k] = e.value; }); }
+function stmPickBiz(co) { const b = stmBizL().find(v => v.co === co.trim()); if (!b) return false; ['reg', 'ceo', 'addr', 'biz', 'item', 'tel'].forEach(k => { stmF[k] = b[k] || ''; const e = $('stm-' + k); if (e) e.value = stmF[k]; }); stmF.bid = b.id;
+  const L = stmLastOf(stmF); if (L && stmF.prev === '') { stmF.prev = String(L.tot || 0); const e = $('stm-prev'); if (e) e.value = stmF.prev; } stmPaint(); return true; }
+async function stmRecord() { stmKeep(); const F = stmF, C = stmCalc(F), co = (F.co || '').trim(); if (!co) throw new Error('받는 곳 상호를 적어 주세요'); if (!C.rows.length) throw new Error('품목을 하나 이상 적어 주세요');
+  const B = stmBizL(); let b = B.find(v => v.co === co); const info = { co, reg: F.reg.trim(), ceo: F.ceo.trim(), addr: F.addr.trim(), biz: F.biz.trim(), item: F.item.trim(), tel: F.tel.trim() };
+  if (b) Object.assign(b, info); else { b = Object.assign({ id: 'b' + Date.now().toString(36) }, info); B.push(b); } B.sort((a, c) => a.co.localeCompare(c.co, 'ko'));
+  await stockWrite(STM_BIZ, { kind: 'stmbiz', name: '__stmbiz', list: B.slice(0, 500), updatedAt: new Date().toISOString() });
+  if (!F.id) F.id = 's' + Date.now().toString(36); const rec = { id: F.id, at: new Date().toISOString(), by: saleMe(), day: F.day, bid: b.id, co, rows: C.rows.map(r => ({ n: String(r.n).trim(), s: String(r.s).trim(), q: r.q, p: r.p, r: String(r.r).trim() })), prev: C.prev, sum: C.sum, tot: C.tot, qty: C.qty };
+  const L = stmLogL().filter(v => v.id !== rec.id); L.push(rec); L.sort((a, c) => String(a.day + a.at).localeCompare(String(c.day + c.at)));
+  await stockWrite(STM_LOG, { kind: 'stmlog', name: '__stmlog', list: L.slice(-300), updatedAt: new Date().toISOString() }); }
+const stmFile = () => '거래명세서_' + (stmF.co || '').replace(/[\\/:*?"<>|\s]+/g, '') + '_' + stmF.day;
+async function stmOut(kind) { const m = $('stm-msg'); try { await stmRecord(); } catch (e) { if (m) { m.textContent = e.message || String(e); m.className = 'msg err'; } stmView = 'e'; const w = document.querySelector('.stm-w'); if (w) w.classList.remove('v'); return; }
+  stmStampLoad(); const cv = stmDraw(document.createElement('canvas'), stmF, 1.5);
+  if (kind === 'img') { cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = stmFile() + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png'); shareToast('이미지로 저장했어요 · 기록에도 남겼어요'); return; }
+  const url = cv.toDataURL('image/png'), win = window.open('', '_blank'); if (!win) { shareToast('새 창이 막혔어요 · [이미지 저장]을 써 주세요'); return; }
+  win.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(stmFile())}</title><style>@page{size:A4;margin:0}html,body{margin:0;background:#fff}img{display:block;width:210mm;height:auto}</style></head><body><img src="${url}" alt="거래명세서"><script>window.onload=()=>{setTimeout(()=>window.print(),200)}<\/script></body></html>`); win.document.close(); shareToast('기록에 남겼어요'); }
+// ---- 누르기 · 입력 ----
+document.addEventListener('click', async e => { if (!e.target.closest) return; let b;
+  if (e.target.closest('#crm-stm')) { stmOpen(); return; }
+  if (!e.target.closest('#stm')) return;
+  if (e.target.id === 'stm' || e.target.closest('[data-stmx]')) { stmKeep(); stmClose(); return; }
+  if ((b = e.target.closest('[data-stmview]'))) { stmKeep(); stmView = b.dataset.stmview; document.querySelector('.stm-w').classList.toggle('v', stmView === 'v'); document.querySelectorAll('[data-stmview]').forEach(x => x.classList.toggle('on', x.dataset.stmview === stmView)); stmPaint(); return; }
+  if ((b = e.target.closest('[data-stmpane]'))) { stmKeep(); stmPane = stmPane === b.dataset.stmpane ? '' : b.dataset.stmpane; stmMeD = null; stmHtml(); return; }
+  if ((b = e.target.closest('[data-stmnew]'))) { stmNew(); stmHtml(); return; }
+  if ((b = e.target.closest('[data-stmadd]'))) { stmKeep(); if (stmF.rows.length < 30) stmF.rows.push(stmRow()); stmHtml(); const L = document.querySelectorAll('.stm-r .n'); if (L.length) L[L.length - 1].focus(); return; }
+  if ((b = e.target.closest('[data-stmdel]'))) { stmKeep(); stmF.rows.splice(Number(b.dataset.stmdel), 1); if (!stmF.rows.length) stmF.rows.push(stmRow()); stmHtml(); return; }
+  if ((b = e.target.closest('[data-stmquick]'))) { stmKeep(); const k = b.dataset.stmquick, nm = k === '택배' ? '택배' : '보온포장비', L = stmLogL().slice().reverse(); let p = '', s = '규격외'; for (const v of L) { const r = (v.rows || []).find(r => r.n.indexOf(k === '택배' ? '택배' : '보온') === 0); if (r) { p = r.p; s = r.s || s; break; } }
+    const last = L.length && L[0].rows.find(r => r.n.indexOf(k === '택배' ? '택배' : '보온') === 0); const row = { n: last ? last.n : nm, s, q: 1, p, r: '' }; const i = stmF.rows.findIndex(r => !String(r.n).trim() && !stmN(r.q) && !stmN(r.p)); if (i >= 0) stmF.rows[i] = row; else if (stmF.rows.length < 30) stmF.rows.push(row); stmHtml(); return; }
+  if ((b = e.target.closest('[data-stmlast]'))) { stmKeep(); const L = stmLastOf(stmF), m = $('stm-msg'); if (!L) { m.textContent = (stmF.co || '').trim() ? '이 업체의 지난 명세서가 없어요' : '받는 곳 상호를 먼저 적어 주세요'; m.className = 'msg err'; return; } stmF.rows = L.rows.map(r => Object.assign(stmRow(), r)); stmHtml(); $('stm-msg').textContent = L.day + ' 명세서 품목을 넣었어요 · 수량을 확인해 주세요'; return; }
+  if ((b = e.target.closest('[data-stmload]'))) { const v = stmLogL().find(x => x.id === b.dataset.stmload); if (!v) return; const bz = stmBizL().find(x => x.id === v.bid || x.co === v.co) || {}; stmF = { id: v.id, day: v.day, bid: v.bid, co: v.co, reg: bz.reg || '', ceo: bz.ceo || '', addr: bz.addr || '', biz: bz.biz || '', item: bz.item || '', tel: bz.tel || '', rows: v.rows.map(r => Object.assign(stmRow(), r)), prev: String(v.prev || '') }; stmPane = ''; stmHtml(); return; }
+  if ((b = e.target.closest('[data-stmout]'))) { stmOut(b.dataset.stmout); return; }
+  if ((b = e.target.closest('[data-stmstampx]')) && stmAdm() && stmMeD) { stmMeKeep(); stmMeD.stamp = ''; stmHtml(); return; }
+  if ((b = e.target.closest('[data-stmmesave]')) && stmAdm() && stmMeD) { stmMeKeep(); const M = Object.assign({}, stmMeD, { kind: 'stmme', name: '__stmme', updatedAt: new Date().toISOString() });
+    try { await stockWrite(STM_ME, M); stmPane = ''; stmMeD = null; stmHtml(); shareToast('우리 정보를 저장했어요'); } catch (er) { alert('저장하지 못했어요: ' + (er.message || er)); } return; }
+});
+document.addEventListener('input', e => { if (!stmF || !e.target.closest || !e.target.closest('#stm')) return; const t = e.target;
+  if (t.dataset.stmr !== undefined) { const r = stmF.rows[Number(t.dataset.stmr)]; if (r) r[t.dataset.stmk] = t.value; stmPaint(); return; }
+  const k = (t.id || '').replace(/^stm-/, ''); if (['co', 'reg', 'ceo', 'addr', 'biz', 'item', 'tel', 'day', 'prev'].includes(k)) { stmF[k] = t.value; if (k === 'co') stmPickBiz(t.value); stmPaint(); } });
+document.addEventListener('change', e => { if (e.target.id !== 'stm-mstamp' || !stmAdm() || !stmMeD) return; const f = e.target.files && e.target.files[0]; if (!f) return; stmMeKeep();
+  const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 240 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    if (stmMeD) { stmMeD.stamp = c.toDataURL('image/png'); stmHtml(); } }; im.onerror = () => alert('사진을 읽지 못했어요'); im.src = rd.result; }; rd.readAsDataURL(f); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('stm') && !document.querySelector('#stm .stm-pane')) { stmKeep(); stmClose(); } });
 // ---------- 홈 개선 메모 (고정 칸 · 중계 서버에 모아 둬요 · 마이크로 말해서 적기) ----------
 // 허브다섯메 메모: 같은 칸에서 [허브아이] [허브다섯메]로 바꿔 봐요 (중계 서버에 따로 모여요 · 처리 내용은 fb_notes_farm.json)
 let hmfbSite = 'hi', hmfbFL = null, hmfbFN = {}, hmfbFOld = false;

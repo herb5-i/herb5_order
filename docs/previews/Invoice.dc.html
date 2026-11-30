@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>거래명세서 작성</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font-family:inherit;cursor:pointer}input,select{font-family:inherit}input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.sc{scrollbar-width:none}.sc::-webkit-scrollbar{display:none}.iv td,.iv th{border:1px solid #2b8be6;padding:4px 6px;font-weight:400}.iv th{background:#e8f3fd;text-align:center}</style>
+</helmet>
+<div style="{{ t.root }}">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #fff; background: #b86b00; border-radius: 99px; padding: 4px 12px">미리보기 · 예시 데이터 (가짜 업체)</span>
+<h1 style="{{ t.h1 }}">고객 관리 · 📄 거래명세서 만들기</h1>
+</div>
+
+<div style="{{ t.note }}">
+<b style="{{ t.noteHead }}">이렇게 바뀌어요</b><br>
+1. 고객 관리 위쪽 <b>복사 아이콘 옆에 문서 아이콘</b>이 생겨요. 누르면 거래명세서 만들기 창이 열려요.<br>
+2. <b>받는 곳</b>: 업체 이름을 치면 고객 · 카톡 주문 업체에서 찾아서 상호 · 주소 · 연락처를 채워 줘요. 등록번호 · 대표자 · 업태 · 업종은 한 번 적으면 그 업체에 기억돼요.<br>
+3. <b>보내는 곳(우리)</b>: 등록번호 · 상호 · 주소 · 연락처 · 계좌 · <b>도장 사진</b>은 처음 한 번만 적어 두면 늘 그대로 들어가요 (⚙ 우리 정보).<br>
+4. <b>품목</b>: 품목 이름을 치면 재고 품목에서 골라요. 수량 × 단가 = 공급가액이 저절로 계산되고, [＋ 줄]로 더해요. 이 업체가 지난번에 산 품목은 [지난 명세서 불러오기]로 한 번에 넣어요.<br>
+5. 아래 <b>합계금액 · 전미수금 · 총미수잔액 · 총수량</b>이 저절로 계산돼요 (전미수금만 적어요).<br>
+6. 오른쪽(휴대폰은 [미리 보기] 탭)에 보내 주신 샘플과 같은 모양으로 보여요. <b>[인쇄 · PDF]</b> · <b>[이미지 저장]</b>으로 내보내요. 만든 명세서는 기록에 남아요.<br>
+<span style="{{ t.small }}">수량 · 단가를 바꿔 보고, [＋ 줄] · [휴대폰 폭] · [다크 모드]를 눌러 보세요.</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ setPc }}" style="{{ sPc }}">PC 폭</button>
+<button type="button" onClick="{{ setMob }}" style="{{ sMob }}">휴대폰 폭</button>
+<button type="button" onClick="{{ toggleDark }}" style="{{ sDark }}">다크 모드</button>
+</div>
+
+<!-- 고객 관리 도구 줄 -->
+<div style="{{ t.frameTool }}">
+<div style="{{ t.bar }}">
+<span style="{{ t.tabOn }}">전체</span><span style="{{ t.tabOff }}">이번 주 주문 예상</span><span style="flex: 1"></span>
+<span style="{{ t.sel }}">모든 고객 ▾</span>
+<span style="{{ t.ib }}" title="복사"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span>
+<button type="button" onClick="{{ openDoc }}" title="거래명세서 만들기" aria-label="거래명세서 만들기" style="{{ t.ibNew }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></button>
+<span style="{{ t.ib }}">⋯</span>
+</div>
+<p style="{{ t.arrow }}">↑ 새로 생기는 문서 아이콘 (초록 테두리)</p>
+</div>
+
+<sc-if value="{{ docOpen }}" hint-placeholder-val="{{ true }}">
+<div style="{{ t.win }}">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px">
+<b style="font-size: 18px; flex: 1">거래명세서 만들기</b>
+<span style="{{ t.chipBtn }}">⚙ 우리 정보</span>
+<span style="{{ t.chipBtn }}">기록</span>
+<button type="button" onClick="{{ closeDoc }}" aria-label="닫기" style="{{ t.x }}">✕</button>
+</div>
+
+<sc-if value="{{ isMob }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px">
+<button type="button" onClick="{{ mEdit }}" style="{{ sMEdit }}">적기</button>
+<button type="button" onClick="{{ mView }}" style="{{ sMView }}">미리 보기</button>
+</div>
+</sc-if>
+
+<div style="{{ t.split }}">
+<!-- 적기 -->
+<div style="{{ t.formCol }}">
+<div style="{{ t.box }}">
+<div style="{{ t.bh }}">받는 곳</div>
+<div style="{{ t.search }}">🔍 <span>농업회사법인 들꽃푸드</span><span style="{{ t.found }}">카톡 업체에서 찾음</span></div>
+<div style="{{ t.g2 }}">
+<label style="{{ t.fl }}">등록번호<span style="{{ t.inp }}">123-45-67890</span></label>
+<label style="{{ t.fl }}">대표자<span style="{{ t.inp }}">김들꽃</span></label>
+</div>
+<label style="{{ t.fl }}">사업장 주소<span style="{{ t.inp }}">경기도 가상시 꽃길 12 1층</span></label>
+<div style="{{ t.g3 }}">
+<label style="{{ t.fl }}">업태<span style="{{ t.inpE }}"></span></label>
+<label style="{{ t.fl }}">업종<span style="{{ t.inpE }}"></span></label>
+<label style="{{ t.fl }}">연락처<span style="{{ t.inp }}">031-000-0000</span></label>
+</div>
+</div>
+
+<div style="{{ t.box }}">
+<div style="display: flex; align-items: center; gap: 8px"><div style="{{ t.bh }}">품목</div><span style="flex: 1"></span><label style="{{ t.dateL }}">거래일 <span style="{{ t.inpS }}">2026-11-25</span></label></div>
+<div style="{{ t.rowsHead }}"><span>품목</span><span>규격</span><span style="text-align: right">수량</span><span style="text-align: right">단가</span><span style="text-align: right">공급가액</span><span></span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+<div style="{{ t.rowE }}">
+<span style="{{ t.cellT }}">{{ r.name }}</span>
+<span style="{{ t.cellS }}">{{ r.spec }}</span>
+<input type="number" inputmode="numeric" value="{{ r.q }}" onInput="{{ r.setQ }}" aria-label="수량" style="{{ t.num }}">
+<input type="number" inputmode="numeric" value="{{ r.p }}" onInput="{{ r.setP }}" aria-label="단가" style="{{ t.num }}">
+<b style="{{ t.amt }}">{{ r.amt }}</b>
+<button type="button" onClick="{{ r.del }}" aria-label="줄 지우기" style="{{ t.del }}">✕</button>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+<button type="button" onClick="{{ addRow }}" style="{{ t.add }}">＋ 줄</button>
+<span style="{{ t.chipBtn }}">지난 명세서 불러오기</span>
+<span style="{{ t.chipBtn }}">＋ 택배비</span>
+<span style="{{ t.chipBtn }}">＋ 보온 포장</span>
+</div>
+</div>
+
+<div style="{{ t.box }}">
+<div style="{{ t.sumRow }}"><span>합계금액</span><b>{{ sumTxt }}</b></div>
+<div style="{{ t.sumRow }}"><span>전미수금</span><span style="display: flex; align-items: center; gap: 4px">₩<input type="number" inputmode="numeric" value="{{ prev }}" onInput="{{ setPrev }}" aria-label="전미수금" style="{{ t.numW }}"></span></div>
+<div style="{{ t.sumRowR }}"><span>총미수잔액</span><b>{{ totTxt }}</b></div>
+<div style="{{ t.sumRow }}"><span>총수량</span><b>{{ qty }}</b></div>
+</div>
+</div>
+
+<!-- 미리 보기 (샘플 모양) -->
+<div style="{{ t.viewCol }}">
+<div style="{{ t.paperWrap }}">
+<div class="iv" style="{{ t.paper }}">
+<div style="display: flex; align-items: flex-end; margin-bottom: 14px"><span style="font-size: 11px; font-weight: 700">거래일: 2026-11-25</span><span style="flex: 1; text-align: center; font-size: 26px; font-weight: 800; color: #1a6fd0; letter-spacing: 2px; margin-right: 80px">거래명세서</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px">
+<table style="border-collapse: collapse; font-size: 9.5px; width: 100%"><tr><th style="width: 52px">공급받는자</th><td>등록번호: 123-45-67890</td></tr><tr><th>상호</th><td>농업회사법인 들꽃푸드 성명: 김들꽃</td></tr><tr><th>사업장주소</th><td>경기도 가상시 꽃길 12 1층</td></tr><tr><th>업태</th><td>&nbsp;</td></tr><tr><th>업종</th><td>&nbsp;</td></tr><tr><th>연락처</th><td>031-000-0000</td></tr></table>
+<table style="border-collapse: collapse; font-size: 9.5px; width: 100%; position: relative"><tr><th style="width: 52px">공급자</th><td>등록번호: 000-00-00000 <span style="{{ t.stamp }}">印</span></td></tr><tr><th>상호</th><td>허브아이 &nbsp; 성명: 홍길동</td></tr><tr><th>사업장주소</th><td>서울시 가상구 허브로 1</td></tr><tr><th>업태</th><td>농업</td></tr><tr><th>종목</th><td>작물재배업</td></tr><tr><th>연락처</th><td>Tel.02-000-0000</td></tr></table>
+</div>
+<table style="border-collapse: collapse; font-size: 9.5px; width: 100%; margin-bottom: 10px">
+<tr><th style="width: 22px">No</th><th>품목</th><th>규격</th><th>수량</th><th>단가</th><th>공급가액</th><th>비고</th></tr>
+<sc-for list="{{ pRows }}" as="r" hint-placeholder-count="10"><tr><td style="text-align: center">{{ r.no }}</td><td>{{ r.name }}</td><td style="text-align: center">{{ r.spec }}</td><td style="text-align: right">{{ r.q }}</td><td style="text-align: right">{{ r.p }}</td><td style="text-align: right">{{ r.amt }}</td><td></td></tr></sc-for>
+</table>
+<table style="border-collapse: collapse; font-size: 9.5px; width: 100%"><tr><td>합계금액</td><td style="text-align: right">{{ sumTxt }}</td></tr><tr><td>전미수금</td><td style="text-align: right">{{ prevTxt }}</td></tr><tr><td style="color: #e0453a">총미수잔액</td><td style="text-align: right; color: #e0453a">{{ totTxt }}</td></tr></table>
+<p style="font-size: 10px; margin: 8px 0 6px">총수량: {{ qty }}</p>
+<div style="border-top: 1px solid #2b8be6; text-align: center; color: #1a6fd0; font-size: 12px; padding-top: 6px">농협(홍길동) 000-0000-0000-00</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 10px">
+<span style="{{ t.btn2 }}">이미지 저장</span>
+<span style="{{ t.btnP }}">인쇄 · PDF</span>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1300,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: false, pc: true, docOpen: true, mTab: 'e', prev: 570000,
+    rows: [{ name: '애플민트', spec: '100g', q: 20, p: 5000 }, { name: '보온포장비', spec: '규격외', q: 2, p: 2000 }, { name: '택배 / 중형', spec: '규격외', q: 2, p: 5000 }] }; }
+  renderVals() {
+    const s = this.state, D = s.dark, P = s.pc, M = !P;
+    const c = D ? { page: '#0f1311', card: '#1a1f1c', line: '#2a322d', ink: '#e4e9e5', mute: '#98a29b', acc: '#3f9a6c', accT: '#6cc28f', acc2: 'rgba(147,207,140,.14)', soft: '#151a17', red: '#e0675d' }
+                : { page: '#eef0ec', card: '#ffffff', line: '#e8eaed', ink: '#1d2329', mute: '#6b7480', acc: '#2f7d55', accT: '#2f7d55', acc2: '#e8f1e1', soft: '#f6f7f8', red: '#d2453a' };
+    const won = n => '₩' + Number(n || 0).toLocaleString('ko-KR'), num = n => Number(n || 0).toLocaleString('ko-KR');
+    const sum = s.rows.reduce((a, r) => a + (Number(r.q) || 0) * (Number(r.p) || 0), 0), qty = s.rows.reduce((a, r) => a + (Number(r.q) || 0), 0);
+    const upd = (i, k) => e => this.setState({ rows: s.rows.map((r, j) => j === i ? Object.assign({}, r, { [k]: e.target.value }) : r) });
+    const inpB = `min-height: 40px; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; padding: 0 10px; font-size: 14px; display: flex; align-items: center; box-sizing: border-box`;
+    const showEdit = P || s.mTab === 'e', showView = P || s.mTab === 'v';
+    const tb = on => `min-height: 40px; padding: 0 16px; border-radius: 12px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.accT : c.ink}; font-size: 14px; font-weight: 700`;
+    const t = {
+      root: `min-height: 100vh; background: ${c.page}; color: ${c.ink}; font-family: 'Noto Sans KR', sans-serif; padding: 24px 16px; box-sizing: border-box`,
+      h1: `margin: 0; font-size: 22px; font-weight: 800`,
+      note: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 16px; padding: 14px 18px; font-size: 14.5px; line-height: 1.8`,
+      noteHead: `font-size: 15px; color: ${c.accT}`, small: `font-size: 12.5px; color: ${c.mute}`,
+      frameTool: `${P ? 'width: 100%;' : 'width: 390px; margin: 0 auto;'} box-sizing: border-box`,
+      bar: `display: flex; align-items: center; gap: 8px; background: ${c.card}; border: 1px solid ${c.line}; border-radius: 16px; padding: 10px 14px; flex-wrap: wrap`,
+      tabOn: `font-size: 14px; font-weight: 800; border-bottom: 2px solid ${c.ink}; padding: 4px 6px`, tabOff: `font-size: 14px; color: ${c.mute}; padding: 4px 6px; ${M ? 'display: none' : ''}`,
+      sel: `font-size: 13px; border: 1px solid ${c.line}; border-radius: 10px; padding: 8px 12px`,
+      ib: `width: 36px; height: 36px; border-radius: 10px; border: 1px solid ${c.line}; display: grid; place-items: center; color: ${c.ink}; font-size: 14px`,
+      ibNew: `width: 36px; height: 36px; border-radius: 10px; border: 2px solid ${c.acc}; background: ${c.acc2}; display: grid; place-items: center; color: ${c.accT}; padding: 0`,
+      arrow: `margin: 6px 4px 0; text-align: right; font-size: 12.5px; font-weight: 700; color: ${c.accT}`,
+      win: `${P ? 'width: 100%;' : 'width: 390px; margin: 0 auto;'} background: ${c.card}; border: 1px solid ${c.line}; border-radius: 20px; padding: ${P ? '18px 20px' : '14px 12px'}; box-sizing: border-box; box-shadow: 0 12px 40px rgba(0,0,0,.12)`,
+      x: `width: 40px; height: 40px; border-radius: 12px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}`,
+      chipBtn: `min-height: 36px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 99px; border: 1px solid ${c.line}; font-size: 13px; font-weight: 700; color: ${c.ink}; white-space: nowrap`,
+      split: `display: grid; grid-template-columns: ${P ? 'minmax(0, 1fr) 520px' : '1fr'}; gap: 18px; align-items: start`,
+      formCol: `display: ${showEdit ? 'flex' : 'none'}; flex-direction: column; gap: 12px; min-width: 0`,
+      viewCol: `display: ${showView ? 'block' : 'none'}; min-width: 0`,
+      box: `border: 1px solid ${c.line}; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px`,
+      bh: `font-size: 14px; font-weight: 800; color: ${c.accT}`,
+      search: `${inpB}; gap: 8px; border-color: ${c.acc}`, found: `margin-left: auto; font-size: 11.5px; color: ${c.accT}; background: ${c.acc2}; padding: 2px 8px; border-radius: 99px; white-space: nowrap`,
+      g2: `display: grid; grid-template-columns: 1fr 1fr; gap: 8px`, g3: `display: grid; grid-template-columns: ${P ? '1fr 1fr 1.3fr' : '1fr 1fr'}; gap: 8px`,
+      fl: `display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: ${c.mute}; min-width: 0`,
+      inp: inpB + '; overflow: hidden; white-space: nowrap', inpE: inpB, inpS: inpB + '; min-height: 34px; font-weight: 500',
+      dateL: `display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: ${c.mute}`,
+      rowsHead: `display: grid; grid-template-columns: ${P ? 'minmax(0,1.6fr) 64px 64px 84px 92px 32px' : 'minmax(0,1fr) 52px 70px 64px 28px'}; gap: 6px; font-size: 11.5px; font-weight: 700; color: ${c.mute}; padding: 0 2px`,
+      rowE: `display: grid; grid-template-columns: ${P ? 'minmax(0,1.6fr) 64px 64px 84px 92px 32px' : 'minmax(0,1fr) 52px 70px 64px 28px'}; gap: 6px; align-items: center`,
+      cellT: inpB + '; overflow: hidden; white-space: nowrap; font-weight: 700', cellS: inpB + `; justify-content: center; font-size: 12.5px; padding: 0 4px; ${M ? 'display: none' : ''}`,
+      num: `min-width: 0; width: 100%; height: 40px; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; padding: 0 8px; font-size: 14px; text-align: right; box-sizing: border-box; -moz-appearance: textfield`,
+      amt: `text-align: right; font-size: 14px; ${M ? 'display: none' : ''}`,
+      del: `width: 28px; height: 32px; border: 0; background: none; color: ${c.red}; font-size: 14px; padding: 0`,
+      add: `min-height: 36px; padding: 0 14px; border-radius: 99px; border: 1.5px dashed ${c.acc}; background: ${c.acc2}; color: ${c.accT}; font-size: 13px; font-weight: 800`,
+      sumRow: `display: flex; align-items: center; justify-content: space-between; font-size: 14px; min-height: 34px`,
+      sumRowR: `display: flex; align-items: center; justify-content: space-between; font-size: 15px; min-height: 34px; color: ${c.red}; font-weight: 800`,
+      numW: `width: 120px; height: 38px; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; padding: 0 8px; font-size: 14px; text-align: right; box-sizing: border-box`,
+      paperWrap: `background: ${D ? '#0b0e0c' : '#e9ecef'}; border-radius: 14px; padding: 12px; overflow-x: auto`,
+      paper: `width: 100%; min-width: ${M ? '340px' : '0'}; aspect-ratio: 210 / 297; background: #fff; color: #111; border: 1px solid #2b8be6; padding: 22px 20px; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.12)`,
+      stamp: `position: absolute; right: 6px; top: 2px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #d94a6a; color: #d94a6a; display: inline-grid; place-items: center; font-size: 14px; font-weight: 800; transform: rotate(-12deg); opacity: .85`,
+      btn2: `min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid ${c.line}; display: inline-flex; align-items: center; font-weight: 700; font-size: 14px`,
+      btnP: `min-height: 44px; padding: 0 18px; border-radius: 12px; background: ${c.acc}; color: #fff; display: inline-flex; align-items: center; font-weight: 800; font-size: 14px`
+    };
+    const pRows = []; for (let i = 0; i < 10; i++) { const r = s.rows[i]; pRows.push(r ? { no: i + 1, name: r.name, spec: r.spec, q: num(r.q), p: num(r.p), amt: num((Number(r.q) || 0) * (Number(r.p) || 0)) } : { no: i + 1, name: '', spec: '', q: '', p: '', amt: '' }); }
+    return { t, pRows, qty: num(qty), sumTxt: won(sum), prevTxt: won(s.prev), totTxt: won(sum + (Number(s.prev) || 0)), prev: s.prev,
+      rows: s.rows.map((r, i) => ({ name: r.name, spec: r.spec, q: r.q, p: r.p, amt: num((Number(r.q) || 0) * (Number(r.p) || 0)), setQ: upd(i, 'q'), setP: upd(i, 'p'), del: () => this.setState({ rows: s.rows.filter((_, j) => j !== i) }) })),
+      addRow: () => this.setState({ rows: s.rows.concat([{ name: '로즈마리', spec: '100g', q: 1, p: 6000 }]) }),
+      setPrev: e => this.setState({ prev: e.target.value }),
+      docOpen: s.docOpen, isMob: M, openDoc: () => this.setState({ docOpen: true }), closeDoc: () => this.setState({ docOpen: false }),
+      mEdit: () => this.setState({ mTab: 'e' }), mView: () => this.setState({ mTab: 'v' }), sMEdit: tb(s.mTab === 'e'), sMView: tb(s.mTab === 'v'),
+      sPc: tb(P), sMob: tb(M), sDark: tb(D),
+      setPc: () => this.setState({ pc: true }), setMob: () => this.setState({ pc: false }), toggleDark: () => this.setState({ dark: !D }) };
+  }
+}
+</script>
+</body>
+</html>
