@@ -815,10 +815,10 @@ async function aucRoute(env, url) { const q = url.searchParams, p = url.pathname
   throw fail(404, 'not_found', '찾지 못한 경로예요'); }
 const aucNz = s => String(s || '').replace(/\s/g, '').toLowerCase();
 async function aucGoods(env, q) {   // 품목 이름으로 찾기 (일주일 동안 기억)
-  const { list, total } = await aucAll(env, '/katCode/goods', {}, 7 * 86400, 12), qq = aucNz(q);
+  const { list, total } = await aucAll(env, '/katCode/goods', {}, 7 * 86400, 20), qq = aucNz(q), AL = { 바질: '바실', 자스민: '쟈스민', 재스민: '쟈스민', 페퍼민트: '페파민트', 페퍼: '페파', 루꼴라: '로케트', 루콜라: '로케트', 라벤더: '라벤다' }, q2 = Object.keys(AL).reduce((t, k) => t.replace(k, AL[k]), qq);
   const all = list.map(g => ({ l: g.gds_lclsf_cd, ln: g.gds_lclsf_nm, m: g.gds_mclsf_cd, mn: g.gds_mclsf_nm, s: g.gds_sclsf_cd, sn: g.gds_sclsf_nm }));
-  const hit = qq ? all.filter(g => aucNz(g.sn).includes(qq) || aucNz(g.mn).includes(qq)) : [];
-  hit.sort((a, b) => (aucNz(a.mn).includes(qq) ? 0 : 1) - (aucNz(b.mn).includes(qq) ? 0 : 1) || aucNz(a.mn + a.sn).indexOf(qq) - aucNz(b.mn + b.sn).indexOf(qq));
+  const has = g => [qq, q2].some(x => x && (aucNz(g.sn).includes(x) || aucNz(g.mn).includes(x))), hit = qq ? all.filter(has) : [];
+  const food = g => /채소|양채|엽경채|산채|과채|근채|조미/.test(g.ln) ? 0 : 1; hit.sort((a, b) => food(a) - food(b) || (aucNz(a.mn).includes(qq) ? 0 : 1) - (aucNz(b.mn).includes(qq) ? 0 : 1));
   return { total, count: all.length, list: hit.slice(0, 40) }; }
 async function aucCorps(env, mrkt) { const { list } = await aucAll(env, '/katCode/corps', {}, 7 * 86400, 5);
   return { list: list.filter(c => String(c.corp_cd || '').startsWith(String(mrkt))).map(c => ({ cd: c.corp_cd, nm: c.corp_nm })) }; }
