@@ -2114,7 +2114,7 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .auc-ch{font-size:14px;font-weight:800}.auc-ch.up{color:#d2453a}.auc-ch.dn{color:#2f6fd0}.auc-ch small{font-weight:600;color:var(--mute)}html.dark .auc-ch.up{color:#e0675d}html.dark .auc-ch.dn{color:#7fb0f0}
 .auc-sub{margin:2px 0 0;font-size:13.5px;line-height:1.6}.auc-none{margin:4px 0 0;font-size:17px;font-weight:800}
 .auc-tb{border:1px solid var(--line);border-radius:16px;overflow:hidden}.auc-tt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:12px 14px}.auc-tt small{font-size:12px;color:var(--mute)}
-.auc-r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,.6fr);gap:8px;padding:9px 14px;border-top:1px solid var(--line);font-size:13.5px;align-items:center}
+.auc-r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr) minmax(0,.5fr) minmax(0,.5fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr);gap:8px;padding:9px 14px;border-top:1px solid var(--line);font-size:13.5px;align-items:center}
 .auc-r .n{text-align:right;font-variant-numeric:tabular-nums}.auc-r .o{min-width:0}.auc-r .w{font-size:12px;color:var(--mute)}.auc-r .w.odd{color:#c96f00}.auc-r.auc-th{background:var(--soft,var(--bg));font-size:12px;font-weight:700;color:var(--mute)}.auc-r.auc-th .n{text-align:right}
 .auc-cp{padding:9px 14px;border-top:1px solid var(--line);background:var(--acc2);color:var(--acc);font-weight:800;font-size:14px}
 @media(max-width:900px){.auc-split{grid-template-columns:minmax(0,1fr)}}
@@ -2123,7 +2123,7 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 @media(min-width:561px) and (max-width:1000px){.auc-finds .auc-fsug{z-index:31}}
 .auc-fsug .ck.dim span{color:var(--mute)}.auc-chip.c{border-color:#2f6fd0;background:rgba(47,111,208,.1);color:#2f6fd0}html.dark .auc-chip.c{border-color:#7fb0f0;color:#7fb0f0;background:rgba(127,176,240,.12)}
 @media(max-width:380px){.auc-fsug .ck small{display:none}}
-@media(max-width:560px){.auc-r{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.5fr)}.auc-r .w{display:none}.auc-big{font-size:28px}}
+@media(max-width:560px){.auc-r{grid-template-columns:minmax(0,1.4fr) minmax(0,.5fr) minmax(0,.9fr)}.auc-r .w{display:none}.auc-big{font-size:28px}}
 /* ---------- 거래명세서 ---------- */
 body.stm-on{overflow:hidden}
 .stm-bg{position:fixed;inset:0;z-index:300;background:rgba(15,20,17,.5);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto}
@@ -10675,12 +10675,12 @@ function aucResRender() { const el = $('auc-res'); if (!el) return; const D = au
     else { const PS = D.pv ? aucSum(D.pv.rows) : null, chg = PS && PS.unit === S.unit ? S.avg - PS.avg : null;
       hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)} (${esc(aucIt.g || '')}) · ${esc(mkNm)}${esc(fTxt)}</small>
         <div class="auc-hrow"><b class="auc-big">${aucNum(S.avg)}원</b><span class="auc-u">${esc(S.unit)} 평균</span>${chg !== null ? `<span class="auc-ch ${chg > 0 ? 'up' : chg < 0 ? 'dn' : ''}">${chg > 0 ? '▲ ' : chg < 0 ? '▼ ' : ''}${aucNum(Math.abs(chg))}원 ${chg > 0 ? '올랐어요' : chg < 0 ? '내렸어요' : '같아요'} <small>(${esc(D.pv.d.slice(5).replace('-', '/'))}보다)</small></span>` : ''}</div>
-        <p class="auc-sub">제일 싸게 팔린 곳 <span class="nw">${aucNum(S.lo)}원</span> · 제일 비싸게 팔린 곳 <span class="nw">${aucNum(S.hi)}원</span> · 산지 <span class="nw">${S.n}곳</span>에서 <span class="nw">${aucNum(S.q)}상자</span> 팔렸어요</p>`; } }
+        <p class="auc-sub">최저 <span class="nw">${aucNum(S.lo)}원</span> · 최고 <span class="nw">${aucNum(S.hi)}원</span> · 산지 <span class="nw">${S.n}곳</span>에서 <span class="nw">${aucNum(S.q)}상자</span> 팔렸어요</p>`; } }
   let tbl = ''; const R = D ? D.rows.filter(aucPass) : [];
   if (R.length) { const by = {}; R.forEach(r => (by[r.c] = by[r.c] || []).push(r)); const per = r => r.a / (aucKg(r.u) || 1);
     tbl = `<div class="auc-tb"><div class="auc-tt"><b>어디서 얼마에 팔렸나요?</b><small>${esc(dl)} · 경매 회사 · 산지별 · 원</small></div>
-      <div class="auc-r auc-th"><span>산지</span><span class="w">단위 · 등급</span><span class="n w">제일 쌀 때</span><span class="n">평균</span><span class="n w">제일 비쌀 때</span><span class="n">상자</span></div>
-      ${Object.keys(by).sort((a, b) => a.localeCompare(b, 'ko')).map(c => `<div class="auc-cp">${esc(c)}</div>` + by[c].slice().sort((a, b) => per(b) - per(a)).map(r => `<div class="auc-r"><span class="o">${esc(r.o || '산지 모름')}</span><span class="w${aucKg(r.u) && aucKg(r.u) !== 1 ? ' odd' : ''}">${esc([r.u, r.g].filter(Boolean).join(' · '))}</span><span class="n w">${aucNum(r.lo)}</span><b class="n">${aucNum(r.a)}</b><span class="n w">${aucNum(r.hi)}</span><span class="n">${aucNum(r.q)}</span></div>`).join('')).join('')}</div>`; }
+      <div class="auc-r auc-th"><span>산지</span><span class="w">단위</span><span class="w">등급</span><span class="n">상자</span><span class="n w">최저</span><span class="n w">최고</span><span class="n">평균</span></div>
+      ${Object.keys(by).sort((a, b) => a.localeCompare(b, 'ko')).map(c => `<div class="auc-cp">${esc(c)}</div>` + by[c].slice().sort((a, b) => per(b) - per(a)).map(r => `<div class="auc-r"><span class="o">${esc(r.o || '산지 모름')}</span><span class="w${aucKg(r.u) && aucKg(r.u) !== 1 ? ' odd' : ''}">${esc(r.u || '-')}</span><span class="w">${esc(r.g || '-')}</span><span class="n">${aucNum(r.q)}</span><span class="n w">${aucNum(r.lo)}</span><span class="n w">${aucNum(r.hi)}</span><b class="n">${aucNum(r.a)}</b></div>`).join('')).join('')}</div>`; }
   el.innerHTML = `<div class="auc-hero">${hero}</div>${tbl}`; }
 function aucPick(g) { if (!g) return; aucIt = { l: g.l, m: g.m, s: g.s, n: g.sn, g: g.ln + ' · ' + g.mn }; try { localStorage.setItem(AUC_LS + 'it', JSON.stringify(aucIt)); } catch (e) {}
   aucQ = ''; aucSug = null; const i = $('auc-q'); if (i) { i.value = ''; i.blur(); } aucSugRender(); aucLoad(); }

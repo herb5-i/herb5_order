@@ -22,7 +22,7 @@
 <div style="{{ t.note }}">
 <b style="{{ t.noteHead }}">결과 칸은 두 가지만 남겼어요</b> (예시 숫자예요)<br>
 1. <b>맨 위 큰 숫자</b> = 그날 1kg 평균 경매 값. 옆에 어제보다 얼마 올랐는지 · 내렸는지 (▲ 빨강 · ▼ 파랑), 아래 한 줄로 "제일 싸게 · 비싸게 팔린 값 · 몇 상자".<br>
-2. <b>어디서 얼마에 팔렸나요?</b> 표: 경매 회사 이름 줄(초록) 아래에 산지별로 제일 쌀 때 · 평균 · 제일 비쌀 때 · 상자. 회사 줄에는 이름만 있어요.<br>
+2. <b>어디서 얼마에 팔렸나요?</b> 표: 경매 회사 이름 줄(초록) 아래에 산지별로 상자 · 최저 · 최고 · 평균. 회사 줄에는 이름만 있어요.<br>
 <span style="{{ t.small }}">우리 판매가 비교 칸과 가격 흐름 그래프는 뺐어요. 날짜 · 품목 검색 · 경매 회사를 바꿔 보세요.</span>
 </div>
 
@@ -71,9 +71,9 @@
 <!-- 경매 회사 · 산지별 표 -->
 <div style="{{ t.tblBox }}">
 <div style="{{ t.tblH }}"><b>어디서 얼마에 팔렸나요?</b><small style="{{ t.mute }}">{{ dayLbl }} · 경매 회사 · 산지별 · 1kg 기준 · 원</small></div>
-<div style="{{ t.th }}"><span>산지</span><span style="{{ t.hx }}">단위 · 등급</span><span style="{{ t.hr }}">제일 쌀 때</span><span style="{{ t.hr }}">평균</span><span style="{{ t.hr }}">제일 비쌀 때</span><span style="{{ t.hr }}">상자</span></div>
+<div style="{{ t.th }}"><span>산지</span><span style="{{ t.hx }}">단위 · 등급</span><span style="{{ t.hr }}">상자</span><span style="{{ t.hx2 }}">최저</span><span style="{{ t.hx2 }}">최고</span><span style="{{ t.hr }}">평균</span></div>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
-<div style="{{ r.st }}"><b style="{{ r.c1 }}">{{ r.a }}</b><span style="{{ r.c2 }}">{{ r.b }}</span><span style="{{ r.cn }}">{{ r.lo }}</span><b style="{{ r.cn }}">{{ r.avg }}</b><span style="{{ r.cn }}">{{ r.hi }}</span><span style="{{ r.cn }}">{{ r.q }}</span></div>
+<div style="{{ r.st }}"><b style="{{ r.c1 }}">{{ r.a }}</b><span style="{{ r.c2 }}">{{ r.b }}</span><span style="{{ r.cn }}">{{ r.q }}</span><span style="{{ r.cn }}">{{ r.lo }}</span><span style="{{ r.cn }}">{{ r.hi }}</span><b style="{{ r.cn }}">{{ r.avg }}</b></div>
 </sc-for>
 <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><p style="{{ t.empty }}">{{ emptyTxt }}</p></sc-if>
 </div>
@@ -184,7 +184,7 @@ class Component extends DCLogic {
       dotSel: `fill: ${c.card}; stroke: ${c.acc}; stroke-width: 3`, lg1: `color: ${c.accT}; font-weight: 700`, lg2: `color: ${c.or}; font-weight: 700`, lg3: `color: ${c.accT}; opacity: .7`,
       tblBox: `border: 1px solid ${c.line}; border-radius: 16px; overflow: hidden`, tblH: `display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 12px 14px`,
       th: `display: grid; grid-template-columns: ${row6}; gap: 8px; padding: 9px 14px; background: ${c.soft}; font-size: 12px; font-weight: 700; color: ${c.mute}; border-top: 1px solid ${c.line}`,
-      hx: P ? '' : 'display: none', hr: 'text-align: right',
+      hx: P ? '' : 'display: none', hx2: P ? 'text-align: right' : 'display: none', hr: 'text-align: right',
       empty: `margin: 0; padding: 18px; text-align: center; font-size: 13.5px; color: ${c.mute}`,
       hero: `border: 1px solid ${c.line}; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; background: ${c.soft}`,
       heroLbl: `font-size: 13px; font-weight: 700; color: ${c.mute}`, heroBig: `font-size: ${P ? 34 : 30}px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.5px`, heroUnit: `font-size: 15px; font-weight: 700; color: ${c.mute}`,
@@ -219,7 +219,7 @@ class Component extends DCLogic {
       dayLong: s.sel.slice(5, 7).replace(/^0/, '') + '월 ' + s.sel.slice(8).replace(/^0/, '') + '일 (' + W(s.sel) + ')', heroPrice: A ? won(A.avg) + '원' : '경매 없음', heroUnit: A ? '1kg 평균' : '',
       chgTxt: A && prev ? (A.avg > prev.avg ? '▲ ' : A.avg < prev.avg ? '▼ ' : '') + won(Math.abs(A.avg - prev.avg)) + '원 ' + (A.avg >= prev.avg ? '올랐어요' : '내렸어요') + ' (' + pds.slice(5).replace('-', '/') + '보다)' : '',
       chgSt: `font-size: 14px; font-weight: 800; color: ${A && prev && A.avg > prev.avg ? c.red : c.blue}`,
-      heroSub: A ? `제일 싸게 팔린 곳 ${won(A.lo)}원 · 제일 비싸게 팔린 곳 ${won(A.hi)}원 · 산지 ${today.length}곳에서 ${A.q}상자 팔렸어요` : (BASE ? '일요일 · 휴일은 경매가 없어요. 다른 날을 골라 주세요' : '이 품목은 최근 3년 동안 경매 기록이 거의 없어요'),
+      heroSub: A ? `최저 ${won(A.lo)}원 · 최고 ${won(A.hi)}원 · 산지 ${today.length}곳에서 ${A.q}상자 팔렸어요` : (BASE ? '일요일 · 휴일은 경매가 없어요. 다른 날을 골라 주세요' : '이 품목은 최근 3년 동안 경매 기록이 거의 없어요'),
       ou: s.ou, ourTxt: won(ourP) + '원', aucTxt: A ? won(aucU) + '원' : '-',
       verdict: !A ? '고른 날은 경매가 없어서 비교할 수 없어요' : !ourP ? '우리 판매가를 넣어 주세요' : near ? `경매 값과 거의 같아요 (차이 ${won(Math.abs(gap))}원)` : `우리가 경매보다 ${won(Math.abs(gap))}원 ${gap > 0 ? '비싸요' : '싸요'} (${Math.abs(gp).toFixed(0)}%)`,
       verdictSt: `margin: 0; font-size: ${P ? 20 : 17}px; font-weight: 800; line-height: 1.4; color: ${!A || !ourP || near ? c.ink : gap > 0 ? c.or : c.blue}`,
