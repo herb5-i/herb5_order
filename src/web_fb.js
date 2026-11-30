@@ -165,6 +165,7 @@ function applyRole() {
   if (fbRole === 'super') membersInit();
   else if (fbRole === 'admin') fbStore.doc('members/' + SUPER_ID + '@' + idDomain()).get().then(d => { if (!d.exists) { document.body.classList.add('is-super'); membersInit(); } }).catch(() => {});   // 서버관리자 아이디가 아직 없을 때만: 관리자가 계정 관리에서 서버관리자 아이디(llchtj0508)를 만들 수 있어요
   else { document.querySelectorAll('[data-rsub]').forEach(b => b.classList.toggle('on', b.dataset.rsub === 'rules')); $('v-rules').classList.remove('sub-admin'); }
+  try { const r = $('v-rules'); if (r && r.dataset.cur) subSet('rules', r.dataset.cur, true); } catch (e) {}   // 등급이 정해진 뒤 숨긴 칸을 보고 있었으면 주문 정리로
   if (typeof homeSoon === 'function') homeSoon();
 }
 // 관리자는 로그인만으로 규칙 관리가 열려요 (화면 비밀번호 대신 계정 권한으로 지켜요)
