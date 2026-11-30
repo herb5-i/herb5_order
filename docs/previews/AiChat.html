@@ -44,7 +44,10 @@ h1{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.02em;margin:
 .site.mob .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:absolute;left:0;right:0;bottom:0;height:62px;background:var(--card);border-top:1px solid var(--line);font-size:11.5px;color:var(--mute);text-align:center;align-items:center}
 /* chat panel */
 .chat{background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;height:100%}
-.site.mob .chat{position:absolute;inset:0;border:0;z-index:3}
+.site.mob .chat{position:absolute;right:12px;left:12px;bottom:146px;height:540px;border:1px solid var(--line);border-radius:20px;z-index:3;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.site.mob .chat::after{content:"";position:absolute;right:28px;bottom:-9px;width:16px;height:16px;background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.site.mob .fab{width:54px;padding:0;justify-content:center;font-size:0;gap:0}
+.site.mob .fab::before{content:"💬";font-size:22px}
 .chat[hidden]{display:none}
 .site.closed{grid-template-columns:200px minmax(0,1fr)}
 .site.mob.closed{grid-template-columns:minmax(0,1fr)}
@@ -103,7 +106,8 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;border-radius:12px;
 .rolepick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rolepick span{font-weight:700;font-size:14px}
 .bot .ans{white-space:normal}
-.bot .ans p{margin:0 0 8px}.bot .ans p:last-child{margin:0}
+.bot .ans p{margin:0 0 12px}.bot .ans p:last-child{margin:0}
+.bot .hd{display:block;font-weight:800;color:var(--acc);margin-bottom:2px}.dark .bot .hd{color:#9fd9b6}
 .stop{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px inherit;font-family:inherit;cursor:pointer;margin-top:8px}
 .err{color:var(--bad)}
 .limit{background:var(--warnBg);border-radius:12px;padding:10px 12px;font-size:14px}
@@ -123,6 +127,7 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;border-radius:12px;
       <li>손님 답장 · 재고 숫자 · 가게 정보 같은 다른 질문에는 "사용법만 알려 드려요"라고만 답해요.</li>
       <li>관리자 · 게스트 모두 같아요. 그 등급이 못 쓰는 기능이면 한 줄로만 알려 줘요.</li>
       <li>[도움 됐어요] 버튼과 오늘 쓴 횟수는 없앴어요. (하루 100번 한도는 그대로예요)</li>
+      <li><b>답 모양:</b> 개선 메모 답변처럼 📌 한 줄 요약 · ✅ 이렇게 써요 · 👉 어디로 가요 제목으로 친절하게 써요. 창 위 ＋ 버튼은 <b>↻ 새 대화</b> 아이콘으로 바꿨어요.</li>
 </ol>
     <div style="font-size:13.5px;color:#5d6a62;margin-top:6px">아래 [지금 로그인한 사람]을 바꿔 가며 같은 질문을 해 보세요. 처음 물을 때 "AI 사용 허락" 창이 한 번 떠요. 답이 나오기까지 몇 초 ~ 30초쯤 걸려요.</div>
   </div>
@@ -151,7 +156,7 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;border-radius:12px;
     <section class="chat" id="chat" aria-label="AI 상담사">
       <div class="ch">
         <b>💬 AI 상담사</b>
-        <button class="ib" id="bNew" aria-label="새 대화" title="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="ib" id="bNew" aria-label="새 대화" title="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
         <button class="ib" id="bClose" aria-label="닫기" title="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="who" id="who"></div>
@@ -229,31 +234,13 @@ function render(t){
  parts.forEach((p,i)=>{if(i%2){h+=`<div class="draft">${esc(p.trim())}</div><div class="acts"><button class="ab" data-copy>📋 복사</button></div>`;return;}
   let go='';p=p.replace(/@@이동:\s*([^\n]+)/g,(m,x)=>{go+=`<button class="ab go" data-go="${esc(x.trim())}">${esc(x.trim())} 열기 →</button>`;return ''});
   let s=esc(p.trim()).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-  h+=s.split(/\n{2,}/).filter(x=>x.trim()).map(x=>'<p>'+x.replace(/\n/g,'<br>')+'</p>').join('');
+  h+=s.split(/\n{2,}/).filter(x=>x.trim()).map(x=>'<p>'+x.split('\n').map(l=>/^(📌|✅|👉|😥|💡|😊)/.test(l.trim())&&l.trim().length<40?`<span class="hd">${l.trim()}</span>`:l).join('<br>').replace(/<\/span><br>/g,'</span>')+'</p>').join('');
   if(go)h+=`<div class="acts">${go}</div>`;});
  return h;}
+let RULES='';
 function rules(){
  const r=ROLES[role];
- return `너는 허브(생잎) · 식용꽃 쇼핑몰 '허브아이'의 업무용 사이트 안에 있는 'AI 상담사'야. 너는 **사이트 사용 설명서** 역할만 해.
-
-[답하는 것 — 이것만]
-질문한 기능에 대해 딱 세 가지만 알려 줘.
-1. 무슨 기능인지 (한두 줄)
-2. 어떻게 쓰는지 ("1. 2. 3." 번호 줄, 화면 버튼 이름은 [송장 등록]처럼 대괄호로, 안내서에 있는 실제 이름 그대로)
-3. 어디로 가면 되는지 (맨 끝 줄에 "@@이동: 탭 이름" 한 줄. 탭 이름은 홈 · 정리 · 집계 보기 · 재고 관리 · 이슈 관리 · 고객 관리 · 기록·통계 · 시장 · 규칙 관리 중 하나)
-
-[답하지 않는 것]
-- 사이트 사용법이 아닌 질문(손님 답장 써 주기, 재고 · 주문 숫자, 가게 정보 · 배송 · 마감 · 보관법, 일 처리 판단, 잡담 등)에는 답하지 마. 이렇게만 말해: "저는 사이트 기능 사용법만 알려 드려요. 궁금한 기능 이름을 물어봐 주세요. (예: 송장 등록, 재고 고치기)"
-- 덧붙이는 설명 · 팁 · 예시 · 숫자 · 배경 이야기는 쓰지 마.
-
-[말하는 법]
-- 고등학생도 알아듣게 쉬운 한국어 해요체. 짧은 문장. 보통 4~8줄. 중요한 말은 **굵게**. 표 · 제목(#) 쓰지 마.
-- 안내서에 없는 기능은 지어내지 마. "그 기능은 안내서에 없어서 잘 모르겠어요."라고 해.
-- 너는 사이트 데이터를 직접 바꾸지 못해. 어디서 누르는지만 알려 줘.
-- 질문한 사람 등급은 ${r.t}이야. 이 등급이 못 쓰는 기능이면(안내서 "1-4. 등급별로 할 수 있는 것" 표 기준) 사용법 대신 "${r.t}는 이 기능을 쓸 수 없어요. ${role === 'admin' ? '서버관리자' : '관리자'}에게 부탁해 주세요."라고 한 줄로 알려 줘.
-
-[허브아이 사이트 안내서]
-${GUIDE||'(안내서를 아직 못 불러왔어요)'}`;}
+ return (RULES||'(규칙을 아직 못 불러왔어요)').split('{등급}').join(r.t).split('{부탁}').join(role==='admin'?'서버관리자':'관리자')+'\n\n[허브아이 사이트 안내서]\n'+(GUIDE||'(안내서를 아직 못 불러왔어요)');}
 async function ask(text){
  text=text.trim();if(busy||!text)return;
  if(getCnt()>=100){add('limit','오늘 질문 100번을 다 썼어요. 내일(한국 시간 0시)부터 다시 물어볼 수 있어요. 급한 건 사장님께 여쭤봐 주세요 🙏');return;}
@@ -278,13 +265,13 @@ async function ask(text){
   turns.pop();
  }finally{busy=false;$('send').disabled=false;log.scrollTop=log.scrollHeight;}
 }
-function setView(mob){site.classList.toggle('mob',mob);$('bPc').setAttribute('aria-pressed',!mob);$('bMob').setAttribute('aria-pressed',mob);}
-function openChat(o){chat.hidden=!o;fab.hidden=o;site.classList.toggle('closed',!o);}
+function setView(mob){site.classList.toggle('mob',mob);fab.hidden=!chat.hidden&&!mob;$('bPc').setAttribute('aria-pressed',!mob);$('bMob').setAttribute('aria-pressed',mob);}
+function openChat(o){chat.hidden=!o;fab.hidden=o&&!site.classList.contains('mob');site.classList.toggle('closed',!o);}
 $('bPc').onclick=()=>setView(false);$('bMob').onclick=()=>setView(true);
 $('bDark').onclick=e=>{const on=site.classList.toggle('dark');e.currentTarget.setAttribute('aria-pressed',on);};
 document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(busy)ctl?.abort();role=b.dataset.role;who();welcome();});
 $('bNew').onclick=()=>{if(busy)ctl?.abort();welcome();};
-$('bClose').onclick=()=>openChat(false);fab.onclick=()=>openChat(true);
+$('bClose').onclick=()=>openChat(false);fab.onclick=()=>openChat(chat.hidden);
 
 $('form').onsubmit=e=>{e.preventDefault();const v=$('q').value;$('q').value='';ask(v);};
 $('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit();}};
@@ -297,6 +284,7 @@ log.onclick=e=>{const b=e.target.closest('button');if(!b)return;
 };
 who();modes();welcome();
 fetch('ai_guide.md').then(r=>r.ok?r.text():'').then(t=>{GUIDE=t}).catch(()=>{});
+fetch('ai_rules.md').then(r=>r.ok?r.text():'').then(t=>{RULES=t}).catch(()=>{});
 (window.claude?.use?window.claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s}).catch(()=>{});
 }
 </script>

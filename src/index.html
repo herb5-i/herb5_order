@@ -11939,6 +11939,9 @@ html.dark .aip-rl{background:rgba(63,154,108,.18);color:#9fd9b6}
 .aip-me{align-self:flex-end;max-width:85%;background:var(--acc);color:#fff;border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:14.5px;overflow-wrap:anywhere}
 .aip-bot{align-self:flex-start;max-width:94%;background:var(--bg);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
 .aip-bot p{margin:0 0 8px}.aip-bot p:last-child{margin:0}
+.aip-bot .aip-hd{display:block;font-weight:800;color:var(--acc);margin-bottom:2px}
+html.dark .aip-bot .aip-hd{color:#9fd9b6}
+.aip-bot p+p{margin-top:12px}
 .aip-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .aip-acts button{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
 .aip-acts button.go{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -11958,21 +11961,23 @@ html.dark .aip-rl{background:rgba(63,154,108,.18);color:#9fd9b6}
   .aif{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:14px;width:52px;height:52px;padding:0;justify-content:center}
   .aif .aif-t{display:none}
   .aif svg{width:24px;height:24px}
-  .aip{inset:0;width:auto;height:auto;border-radius:0;border:0;padding-top:env(safe-area-inset-top,0px)}
-  html.aip-open,html.aip-open body{overflow:hidden}
+  .aip{right:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100% - 24px));height:min(540px,calc(100dvh - 180px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));border-radius:20px;overflow:visible}
+  .aip::after{content:"";position:absolute;right:20px;bottom:-9px;width:16px;height:16px;background:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg);border-bottom-right-radius:3px}   /* 말풍선 꼬리: 아래 💬 버튼을 가리켜요 */
+  .aip>.aip-h{border-radius:20px 20px 0 0}.aip>.aip-in{border-radius:0 0 20px 20px;background:inherit;position:relative;z-index:1}
+  .aif.on{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 }
 @media(max-width:360px){@media print{.aif,.aip{display:none!important}}
 </style>
 <button type="button" class="aif" id="aif" hidden aria-label="AI 상담사 열기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span class="aif-t">AI 상담사</span></button>
 <section class="aip" id="aip" hidden role="dialog" aria-label="AI 상담사">
   <div class="aip-h"><b>AI 상담사</b>
-    <button type="button" class="aip-ib" id="aip-new" aria-label="새 대화" title="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button type="button" class="aip-ib" id="aip-new" aria-label="새 대화 (처음부터)" title="새 대화 (처음부터)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
     <button type="button" class="aip-ib" id="aip-x" aria-label="닫기" title="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="aip-who" id="aip-who"></div>
   <div class="aip-log" id="aip-log" aria-live="polite"></div>
   <form class="aip-in" id="aip-f">
-    <div class="aip-row"><textarea id="aip-q" rows="1" placeholder="궁금한 기능을 물어보세요 (예: 송장 등록)" aria-label="AI 상담사에게 물어보기"></textarea>
+    <div class="aip-row"><textarea id="aip-q" rows="1" placeholder="궁금한 기능을 물어보세요" aria-label="AI 상담사에게 물어보기"></textarea>
       <button class="aip-send" id="aip-send" aria-label="보내기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     <div class="aip-foot"><span>AI 답은 틀릴 수 있어요.</span></div>
   </form>
@@ -11992,7 +11997,7 @@ html.dark .aip-rl{background:rgba(63,154,108,.18);color:#9fd9b6}
   }
   function welcome() {
     turns = [];
-    log.innerHTML = `<div class="aip-wel"><h3>안녕하세요 👋</h3><p>사이트 기능을 물어보면 알려 드려요.</p>
+    log.innerHTML = `<div class="aip-wel"><h3>안녕하세요 👋</h3><p>사이트 기능을 물어보시면 친절하게 알려 드릴게요 😊</p>
       <div class="aip-st"><i>1</i><span><b>무슨 기능</b>인지</span></div>
       <div class="aip-st"><i>2</i><span><b>어떻게 쓰는지</b> 순서대로</span></div>
       <div class="aip-st"><i>3</i><span><b>어디로 가는지</b> — 버튼을 누르면 그 탭으로 가요</span></div>
@@ -12000,7 +12005,7 @@ html.dark .aip-rl{background:rgba(63,154,108,.18);color:#9fd9b6}
   }
   function render(t) {   // 굵은 글씨 · 줄바꿈 · 맨 끝 [그 탭 열기 →] 버튼만
     let go = ''; const p = String(t).replace(/```[a-z]*\n?/g, '').replace(/@@이동:\s*([^\n]+)/g, (m, x) => { x = x.trim(); const k = Object.keys(TABS).find(n => x.startsWith(n)); if (k && !go) go = `<div class="aip-acts"><button type="button" class="go" data-go="${TABS[k]}">${esc(k)} 열기 →</button></div>`; return ''; });
-    return esc(p.trim()).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/\n{2,}/).filter(x => x.trim()).map(x => '<p>' + x.replace(/\n/g, '<br>') + '</p>').join('') + go;
+    return esc(p.trim()).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/\n{2,}/).filter(x => x.trim()).map(x => '<p>' + x.split('\n').map(l => /^(📌|✅|👉|😥|💡|😊)/.test(l.trim()) && l.trim().length < 40 ? `<span class="aip-hd">${l.trim()}</span>` : l).join('<br>').replace(/<\/span><br>/g, '</span>') + '</p>').join('') + go;   // 📌 ✅ 👉 줄은 초록 굵은 제목 (개선 메모 답변처럼)
   }
   function add(cls, html) { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
   async function ask(text) {
@@ -12021,7 +12026,7 @@ html.dark .aip-rl{background:rgba(63,154,108,.18);color:#9fd9b6}
       if (!out.trim()) throw new Error('AI가 답을 주지 않았어요. 다시 물어봐 주세요.');
       turns.push({ role: 'assistant', content: out });
       b.querySelector('[data-stop]').parentElement.remove();
-      b.insertAdjacentHTML('beforeend', '<div class="aip-acts"><button type="button" data-easy>더 쉽게 설명해 줘</button></div>');
+      if (/✅|\n\s*1\./.test(out)) b.insertAdjacentHTML('beforeend', '<div class="aip-acts"><button type="button" data-easy>더 쉽게 설명해 줘</button></div>');   // 사용법 답에만
     } catch (e) {
       const st = b.querySelector('[data-stop]'); if (st) st.parentElement.remove();
       ans.innerHTML = (out ? render(out) : '') + `<p class="aip-err">${esc(e.name === 'AbortError' ? '멈췄어요.' : e.message || '잠깐 연결이 끊겼어요. 다시 물어봐 주세요.')}</p>`;
@@ -12029,8 +12034,9 @@ html.dark .aip-rl{background:rgba(63,154,108,.18);color:#9fd9b6}
     } finally { busy = false; g('aip-send').disabled = false; log.scrollTop = log.scrollHeight; }
   }
   async function left() { const w = wurl(); if (!w) return; try { const tok = await window.h5Fb.token(); const r = await fetch(w + '/ai/left', { headers: { Authorization: 'Bearer ' + tok } }); if (r.ok) { const d = await r.json(); if (d.ready === false && !turns.length) add('aip-bot aip-err', 'AI 상담사 준비 중이에요. 사장님이 AI 사용 키를 넣으면 쓸 수 있어요.'); } } catch (e) {} }
-  function open(on) { pan.hidden = !on; fab.hidden = on; document.documentElement.classList.toggle('aip-open', on); if (on) { who(); if (!log.children.length) welcome(); left(); setTimeout(() => g('aip-q').focus({ preventScroll: true }), 50); } }
-  fab.onclick = () => open(true);
+  function open(on) { const mob = matchMedia('(max-width:999px)').matches; pan.hidden = !on; fab.hidden = on && !mob; fab.classList.toggle('on', on && mob); fab.setAttribute('aria-label', on && mob ? 'AI 상담사 닫기' : 'AI 상담사 열기'); fab.setAttribute('aria-expanded', on);   // 휴대폰: 💬 버튼 위 작은 말풍선 창, 버튼은 그대로 (다시 누르면 닫혀요)
+    if (on) { who(); if (!log.children.length) welcome(); left(); setTimeout(() => g('aip-q').focus({ preventScroll: true }), 50); } }
+  fab.onclick = () => open(pan.hidden);
   g('aip-x').onclick = () => open(false);
   g('aip-new').onclick = () => { if (busy && ctl) ctl.abort(); who(); welcome(); };
   g('aip-f').onsubmit = e => { e.preventDefault(); const v = g('aip-q').value; g('aip-q').value = ''; ask(v); };
