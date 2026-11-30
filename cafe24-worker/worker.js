@@ -897,7 +897,8 @@ async function aucRange(env, q) {   // 여러 날(최대 30일)을 한 번에: �
 // 사이트 사용 설명서만 해요 (사용자 요청 2026-12-01): 무슨 기능인지 · 어떻게 쓰는지 · 어디로 가는지. 그 밖의 질문엔 답하지 않아요.
 // 안내서(docs/ai_guide.md, 공개 저장소)를 읽고, 로그인한 사람의 등급으로 못 쓰는 기능이면 한 줄로 알려요.
 // 하루 300번 (가게 전체 · 한국 시간 0시에 다시 0). 손님 전화번호 · 주문번호 · 주소는 보내기 전에 한 번 더 가려요.
-const AI_SUPER = 'llchtj0508', AI_MODEL = 'claude-sonnet-5-5', AI_DAY_MAX = 300, AI_USER_MAX = 300;   // 하루 300번 (사용자 요청 2026-12-01, 100 → 300)
+const AI_SUPER = 'llchtj0508', AI_MODEL = 'claude-haiku-5-5',   // AI 종류: Haiku 5.5 (사용자 요청 2026-12-01, Sonnet → Haiku · 빠르고 쌈)
+      AI_DAY_MAX = 300, AI_USER_MAX = 300;   // 하루 300번 (사용자 요청 2026-12-01, 100 → 300)
 const AI_GUIDE_URL = 'https://herb5-i.github.io/herb5_order/docs/ai_guide.md';
 let aiGuideMem = { t: '', at: 0 };
 async function aiGuide() {
@@ -979,9 +980,9 @@ async function aiChat(env, b, who, cors) {
   const guide = await aiGuide();
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01' },
+    headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2026-10-21' },   // Haiku는 거절 시 다른 AI로 넘기기(fallbacks)가 없어요
     body: JSON.stringify({
-      model: AI_MODEL, max_tokens: 4000, stream: true, fallbacks: 'default',
+      model: AI_MODEL, max_tokens: 4000, stream: true,
       output_config: { effort: 'low' },
       system: [
         { type: 'text', text: '[허브아이 사이트 안내서]\n' + (guide || '(안내서를 불러오지 못했어요. 모르는 건 모른다고 답해.)'), cache_control: { type: 'ephemeral' } },

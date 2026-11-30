@@ -2984,6 +2984,85 @@ html{scrollbar-gutter:stable}
 /* 고객 관리 개편: 업무 탭 + 필터 + 한 표 */
 
 #v-crm .crm-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px}#v-crm .crm-bar .sp{flex:1}
+/* ---------- 고객 관리 › AI 고객상담 ---------- */
+#v-crm.ai-on{max-width:1320px!important}
+#v-crm.ai-on>:not(.crm-bar):not(#crm-ai){display:none!important}
+#v-crm.ai-on .crm-bar>:not(#crm-pills){display:none!important}
+#v-crm:not(.ai-on) #crm-ai{display:none}
+.csd{display:flex;flex-direction:column;gap:10px}
+.csd .hidden{display:none!important}
+.csd-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.csd-st{margin:0;font-size:13.5px;color:var(--mute)}
+.csd-sp{flex:1}
+.csd-set{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.csd-set small{color:var(--mute);font-weight:400}
+.csd-chk{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.csd-chk input{width:18px;height:18px;accent-color:var(--acc)}
+.csd-row{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}.csd-row>span{font-weight:700;color:var(--mute);font-size:13px}
+.csd-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.csd .f{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:13px;color:var(--mute);font-weight:700}
+.csd .f small{font-weight:400}
+.csd .f input,.csd .f select,.csd .f textarea{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;font:15px/1.45 inherit;font-family:inherit;font-weight:400;width:100%;box-sizing:border-box}
+.csd .f textarea{resize:vertical}
+.csd-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
+.csd-det .csd-acts .btn{flex:1;white-space:nowrap}
+.csd-empty{background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:28px 18px;text-align:center;color:var(--mute);font-size:14.5px}
+.csd-empty b{color:var(--ink);font-size:16px}.csd-empty p{margin:6px 0 12px}
+.csd-exn{margin:0;font-size:13px;color:var(--warn,#b86b00);background:var(--warnbg,#fff5e5);border-radius:10px;padding:6px 10px}
+.csd-flt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.csd-pill{min-height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.csd-pill b{font-weight:800;color:var(--mute)}
+.csd-pill.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}.csd-pill.on b{color:inherit}
+.csd-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 350px;gap:12px;align-items:start}
+@media(max-width:1240px){.csd-grid{grid-template-columns:250px minmax(0,1fr)}.csd-det{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(max-width:760px){.csd-grid{grid-template-columns:minmax(0,1fr)}.csd-det{display:flex!important;grid-template-columns:none;align-items:stretch}.csd-g2{grid-template-columns:minmax(0,1fr)}}
+.csd-box{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.csd-list{max-height:660px;overflow-y:auto}
+.csd-it{display:flex;gap:10px;padding:12px;border:0;border-bottom:1px solid var(--line);cursor:pointer;background:none;width:100%;text-align:left;color:inherit;font:inherit}
+.csd-it:last-child{border-bottom:0}.csd-it.on{background:var(--acc2)}
+.csd-av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#fff;white-space:nowrap;letter-spacing:-.5px}
+.csd-av.mall{background:#2f7d55}.csd-av.talk{background:#1fa463}.csd-av.sms{background:#4b5563}
+.csd-t{flex:1;display:flex;flex-direction:column}
+.csd-r1{display:flex;gap:6px;align-items:center}.csd-r1 b{font-size:14.5px}
+.csd-tm{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.csd-kind{font-size:12px;font-weight:700;color:#2f6fd0}html.dark .csd-kind{color:#79a8ff}
+.csd-r2{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.csd-none{padding:16px;margin:0;color:var(--mute)}
+.csd-s{font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.csd-s.need{background:#fff5e5;color:#b86b00}.csd-s.human{background:#fdecea;color:#b3261e}.csd-s.doing{background:var(--acc2);color:var(--acc)}.csd-s.done{background:var(--soft,#f0f3ef);color:var(--mute)}
+html.dark .csd-s.need{background:#2e2512;color:#f2a600}html.dark .csd-s.human{background:#3a1f1d;color:#ff8a80}
+.csd-thh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.csd-who{flex:1}.csd-who small{color:var(--mute)}
+.csd-back{display:none;width:36px;height:36px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;place-items:center;padding:0}
+@media(max-width:760px){.csd-back{display:grid}}
+.csd-msgs{height:500px;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+@media(max-width:760px){.csd-msgs{height:420px}}
+.csd-m{max-width:80%;padding:8px 12px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.csd-m.c{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px}
+.csd-m.a{align-self:flex-end;background:var(--acc);color:#fff;border-radius:16px 16px 4px 16px}
+.csd-m.staff{align-self:flex-end;background:#2f6fd0;color:#fff;border-radius:16px 16px 4px 16px}
+.csd-by{font-size:11.5px;color:var(--mute);margin:4px 2px -4px}.csd-by.r{align-self:flex-end}
+.csd-sys{align-self:center;font-size:12px;color:var(--mute);background:var(--soft,#f0f3ef);border-radius:99px;padding:2px 10px;text-align:center}
+.csd-pics{display:flex;gap:6px;margin-top:6px}.csd-pics i{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#f3d2e0,#b77a95)}
+.csd-reply{border-top:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:8px}
+.csd-aisw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.csd-sw{position:relative;width:40px;height:24px;flex:none;border-radius:99px;background:var(--line);border:0;cursor:pointer;padding:0}
+.csd-sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.csd-sw[aria-checked=true]{background:var(--acc)}.csd-sw[aria-checked=true]::after{left:19px}.csd-sw:disabled{opacity:.6;cursor:default}
+.csd-rrow{display:flex;gap:8px;align-items:flex-end}
+.csd-rrow textarea{flex:1;min-height:44px;resize:none;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:15px/1.45 inherit;font-family:inherit}
+.csd-det{display:flex;flex-direction:column;gap:12px}
+.csd-p{padding:12px 14px}
+.csd-p h4{font-size:14px;margin:0 0 8px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.csd-kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin:0}.csd-kv dt{color:var(--mute);white-space:nowrap}.csd-kv dd{margin:0}
+.csd-sum{background:var(--acc2);border-radius:12px;padding:10px 12px;font-size:14px}.csd-sum ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.csd-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.csd-seg button{position:relative;min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0 4px}
+.csd-seg button.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.csd-seg button.rec::after{content:"AI 추천";position:absolute;top:-8px;right:4px;font-size:10px;font-weight:800;background:#b86b00;color:#fff;border-radius:6px;padding:0 5px;line-height:15px}
+.csd-seg button:disabled{cursor:default}
+.csd-lock{font-size:13px;color:#b86b00;background:#fff5e5;border-radius:10px;padding:8px 10px;margin:10px 0 0}html.dark .csd-lock{background:#2e2512;color:#f2a600}
+.csd-tl{list-style:none;margin:0;padding:0;font-size:13px}.csd-tl li{display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}.csd-tl li:last-child{border-bottom:0}.csd-tl time{color:var(--mute);white-space:nowrap}
 .crm-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.crm-tabs::-webkit-scrollbar{display:none}
 .crm-tabs button{font:inherit;font-size:14px;font-weight:600;background:none;border:0;border-bottom:2px solid transparent;padding:9px 12px 8px;color:var(--mute);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;margin-bottom:-1px}
 .crm-tabs button:hover{color:var(--ink)}.crm-tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
@@ -3413,6 +3492,7 @@ html.dark .mkt{--mkb:#7fa8de;--mkr:#e8798a;--mkg:#6fd09c;--mkrb:rgba(232,121,138
     <div class="crm-geo hidden" id="crm-geo" data-sub="grade"></div>
     <div class="crm-scrim" id="crm-scrim"></div>
     <aside class="crm-drawer" id="crm-drawer" aria-label="고객 자세히"></aside>
+    <div class="csd" id="crm-ai"></div>
   </section>
 
   <section id="v-issue" class="hidden">
@@ -8015,12 +8095,12 @@ function crmRender() {
   if (!$('v-crm')) return; crmSyncLine();
   const D = crmData(), q = crmQ.trim().toLowerCase().replace(/\s+/g, '');
   crmGrade(D, crmGd || crmGcfg()); crmBoard();
-  if (!D.list.length) { $('crm-pills').innerHTML = ''; $('crm-sum').innerHTML = ''; $('crm-list').innerHTML = '<p class="crm-none">아직 고객 데이터가 없어요. 위의 <b>카페24에서 3년치 받기</b>를 눌러 주세요.</p>'; return; }
+  if (!D.list.length) { $('crm-pills').innerHTML = csdPill(); csdApply(); $('crm-sum').innerHTML = ''; $('crm-list').innerHTML = '<p class="crm-none">아직 고객 데이터가 없어요. 위의 <b>카페24에서 3년치 받기</b>를 눌러 주세요.</p>'; return; }
   if (!CRM_TABS.includes(crmP)) crmP = 'all';
   const isMap = crmView === 'map', cnt = k => { const f = CRM_P.find(p => p[0] === k)[2]; return D.list.filter(c => f(c, D)).length; }, due = crmFuDue(D), over = due.filter(c => c.fu.d < D.today).length;
   $('crm-pills').innerHTML = CRM_TABS.map(k => { const P = CRM_P.find(p => p[0] === k); let badge = '';
     if (k === 'call') { const n = cnt('call'); badge = (over ? ` <b class="crm-n" title="기한 지난 연락 약속">약속 ${over}</b>` : due.length ? ` <b class="crm-n soft" title="오늘 연락 약속">약속 ${due.length}</b>` : '') + (n ? ` <span class="crm-cnt">${n.toLocaleString('ko-KR')}</span>` : ''); }
-    return `<button type="button" role="tab" aria-selected="${k === crmP}" data-crmp="${k}" class="${k === crmP ? 'on' : ''}">${P[1]}${badge}</button>`; }).join('');
+    return `<button type="button" role="tab" aria-selected="${k === crmP && !csdOn}" data-crmp="${k}" class="${k === crmP && !csdOn ? 'on' : ''}">${P[1]}${badge}</button>`; }).join('') + csdPill(); csdApply();
   const fs = $('crm-flt'), fh = CRM_F.map(([k, l]) => `<option value="${k}">${l}</option>`).join(''); if (fs._h !== fh) { fs.innerHTML = fh; fs._h = fh; } fs.value = crmF;
   $('crm-geob').innerHTML = `<button type="button" data-crmview="list" class="${isMap ? '' : 'on'}" aria-pressed="${!isMap}">목록</button><button type="button" data-crmview="map" class="${isMap ? 'on' : ''}" aria-pressed="${isMap}">지도</button>`;
   $('crm-geo').classList.toggle('hidden', !isMap); $('crm-list').classList.toggle('hidden', isMap); document.querySelector('.crm-sumrow').classList.toggle('hidden', isMap);
@@ -8108,6 +8188,112 @@ function tblCrm() {
   return { title: '허브아이 고객 · ' + P[1], sub: L.length.toLocaleString('ko-KR') + '명' + (crmQ.trim() ? '   ·   검색 "' + crmQ.trim() + '"' : '') + (L.length > MAXR ? '   ·   위에서 ' + MAXR + '명만 (전체는 엑셀용 표 복사)' : '') + '   ·   ' + shareTime() + ' 기준',
     sections: [{ title: '', cols: [['고객', 'l'], ['지역', 'l'], ['마지막 주문', 'r'], ['주문', 'r'], ['평소 주기', 'r'], ['사는 품목', 'l'], [crmP === 'call' ? '늦음' : crmP === 'week' ? '예상' : '마지막', 'r']], rows }] };
 }
+// ---------- 고객 관리 › AI 고객상담 (사용자 요청 2026-12-01: 화면만 먼저 · 설정은 ⚙에서 나중에 고쳐요) ----------
+// 손님용 AI 상담사(쇼핑몰 · 톡톡 · 문자)를 연결하면 상담이 여기에 모여요. 지금은 연결 전이라 [예시 보기]로 모양만 볼 수 있어요.
+// 설정은 공용 규칙 rules.csai {on, auto, dayMax, notify, within, photo, ch:{mall,talk,sms}} — 관리자만 고쳐요.
+let csdOn = false, csdEx = false, csdSel = 0, csdF = 'open', csdCh = 'all', csdMob = 'list', csdSet = false, csdDec = {};
+const CSD_CH = { mall: '쇼핑몰', talk: '톡톡', sms: '문자' }, CSD_ST = { need: '확인 필요', human: '상담원 요청', doing: '처리 중', done: '처리 완료' };
+const CSD_ACT = ['재배송', '환불', '교환', '반품 받기', '취소 승인', '답만 하기'];
+const CSD_DEF = { on: false, auto: 'take', dayMax: 200, notify: 'bell', within: '받은 날', photo: true, ch: { mall: true, talk: false, sms: false } };
+const csdCfg = () => Object.assign({}, CSD_DEF, rules.csai || {}, { ch: Object.assign({}, CSD_DEF.ch, (rules.csai || {}).ch || {}) });
+const csdAdm = () => !document.body.classList.contains('is-guest');
+let CSD_EX = null;
+function csdExData() { if (CSD_EX) return CSD_EX; return CSD_EX = [
+  { id: 1, ch: 'talk', name: '김*수', p4: '1234', st: 'need', kind: '택배 사고', tm: '14:03', ord: '20261130-0000123', items: '식용꽃 혼합 30송이 × 1', pay: '11/30(월) 10:12 · 카드 · 13,900원', ost: '배송완료 · 12/1(화) 11:40 도착', trk: '예시 123-4567-8901', pics: 2,
+    sum: '꽃잎 끝이 갈색으로 시들어서 왔대요. 사진 2장 있어요. 받은 날 바로 알렸어요.', rec: '재배송', why: ['받은 날 바로 알렸어요 (도착 2시간 뒤)', '사진 2장으로 시든 게 보여요', '지난 주문 6번 · 처음 문의'],
+    draft: '안녕하세요, 허브아이예요 🌿\n받으신 식용꽃 상태가 좋지 않았다니 정말 죄송해요.\n확인해 보니 다시 보내 드릴게요. 내일 발송해서 모레 받으실 수 있어요.\n불편을 드려 죄송합니다 🙏',
+    msgs: [['c', '안녕하세요 꽃이 시들어서 왔어요ㅠㅠ', '14:01'], ['a', '안녕하세요, 허브아이 AI 상담사예요 🌿\n주문번호와 받는 분 전화 뒤 4자리를 알려 주시겠어요?', '14:01'], ['c', '20261130-0000123 1234', '14:02'], ['a', '확인했어요. 상태를 볼 수 있게 사진을 보내 주시겠어요? 📷', '14:02'], ['c', '📷 사진 2장', '14:03', 1], ['sys', '📥 AI가 택배 사고로 접수했어요', '14:03'], ['a', '사진 고마워요. 택배 사고로 접수했어요.\n직원이 확인한 뒤 연락드릴게요 🙏', '14:03']], log: [['14:01', '손님 문의 (톡톡)'], ['14:03', 'AI 접수 · 택배 사고 · 사진 2장']], ai: true },
+  { id: 2, ch: 'mall', name: '이*영', p4: '5678', st: 'need', kind: '취소', tm: '13:20', ord: '20261201-0000456', items: '애플민트 100g × 2', pay: '12/1(화) 09:40 · 무통장 · 15,800원', ost: '배송준비중 · 아직 포장 전', trk: '아직 없음',
+    sum: '날짜를 잘못 골라서 취소하고 싶대요. 아직 포장 전이에요.', rec: '취소 승인', why: ['배송준비중 · 마감 전 접수', '포장 전이라 바로 취소할 수 있어요'],
+    draft: '안녕하세요, 허브아이예요 🌿\n요청하신 주문 취소를 해 드렸어요.\n결제하신 방법으로 환불돼요. 영업일 기준 2~3일 걸릴 수 있어요 😊',
+    msgs: [['c', '주문 취소 되나요? 날짜를 잘못했어요', '13:18'], ['a', '안녕하세요, 허브아이 AI 상담사예요 🌿\n주문번호와 받는 분 전화 뒤 4자리를 알려 주세요.', '13:18'], ['c', '20261201-0000456 / 5678', '13:19'], ['sys', '📥 AI가 취소 요청으로 접수했어요', '13:20'], ['a', '아직 포장 전이라 취소 요청을 접수했어요.\n직원이 확인하고 처리해 드릴게요 😊', '13:20']], log: [['13:18', '손님 문의 (쇼핑몰)'], ['13:20', 'AI 접수 · 취소']], ai: true },
+  { id: 3, ch: 'sms', name: '박*진', p4: '9012', st: 'human', kind: '교환', tm: '12:47', ord: '20261128-0000789', items: '로즈마리 100g × 1', pay: '11/27(금) 12:30 · 카드 · 9,900원', ost: '배송완료 · 11/28(토) 도착', trk: '예시 987-6543-2100',
+    sum: '잎이 너무 작아서 바꿔 달래요. 받은 지 3일 지났고 화가 나 있어서 AI가 사람 연결을 했어요.', rec: '답만 하기', why: ['받은 지 3일 지났어요', '사진이 없어요', '말투가 화가 나 있어요 → 사람이 답하는 게 좋아요'],
+    draft: '안녕하세요, 허브아이예요.\n불편을 드려 정말 죄송해요. 받으신 로즈마리 사진을 한 장 보내 주시면 바로 확인해 볼게요 🙏',
+    msgs: [['c', '[허브아이] 로즈마리 잎이 너무 작아요 바꿔주세요', '12:44'], ['a', '[허브아이] AI 상담사예요. 주문번호와 받는 분 전화 뒤 4자리를 보내 주세요.', '12:44'], ['c', '20261128-0000789 9012 빨리 해주세요', '12:46'], ['sys', '🙋 AI가 상담원 연결을 요청했어요 (AI 멈춤)', '12:47']], log: [['12:44', '손님 문자'], ['12:47', 'AI → 상담원 연결 요청']], ai: false },
+  { id: 4, ch: 'mall', name: '최*민', p4: '3456', st: 'done', kind: '배송 문의', tm: '11:05', ord: '—', items: '—', pay: '—', ost: '—', trk: '—', sum: '언제 받는지 물어봐서 AI가 발송 시간을 안내하고 끝났어요.', rec: '답만 하기', why: ['주문 확인 없이 안내만 했어요'], draft: '',
+    msgs: [['c', '오늘 주문하면 언제 와요?', '11:04'], ['a', '안녕하세요, 허브아이 AI 상담사예요 🌿\n평일 오후 1시 10분까지 결제하시면 그날 보내 드려요 📦', '11:04'], ['sys', '✅ AI가 답하고 끝났어요', '11:05']], log: [['11:04', '손님 문의'], ['11:05', 'AI가 답하고 끝냄']], ai: true }]; }
+const csdData = () => csdEx ? csdExData() : [];   // 손님용 AI 상담사를 연결하면 여기서 진짜 상담을 불러와요
+const csdOpenN = () => csdData().filter(c => c.st !== 'done').length;
+function csdPill() { const n = csdOpenN(); return `<button type="button" role="tab" aria-selected="${csdOn}" data-csdon="1" class="${csdOn ? 'on' : ''}">AI 고객상담${n ? ` <b class="crm-n">${n}</b>` : ''}</button>`; }
+function csdApply() { const v = $('v-crm'); if (!v) return; v.classList.toggle('ai-on', csdOn); if (csdOn) csdRender(); }
+function csdRender() {
+  const box = $('crm-ai'); if (!box) return; const L = csdData(), adm = csdAdm(), cfg = csdCfg();
+  const F = L.filter(c => (csdF === 'open' ? c.st !== 'done' : csdF === 'all' || c.st === csdF) && (csdCh === 'all' || c.ch === csdCh));
+  if (!F.find(c => c.id === csdSel)) csdSel = F.length ? F[0].id : 0;
+  const cnt = k => L.filter(c => k === 'open' ? c.st !== 'done' : k === 'all' || c.st === k).length;
+  const pills = [['open', '확인할 것'], ['need', '확인 필요'], ['human', '상담원 요청'], ['done', '처리 완료'], ['all', '전체']].map(([k, l]) => `<button type="button" class="csd-pill${csdF === k ? ' on' : ''}" data-csdf="${k}">${l} <b>${cnt(k)}</b></button>`).join('')
+    + '<span class="csd-sp"></span>' + [['all', '모든 채널'], ['mall', '쇼핑몰'], ['talk', '톡톡'], ['sms', '문자']].map(([k, l]) => `<button type="button" class="csd-pill${csdCh === k ? ' on' : ''}" data-csdc="${k}">${l}</button>`).join('');
+  const chOn = Object.keys(CSD_CH).filter(k => cfg.ch[k]).map(k => CSD_CH[k]).join(' · ') || '없음';
+  const head = `<div class="csd-top"><p class="csd-st">${cfg.on ? '🟢 손님 AI 상담 켜짐' : '⚪ 손님 AI 상담 꺼짐 · 아직 연결 전'} · 채널 ${esc(chOn)} · 하루 ${esc(cfg.dayMax)}번</p><span class="csd-sp"></span>
+    <button type="button" class="btn sm${csdEx ? ' on' : ''}" data-csdex="1" aria-pressed="${csdEx}">${csdEx ? '예시 끄기' : '예시 보기'}</button>${adm ? `<button type="button" class="btn sm" data-csdset="1" aria-expanded="${csdSet}">⚙ 설정</button>` : ''}</div>`;
+  const set = csdSet && adm ? `<div class="csd-set" id="csd-set"><b>손님 AI 상담 설정</b> <small>나중에 언제든 고칠 수 있어요 · 모든 기기에 같이 적용</small>
+    <label class="csd-chk"><input type="checkbox" id="cs-on" ${cfg.on ? 'checked' : ''}> 손님 AI 상담 켜기 <small>(연결이 끝나야 실제로 동작해요)</small></label>
+    <div class="csd-row"><span>채널</span>${Object.keys(CSD_CH).map(k => `<label class="csd-chk"><input type="checkbox" data-csch="${k}" ${cfg.ch[k] ? 'checked' : ''}> ${CSD_CH[k]}</label>`).join('')}</div>
+    <div class="csd-g2"><label class="f">AI는 어디까지<select id="cs-auto"><option value="take" ${cfg.auto === 'take' ? 'selected' : ''}>안내 + 접수까지 (처리는 관리자)</option><option value="info" ${cfg.auto === 'info' ? 'selected' : ''}>안내만 (접수도 사람이)</option></select></label>
+    <label class="f">손님 상담 하루 한도<input id="cs-max" type="number" min="10" max="1000" step="10" value="${esc(cfg.dayMax)}"></label>
+    <label class="f">상담원 연결 알림<select id="cs-ntf"><option value="bell" ${cfg.notify === 'bell' ? 'selected' : ''}>사이트 종 알림</option><option value="bellpush" ${cfg.notify === 'bellpush' ? 'selected' : ''}>종 알림 + 휴대폰 알림</option></select></label>
+    <label class="f">반품 · 교환은 언제까지 알려야 하나요<input id="cs-within" value="${esc(cfg.within)}" placeholder="예: 받은 날"></label></div>
+    <label class="csd-chk"><input type="checkbox" id="cs-photo" ${cfg.photo ? 'checked' : ''}> 택배 사고 · 반품은 사진 꼭 받기</label>
+    <div class="csd-acts"><button type="button" class="btn sm" data-csdset="1">닫기</button><button type="button" class="btn sm pri" data-csdsave="1">저장</button></div><p class="msg" id="cs-msg"></p></div>` : '';
+  if (!L.length) { box.innerHTML = head + set + `<div class="csd-empty"><b>아직 손님 상담이 없어요</b><p>손님용 AI 상담사(쇼핑몰 · 톡톡 · 문자)를 연결하면 상담이 여기에 모여요.<br>AI가 주문을 확인하고 접수한 취소 · 반품 · 교환 · 택배 사고를 여기서 보고 정해요.</p><button type="button" class="btn sm" data-csdex="1">예시로 미리 보기</button></div>`; return; }
+  const c = L.find(x => x.id === csdSel), mob = matchMedia('(max-width:760px)').matches;
+  const list = `<div class="csd-box csd-list${mob && csdMob !== 'list' ? ' hidden' : ''}" aria-label="상담 목록">${F.length ? F.map(x => `<button type="button" class="csd-it${x.id === csdSel ? ' on' : ''}" data-csdsel="${x.id}"><span class="csd-av ${x.ch}">${CSD_CH[x.ch]}</span><span class="csd-t"><span class="csd-r1"><b>${esc(x.name)}</b><span class="csd-s ${x.st}">${CSD_ST[x.st]}</span><span class="csd-tm">${x.tm}</span></span><span class="csd-kind">${esc(x.kind)}</span><span class="csd-r2">${esc((x.msgs.filter(m => m[0] === 'c').slice(-1)[0] || ['', ''])[1])}</span></span></button>`).join('') : '<p class="csd-none">여기에 해당하는 상담이 없어요</p>'}</div>`;
+  if (!c) { box.innerHTML = head + set + pillsWrap(pills) + `<div class="csd-grid">${list}</div>`; return; }
+  const d = csdDec[c.id] || { act: c.rec, day: isoDate(new Date(Date.now() + 864e5)), amt: '', memo: '', reply: c.draft }, dis = adm ? '' : 'disabled', hideR = mob && csdMob === 'list' ? ' hidden' : '';
+  const thread = `<div class="csd-box csd-th${hideR}"><div class="csd-thh"><button type="button" class="csd-back" data-csdback="1" aria-label="목록으로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="csd-av ${c.ch}">${CSD_CH[c.ch]}</span><span class="csd-who"><b>${esc(c.name)}</b> <small>전화 뒤 ${c.p4} · ${CSD_CH[c.ch]}</small></span><span class="csd-s ${c.st}">${CSD_ST[c.st]}</span></div>
+    <div class="csd-msgs" id="csd-msgs">${c.msgs.map(m => m[0] === 'sys' ? `<div class="csd-sys">${esc(m[1])} · ${m[2]}</div>` : `<div class="csd-by${m[0] === 'c' ? '' : ' r'}">${m[0] === 'c' ? '손님' : m[0] === 'staff' ? '직원' : 'AI'} · ${m[2]}</div><div class="csd-m ${m[0]}">${esc(m[1])}${m[3] ? '<span class="csd-pics">' + '<i></i>'.repeat(c.pics || 1) + '</span>' : ''}</div>`).join('')}</div>
+    <div class="csd-reply"><div class="csd-aisw"><button type="button" class="csd-sw" data-csdai="1" role="switch" aria-checked="${c.ai}" aria-label="AI 자동 답" ${dis}></button><span>${c.ai ? 'AI가 손님에게 자동으로 답해요' : 'AI 멈춤 · 직원이 답해요'}</span></div>
+    <div class="csd-rrow"><textarea id="csd-rp" rows="1" placeholder="${adm ? '손님에게 직접 답 보내기' : '게스트는 보기만 할 수 있어요'}" ${dis}></textarea><button type="button" class="btn pri" data-csdsend="1" ${dis}>보내기</button></div></div></div>`;
+  const det = `<div class="csd-det${hideR}">
+    <div class="csd-box csd-p"><h4>🧾 손님 · 주문</h4><dl class="csd-kv"><dt>손님</dt><dd>${esc(c.name)} · 전화 뒤 ${c.p4}</dd><dt>주문</dt><dd>${esc(c.ord)}</dd><dt>상품</dt><dd>${esc(c.items)}</dd><dt>결제</dt><dd>${esc(c.pay)}</dd><dt>배송</dt><dd>${esc(c.ost)}</dd><dt>송장</dt><dd>${esc(c.trk)}</dd></dl></div>
+    <div class="csd-box csd-p"><h4>🤖 AI 요약 · 추천</h4><div class="csd-sum"><b>${esc(c.kind)}</b> · ${esc(c.sum)}<br><b>AI 추천: ${esc(c.rec)}</b><ul>${c.why.map(w => '<li>' + esc(w) + '</li>').join('')}</ul></div></div>
+    <div class="csd-box csd-p"><h4>✅ 처리 정하기${adm ? '' : ' <span class="csd-s done">보기만</span>'}</h4>
+      <div class="csd-seg" role="radiogroup" aria-label="처리">${CSD_ACT.map(a => `<button type="button" role="radio" aria-checked="${d.act === a}" class="${d.act === a ? 'on' : ''}${a === c.rec && a !== '답만 하기' ? ' rec' : ''}" data-csdact="${a}" ${dis}>${a}</button>`).join('')}</div>
+      ${d.act === '재배송' ? `<div class="csd-g2"><label class="f">보낼 날<input type="date" id="csd-day" value="${d.day}" ${dis}></label><label class="f">보낼 상품<input id="csd-item" value="${esc(c.items)}" ${dis}></label></div>` : ''}
+      ${d.act === '환불' ? `<div class="csd-g2"><label class="f">환불 금액<input id="csd-amt" inputmode="numeric" placeholder="예: 13900" value="${esc(d.amt)}" ${dis}></label><label class="f">방법<select ${dis}><option>결제한 방법으로</option><option>적립금</option></select></label></div>` : ''}
+      ${d.act === '교환' ? `<label class="f">무엇으로 바꿔 드릴까요<input placeholder="예: 로즈마리 100g (큰 잎)" ${dis}></label>` : ''}
+      <label class="f">손님에게 보낼 답장 <small>(AI 초안 · 고칠 수 있어요)</small><textarea id="csd-rep" rows="4" ${dis}>${esc(d.reply)}</textarea></label>
+      <label class="f">직원 메모 <small>(손님에게 안 보여요)</small><textarea id="csd-memo" rows="2" placeholder="예: 내일 첫 상자로 재배송" ${dis}>${esc(d.memo)}</textarea></label>
+      ${adm ? `<div class="csd-acts"><button type="button" class="btn" data-csdsave2="1">저장</button><button type="button" class="btn pri" data-csddone="1" title="정한 처리를 반영하고 답장을 보내요">처리 완료</button></div>` : '<p class="csd-lock">게스트는 보기만 할 수 있어요. 처리는 관리자가 정해요.</p>'}</div>
+    <div class="csd-box csd-p"><h4>🕘 기록</h4><ul class="csd-tl">${c.log.map(([t, x]) => `<li><time>${t}</time><span>${esc(x)}</span></li>`).join('')}</ul></div></div>`;
+  box.innerHTML = head + set + pillsWrap(pills) + (csdEx ? '<p class="csd-exn">예시예요 · 진짜 손님 · 주문이 아니라 눌러도 카페24에 반영되지 않아요</p>' : '') + `<div class="csd-grid">${list}${thread}${det}</div>`;
+  const ms = $('csd-msgs'); if (ms) ms.scrollTop = ms.scrollHeight;
+  function pillsWrap(p) { return `<div class="csd-flt">${p}</div>`; }
+}
+function csdKeep() { const c = csdData().find(x => x.id === csdSel); if (!c) return; const d = csdDec[c.id] || { act: c.rec, reply: c.draft }; const g = id => $(id) ? $(id).value : undefined;
+  csdDec[c.id] = Object.assign({}, d, { day: g('csd-day') ?? d.day, amt: g('csd-amt') ?? d.amt, memo: g('csd-memo') ?? d.memo, reply: g('csd-rep') ?? d.reply }); }
+const csdNow = () => new Date().toTimeString().slice(0, 5);
+async function csdSaveCfg() { const m = $('cs-msg'), keep = JSON.stringify(rules.csai || null);
+  const v = { on: $('cs-on').checked, auto: $('cs-auto').value, dayMax: Math.max(10, Math.min(1000, Math.round(+$('cs-max').value || 200))), notify: $('cs-ntf').value, within: $('cs-within').value.trim().slice(0, 40) || '받은 날', photo: $('cs-photo').checked, ch: {} };
+  document.querySelectorAll('[data-csch]').forEach(x => v.ch[x.dataset.csch] = x.checked); rules.csai = v;
+  try { if (typeof rulesDoc !== 'undefined' && rulesDoc) { await rulesDoc.update({ 'rules.csai': clone(v), updatedAt: new Date().toISOString() }); try { const sv = JSON.parse(rulesSavedJ); sv.csai = clone(v); rulesSavedJ = JSON.stringify(sv); } catch (e) {} } else await saveRules();
+    csdSet = false; csdRender(); shareToast('설정을 저장했어요'); }
+  catch (er) { rules.csai = JSON.parse(keep); if (m) { m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + (er.message || er); } } }
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-csdon],[data-crmp],[data-csdf],[data-csdc],[data-csdex],[data-csdset],[data-csdsave],[data-csdsel],[data-csdback],[data-csdact],[data-csdai],[data-csdsend],[data-csdsave2],[data-csddone]'); if (!t) return;
+  if (t.dataset.crmp) { if (csdOn) { csdOn = false; csdApply(); } return; }   // 다른 고객 보기 칸으로
+  if (t.dataset.csdon) { csdOn = true; crmRender(); return; }
+  if (!t.closest('#crm-ai')) return;
+  const c = csdData().find(x => x.id === csdSel);
+  if (t.dataset.csdf) { csdKeep(); csdF = t.dataset.csdf; csdRender(); }
+  else if (t.dataset.csdc) { csdKeep(); csdCh = t.dataset.csdc; csdRender(); }
+  else if (t.dataset.csdex) { csdEx = !csdEx; csdSel = 0; csdMob = 'list'; crmRender(); }
+  else if (t.dataset.csdset) { csdSet = !csdSet; csdRender(); }
+  else if (t.dataset.csdsave) csdSaveCfg();
+  else if (t.dataset.csdsel) { csdKeep(); csdSel = +t.dataset.csdsel; csdMob = 'thread'; csdRender(); }
+  else if (t.dataset.csdback) { csdMob = 'list'; csdRender(); }
+  else if (t.dataset.csdact) { csdKeep(); csdDec[csdSel].act = t.dataset.csdact; csdRender(); }
+  else if (!c) return;
+  else if (t.dataset.csdai) { c.ai = !c.ai; c.log.push([csdNow(), c.ai ? 'AI 자동 답 다시 켬' : 'AI 멈춤 · 직원이 답하기']); csdRender(); }
+  else if (t.dataset.csdsend) { csdKeep(); const v = ($('csd-rp').value || '').trim(); if (!v) return; c.msgs.push(['staff', v, csdNow()]); c.ai = false; c.log.push([csdNow(), '직원이 직접 답함 (AI 멈춤)']); if (c.st !== 'done') c.st = 'doing'; crmRender(); }
+  else if (t.dataset.csdsave2) { csdKeep(); if (c.st !== 'done') c.st = 'doing'; c.log.push([csdNow(), '관리자 저장 · ' + csdDec[c.id].act]); shareToast('저장했어요 · 아직 안 보냈어요'); crmRender(); }
+  else if (t.dataset.csddone) { csdKeep(); const d = csdDec[c.id], c24 = ['재배송', '환불', '취소 승인', '교환', '반품 받기'].includes(d.act);
+    if (c24 && !confirmTap(t, 'csd' + c.id, '한 번 더 누르면 카페24에 반영돼요')) return;
+    if (d.reply && d.reply.trim()) c.msgs.push(['staff', d.reply.trim(), csdNow()]); c.st = 'done'; c.log.push([csdNow(), '처리 완료 · ' + d.act + (csdEx ? ' (예시라 카페24에는 반영 안 함)' : '')]); shareToast(d.act + ' 처리 완료' + (csdEx ? ' (예시)' : '')); crmRender(); }
+});
+let csdMq = matchMedia('(max-width:760px)').matches;
+addEventListener('resize', () => { const m = matchMedia('(max-width:760px)').matches; if (csdOn && m !== csdMq) { csdKeep(); csdRender(); } csdMq = m; });   // 휴대폰 ↔ PC 폭이 바뀔 때만 다시 그려요 (휴대폰 자판이 올라와도 쓰던 글은 그대로)
 function crmTsv(L) { return ['고객\t받는 분\t지역\t채널\t첫 구매\t마지막 주문\t주문 수\t평소 주기\t사는 품목\t태그\t메모'].concat(L.map(c => [c.label, c.rn || '', c.r, CRM_CHN[c.chMain], c.first, c.last, c.n, c.cyc || '', c.top.map(x => x[0] + ' ' + x[1]).join(', '), c.tags.join(','), c.note.replace(/\s+/g, ' ')].join('\t'))).join('\n'); }
 document.addEventListener('click', async e => {
   const t = e.target;
