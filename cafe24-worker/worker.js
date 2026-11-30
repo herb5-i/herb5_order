@@ -4,7 +4,7 @@
 //
 // Cloudflare 설정 (대시보드 → 이 Worker → Settings)
 //   Variables:  CAFE24_MALL_ID, CAFE24_CLIENT_ID, REDIRECT_URI, FIREBASE_PROJECT, ALLOWED_ORIGIN
-//   Secret:     CAFE24_CLIENT_SECRET
+//   Secret:     CAFE24_CLIENT_SECRET, DATA_GO_KR_KEY (공공데이터포털 인증키 · 경매 가격)
 //   KV binding: TOKENS
 //   Cron:       0 18 * * *   (매일 새벽 3시(한국)에 토큰을 미리 갱신해서 2주 만료를 막고, 보낼 날이 된 날짜 지정 주문의 배송보류를 풀어요)
 
@@ -18,6 +18,9 @@ export default {
       const url = new URL(req.url);
       if (req.method === 'GET' && /^\/img\/[a-z0-9]{6,24}\.png$/.test(url.pathname)) return imgGet(env, url.pathname.slice(5, -4));   // 공지 이미지는 누구나 볼 수 있어요
       if (req.method === 'GET' && url.pathname === '/fb/read') return fbRead(env, url.searchParams.get('k'));   // 개선 메모: 읽기 전용 주소(키가 맞을 때만) — Claude가 읽어요
+      if (req.method === 'GET' && url.pathname.startsWith('/auc/')) {   // 경매 가격(공공데이터): 로그인한 사람, 또는 개선 메모 읽기 키가 맞을 때(Claude가 확인용으로) — 읽기만 해요
+        const k = url.searchParams.get('k'), fk = k ? await env.TOKENS.get('fbkey') : null; if (!(k && fk && k === fk)) await checkUser(req, env);
+        return json(await aucRoute(env, url), cors); }
       const who = await checkUser(req, env);                       // 로그인한 사람인지 확인
       if (url.pathname === '/status') return json(await status(env, who), cors);
       if (url.pathname === '/auth-url') { needAdmin(who); return json({ url: authUrl(env, url.searchParams.get('state') || '') }, cors); }
@@ -783,3 +786,54 @@ async function imgGet(env, id) {
   if (!v) return new Response('not found', { status: 404 });
   return new Response(v, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=31536000, immutable', 'Access-Control-Allow-Origin': '*' } });
 }
+
+// ---------- 경매 가격 (공공데이터포털 · 한국농수산식품유통공사 전국 공영도매시장 정산정보 · 농축수산물 표준코드) ----------
+// 인증키는 Cloudflare Secret DATA_GO_KR_KEY 에만 있어요. 가락시장 = 도매시장코드 110001
+const AUC_BASE = 'https://apis.data.go.kr/B552845';
+const aucKey = env => { const k = String(env.DATA_GO_KR_KEY || '').trim(); if (!k) throw fail(500, 'nokey', 'Cloudflare에 공공데이터 인증키(DATA_GO_KR_KEY)가 없어요'); return /%[0-9A-Fa-f]{2}/.test(k) ? decodeURIComponent(k) : k; };
+const aucYmd = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : '';
+const aucKst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const aucList = d => { const it = d && d.response && d.response.body && d.response.body.items; const x = it && (it.item || it); return Array.isArray(x) ? x : x && typeof x === 'object' ? [x] : []; };
+async function aucCall(env, path, params, ttl) {
+  const u = new URL(AUC_BASE + path); u.searchParams.set('serviceKey', aucKey(env)); u.searchParams.set('returnType', 'json');
+  Object.entries(params || {}).forEach(([k, v]) => { if (v !== undefined && v !== null && v !== '') u.searchParams.set(k, String(v)); });
+  const ckey = new Request('https://auc-cache.local' + path + '?' + Object.entries(params || {}).filter(([, v]) => v !== undefined && v !== null && v !== '').sort().map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&'));
+  if (ttl) { try { const hit = await caches.default.match(ckey); if (hit) return await hit.json(); } catch (e) {} }
+  const r = await fetch(u.toString(), { headers: { Accept: 'application/json' } }), t = await r.text(); let d;
+  try { d = JSON.parse(t); } catch (e) { const m = t.match(/<returnAuthMsg>([^<]+)|<errMsg>([^<]+)|<resultMsg>([^<]+)/); throw fail(502, 'auc', '공공데이터 응답을 읽지 못했어요' + (m ? ' (' + (m[1] || m[2] || m[3]) + ')' : ' (' + r.status + ')')); }
+  const h = d && d.response && d.response.header; if (h && h.resultCode && !/^0+$/.test(String(h.resultCode))) throw fail(502, 'auc', '공공데이터 오류: ' + (h.resultMsg || h.resultCode));
+  if (ttl) { try { await caches.default.put(ckey, new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=' + ttl } })); } catch (e) {} }
+  return d; }
+async function aucAll(env, path, params, ttl, maxPage) { let out = [], total = 0;
+  for (let pg = 1; pg <= (maxPage || 8); pg++) { const d = await aucCall(env, path, Object.assign({ pageNo: pg, numOfRows: 1000 }, params), ttl); const L = aucList(d); total = Number(d.response.body.totalCount) || 0; out = out.concat(L); if (!L.length || out.length >= total) break; }
+  return { list: out, total }; }
+async function aucRoute(env, url) { const q = url.searchParams, p = url.pathname;
+  if (p === '/auc/goods') return aucGoods(env, q.get('q') || '');
+  if (p === '/auc/corps') return aucCorps(env, q.get('mrkt') || '110001');
+  if (p === '/auc/day') return aucDay(env, q);
+  if (p === '/auc/range') return aucRange(env, q);
+  throw fail(404, 'not_found', '찾지 못한 경로예요'); }
+const aucNz = s => String(s || '').replace(/\s/g, '').toLowerCase();
+async function aucGoods(env, q) {   // 품목 이름으로 찾기 (일주일 동안 기억)
+  const { list, total } = await aucAll(env, '/katCode/goods', {}, 7 * 86400, 12), qq = aucNz(q);
+  const all = list.map(g => ({ l: g.gds_lclsf_cd, ln: g.gds_lclsf_nm, m: g.gds_mclsf_cd, mn: g.gds_mclsf_nm, s: g.gds_sclsf_cd, sn: g.gds_sclsf_nm }));
+  const hit = qq ? all.filter(g => aucNz(g.sn).includes(qq) || aucNz(g.mn).includes(qq)) : [];
+  hit.sort((a, b) => (aucNz(a.mn).includes(qq) ? 0 : 1) - (aucNz(b.mn).includes(qq) ? 0 : 1) || aucNz(a.mn + a.sn).indexOf(qq) - aucNz(b.mn + b.sn).indexOf(qq));
+  return { total, count: all.length, list: hit.slice(0, 40) }; }
+async function aucCorps(env, mrkt) { const { list } = await aucAll(env, '/katCode/corps', {}, 7 * 86400, 5);
+  return { list: list.filter(c => String(c.corp_cd || '').startsWith(String(mrkt))).map(c => ({ cd: c.corp_cd, nm: c.corp_nm })) }; }
+const aucCond = (q, day) => { const c = { 'cond[trd_clcln_ymd::EQ]': day, 'cond[whsl_mrkt_cd::EQ]': String(q.get('mrkt') || '110001').replace(/\D/g, '') };
+  [['l', 'gds_lclsf_cd'], ['m', 'gds_mclsf_cd'], ['s', 'gds_sclsf_cd'], ['corp', 'corp_cd']].forEach(([k, f]) => { const v = String(q.get(k) || '').replace(/[^0-9A-Za-z]/g, ''); if (v) c['cond[' + f + '::EQ]'] = v; }); return c; };
+const aucRow = x => ({ corp: x.corp_nm || '', cc: x.corp_cd || '', n: x.gds_sclsf_nm || '', mn: x.gds_mclsf_nm || '', u: (x.unit_qty ? Number(x.unit_qty) : '') + (x.unit_nm || ''), pkg: x.pkg_nm || '', sz: x.sz_nm || '', grd: x.grd_nm || '', org: x.plor_nm || '', se: x.trd_se || '',
+  q: Number(x.unit_tot_qty) || 0, lo: Number(x.lwprc) || 0, avg: Number(x.avgprc) || 0, hi: Number(x.hgprc) || 0, tot: Number(x.totprc) || 0 });
+async function aucDay(env, q) { const day = aucYmd(q.get('date')); if (!day) throw fail(400, 'date', '날짜를 확인해 주세요 (예: 2026-11-28)');
+  const ttl = day < aucKst() ? 30 * 86400 : 600, { list, total } = await aucAll(env, '/katSale/trades', aucCond(q, day), ttl, 6);
+  return { date: day, total, rows: list.map(aucRow) }; }
+async function aucRange(env, q) {   // 여러 날(최대 30일)을 한 번에: 날마다 단위별로 묶어 평균 · 최저 · 최고 · 물량 (지난날은 사이트가 기기에 기억해요)
+  const days = [...new Set(String(q.get('days') || '').split(',').map(aucYmd).filter(Boolean))].slice(0, 30); if (!days.length) throw fail(400, 'days', '날짜를 골라 주세요');
+  const out = [];
+  for (let i = 0; i < days.length; i += 6) { const part = await Promise.all(days.slice(i, i + 6).map(async d => { try { const { list } = await aucAll(env, '/katSale/trades', aucCond(q, d), 0, 1); const U = {};
+      list.map(aucRow).forEach(r => { const k = r.u || '-'; const x = U[k] = U[k] || { q: 0, w: 0, lo: 0, hi: 0, n: 0 }; x.n++; x.q += r.q; x.w += r.avg * (r.q || 1); x.lo = x.lo ? Math.min(x.lo, r.lo || x.lo) : r.lo; x.hi = Math.max(x.hi, r.hi); x.qq = (x.qq || 0) + (r.q || 1); });
+      Object.values(U).forEach(x => { x.avg = Math.round(x.w / (x.qq || 1)); delete x.w; delete x.qq; }); return { d, units: U }; } catch (e) { return { d, err: e.message || String(e) }; } })); out.push(...part); }
+  return { days: out }; }
+
