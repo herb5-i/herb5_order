@@ -893,8 +893,8 @@ async function aucRange(env, q) {   // 여러 날(최대 30일)을 한 번에: �
 // ---------- AI 상담사 (Claude) ----------
 // 사이트 사용 설명서만 해요 (사용자 요청 2026-12-01): 무슨 기능인지 · 어떻게 쓰는지 · 어디로 가는지. 그 밖의 질문엔 답하지 않아요.
 // 안내서(docs/ai_guide.md, 공개 저장소)를 읽고, 로그인한 사람의 등급으로 못 쓰는 기능이면 한 줄로 알려요.
-// 하루 100번 (가게 전체 · 한국 시간 0시에 다시 0). 손님 전화번호 · 주문번호 · 주소는 보내기 전에 한 번 더 가려요.
-const AI_SUPER = 'llchtj0508', AI_MODEL = 'claude-sonnet-5-5', AI_DAY_MAX = 100, AI_USER_MAX = 100;
+// 하루 300번 (가게 전체 · 한국 시간 0시에 다시 0). 손님 전화번호 · 주문번호 · 주소는 보내기 전에 한 번 더 가려요.
+const AI_SUPER = 'llchtj0508', AI_MODEL = 'claude-sonnet-5-5', AI_DAY_MAX = 300, AI_USER_MAX = 300;   // 하루 300번 (사용자 요청 2026-12-01, 100 → 300)
 const AI_GUIDE_URL = 'https://herb5-i.github.io/herb5_order/docs/ai_guide.md';
 let aiGuideMem = { t: '', at: 0 };
 async function aiGuide() {
@@ -967,7 +967,7 @@ async function aiChat(env, b, who, cors) {
     .map(m => ({ role: m.role, content: aiMask(String(m.content).slice(0, 4000)) }));
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') throw fail(400, 'ai_q', '질문을 적어 주세요');
-  // 하루 100번 (가게 전체) — 묻기 전에 먼저 세요
+  // 하루 300번 (가게 전체) — 묻기 전에 먼저 세요
   const c = await aiCount(env), uk = await aiUserKey(who.email);
   if (c.t >= AI_DAY_MAX) throw fail(429, 'ai_day', `오늘 AI 상담사 질문 ${AI_DAY_MAX}번을 다 썼어요 (가게 전체). 내일 0시부터 다시 쓸 수 있어요.`);
   if ((c.u[uk] || 0) >= AI_USER_MAX) throw fail(429, 'ai_me', `오늘 내 질문 ${AI_USER_MAX}번을 다 썼어요. 내일 0시부터 다시 쓸 수 있어요.`);
