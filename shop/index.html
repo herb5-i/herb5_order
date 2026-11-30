@@ -12675,7 +12675,7 @@ html.dark .aip-rl{background:rgba(63,154,108,.18);color:#9fd9b6}
     else if (b.hasAttribute('data-easy')) { b.parentElement.remove(); ask('방금 설명을 더 쉽게, 더 짧게 다시 설명해 줘.'); }
     else if (b.dataset.go) { const t = document.querySelector('.tab[data-t=' + b.dataset.go + ']'); if (t && getComputedStyle(t).display !== 'none') { t.click(); if (matchMedia('(max-width:999px)').matches) open(false); } else shareToast('이 등급에서는 그 탭이 안 보여요'); }
   };
-  const start = () => { if (wurl()) fab.hidden = false; };
+  const start = () => { if (pan.hidden) fab.hidden = false; };   // 로그인하면 바로 보여요 (중계 서버 설정은 로그인 뒤에 늦게 와서, 물어볼 때 확인해요)
   if (window.h5Fb && window.h5Fb.ready) start(); else window.addEventListener('h5ready', start, { once: true });
 })();
 </script>
