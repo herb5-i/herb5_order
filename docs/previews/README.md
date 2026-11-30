@@ -52,3 +52,4 @@ claude.ai 디자인 캔버스 "허브아이 미리보기"에 만든 미리보기
 | `Login.dc.html` | 로그인 · 네이버로 로그인 · 처음 비밀번호 정하기 · 등급별 탭 · 계정 관리(어떻게 로그인했는지) (예시 계정) |
 | `AiChat.html` | AI 상담사 · 처음 쓰는 사람도 따라 하게 (사용법 · 손님 답장 쓰기 · 재고·주문 묻기, 예시 데이터 · 일반 미리보기 페이지 https://claude.ai/artifact/F69cAFJtBPrAcASEiDkkAk) |
 | `CsChat.html` | 손님용 AI 상담사 · 쇼핑몰 · 톡톡 · 문자 확인 결과 + 진짜 AI 대화(가짜 주문) · 직원 이슈 관리 접수 카드 · https://claude.ai/artifact/VcrRPWNZRXhhT18Bq2Bmrs |
+| `CsDesk.html` | 고객 관리 › AI 고객상담 하위 칸 · 상담 목록 · 문자처럼 대화 · 오른쪽 자세히 + 처리 정하기(관리자) |
