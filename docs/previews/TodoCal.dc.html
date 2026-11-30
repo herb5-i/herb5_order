@@ -21,12 +21,12 @@
 
 <div style="{{ t.note }}">
 <b style="{{ t.noteHead }}">이렇게 바뀌어요</b><br>
-1. 왼쪽에 <b>작은 달력</b>, 오른쪽에 <b>[매일] [사이트] [메모]</b> 칸이 있어요. 목록은 칸 안에서 내려 봐요.<br>
-2. 날짜를 누르면 그날 할 일이 보여요. 달력의 색 점: <b style="color:#d2453a">취소</b> · <b style="color:#c47a12">반품</b> · <b style="color:#2f6fd0">교환</b> · <b style="color:#8a4fc7">택배사고</b> · <b style="color:#2f7d55">메모</b><br>
-3. <b>[매일]</b>에 할 일과 <b>취소 · 반품 · 교환 · 택배사고</b>를 같이 모아요. (품목 이슈는 지금처럼 이슈 관리에 따로 있어요)<br>
-4. 달력 아래 <b>[＋ 추가]</b>로 할 일(<b>한 번 · 매일 · 매주 · 매월</b>)이나 취소 · 반품 · 교환 · 택배사고를 넣어요.<br>
-5. 취소 · 반품 · 교환 · 택배사고를 누르면 <b>상태</b>(접수 → 확인 → 처리중 → 완료)를 바꾸고, <b>[재출고]</b>에 송장번호를 넣으면 카페24에 같이 올라가요.<br>
-<span style="{{ t.small }}">달력 날짜 · 칸 · 항목 · [＋ 추가] · [재출고]를 눌러 보세요.</span>
+1. <b>작은 달력</b>은 오른쪽 위 📅 단추로 <b>펴고 접어요</b>. 접으면 목록이 넓어지고, 날짜는 ‹ › 로 넘겨요.<br>
+2. 오른쪽 칸은 <b>[매일] [사이트] [메모] [이슈]</b> 네 개예요. 목록은 칸 안에서 내려 봐요.<br>
+3. <b>[이슈]</b>에 <b style="color:#d2453a">취소</b> · <b style="color:#c47a12">반품</b> · <b style="color:#2f6fd0">교환</b> · <b style="color:#8a4fc7">택배사고</b>를 묶었어요. 맨 위 네 칸에서 종류마다 몇 건인지 한눈에 보고, 누르면 그 종류만 봐요. (품목 이슈는 이슈 관리에 그대로)<br>
+4. 이슈를 누르면 <b>상태</b>(접수 → 확인 → 처리중 → 완료)와 <b>처리 방법</b>(재배송 · 환불 · 처리 없음)을 골라요. <b>재배송</b>을 고르고 송장번호를 넣으면 카페24에 같이 올라가요.<br>
+5. [매일]은 할 일만, [＋ 추가]로 할 일(한 번 · 매일 · 매주 · 매월)이나 이슈를 넣어요.<br>
+<span style="{{ t.small }}">📅 단추 · 달력 날짜 · 네 칸 · 이슈 · [재배송]을 눌러 보세요.</span>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -40,6 +40,7 @@
 <div style="display: flex; align-items: center; gap: 10px">
 <span style="{{ t.lb }}">오늘 할 일</span><span style="{{ t.small }}">{{ selLabel }}</span>
 <span style="flex: 1"></span>
+<button type="button" onClick="{{ toggleCal }}" aria-label="{{ calLabel }}" title="{{ calLabel }}" style="{{ t.calBtn }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span style="font-size: 12px">{{ calArrow }}</span></button>
 <button type="button" aria-label="고치기" title="고치기" style="{{ t.icBtn }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
 </div>
 <div style="display: flex; align-items: center; gap: 12px; margin: 6px 0 12px">
@@ -48,6 +49,7 @@
 
 <div style="{{ t.body }}">
 <!-- 달력 -->
+<sc-if value="{{ calOpen }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <button type="button" aria-label="지난달" style="{{ t.navBtn }}">‹</button><b style="{{ t.month }}">2026년 11월</b><button type="button" aria-label="다음 달" style="{{ t.navBtn }}">›</button>
@@ -60,25 +62,22 @@
 </div>
 <button type="button" onClick="{{ openAdd }}" style="{{ t.addBtn }}">＋ 추가</button>
 </div>
+</sc-if>
 
 <!-- 오른쪽: 매일 · 사이트 · 메모 -->
 <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-<sc-for list="{{ tabs }}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{ b.go }}" style="{{ b.st }}"><span style="{{ b.lSt }}">{{ b.l }}</span><b style="{{ b.nSt }}">{{ b.n }}</b></button></sc-for>
+<sc-if value="{{ calClosed }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px"><button type="button" onClick="{{ prevDay }}" aria-label="전날" style="{{ t.navBtn }}">‹</button><b style="{{ t.month }}">{{ selShort }}</b><button type="button" onClick="{{ nextDay }}" aria-label="다음 날" style="{{ t.navBtn }}">›</button><span style="flex: 1"></span><button type="button" onClick="{{ openAdd }}" style="{{ t.addSm }}">＋ 추가</button></div></sc-if>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ tabs }}" as="b" hint-placeholder-count="4"><button type="button" onClick="{{ b.go }}" style="{{ b.st }}"><span style="{{ b.lSt }}">{{ b.l }}</span><b style="{{ b.nSt }}">{{ b.n }}</b></button></sc-for>
 </div>
 <div class="sc" style="{{ t.list }}">
 <sc-if value="{{ isF }}" hint-placeholder-val="{{ true }}">
 <div>
-<div style="{{ t.sh }}">할 일</div>
 <sc-for list="{{ fRows }}" as="r" hint-placeholder-count="3">
 <div style="{{ r.row }}"><button type="button" onClick="{{ r.check }}" aria-label="{{ r.aria }}" style="{{ r.box }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ r.tick }}"><path d="M5 12l5 5 9-10"/></svg></button><div style="flex: 1; min-width: 0"><div style="{{ r.title }}">{{ r.t }}</div><div style="{{ r.meta }}">{{ r.sub }}</div></div><span style="{{ r.chip }}">{{ r.rep }}</span></div>
 </sc-for>
 <sc-if value="{{ noF }}" hint-placeholder-val="{{ false }}"><p style="{{ t.empty }}">이날 할 일이 없어요</p></sc-if>
-<div style="{{ t.sh }}">취소 · 반품 · 교환 · 택배사고</div>
-<sc-for list="{{ iRows }}" as="x" hint-placeholder-count="2">
-<button type="button" onClick="{{ x.open }}" style="{{ x.row }}"><span style="{{ x.tchip }}">{{ x.type }}</span><span style="flex: 1; min-width: 0; text-align: left"><span style="{{ x.title }}">{{ x.item }}</span><span style="{{ x.meta }}">{{ x.sub }}</span></span><span style="{{ x.schip }}">{{ x.st }}</span></button>
-</sc-for>
-<sc-if value="{{ noI }}" hint-placeholder-val="{{ false }}"><p style="{{ t.empty }}">이날 들어온 취소 · 반품 · 교환 · 택배사고가 없어요</p></sc-if>
+
 </div>
 </sc-if>
 <sc-if value="{{ isA }}" hint-placeholder-val="{{ false }}">
@@ -87,6 +86,18 @@
 <div style="{{ r.row }}"><button type="button" onClick="{{ r.check }}" aria-label="{{ r.aria }}" style="{{ r.box }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ r.tick }}"><path d="M5 12l5 5 9-10"/></svg></button><div style="flex: 1; min-width: 0"><div style="{{ r.title }}">{{ r.t }}</div><div style="{{ r.meta }}">{{ r.sub }}</div></div><span style="{{ r.chip }}">{{ r.rep }}</span></div>
 </sc-for>
 <sc-if value="{{ noA }}" hint-placeholder-val="{{ false }}"><p style="{{ t.empty }}">사이트 알림은 오늘 날짜에만 보여요</p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isI }}" hint-placeholder-val="{{ false }}">
+<div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0 4px">
+<sc-for list="{{ iSum }}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{ q.go }}" style="{{ q.st }}"><span style="{{ q.lSt }}">{{ q.l }}</span><b style="{{ q.nSt }}">{{ q.n }}</b><span style="{{ q.sSt }}">{{ q.s }}</span></button></sc-for>
+</div>
+<div style="{{ t.sh }}">{{ iHead }}</div>
+<sc-for list="{{ iRows }}" as="x" hint-placeholder-count="3">
+<button type="button" onClick="{{ x.open }}" style="{{ x.row }}"><span style="{{ x.tchip }}">{{ x.type }}</span><span style="flex: 1; min-width: 0; text-align: left"><span style="{{ x.title }}">{{ x.item }}</span><span style="{{ x.meta }}">{{ x.sub }}</span></span><span style="{{ x.schip }}">{{ x.st }}</span></button>
+</sc-for>
+<sc-if value="{{ noI }}" hint-placeholder-val="{{ false }}"><p style="{{ t.empty }}">이슈가 없어요</p></sc-if>
 </div>
 </sc-if>
 <sc-if value="{{ isM }}" hint-placeholder-val="{{ false }}">
@@ -134,17 +145,18 @@
 <div style="display: flex; align-items: center; gap: 8px"><span style="{{ det.tchip }}">{{ det.type }}</span><b style="{{ t.sheetH }}">{{ det.item }}</b><span style="flex: 1"></span><button type="button" onClick="{{ closeModal }}" aria-label="닫기" style="{{ t.icBtn }}">✕</button></div>
 <div style="{{ t.infoBox }}">주문 {{ det.oid }} · {{ det.day }}<br>{{ det.text }}</div>
 <div style="{{ t.fl }}">상태<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ stBtns }}" as="s" hint-placeholder-count="4"><button type="button" onClick="{{ s.go }}" style="{{ s.st }}">{{ s.l }}</button></sc-for></div></div>
-<sc-if value="{{ noRe }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ openRe }}" style="{{ t.reBtn }}">📦 재출고</button></sc-if>
+<sc-if value="{{ noRe }}" hint-placeholder-val="{{ true }}"><div style="{{ t.fl }}">처리 방법<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ methods }}" as="h" hint-placeholder-count="3"><button type="button" onClick="{{ h.go }}" style="{{ h.st }}">{{ h.l }}</button></sc-for></div></div></sc-if>
 <sc-if value="{{ reOpen }}" hint-placeholder-val="{{ false }}">
 <div style="{{ t.reBox }}">
-<b style="font-size: 15px">재출고 · 새로 보내는 택배</b>
+<b style="font-size: 15px">📦 재배송 · 새로 보내는 택배</b>
 <div style="{{ t.fl }}">택배사<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ carriers }}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.go }}" style="{{ c.st }}">{{ c.l }}</button></sc-for></div></div>
 <label style="{{ t.fl }}">송장번호<input type="text" inputmode="numeric" value="{{ trk }}" onInput="{{ onTrk }}" placeholder="예: 6789 1234 5678" style="{{ t.input }}"></label>
-<sc-if value="{{ reAsk }}" hint-placeholder-val="{{ false }}"><div style="{{ t.ask }}"><b>카페24 주문 {{ det.oid }}에 재출고 송장을 올릴까요?</b><br>{{ carrier }} · {{ trk }}<br><span style="{{ t.small }}">손님 주문 화면에 새 송장이 보이고, 상태는 '완료'로 바뀌어요. 관리자만 할 수 있어요.</span><div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px"><button type="button" onClick="{{ reNo }}" style="{{ t.seg0 }}">취소</button><button type="button" onClick="{{ reYes }}" style="{{ t.segOk }}">올리기</button></div></div></sc-if>
-<sc-if value="{{ reCanAsk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ askRe }}" style="{{ t.segOk }}">카페24에 재출고 등록</button></sc-if>
+<sc-if value="{{ reAsk }}" hint-placeholder-val="{{ false }}"><div style="{{ t.ask }}"><b>카페24 주문 {{ det.oid }}에 재배송 송장을 올릴까요?</b><br>{{ carrier }} · {{ trk }}<br><span style="{{ t.small }}">손님 주문 화면에 새 송장이 보이고, 상태는 '완료'로 바뀌어요. 관리자만 할 수 있어요.</span><div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px"><button type="button" onClick="{{ reNo }}" style="{{ t.seg0 }}">취소</button><button type="button" onClick="{{ reYes }}" style="{{ t.segOk }}">올리기</button></div></div></sc-if>
+<sc-if value="{{ reCanAsk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ askRe }}" style="{{ t.segOk }}">카페24에 재배송 등록</button></sc-if>
 </div>
 </sc-if>
-<sc-if value="{{ reDone }}" hint-placeholder-val="{{ false }}"><div style="{{ t.okBox }}">✓ 카페24 주문 {{ det.oid }}에 재출고 송장을 올렸어요 · {{ det.re }}</div></sc-if>
+<sc-if value="{{ mOther }}" hint-placeholder-val="{{ false }}"><div style="{{ t.okBox }}">{{ mOtherTxt }}</div></sc-if>
+<sc-if value="{{ reDone }}" hint-placeholder-val="{{ false }}"><div style="{{ t.okBox }}">✓ 카페24 주문 {{ det.oid }}에 재배송 송장을 올렸어요 · {{ det.re }}</div></sc-if>
 <div style="{{ t.small }}">기록: {{ det.log }}</div>
 </div>
 </sc-if>
@@ -153,9 +165,9 @@
 
 <div style="{{ t.note }}">
 <b style="{{ t.noteHead }}">진행 전에 알려 드릴 것</b><br>
-· 지금 이슈 관리의 <b>취소 · 반품 · 교환 · 택배사고</b>는 오늘 할 일 [매일]로 옮겨 와요. 이슈 관리에는 <b>품목 이슈</b>만 남아요. (예전 기록은 그대로 옮겨요)<br>
+· 지금 이슈 관리의 <b>취소 · 반품 · 교환 · 택배사고</b>는 오늘 할 일 [이슈]로 옮겨 와요. 이슈 관리에는 <b>품목 이슈</b>만 남아요. (예전 기록은 그대로 옮겨요)<br>
 · 카페24에서 들어온 취소 · 반품 · 교환은 지금처럼 <b>저절로</b> 달력에 들어와요. 택배사고는 [＋ 추가]로 적어요.<br>
-· <b>재출고</b>는 카페24 주문에 송장을 새로 올리는 거라, 중계 서버(worker.js)를 고치고 실제 주문으로 시험해 봐야 해요. 카페24가 이미 '배송완료'인 주문에 송장을 다시 받는지 확인이 필요해요. 안 되면 <b>관리자 메모 + 송장번호 기록</b>으로 남기는 방법으로 바꿀게요.<br>
+· <b>재배송</b>은 카페24 주문에 송장을 새로 올리는 거라, 중계 서버(worker.js)를 고치고 실제 주문으로 시험해 봐야 해요. 카페24가 이미 '배송완료'인 주문에 송장을 다시 받는지 확인이 필요해요. 안 되면 <b>관리자 메모 + 송장번호 기록</b>으로 남기는 방법으로 바꿀게요.<br>
 <span style="{{ t.small }}">손님 이름 · 주소는 넣지 않아요. 주문번호 · 품목 · 내용만 적어요.</span>
 </div>
 
@@ -164,9 +176,9 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":1500}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { dark: false, pc: true, sel: 30, tab: 'f', modal: null, det: null, memoDraft: '',
+  constructor(p) { super(p); this.state = { dark: false, pc: true, sel: 30, tab: 'f', calOpen: true, iF: '',  modal: null, det: null, memoDraft: '',
     add: { type: '할 일', name: '', rep: '매일', wk: [1, 3, 5], mDay: 1, oid: '', item: '', text: '' },
-    re: { open: false, carrier: 'CJ대한통운', trk: '', ask: false },
+    re: { open: false, carrier: 'CJ대한통운', trk: '', ask: false, m: '' },
     done: { '30:t1': '사장님 08:55', '30:t2': '직원 A 09:40' }, sdone: { s1: '저절로 08:03' },
     tasks: [
       { id: 't1', t: '냉장고 온도 확인 (2~4도)', rep: '매일' },
@@ -198,7 +210,7 @@ class Component extends DCLogic {
     const d = s.sel, isToday = d === 30;
     const tasks = s.tasks.filter(x => taskOn(x, d)), incs = s.incs.filter(x => x.day === d), memos = s.memos[d] || [];
     const site = isToday ? [{ id: 's1', t: '오전 주문 불러오기', sub: '08:00 마감', auto: 1 }, { id: 's2', t: '오후 주문 불러오기', sub: '13:10 마감까지 20분', warn: 1 }, { id: 's3', t: '재고 입력', sub: '8개 중 3개' }, { id: 's4', t: '품절 품목 확인', sub: '로즈마리 30g · 애플민트 랜덤' }] : [];
-    const fDone = tasks.filter(x => s.done[d + ':' + x.id]).length + incs.filter(x => x.st === '완료').length, fAll = tasks.length + incs.length;
+    const fDone = tasks.filter(x => s.done[d + ':' + x.id]).length, fAll = tasks.length, openI = s.incs.filter(x => x.st !== '완료').length;
     const aDone = site.filter(x => s.sdone[x.id]).length;
     const allN = fAll + site.length, doneN = fDone + aDone, pct = allN ? Math.round(doneN / allN * 100) : 0;
     const t = {
@@ -212,7 +224,9 @@ class Component extends DCLogic {
       icBtn: `width: 40px; height: 40px; border-radius: 12px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.accT}; display: grid; place-items: center; padding: 0; font-size: 16px`,
       big: `font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap`,
       barBg: `flex: 1; height: 10px; border-radius: 99px; background: ${c.line}; overflow: hidden`, bar: `height: 100%; width: ${pct}%; background: ${c.acc}; border-radius: 99px`, pct: `font-size: 14px; font-weight: 700; color: ${c.accT}`,
-      body: `display: grid; grid-template-columns: ${s.pc ? '300px minmax(0, 1fr)' : '1fr'}; gap: 16px; align-items: start`,
+      body: `display: grid; grid-template-columns: ${s.pc && s.calOpen ? '300px minmax(0, 1fr)' : '1fr'}; gap: 16px; align-items: start`,
+      calBtn: `height: 40px; padding: 0 10px; border-radius: 12px; border: 1.5px solid ${s.calOpen ? c.acc : c.line}; background: ${s.calOpen ? c.acc2 : c.card}; color: ${c.accT}; display: inline-flex; align-items: center; gap: 4px`,
+      addSm: `min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1.5px dashed ${c.acc}; background: ${c.acc2}; color: ${c.accT}; font-size: 13.5px; font-weight: 800`,
       navBtn: `width: 36px; height: 36px; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.mute}; font-size: 18px; padding: 0`,
       month: `font-size: 15px; font-weight: 800`,
       addBtn: `min-height: 44px; border-radius: 12px; border: 1.5px dashed ${c.acc}; background: ${c.acc2}; color: ${c.accT}; font-size: 15px; font-weight: 800`,
@@ -239,9 +253,9 @@ class Component extends DCLogic {
       return { n: ok ? n : '', aria: ok ? '11월 ' + n + '일' : '', go: () => ok && this.setState({ sel: n, modal: null }), d1: dot(0), d2: dot(1), d3: dot(2),
         st: `height: ${s.pc ? 40 : 42}px; border-radius: 10px; border: ${td && !on ? '1.5px solid ' + c.acc : '1.5px solid transparent'}; background: ${on ? c.acc : 'transparent'}; color: ${on ? '#fff' : !ok ? 'transparent' : dow(n) === 0 ? '#d2453a' : c.ink}; font-size: 13.5px; font-weight: ${on || td ? 800 : 600}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; pointer-events: ${ok ? 'auto' : 'none'}` }; });
     const wdays = Array.from(WD).map((l, i) => ({ l, st: `text-align: center; font-size: 12px; font-weight: 700; color: ${i === 0 ? '#d2453a' : c.mute}; padding: 2px 0` }));
-    const tabs = [['f', '매일', fDone + '/' + fAll], ['a', '사이트', isToday ? aDone + '/' + site.length : '-'], ['m', '메모', String(memos.length)]].map(([k, l, n]) => ({ l, n, go: () => this.setState({ tab: k }),
-      st: `min-height: 52px; border-radius: 12px; border: 1.5px solid ${s.tab === k ? c.acc : c.line}; background: ${s.tab === k ? c.acc2 : c.card}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px`,
-      lSt: `font-size: 13px; font-weight: 700; color: ${s.tab === k ? c.accT : c.mute}`, nSt: `font-size: 16px; font-weight: 800; color: ${c.ink}` }));
+    const tabs = [['f', '매일', fDone + '/' + fAll], ['a', '사이트', isToday ? aDone + '/' + site.length : '-'], ['m', '메모', String(memos.length)], ['i', '이슈', openI + '건']].map(([k, l, n]) => ({ l, n, go: () => this.setState({ tab: k }),
+      st: `min-height: 52px; border-radius: 12px; border: 1.5px solid ${s.tab === k ? (k === 'i' ? '#c0392b' : c.acc) : c.line}; background: ${s.tab === k ? c.acc2 : c.card}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px`,
+      lSt: `font-size: 13px; font-weight: 700; color: ${s.tab === k ? (k === 'i' ? '#c0392b' : c.accT) : c.mute}`, nSt: `font-size: 16px; font-weight: 800; color: ${k === 'i' && openI ? '#c0392b' : c.ink}` }));
     const rowBase = (done, warn) => ({ row: `display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid ${c.line}`,
       box: `width: 28px; height: 28px; flex: none; border-radius: 50%; border: 2px solid ${done ? c.acc : warn ? '#d08a3a' : (D ? '#4a544e' : '#c5ccc4')}; background: ${done ? c.acc : 'transparent'}; color: #fff; display: grid; place-items: center; padding: 0`,
       tick: `opacity: ${done ? 1 : 0}`, title: `font-size: 14.5px; font-weight: 600; color: ${done ? c.mute : c.ink}; text-decoration: ${done ? 'line-through' : 'none'}`,
@@ -249,7 +263,11 @@ class Component extends DCLogic {
       chip: `flex: none; font-size: 11.5px; font-weight: 700; color: ${c.mute}; background: ${c.soft}; border-radius: 99px; padding: 2px 8px; white-space: nowrap` });
     const fRows = tasks.map(x => { const k = d + ':' + x.id, dn = s.done[k]; return Object.assign(rowBase(!!dn), { t: x.t, sub: dn ? '✓ ' + dn : '아직 안 했어요', rep: repTxt(x), aria: (dn ? '체크 풀기: ' : '했어요: ') + x.t,
       check: () => { const o = Object.assign({}, s.done); if (o[k]) delete o[k]; else o[k] = '나 12:50'; this.setState({ done: o }); } }); });
-    const iRows = incs.map(x => ({ type: x.type, item: x.item, sub: '주문 ' + x.oid.slice(-7) + (x.re ? ' · 재출고 ' + x.re : ''), st: x.st, open: () => this.setState({ modal: 'det', det: x.id, re: { open: false, carrier: 'CJ대한통운', trk: '', ask: false } }),
+    const iList = s.incs.filter(x => !s.iF || x.type === s.iF).sort((a, b) => b.day - a.day);
+    const iSum = ['취소', '반품', '교환', '택배사고'].map(l => { const all = s.incs.filter(x => x.type === l), op = all.filter(x => x.st !== '완료').length, on = s.iF === l;
+      return { l, n: op, s: '전체 ' + all.length, go: () => this.setState({ iF: on ? '' : l }), st: `min-height: 64px; border-radius: 12px; border: 1.5px solid ${on ? TY[l] : c.line}; background: ${on ? TY[l] + '1f' : c.card}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px`,
+        lSt: `font-size: 12.5px; font-weight: 800; color: ${TY[l]}`, nSt: `font-size: 18px; font-weight: 800; color: ${op ? TY[l] : c.mute}`, sSt: `font-size: 11px; color: ${c.mute}` }; });
+    const iRows = iList.map(x => ({ type: x.type, item: x.item, sub: '11/' + x.day + ' · 주문 ' + x.oid.slice(-7) + (x.re ? ' · 재배송 ' + x.re : x.m && x.m !== '재배송' ? ' · ' + x.m : ''), st: x.st, open: () => this.setState({ modal: 'det', det: x.id, re: { open: false, carrier: 'CJ대한통운', trk: '', ask: false, m: '' } }),
       row: `display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; border: 0; border-bottom: 1px solid ${c.line}; background: none; padding: 4px 0; color: ${c.ink}`,
       tchip: `flex: none; font-size: 12px; font-weight: 800; color: #fff; background: ${TY[x.type]}; border-radius: 8px; padding: 3px 8px`,
       title: `display: block; font-size: 14.5px; font-weight: 600; color: ${c.ink}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis`, meta: `display: block; font-size: 12px; color: ${c.mute}`,
@@ -264,25 +282,26 @@ class Component extends DCLogic {
     const upInc = (id, f) => this.setState({ incs: s.incs.map(x => x.id === id ? Object.assign({}, x, f(x)) : x) });
     const stBtns = ['접수', '확인', '처리중', '완료'].map(l => ({ l, go: () => upInc(det.id, x => ({ st: l, log: x.log.concat(['11/30 12:50 나: ' + l]) })), st: pill(det.st === l, ST[l]) }));
     const R = s.re, upR = o => this.setState({ re: Object.assign({}, R, o) });
+    const methods = ['재배송', '환불', '처리 없음'].map(l => ({ l, go: () => { if (l === '재배송') upR({ open: true, m: l }); else { upInc(det.id, x => ({ m: l, log: x.log.concat(['11/30 12:50 나: ' + l]) })); upR({ open: false, m: l }); } }, st: pill((R.m || det.m) === l) }));
     const carriers = ['CJ대한통운', '우체국', '로젠', '한진'].map(l => ({ l, go: () => upR({ carrier: l }), st: pill(R.carrier === l) }));
     return {
-      t, cells, wdays, tabs, fRows, iRows, aRows, mRows, addTypes, reps, wks, stBtns, carriers,
+      t, cells, wdays, tabs, fRows, iRows, iSum, methods, iHead: s.iF ? s.iF + ' · ' + iList.length + '건 (새 것부터)' : '전체 · ' + iList.length + '건 (새 것부터)', isI: s.tab === 'i', calOpen: s.calOpen, calClosed: !s.calOpen, calLabel: s.calOpen ? '달력 접기' : '달력 펴기', calArrow: s.calOpen ? '▴' : '▾', toggleCal: () => this.setState({ calOpen: !s.calOpen }), prevDay: () => this.setState({ sel: Math.max(1, d - 1) }), nextDay: () => this.setState({ sel: Math.min(30, d + 1) }), mOther: !!det.m && det.m !== '재배송' && !det.re, mOtherTxt: '처리 방법: ' + (det.m || ''), aRows, mRows, addTypes, reps, wks, stBtns, carriers,
       selLabel: '· 11월 ' + d + '일 (' + WD[dow(d)] + ')' + (isToday ? ' 오늘' : ''), selShort: '11월 ' + d + '일',
       doneN, allN, pct,
-      isF: s.tab === 'f', isA: s.tab === 'a', isM: s.tab === 'm', noF: !tasks.length, noI: !incs.length, noA: !site.length, noM: !memos.length,
+      isF: s.tab === 'f', isA: s.tab === 'a', isM: s.tab === 'm', noF: !tasks.length, noI: !iList.length, noA: !site.length, noM: !memos.length,
       memoDraft: s.memoDraft, onMemo: e => this.setState({ memoDraft: e.target.value }),
       addMemo: () => { const v = s.memoDraft.trim(); if (!v) return; const m = Object.assign({}, s.memos); m[d] = (m[d] || []).concat([{ t: v, by: '나', at: '12:50' }]); this.setState({ memos: m, memoDraft: '' }); },
       openAdd: () => this.setState({ modal: 'add', add: { type: '할 일', name: '', rep: '매일', wk: [1, 3, 5], mDay: d, oid: '', item: '', text: '' } }), closeModal: () => this.setState({ modal: null }),
       isAdd: s.modal === 'add', isDet: s.modal === 'det', addIsTask: A.type === '할 일', addIsInc: A.type !== '할 일', repWeek: A.rep === '매주', repMonth: A.rep === '매월', mDay: A.mDay,
       dayMinus: () => upA({ mDay: Math.max(1, A.mDay - 1) }), dayPlus: () => upA({ mDay: Math.min(31, A.mDay + 1) }),
       addName: A.name, onAddName: e => upA({ name: e.target.value }), addOid: A.oid, onAddOid: e => upA({ oid: e.target.value }), addItem: A.item, onAddItem: e => upA({ item: e.target.value }), addText: A.text, onAddText: e => upA({ text: e.target.value }),
-      saveAdd: () => { if (A.type === '할 일') { if (!A.name.trim()) return; this.setState({ modal: null, tab: 'f', tasks: s.tasks.concat([{ id: 't' + Date.now(), t: A.name.trim(), rep: A.rep, wk: A.wk, mDay: A.mDay, day: d }]) }); }
+      saveAdd: () => { if (A.type !== '할 일') { if (!A.item.trim()) return; this.setState({ modal: null, tab: 'i', incs: s.incs.concat([{ id: 'i' + Date.now(), day: d, type: A.type, oid: A.oid.trim() || '20261130-0000999', item: A.item.trim(), text: A.text.trim() || '-', st: '접수', log: ['11/30 12:50 나가 적음'] }]) }); return; } if (A.type === '할 일') { if (!A.name.trim()) return; this.setState({ modal: null, tab: 'f', tasks: s.tasks.concat([{ id: 't' + Date.now(), t: A.name.trim(), rep: A.rep, wk: A.wk, mDay: A.mDay, day: d }]) }); }
         else { if (!A.item.trim()) return; this.setState({ modal: null, tab: 'f', incs: s.incs.concat([{ id: 'i' + Date.now(), day: d, type: A.type, oid: A.oid.trim() || '20261130-0000999', item: A.item.trim(), text: A.text.trim() || '-', st: '접수', log: ['11/30 12:50 나가 적음'] }]) }); } },
       det: { type: det.type, item: det.item, oid: det.oid, day: '11월 ' + det.day + '일', text: det.text, re: det.re || '', log: (det.log || []).join(' → '), tchip: `font-size: 12px; font-weight: 800; color: #fff; background: ${TY[det.type] || c.acc}; border-radius: 8px; padding: 3px 8px` },
       noRe: !R.open && !det.re, reOpen: R.open && !det.re, reDone: !!det.re, openRe: () => upR({ open: true }),
       trk: R.trk, onTrk: e => upR({ trk: e.target.value, ask: false }), carrier: R.carrier,
       reAsk: R.ask, reCanAsk: !R.ask, askRe: () => { if (R.trk.replace(/\D/g, '').length < 10) return; upR({ ask: true }); }, reNo: () => upR({ ask: false }),
-      reYes: () => { const v = R.carrier + ' ' + R.trk; upInc(det.id, x => ({ st: '완료', re: v, log: x.log.concat(['11/30 12:51 나: 재출고 ' + v]) })); upR({ open: false, ask: false }); },
+      reYes: () => { const v = R.carrier + ' ' + R.trk; upInc(det.id, x => ({ st: '완료', m: '재배송', re: v, log: x.log.concat(['11/30 12:51 나: 재배송 ' + v]) })); upR({ open: false, ask: false }); },
       setPc: () => this.setState({ pc: true }), setMob: () => this.setState({ pc: false }), toggleDark: () => this.setState({ dark: !D }), sPc: seg(s.pc), sMob: seg(!s.pc), sDark: seg(D)
     };
   }
