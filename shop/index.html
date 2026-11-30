@@ -2177,13 +2177,16 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 @media(max-width:420px){.ip-row{flex-wrap:wrap}.ip-row input{flex-basis:100%}.ip-row .btn{flex:1}}
 /* ---------- 시장 › 경매 가격 ---------- */
 #v-market[data-cur="market"] > [data-sub]:not([data-sub="market"]),#v-market[data-cur="auc"] > [data-sub]:not([data-sub="auc"]){display:none}
-.auc .hh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.auc .hh .sp{flex:1}.auc-mkl select{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:100%}
-.auc-qw{position:relative;margin:12px 0 8px}.auc-q{display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--acc);border-radius:14px;padding:0 12px;background:var(--card)}.auc-q svg{width:20px;height:20px;flex:none;color:var(--mute)}
-.auc-q input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;min-height:44px}.auc-it{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--acc);background:var(--acc2);border-radius:99px;padding:3px 10px}
+.auc .hh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.auc .hh .sp{flex:1}.auc-mk{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:100%}
+.auc-finds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin:12px 0 8px}.auc-qw{position:relative;min-width:0}.auc-q{display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--acc);border-radius:14px;padding:0 12px;background:var(--card)}.auc-q svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.auc-q input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;min-height:44px}.auc-fw .auc-q{border-color:var(--line)}.auc-fw .auc-q:focus-within{border-color:var(--acc)}
+.auc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.auc-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--acc);background:var(--acc2);color:var(--acc);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.auc-chip i{font-style:normal;font-size:11px;opacity:.8}.auc-chip.all{border-color:var(--line);background:var(--card);color:var(--ink)}.auc-chip.none{border-color:var(--line);background:none;color:var(--mute);cursor:default}
+.auc-fsug .ck{align-items:center;flex-wrap:nowrap}.auc-fsug .ck span{flex:1;min-width:0}.auc-fsug .ck small{flex:none}.auc-fsug .bx{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-style:normal}.auc-fsug .ck.sel .bx{background:var(--acc);border-color:var(--acc)}.auc-fsug .ck.sel .bx::after{content:'✓';color:#fff;font-size:12px;font-weight:800;line-height:1}
+.auc-fdone{display:flex;justify-content:flex-end;padding:6px 6px 2px;border-top:1px solid var(--line);margin-top:4px}
 .auc-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.16);padding:6px;max-height:320px;overflow:auto}
 .auc-sug button{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;cursor:pointer}.auc-sug button.on,.auc-sug button:hover{background:var(--acc2)}
 .auc-sug small{font-size:12px;color:var(--mute)}.auc-sug mark{background:var(--acc2);color:var(--acc);font-weight:800;border-radius:4px;padding:0 1px}.auc-sug .hw-foot{margin:8px}
-.auc-corps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.auc-corps button{min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.auc-corps button.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.auc-corps-old{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.auc-corps button{min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.auc-corps button.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
 .auc-split{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
 .auc-cal{border:1px solid var(--line);border-radius:16px;padding:12px}.auc-calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.auc-calh b{font-size:15px}.auc-calh button:disabled{opacity:.35;cursor:default}
 .auc-cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.auc-cg em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--mute);padding:2px 0}.auc-cg em.sun{color:#d2453a}
@@ -2198,6 +2201,8 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .auc-r .n{text-align:right;font-variant-numeric:tabular-nums}.auc-r .o{min-width:0}.auc-r .w{font-size:12px;color:var(--mute)}.auc-r .w.odd{color:#c96f00}.auc-r.auc-th{background:var(--soft,var(--bg));font-size:12px;font-weight:700;color:var(--mute)}.auc-r.auc-th .n{text-align:right}
 .auc-cp{padding:9px 14px;border-top:1px solid var(--line);background:var(--acc2);color:var(--acc);font-weight:800;font-size:14px}
 @media(max-width:900px){.auc-split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.auc-finds{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.auc-fsug .ck small{display:none}}
 @media(max-width:560px){.auc-r{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.5fr)}.auc-r .w{display:none}.auc-big{font-size:28px}}
 /* ---------- 거래명세서 ---------- */
 body.stm-on{overflow:hidden}
@@ -11126,88 +11131,151 @@ document.addEventListener('change', e => { if (e.target.id !== 'stm-mstamp' || !
     if (stmMeD) { stmMeD.stamp = c.toDataURL('image/png'); stmHtml(); } }; im.onerror = () => alert('사진을 읽지 못했어요'); im.src = rd.result; }; rd.readAsDataURL(f); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('stm') && !document.querySelector('#stm .stm-pane')) { stmKeep(); stmClose(); } });
 // ---------- 시장 › 경매 가격 (공공데이터 · 한국농수산식품유통공사 전국 공영도매시장 정산정보, 중계 서버 /auc/*) ----------
-// 품목 검색(이름 일부 · 다른 표기도) → 달력에서 날짜 → 그날 평균 · 어제보다 · 경매 회사 · 산지별 표. 지난날 값은 이 기기에 기억해요(localStorage h5_auc_*)
+// [산지 · 경매 회사 찾기](여러 개 고르기 · 전체) + [품목 찾기] → 달력에서 날짜 → 그날 1kg 평균 · 어제보다 · 경매 회사 · 산지별 표.
+// 검색 규칙(사용자 요청 2026-11-30): 이름 일부만 쳐도 찾아요('로즈' → 로즈마리) · 띄어쓰기 무시 · 한글 치는 중간('탕' → 타임)과 초성('ㄹㅈㅁㄹ')도 · 다른 표기(바질↔바실).
+// 검색 칸은 칠 때 다시 그리지 않아요(한글 조합이 끊기지 않게) — 후보 목록만 바꿔요. 품목 이름표 전체는 기기에 7일 기억(localStorage h5_auc_goods).
 const AUC_LS = 'h5_auc_', AUC_DEF = { l: '13', m: '27', s: '04', n: '로즈마리', g: '양채류 · 식용허브' };
 let aucIt = (() => { try { return JSON.parse(localStorage.getItem(AUC_LS + 'it')) || AUC_DEF; } catch (e) { return AUC_DEF; } })();
 let aucMk = (() => { try { return localStorage.getItem(AUC_LS + 'mk') || '110001'; } catch (e) { return '110001'; } })();
-let aucDay = '', aucMon = '', aucCorp = '전체', aucQ = '', aucSug = null, aucSugT = 0, aucSugN = 0, aucMks = null, aucMem = new Map(), aucBusy = 0, aucErr = '', aucSel = 0;
+let aucDay = '', aucMon = '', aucMks = null, aucMem = new Map(), aucBusy = 0, aucErr = '', aucData = null;
+let aucQ = '', aucSug = null, aucSel = 0, aucSugT = 0, aucSugN = 0, aucGoods = null, aucGoodsBusy = null;
+let aucFq = '', aucFopen = false, aucF = new Set(), aucFsel = 0;   // 산지 · 경매 회사 고르기: 'c:회사' · 'p:시도' · 'o:산지'
 const aucToday = () => isoDate(new Date());
-const aucLast = () => { const d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); for (let k = 0; k < 7 && d.getDay() === 0; k++) d.setDate(d.getDate() - 1); return isoDate(d); };   // 새벽엔 어제 경매가 최신
-const aucKey = (d, it, mk) => [mk || aucMk, (it || aucIt).l + (it || aucIt).m + (it || aucIt).s, d].join(':');
+const aucLast = () => { const d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); for (let k = 0; k < 7 && d.getDay() === 0; k++) d.setDate(d.getDate() - 1); return isoDate(d); };
+const aucKey = (d, it) => [aucMk, it.l + it.m + it.s, d].join(':');
 const AUC_SIDO = [['서울특별시', '서울'], ['부산광역시', '부산'], ['대구광역시', '대구'], ['인천광역시', '인천'], ['광주광역시', '광주'], ['대전광역시', '대전'], ['울산광역시', '울산'], ['세종특별자치시', '세종'], ['경기도', '경기'], ['강원특별자치도', '강원'], ['강원도', '강원'], ['충청북도', '충북'], ['충청남도', '충남'], ['전북특별자치도', '전북'], ['전라북도', '전북'], ['전라남도', '전남'], ['경상북도', '경북'], ['경상남도', '경남'], ['제주특별자치도', '제주']];
 const aucOrg = o => { let t = String(o || '').trim(); AUC_SIDO.forEach(([a, b]) => { if (t.startsWith(a)) t = b + t.slice(a.length); }); return t.replace(/^(\S+)\s+\1\s+/, '$1 ').replace(/\s+/g, ' '); };
+const aucCorpNm = c => String(c || '').replace(/㈜|\(주\)|주식회사/g, '').trim();
 const aucNum = n => Math.round(Number(n) || 0).toLocaleString('ko-KR');
 const aucKg = u => { const m = String(u || '').match(/^([\d.]+)\s*(kg|g)$/i); return m ? Number(m[1]) * (m[2].toLowerCase() === 'g' ? .001 : 1) : 0; };
 const aucErrTxt = e => e && e.code === 'not_found' ? '새 worker.js를 Cloudflare에 배포해야 경매 가격을 볼 수 있어요' : e && e.code === 'nokey' ? 'Cloudflare에 공공데이터 인증키(DATA_GO_KR_KEY)가 없어요' : String((e && e.message) || e || '불러오지 못했어요');
+// ---- 찾기 (한글 낱자 · 초성 · 띄어쓰기 무시 · 다른 표기) — 다른 검색 칸에도 쓸 수 있어요: h5Match(이름, 찾는 말) ----
+const H5_CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', H5_JUNG = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅗㅏ', 'ㅗㅐ', 'ㅗㅣ', 'ㅛ', 'ㅜ', 'ㅜㅓ', 'ㅜㅔ', 'ㅜㅣ', 'ㅠ', 'ㅡ', 'ㅡㅣ', 'ㅣ'];
+const H5_JONG = ['', 'ㄱ', 'ㄲ', 'ㄱㅅ', 'ㄴ', 'ㄴㅈ', 'ㄴㅎ', 'ㄷ', 'ㄹ', 'ㄹㄱ', 'ㄹㅁ', 'ㄹㅂ', 'ㄹㅅ', 'ㄹㅌ', 'ㄹㅍ', 'ㄹㅎ', 'ㅁ', 'ㅂ', 'ㅂㅅ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+const H5_CJ = { ㄳ: 'ㄱㅅ', ㄵ: 'ㄴㅈ', ㄶ: 'ㄴㅎ', ㄺ: 'ㄹㄱ', ㄻ: 'ㄹㅁ', ㄼ: 'ㄹㅂ', ㄽ: 'ㄹㅅ', ㄾ: 'ㄹㅌ', ㄿ: 'ㄹㅍ', ㅀ: 'ㄹㅎ', ㅄ: 'ㅂㅅ', ㅘ: 'ㅗㅏ', ㅙ: 'ㅗㅐ', ㅚ: 'ㅗㅣ', ㅝ: 'ㅜㅓ', ㅞ: 'ㅜㅔ', ㅟ: 'ㅜㅣ', ㅢ: 'ㅡㅣ' };
+const h5Jamo = s => { let o = ''; for (const ch of String(s || '').toLowerCase().replace(/\s+/g, '')) { const c = ch.charCodeAt(0) - 0xAC00; if (c >= 0 && c < 11172) o += H5_CHO[Math.floor(c / 588)] + H5_JUNG[Math.floor(c % 588 / 28)] + H5_JONG[c % 28]; else o += H5_CJ[ch] || ch; } return o; };
+const h5Cho = s => { let o = ''; for (const ch of String(s || '').replace(/\s+/g, '')) { const c = ch.charCodeAt(0) - 0xAC00; o += c >= 0 && c < 11172 ? H5_CHO[Math.floor(c / 588)] : ch.toLowerCase(); } return o; };
+const H5_ALIAS = [['바질', '바실'], ['자스민', '쟈스민'], ['재스민', '쟈스민'], ['페퍼', '페파'], ['루꼴라', '로케트'], ['루콜라', '로케트'], ['라벤더', '라벤다'], ['애플민트', '애플민']];
+function h5Match(name, q) {   // 0 = 앞에서부터 맞음, 1 = 가운데 맞음, -1 = 안 맞음
+  const qs = String(q || '').replace(/\s+/g, ''); if (!qs) return -1; const n = String(name || '');
+  const tries = [qs]; H5_ALIAS.forEach(([a, b]) => { if (qs.includes(a)) tries.push(qs.replace(a, b)); if (qs.includes(b)) tries.push(qs.replace(b, a)); });
+  let best = -1; for (const t of tries) { const nj = h5Jamo(n), tj = h5Jamo(t), i = nj.indexOf(tj); if (i === 0) return 0; if (i > 0) best = 1;
+    if (/^[ㄱ-ㅎ]+$/.test(t)) { const ci = h5Cho(n).indexOf(t); if (ci === 0) return 0; if (ci > 0) best = 1; } }
+  return best; }
+function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 대충 맞춰요)
+  const qs = String(q || '').replace(/\s+/g, ''), n = String(name || ''); if (!qs) return esc(n);
+  for (let a = 0; a < n.length; a++) { if (/\s/.test(n[a])) continue; for (let b = a + 1; b <= n.length; b++) { const part = n.slice(a, b); if (h5Match(part, qs) === 0) { const e = part.replace(/\s+$/, '').length + a; return esc(n.slice(0, a)) + '<mark>' + esc(n.slice(a, e)) + '</mark>' + esc(n.slice(e)); } } }
+  return esc(n); }
+// ---- 품목 이름표 ----
+function aucGoodsLoad() { if (aucGoods) return Promise.resolve(aucGoods); if (aucGoodsBusy) return aucGoodsBusy;
+  try { const v = JSON.parse(localStorage.getItem(AUC_LS + 'goods') || 'null'); if (v && v.at && Date.now() - v.at < 7 * 864e5 && Array.isArray(v.list) && v.list.length > 1000) { aucGoods = v.list; return Promise.resolve(aucGoods); } } catch (e) {}
+  aucGoodsBusy = c24Call('/auc/goods?all=1').then(r => { if (!Array.isArray(r.list) || !Array.isArray(r.list[0])) return null;   // 예전 worker: 이름표 전체를 못 줘요 → 칠 때마다 물어봐요
+    aucGoods = r.list; try { localStorage.setItem(AUC_LS + 'goods', JSON.stringify({ at: Date.now(), list: r.list })); } catch (e) {} return aucGoods; }).catch(() => null).finally(() => { aucGoodsBusy = null; });
+  return aucGoodsBusy; }
+const AUC_FOOD = g => /채소|양채|엽경채|산채|과채|근채|조미|약용|버섯|특작|과실|과일/.test(g.ln || '') ? 0 : /어류|패류|해조|수산|축산|육류|화|목|난|관엽|숙근|구근|초화/.test(g.ln || '') ? 2 : 1;
+function aucRank(L, q) { L = L.map(g => g.sn && g.sn !== '-' ? g : Object.assign({}, g, { sn: g.mn })); return L.map(g => ({ g, k: Math.min(...[h5Match(g.sn, q), h5Match(g.mn + g.sn, q)].map(x => x < 0 ? 9 : x)) })).filter(x => x.k < 9)
+  .sort((a, b) => AUC_FOOD(a.g) - AUC_FOOD(b.g) || ((/허브/.test(a.g.mn) && !AUC_FOOD(a.g) ? 0 : 1) - (/허브/.test(b.g.mn) && !AUC_FOOD(b.g) ? 0 : 1)) || a.k - b.k || a.g.sn.length - b.g.sn.length).map(x => x.g).slice(0, 12); }
+function aucFind() { clearTimeout(aucSugT); const q = aucQ.trim(), n = ++aucSugN; if (!q) { aucSug = null; aucSugRender(); return; }
+  if (aucGoods) { aucSug = aucRank(aucGoods.map(a => ({ l: a[0], m: a[1], s: a[2], ln: a[3], mn: a[4], sn: a[5] && a[5] !== '-' ? a[5] : a[4] })), q); aucSel = 0; aucSugRender(); return; }
+  aucSug = null; aucSugRender();
+  aucSugT = setTimeout(() => { aucGoodsLoad().then(G => { if (n !== aucSugN) return; if (G) { aucFind(); return; }
+    let qs = q.replace(/\s+/g, '').replace(/[ㄱ-ㅎㅏ-ㅣ]+$/, '') || q; { const c = qs.charCodeAt(qs.length - 1) - 0xAC00; if (c >= 0 && c < 11172 && c % 28) qs = qs.slice(0, -1) + String.fromCharCode(0xAC00 + c - c % 28); }   /* 치는 중 받침은 떼고 물어봐요 (탕 → 타) */ c24Call('/auc/goods?q=' + encodeURIComponent(qs)).then(r => { if (n !== aucSugN) return; aucSug = aucRank(r.list || [], q).length ? aucRank(r.list || [], q) : (r.list || []).slice(0, 12); aucSel = 0; aucSugRender(); }).catch(e => { if (n !== aucSugN) return; aucSug = []; aucSugRender(aucErrTxt(e)); }); }); }, aucGoods ? 0 : 200); }
+// ---- 경매 기록 ----
 async function aucGetDay(d, it) { it = it || aucIt; const k = aucKey(d, it); if (aucMem.has(k)) return aucMem.get(k);
   try { const v = localStorage.getItem(AUC_LS + 'd:' + k); if (v) { const x = JSON.parse(v); aucMem.set(k, x); return x; } } catch (e) {}
-  const r = await c24Call('/auc/day?' + new URLSearchParams({ date: d, mrkt: aucMk, l: it.l, m: it.m, s: it.s })), rows = (r.rows || []).map(x => ({ c: x.corp, o: x.org, u: x.u, g: x.grd, q: x.q, lo: x.lo, a: x.avg, hi: x.hi }));
-  aucMem.set(k, rows); if (d < aucToday()) { try { localStorage.setItem(AUC_LS + 'd:' + k, JSON.stringify(rows)); } catch (e) { aucTrim(); } } return rows; }
-function aucTrim() { try { const ks = Object.keys(localStorage).filter(k => k.startsWith(AUC_LS + 'd:')); ks.slice(0, Math.ceil(ks.length / 2)).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
-// 그날 평균: 1kg로 바꿔서 상자 수만큼 반영 (무게 단위가 아니면 가장 많은 단위로)
-function aucSum(rows) { const R = rows.filter(r => aucCorp === '전체' || r.c === aucCorp); if (!R.length) return null;
-  const kgR = R.filter(r => aucKg(r.u)), use = kgR.length ? kgR : R, f = r => kgR.length ? 1 / aucKg(r.u) : 1, W = use.reduce((t, r) => t + (r.q || 1), 0);
-  const unit = kgR.length ? '1kg' : (Object.entries(use.reduce((m, r) => (m[r.u] = (m[r.u] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1])[0] || [''])[0];
-  const U = kgR.length ? use : use.filter(r => r.u === unit), W2 = U.reduce((t, r) => t + (r.q || 1), 0);
-  return { unit, avg: U.reduce((t, r) => t + r.a * f(r) * (r.q || 1), 0) / (W2 || 1), lo: Math.min(...U.map(r => r.lo * f(r))), hi: Math.max(...U.map(r => r.hi * f(r))), q: R.reduce((t, r) => t + (r.q || 0), 0), n: new Set(R.map(r => r.o)).size, W }; }
-async function aucPrev(d) { const x = dOf(d); for (let k = 0; k < 6; k++) { x.setDate(x.getDate() - 1); if (x.getDay() === 0) continue; const ds = isoDate(x); try { const r = await aucGetDay(ds); const S = aucSum(r); if (S) return { d: ds, S }; } catch (e) { return null; } } return null; }
-async function aucLoad() { const d = aucDay, it = aucIt, tk = ++aucBusy; aucErr = ''; aucRender();
-  try { const rows = await aucGetDay(d, it); const pv = rows.length ? await aucPrev(d) : null; if (tk !== aucBusy) return; aucRender({ rows, pv }); }
-  catch (e) { if (tk !== aucBusy) return; aucErr = aucErrTxt(e); aucRender(); } }
-function aucShow() { const box = $('hauc'); if (!box) return; if (!aucDay) { aucDay = aucLast(); aucMon = aucDay.slice(0, 7); }
-  if (!aucMks) { aucMks = [{ cd: '110001', nm: '서울 가락' }]; c24Call('/auc/markets').then(r => { if (r.list && r.list.length) { aucMks = r.list.filter(m => m.cd).sort((a, b) => (a.cd === '110001' ? -1 : b.cd === '110001' ? 1 : a.cd.localeCompare(b.cd))); const sl = $('auc-mk'); if (sl) sl.innerHTML = aucMkOpts(); } }).catch(() => {}); }
-  if (!ostOnSafe()) { box.innerHTML = '<div class="hh"><h2>경매 가격</h2></div><p class="hw-foot">로그인한 웹 버전에서 카페24 중계 서버를 연결하면 볼 수 있어요</p>'; return; }
-  aucLoad(); }
+  const r = await c24Call('/auc/day?' + new URLSearchParams({ date: d, mrkt: aucMk, l: it.l, m: it.m, s: it.s })), rows = (r.rows || []).map(x => ({ c: aucCorpNm(x.corp), o: aucOrg(x.org), u: x.u, g: x.grd, q: x.q, lo: x.lo, a: x.avg, hi: x.hi }));
+  aucMem.set(k, rows); if (d < aucToday()) { try { localStorage.setItem(AUC_LS + 'd:' + k, JSON.stringify(rows)); } catch (e) { try { Object.keys(localStorage).filter(x => x.startsWith(AUC_LS + 'd:')).slice(0, 200).forEach(x => localStorage.removeItem(x)); } catch (er) {} } } return rows; }
+const aucSidoOf = o => String(o || '').split(' ')[0];
+function aucPass(r) { if (!aucF.size) return true; const cs = [...aucF].filter(x => x[0] === 'c'), ps = [...aucF].filter(x => x[0] !== 'c');
+  return (!cs.length || cs.includes('c:' + r.c)) && (!ps.length || ps.includes('o:' + r.o) || ps.includes('p:' + aucSidoOf(r.o))); }
+function aucSum(rows) { const R = rows.filter(aucPass); if (!R.length) return null;
+  const kgR = R.filter(r => aucKg(r.u)), unit = kgR.length ? '1kg' : (Object.entries(R.reduce((m, r) => (m[r.u] = (m[r.u] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1])[0] || [''])[0];
+  const U = kgR.length ? kgR : R.filter(r => r.u === unit), f = r => kgR.length ? 1 / aucKg(r.u) : 1, W = U.reduce((t, r) => t + (r.q || 1), 0);
+  return { unit, avg: U.reduce((t, r) => t + r.a * f(r) * (r.q || 1), 0) / (W || 1), lo: Math.min(...U.map(r => r.lo * f(r))), hi: Math.max(...U.map(r => r.hi * f(r))), q: R.reduce((t, r) => t + (r.q || 0), 0), n: new Set(R.map(r => r.o)).size }; }
+async function aucPrev(d) { const x = dOf(d); for (let k = 0; k < 6; k++) { x.setDate(x.getDate() - 1); if (x.getDay() === 0) continue; const ds = isoDate(x); try { const r = await aucGetDay(ds); if (r.length) return { d: ds, rows: r }; } catch (e) { return null; } } return null; }
+async function aucLoad() { const d = aucDay, it = aucIt, tk = ++aucBusy; aucErr = ''; aucData = null; aucResRender();
+  try { const rows = await aucGetDay(d, it); const pv = rows.length ? await aucPrev(d) : null; if (tk !== aucBusy) return; aucData = { rows, pv }; }
+  catch (e) { if (tk !== aucBusy) return; aucErr = aucErrTxt(e); }
+  aucResRender(); aucFltRender(); }
+// ---- 화면 (틀은 한 번만 그리고, 칸마다 따로 바꿔요) ----
 const ostOnSafe = () => { try { return !!(c24Cfg().worker && window.h5Fb); } catch (e) { return false; } };
 const aucMkOpts = () => (aucMks || []).map(m => `<option value="${esc(m.cd)}"${m.cd === aucMk ? ' selected' : ''}>${esc(m.nm)}</option>`).join('');
-function aucCal() { const [y, mo] = aucMon.split('-').map(Number), first = new Date(y, mo - 1, 1).getDay(), n = new Date(y, mo, 0).getDate(), last = aucLast(), min = isoDate(new Date(Date.now() - 3 * 366 * 864e5));
+function aucShow() { const box = $('hauc'); if (!box) return; if (!aucDay) { aucDay = aucLast(); aucMon = aucDay.slice(0, 7); }
+  if (!ostOnSafe()) { box.innerHTML = '<div class="hh"><h2>경매 가격</h2></div><p class="hw-foot">로그인한 웹 버전에서 카페24 중계 서버를 연결하면 볼 수 있어요</p>'; box._built = 0; return; }
+  if (!aucMks) { aucMks = [{ cd: '110001', nm: '서울가락' }]; c24Call('/auc/markets').then(r => { if (r.list && r.list.length) { aucMks = r.list.filter(m => m.cd).sort((a, b) => (a.cd === '110001' ? -1 : b.cd === '110001' ? 1 : a.cd.localeCompare(b.cd))); const sl = $('auc-mk'); if (sl) sl.innerHTML = aucMkOpts(); } }).catch(() => {}); }
+  if (!box._built) { box._built = 1;
+    box.innerHTML = `<div class="hh"><h2>경매 가격</h2><span class="sp"></span><select id="auc-mk" class="auc-mk" aria-label="도매시장">${aucMkOpts()}</select></div>
+      <div class="auc-finds">
+        <div class="auc-qw auc-fw"><div class="auc-q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></svg><input type="search" id="auc-fq" autocomplete="off" placeholder="산지 · 경매 회사 찾기" aria-label="산지 · 경매 회사 찾기"></div><div id="auc-fl"></div></div>
+        <div class="auc-qw auc-iw"><div class="auc-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="auc-q" autocomplete="off" aria-label="품목 찾기"></div><div id="auc-sl"></div></div>
+      </div>
+      <div class="auc-chips" id="auc-chips"></div>
+      <div class="auc-split"><div class="auc-cal" id="auc-cal"></div><div class="auc-res" id="auc-res"></div></div>
+      <p class="mkcap">공공데이터포털 · 한국농수산식품유통공사 전국 공영도매시장 정산정보 · 경매 값은 도매 값이에요</p>`; }
+  $('auc-q').placeholder = '품목 찾기 (예: 로즈 → 로즈마리)'; aucCalRender(); aucFltRender(); aucGoodsLoad(); aucLoad(); }
+function aucCalRender() { const el = $('auc-cal'); if (!el) return; const [y, mo] = aucMon.split('-').map(Number), first = new Date(y, mo - 1, 1).getDay(), n = new Date(y, mo, 0).getDate(), last = aucLast(), min = isoDate(new Date(Date.now() - 3 * 366 * 864e5));
   let h = `<div class="auc-calh"><button type="button" class="td-nb iczno" data-aucmon="-1" aria-label="지난달"${aucMon <= min.slice(0, 7) ? ' disabled' : ''}>‹</button><b>${y}년 ${mo}월</b><button type="button" class="td-nb iczno" data-aucmon="1" aria-label="다음 달"${aucMon >= last.slice(0, 7) ? ' disabled' : ''}>›</button></div><div class="auc-cg">${Array.from('일월화수목금토').map((w, i) => `<em class="${i ? '' : 'sun'}">${w}</em>`).join('')}`;
   for (let i = 0; i < first; i++) h += '<span></span>';
-  for (let d = 1; d <= n; d++) { const ds = aucMon + '-' + String(d).padStart(2, '0'), dw = (first + d - 1) % 7, off = ds > last || ds < min, sun = dw === 0;
+  for (let d = 1; d <= n; d++) { const ds = aucMon + '-' + String(d).padStart(2, '0'), sun = (first + d - 1) % 7 === 0, off = ds > last || ds < min;
     h += `<button type="button" class="${ds === aucDay ? 'on' : ''}${sun ? ' sun' : ''} iczno" data-aucday="${ds}"${off || sun ? ' disabled' : ''} aria-pressed="${ds === aucDay}" aria-label="${mo}월 ${d}일${sun ? ' (경매 없음)' : ''}">${d}</button>`; }
-  return h + '</div>'; }
-function aucRender(D) { const box = $('hauc'); if (!box) return; const keep = document.activeElement && document.activeElement.id === 'auc-q';
-  const busy = !D && !aucErr, rows = D ? D.rows : [], corps = [...new Set(rows.map(r => r.c))].sort((a, b) => a.localeCompare(b, 'ko'));
-  if (aucCorp !== '전체' && D && !corps.includes(aucCorp)) aucCorp = '전체';
-  const S = D ? aucSum(rows) : null, P = D && D.pv ? D.pv.S : null, dl = (() => { const x = dOf(aucDay); return (x.getMonth() + 1) + '월 ' + x.getDate() + '일 (' + '일월화수목금토'[x.getDay()] + ')'; })();
+  el.innerHTML = h + `</div><p class="auc-pick">📅 ${esc(aucDay.replace(/-/g, '.'))} 경매</p>`; }
+function aucSugRender(err) { const el = $('auc-sl'); if (!el) return; const q = aucQ.trim();
+  el.innerHTML = !q ? '' : err ? `<div class="auc-sug"><p class="msg err">${esc(err)}</p></div>` : aucSug === null ? '<div class="auc-sug"><p class="hw-foot">찾는 중…</p></div>'
+    : aucSug.length ? `<div class="auc-sug" role="listbox" aria-label="품목 후보">${aucSug.map((g, i) => `<button type="button" role="option" aria-selected="${i === aucSel}" class="${i === aucSel ? 'on' : ''} iczno" data-aucpick="${i}"><span>${h5Hilite(g.sn, q)}</span><small>${esc(g.ln)} · ${esc(g.mn)}</small></button>`).join('')}</div>`
+    : `<div class="auc-sug"><p class="hw-foot">'${esc(q)}'(이)가 들어간 경매 품목이 없어요</p></div>`; }
+function aucFltOpts() { const R = (aucData && aucData.rows) || [], cs = [...new Set(R.map(r => r.c))].sort((a, b) => a.localeCompare(b, 'ko')), os = [...new Set(R.map(r => r.o).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')), ps = [...new Set(os.map(aucSidoOf))];
+  const extra = [...aucF].filter(k => !(k[0] === 'c' ? cs.includes(k.slice(2)) : k[0] === 'p' ? ps.includes(k.slice(2)) : os.includes(k.slice(2))));   // 이날 기록에 없어도 고른 건 남겨요
+  const L = [].concat(cs.map(c => ({ k: 'c:' + c, l: c, t: '경매 회사' })), ps.map(p => ({ k: 'p:' + p, l: p + ' 전체', t: '시 · 도' })), os.map(o => ({ k: 'o:' + o, l: o, t: '산지' })), extra.map(k => ({ k, l: k.slice(2) + (k[0] === 'p' ? ' 전체' : ''), t: k[0] === 'c' ? '경매 회사' : k[0] === 'p' ? '시 · 도' : '산지' })));
+  const q = aucFq.trim(); return q ? L.map(x => ({ x, m: h5Match(x.l, q) })).filter(z => z.m >= 0).sort((a, b) => a.m - b.m).map(z => z.x) : L; }
+function aucFltRender() { const ch = $('auc-chips'), fl = $('auc-fl'); if (!ch || !fl) return;
+  ch.innerHTML = aucF.size ? [...aucF].map(k => `<button type="button" class="auc-chip iczno" data-aucfx="${esc(k)}" aria-label="${esc(k.slice(2))} 빼기">${esc(k.slice(2))}${k[0] === 'p' ? ' 전체' : ''}<i aria-hidden="true">✕</i></button>`).join('') + '<button type="button" class="auc-chip all iczno" data-aucfall="1">전체 보기</button>' : '<span class="auc-chip none">산지 · 경매 회사: 전체</span>';
+  if (!aucFopen) { fl.innerHTML = ''; return; } const L = aucFltOpts(), q = aucFq.trim(); if (aucFsel >= L.length + 1) aucFsel = 0;
+  fl.innerHTML = `<div class="auc-sug auc-fsug" role="listbox" aria-multiselectable="true" aria-label="산지 · 경매 회사"><button type="button" role="option" aria-selected="${!aucF.size}" class="ck${!aucF.size ? ' sel' : ''}${aucFsel === 0 ? ' on' : ''} iczno" data-aucfall="1"><i class="bx" aria-hidden="true"></i><span>전체 보기</span><small>고른 걸 모두 풀어요</small></button>`
+    + (L.length ? L.map((x, i) => `<button type="button" role="option" aria-selected="${aucF.has(x.k)}" class="ck${aucF.has(x.k) ? ' sel' : ''}${aucFsel === i + 1 ? ' on' : ''} iczno" data-aucft="${esc(x.k)}"><i class="bx" aria-hidden="true"></i><span>${h5Hilite(x.l, q)}</span><small>${x.t}</small></button>`).join('')
+      : `<p class="hw-foot">${q ? `'${esc(q)}'(이)가 들어간 산지 · 경매 회사가 없어요` : aucData ? '이날은 고를 산지가 없어요' : '경매 기록을 불러오면 고를 수 있어요'}</p>`) + '<div class="auc-fdone"><button type="button" class="btn sm iczno" data-aucfclose="1">닫기</button></div></div>'; }
+function aucResRender() { const el = $('auc-res'); if (!el) return; const D = aucData, dl = (() => { const x = dOf(aucDay); return (x.getMonth() + 1) + '월 ' + x.getDate() + '일 (' + '일월화수목금토'[x.getDay()] + ')'; })();
+  const mkNm = ((aucMks || []).find(m => m.cd === aucMk) || {}).nm || '서울가락', fTxt = aucF.size ? ' · ' + [...aucF].map(k => k.slice(2) + (k[0] === 'p' ? ' 전체' : '')).join(', ') : '';
   let hero;
   if (aucErr) hero = `<p class="msg err">${esc(aucErr)}</p><button type="button" class="btn sm iczno" data-aucre="1">다시 불러오기</button>`;
-  else if (busy) hero = '<p class="hw-foot">경매 가격을 불러오는 중…</p>';
-  else if (!S) hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)}</small><p class="auc-none">이날은 ${esc(aucIt.n)} 경매 기록이 없어요</p><p class="hw-foot">일요일 · 휴일이거나, 이 시장에서 이 품목이 거래되지 않은 날이에요. 다른 날이나 다른 시장을 골라 보세요</p>`;
-  else { const ch = P && S.unit === P.unit ? S.avg - P.avg : null;
-    hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)} 경매 가격 (${esc(((aucMks || []).find(m => m.cd === aucMk) || {}).nm || '가락시장')})</small>
-      <div class="auc-hrow"><b class="auc-big">${aucNum(S.avg)}원</b><span class="auc-u">${esc(S.unit)} 평균</span>${ch !== null ? `<span class="auc-ch ${ch > 0 ? 'up' : ch < 0 ? 'dn' : ''}">${ch > 0 ? '▲ ' : ch < 0 ? '▼ ' : ''}${aucNum(Math.abs(ch))}원 ${ch > 0 ? '올랐어요' : ch < 0 ? '내렸어요' : '같아요'} <small>(${esc(D.pv.d.slice(5).replace('-', '/'))}보다)</small></span>` : ''}</div>
-      <p class="auc-sub">제일 싸게 팔린 곳 <span class="nw">${aucNum(S.lo)}원</span> · 제일 비싸게 팔린 곳 <span class="nw">${aucNum(S.hi)}원</span> · 산지 <span class="nw">${S.n}곳</span>에서 <span class="nw">${aucNum(S.q)}상자</span> 팔렸어요</p>`; }
-  let tbl = '';
-  if (S) { const R = rows.filter(r => aucCorp === '전체' || r.c === aucCorp), by = {}; R.forEach(r => (by[r.c] = by[r.c] || []).push(r));
+  else if (!D) hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)}</small><p class="hw-foot">경매 가격을 불러오는 중…</p>`;
+  else { const S = aucSum(D.rows);
+    if (!S) hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)} (${esc(aucIt.g || '')}) · ${esc(mkNm)}</small><p class="auc-none">${D.rows.length ? '고른 산지 · 경매 회사에서는 이날 거래가 없어요' : `이날은 ${esc(aucIt.n)} 경매 기록이 없어요`}</p><p class="hw-foot">${D.rows.length ? '[전체 보기]를 누르거나 다른 산지 · 경매 회사를 골라 보세요' : '일요일 · 휴일이거나, 이 시장에서 이 품목이 거래되지 않은 날이에요. 다른 날이나 다른 시장을 골라 보세요'}</p>`;
+    else { const PS = D.pv ? aucSum(D.pv.rows) : null, chg = PS && PS.unit === S.unit ? S.avg - PS.avg : null;
+      hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)} (${esc(aucIt.g || '')}) · ${esc(mkNm)}${esc(fTxt)}</small>
+        <div class="auc-hrow"><b class="auc-big">${aucNum(S.avg)}원</b><span class="auc-u">${esc(S.unit)} 평균</span>${chg !== null ? `<span class="auc-ch ${chg > 0 ? 'up' : chg < 0 ? 'dn' : ''}">${chg > 0 ? '▲ ' : chg < 0 ? '▼ ' : ''}${aucNum(Math.abs(chg))}원 ${chg > 0 ? '올랐어요' : chg < 0 ? '내렸어요' : '같아요'} <small>(${esc(D.pv.d.slice(5).replace('-', '/'))}보다)</small></span>` : ''}</div>
+        <p class="auc-sub">제일 싸게 팔린 곳 <span class="nw">${aucNum(S.lo)}원</span> · 제일 비싸게 팔린 곳 <span class="nw">${aucNum(S.hi)}원</span> · 산지 <span class="nw">${S.n}곳</span>에서 <span class="nw">${aucNum(S.q)}상자</span> 팔렸어요</p>`; } }
+  let tbl = ''; const R = D ? D.rows.filter(aucPass) : [];
+  if (R.length) { const by = {}; R.forEach(r => (by[r.c] = by[r.c] || []).push(r)); const per = r => r.a / (aucKg(r.u) || 1);
     tbl = `<div class="auc-tb"><div class="auc-tt"><b>어디서 얼마에 팔렸나요?</b><small>${esc(dl)} · 경매 회사 · 산지별 · 원</small></div>
       <div class="auc-r auc-th"><span>산지</span><span class="w">단위 · 등급</span><span class="n w">제일 쌀 때</span><span class="n">평균</span><span class="n w">제일 비쌀 때</span><span class="n">상자</span></div>
-      ${Object.keys(by).sort((a, b) => a.localeCompare(b, 'ko')).map(c => `<div class="auc-cp">${esc(c)}</div>` + by[c].slice().sort((a, b) => b.a * (1 / (aucKg(b.u) || 1)) - a.a * (1 / (aucKg(a.u) || 1))).map(r => `<div class="auc-r"><span class="o">${esc(aucOrg(r.o) || '산지 모름')}</span><span class="w${aucKg(r.u) && aucKg(r.u) !== 1 ? ' odd' : ''}">${esc([r.u, r.g].filter(Boolean).join(' · '))}</span><span class="n w">${aucNum(r.lo)}</span><b class="n">${aucNum(r.a)}</b><span class="n w">${aucNum(r.hi)}</span><span class="n">${aucNum(r.q)}</span></div>`).join('')).join('')}</div>`; }
-  const sug = aucQ.trim() ? (aucSug === null ? '<div class="auc-sug"><p class="hw-foot">찾는 중…</p></div>' : aucSug.length ? `<div class="auc-sug" role="listbox">${aucSug.map((g, i) => `<button type="button" role="option" class="${i === aucSel ? 'on' : ''} iczno" data-aucpick="${i}"><span>${aucHi(g.sn)}</span><small>${esc(g.ln)} · ${esc(g.mn)}</small></button>`).join('')}</div>` : `<div class="auc-sug"><p class="hw-foot">'${esc(aucQ.trim())}'(이)가 들어간 경매 품목이 없어요</p></div>`) : '';
-  box.innerHTML = `<div class="hh"><h2>경매 가격</h2><span class="sp"></span><label class="auc-mkl"><select id="auc-mk" aria-label="도매시장">${aucMkOpts()}</select></label></div>
-    <div class="auc-qw"><div class="auc-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="auc-q" autocomplete="off" placeholder="품목 찾기 (예: 로즈 → 로즈마리)" aria-label="품목 찾기" value="${esc(aucQ)}"><b class="auc-it" title="${esc(aucIt.g || '')}">${esc(aucIt.n)}</b></div>${sug}</div>
-    ${corps.length > 1 ? `<div class="auc-corps" role="group" aria-label="경매 회사">${['전체'].concat(corps).map(c => `<button type="button" class="${aucCorp === c ? 'on' : ''} iczno" data-auccorp="${esc(c)}" aria-pressed="${aucCorp === c}">${esc(c.replace(/㈜|\(주\)|주식회사/g, '').trim())}</button>`).join('')}</div>` : ''}
-    <div class="auc-split"><div class="auc-cal">${aucCal()}<p class="auc-pick">📅 ${esc(aucDay.replace(/-/g, '.'))} 경매</p></div><div class="auc-res"><div class="auc-hero">${hero}</div>${tbl}</div></div>
-    <p class="mkcap">공공데이터포털 · 한국농수산식품유통공사 전국 공영도매시장 정산정보 · 경매 값은 도매 값이에요</p>`;
-  if (keep) { const i = $('auc-q'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } } }
-const aucHi = n => { const q = aucQ.replace(/\s/g, ''); if (!q) return esc(n); const re = new RegExp([...q].map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*'), 'i'), m = n.match(re); return m ? esc(n.slice(0, m.index)) + '<mark>' + esc(m[0]) + '</mark>' + esc(n.slice(m.index + m[0].length)) : esc(n); };
-function aucFind() { clearTimeout(aucSugT); const q = aucQ.trim(); if (!q) { aucSug = null; aucRefresh(); return; } aucSug = null; aucSel = 0; aucRefresh();
-  aucSugT = setTimeout(() => { const n = ++aucSugN; c24Call('/auc/goods?q=' + encodeURIComponent(q)).then(r => { if (n !== aucSugN) return; const fd = g => /채소|양채|엽경채|산채|과채|근채|조미|약용|버섯|특작|과실|과일/.test(g.ln || '') ? 0 : /어류|패류|해조|수산|축산|육류|화|목|난|관엽|숙근|구근|초화/.test(g.ln || '') ? 2 : 1; const hb = g => /허브/.test(g.mn || '') && fd(g) === 0 ? 0 : 1, qn = q.replace(/\s/g, ''), st = g => String(g.sn || '').replace(/\s/g, '').startsWith(qn) ? 0 : 1; aucSug = (r.list || []).slice().sort((a, b) => fd(a) - fd(b) || hb(a) - hb(b) || st(a) - st(b)).slice(0, 12); aucRefresh(); }).catch(e => { if (n !== aucSugN) return; aucSug = []; aucErr = aucErrTxt(e); aucRefresh(); }); }, 280); }
-let aucLastD = null; const aucRefresh = () => aucRender(aucLastD);
-const aucRenderOrig = aucRender; aucRender = function (D) { if (D !== undefined) aucLastD = D || null; else if (!aucErr) aucLastD = null; return aucRenderOrig(aucLastD); };
-function aucPick(g) { aucIt = { l: g.l, m: g.m, s: g.s, n: g.sn, g: g.ln + ' · ' + g.mn }; try { localStorage.setItem(AUC_LS + 'it', JSON.stringify(aucIt)); } catch (e) {} aucQ = ''; aucSug = null; aucCorp = '전체'; aucLoad(); }
-document.addEventListener('input', e => { if (e.target.id === 'auc-q') { aucQ = e.target.value; aucFind(); } });
-document.addEventListener('change', e => { if (e.target.id === 'auc-mk') { aucMk = e.target.value; try { localStorage.setItem(AUC_LS + 'mk', aucMk); } catch (er) {} aucCorp = '전체'; aucLoad(); } });
-document.addEventListener('keydown', e => { if (e.target.id !== 'auc-q' || !aucSug || !aucSug.length) return;
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); aucSel = (aucSel + (e.key === 'ArrowDown' ? 1 : -1) + aucSug.length) % aucSug.length; aucRefresh(); }
-  else if (e.key === 'Enter') { e.preventDefault(); aucPick(aucSug[aucSel]); } else if (e.key === 'Escape') { aucQ = ''; aucSug = null; aucRefresh(); } });
-document.addEventListener('click', e => { if (!e.target.closest) return; const inQ = e.target.closest('.auc-qw'); if (!inQ && aucQ && $('hauc')) { aucQ = ''; aucSug = null; clearTimeout(aucSugT); aucSugN++; if (!e.target.closest('#hauc')) { aucRefresh(); return; } }   // 검색 칸 밖을 누르면 후보를 닫아요
-  if (!e.target.closest('#hauc')) return; let b;
+      ${Object.keys(by).sort((a, b) => a.localeCompare(b, 'ko')).map(c => `<div class="auc-cp">${esc(c)}</div>` + by[c].slice().sort((a, b) => per(b) - per(a)).map(r => `<div class="auc-r"><span class="o">${esc(r.o || '산지 모름')}</span><span class="w${aucKg(r.u) && aucKg(r.u) !== 1 ? ' odd' : ''}">${esc([r.u, r.g].filter(Boolean).join(' · '))}</span><span class="n w">${aucNum(r.lo)}</span><b class="n">${aucNum(r.a)}</b><span class="n w">${aucNum(r.hi)}</span><span class="n">${aucNum(r.q)}</span></div>`).join('')).join('')}</div>`; }
+  el.innerHTML = `<div class="auc-hero">${hero}</div>${tbl}`; }
+function aucPick(g) { if (!g) return; aucIt = { l: g.l, m: g.m, s: g.s, n: g.sn, g: g.ln + ' · ' + g.mn }; try { localStorage.setItem(AUC_LS + 'it', JSON.stringify(aucIt)); } catch (e) {}
+  aucQ = ''; aucSug = null; const i = $('auc-q'); if (i) { i.value = ''; i.blur(); } aucSugRender(); aucLoad(); }
+const aucFtoggle = k => { if (aucF.has(k)) aucF.delete(k); else aucF.add(k); aucFltRender(); aucResRender(); };
+document.addEventListener('input', e => { if (e.target.id === 'auc-q') { aucQ = e.target.value; aucFind(); } else if (e.target.id === 'auc-fq') { aucFq = e.target.value; aucFopen = true; aucFsel = 0; aucFltRender(); } });
+document.addEventListener('focusin', e => { if (e.target.id === 'auc-fq' && !aucFopen) { aucFopen = true; aucFsel = 0; aucFltRender(); } });
+document.addEventListener('change', e => { if (e.target.id === 'auc-mk') { aucMk = e.target.value; try { localStorage.setItem(AUC_LS + 'mk', aucMk); } catch (er) {} aucLoad(); } });
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'auc-q') { if (e.isComposing) return; if (e.key === 'Escape') { aucQ = ''; e.target.value = ''; aucSug = null; aucSugRender(); return; } if (!aucSug || !aucSug.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); aucSel = (aucSel + (e.key === 'ArrowDown' ? 1 : -1) + aucSug.length) % aucSug.length; aucSugRender(); }
+    else if (e.key === 'Enter') { e.preventDefault(); aucPick(aucSug[aucSel]); } return; }
+  if (e.target.id === 'auc-fq') { if (e.isComposing) return; const L = aucFltOpts();
+    if (e.key === 'Escape') { aucFopen = false; aucFq = ''; e.target.value = ''; aucFltRender(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); aucFsel = (aucFsel + (e.key === 'ArrowDown' ? 1 : -1) + L.length + 1) % (L.length + 1); aucFltRender(); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (aucFsel === 0) { aucF.clear(); aucFltRender(); aucResRender(); } else if (L[aucFsel - 1]) aucFtoggle(L[aucFsel - 1].k); } } });
+document.addEventListener('click', e => { if (!e.target.closest) return; const inHauc = e.target.closest('#hauc');
+  if (!e.target.closest('.auc-iw') && aucQ) { aucQ = ''; aucSug = null; const i = $('auc-q'); if (i) i.value = ''; aucSugN++; aucSugRender(); }
+  if (!e.target.closest('.auc-fw') && aucFopen) { aucFopen = false; aucFq = ''; const i = $('auc-fq'); if (i) i.value = ''; aucFltRender(); }
+  if (!inHauc) return; let b;
   if ((b = e.target.closest('[data-aucpick]')) && aucSug) { aucPick(aucSug[+b.dataset.aucpick]); return; }
-  if ((b = e.target.closest('[data-aucday]'))) { aucDay = b.dataset.aucday; aucLoad(); return; }
-  if ((b = e.target.closest('[data-aucmon]'))) { const x = dOf(aucMon + '-01'); x.setMonth(x.getMonth() + Number(b.dataset.aucmon)); aucMon = isoDate(x).slice(0, 7); aucRefresh(); return; }
-  if ((b = e.target.closest('[data-auccorp]'))) { aucCorp = b.dataset.auccorp; aucRefresh(); return; }
-  if (e.target.closest('[data-aucre]')) { aucErr = ''; aucLoad(); return; } });
+  if ((b = e.target.closest('[data-aucft]'))) { aucFtoggle(b.dataset.aucft); const i = $('auc-fq'); if (i) i.focus(); return; }
+  if (e.target.closest('[data-aucfall]')) { aucF.clear(); aucFltRender(); aucResRender(); return; }
+  if ((b = e.target.closest('[data-aucfx]'))) { aucF.delete(b.dataset.aucfx); aucFltRender(); aucResRender(); return; }
+  if (e.target.closest('[data-aucfclose]')) { aucFopen = false; aucFq = ''; const i = $('auc-fq'); if (i) { i.value = ''; i.blur(); } aucFltRender(); return; }
+  if ((b = e.target.closest('[data-aucday]'))) { aucDay = b.dataset.aucday; aucCalRender(); aucLoad(); return; }
+  if ((b = e.target.closest('[data-aucmon]'))) { const x = dOf(aucMon + '-01'); x.setMonth(x.getMonth() + Number(b.dataset.aucmon)); aucMon = isoDate(x).slice(0, 7); aucCalRender(); return; }
+  if (e.target.closest('[data-aucre]')) { aucLoad(); return; } });
 // ---------- 홈 개선 메모 (고정 칸 · 중계 서버에 모아 둬요 · 마이크로 말해서 적기) ----------
 // 허브다섯메 메모: 같은 칸에서 [허브아이] [허브다섯메]로 바꿔 봐요 (중계 서버에 따로 모여요 · 처리 내용은 fb_notes_farm.json)
 let hmfbSite = 'hi', hmfbFL = null, hmfbFN = {}, hmfbFOld = false;

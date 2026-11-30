@@ -808,6 +808,7 @@ async function aucAll(env, path, params, ttl, maxPage) { let out = [], total = 0
   for (let pg = 1; pg <= (maxPage || 8); pg++) { const d = await aucCall(env, path, Object.assign({ pageNo: pg, numOfRows: 1000 }, params), ttl); const L = aucList(d); total = Number(d.response.body.totalCount) || 0; out = out.concat(L); if (!L.length || out.length >= total) break; }
   return { list: out, total }; }
 async function aucRoute(env, url) { const q = url.searchParams, p = url.pathname;
+  if (p === '/auc/goods' && q.get('all') === '1') { const { list, total } = await aucAll(env, '/katCode/goods', {}, 7 * 86400, 20); return { total, v: 1, list: list.map(g => [g.gds_lclsf_cd, g.gds_mclsf_cd, g.gds_sclsf_cd, g.gds_lclsf_nm, g.gds_mclsf_nm, g.gds_sclsf_nm]) }; }   // 품목 이름표 전체 (사이트가 기기에 기억하고 기기 안에서 찾아요)
   if (p === '/auc/goods') return aucGoods(env, q.get('q') || '');
   if (p === '/auc/corps') return aucCorps(env, q.get('mrkt') || '110001');
   if (p === '/auc/markets') { const { list } = await aucAll(env, '/katCode/wholesaleMarkets', {}, 7 * 86400, 2); return { list: list.map(m => ({ cd: m.whsl_mrkt_cd, nm: m.whsl_mrkt_nm })) }; }
