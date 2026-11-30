@@ -810,6 +810,7 @@ async function aucAll(env, path, params, ttl, maxPage) { let out = [], total = 0
 async function aucRoute(env, url) { const q = url.searchParams, p = url.pathname;
   if (p === '/auc/goods') return aucGoods(env, q.get('q') || '');
   if (p === '/auc/corps') return aucCorps(env, q.get('mrkt') || '110001');
+  if (p === '/auc/markets') { const { list } = await aucAll(env, '/katCode/wholesaleMarkets', {}, 7 * 86400, 2); return { list: list.map(m => ({ cd: m.whsl_mrkt_cd, nm: m.whsl_mrkt_nm })) }; }
   if (p === '/auc/day') return aucDay(env, q);
   if (p === '/auc/range') return aucRange(env, q);
   throw fail(404, 'not_found', '찾지 못한 경로예요'); }

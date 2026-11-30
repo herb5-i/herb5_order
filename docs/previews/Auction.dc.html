@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>경매 가격 비교</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font-family:inherit;cursor:pointer}.sc{scrollbar-width:none}.sc::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="{{ t.root }}">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #fff; background: #b86b00; border-radius: 99px; padding: 4px 12px">미리보기 · 예시 숫자 (진짜 경매가 아니에요)</span>
+<h1 style="{{ t.h1 }}">시장 › 경매 가격 (가락시장 · 공공데이터)</h1>
+</div>
+
+<div style="{{ t.note }}">
+<b style="{{ t.noteHead }}">결과 칸은 두 가지만 남겼어요</b> (예시 숫자예요)<br>
+1. <b>맨 위 큰 숫자</b> = 그날 1kg 평균 경매 값. 옆에 어제보다 얼마 올랐는지 · 내렸는지 (▲ 빨강 · ▼ 파랑), 아래 한 줄로 "제일 싸게 · 비싸게 팔린 값 · 몇 상자".<br>
+2. <b>어디서 얼마에 팔렸나요?</b> 표: 경매 회사 이름 줄(초록) 아래에 산지별로 제일 쌀 때 · 평균 · 제일 비쌀 때 · 상자. 회사 줄에는 이름만 있어요.<br>
+<span style="{{ t.small }}">우리 판매가 비교 칸과 가격 흐름 그래프는 뺐어요. 날짜 · 품목 검색 · 경매 회사를 바꿔 보세요.</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ setPc }}" style="{{ sPc }}">PC 폭</button>
+<button type="button" onClick="{{ setMob }}" style="{{ sMob }}">휴대폰 폭</button>
+<button type="button" onClick="{{ toggleDark }}" style="{{ sDark }}">다크 모드</button>
+</div>
+
+<div style="{{ t.frame }}">
+<div style="{{ t.subtabs }}"><span style="{{ t.stOff }}">검색 추이 비교</span><span style="{{ t.stOn }}">경매 가격</span></div>
+
+<div style="{{ t.card }}">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><b style="font-size: 17px">경매 가격</b><span style="{{ t.chipM }}">가락시장</span><span style="flex: 1"></span><small style="{{ t.mute }}">공공데이터 · 한국농수산식품유통공사</small></div>
+
+<div style="position: relative">
+<div style="{{ t.sBox }}"><span aria-hidden="true">🔍</span><input type="search" value="{{ q }}" onInput="{{ setQ }}" placeholder="품목 찾기 (예: 로즈 → 로즈마리)" aria-label="품목 찾기" style="{{ t.sIn }}"><b style="{{ t.cur }}">{{ item }}</b></div>
+<sc-if value="{{ hasSug }}" hint-placeholder-val="{{ false }}"><div style="{{ t.sug }}"><sc-for list="{{ sugs }}" as="g" hint-placeholder-count="3"><button type="button" onClick="{{ g.go }}" style="{{ t.sg }}"><b>{{ g.a }}</b><span style="{{ t.sgHit }}">{{ g.b }}</span>{{ g.c }}<small style="{{ t.mute }}">{{ g.d }}</small></button></sc-for></div></sc-if>
+<sc-if value="{{ noSug }}" hint-placeholder-val="{{ false }}"><p style="{{ t.sNo }}">'{{ q }}'(이)가 들어간 경매 품목이 없어요</p></sc-if>
+</div>
+<div style="{{ t.row }}">
+<sc-for list="{{ corps }}" as="c" hint-placeholder-count="7"><button type="button" onClick="{{ c.go }}" style="{{ c.st }}">{{ c.l }}</button></sc-for>
+</div>
+
+<div style="{{ t.split }}">
+<!-- 달력 -->
+<div style="{{ t.calBox }}">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px"><button type="button" onClick="{{ prevM }}" aria-label="지난달" style="{{ t.nav }}">‹</button><b style="font-size: 15px">{{ monTxt }}</b><button type="button" onClick="{{ nextM }}" aria-label="다음 달" style="{{ t.nav }}">›</button></div>
+<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center">
+<sc-for list="{{ wd }}" as="w" hint-placeholder-count="7"><span style="{{ w.st }}">{{ w.l }}</span></sc-for>
+<sc-for list="{{ cells }}" as="d" hint-placeholder-count="35"><button type="button" onClick="{{ d.go }}" style="{{ d.st }}">{{ d.l }}<i style="{{ d.dot }}"></i></button></sc-for>
+</div>
+<p style="{{ t.pick }}">{{ pickTxt }}</p>
+</div>
+
+<!-- 결과 -->
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<!-- 한눈에 -->
+<div style="{{ t.hero }}">
+<small style="{{ t.heroLbl }}">{{ dayLong }} · {{ itemNm }} 경매 가격 (가락시장)</small>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><b style="{{ t.heroBig }}">{{ heroPrice }}</b><span style="{{ t.heroUnit }}">{{ heroUnit }}</span><span style="{{ chgSt }}">{{ chgTxt }}</span></div>
+<p style="{{ t.heroSub }}">{{ heroSub }}</p>
+</div>
+
+<!-- 경매 회사 · 산지별 표 -->
+<div style="{{ t.tblBox }}">
+<div style="{{ t.tblH }}"><b>어디서 얼마에 팔렸나요?</b><small style="{{ t.mute }}">{{ dayLbl }} · 경매 회사 · 산지별 · 1kg 기준 · 원</small></div>
+<div style="{{ t.th }}"><span>산지</span><span style="{{ t.hx }}">단위 · 등급</span><span style="{{ t.hr }}">제일 쌀 때</span><span style="{{ t.hr }}">평균</span><span style="{{ t.hr }}">제일 비쌀 때</span><span style="{{ t.hr }}">상자</span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+<div style="{{ r.st }}"><b style="{{ r.c1 }}">{{ r.a }}</b><span style="{{ r.c2 }}">{{ r.b }}</span><span style="{{ r.cn }}">{{ r.lo }}</span><b style="{{ r.cn }}">{{ r.avg }}</b><span style="{{ r.cn }}">{{ r.hi }}</span><span style="{{ r.cn }}">{{ r.q }}</span></div>
+</sc-for>
+<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><p style="{{ t.empty }}">{{ emptyTxt }}</p></sc-if>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { q: '', dark: false, pc: true, item: '로즈마리', corp: '전체', y: 2026, m: 10, sel: '2026-11-28', mode: 'day', r1: '2026-08-28', r2: '2026-11-28', pick: 0, per: 91, ou: '100g', op: 6000 }; }
+  renderVals() {
+    const s = this.state, D = s.dark, P = s.pc;
+    const c = D ? { page: '#0f1311', card: '#1a1f1c', line: '#2a322d', ink: '#e4e9e5', mute: '#98a29b', acc: '#3f9a6c', accT: '#6cc28f', acc2: 'rgba(147,207,140,.14)', soft: '#151a17', red: '#e0675d', or: '#e0a050', blue: '#7fb0f0' }
+                : { page: '#eef0ec', card: '#ffffff', line: '#e8eaed', ink: '#1d2329', mute: '#6b7480', acc: '#2f7d55', accT: '#2f7d55', acc2: '#e8f1e1', soft: '#f6f7f8', red: '#d2453a', or: '#c96f00', blue: '#2f6fd0' };
+    const won = n => Math.round(n).toLocaleString('ko-KR'), pad = n => String(n).padStart(2, '0'), iso = (y, m, d) => y + '-' + pad(m + 1) + '-' + pad(d);
+    const hash = str => { let h = 7; for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) % 100000; return h; };
+    const pill = on => `min-height: 34px; padding: 0 12px; border-radius: 99px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.accT : c.ink}; font-size: 12.5px; font-weight: 700; white-space: nowrap`;
+    const tb = on => `min-height: 40px; padding: 0 16px; border-radius: 12px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.accT : c.ink}; font-size: 14px; font-weight: 700`;
+    const isSun = ds => new Date(ds).getDay() === 0;
+    // 검색 후보 (예시 이름 · 진짜 목록처럼 다른 표기도 찾기)
+    const ALL = [['로즈마리', '식용허브'], ['바실', '식용허브 · 바질'], ['페파민트', '식용허브 · 페퍼민트'], ['애플민트', '식용허브'], ['로케트', '식용허브 · 루꼴라'], ['딜', '식용허브'], ['허브(일반)', '식용허브'], ['로즈케일', '상추']];
+    const AL = { 바질: '바실', 페퍼: '페파', 루꼴라: '로케트', 자스민: '쟈스민' };
+    const nz = x => x.replace(/\s/g, '').toLowerCase(), qq = nz(s.q || ''), q2 = Object.keys(AL).reduce((t, k) => t.replace(k, AL[k]), qq);
+    const hits = qq ? ALL.filter(([n, k]) => nz(n + k).includes(qq) || nz(n).includes(q2)).slice(0, 8) : [];
+    // 예시 경매 기록 (2026-11-28 진짜 기록과 비슷한 모양)
+    const BASE = { 로즈마리: 38000, 바실: 24000, 페파민트: 30000, 애플민트: 0, 로케트: 25000, 딜: 2500, '허브(일반)': 15000, 로즈케일: 9000 }[s.item] || 0;
+    const ORG = ['서울 송파구', '경기 용인시', '경기 성남시', '경기 여주시', '경기 양평군', '제주 제주시', '충남 논산시', '경북 경산시'];
+    const CORP = s.item === '로즈마리' || s.item === '바실' ? ['동화청과', '농협가락'] : ['동화청과'];
+    const dayOf = ds => { if (!BASE || isSun(ds)) return []; const out = []; CORP.forEach((corp, ci) => { if (s.corp !== '전체' && s.corp !== corp) return; ORG.forEach((o, oi) => { const h = hash(ds + corp + o + s.item); if (h % 3 === 0 && oi > 1) return; if (ci && oi > 2) return;
+        const seas = 1 + Math.sin((new Date(ds).getMonth() + 1) / 12 * Math.PI * 2) * .22, avg = Math.round(BASE * seas * (0.85 + (h % 300) / 1000) / 100) * 100, q = 1 + h % (ci ? 4 : 8);
+        out.push({ corp, org: o, unit: (h % 7 === 0 ? '0.5kg' : '1kg') + ' · 특', lo: Math.round(avg * (.86 + (h % 9) / 100) / 100) * 100, avg, hi: Math.round(avg * (1.04 + (h % 8) / 100) / 100) * 100, q }); }); }); return out; };
+    const kg = r => r.unit.startsWith('0.5') ? 2 : 1;
+    const agg = L => { const W = L.reduce((t, r) => t + r.q, 0); return W ? { avg: L.reduce((t, r) => t + r.avg * kg(r) * r.q, 0) / W, lo: Math.min(...L.map(r => r.lo * kg(r))), hi: Math.max(...L.map(r => r.hi * kg(r))), q: W } : null; };
+    const today = dayOf(s.sel), A = agg(today);
+    let pd = new Date(s.sel); let prev = null, pds = ''; for (let k = 0; k < 6 && !prev; k++) { pd = new Date(pd.getTime() - 864e5); pds = iso(pd.getFullYear(), pd.getMonth(), pd.getDate()); prev = agg(dayOf(pds)); }
+    const chg = A && prev ? (A.avg - prev.avg) / prev.avg * 100 : null;
+    // 우리 판매가 → 1kg
+    const OU = { '100g': 10, '200g': 5, '500g': 2, '1kg': 1 }, ourKg = (Number(s.op) || 0) * OU[s.ou];
+    const mx = Math.max(ourKg, A ? A.avg : 0) || 1;
+    const diff = A ? ourKg - A.avg : 0, pct = A ? diff / A.avg * 100 : 0;
+    // 표: 회사 묶음 + 산지 줄
+    const rows = [];
+    CORP.forEach(corp => { const L = today.filter(r => r.corp === corp); if (!L.length) return; const g = agg(L);
+      rows.push({ a: corp, b: '', lo: '', avg: '', hi: '', q: '', st: `display: block; padding: 9px 14px; border-top: 1px solid ${c.line}; background: ${c.acc2}; font-size: 14px; align-items: center`,
+        c1: `color: ${c.accT}; font-size: 14.5px`, c2: 'display: none', cn: 'display: none' });
+      L.sort((a, b) => b.avg * kg(b) - a.avg * kg(a)).forEach(r => rows.push({ a: r.org, b: r.unit, lo: won(r.lo), avg: won(r.avg), hi: won(r.hi), q: r.q + '상자',
+        st: `display: grid; grid-template-columns: ${P ? '1.4fr 1fr .9fr .9fr .9fr .7fr' : '1.3fr 1fr .6fr'}; gap: 8px; padding: 9px 14px 9px 26px; border-top: 1px solid ${c.line}; font-size: 13.5px; align-items: center`,
+        c1: `font-weight: 500; font-size: 13.5px`, c2: `font-size: 12px; color: ${r.unit.startsWith('0.5') ? c.or : c.mute}; ${P ? '' : 'display: none'}`, cn: `text-align: right; font-variant-numeric: tabular-nums` })); });
+    if (!P) rows.forEach(r => { r.lo = ''; r.hi = ''; });
+    // 그래프 (고른 날까지 기간)
+    const end = new Date(s.sel), N = s.per, step = Math.max(1, Math.round(N / 70)), P2 = [];
+    for (let k = N; k >= 0; k -= step) { const d = new Date(end.getTime() - k * 864e5); if (d.getDay() === 0) continue; const ds = iso(d.getFullYear(), d.getMonth(), d.getDate()), g = agg(dayOf(ds)); if (g) P2.push(g); }
+    let pts = '', band = '', pts2 = '', yMin = 0, yMax = 1, selX = -10, selY = -10;
+    if (P2.length > 1) { yMin = Math.min(...P2.map(g => g.lo), ourKg || Infinity) * .92; yMax = Math.max(...P2.map(g => g.hi), ourKg) * 1.04; const Y = v => 170 - (v - yMin) / (yMax - yMin) * 156, X = i => 52 + i / (P2.length - 1) * 540;
+      pts = P2.map((g, i) => X(i).toFixed(1) + ',' + Y(g.avg).toFixed(1)).join(' '); band = P2.map((g, i) => X(i).toFixed(1) + ',' + Y(g.hi).toFixed(1)).concat(P2.map((g, i) => X(i).toFixed(1) + ',' + Y(g.lo).toFixed(1)).reverse()).join(' ');
+      if (ourKg) pts2 = '52,' + Y(ourKg).toFixed(1) + ' 592,' + Y(ourKg).toFixed(1); selX = X(P2.length - 1); selY = Y(P2[P2.length - 1].avg); }
+    const fmtD = d => (N >= 365 ? String(d.getFullYear()).slice(2) + '.' : '') + (d.getMonth() + 1) + '/' + d.getDate(), stD = new Date(end.getTime() - N * 864e5);
+    // 달력
+    const first = new Date(s.y, s.m, 1).getDay(), n = new Date(s.y, s.m + 1, 0).getDate(), cells = [];
+    for (let i = 0; i < first; i++) cells.push({ l: '', st: 'height: 36px', dot: 'display: none', go: () => {} });
+    for (let d = 1; d <= n; d++) { const ds = iso(s.y, s.m, d), sun = isSun(ds), fut = ds > '2026-11-30', on = ds === s.sel;
+      cells.push({ l: String(d), st: `height: 36px; border: 0; border-radius: 10px; font-size: 13.5px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: ${on ? c.acc : 'transparent'}; color: ${on ? '#fff' : sun ? c.red : c.ink}; opacity: ${fut ? .35 : 1}`,
+        dot: `width: 4px; height: 4px; border-radius: 50%; background: ${on ? '#fff' : c.acc}; ${sun || fut || !BASE ? 'visibility: hidden' : ''}`, go: () => { if (!fut) this.setState({ sel: ds }); } }); }
+    // ---- 쉽게 보기 ----
+    const UK = { '100g': .1, '200g': .2, '500g': .5, '1kg': 1 }[s.ou], ourP = Number(s.op) || 0, aucU = A ? A.avg * UK : 0;
+    const gap = ourP - aucU, gp = aucU ? gap / aucU * 100 : 0, near = Math.abs(gp) < 5;
+    const W = d => ['일', '월', '화', '수', '목', '금', '토'][new Date(d).getDay()];
+    // 그래프: 최대 26점으로 묶어서 부드럽게 · 우리 단위로 바꾼 값
+    const Bk = Math.max(1, Math.ceil(P2.length / 26)), SR = []; for (let i = 0; i < P2.length; i += Bk) { const g = P2.slice(i, i + Bk); SR.push(g.reduce((t, x) => t + x.avg, 0) / g.length * UK); } if (A && SR.length) SR[SR.length - 1] = A.avg * UK;
+    let lineD = '', areaD = '', gridL = [], ourY = -50, hiX = -50, hiY = -50, loX = -50, loY = -50, endX = -50, endY = -50, hiL = '', loL = '', endL = '', trendTxt = '경매 기록이 없어서 그래프를 그릴 수 없어요';
+    if (SR.length > 1) { const lo0 = Math.min(...SR, ourP || Infinity), hi0 = Math.max(...SR, ourP), pad = (hi0 - lo0) * .18 || hi0 * .1, y0 = Math.max(0, lo0 - pad), y1 = hi0 + pad;
+      const Y = v => 190 - (v - y0) / (y1 - y0) * 160, X = i => 58 + i / (SR.length - 1) * 470, PT = SR.map((v, i) => [X(i), Y(v)]);
+      lineD = 'M' + PT[0].join(','); for (let i = 1; i < PT.length; i++) { const p0 = PT[i - 2] || PT[i - 1], p1 = PT[i - 1], p2 = PT[i], p3 = PT[i + 1] || p2; lineD += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ',' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ',' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1); }
+      areaD = lineD + ' L' + PT[PT.length - 1][0].toFixed(1) + ',190 L58,190 Z';
+      const step = (y1 - y0) / 3, nice = v => v >= 10000 ? Math.round(v / 1000) * 1000 : Math.round(v / 100) * 100; gridL = [0, 1, 2, 3].map(k => { const v = nice(y0 + step * k); return { y: Y(v).toFixed(1), ty: (Y(v) + 4).toFixed(1), l: won(v) }; });
+      const mi = SR.indexOf(Math.max(...SR)), ni = SR.indexOf(Math.min(...SR)); [hiX, hiY] = PT[mi]; [loX, loY] = PT[ni]; hiL = won(SR[mi]) + '원'; loL = won(SR[ni]) + '원';
+      [endX, endY] = PT[PT.length - 1]; endL = '지금 ' + won(SR[SR.length - 1]) + '원'; if (ourP) ourY = Y(ourP);
+      const first = SR[0], last = SR[SR.length - 1], ch = (last - first) / first * 100, pos = (last - SR[ni]) / ((SR[mi] - SR[ni]) || 1);
+      trendTxt = `${{ 30: '한 달', 91: '3달', 365: '1년', 1095: '3년' }[N]} 동안 ${s.ou}에 ${won(SR[ni])}원 ~ ${won(SR[mi])}원 사이였어요. 지금은 ${pos > .66 ? '비싼 편' : pos < .33 ? '싼 편' : '중간쯤'}이에요 (${{ 30: '한 달', 91: '3달', 365: '1년', 1095: '3년' }[N]} 전보다 ${Math.abs(ch).toFixed(0)}% ${ch >= 0 ? '올랐어요' : '내렸어요'}).`; }
+    const MN = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+    const row6 = P ? '1.4fr 1fr .9fr .9fr .9fr .7fr' : '1.3fr 1fr .6fr';
+    const t = {
+      root: `min-height: 100vh; background: ${c.page}; color: ${c.ink}; font-family: 'Noto Sans KR', sans-serif; padding: 24px 16px; box-sizing: border-box`,
+      h1: `margin: 0; font-size: 22px; font-weight: 800`, note: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 16px; padding: 14px 18px; font-size: 14.5px; line-height: 1.8`,
+      noteHead: `font-size: 15px; color: ${c.accT}`, small: `font-size: 12.5px; color: ${c.mute}`, mute: `font-size: 12px; color: ${c.mute}`,
+      frame: `${P ? 'width: 100%;' : 'width: 390px; margin: 0 auto;'} display: flex; flex-direction: column; gap: 10px`,
+      subtabs: `display: flex; gap: 6px; background: ${c.card}; border: 1px solid ${c.line}; border-radius: 16px; padding: 5px; width: fit-content`,
+      stOn: `padding: 8px 16px; border-radius: 12px; background: ${c.acc}; color: #fff; font-weight: 700; font-size: 14px`, stOff: `padding: 8px 16px; font-size: 14px; color: ${c.mute}; font-weight: 600`,
+      card: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 20px; padding: ${P ? '18px 20px' : '14px 12px'}; display: flex; flex-direction: column; gap: 12px`,
+      chipM: `font-size: 12.5px; font-weight: 700; color: ${c.accT}; background: ${c.acc2}; border-radius: 99px; padding: 3px 10px`, row: `display: flex; flex-wrap: wrap; gap: 6px`,
+      split: `display: grid; grid-template-columns: ${P ? '290px minmax(0, 1fr)' : 'minmax(0, 1fr)'}; gap: 16px; align-items: start`,
+      calBox: `border: 1px solid ${c.line}; border-radius: 16px; padding: 12px`, nav: `width: 34px; height: 34px; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.mute}; font-size: 17px`,
+      pick: `margin: 8px 0 6px; font-size: 13px; font-weight: 700; color: ${c.accT}`, qb: `min-height: 32px; padding: 0 10px; border-radius: 99px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; font-size: 12.5px; font-weight: 600`,
+      sum: `display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px`, sc: `border: 1px solid ${c.line}; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0`,
+      big: `font-size: ${P ? 24 : 19}px; font-weight: 800; font-variant-numeric: tabular-nums`, mid: `font-size: ${P ? 17 : 14}px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap`,
+      cmp: `display: flex; flex-direction: column; gap: 8px; background: ${D ? 'rgba(224,160,80,.10)' : '#fffaf2'}; border: 1px solid ${D ? '#4a3a22' : '#f3dcb8'}; border-radius: 16px; padding: 12px 14px`,
+      ourBox: `display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700`, sel2: `height: 36px; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; padding: 0 6px; font-size: 14px`,
+      opIn: `width: 90px; height: 36px; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; padding: 0 8px; font-size: 15px; text-align: right`,
+      barRow: `display: grid; grid-template-columns: ${P ? '150px minmax(0,1fr) 90px' : '96px minmax(0,1fr) 76px'}; gap: 8px; align-items: center; font-size: 13px`, bl: `color: ${c.mute}; font-weight: 600`,
+      barBg: `height: 14px; border-radius: 99px; background: ${D ? '#2a322d' : '#efe7da'}; overflow: hidden`, bv: `text-align: right; font-variant-numeric: tabular-nums`,
+      chartBox: `border: 1px solid ${c.line}; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px`,
+      axis: `stroke: ${c.line}; stroke-width: 1.5`, grid: `stroke: ${c.line}; stroke-width: 1; stroke-dasharray: 3 4`, tick: `font-size: 11px; fill: ${c.mute}`,
+      band: `fill: ${D ? 'rgba(108,194,143,.16)' : 'rgba(47,125,85,.12)'}; stroke: none`, line: `fill: none; stroke: ${c.acc}; stroke-width: 3; stroke-linecap: round`, line2: `fill: none; stroke: ${c.or}; stroke-width: 2; stroke-dasharray: 7 5`,
+      dotSel: `fill: ${c.card}; stroke: ${c.acc}; stroke-width: 3`, lg1: `color: ${c.accT}; font-weight: 700`, lg2: `color: ${c.or}; font-weight: 700`, lg3: `color: ${c.accT}; opacity: .7`,
+      tblBox: `border: 1px solid ${c.line}; border-radius: 16px; overflow: hidden`, tblH: `display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 12px 14px`,
+      th: `display: grid; grid-template-columns: ${row6}; gap: 8px; padding: 9px 14px; background: ${c.soft}; font-size: 12px; font-weight: 700; color: ${c.mute}; border-top: 1px solid ${c.line}`,
+      hx: P ? '' : 'display: none', hr: 'text-align: right',
+      empty: `margin: 0; padding: 18px; text-align: center; font-size: 13.5px; color: ${c.mute}`,
+      hero: `border: 1px solid ${c.line}; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; background: ${c.soft}`,
+      heroLbl: `font-size: 13px; font-weight: 700; color: ${c.mute}`, heroBig: `font-size: ${P ? 34 : 30}px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.5px`, heroUnit: `font-size: 15px; font-weight: 700; color: ${c.mute}`,
+      heroSub: `margin: 2px 0 0; font-size: 13.5px; color: ${c.ink}; line-height: 1.6`,
+      vs: `display: grid; grid-template-columns: 1fr 1fr; gap: 10px`, vsCol: `display: flex; flex-direction: column; gap: 6px; border: 1px solid ${D ? '#4a3a22' : '#f0dfc4'}; border-radius: 14px; padding: 10px 12px; background: ${c.card}`,
+      vsLbl: `font-size: 12.5px; font-weight: 700; color: ${c.mute}`, vsTrack: `height: 12px; border-radius: 99px; background: ${D ? '#2a322d' : '#f1ebe1'}; overflow: hidden`, vsNum: `font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums`,
+      trendTxt: `margin: 0; font-size: 14px; line-height: 1.6; color: ${c.ink}`, area: `fill: ${D ? 'rgba(108,194,143,.13)' : 'rgba(47,125,85,.09)'}; stroke: none`,
+      mkHi: `fill: ${c.red}`, mkLo: `fill: ${c.blue}`, mkTx: `font-size: 11.5px; font-weight: 700; fill: ${c.ink}`, endTx: `font-size: 13px; font-weight: 800; fill: ${c.accT}`, lgHi: `color: ${c.red}; font-weight: 700`, lgLo: `color: ${c.blue}; font-weight: 700`,
+      sBox: `display: flex; align-items: center; gap: 8px; min-height: 46px; border: 1.5px solid ${c.acc}; border-radius: 14px; padding: 0 12px; background: ${c.card}`,
+      sIn: `flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: ${c.ink}; font-size: 16px; font-family: inherit`,
+      cur: `flex: none; font-size: 13px; color: ${c.accT}; background: ${c.acc2}; border-radius: 99px; padding: 3px 10px; white-space: nowrap`,
+      sug: `position: absolute; left: 0; right: 0; top: 52px; z-index: 3; background: ${c.card}; border: 1px solid ${c.line}; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.14); padding: 6px; display: flex; flex-direction: column`,
+      sg: `display: block; text-align: left; border: 0; background: none; color: ${c.ink}; font-size: 15px; padding: 10px 12px; border-radius: 10px`,
+      sgHit: `color: ${c.accT}; background: ${c.acc2}; border-radius: 4px; font-weight: 800`, sNo: `margin: 6px 2px 0; font-size: 13px; color: ${c.mute}`
+    };
+    const dl = s.sel.slice(5).replace('-', '/');
+    return { t, q: s.q, item: s.item, setQ: e => this.setState({ q: e.target.value }), hasSug: hits.length > 0, noSug: !!qq && !hits.length,
+      sugs: hits.map(([n, k]) => { const re = new RegExp([...qq].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*'), 'i'), m = n.match(re) || (q2 !== qq ? n.match(new RegExp(q2, 'i')) : null); const at = m ? m.index : 0, len = m ? m[0].length : 0; return { a: n.slice(0, at), b: n.slice(at, at + len), c: n.slice(at + len), d: ' · ' + k, go: () => this.setState({ item: n, q: '' }) }; }),
+      corps: ['전체', '동화청과', '농협가락', '서울청과', '중앙청과', '한국청과', '대아청과'].map(l => ({ l, st: pill(s.corp === l), go: () => this.setState({ corp: l }) })),
+      wd: [...'일월화수목금토'].map((l, i) => ({ l, st: `font-size: 11.5px; font-weight: 700; color: ${i ? c.mute : c.red}; padding: 2px 0` })),
+      cells, monTxt: s.y + '년 ' + MN[s.m], prevM: () => this.setState(s.m ? { m: s.m - 1 } : { m: 11, y: s.y - 1 }), nextM: () => { if (s.y === 2026 && s.m === 10) return; this.setState(s.m === 11 ? { m: 0, y: s.y + 1 } : { m: s.m + 1 }); },
+      modeDay: () => {}, modeRange: () => {}, sDay: tb(true), sRange: tb(false), pickTxt: '📅 ' + s.sel.replace(/-/g, '.') + ' 경매', quick: [],
+      dayLbl: dl, sAvg: A ? won(A.avg) + '원' : '-', sRng: A ? won(A.lo) + ' ~ ' + won(A.hi) : '-', sCnt: A ? today.length + '곳 산지 · ' + A.q + '상자' : '경매 없음',
+      sChg: chg === null ? '-' : (chg > 0 ? '▲ ' : chg < 0 ? '▼ ' : '') + Math.abs(chg).toFixed(1) + '%', sChgSt: `font-size: ${P ? 20 : 16}px; font-weight: 800; color: ${chg > 0 ? c.red : chg < 0 ? c.blue : c.ink}`, sPrev: prev ? pds.slice(5).replace('-', '/') + ' ' + won(prev.avg) + '원' : '',
+      ous: Object.keys(OU).map(v => ({ v, l: v, on: v === s.ou })), op: s.op, setOu: e => this.setState({ ou: e.target.value }), setOp: e => this.setState({ op: e.target.value }),
+      ourKg: won(ourKg) + '원', barOur: `height: 100%; width: ${ourP / (Math.max(ourP, aucU) || 1) * 100}%; background: ${c.or}; border-radius: 99px`, barAuc: `height: 100%; width: ${aucU / (Math.max(ourP, aucU) || 1) * 100}%; background: ${c.acc}; border-radius: 99px`,
+      cmpTxt: !BASE ? '경매 기록이 없어서 비교할 수 없어요' : !A ? '고른 날은 경매가 없어서 비교할 수 없어요' : !ourKg ? '우리 판매가를 넣어 주세요' : `우리 ${s.ou} ${won(s.op)}원 = 1kg ${won(ourKg)}원 · 경매 평균 ${won(A.avg)}원보다 ${won(Math.abs(diff))}원 ${diff >= 0 ? '비싸요' : '싸요'} (${diff >= 0 ? '+' : '−'}${Math.abs(pct).toFixed(0)}%)`,
+      cmpSt: `margin: 0; font-size: 14.5px; font-weight: 800; color: ${diff >= 0 ? c.or : c.blue}`,
+      itemNm: s.item, per: [['1달', 30], ['3달', 91], ['1년', 365], ['3년', 1095]].map(([l, v]) => ({ l, st: pill(s.per === v), go: () => this.setState({ per: v }) })),
+      pts, band, pts2, selX: selX.toFixed(1), selY: selY.toFixed(1), yMax: won(yMax), yMid: won((yMax + yMin) / 2), yMin: won(yMin), xA: fmtD(stD), xB: fmtD(end),
+      rows, noRows: !rows.length, emptyTxt: !BASE ? s.item + ' 품목은 최근 3년 동안 가락시장 경매 기록이 거의 없어요 · [전국]으로 바꾸면 다른 시장도 찾아봐요' : '이날은 경매가 없었어요 (일요일 · 휴일)',
+      dayLong: s.sel.slice(5, 7).replace(/^0/, '') + '월 ' + s.sel.slice(8).replace(/^0/, '') + '일 (' + W(s.sel) + ')', heroPrice: A ? won(A.avg) + '원' : '경매 없음', heroUnit: A ? '1kg 평균' : '',
+      chgTxt: A && prev ? (A.avg > prev.avg ? '▲ ' : A.avg < prev.avg ? '▼ ' : '') + won(Math.abs(A.avg - prev.avg)) + '원 ' + (A.avg >= prev.avg ? '올랐어요' : '내렸어요') + ' (' + pds.slice(5).replace('-', '/') + '보다)' : '',
+      chgSt: `font-size: 14px; font-weight: 800; color: ${A && prev && A.avg > prev.avg ? c.red : c.blue}`,
+      heroSub: A ? `제일 싸게 팔린 곳 ${won(A.lo)}원 · 제일 비싸게 팔린 곳 ${won(A.hi)}원 · 산지 ${today.length}곳에서 ${A.q}상자 팔렸어요` : (BASE ? '일요일 · 휴일은 경매가 없어요. 다른 날을 골라 주세요' : '이 품목은 최근 3년 동안 경매 기록이 거의 없어요'),
+      ou: s.ou, ourTxt: won(ourP) + '원', aucTxt: A ? won(aucU) + '원' : '-',
+      verdict: !A ? '고른 날은 경매가 없어서 비교할 수 없어요' : !ourP ? '우리 판매가를 넣어 주세요' : near ? `경매 값과 거의 같아요 (차이 ${won(Math.abs(gap))}원)` : `우리가 경매보다 ${won(Math.abs(gap))}원 ${gap > 0 ? '비싸요' : '싸요'} (${Math.abs(gp).toFixed(0)}%)`,
+      verdictSt: `margin: 0; font-size: ${P ? 20 : 17}px; font-weight: 800; line-height: 1.4; color: ${!A || !ourP || near ? c.ink : gap > 0 ? c.or : c.blue}`,
+      lineD, areaD, g0y: gridL[0] ? gridL[0].y : -50, g0t: gridL[0] ? gridL[0].ty : -50, g0l: gridL[0] ? gridL[0].l : '', g1y: gridL[1] ? gridL[1].y : -50, g1t: gridL[1] ? gridL[1].ty : -50, g1l: gridL[1] ? gridL[1].l : '', g2y: gridL[2] ? gridL[2].y : -50, g2t: gridL[2] ? gridL[2].ty : -50, g2l: gridL[2] ? gridL[2].l : '', g3y: gridL[3] ? gridL[3].y : -50, g3t: gridL[3] ? gridL[3].ty : -50, g3l: gridL[3] ? gridL[3].l : '', ourY: ourY.toFixed(1), ourTy: (ourY + 4).toFixed(1), ourLineSt: `stroke: ${c.or}; stroke-width: 2; stroke-dasharray: 7 5; ${ourP && SR.length > 1 ? '' : 'display: none'}`, ourLblSt: `font-size: 12px; font-weight: 800; fill: ${c.or}; ${ourP && SR.length > 1 ? '' : 'display: none'}`,
+      hiX: hiX.toFixed(1), hiY: hiY.toFixed(1), hiTy: (hiY - 10).toFixed(1), hiL, loX: loX.toFixed(1), loY: loY.toFixed(1), loTy: (loY + 20).toFixed(1), loL, endX: endX.toFixed(1), endY: endY.toFixed(1), endTy: (endY - 12).toFixed(1), endL, trendTxt,
+      sPc: tb(P), sMob: tb(!P), sDark: tb(D), setPc: () => this.setState({ pc: true }), setMob: () => this.setState({ pc: false }), toggleDark: () => this.setState({ dark: !D }) };
+  }
+}
+</script>
+</body>
+</html>
