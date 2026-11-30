@@ -2730,6 +2730,7 @@ body.is-guest .tab[data-t=crm]{display:none!important}
 .navs .tab[data-t=market]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20h18'/%3E%3Cpath d='M4 16l5-6 4 3 7-8'/%3E%3Cpath d='M15 5h5v5'/%3E%3C/svg%3E")}
 header.top .tabs .tab[data-t=market]::before{color:#c4893b}
 body.is-guest .tab[data-t=market],body.is-guest #v-market{display:none!important}
+body.is-admin:not(.is-super) .rsubs [data-subgo="sum"],body.is-admin:not(.is-super) .rsubs [data-subgo="wx"],body.is-admin:not(.is-super) .rsubs [data-subgo="stock"],body.is-admin:not(.is-super) #v-rules [data-sub="sum"],body.is-admin:not(.is-super) #v-rules [data-sub="wx"],body.is-admin:not(.is-super) #v-rules [data-sub="stock"]{display:none!important}   /* 관리자: 규칙 관리는 주문 정리 · 설정 · 백업만 */
 body.is-guest .tab[data-t=hist],body.is-guest #v-hist,body.is-guest .tab[data-t=rules],body.is-guest #v-rules,body.is-guest #v-crm{display:none!important}   /* 게스트: 고객 관리 · 기록·통계 · 시장 · 규칙 관리 안 보여요 (사용자 요청 2026-11-30) */
 .crm-sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px!important}.crm-sync .sp{flex:1}
 .crm-empty{text-align:center;color:var(--mute);padding:40px 20px!important}
@@ -5132,7 +5133,7 @@ instShow();
 let h5fSel = 0, h5fHits = [];
 function h5fTab(t) { const b = document.querySelector('.tab[data-t="' + t + '"]'); return b ? String(b.getAttribute('aria-label') || b.title || b.textContent || t).replace(/\s+/g, ' ').trim() : t; }
 function h5fIdx() {
-  const out = [], seen = new Set(), boxes = new Set(), add = (t, path, to, ic) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 44 || seen.has(path)) return; if (document.body.classList.contains('is-guest') && H5_GUEST_OFF.includes(to.t)) return;   /* 게스트는 못 여는 탭은 찾기에도 안 나와요 */
+  const out = [], seen = new Set(), boxes = new Set(), add = (t, path, to, ic) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 44 || seen.has(path)) return; if (document.body.classList.contains('is-guest') && H5_GUEST_OFF.includes(to.t)) return; if (to.t === 'rules' && h5RulesOff().includes(to.sub)) return;   /* 게스트는 못 여는 탭은 찾기에도 안 나와요 */
     if (to.el) { const bx = to.el.closest('.card,details,.upcard') || to.el; if (boxes.has(bx) && to.el.tagName !== 'SUMMARY' && !to.el.closest('summary')) return; boxes.add(bx); } seen.add(path); out.push({ t, path, to, ic }); };
   try { Object.entries(LAY).forEach(([t, L]) => { const sec = $(L.sec), tn = h5fTab(t); if (!sec) return; L.items.forEach(([k, n, sel]) => { const el = sec.querySelector(sel.split(',')[0]); if (!el || el.closest('.lay-off')) return; const sb = el.closest('[data-sub]'); add(n.replace(/\s*\(.*\)$/, ''), tn + ' › ' + n.replace(/\s*\(.*\)$/, ''), { t, sub: sb ? sb.dataset.sub : '', el }, '📍'); }); }); } catch (e) {}
   [...new Set([...document.querySelectorAll('.tab[data-t]')].map(b => b.dataset.t))].forEach(t => { const sec = $('v-' + t); if (!sec || t === 'home') return; const tn = h5fTab(t); if (document.querySelector('.tab[data-t="' + t + '"]').closest('.hidden,.lay-off')) return;
@@ -5165,8 +5166,10 @@ document.addEventListener('keydown', e => { if (e.target.id !== 'h5f-q') return;
 document.addEventListener('click', e => { if (!e.target.closest) return; const b = e.target.closest('[data-h5f]'); if (b) { h5fGo(h5fHits[+b.dataset.h5f]); return; }
   if (!e.target.closest('#h5f')) { const l = $('h5f-l'); if (l && !l.classList.contains('hidden')) { l.classList.add('hidden'); } } });
 // ---------- 탭 안의 작은 메뉴 (정리하기 · 기록·통계) ----------
+const h5RulesOff = () => document.body.classList.contains('is-admin') && !document.body.classList.contains('is-super') ? ['sum', 'wx', 'stock', 'admin'] : [];   // 관리자(서버관리자 아님)는 규칙 관리에서 주문 정리 · 설정 · 백업만 (사용자 요청 2026-12-01)
 function subSet(tab, key, noScroll) {
   const sec = $('v-' + tab); if (!sec) return;
+  if (tab === 'rules' && h5RulesOff().includes(key)) key = 'order';
   if (tab === 'stock' && key === 'chg') { key = 'cur'; setTimeout(() => { const t = document.querySelector('.tab[data-t="hist"]'); if (t) t.click(); subSet('hist', 'days', true); setTimeout(() => { try { renderStock(); } catch (e) {} const c = $('stkhistcard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }, 0); }
   if (tab === 'stock' && key === 'ret') { key = 'cur'; setTimeout(() => { const c = $('stkretcard'); if (c && !c.classList.contains('lay-off')) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
   if (tab === 'run' && (key === 'wx' || key === 'inv')) { const tgt = key === 'wx' ? 'wxcard' : 'invcard'; key = 'order'; setTimeout(() => { const c = $(tgt); if (!c) return; if (c.classList.contains('folded')) foldSet(c, false); if (!noScroll || true) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
