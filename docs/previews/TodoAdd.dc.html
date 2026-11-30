@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>To Do 할 일 적기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font-family:inherit;cursor:pointer}input{font-family:inherit}input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.sc{scrollbar-width:none}.sc::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="{{ t.root }}">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #fff; background: #b86b00; border-radius: 99px; padding: 4px 12px">미리보기 · 예시 데이터 · 오늘은 11월 30일(월)</span>
+<h1 style="{{ t.h1 }}">To Do · 할 일 바로 적기 + 시간 고르기</h1>
+</div>
+
+<div style="{{ t.note }}">
+<b style="{{ t.noteHead }}">이렇게 바뀌어요</b><br>
+1. 달력 아래 <b>[＋ 추가] 버튼을 없애요.</b><br>
+2. 오른쪽 위 <b>연필(고치기)</b>을 누르면 [매일] 목록 맨 위에 <b>초록 ＋ 동그라미</b>가 나와요. 누르면 그 자리에서 할 일 적는 칸이 펼쳐져요. 다 고치면 저장 아이콘을 눌러요.<br>
+3. 날짜는 <b>달력 칸 두 개</b>(시작 ~ 끝)로 골라요. 처음엔 달력에서 고른 날짜가 들어가 있어요. 반복하려면 <b>매일 · 매주 · 매월</b>을 눌러요 (한 번 더 누르면 날짜로 돌아가요).<br>
+4. 시간은 <b>시계 아이콘 옆 칸</b>에 직접 적어요 (안 넣어도 돼요). 그 시간이 지나도 안 하면 칸이 깜빡여요.<br>
+<span style="{{ t.small }}">연필 → ＋ · 날짜 칸 · 매일/매주/매월 · 시간 칸 · 저장을 눌러 보세요.</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ setPc }}" style="{{ sPc }}">PC 폭</button>
+<button type="button" onClick="{{ setMob }}" style="{{ sMob }}">휴대폰 폭</button>
+<button type="button" onClick="{{ toggleDark }}" style="{{ sDark }}">다크 모드</button>
+</div>
+
+<div style="{{ t.frame }}">
+<section aria-label="To Do" style="{{ t.card }}">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="{{ t.lb }}">To Do</span>
+<span style="flex: 1"></span>
+<button type="button" aria-label="달력 접기" style="{{ t.calBtn }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span style="font-size: 12px">▴</span></button>
+<sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ toggleEdit }}" aria-label="고치기" style="{{ t.icBtn }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></sc-if><sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toggleEdit }}" aria-label="저장" style="{{ t.icSave }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></button></sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; margin: 6px 0 12px">
+<b style="{{ t.big }}">{{ doneN }} / {{ allN }}</b><div style="{{ t.barBg }}"><div style="{{ t.bar }}"></div></div><span style="{{ t.pct }}">{{ pct }}%</span>
+</div>
+
+<div style="{{ t.body }}">
+<div style="{{ t.cal }}">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px"><button type="button" aria-label="전 달" style="{{ t.navBtn }}">‹</button><b style="{{ t.month }}">2026년 11월</b><button type="button" aria-label="다음 달" style="{{ t.navBtn }}">›</button></div>
+<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center">
+<sc-for list="{{ wdays }}" as="w" hint-placeholder-count="7"><span style="{{ w.st }}">{{ w.l }}</span></sc-for>
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="35"><span style="{{ c.st }}">{{ c.l }}</span></sc-for>
+</div>
+<p style="{{ t.gone }}">[＋ 추가] 버튼은 없어졌어요</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ tabs }}" as="b" hint-placeholder-count="4"><button type="button" style="{{ b.st }}"><span style="{{ b.lSt }}">{{ b.l }}</span><b style="{{ b.nSt }}">{{ b.n }}</b></button></sc-for>
+</div>
+<div class="sc" style="{{ t.list }}">
+
+<sc-if value="{{ showPlus }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ openForm }}" aria-label="할 일 적기" title="할 일 적기" style="{{ t.addRow }}">＋</button>
+</sc-if>
+
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<div style="{{ t.form }}">
+<input type="text" value="{{ name }}" onInput="{{ setName }}" placeholder="할 일 (예: 포장재 주문하기)" aria-label="할 일" style="{{ t.inp }}">
+<div style="{{ t.fl }}">언제</div>
+<sc-if value="{{ isRange }}" hint-placeholder-val="{{ true }}">
+<div style="{{ t.rng }}"><input type="date" value="{{ d1 }}" onInput="{{ setD1 }}" aria-label="시작 날짜" style="{{ t.date }}"><span>~</span><input type="date" value="{{ d2 }}" onInput="{{ setD2 }}" aria-label="끝 날짜" style="{{ t.date }}"></div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ reps }}" as="r" hint-placeholder-count="4"><button type="button" onClick="{{ r.go }}" style="{{ r.st }}">{{ r.l }}</button></sc-for>
+</div>
+<sc-if value="{{ isWeek }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 4px; flex-wrap: wrap"><sc-for list="{{ wks }}" as="k" hint-placeholder-count="7"><button type="button" onClick="{{ k.go }}" style="{{ k.st }}">{{ k.l }}</button></sc-for></div>
+</sc-if>
+<sc-if value="{{ isMonth }}" hint-placeholder-val="{{ false }}">
+<div style="{{ t.rng }}">매월<span style="{{ t.num }}">1</span>일</div>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="{{ t.clock }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><input type="time" value="{{ tm }}" onInput="{{ setTm }}" aria-label="알림 시간 (안 넣어도 돼요)" style="{{ t.time }}"></div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px">
+<button type="button" onClick="{{ closeForm }}" style="{{ t.cancel }}">닫기</button>
+<button type="button" onClick="{{ save }}" aria-label="저장" style="{{ t.saveBtn }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></button>
+</div>
+</div>
+</sc-if>
+
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+<div style="{{ r.st }}"><span style="{{ r.ck }}">{{ r.mark }}</span><div style="flex: 1; min-width: 0"><div style="{{ r.tSt }}">{{ r.t }}</div><div style="{{ r.subSt }}">{{ r.sub }}</div></div><span style="{{ t.chip }}">{{ r.rep }}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: false, pc: true, edit: false, open: false, name: '', rep: '기간', wk: [1], time: '', d1: '2026-11-30', d2: '2026-11-30', saved: [] }; }
+  renderVals() {
+    const s = this.state, D = s.dark, P = s.pc;
+    const c = D ? { page: '#0f1311', card: '#1a1f1c', line: '#2a322d', ink: '#e4e9e5', mute: '#98a29b', acc: '#3f9a6c', accT: '#6cc28f', acc2: 'rgba(147,207,140,.14)', soft: '#151a17', red: '#e0675d' }
+                : { page: '#eef0ec', card: '#ffffff', line: '#e8eaed', ink: '#1d2329', mute: '#6b7480', acc: '#2f7d55', accT: '#2f7d55', acc2: '#e8f1e1', soft: '#f6f7f8', red: '#d2453a' };
+    const pill = on => `min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.accT : c.ink}; font-size: 14px; font-weight: 700; white-space: nowrap`;
+    const base = [
+      { t: '냉장고 온도 확인 (2~4도)', sub: '✓ 사장님 · 08:55', rep: '매일', done: 1 },
+      { t: '택배 상자 · 보냉팩 채워 두기', sub: '⏰ 11:00 지났어요 · 아직 안 했어요', rep: '매주 월·수·금', late: 1 },
+      { t: '허브 물 주기', sub: '아직 안 했어요', rep: '매일' }
+    ];
+    const all = s.saved.concat(base);
+    const rows = all.map(r => ({ t: r.t, sub: r.sub, rep: r.rep, mark: r.done ? '✓' : '',
+      st: `display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-bottom: 1px solid ${c.line}; ${r.late ? 'background: ' + (D ? 'rgba(224,103,93,.1)' : '#fdf3f2') + '; border-radius: 10px;' : ''}${r.isNew ? 'background: ' + c.acc2 + '; border-radius: 10px;' : ''}`,
+      ck: `width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 800; ${r.done ? `background: ${c.acc}; color: #fff;` : `border: 2px solid ${r.late ? '#d9822b' : c.line};`}`,
+      tSt: `font-size: 15px; font-weight: 700; color: ${c.ink}; ${r.done ? 'text-decoration: line-through; opacity: .6;' : ''} overflow: hidden; text-overflow: ellipsis; white-space: nowrap`,
+      subSt: `font-size: 12.5px; color: ${r.late ? '#c2410c' : c.mute}; font-weight: ${r.late ? 700 : 500}` }));
+    const doneN = 1, allN = all.length + 3;
+    const WD = '일월화수목금토';
+    const cells = []; for (let i = 0; i < 30; i++) { const d = i + 1, sel = d === 30, sun = i % 7 === 0; cells.push({ l: String(d), st: `height: 34px; display: grid; place-items: center; border-radius: 10px; font-size: 14px; font-weight: 600; ${sel ? `background: ${c.acc}; color: #fff;` : `color: ${sun ? c.red : c.ink};`}` }); }
+    const tabs = [['매일', (doneN) + '/' + (all.length), 1], ['사이트', '0/3'], ['메모', '1'], ['이슈', '4건']].map(([l, n, on], i) => ({ l, n,
+      st: `min-height: 58px; border-radius: 14px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 4px`,
+      lSt: `font-size: 13px; font-weight: 600; color: ${on ? c.accT : c.mute}; white-space: nowrap`, nSt: `font-size: 18px; font-weight: 800; color: ${i === 3 ? c.red : c.ink}` }));
+    const reps = ['매일', '매주', '매월'].map(l => ({ l, st: pill(s.rep === l), go: () => this.setState({ rep: s.rep === l ? '기간' : l }) }));
+    const wks = [...WD].map((l, i) => ({ l, st: `width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid ${s.wk.includes(i) ? c.acc : c.line}; background: ${s.wk.includes(i) ? c.acc2 : c.card}; color: ${s.wk.includes(i) ? c.accT : (i === 0 ? c.red : c.ink)}; font-weight: 700; font-size: 14px`, go: () => this.setState({ wk: s.wk.includes(i) ? s.wk.filter(x => x !== i) : s.wk.concat(i) }) }));
+    
+    const md = v => v ? Number(v.slice(5, 7)) + '/' + Number(v.slice(8)) : '';
+    const repTxt = s.rep === '기간' ? (s.d1 === s.d2 ? md(s.d1) : md(s.d1) + ' ~ ' + md(s.d2)) : s.rep === '매주' ? '매주 ' + s.wk.sort().map(i => WD[i]).join('·') : s.rep === '매월' ? '매월 1일' : '매일';
+    const tTxt = s.time;
+    const t = {
+      root: `min-height: 100vh; background: ${c.page}; color: ${c.ink}; font-family: 'Noto Sans KR', sans-serif; padding: 24px 16px; box-sizing: border-box`,
+      h1: `margin: 0; font-size: 22px; font-weight: 800; color: ${c.ink}`,
+      note: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 16px; padding: 14px 18px; font-size: 14.5px; line-height: 1.8; color: ${c.ink}`,
+      noteHead: `font-size: 15px; color: ${c.accT}`, small: `font-size: 12.5px; color: ${c.mute}`,
+      frame: `${P ? 'width: 100%;' : 'width: 390px; margin: 0 auto;'}`,
+      card: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 22px; padding: ${P ? '20px 22px' : '16px 14px'}; box-sizing: border-box`,
+      lb: `font-size: 15px; font-weight: 600; color: ${c.mute}`,
+      calBtn: `height: 40px; padding: 0 10px; border-radius: 12px; border: 1.5px solid ${c.acc}; background: ${c.acc2}; color: ${c.accT}; display: flex; align-items: center; gap: 2px`,
+      icBtn: `width: 40px; height: 40px; border-radius: 12px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.accT}; display: grid; place-items: center`,
+      big: `font-size: 28px; font-weight: 800; color: ${c.ink}`,
+      barBg: `flex: 1; height: 10px; border-radius: 99px; background: ${D ? '#2a322d' : '#e5e7ea'}; overflow: hidden`,
+      bar: `width: ${Math.round(doneN / allN * 100)}%; height: 100%; background: ${c.acc}; border-radius: 99px`,
+      pct: `font-size: 14px; font-weight: 800; color: ${c.accT}`,
+      body: `display: grid; grid-template-columns: ${P ? '290px minmax(0, 1fr)' : '1fr'}; gap: 14px; align-items: start`,
+      cal: `${P ? '' : 'display: none'}`,
+      navBtn: `width: 36px; height: 36px; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.mute}; font-size: 18px`,
+      month: `font-size: 16px; font-weight: 800; color: ${c.ink}`,
+      gone: `margin: 10px 0 0; padding: 10px; border: 1.5px dashed ${c.line}; border-radius: 12px; text-align: center; font-size: 12.5px; color: ${c.mute}; text-decoration: line-through`,
+      list: `border: 1px solid ${c.line}; border-radius: 16px; padding: 8px 12px; height: ${s.open ? 'auto' : '300px'}; overflow-y: auto; box-sizing: border-box`,
+      icSave: `width: 40px; height: 40px; border-radius: 12px; border: 0; background: ${c.acc}; color: #fff; display: grid; place-items: center`,
+      addRow: `width: 44px; height: 44px; border-radius: 50%; border: 0; background: ${c.acc}; color: #fff; font-size: 22px; font-weight: 700; display: grid; place-items: center; margin: 4px 0 6px; padding: 0; line-height: 1`,
+      addRowOld: `width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 8px; border: 1.5px dashed ${c.acc}; background: ${c.acc2}; color: ${c.accT}; border-radius: 12px; font-size: 15px; font-weight: 700; margin: 4px 0 6px`,
+      plus: `width: 26px; height: 26px; border-radius: 50%; background: ${c.acc}; color: #fff; display: grid; place-items: center; font-size: 16px`,
+      form: `border: 1.5px solid ${c.acc}; background: ${c.soft}; border-radius: 14px; padding: 12px; margin: 4px 0 8px; display: flex; flex-direction: column; gap: 10px`,
+      inp: `min-height: 46px; border-radius: 12px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; padding: 0 12px; font-size: 16px; box-sizing: border-box; width: 100%`,
+      fl: `font-size: 13.5px; font-weight: 800; color: ${c.mute}; margin-bottom: -4px`, flS: `font-weight: 500; font-size: 12px`,
+      rng: `display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 700; white-space: nowrap; color: ${c.ink}`,
+      num: `min-width: 44px; height: 42px; padding: 0 6px; box-sizing: border-box; border-radius: 12px; border: 1px solid ${c.line}; background: ${c.card}; display: inline-grid; place-items: center; font-size: 16px`,
+      date: `flex: 1 1 0; min-width: 0; max-width: 170px; height: 42px; border-radius: 12px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; padding: 0 8px; font-size: 14px; box-sizing: border-box; color-scheme: ${D ? 'dark' : 'light'}`,
+      clock: `width: 42px; height: 42px; flex: none; border-radius: 12px; background: ${c.acc2}; color: ${c.accT}; display: grid; place-items: center`,
+      time: `width: 150px; height: 42px; border-radius: 12px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; padding: 0 10px; font-size: 15px; box-sizing: border-box; color-scheme: ${D ? 'dark' : 'light'}`,
+      cancel: `min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; font-size: 14px; font-weight: 700`,
+      saveBtn: `width: 48px; height: 48px; border-radius: 50%; border: 0; background: ${c.acc}; color: #fff; display: grid; place-items: center`,
+      chip: `flex: none; font-size: 12px; font-weight: 700; color: ${c.mute}; background: ${c.soft}; border-radius: 99px; padding: 3px 9px; white-space: nowrap`
+    };
+    const tb = on => `min-height: 40px; padding: 0 16px; border-radius: 12px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.accT : c.ink}; font-size: 14px; font-weight: 700`;
+    return { t, rows, cells, tabs, reps, wks, d1: s.d1, d2: s.d2, tm: s.time, setD1: e => this.setState({ d1: e.target.value, d2: e.target.value > s.d2 ? e.target.value : s.d2 }), setD2: e => this.setState({ d2: e.target.value }), setTm: e => this.setState({ time: e.target.value }), doneN, allN, pct: Math.round(doneN / allN * 100),
+      wdays: [...WD].map((l, i) => ({ l, st: `font-size: 12px; font-weight: 700; color: ${i === 0 ? c.red : c.mute}; padding: 4px 0` })),
+      open: s.open, closed: !s.open, edit: s.edit, notEdit: !s.edit, showPlus: s.edit && !s.open, toggleEdit: () => this.setState({ edit: !s.edit, open: false }), name: s.name, isRange: s.rep === '기간', isWeek: s.rep === '매주', isMonth: s.rep === '매월', 
+      sPc: tb(P), sMob: tb(!P), sDark: tb(D),
+      setPc: () => this.setState({ pc: true }), setMob: () => this.setState({ pc: false }), toggleDark: () => this.setState({ dark: !D }),
+      openForm: () => this.setState({ open: true }), closeForm: () => this.setState({ open: false }),
+      setName: e => this.setState({ name: e.target.value }),
+      save: () => this.setState({ open: false, name: '', time: '', rep: '기간', d1: '2026-11-30', d2: '2026-11-30', saved: [{ t: s.name || '포장재 주문하기', sub: tTxt ? '⏰ ' + tTxt + ' 알림' : '시간 없음', rep: repTxt, isNew: 1 }].concat(s.saved) }) };
+  }
+}
+</script>
+</body>
+</html>

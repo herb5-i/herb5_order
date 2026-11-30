@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>To Do 이슈 저장</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font-family:inherit;cursor:pointer}input{font-family:inherit}.sc{scrollbar-width:none}.sc::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="{{ t.root }}">
+<div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #fff; background: #b86b00; border-radius: 99px; padding: 4px 12px">미리보기 · 예시 데이터</span>
+<h1 style="{{ t.h1 }}">To Do · [이슈] 목록 간단히 + 저장해야 적용</h1>
+</div>
+
+<div style="{{ t.note }}">
+<b style="{{ t.noteHead }}">이렇게 바뀌어요</b><br>
+1. [이슈] 목록의 각 줄 오른쪽에 있던 <b>상태 표시(접수 · 처리중 · 완료 등)를 모두 빼요.</b> 종류 · 품목 · 날짜 · 주문번호만 보여요.<br>
+2. 줄을 누르면 팝업이 떠요. 상태 · 처리 방법을 눌러도 <b>바로 바뀌지 않고</b>, 아래 <b>[저장]</b>을 눌러야 적용돼요.<br>
+3. 바꾼 게 있는데 그냥 ✕로 닫으면 <b>"저장 안 하고 닫을까요?"</b>라고 한 번 물어봐요.<br>
+4. 재배송은 지금처럼 송장번호를 적고 [저장]을 누르면 확인 창이 뜬 뒤 카페24에 올라가요.<br>
+<span style="{{ t.small }}">줄을 눌러 상태를 바꾸고 [저장] · ✕를 눌러 보세요.</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ setPc }}" style="{{ sPc }}">PC 폭</button>
+<button type="button" onClick="{{ setMob }}" style="{{ sMob }}">휴대폰 폭</button>
+<button type="button" onClick="{{ toggleDark }}" style="{{ sDark }}">다크 모드</button>
+</div>
+
+<div style="{{ t.frame }}">
+<section aria-label="이슈" style="{{ t.card }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px">
+<sc-for list="{{ tabs }}" as="b" hint-placeholder-count="4"><div style="{{ b.st }}"><span style="{{ b.lSt }}">{{ b.l }}</span><b style="{{ b.nSt }}">{{ b.n }}</b></div></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ sums }}" as="q" hint-placeholder-count="4"><div style="{{ q.st }}"><span style="{{ q.lSt }}">{{ q.l }}</span><b style="{{ q.nSt }}">{{ q.n }}</b></div></sc-for>
+</div>
+<div style="{{ t.ish }}"><span>전체 · {{ cnt }}건</span><span style="{{ t.addP }}">＋ 택배사고</span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+<button type="button" onClick="{{ r.go }}" style="{{ t.row }}"><span style="{{ r.bSt }}">{{ r.type }}</span><span style="flex: 1; min-width: 0; text-align: left"><b style="{{ t.rt }}">{{ r.item }}</b><small style="{{ t.rs }}">{{ r.sub }}</small></span></button>
+</sc-for>
+</section>
+</div>
+
+<sc-if value="{{ hasDlg }}" hint-placeholder-val="{{ false }}">
+<div style="{{ t.dim }}">
+<div role="dialog" aria-label="이슈" style="{{ t.dlg }}">
+<div style="display: flex; align-items: center; gap: 8px"><span style="{{ dBadge }}">{{ dType }}</span><b style="flex: 1; font-size: 17px">{{ dItem }}</b><button type="button" onClick="{{ tryClose }}" aria-label="닫기" style="{{ t.x }}">✕</button></div>
+<div style="{{ t.info }}">{{ dInfo }}</div>
+<div style="{{ t.fl }}">상태</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ sts }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.go }}" style="{{ o.st }}">{{ o.l }}</button></sc-for></div>
+<div style="{{ t.fl }}">처리 방법</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ meths }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.go }}" style="{{ o.st }}">{{ o.l }}</button></sc-for></div>
+<sc-if value="{{ isRe }}" hint-placeholder-val="{{ false }}"><input type="text" inputmode="numeric" placeholder="재배송 송장번호" aria-label="재배송 송장번호" style="{{ t.inp }}"></sc-if>
+<sc-if value="{{ ask }}" hint-placeholder-val="{{ false }}"><div style="{{ t.ask }}"><b>바꾼 걸 저장 안 하고 닫을까요?</b><div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px"><button type="button" onClick="{{ noClose }}" style="{{ t.btn2 }}">돌아가기</button><button type="button" onClick="{{ forceClose }}" style="{{ t.btn2 }}">닫기</button></div></div></sc-if>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 4px"><small style="{{ t.chg }}">{{ chgTxt }}</small><span style="flex: 1"></span><button type="button" onClick="{{ save }}" style="{{ saveSt }}">저장</button></div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: false, pc: true, open: null, dr: null, ask: false,
+    iss: [
+      { id: 'a', type: '택배사고', item: '6789 1234 5678', sub: '11/30 · 주문 0000456', info: '주문 20261128-0000456 · 꽃이 눌려서 왔어요', st: '접수', m: '' },
+      { id: 'b', type: '취소', item: '로즈마리 100g', sub: '11/30 · 주문 0000123', info: '주문 20261130-0000123 · 주소를 잘못 적었어요', st: '접수', m: '' },
+      { id: 'c', type: '반품', item: '애플민트 랜덤 100g', sub: '11/28 · 주문 0000311', info: '주문 20261125-0000311 · 잎이 시들었어요', st: '처리중', m: '환불' },
+      { id: 'd', type: '교환', item: '비올라 30송이', sub: '11/27 · 주문 0000207', info: '주문 20261126-0000207 · 색 바꿔 달래요', st: '확인', m: '' }
+    ] }; }
+  renderVals() {
+    const s = this.state, D = s.dark, P = s.pc;
+    const c = D ? { page: '#0f1311', card: '#1a1f1c', line: '#2a322d', ink: '#e4e9e5', mute: '#98a29b', acc: '#3f9a6c', accT: '#6cc28f', acc2: 'rgba(147,207,140,.14)', soft: '#151a17', red: '#e0675d' }
+                : { page: '#eef0ec', card: '#ffffff', line: '#e8eaed', ink: '#1d2329', mute: '#6b7480', acc: '#2f7d55', accT: '#2f7d55', acc2: '#e8f1e1', soft: '#f6f7f8', red: '#d2453a' };
+    const TY = { 취소: '#d2453a', 반품: '#c47a12', 교환: '#2f6fd0', 택배사고: '#8a4fc7' };
+    const pill = (on, col) => `min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1.5px solid ${on ? (col || c.acc) : c.line}; background: ${on ? (col ? col + '22' : c.acc2) : c.card}; color: ${on ? (col || c.accT) : c.ink}; font-size: 14px; font-weight: 700; white-space: nowrap`;
+    const badge = ty => `flex: none; font-size: 12.5px; font-weight: 800; color: #fff; background: ${TY[ty]}; border-radius: 8px; padding: 4px 9px; white-space: nowrap`;
+    const cur = s.iss.find(x => x.id === s.open), dr = s.dr || {};
+    const changed = cur && (dr.st !== cur.st || dr.m !== cur.m);
+    const ST = { 접수: '#c0392b', 확인: '#2f6fd0', 처리중: '#b86b00', 완료: c.accT };
+    const tb = on => `min-height: 40px; padding: 0 16px; border-radius: 12px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.accT : c.ink}; font-size: 14px; font-weight: 700`;
+    const open = s.iss.filter(x => x.st !== '완료');
+    const t = {
+      root: `min-height: 100vh; background: ${c.page}; color: ${c.ink}; font-family: 'Noto Sans KR', sans-serif; padding: 24px 16px; box-sizing: border-box; position: relative`,
+      h1: `margin: 0; font-size: 22px; font-weight: 800; color: ${c.ink}`,
+      note: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 16px; padding: 14px 18px; font-size: 14.5px; line-height: 1.8`,
+      noteHead: `font-size: 15px; color: ${c.accT}`, small: `font-size: 12.5px; color: ${c.mute}`,
+      frame: `${P ? 'width: 100%; max-width: 640px;' : 'width: 390px;'} margin: 0 auto`,
+      card: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 22px; padding: ${P ? '18px 20px' : '14px 12px'}; box-sizing: border-box`,
+      ish: `display: flex; align-items: center; justify-content: space-between; margin: 10px 0 4px; font-size: 12.5px; font-weight: 800; color: ${c.mute}`,
+      addP: `min-height: 36px; display: inline-flex; align-items: center; padding: 0 12px; border: 1.5px dashed ${c.acc}; background: ${c.acc2}; color: ${c.accT}; border-radius: 10px; font-size: 13px`,
+      row: `width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 6px; border: 0; border-bottom: 1px solid ${c.line}; background: none; color: ${c.ink}`,
+      rt: `display: block; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap`, rs: `display: block; font-size: 12.5px; color: ${c.mute}`,
+      dim: `position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; padding: 16px; z-index: 5`,
+      dlg: `width: 100%; max-width: 420px; background: ${c.card}; color: ${c.ink}; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box`,
+      x: `width: 40px; height: 40px; border-radius: 12px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; font-size: 15px`,
+      info: `background: ${c.soft}; border-radius: 12px; padding: 10px 12px; font-size: 14px; line-height: 1.6`,
+      fl: `font-size: 13.5px; font-weight: 800; color: ${c.mute}; margin-bottom: -4px`,
+      inp: `min-height: 46px; border-radius: 12px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; padding: 0 12px; font-size: 16px`,
+      ask: `border: 1.5px solid #d9822b; background: ${D ? 'rgba(217,130,43,.12)' : '#fff6ea'}; border-radius: 12px; padding: 10px 12px; font-size: 14px`,
+      btn2: `min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid ${c.line}; background: ${c.card}; color: ${c.ink}; font-weight: 700`,
+      chg: `font-size: 12.5px; color: ${changed ? '#c2410c' : c.mute}; font-weight: 700`
+    };
+    return { t, cnt: open.length,
+      tabs: [['매일', '1/3'], ['사이트', '0/3'], ['메모', '1'], ['이슈', open.length + '건', 1]].map(([l, n, on]) => ({ l, n, st: `min-height: 56px; border-radius: 14px; border: 1.5px solid ${on ? c.red : c.line}; background: ${on ? (D ? 'rgba(224,103,93,.1)' : '#fdf3f2') : c.card}; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0`, lSt: `font-size: 13px; font-weight: 600; color: ${on ? c.red : c.mute}`, nSt: `font-size: 18px; font-weight: 800; color: ${on ? c.red : c.ink}` })),
+      sums: ['취소', '반품', '교환', '택배사고'].map(l => ({ l, n: String(open.filter(x => x.type === l).length), st: `min-height: 54px; border-radius: 12px; border: 1.5px solid ${c.line}; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0`, lSt: `font-size: 12px; font-weight: 800; color: ${TY[l]}; white-space: nowrap; letter-spacing: -.3px`, nSt: `font-size: 18px; font-weight: 800; color: ${TY[l]}` })),
+      rows: s.iss.map(x => ({ type: x.type, item: x.item, sub: x.sub, bSt: badge(x.type), go: () => this.setState({ open: x.id, dr: { st: x.st, m: x.m }, ask: false }) })),
+      hasDlg: !!cur, dType: cur ? cur.type : '', dItem: cur ? cur.item : '', dInfo: cur ? cur.info : '', dBadge: cur ? badge(cur.type) : '',
+      sts: ['접수', '확인', '처리중', '완료'].map(l => ({ l, st: pill(dr.st === l, ST[l]), go: () => this.setState({ dr: Object.assign({}, dr, { st: l }), ask: false }) })),
+      meths: ['재배송', '환불', '처리 없음'].map(l => ({ l, st: pill(dr.m === l), go: () => this.setState({ dr: Object.assign({}, dr, { m: dr.m === l ? '' : l }), ask: false }) })),
+      isRe: dr.m === '재배송', ask: s.ask,
+      chgTxt: changed ? '● 바꾼 게 있어요 · 저장해야 적용돼요' : '바꾼 게 없어요',
+      saveSt: `min-height: 46px; padding: 0 22px; border-radius: 12px; border: 0; background: ${changed ? c.acc : (D ? '#2a322d' : '#d5dad6')}; color: #fff; font-size: 15px; font-weight: 800`,
+      save: () => { if (!changed) return; this.setState({ iss: s.iss.map(x => x.id === s.open ? Object.assign({}, x, dr) : x), open: null, dr: null }); },
+      tryClose: () => changed ? this.setState({ ask: true }) : this.setState({ open: null, dr: null }),
+      noClose: () => this.setState({ ask: false }), forceClose: () => this.setState({ open: null, dr: null, ask: false }),
+      sPc: tb(P), sMob: tb(!P), sDark: tb(D),
+      setPc: () => this.setState({ pc: true }), setMob: () => this.setState({ pc: false }), toggleDark: () => this.setState({ dark: !D }) };
+  }
+}
+</script>
+</body>
+</html>
