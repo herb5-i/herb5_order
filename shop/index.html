@@ -2816,6 +2816,67 @@ body.is-guest .tab[data-t=market],body.is-guest #v-market{display:none!important
 body.is-admin:not(.is-super) .rsubs [data-subgo="sum"],body.is-admin:not(.is-super) .rsubs [data-subgo="wx"],body.is-admin:not(.is-super) .rsubs [data-subgo="stock"],body.is-admin:not(.is-super) #v-rules [data-sub="sum"],body.is-admin:not(.is-super) #v-rules [data-sub="wx"],body.is-admin:not(.is-super) #v-rules [data-sub="stock"]{display:none!important}   /* 관리자: 규칙 관리는 주문 정리 · 설정 · 백업만 */
 body.is-guest .tab[data-t=hist],body.is-guest #v-hist,body.is-guest .tab[data-t=rules],body.is-guest #v-rules,body.is-guest #v-crm{display:none!important}   /* 게스트: 고객 관리 · 기록·통계 · 시장 · 규칙 관리 안 보여요 (사용자 요청 2026-11-30) */
 .crm-sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px!important}.crm-sync .sp{flex:1}
+/* 고객 관리 › 등급 보드 (사용자 요청 2026-12-01) */
+.crm-board{--gv:#7a4fc2;--gvb:#f4effc;--gf:#2f7d55;--gfb:#ecf6ef;--gn:#2f6fd0;--gnb:#edf3fc;--gb:#c7841f;--gbb:#fdf5e4;display:flex;flex-direction:column;gap:14px;margin:0 0 16px}
+html.dark .crm-board{--gv:#b89cf0;--gvb:rgba(184,156,240,.12);--gf:#6cc28f;--gfb:rgba(108,194,143,.12);--gn:#8db8f4;--gnb:rgba(141,184,244,.12);--gb:#e0b23a;--gbb:rgba(224,178,58,.12)}
+.crm-board:empty{display:none}
+.cg-head{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cg-head .sp{flex:1}.cg-t{font-size:17px}
+.cg-seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--line);gap:2px}
+.cg-seg button{min-height:34px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.cg-seg button.on{background:var(--acc);color:#fff}
+.cg-ib{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0}
+.cg-ib svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.cg-ib.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}.cg-ib.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.cg-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:20;width:min(340px,calc(100vw - 32px));display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -12px rgba(0,0,0,.3)}
+.cg-pop.hidden,.cg-edit.hidden,.cg-msubs.hidden{display:none}
+.cg-dates{display:flex;align-items:center;gap:6px}.cg-dates input{flex:1;min-width:0;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;font:inherit;font-size:14px}
+.cg-quick{display:flex;gap:6px;flex-wrap:wrap}.cg-quick button{min-height:32px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cg-acts{display:flex;gap:6px;justify-content:flex-end}
+.cg-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cgk{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);min-width:0}
+.cgk span{font-size:12.5px;color:var(--mute);font-weight:600}.cgk b{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}.cgk b small{font-size:13px;font-weight:700;margin-left:2px}
+.cgk em{font-style:normal;font-size:12px;font-weight:800;color:var(--mute)}.cgk em.up{color:var(--acc)}.cgk em.dn{color:#d2453a}html.dark .cgk em.dn{color:#e86a5f}
+.cg-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cg-card{--c:var(--gv);--b:var(--gvb);display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:var(--b);border:2px solid transparent;min-width:0}
+.cg-card.g-f,.cg-chip.g-f,.cg-ec.g-f,.cg-fchip.g-f{--c:var(--gf);--b:var(--gfb)}.cg-card.g-n,.cg-chip.g-n,.cg-ec.g-n,.cg-fchip.g-n{--c:var(--gn);--b:var(--gnb)}.cg-card.g-b,.cg-chip.g-b,.cg-ec.g-b,.cg-fchip.g-b{--c:var(--gb);--b:var(--gbb)}
+.cg-chip,.cg-ec,.cg-fchip{--c:var(--gv);--b:var(--gvb)}
+.cg-card.on{border-color:var(--c)}
+.cg-ch{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border:0;background:none;padding:0;color:var(--c);cursor:pointer;text-align:left;font:inherit;min-width:0}
+.cg-nm{display:flex;align-items:flex-start;gap:8px;min-width:0}.cg-nm i{font-style:normal;font-size:24px;line-height:1.1;flex:none}.cg-nm>span{display:flex;flex-direction:column;min-width:0}.cg-nm b{font-size:17px;white-space:nowrap}
+.cg-nm small{font-size:12px;line-height:1.4;color:var(--mute);min-height:2.8em;word-break:keep-all}
+.cg-n{font-size:32px;font-weight:900;line-height:1;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}.cg-n small{font-size:14px;font-weight:700}
+.cg-bar{height:8px;border-radius:99px;background:rgba(0,0,0,.06);overflow:hidden}html.dark .cg-bar{background:rgba(255,255,255,.08)}.cg-bar i{display:block;height:100%;background:var(--c);border-radius:99px}
+.cg-pct{font-size:12px;color:var(--mute)}
+.cg-subs{display:flex;flex-direction:column;gap:6px}
+.cg-subs button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:12px;border:1.5px solid transparent;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-align:left}
+.cg-subs button span{flex:1;min-width:0}.cg-subs button b{white-space:nowrap}.cg-subs button.on{border-color:var(--c)}
+.cg-msubs{display:flex;gap:6px;overflow-x:auto;margin-top:-6px}
+.cg-msubs button{flex:none;min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.cg-msubs button.on{border-color:var(--acc);background:var(--acc2)}
+.cg-tasks{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.cg-th{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.cg-th b{font-size:16px}.cg-th .msg{font-size:12px}
+.cg-cnt{font-size:12px;font-weight:800;color:var(--acc);background:var(--acc2);border-radius:99px;padding:1px 9px}
+.cg-grp{display:flex;flex-direction:column}.cg-gh{font-size:12.5px;font-weight:800;padding:8px 0 4px;color:var(--mute)}.cg-gh.urg{color:#d2453a}html.dark .cg-gh.urg{color:#e86a5f}
+.cg-task{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line);cursor:pointer}.cg-task:hover{background:var(--acc2)}
+.cg-ok{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;padding:0}.cg-ok:hover{border-color:var(--acc);background:var(--acc2)}
+.cg-tw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cg-tn{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}.cg-tn b{font-size:14.5px;overflow-wrap:anywhere}
+.cg-chip{flex:none;font-size:11.5px;font-weight:800;color:var(--c);background:var(--b);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.crm-nm .cg-chip{margin-left:0}
+.cg-why{font-size:13px;font-weight:700}.cg-why.r{color:#d2453a}.cg-why.y{color:#c98800}.cg-why.v{color:var(--gv)}.cg-why.g{color:var(--acc)}.cg-why.b{color:var(--gb)}html.dark .cg-why.r{color:#e86a5f}html.dark .cg-why.y{color:#e0b23a}
+.cg-ti{color:var(--mute);font-size:20px;flex:none}
+.cg-more{align-self:flex-start;margin-top:6px}.cg-done{margin:6px 0;color:var(--acc);font-weight:700;text-align:center}
+.cg-fchip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border-radius:99px;border:1.5px solid var(--c);background:var(--b);color:var(--c);font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;vertical-align:middle}.cg-fchip i{font-style:normal}
+.cg-edit{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:var(--card);border:2px solid var(--acc)}
+.cg-eh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cg-eh b{font-size:16px}.cg-eh .sp{flex:1}.cg-eh .msg{font-size:12px}
+.cg-eg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cg-ec{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:16px;background:var(--b);min-width:0}.cg-ec>b{font-size:14.5px;color:var(--c);height:22px;white-space:nowrap}
+.cg-cr{display:grid;grid-template-columns:minmax(0,1fr) 62px 46px;align-items:center;column-gap:6px;height:40px;font-size:13.5px;font-weight:700}
+.cg-cl{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cg-cu{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.cg-cr input{width:62px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:800;text-align:right;padding:0 8px}
+.cg-op{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.cg-op button{min-height:28px;padding:0 4px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}.cg-op button.on{background:var(--acc);color:#fff}
+@media(max-width:1100px){.cg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cg-eg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cg-pop{left:0;right:0;width:auto}.cg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cgk{padding:12px}.cgk b{font-size:22px}
+  .cg-cards{gap:8px}.cg-card{padding:10px 12px;gap:8px;border-radius:16px}.cg-ch{align-items:center}.cg-nm{align-items:center;gap:6px}.cg-nm i{font-size:18px}.cg-nm b{font-size:14.5px}.cg-nm small,.cg-subs,.cg-avg{display:none}.cg-n{font-size:24px}.cg-n small{font-size:12px}
+  .cg-eg{grid-template-columns:minmax(0,1fr)}.cg-blank{display:none}.cg-vs{display:none}.cg-t{display:none}.cg-head .sp{display:none}}
+@media(max-width:380px){.cg-seg button{padding:0 9px}.cg-n{font-size:21px}.cg-nm b{font-size:13.5px}}
 .crm-empty{text-align:center;color:var(--mute);padding:40px 20px!important}
 .crm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .crm-kpis button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px 16px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:2px}
@@ -3010,7 +3071,7 @@ html{scrollbar-gutter:stable}
 .crm-tr[data-crmc]{cursor:pointer}.crm-tr[data-crmc]:hover{background:var(--soft,#f6f8f5)}.crm-tr.sel{background:#e8f3ec}.crm-tr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .crm-th{border-top:0;padding-top:9px;padding-bottom:9px;font-size:12px;font-weight:600;color:var(--mute);background:var(--soft,#f6f8f5)}
 .crm-tr>div{min-width:0}.crm-c3,.crm-c4{text-align:right;font-variant-numeric:tabular-nums}
-.crm-c1 .crm-nm{display:flex;align-items:center;gap:6px;min-width:0}.crm-c1 .crm-nm b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crm-c1 small{display:block;font-size:12px;color:var(--mute);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crm-c1 .crm-nm{display:flex;align-items:center;gap:4px 6px;min-width:0;flex-wrap:wrap}.crm-c1 .crm-nm b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crm-c1 small{display:block;font-size:12px;color:var(--mute);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crm-c1 .crm-why2{color:#b0573c}.crm-why{display:block;font-style:normal;font-size:11.5px;color:var(--acc);margin-top:2px}
 .crm-c2{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crm-c2 small{color:var(--mute)}
 .crm-c3 b,.crm-c4 b{display:block;font-size:14px}.crm-c3 small,.crm-c4 small{display:block;font-size:11.5px;color:var(--mute)}.crm-th .crm-c3,.crm-th .crm-c4{text-align:right}
@@ -3546,6 +3607,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
 
   <section id="v-crm" class="hidden">
     <div class="crm-sync"><span id="crm-st" class="msg"></span><span class="sp"></span><button class="btn sm" type="button" id="crm-stop" hidden>멈추기</button><button class="btn sm" type="button" id="crm-load">카페24에서 3년치 받기</button></div>
+    <div class="crm-board" id="crm-board"></div>
     <div class="crm-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="crm-q" type="search" placeholder="이름 · 품목 · 지역 · 메모로 찾기 (예: 로즈마리, 마포)" autocomplete="off"></div>
     <div class="crm-bar">
       <nav class="crm-tabs" id="crm-pills" role="tablist" aria-label="고객 보기"></nav>
@@ -8408,8 +8470,142 @@ document.addEventListener('click', e => {
   const gd = t.closest('.geo-date'); if (gd) { const i = gd.querySelector('input'); try { i.showPicker(); } catch (er) { i.focus(); } return; }
   const gu = t.closest('[data-crmgu]'); if (gu) { crmView = 'list'; crmP = 'all'; crmQ = gu.dataset.crmgu; $('crm-q').value = crmQ; crmRender(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
 }, true);
+// ---------- 고객 관리 › 등급 보드 (사용자 요청 2026-12-01): 기간 요약 4칸 · 4등급 카드 + 세부 분류 · 등급 기준 고치기(관리자) · 오늘 할 일 ----------
+// 등급은 최근 1년 주문으로 매겨요. 기준은 공용 저장소 crm0.gcfg (관리자만 고쳐요). 손님을 누르면 예전 그대로 자세히 보기(서랍)가 열려요.
+const CRM_GCFG0 = { vipN: 10, vipA: 50, vipOp: 'or', regN: 3, regA: 10, regOp: 'or', newD: 60, lateX: 2, sleepD: 365, bizA: 10, bizCyc: 10, upN: 7, upA: 35 };
+const crmGcfg = () => Object.assign({}, CRM_GCFG0, crmDocGet().gcfg || {});
+const CRM_GR = { v: ['💎', 'VIP'], f: ['🌿', '단골'], n: ['🌱', '일반'], b: ['🐣', '새 손님'] };
+const CRM_GSUB = { v: [['biz', '🏪 업체형 (큰 주문 · 자주)'], ['steady', '🔁 꾸준한 개인'], ['vrisk', '⚠ 뜸해진 VIP']], f: [['up', '📈 VIP 문턱'], ['cyc', '🔁 주기대로 사요'], ['frisk', '⚠ 뜸해진 단골']], n: [['near', '🎁 한 번 더 사면 단골'], ['once', '🛍 1번 산 손님'], ['season', '🌸 계절 손님'], ['sleep', '💤 6개월 넘게 안 옴']], b: [['second', '🔁 벌써 두 번째'], ['thx', '🙏 첫 주문만']] };
+const crmGsubName = k => { for (const g in CRM_GSUB) { const x = CRM_GSUB[g].find(s => s[0] === k); if (x) return x[1]; } return ''; };
+let crmGd = null, crmG = '', crmGsub = '', crmRng = 12, crmCust = null, crmCalO = false, crmTaskMore = {}, crmGc = null;
+const crmIsAdm = () => document.body.classList.contains('is-admin') || !document.body.classList.contains('fbmode');
+function crmGrade(D, K) {   // 손님마다 c.gr(등급) · c.gs(세부) · c.n12 · c.a12 를 붙여요 (1년 넘게 안 온 손님은 c.gr = '')
+  const key = D.du + '|' + JSON.stringify(K); if (crmGc && crmGc.key === key && crmGc.D === D) return crmGc;
+  const T = dOf(D.today), y1 = isoDate(new Date(T.getTime() - 365 * 864e5)), sea = d => { const m = Number(d.slice(5, 7)); return m >= 3 && m <= 5 ? 0 : m >= 6 && m <= 8 ? 1 : m >= 9 && m <= 11 ? 2 : 3; };
+  const ok = (op, a, b) => op === 'and' ? a && b : a || b, cnt = { v: {}, f: {}, n: {}, b: {} }, num = { v: 0, f: 0, n: 0, b: 0 }, amt = { v: 0, f: 0, n: 0, b: 0 }; let tot = 0, sleep = 0;
+  D.list.forEach(c => {
+    const days12 = new Set(), days = [...new Set(c.orders.map(o => o.d))]; let a12 = 0;
+    c.orders.forEach(o => { if (o.d > y1) { days12.add(o.d); a12 += o.a || 0; } });
+    c.n12 = days12.size; c.a12 = a12; tot += a12;
+    const firstAgo = Math.round((T - dOf(c.first)) / 864e5), per = (c.amt / Math.max(1, c.n)) / 10000, a = a12 / 10000;
+    if (c.ago > K.sleepD) { c.gr = ''; c.gs = ''; sleep++; return; }
+    const g = firstAgo <= K.newD ? 'b' : ok(K.vipOp, c.n12 >= K.vipN, a >= K.vipA) ? 'v' : ok(K.regOp, c.n12 >= K.regN, a >= K.regA) ? 'f' : 'n';
+    const late = c.cyc && c.ago > c.cyc * K.lateX && c.ago > c.cyc + 14;
+    let s;
+    if (g === 'v') s = late ? 'vrisk' : (per >= K.bizA || (c.cyc && c.cyc <= K.bizCyc)) ? 'biz' : 'steady';
+    else if (g === 'f') s = late ? 'frisk' : (c.n12 >= K.upN || a >= K.upA) ? 'up' : 'cyc';
+    else if (g === 'n') s = c.ago > 180 ? 'sleep' : (days.length >= 2 && new Set(days.map(sea)).size === 1 && Math.round((dOf(c.last) - dOf(c.first)) / 864e5) >= 300) ? 'season' : (c.n12 >= 2 || days.length >= 2) ? 'near' : 'once';
+    else s = days.length >= 2 ? 'second' : 'thx';
+    c.gr = g; c.gs = s; cnt[g][s] = (cnt[g][s] || 0) + 1; num[g]++; amt[g] += a12;
+  });
+  crmGc = { key, D, cnt, num, amt, tot, sleep }; return crmGc;
+}
+const crmWon = n => { n = Math.round(n / 10000); return n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString('ko-KR') + '억' : n.toLocaleString('ko-KR') + '만'; };
+function crmRange(T) {   // 지금 고른 기간 [시작, 끝]
+  if (crmCust) return crmCust; const t = dOf(T), f = new Date(t.getFullYear(), t.getMonth() - crmRng, t.getDate() + 1); return [isoDate(f), T];
+}
+function crmKpi(D) {
+  const T = D.today, [a, b] = crmRange(T), len = Math.round((dOf(b) - dOf(a)) / 864e5) + 1, pa = isoDate(new Date(dOf(a).getTime() - len * 864e5)), pb = isoDate(new Date(dOf(a).getTime() - 864e5));
+  const calc = (x, y) => { let n = 0, won = 0, re = 0; const cy = []; D.list.forEach(c => { let hit = 0, w = 0; c.orders.forEach(o => { if (o.d >= x && o.d <= y) { hit++; w += o.a || 0; } }); if (!hit) return; n++; won += w; if (c.orders.some(o => o.d < x) || new Set(c.orders.filter(o => o.d >= x && o.d <= y).map(o => o.d)).size >= 2) re++; if (c.cyc) cy.push(c.cyc); });
+    cy.sort((p, q) => p - q); return { n, won, re: n ? Math.round(re / n * 100) : 0, cyc: cy.length ? cy[Math.floor(cy.length / 2)] : 0 }; };
+  const A = calc(a, b), B = calc(pa, pb), has = D.list.some(c => c.first <= pb);
+  const ch = (x, y, u, low) => { if (!has || !y) return ''; const d = x - y; if (!d) return '<em>같아요<span class="cg-vs"> (지난 기간과)</span></em>'; const up = low ? d < 0 : d > 0; return `<em class="${up ? 'up' : 'dn'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d).toLocaleString('ko-KR')}${u}<span class="cg-vs"> 지난 기간보다</span></em>`; };
+  return `<div class="cgk"><span>손님</span><b>${A.n.toLocaleString('ko-KR')}<small>명</small></b>${ch(A.n, B.n, '명')}</div>
+    <div class="cgk"><span>매출</span><b>${crmWon(A.won)}<small>원</small></b>${has && B.won ? `<em class="${A.won >= B.won ? 'up' : 'dn'}">${A.won >= B.won ? '▲' : '▼'} ${Math.abs(Math.round((A.won - B.won) / Math.max(1, B.won) * 100))}%<span class="cg-vs"> 지난 기간보다</span></em>` : ''}</div>
+    <div class="cgk"><span>다시 산 손님</span><b>${A.re}<small>%</small></b>${ch(A.re, B.re, '%p')}</div>
+    <div class="cgk"><span>평균 주문 주기</span><b>${A.cyc}<small>일</small></b>${ch(A.cyc, B.cyc, '일', 1)}</div>`;
+}
+function crmBoard() {
+  const el = $('crm-board'); if (!el) return; const D = crmData();
+  if (!D.list.length) { el.innerHTML = ''; return; }
+  if (!el._built) { el._built = 1;
+    el.innerHTML = `<div class="cg-head"><b class="cg-t">등급 보드</b><span class="sp"></span><div class="cg-seg" id="cg-seg"></div>
+      <button type="button" class="cg-ib iczno" id="cg-calb" title="기간 직접 고르기" aria-label="기간 직접 고르기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+      <button type="button" class="cg-ib iczno adm-only" id="cg-editb" title="등급 기준 고치기" aria-label="등급 기준 고치기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg></button>
+      <div class="cg-pop hidden" id="cg-cal"></div></div>
+      <div class="cg-edit hidden" id="cg-edit"></div>
+      <div class="cg-kpis" id="cg-kpi"></div>
+      <div class="cg-cards" id="cg-cards"></div>
+      <div class="cg-msubs" id="cg-msubs"></div>
+      <div class="cg-tasks" id="cg-tasks"></div>`; }
+  crmBoardHead(); crmBoardCards(); if (crmCalO) crmCalDraw();
+}
+function crmBoardHead() {
+  const D = crmData(), [a, b] = crmRange(D.today), seg = $('cg-seg'); if (!seg) return;
+  seg.innerHTML = [[3, '3개월'], [6, '6개월'], [12, '1년']].map(([v, l]) => `<button type="button" class="${!crmCust && crmRng === v ? 'on' : ''} iczno" data-cgrng="${v}">${l}</button>`).join('') + (crmCust ? `<button type="button" class="on iczno" data-cgcal="1">${crmDay(a)} ~ ${crmDay(b)}</button>` : '');
+  $('cg-calb').classList.toggle('on', crmCalO || !!crmCust); $('cg-editb').classList.toggle('on', !!crmGd);
+  $('cg-kpi').innerHTML = crmKpi(D);
+}
+function crmBoardCards() {
+  const D = crmData(), K = crmGd || crmGcfg(), R = crmGrade(D, K), mob = window.innerWidth <= 760;
+  const nw = t => `<span class="nw">${t}</span>`, desc = { v: `${nw('1년 ' + K.vipN + '번↑')} ${K.vipOp === 'and' ? '그리고' : '또는'} ${nw(K.vipA + '만원↑')}`, f: `${nw('1년 ' + K.regN + '번↑')} ${K.regOp === 'and' ? '그리고' : '또는'} ${nw(K.regA + '만원↑')}`, n: `나머지 ${nw('(1년 안에 산 손님)')}`, b: `첫 주문 ${nw(K.newD + '일 안')}` };
+  $('cg-cards').innerHTML = ['v', 'f', 'n', 'b'].map(g => { const pct = R.tot ? Math.round(R.amt[g] / R.tot * 100) : 0, avg = R.num[g] ? Math.round(R.amt[g] / R.num[g] / 1000) / 10 : 0;
+    return `<div class="cg-card g-${g}${crmG === g ? ' on' : ''}"><button type="button" class="cg-ch iczno" data-cgg="${g}" aria-pressed="${crmG === g}"><span class="cg-nm"><i aria-hidden="true">${CRM_GR[g][0]}</i><span><b>${CRM_GR[g][1]}</b><small>${desc[g]}</small></span></span><b class="cg-n">${R.num[g].toLocaleString('ko-KR')}<small>명</small></b></button>
+      <div class="cg-bar"><i style="width:${pct}%"></i></div><small class="cg-pct">매출 <b>${pct}%</b><span class="cg-avg"> · 1명 평균 <span class="nw">${avg}만원</span></span></small>
+      <div class="cg-subs">${CRM_GSUB[g].map(([k, l]) => `<button type="button" class="${crmGsub === k ? 'on' : ''} iczno" data-cgs="${g}:${k}"><span>${esc(l)}</span><b>${(R.cnt[g][k] || 0).toLocaleString('ko-KR')}명</b></button>`).join('')}</div></div>`; }).join('');
+  $('cg-msubs').innerHTML = mob && crmG ? CRM_GSUB[crmG].map(([k, l]) => `<button type="button" class="${crmGsub === k ? 'on' : ''} iczno" data-cgs="${crmG}:${k}">${esc(l)} <b>${(R.cnt[crmG][k] || 0).toLocaleString('ko-KR')}</b></button>`).join('') : '';
+  $('cg-msubs').classList.toggle('hidden', !(mob && crmG));
+  crmTasks(D);
+  if (crmGd) { const s = $('cg-sleep'); if (s) s.textContent = R.sleep.toLocaleString('ko-KR'); }
+}
+function crmTasks(D) {   // 오늘 할 일: 급해요(뜸해진 VIP · 뜸해진 단골 · 업체형 주문할 날) / 이번 주 안에(VIP 문턱 · 벌써 두 번째 · 첫 주문 2주 안) — 연락 완료로 기록하면 2주 동안 빠져요
+  const el = $('cg-tasks'); if (!el) return; const T = D.today, T1 = isoDate(new Date(dOf(T).getTime() + 864e5)), K = crmGd || crmGcfg();
+  const fresh = c => !(c.called && (dOf(T) - dOf(c.called)) / 864e5 < 14);
+  const urg = D.list.filter(c => fresh(c) && (c.gs === 'vrisk' || c.gs === 'frisk' || (c.gs === 'biz' && c.next && c.next <= T1))).sort((a, b) => (a.gr === 'v' ? 0 : 1) - (b.gr === 'v' ? 0 : 1) || b.a12 - a.a12);
+  const wk = D.list.filter(c => fresh(c) && (c.gs === 'up' || c.gs === 'second' || (c.gs === 'thx' && c.ago <= 14))).sort((a, b) => ({ up: 0, second: 1, thx: 2 })[a.gs] - ({ up: 0, second: 1, thx: 2 })[b.gs] || b.a12 - a.a12);
+  const why = c => c.gs === 'vrisk' ? `⚠ VIP인데 평소 ${c.cyc}일 → ${c.ago}일째 안 와요` : c.gs === 'frisk' ? `⚠ 단골인데 평소 ${c.cyc}일 → ${c.ago}일째 안 와요` : c.gs === 'biz' ? `📦 ${c.next < T ? '주문할 날이 ' + Math.round((dOf(T) - dOf(c.next)) / 864e5) + '일 지났어요' : c.next === T ? '오늘 주문할 날이에요' : '내일 주문할 날이에요'}`
+    : c.gs === 'up' ? `📈 VIP까지 ${Math.max(1, K.vipN - c.n12)}번 남았어요` : c.gs === 'second' ? `🔁 첫 주문 뒤 ${Math.round((dOf(c.last) - dOf(c.first)) / 864e5)}일 만에 또 샀어요` : `🙏 첫 주문 ${crmAgoTxt(c.ago)}`;
+  const cls = c => c.gs === 'vrisk' ? 'r' : c.gs === 'frisk' ? 'y' : c.gs === 'biz' ? 'v' : c.gs === 'up' ? 'g' : 'b';
+  const row = c => `<div class="cg-task" data-crmc="${c.id}" role="button" tabindex="0"><button type="button" class="cg-ok iczno" data-crmcalled="${c.id}" title="연락했어요 (2주 동안 빠져요)" aria-label="${esc(c.label)} 연락했어요"></button><span class="cg-tw"><span class="cg-tn"><b>${esc(c.label)}</b><span class="cg-chip g-${c.gr}">${CRM_GR[c.gr][0]} ${CRM_GR[c.gr][1]}</span></span><small class="cg-why ${cls(c)}">${esc(why(c))}</small></span><span class="cg-ti" aria-hidden="true">›</span></div>`;
+  const grp = (k, h, L) => { if (!L.length) return ''; const more = crmTaskMore[k], show = more ? L.slice(0, 100) : L.slice(0, 5);
+    return `<div class="cg-grp"><small class="cg-gh ${k}">${h} · ${L.length.toLocaleString('ko-KR')}</small>${show.map(row).join('')}${L.length > 5 ? `<button type="button" class="btn sm cg-more iczno" data-cgmore="${k}">${more ? '접기' : (L.length - 5).toLocaleString('ko-KR') + '명 더 보기'}</button>` : ''}</div>`; };
+  el.innerHTML = `<div class="cg-th"><b>✅ 오늘 할 일</b><span class="cg-cnt">${(urg.length + wk.length).toLocaleString('ko-KR')}</span><small class="msg">동그라미 = 연락했어요 (2주 동안 빠져요) · 줄을 누르면 자세히</small></div>` + (grp('urg', '🔥 급해요', urg) + grp('wk', '🗓 이번 주 안에', wk) || '<p class="cg-done">🎉 오늘 챙길 손님을 다 챙겼어요</p>');
+}
+function crmCalDraw() {
+  const p = $('cg-cal'); if (!p) return; p.classList.toggle('hidden', !crmCalO); if (!crmCalO) return; const T = crmData().today, [a, b] = crmCust || crmRange(T), y = T.slice(0, 4), m = Number(T.slice(5, 7));
+  const ym = (yy, mm) => yy + '-' + String(mm).padStart(2, '0'), last = (yy, mm) => isoDate(new Date(yy, mm, 0));
+  const pm = m === 1 ? [Number(y) - 1, 12] : [Number(y), m - 1];
+  const Q = [['이번 달', ym(y, m) + '-01', T], ['지난달', ym(pm[0], pm[1]) + '-01', last(pm[0], pm[1])], ['올해', y + '-01-01', T], ['작년 같은 때', ym(Number(y) - 1, m) + '-01', last(Number(y) - 1, m)]];
+  p.innerHTML = `<b>📅 기간 직접 고르기</b><div class="cg-dates"><input type="date" id="cg-d1" value="${a}" max="${T}" aria-label="시작 날짜"><span>~</span><input type="date" id="cg-d2" value="${b}" max="${T}" aria-label="끝 날짜"></div>
+    <div class="cg-quick">${Q.map(([l, x, z]) => `<button type="button" class="iczno" data-cgq="${x}|${z}">${l}</button>`).join('')}</div><small class="msg" id="cg-calmsg"></small>
+    <div class="cg-acts"><button type="button" class="cg-ib iczno" data-cgcalx="1" aria-label="닫기" title="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="cg-ib pri iczno" data-cgcalok="1" aria-label="이 기간으로 보기" title="이 기간으로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>`;
+}
+function crmEditDraw() {
+  const p = $('cg-edit'); if (!p) return; p.classList.toggle('hidden', !crmGd); if (!crmGd) return; const K = crmGd;
+  const n = (l, k, u, tip) => `<div class="cg-cr" title="${esc(tip)}"><span class="cg-cl">${esc(l)}</span><input type="number" min="0" step="1" data-cgk="${k}" value="${K[k]}" aria-label="${esc(tip)}"><span class="cg-cu">${esc(u)}</span></div>`;
+  const op = k => `<div class="cg-cr" title="두 조건 중 하나만 맞아도(또는) / 둘 다 맞아야(그리고)"><span class="cg-cl">조건</span><span class="cg-op"><button type="button" class="${K[k] === 'or' ? 'on' : ''} iczno" data-cgop="${k}:or">또는</button><button type="button" class="${K[k] === 'and' ? 'on' : ''} iczno" data-cgop="${k}:and">그리고</button></span></div>`;
+  const card = (g, h, rows) => `<div class="cg-ec g-${g}"><b>${h}</b>${rows.join('')}${'<div class="cg-cr cg-blank"></div>'.repeat(Math.max(0, 5 - rows.length))}</div>`;
+  p.innerHTML = `<div class="cg-eh"><b>✏️ 등급 기준 고치기</b><small class="msg">숫자를 바꾸면 등급 카드가 바로 다시 계산돼요 · 줄에 마우스를 올리면 설명 · ✔를 눌러야 모든 직원 화면에 저장돼요</small><span class="sp"></span><button type="button" class="btn sm iczno" data-cgreset="1">처음 기준으로</button><button type="button" class="cg-ib iczno" data-cgeditx="1" aria-label="저장하지 않고 닫기" title="저장하지 않고 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="cg-ib pri iczno" data-cgsave="1" aria-label="저장" title="저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+    <div class="cg-eg">${card('v', '💎 VIP', [n('1년 주문', 'vipN', '번↑', 'VIP: 1년 주문 몇 번 이상'), op('vipOp'), n('1년 금액', 'vipA', '만원↑', 'VIP: 1년 금액 몇 만원 이상'), n('🏪 업체형 1번', 'bizA', '만원↑', '업체형: 한 번 주문 평균 몇 만원 이상'), n('🏪 업체형 주기', 'bizCyc', '일↓', '업체형: 며칠마다 이하로 주문')])}
+    ${card('f', '🌿 단골', [n('1년 주문', 'regN', '번↑', '단골: 1년 주문 몇 번 이상'), op('regOp'), n('1년 금액', 'regA', '만원↑', '단골: 1년 금액 몇 만원 이상'), n('📈 문턱 주문', 'upN', '번↑', 'VIP 문턱: 1년 주문 몇 번 이상'), n('📈 문턱 금액', 'upA', '만원↑', 'VIP 문턱: 1년 금액 몇 만원 이상')])}
+    ${card('n', '🌱 일반 · 공통', [n('⚠ 뜸해짐', 'lateX', '배↑', '평소 주문 주기의 몇 배 넘게 안 오면 뜸해짐'), n('💤 쉬는 손님', 'sleepD', '일↑', '마지막 주문이 며칠 넘으면 쉬는 손님 (등급에서 빠져요)')])}
+    ${card('b', '🐣 새 손님', [n('첫 주문', 'newD', '일↓', '첫 주문이 며칠 안이면 새 손님')])}</div>
+    <small class="msg">💤 쉬는 손님 (등급에서 빠짐): <b id="cg-sleep"></b>명</small>`;
+}
+document.addEventListener('click', async e => {
+  const t = e.target; if (!t.closest || !t.closest('#crm-board, #crm-sum')) return; let b;
+  if ((b = t.closest('[data-cgrng]'))) { crmRng = Number(b.dataset.cgrng); crmCust = null; crmCalO = false; crmCalDraw(); crmBoardHead(); return; }
+  if (t.closest('#cg-calb') || t.closest('[data-cgcal]')) { crmCalO = !crmCalO; crmCalDraw(); crmBoardHead(); return; }
+  if (t.closest('[data-cgcalx]')) { crmCalO = false; crmCalDraw(); crmBoardHead(); return; }
+  if ((b = t.closest('[data-cgq]'))) { const [x, z] = b.dataset.cgq.split('|'); $('cg-d1').value = x; $('cg-d2').value = z; $('cg-calmsg').textContent = crmDay(x) + ' ~ ' + crmDay(z); return; }
+  if (t.closest('[data-cgcalok]')) { const x = $('cg-d1').value, z = $('cg-d2').value, m = $('cg-calmsg');
+    if (!x || !z) { m.className = 'msg err'; m.textContent = '두 날짜를 모두 골라 주세요'; return; } if (x > z) { m.className = 'msg err'; m.textContent = '시작 날짜가 끝 날짜보다 늦어요'; return; }
+    crmCust = [x, z]; crmCalO = false; crmCalDraw(); crmBoardHead(); return; }
+  if (t.closest('#cg-editb')) { crmGd = crmGd ? null : crmGcfg(); crmEditDraw(); crmBoardHead(); crmBoardCards(); return; }
+  if (t.closest('[data-cgeditx]')) { crmGd = null; crmEditDraw(); crmBoardHead(); crmBoardCards(); return; }
+  if (t.closest('[data-cgreset]')) { crmGd = Object.assign({}, CRM_GCFG0); crmEditDraw(); crmBoardCards(); return; }
+  if ((b = t.closest('[data-cgop]'))) { const [k, v] = b.dataset.cgop.split(':'); crmGd[k] = v; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); crmBoardCards(); return; }
+  if (t.closest('[data-cgsave]')) { const K = crmGd; try { await crmDocSave(d => { d.gcfg = K; }); shareToast('등급 기준을 저장했어요 · 모든 직원 화면에 같이 바뀌어요'); crmGd = null; crmEditDraw(); crmRender(); } catch (er) { shareToast('저장하지 못했어요: ' + (er.message || er.code)); } return; }
+  if ((b = t.closest('[data-cgg]'))) { const g = b.dataset.cgg; crmG = crmG === g && !crmGsub ? '' : g; crmGsub = ''; crmP = 'all'; crmShow = 120; crmView = 'list'; crmRender(); return; }
+  if ((b = t.closest('[data-cgs]'))) { const [g, k] = b.dataset.cgs.split(':'); crmG = g; crmGsub = crmGsub === k ? '' : k; crmP = 'all'; crmShow = 120; crmView = 'list'; crmRender(); const l = $('crm-list'); if (l && window.innerWidth <= 760) setTimeout(() => l.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); return; }
+  if (t.closest('[data-cgx]')) { crmG = ''; crmGsub = ''; crmRender(); return; }
+  if ((b = t.closest('[data-cgmore]'))) { crmTaskMore[b.dataset.cgmore] = !crmTaskMore[b.dataset.cgmore]; crmTasks(crmData()); return; }
+}, true);
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.cgk; if (!k || !crmGd) return; const v = Number(e.target.value); if (e.target.value === '' || isNaN(v) || v < 0) return; crmGd[k] = v; clearTimeout(e.target._t); e.target._t = setTimeout(crmBoardCards, 120); });   /* 칸은 다시 그리지 않아요 (치는 중에 안 끊기게) — 등급 카드만 다시 계산 */
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.cg-task[data-crmc]') && e.target === document.activeElement) { e.preventDefault(); crmOpenD(e.target.dataset.crmc); } });
+{ let w0 = window.innerWidth <= 760; window.addEventListener('resize', () => { const w = window.innerWidth <= 760; if (w !== w0) { w0 = w; if ($('cg-cards') && !$('v-crm').classList.contains('hidden')) crmBoardCards(); } }); }
 function crmOpen() { crmInit().then(() => { crmRender(); if (crmMem.size) crmLoad(); }); }
-function crmMatch(c, q) { return !q || ((c.nm || '') + ' ' + (c.rn || '') + ' ' + c.r + ' ' + [...c.items.keys()].join(' ') + ' ' + c.tags.join(' ') + ' ' + c.note + ' ' + [...c.l4].join(' ')).toLowerCase().replace(/\s+/g, '').includes(q); }
+function crmMatch(c, q) { if (!q) return true; const t = ((c.nm || '') + ' ' + (c.rn || '') + ' ' + c.r + ' ' + [...c.items.keys()].join(' ') + ' ' + c.tags.join(' ') + ' ' + c.note + ' ' + [...c.l4].join(' ')).toLowerCase().replace(/\s+/g, ''); return t.includes(q) || h5Match(t, q) >= 0 || [c.nm, c.rn, ...c.items.keys()].some(x => x && h5Match(x, q) >= 0); }   /* 검색 규칙: 일부 · 띄어쓰기 무시 · 치는 중간 · 초성 · 다른 표기 */
 const CRM_TABS = ['all', 'week', 'call'];
 const CRM_F = [['', '모든 고객', () => true], ['vip', '단골', c => c.n >= 5 && c.ago <= 60], ['new', '새 고객', c => c.n === 1 && c.ago <= 30], ['sleep', '잠든 고객', c => c.ago > 60], ['biz', '거래처', c => c.tags.includes('거래처')]];
 let crmF = '', crmMoreM = false, crmSK = null, crmSD = -1;
@@ -8425,7 +8621,7 @@ function crmWhy(c, q) {
   if ([...c.l4].some(x => n(x).includes(q))) return '전화번호 끝자리 일치';
   return '';
 }
-function crmFiltered(D, q) { const P = CRM_P.find(p => p[0] === crmP) || CRM_P[0], F = CRM_F.find(f => f[0] === crmF) || CRM_F[0]; return D.list.filter(c => P[2](c, D) && F[2](c, D) && crmMatch(c, q)); }
+function crmFiltered(D, q) { const P = CRM_P.find(p => p[0] === crmP) || CRM_P[0], F = CRM_F.find(f => f[0] === crmF) || CRM_F[0]; return D.list.filter(c => P[2](c, D) && F[2](c, D) && (!crmG || c.gr === crmG) && (!crmGsub || c.gs === crmGsub) && crmMatch(c, q)); }
 // 정렬: 열 제목을 누르면 바뀌고, 안 누르면 탭마다 기본 기준
 function crmSortKey() { return crmSK || (crmP === 'call' ? 'late' : crmP === 'week' ? 'next' : crmF === 'vip' ? 'n' : 'last'); }
 function crmSortDir() { return crmSK ? crmSD : (crmSortKey() === 'next' ? 1 : -1); }
@@ -8434,6 +8630,7 @@ function crmSort(L) { const k = crmSortKey(), d = crmSortDir(), v = c => k === '
 function crmRender() {
   if (!$('v-crm')) return; crmSyncLine();
   const D = crmData(), q = crmQ.trim().toLowerCase().replace(/\s+/g, '');
+  crmGrade(D, crmGd || crmGcfg()); crmBoard();
   if (!D.list.length) { $('crm-pills').innerHTML = ''; $('crm-sum').innerHTML = ''; $('crm-list').innerHTML = '<p class="crm-none">아직 고객 데이터가 없어요. 위의 <b>카페24에서 3년치 받기</b>를 눌러 주세요.</p>'; return; }
   if (!CRM_TABS.includes(crmP)) crmP = 'all';
   const isMap = crmView === 'map', cnt = k => { const f = CRM_P.find(p => p[0] === k)[2]; return D.list.filter(c => f(c, D)).length; }, due = crmFuDue(D), over = due.filter(c => c.fu.d < D.today).length;
@@ -8452,13 +8649,14 @@ function crmRender() {
   if (crmP === 'call') sum = (FU.length ? `연락 약속 <b>${FU.length}명</b> · ` : '') + `자동으로 추린 고객 ${L.length.toLocaleString('ko-KR')}명 · 평소 주문 간격보다 <b>${crmSK ? '고른 기준' : '오래 늦어진'}</b> 순이라 맨 위가 가장 많이 늦었어요 · <b>연락 완료로 기록</b>하면 2주 동안 빠져요`;
   else if (crmP === 'week') { const dm = new Map(); L.forEach(c => dm.set(c.main, (dm.get(c.main) || 0) + c.mainQ)); sum += ' · 주문 간격으로 추정한 예상이에요 · 예상일 빠른 순' + (L.length ? ` <button type="button" class="btn sm" id="crm-dmbtn">${crmDm ? '예상 수요 숨기기' : '예상 수요 보기'}</button>` + (crmDm ? '<span class="crm-dm">' + [...dm.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => `<b>${esc(k)} ${v}개</b>`).join(' · ') + '</span>' : '') : ''); }
   if (crmQ.trim()) sum += ` · 검색 ‘${esc(crmQ.trim())}’`;
+  if (crmG) sum = `<button type="button" class="cg-fchip g-${crmG} iczno" data-cgx="1" title="등급 필터 풀기">${CRM_GR[crmG][0]} ${CRM_GR[crmG][1]}${crmGsub ? ' · ' + esc(crmGsubName(crmGsub)) : ''} <i aria-hidden="true">✕</i></button> ` + sum;
   $('crm-sum').innerHTML = sum;
   const dateCell = d => { const ago = Math.round((dOf(T) - dOf(d)) / 864e5); return ago <= 1 ? `<b class="lt">${ago === 0 ? '오늘' : '어제'}</b>` : `<b class="lt">${crmDay(d)}</b><small>${ago}일 전</small>`; };
   const nextCell = d => { const dd = Math.round((dOf(d) - dOf(T)) / 864e5); return `<b class="${dd < 0 ? 'crm-red' : ''}">${dd === 0 ? '오늘' : dd === 1 ? '내일' : dd === -1 ? '어제' : crmDay(d)}</b><small>${dd < -1 ? -dd + '일 지남' : Wk[dOf(d).getDay()] + '요일'}</small>`; };
   const H = [[crmP === 'call' ? '고객 · 판단 근거' : '고객 · 지역', ''], [crmP === 'week' ? '예상 품목' : '누적 구매 품목', ''], [crmP === 'week' ? '예상 주문일' : '최근 주문일', crmP === 'week' ? 'next' : 'last'], ['주문 간격', 'cyc'], crmP === 'call' ? ['늦어진 날', 'late'] : ['누적 주문', 'n']];
   const sk = crmSortKey(), sd = crmSortDir();
   const row = (c, fu) => {
-    const why = crmWhy(c, q), chips = (c.tags.includes('거래처') ? '<span class="crm-chip">거래처</span>' : '') + (c.claims.length ? '<span class="crm-chip cl">반품 이력</span>' : '');
+    const why = crmWhy(c, q), chips = (c.gr ? `<span class="cg-chip g-${c.gr}" title="${esc(crmGsubName(c.gs))}">${CRM_GR[c.gr][0]} ${CRM_GR[c.gr][1]}</span>` : '') + (c.tags.includes('거래처') ? '<span class="crm-chip">거래처</span>' : '') + (c.claims.length ? '<span class="crm-chip cl">반품 이력</span>' : '');
     const sub = fu ? `<small class="crm-fu ${c.fu.d < T ? 'over' : ''}">📌 ${c.fu.d < T ? crmDay(c.fu.d) + ' 약속 · ' + Math.round((dOf(T) - dOf(c.fu.d)) / 864e5) + '일 지남' : '오늘 연락 약속'}${c.fu.t ? ' · ' + esc(c.fu.t) : ''}</small>`
       : crmP === 'call' ? `<small class="crm-why2">평소 ${c.cyc}일 간격 · 마지막 주문 ${c.ago}일 전${c.note ? ' · 📝 ' + esc(c.note.split('\n')[0]) : ''}</small>` : `<small>${esc(c.r || '지역 모름')}</small>`;
     const items = crmP === 'week' ? `${esc(c.main)} <small>${c.mainQ}개쯤</small>` : esc(c.itemsTxt || '–');
