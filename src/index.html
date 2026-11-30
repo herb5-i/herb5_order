@@ -2095,7 +2095,7 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 /* ---------- 시장 › 경매 가격 ---------- */
 #v-market[data-cur="market"] > [data-sub]:not([data-sub="market"]),#v-market[data-cur="auc"] > [data-sub]:not([data-sub="auc"]){display:none}
 .auc .hh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.auc .hh .sp{flex:1}.auc-mk{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:100%}
-.auc-finds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin:12px 0 8px}.auc-qw{position:relative;min-width:0}.auc-q{display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--acc);border-radius:14px;padding:0 12px;background:var(--card)}.auc-q svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.auc-finds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;margin:12px 0 8px}.auc-qw{position:relative;min-width:0}.auc-q{display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--acc);border-radius:14px;padding:0 12px;background:var(--card)}.auc-q svg{width:20px;height:20px;flex:none;color:var(--mute)}
 .auc-q input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;min-height:44px}.auc-fw .auc-q{border-color:var(--line)}.auc-fw .auc-q:focus-within{border-color:var(--acc)}
 .auc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.auc-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--acc);background:var(--acc2);color:var(--acc);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.auc-chip i{font-style:normal;font-size:11px;opacity:.8}.auc-chip.all{border-color:var(--line);background:var(--card);color:var(--ink)}.auc-chip.none{border-color:var(--line);background:none;color:var(--mute);cursor:default}
 .auc-fsug .ck{align-items:center;flex-wrap:nowrap}.auc-fsug .ck span{flex:1;min-width:0}.auc-fsug .ck small{flex:none}.auc-fsug .bx{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-style:normal}.auc-fsug .ck.sel .bx{background:var(--acc);border-color:var(--acc)}.auc-fsug .ck.sel .bx::after{content:'✓';color:#fff;font-size:12px;font-weight:800;line-height:1}
@@ -2118,7 +2118,10 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .auc-r .n{text-align:right;font-variant-numeric:tabular-nums}.auc-r .o{min-width:0}.auc-r .w{font-size:12px;color:var(--mute)}.auc-r .w.odd{color:#c96f00}.auc-r.auc-th{background:var(--soft,var(--bg));font-size:12px;font-weight:700;color:var(--mute)}.auc-r.auc-th .n{text-align:right}
 .auc-cp{padding:9px 14px;border-top:1px solid var(--line);background:var(--acc2);color:var(--acc);font-weight:800;font-size:14px}
 @media(max-width:900px){.auc-split{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.auc-finds{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.auc-finds{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.auc-finds .auc-iw{grid-column:1/-1}}
+@media(max-width:560px){.auc-finds{grid-template-columns:minmax(0,1fr)}.auc-finds .auc-fsug{position:static;margin-top:6px;max-height:280px}}
+@media(min-width:561px) and (max-width:1000px){.auc-finds .auc-fsug{z-index:31}}
+.auc-fsug .ck.dim span{color:var(--mute)}.auc-chip.c{border-color:#2f6fd0;background:rgba(47,111,208,.1);color:#2f6fd0}html.dark .auc-chip.c{border-color:#7fb0f0;color:#7fb0f0;background:rgba(127,176,240,.12)}
 @media(max-width:380px){.auc-fsug .ck small{display:none}}
 @media(max-width:560px){.auc-r{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.5fr)}.auc-r .w{display:none}.auc-big{font-size:28px}}
 /* ---------- 거래명세서 ---------- */
@@ -10560,7 +10563,7 @@ let aucIt = (() => { try { return JSON.parse(localStorage.getItem(AUC_LS + 'it')
 let aucMk = (() => { try { return localStorage.getItem(AUC_LS + 'mk') || '110001'; } catch (e) { return '110001'; } })();
 let aucDay = '', aucMon = '', aucMks = null, aucMem = new Map(), aucBusy = 0, aucErr = '', aucData = null;
 let aucQ = '', aucSug = null, aucSel = 0, aucSugT = 0, aucSugN = 0, aucGoods = null, aucGoodsBusy = null;
-let aucFq = '', aucFopen = false, aucF = new Set(), aucFsel = 0;   // 산지 · 경매 회사 고르기: 'c:회사' · 'p:시도' · 'o:산지'
+let aucFq = '', aucFopen = '', aucF = new Set(), aucFsel = 0, aucCorps = {};   // 고르기: 'c:경매 회사' · 'p:시도' · 'o:산지' / aucFopen = 'o'(산지 칸) · 'c'(경매 회사 칸)
 const aucToday = () => isoDate(new Date());
 const aucLast = () => { const d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); for (let k = 0; k < 7 && d.getDay() === 0; k++) d.setDate(d.getDate() - 1); return isoDate(d); };
 const aucKey = (d, it) => [aucMk, it.l + it.m + it.s, d].join(':');
@@ -10601,6 +10604,10 @@ function aucFind() { clearTimeout(aucSugT); const q = aucQ.trim(), n = ++aucSugN
   aucSug = null; aucSugRender();
   aucSugT = setTimeout(() => { aucGoodsLoad().then(G => { if (n !== aucSugN) return; if (G) { aucFind(); return; }
     let qs = q.replace(/\s+/g, '').replace(/[ㄱ-ㅎㅏ-ㅣ]+$/, '') || q; { const c = qs.charCodeAt(qs.length - 1) - 0xAC00; if (c >= 0 && c < 11172 && c % 28) qs = qs.slice(0, -1) + String.fromCharCode(0xAC00 + c - c % 28); }   /* 치는 중 받침은 떼고 물어봐요 (탕 → 타) */ c24Call('/auc/goods?q=' + encodeURIComponent(qs)).then(r => { if (n !== aucSugN) return; aucSug = aucRank(r.list || [], q).length ? aucRank(r.list || [], q) : (r.list || []).slice(0, 12); aucSel = 0; aucSugRender(); }).catch(e => { if (n !== aucSugN) return; aucSug = []; aucSugRender(aucErrTxt(e)); }); }); }, aucGoods ? 0 : 200); }
+// ---- 그 도매시장의 경매 회사 전부 (공공데이터 법인코드 · 기기에 7일 기억) ----
+function aucCorpsLoad() { const mk = aucMk; if (aucCorps[mk]) return;
+  try { const v = JSON.parse(localStorage.getItem(AUC_LS + 'corps:' + mk) || 'null'); if (v && Date.now() - v.at < 7 * 864e5 && Array.isArray(v.list)) { aucCorps[mk] = v.list; return; } } catch (e) {}
+  aucCorps[mk] = []; c24Call('/auc/corps?mrkt=' + encodeURIComponent(mk)).then(r => { const L = [...new Set((r.list || []).map(c => aucCorpNm(c.nm)).filter(Boolean))]; aucCorps[mk] = L; try { localStorage.setItem(AUC_LS + 'corps:' + mk, JSON.stringify({ at: Date.now(), list: L })); } catch (e) {} if (aucFopen === 'c') aucFltRender(); }).catch(() => { delete aucCorps[mk]; }); }
 // ---- 경매 기록 ----
 async function aucGetDay(d, it) { it = it || aucIt; const k = aucKey(d, it); if (aucMem.has(k)) return aucMem.get(k);
   try { const v = localStorage.getItem(AUC_LS + 'd:' + k); if (v) { const x = JSON.parse(v); aucMem.set(k, x); return x; } } catch (e) {}
@@ -10627,13 +10634,14 @@ function aucShow() { const box = $('hauc'); if (!box) return; if (!aucDay) { auc
   if (!box._built) { box._built = 1;
     box.innerHTML = `<div class="hh"><h2>경매 가격</h2><span class="sp"></span><select id="auc-mk" class="auc-mk" aria-label="도매시장">${aucMkOpts()}</select></div>
       <div class="auc-finds">
-        <div class="auc-qw auc-fw"><div class="auc-q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></svg><input type="search" id="auc-fq" autocomplete="off" placeholder="산지 · 경매 회사 찾기" aria-label="산지 · 경매 회사 찾기"></div><div id="auc-fl"></div></div>
+        <div class="auc-qw auc-fw" data-fk="o"><div class="auc-q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></svg><input type="search" id="auc-fq-o" class="auc-fq" data-fk="o" autocomplete="off" placeholder="산지 찾기 (예: 제주)" aria-label="산지 찾기"></div><div id="auc-fl-o"></div></div>
+        <div class="auc-qw auc-fw" data-fk="c"><div class="auc-q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5 11 5h8v8l-7.5 7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="9" r="1.5" fill="currentColor"/></svg><input type="search" id="auc-fq-c" class="auc-fq" data-fk="c" autocomplete="off" placeholder="경매 회사 찾기 (예: 동화)" aria-label="경매 회사 찾기"></div><div id="auc-fl-c"></div></div>
         <div class="auc-qw auc-iw"><div class="auc-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="auc-q" autocomplete="off" aria-label="품목 찾기"></div><div id="auc-sl"></div></div>
       </div>
       <div class="auc-chips" id="auc-chips"></div>
       <div class="auc-split"><div class="auc-cal" id="auc-cal"></div><div class="auc-res" id="auc-res"></div></div>
       <p class="mkcap">공공데이터포털 · 한국농수산식품유통공사 전국 공영도매시장 정산정보 · 경매 값은 도매 값이에요</p>`; }
-  $('auc-q').placeholder = '품목 찾기 (예: 로즈 → 로즈마리)'; aucCalRender(); aucFltRender(); aucGoodsLoad(); aucLoad(); }
+  $('auc-q').placeholder = '품목 찾기 (예: 로즈 → 로즈마리)'; aucCalRender(); aucFltRender(); aucGoodsLoad(); aucCorpsLoad(); aucLoad(); }
 function aucCalRender() { const el = $('auc-cal'); if (!el) return; const [y, mo] = aucMon.split('-').map(Number), first = new Date(y, mo - 1, 1).getDay(), n = new Date(y, mo, 0).getDate(), last = aucLast(), min = isoDate(new Date(Date.now() - 3 * 366 * 864e5));
   let h = `<div class="auc-calh"><button type="button" class="td-nb iczno" data-aucmon="-1" aria-label="지난달"${aucMon <= min.slice(0, 7) ? ' disabled' : ''}>‹</button><b>${y}년 ${mo}월</b><button type="button" class="td-nb iczno" data-aucmon="1" aria-label="다음 달"${aucMon >= last.slice(0, 7) ? ' disabled' : ''}>›</button></div><div class="auc-cg">${Array.from('일월화수목금토').map((w, i) => `<em class="${i ? '' : 'sun'}">${w}</em>`).join('')}`;
   for (let i = 0; i < first; i++) h += '<span></span>';
@@ -10644,16 +10652,19 @@ function aucSugRender(err) { const el = $('auc-sl'); if (!el) return; const q = 
   el.innerHTML = !q ? '' : err ? `<div class="auc-sug"><p class="msg err">${esc(err)}</p></div>` : aucSug === null ? '<div class="auc-sug"><p class="hw-foot">찾는 중…</p></div>'
     : aucSug.length ? `<div class="auc-sug" role="listbox" aria-label="품목 후보">${aucSug.map((g, i) => `<button type="button" role="option" aria-selected="${i === aucSel}" class="${i === aucSel ? 'on' : ''} iczno" data-aucpick="${i}"><span>${h5Hilite(g.sn, q)}</span><small>${esc(g.ln)} · ${esc(g.mn)}</small></button>`).join('')}</div>`
     : `<div class="auc-sug"><p class="hw-foot">'${esc(q)}'(이)가 들어간 경매 품목이 없어요</p></div>`; }
-function aucFltOpts() { const R = (aucData && aucData.rows) || [], cs = [...new Set(R.map(r => r.c))].sort((a, b) => a.localeCompare(b, 'ko')), os = [...new Set(R.map(r => r.o).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')), ps = [...new Set(os.map(aucSidoOf))];
-  const extra = [...aucF].filter(k => !(k[0] === 'c' ? cs.includes(k.slice(2)) : k[0] === 'p' ? ps.includes(k.slice(2)) : os.includes(k.slice(2))));   // 이날 기록에 없어도 고른 건 남겨요
-  const L = [].concat(cs.map(c => ({ k: 'c:' + c, l: c, t: '경매 회사' })), ps.map(p => ({ k: 'p:' + p, l: p + ' 전체', t: '시 · 도' })), os.map(o => ({ k: 'o:' + o, l: o, t: '산지' })), extra.map(k => ({ k, l: k.slice(2) + (k[0] === 'p' ? ' 전체' : ''), t: k[0] === 'c' ? '경매 회사' : k[0] === 'p' ? '시 · 도' : '산지' })));
-  const q = aucFq.trim(); return q ? L.map(x => ({ x, m: h5Match(x.l, q) })).filter(z => z.m >= 0).sort((a, b) => a.m - b.m).map(z => z.x) : L; }
-function aucFltRender() { const ch = $('auc-chips'), fl = $('auc-fl'); if (!ch || !fl) return;
-  ch.innerHTML = aucF.size ? [...aucF].map(k => `<button type="button" class="auc-chip iczno" data-aucfx="${esc(k)}" aria-label="${esc(k.slice(2))} 빼기">${esc(k.slice(2))}${k[0] === 'p' ? ' 전체' : ''}<i aria-hidden="true">✕</i></button>`).join('') + '<button type="button" class="auc-chip all iczno" data-aucfall="1">전체 보기</button>' : '<span class="auc-chip none">산지 · 경매 회사: 전체</span>';
-  if (!aucFopen) { fl.innerHTML = ''; return; } const L = aucFltOpts(), q = aucFq.trim(); if (aucFsel >= L.length + 1) aucFsel = 0;
-  fl.innerHTML = `<div class="auc-sug auc-fsug" role="listbox" aria-multiselectable="true" aria-label="산지 · 경매 회사"><button type="button" role="option" aria-selected="${!aucF.size}" class="ck${!aucF.size ? ' sel' : ''}${aucFsel === 0 ? ' on' : ''} iczno" data-aucfall="1"><i class="bx" aria-hidden="true"></i><span>전체 보기</span><small>고른 걸 모두 풀어요</small></button>`
-    + (L.length ? L.map((x, i) => `<button type="button" role="option" aria-selected="${aucF.has(x.k)}" class="ck${aucF.has(x.k) ? ' sel' : ''}${aucFsel === i + 1 ? ' on' : ''} iczno" data-aucft="${esc(x.k)}"><i class="bx" aria-hidden="true"></i><span>${h5Hilite(x.l, q)}</span><small>${x.t}</small></button>`).join('')
-      : `<p class="hw-foot">${q ? `'${esc(q)}'(이)가 들어간 산지 · 경매 회사가 없어요` : aucData ? '이날은 고를 산지가 없어요' : '경매 기록을 불러오면 고를 수 있어요'}</p>`) + '<div class="auc-fdone"><button type="button" class="btn sm iczno" data-aucfclose="1">닫기</button></div></div>'; }
+function aucFltOpts(kind) { const R = (aucData && aucData.rows) || [], has = new Set(R.map(r => r.c)), q = aucFq.trim(); let L;
+  if (kind === 'c') { const all = [...new Set([].concat(aucCorps[aucMk] || [], [...has], [...aucF].filter(k => k[0] === 'c').map(k => k.slice(2))))];
+    all.sort((a, b) => (has.has(b) - has.has(a)) || a.localeCompare(b, 'ko')); L = all.map(c => ({ k: 'c:' + c, l: c, t: has.has(c) ? '이날 거래 있음' : aucData ? '이날 거래 없음' : '' })); }
+  else { const os = [...new Set(R.map(r => r.o).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')), ps = [...new Set(os.map(aucSidoOf))], keep = [...aucF].filter(k => k[0] !== 'c' && !(k[0] === 'p' ? ps.includes(k.slice(2)) : os.includes(k.slice(2))));
+    L = [].concat(ps.map(p => ({ k: 'p:' + p, l: p + ' 전체', t: '시 · 도' })), os.map(o => ({ k: 'o:' + o, l: o, t: '산지' })), keep.map(k => ({ k, l: k.slice(2) + (k[0] === 'p' ? ' 전체' : ''), t: '이날 거래 없음' }))); }
+  return q ? L.map(x => ({ x, m: h5Match(x.l, q) })).filter(z => z.m >= 0).sort((a, b) => a.m - b.m).map(z => z.x) : L; }
+function aucFltRender() { const ch = $('auc-chips'); if (!ch) return;
+  ch.innerHTML = aucF.size ? [...aucF].map(k => `<button type="button" class="auc-chip${k[0] === 'c' ? ' c' : ''} iczno" data-aucfx="${esc(k)}" aria-label="${esc(k.slice(2))} 빼기">${k[0] === 'c' ? '🏷 ' : '📍 '}${esc(k.slice(2))}${k[0] === 'p' ? ' 전체' : ''}<i aria-hidden="true">✕</i></button>`).join('') + '<button type="button" class="auc-chip all iczno" data-aucfall="1">전체 보기</button>' : '<span class="auc-chip none">산지 · 경매 회사: 전체</span>';
+  ['o', 'c'].forEach(kind => { const fl = $('auc-fl-' + kind); if (!fl) return; if (aucFopen !== kind) { fl.innerHTML = ''; return; }
+    const L = aucFltOpts(kind), q = aucFq.trim(), none = ![...aucF].some(k => kind === 'c' ? k[0] === 'c' : k[0] !== 'c'); if (aucFsel >= L.length + 1) aucFsel = 0;
+    fl.innerHTML = `<div class="auc-sug auc-fsug" role="listbox" aria-multiselectable="true" aria-label="${kind === 'c' ? '경매 회사' : '산지'}"><button type="button" role="option" aria-selected="${none}" class="ck${none ? ' sel' : ''}${aucFsel === 0 ? ' on' : ''} iczno" data-aucfall="${kind}"><i class="bx" aria-hidden="true"></i><span>${kind === 'c' ? '경매 회사 전체' : '산지 전체'}</span></button>`
+      + (L.length ? L.map((x, i) => `<button type="button" role="option" aria-selected="${aucF.has(x.k)}" class="ck${aucF.has(x.k) ? ' sel' : ''}${aucFsel === i + 1 ? ' on' : ''}${/없음/.test(x.t) ? ' dim' : ''} iczno" data-aucft="${esc(x.k)}"><i class="bx" aria-hidden="true"></i><span>${h5Hilite(x.l, q)}</span><small>${esc(x.t)}</small></button>`).join('')
+        : `<p class="hw-foot">${q ? `'${esc(q)}'(이)가 들어간 ${kind === 'c' ? '경매 회사' : '산지'}가 없어요` : kind === 'c' ? '경매 회사 목록을 불러오는 중…' : aucData ? '이날은 고를 산지가 없어요' : '경매 기록을 불러오면 고를 수 있어요'}</p>`) + '<div class="auc-fdone"><button type="button" class="btn sm iczno" data-aucfclose="1">닫기</button></div></div>'; }); }
 function aucResRender() { const el = $('auc-res'); if (!el) return; const D = aucData, dl = (() => { const x = dOf(aucDay); return (x.getMonth() + 1) + '월 ' + x.getDate() + '일 (' + '일월화수목금토'[x.getDay()] + ')'; })();
   const mkNm = ((aucMks || []).find(m => m.cd === aucMk) || {}).nm || '서울가락', fTxt = aucF.size ? ' · ' + [...aucF].map(k => k.slice(2) + (k[0] === 'p' ? ' 전체' : '')).join(', ') : '';
   let hero;
@@ -10673,27 +10684,28 @@ function aucResRender() { const el = $('auc-res'); if (!el) return; const D = au
   el.innerHTML = `<div class="auc-hero">${hero}</div>${tbl}`; }
 function aucPick(g) { if (!g) return; aucIt = { l: g.l, m: g.m, s: g.s, n: g.sn, g: g.ln + ' · ' + g.mn }; try { localStorage.setItem(AUC_LS + 'it', JSON.stringify(aucIt)); } catch (e) {}
   aucQ = ''; aucSug = null; const i = $('auc-q'); if (i) { i.value = ''; i.blur(); } aucSugRender(); aucLoad(); }
+const aucFclear = kind => { [...aucF].filter(k => !kind || (kind === 'c' ? k[0] === 'c' : k[0] !== 'c')).forEach(k => aucF.delete(k)); aucFltRender(); aucResRender(); };
 const aucFtoggle = k => { if (aucF.has(k)) aucF.delete(k); else aucF.add(k); aucFltRender(); aucResRender(); };
-document.addEventListener('input', e => { if (e.target.id === 'auc-q') { aucQ = e.target.value; aucFind(); } else if (e.target.id === 'auc-fq') { aucFq = e.target.value; aucFopen = true; aucFsel = 0; aucFltRender(); } });
-document.addEventListener('focusin', e => { if (e.target.id === 'auc-fq' && !aucFopen) { aucFopen = true; aucFsel = 0; aucFltRender(); } });
-document.addEventListener('change', e => { if (e.target.id === 'auc-mk') { aucMk = e.target.value; try { localStorage.setItem(AUC_LS + 'mk', aucMk); } catch (er) {} aucLoad(); } });
+document.addEventListener('input', e => { if (e.target.id === 'auc-q') { aucQ = e.target.value; aucFind(); } else if (e.target.classList && e.target.classList.contains('auc-fq')) { aucFq = e.target.value; aucFopen = e.target.dataset.fk; aucFsel = 0; aucFltRender(); } });
+document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('auc-fq') && aucFopen !== e.target.dataset.fk) { const o = document.querySelector('.auc-fq[data-fk="' + aucFopen + '"]'); if (o) o.value = ''; aucFq = e.target.value; aucFopen = e.target.dataset.fk; aucFsel = 0; if (aucFopen === 'c') aucCorpsLoad(); aucFltRender(); } });
+document.addEventListener('change', e => { if (e.target.id === 'auc-mk') { aucMk = e.target.value; try { localStorage.setItem(AUC_LS + 'mk', aucMk); } catch (er) {} [...aucF].filter(k => k[0] === 'c').forEach(k => aucF.delete(k)); aucCorpsLoad(); aucFltRender(); aucLoad(); } });   // 시장을 바꾸면 경매 회사 고른 건 풀어요
 document.addEventListener('keydown', e => {
   if (e.target.id === 'auc-q') { if (e.isComposing) return; if (e.key === 'Escape') { aucQ = ''; e.target.value = ''; aucSug = null; aucSugRender(); return; } if (!aucSug || !aucSug.length) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); aucSel = (aucSel + (e.key === 'ArrowDown' ? 1 : -1) + aucSug.length) % aucSug.length; aucSugRender(); }
     else if (e.key === 'Enter') { e.preventDefault(); aucPick(aucSug[aucSel]); } return; }
-  if (e.target.id === 'auc-fq') { if (e.isComposing) return; const L = aucFltOpts();
-    if (e.key === 'Escape') { aucFopen = false; aucFq = ''; e.target.value = ''; aucFltRender(); }
+  if (e.target.classList && e.target.classList.contains('auc-fq')) { if (e.isComposing) return; const kind = e.target.dataset.fk, L = aucFltOpts(kind);
+    if (e.key === 'Escape') { aucFopen = ''; aucFq = ''; e.target.value = ''; aucFltRender(); }
     else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); aucFsel = (aucFsel + (e.key === 'ArrowDown' ? 1 : -1) + L.length + 1) % (L.length + 1); aucFltRender(); }
-    else if (e.key === 'Enter') { e.preventDefault(); if (aucFsel === 0) { aucF.clear(); aucFltRender(); aucResRender(); } else if (L[aucFsel - 1]) aucFtoggle(L[aucFsel - 1].k); } } });
+    else if (e.key === 'Enter') { e.preventDefault(); if (aucFsel === 0) aucFclear(kind); else if (L[aucFsel - 1]) aucFtoggle(L[aucFsel - 1].k); } } });
 document.addEventListener('click', e => { if (!e.target.closest) return; const inHauc = e.target.closest('#hauc');
   if (!e.target.closest('.auc-iw') && aucQ) { aucQ = ''; aucSug = null; const i = $('auc-q'); if (i) i.value = ''; aucSugN++; aucSugRender(); }
-  if (!e.target.closest('.auc-fw') && aucFopen) { aucFopen = false; aucFq = ''; const i = $('auc-fq'); if (i) i.value = ''; aucFltRender(); }
+  const fw = e.target.closest('.auc-fw'); if (aucFopen && (!fw || fw.dataset.fk !== aucFopen)) { const i = document.querySelector('.auc-fq[data-fk="' + aucFopen + '"]'); if (i) i.value = ''; aucFopen = ''; aucFq = ''; aucFltRender(); }
   if (!inHauc) return; let b;
   if ((b = e.target.closest('[data-aucpick]')) && aucSug) { aucPick(aucSug[+b.dataset.aucpick]); return; }
-  if ((b = e.target.closest('[data-aucft]'))) { aucFtoggle(b.dataset.aucft); const i = $('auc-fq'); if (i) i.focus(); return; }
-  if (e.target.closest('[data-aucfall]')) { aucF.clear(); aucFltRender(); aucResRender(); return; }
+  if ((b = e.target.closest('[data-aucft]'))) { aucFtoggle(b.dataset.aucft); const i = document.querySelector('.auc-fq[data-fk="' + aucFopen + '"]'); if (i) i.focus(); return; }
+  if ((b = e.target.closest('[data-aucfall]'))) { aucFclear(b.dataset.aucfall === '1' ? '' : b.dataset.aucfall); return; }
   if ((b = e.target.closest('[data-aucfx]'))) { aucF.delete(b.dataset.aucfx); aucFltRender(); aucResRender(); return; }
-  if (e.target.closest('[data-aucfclose]')) { aucFopen = false; aucFq = ''; const i = $('auc-fq'); if (i) { i.value = ''; i.blur(); } aucFltRender(); return; }
+  if (e.target.closest('[data-aucfclose]')) { const i = document.querySelector('.auc-fq[data-fk="' + aucFopen + '"]'); if (i) { i.value = ''; i.blur(); } aucFopen = ''; aucFq = ''; aucFltRender(); return; }
   if ((b = e.target.closest('[data-aucday]'))) { aucDay = b.dataset.aucday; aucCalRender(); aucLoad(); return; }
   if ((b = e.target.closest('[data-aucmon]'))) { const x = dOf(aucMon + '-01'); x.setMonth(x.getMonth() + Number(b.dataset.aucmon)); aucMon = isoDate(x).slice(0, 7); aucCalRender(); return; }
   if (e.target.closest('[data-aucre]')) { aucLoad(); return; } });
