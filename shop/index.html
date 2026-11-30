@@ -135,7 +135,7 @@ body.fbmode .nofb{display:none}
 .btn:hover{border-color:#b9c6bd}
 .btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
 .btn.pri:hover{filter:brightness(1.07)}
-.btn.sm{padding:4px 10px;font-size:12px}
+.btn.sm{padding:4px 10px;font-size:12px;white-space:nowrap}
 .btn:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
@@ -1205,7 +1205,7 @@ button.hm-w:active,.hm-go:active{transform:scale(.98)}
 .g-hist{background:linear-gradient(160deg,#f0f7fa,#dbeaf0)}.g-hist i{background:radial-gradient(circle at 35% 28%,#b9e1ef,#6aa6bf 55%,#4a87a0);--sh:rgba(70,135,160,.6);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4.5' height='9' rx='1.5'/%3E%3Crect x='9.75' y='7' width='4.5' height='14' rx='1.5'/%3E%3Crect x='16.5' y='3' width='4.5' height='18' rx='1.5'/%3E%3C/svg%3E")}
 .hm-go::after{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E") center/contain no-repeat;background:rgba(255,255,255,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='%23596150' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
 /* 목록 위젯 */
-.hm-more{font:600 12.5px/1 var(--body);color:var(--moss2);background:rgba(76,138,91,.1);border:0;border-radius:99px;padding:7px 11px;cursor:pointer}
+.hm-more{white-space:nowrap;flex-shrink:0;font:600 12.5px/1 var(--body);color:var(--moss2);background:rgba(76,138,91,.1);border:0;border-radius:99px;padding:7px 11px;cursor:pointer}
 .hm-list{list-style:none;margin:0;padding:0}
 .hm-list li{display:flex;align-items:center;gap:10px;padding:11px 2px;border-top:1px solid var(--line);min-width:0}
 .hm-list li:first-child{border-top:0}
@@ -2159,6 +2159,62 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .cfx-b{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;max-width:420px;width:100%;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .cfx-b h3{margin:0 0 10px;font-size:17px}.cfx-b .d{font-size:14px;line-height:1.7;background:var(--bg);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}.cfx-b .d s{color:var(--mute)}
 .cfx-n{font-size:12.5px;color:var(--mute);margin:10px 0 0;line-height:1.5}.cfx-b .a{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+/* ---------- 홈 To Do (달력) ---------- */
+.td-grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}.td-grid.nocal{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.td-grid{grid-template-columns:minmax(0,1fr)}}
+#td-cal.hidden,.td-nav.hidden{display:none}
+.td-cal{display:flex;flex-direction:column;gap:6px}
+.td-calh{display:flex;align-items:center;justify-content:space-between}.td-calh b{font-size:15px}
+.td-nb{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:18px;padding:0;cursor:pointer;flex:none}
+.td-cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.td-cg em{font-style:normal;text-align:center;font-size:12px;font-weight:700;color:var(--mute);padding:2px 0}.td-cg em.sun{color:#d2453a}
+.td-cd{height:40px;border-radius:10px;border:1.5px solid transparent;background:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;cursor:pointer}
+.td-cd.sun{color:#d2453a}.td-cd.td-today{border-color:var(--acc);font-weight:800}.td-cd.on{background:var(--acc);color:#fff;font-weight:800}
+.td-cd i{display:flex;gap:2px;height:5px}.td-cd i b{width:5px;height:5px;border-radius:50%;display:block}.td-cd.on i b{box-shadow:0 0 0 1px #fff}
+.td-addb{min-height:44px;border-radius:12px;border:1.5px dashed var(--acc);background:var(--acc2);color:var(--acc);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.td-adds{min-height:36px;padding:0 12px;border-radius:10px;border:1.5px dashed var(--acc);background:var(--acc2);color:var(--acc);font:inherit;font-size:13px;font-weight:800;cursor:pointer;flex:none}
+.td-calt{height:40px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--acc);display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin-left:auto;font:inherit;font-size:12px}.td-calt.on{border-color:var(--acc);background:var(--acc2)}.td-calt svg{width:18px;height:18px}
+.td .hm-wt .td-ed{margin-left:6px}
+.td-side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.td-nav{display:flex;align-items:center;gap:8px}.td-nav b{font-size:15px;white-space:nowrap}.td-nav .td-adds{white-space:nowrap;flex:none}
+@media(max-width:400px){.td-nav{gap:5px}.td-nav b{font-size:13.5px}.td-nav b small{display:none}.td-nav .td-nb{width:36px}.td-isum span{font-size:11px;letter-spacing:-.4px;white-space:nowrap}.td-ish span{white-space:nowrap}}.td-nav .sp{flex:1}
+.td-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.td-tab{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px;font:inherit;cursor:pointer;min-width:0}
+.td-tab span{font-size:13px;font-weight:700;color:var(--mute)}.td-tab b{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}.td-tab b.r{color:#c0392b}
+.td-tab.on{border-color:var(--acc);background:var(--acc2)}.td-tab.on span{color:var(--acc)}.td-tab.iss.on{border-color:#c0392b;background:rgba(192,57,43,.07)}.td-tab.iss.on span{color:#c0392b}
+.td-bl{animation:tdbl 1.2s ease-in-out infinite}@keyframes tdbl{0%,100%{box-shadow:0 0 0 0 rgba(210,69,58,0)}50%{box-shadow:0 0 0 4px rgba(210,69,58,.45);border-color:#d2453a}}
+.td-blr{animation:tdblr 1.2s ease-in-out infinite}@keyframes tdblr{50%{background:rgba(210,69,58,.12)}}
+@media (prefers-reduced-motion:reduce){.td-bl,.td-blr{animation:none;border-color:#d2453a}}
+.td .td-in{margin-top:0}.td .td-in-b{max-height:none;height:300px}.td .td-in.tded .td-in-b{height:auto;max-height:none}
+@media(max-width:760px){.td .td-in-b{height:260px}}
+.td-rp{flex:none;font-size:11.5px;font-weight:700;color:var(--mute);background:var(--bg);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.td-mm{position:relative;padding:10px 40px 10px 0;border-bottom:1px solid var(--line)}.td-mm p{margin:0;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}.td-mm small{font-size:12px;color:var(--mute)}.td-mm .td-del{position:absolute;right:0;top:8px}
+.td-sq{flex:none;width:44px;border-radius:12px;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}.td-sq svg{width:20px;height:20px}
+.td-isum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px}
+.td-isum button{min-height:54px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px;font:inherit;cursor:pointer;min-width:0}
+.td-isum span{font-size:12.5px;font-weight:800;color:var(--c)}.td-isum b{font-size:18px;font-weight:800;color:var(--c)}.td-isum button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.td-ish{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 2px;font-size:12.5px;font-weight:800;color:var(--mute)}
+.td-ir{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;border:0;border-bottom:1px solid var(--line);background:none;padding:4px 0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.td-ic{flex:none;font-size:12px;font-weight:800;color:#fff;border-radius:8px;padding:3px 8px}
+.td-it{flex:1;min-width:0}.td-it b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.td-it small{display:block;font-size:12px;color:var(--mute)}
+.td-is{flex:none;font-size:12px;font-weight:800;color:var(--c);border:1.5px solid var(--c);border-radius:99px;padding:2px 9px}
+html.dark .td-is[style*="2f7d55"]{--c:#6cc28f!important}
+.td-dlg{display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 32px);overflow:auto}
+.td-dh{display:flex;align-items:center;gap:8px}.td-dh b{font-size:16px;flex:1;min-width:0}
+.td-x{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:16px;cursor:pointer;flex:none}
+.td-seg{display:flex;flex-wrap:wrap;gap:6px}.td-seg button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.td-seg button.on{border-color:var(--c,var(--acc));background:color-mix(in srgb,var(--c,var(--acc)) 14%,transparent);color:var(--c,var(--acc))}
+.td-fl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}
+.td-fl input{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:15px;box-sizing:border-box;width:100%}
+.td-rng{display:flex;align-items:center;gap:3px;flex-wrap:nowrap;font-size:15px;font-weight:700;white-space:nowrap}.td-rng input{flex:1 1 0;min-width:0;max-width:58px;-moz-appearance:textfield;appearance:textfield;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 6px;font:inherit;font-size:16px;text-align:center;box-sizing:border-box}
+.td-rng input::-webkit-inner-spin-button,.td-rng input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.td-hint{margin:-4px 0 0;font-size:12px;color:var(--mute)}
+.td-wk{display:flex;gap:4px;flex-wrap:wrap}.td-wk button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;padding:0;cursor:pointer}.td-wk button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.td-md{display:flex;align-items:center;gap:10px}.td-md b{font-size:18px;color:var(--ink)}
+.td-da{display:flex;justify-content:flex-end;gap:8px}
+.td-re{display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--acc);background:var(--acc2);border-radius:14px;padding:12px}.td-re small{font-size:12px;color:var(--mute)}
+.td-ask{font-size:14px;line-height:1.6;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.td-ask small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.td-ok{margin:0;font-size:14px;font-weight:700;color:var(--acc);background:var(--acc2);border-radius:12px;padding:10px 12px}
+.td-log{margin:0;font-size:12px;color:var(--mute);line-height:1.6}
 /* ---------- 홈 오늘 할 일 ---------- */
 .td{margin-bottom:24px}
 .td .hm-wt{margin-bottom:6px}.td .td-day{display:inline;font-weight:400;font-size:12.5px;margin:0}
@@ -2219,7 +2275,7 @@ html.dark .td-c{border-color:#4a544e}
 .tdx-sw{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}.tdx-sw summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--mute);padding:8px 0;min-height:28px}
 .tdx-sh{margin:16px 0 4px;font-size:15px;font-weight:800;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid var(--line)}.tdx-sh small{font-size:12px;font-weight:500;color:var(--mute)}
 .tdx-xr{padding:6px 0}
-@media(max-width:600px){.tdx-e{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}.tdx-e .tdx-er{display:contents}.tdx-e .tdx-er input{flex-basis:100%}.tdx-e .tdx-chips{order:1;flex:1 1 auto;min-width:0;flex-wrap:nowrap}.tdx-e .tdx-chips button{padding:0 10px;font-size:12.5px;white-space:nowrap}.tdx-e .tdx-chips .lb{display:none}.tdx-e .tdx-er .tdx-sq{order:2;width:32px;height:38px}}
+@media(max-width:600px){.tdx-e{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}.tdx-e .tdx-er{display:contents}.tdx-e .tdx-er input{flex-basis:100%}.tdx-e .tdx-chips{order:1;flex:1 1 0;min-width:0;flex-wrap:wrap}.tdx-e .tdx-chips button{padding:0 10px;font-size:12.5px;white-space:nowrap}.tdx-e .tdx-chips .lb{display:none}.tdx-e .tdx-er .tdx-sq{order:2;width:32px;height:38px}}
 .tdx-tg{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:2px 0}
 .tdx-swb{flex:none;width:48px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
 .tdx-tg input{flex:1;min-width:0;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;font-weight:600}
@@ -3091,7 +3147,7 @@ html.dark .ah-k{background:rgba(0,0,0,.25)}
   <section id="v-home">
     <div class="hm-w hm-bak hidden" id="hm-bak"></div>
     <div class="hm-w hmnsw hidden" id="hmnsw"></div>
-    <div class="hm-w td" id="todo" aria-label="오늘 할 일"><div id="td-hd"></div><div class="td-in hidden" id="td-in"><div class="td-in-b" id="tdx-b" role="region" aria-label="할 일 목록"></div></div></div>
+    <div class="hm-w td" id="todo" aria-label="To Do"><div id="td-hd"></div><div class="td-grid" id="td-grid"><div id="td-cal"></div><div class="td-side"><div class="td-nav hidden" id="td-nav"></div><div class="td-tabs" id="td-tabs" role="group" aria-label="To Do 묶음"></div><div class="td-in" id="td-in"><div class="td-in-b" id="tdx-b" role="region" aria-label="할 일 목록"></div></div></div></div></div>
     <div class="hm-w hmfb" id="hmfb">
       <div class="hm-wt"><span class="hm-lb">개선 메모 <small>불편한 점 · 고칠 점 · 바라는 기능을 적어 주세요. 모두 같이 봐요</small></span><span class="hmfb-pin" title="홈에 고정된 칸이에요"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3-1-5Z"/><path d="M12 14v6"/></svg></span></div>
       <form class="hmfb-f" id="hmfb-f" autocomplete="off"><textarea id="hmfb-t" rows="2" maxlength="1000" placeholder="예: 재고 화면에서 품목 찾기가 불편해요 · 마이크를 누르고 말해도 돼요" aria-label="개선 메모"></textarea>
@@ -10565,19 +10621,33 @@ function ntShow(on) { if (!on && ntOpen) ldMark((ntLast || []).filter(x => x.k =
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ntOpen) ntShow(false); });
 setInterval(() => { try { ntRender(); } catch (e) {} }, 60000);
 setTimeout(() => { try { ntRender(); } catch (e) {} }, 3000);
-// ---------- 홈 '오늘 할 일' (진행도 + 작은 칸 3개 · 누르면 옆 창) ----------
-// 매일 할 일(고정) · 사이트가 알려 주는 할 일(저절로) · 오늘만 할 일. 공용 저장소 stock/todo 하나에 모아요 (모든 직원이 같이 봐요)
-// { kind:'todo', name:'__todo', fixed:[{id,t,days,time}], off:[자동 할 일 끈 것], day:'YYYY-MM-DD', done:{키:{w,at}}, extra:[{id,t,by,at}] } — day가 오늘이 아니면 체크 · 오늘만 할 일은 비어 있는 걸로 봐요
+// ---------- 홈 To Do (작은 달력 + [매일] [사이트] [메모] [이슈]) ----------
+// 공용 저장소 stock/todo 하나에 모아요 (모든 직원이 같이 봐요). 손님 이름 · 주소는 넣지 않아요.
+// { kind:'todo', name:'__todo', fixed:[{id,t,rep:'date'|'daily'|'weekly'|'monthly',date,wk:[0~6],md,time}], off:[끈 사이트 알림], names:{사이트 알림 이름},
+//   dmap:{날짜:{키:{w,at}}} 체크, memos:{날짜:[{id,t,by,at}]}, ist:{이슈id:{st,m,re,log:[{at,w,t}]}} 이슈 상태 · 처리 방법 · 재배송 }
+// 이슈 = 이슈 관리에 쌓이는 취소 · 반품 · 교환(카페24에서 저절로) + 택배사고. 품목 이슈는 이슈 관리에 그대로 있어요.
 const TD_ID = 'todo';
-const TD_DAYS = [['all', '매일'], ['wk', '평일'], ['mwf', '월 수 금'], ['tt', '화 목'], ['we', '주말']], TD_DAYN = { all: [0, 1, 2, 3, 4, 5, 6], wk: [1, 2, 3, 4, 5], mwf: [1, 3, 5], tt: [2, 4], we: [0, 6] };
-const TD_TIMES = ['', '08:30', '09:00', '10:00', '11:00', '13:00', '14:00', '17:00'];
-let tdTab = 'f', tdOpenOn = false, tdEdit = false, tdHoldAt = 0, tdSwOpen = false;
+const TD_WD = '일월화수목금토', TD_REP = [['daily', '매일'], ['weekly', '매주'], ['monthly', '매월']];
+const TD_OLDDAYS = { all: null, wk: [1, 2, 3, 4, 5], mwf: [1, 3, 5], tt: [2, 4], we: [0, 6] };
+const TD_IT = { 취소: '#d2453a', 반품: '#c47a12', 교환: '#2f6fd0', 택배사고: '#8a4fc7' }, TD_IST = ['접수', '확인', '처리중', '완료'], TD_ISTC = { 접수: '#c0392b', 확인: '#2f6fd0', 처리중: '#b86b00', 완료: '#2f7d55' };
+let tdTab = 'f', tdSel = '', tdMon = '', tdEdit = false, tdHoldAt = 0, tdIF = '', tdAdd = null, tdIss = null, tdRe = null, tdMemo = '', tdClaimAt = 0;
+let tdCalOpen = (() => { try { return localStorage.getItem('h5_tdcal') !== '0'; } catch (e) { return true; } })();
 const tdCanEdit = () => { const b = document.body.classList; return !b.contains('fbmode') || b.contains('is-admin'); };
 const tdNowHM = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
-function tdDoc() { const d = stock[TD_ID], today = isoDate(new Date());
+const tdToday = () => isoDate(new Date());
+const tdMD = iso => { const d = dOf(iso); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + TD_WD[d.getDay()] + ')'; };
+function tdDoc() { const d = stock[TD_ID], today = tdToday();
   const x = d && d.kind === 'todo' ? JSON.parse(JSON.stringify(d)) : { kind: 'todo', name: '__todo', fixed: [], off: ['memo'] };
-  x.fixed = Array.isArray(x.fixed) ? x.fixed : []; x.off = Array.isArray(x.off) ? x.off : []; x.names = x.names && typeof x.names === 'object' ? x.names : {};
-  if (x.day !== today) { x.day = today; x.done = {}; x.extra = []; } x.done = x.done || {}; x.extra = Array.isArray(x.extra) ? x.extra : []; return x; }
+  x.fixed = (Array.isArray(x.fixed) ? x.fixed : []).map(v => v.rep ? v : Object.assign({}, v, TD_OLDDAYS[v.days] ? { rep: 'weekly', wk: TD_OLDDAYS[v.days] } : { rep: 'daily' }));
+  x.off = Array.isArray(x.off) ? x.off.filter(k => k !== 'claim') : []; x.names = x.names && typeof x.names === 'object' ? x.names : {};
+  x.dmap = x.dmap && typeof x.dmap === 'object' ? x.dmap : {}; x.memos = x.memos && typeof x.memos === 'object' ? x.memos : {}; x.ist = x.ist && typeof x.ist === 'object' ? x.ist : {};
+  if (x.day && x.done && Object.keys(x.done).length) x.dmap[x.day] = Object.assign({}, x.done, x.dmap[x.day] || {});   // 예전(하루짜리) 체크 · 오늘만 할 일 옮기기
+  if (x.day && Array.isArray(x.extra) && x.extra.length) x.memos[x.day] = (x.memos[x.day] || []).concat(x.extra.map(v => ({ id: v.id, t: v.t, by: v.by, at: v.at })));
+  delete x.day; delete x.done; delete x.extra;
+  const lim = isoDate(new Date(Date.now() - 62 * 864e5)), limM = isoDate(new Date(Date.now() - 120 * 864e5));
+  Object.keys(x.dmap).forEach(k => { if (k < lim) delete x.dmap[k]; }); Object.keys(x.memos).forEach(k => { if (k < limM || !x.memos[k].length) delete x.memos[k]; });
+  const ik = Object.keys(x.ist); if (ik.length > 400) ik.sort((a, b) => String((x.ist[a].log || [{}]).slice(-1)[0].at || '').localeCompare(String((x.ist[b].log || [{}]).slice(-1)[0].at || ''))).slice(0, ik.length - 400).forEach(k => delete x.ist[k]);
+  return x; }
 async function tdSave(fn) { const x = tdDoc(); fn(x); x.updatedAt = new Date().toISOString(); try { await stockWrite(TD_ID, x); } catch (e) { alert('저장하지 못했어요: ' + (e.message || e)); } tdRenderAll(); }
 const tdMinTo = hm => { if (!hm) return null; const [h, m] = String(hm).split(':').map(Number), t = new Date(); t.setHours(h, m || 0, 0, 0); return Math.round((t - new Date()) / 60e3); };
 // 사이트가 알려 주는 할 일: 지금 사이트에 있는 정보로 저절로 만들어요. show=false면 오늘은 안 보여요. auto=true면 다 돼서 저절로 체크
@@ -10594,7 +10664,6 @@ function tdAuto() { const L = [], now = new Date(), today = isoDate(now), U = up
   try { const { out } = hwStk(); L.push({ id: 'soldout', t: '품절 품목 확인', go: 'stock', show: out.length > 0, bd: out.length + '개', red: 1, sub: out.slice(0, 3).map(x => x.key).join(' · ') + (out.length > 3 ? ' 외' : '') }); } catch (e) {}
   try { const H = ((typeof dsHolds !== 'undefined' && dsHolds && dsHolds.holds) || []).filter(h => h.day <= ((dsHolds && dsHolds.today) || today));
     L.push({ id: 'hold', t: '날짜 지정 주문 보내기', go: 'hold', show: H.length > 0, bd: H.length + '건', red: 1, sub: '오늘 보낼 날로 적힌 주문이에요' }); } catch (e) {}
-  try { const n = issAllRaw().filter(x => x.cat === 'claim' && x.day === today).length; L.push({ id: 'claim', t: '취소 · 반품 확인', go: 'claim', show: n > 0, bd: n + '건', red: 1, sub: '카페24에 새로 들어왔어요' }); } catch (e) {}
   try { const F = Object.values(crmDocGet().follow || {}).filter(f => f && f.d && f.d <= today); L.push({ id: 'call', t: '손님 연락 약속', go: 'crm', show: F.length > 0, bd: F.length + '명', red: 1, sub: '오늘 연락하기로 한 손님이에요' }); } catch (e) {}
   try { const m = (typeof invLast !== 'undefined' && invLast) ? (invLast.missing || []).length : 0; L.push({ id: 'inv', t: '송장 등록', go: 'inv', show: m > 0, bd: m + '건', red: 1, sub: '송장이 없는 주문이 있어요' }); } catch (e) {}
   try { let cold = null, cd = ''; for (const k of [0, 1]) { const d = isoDate(new Date(Date.now() + k * 864e5)), r = hcCold(d); if (r) { cold = r; cd = k ? '내일' : '오늘'; break; } }
@@ -10603,56 +10672,70 @@ function tdAuto() { const L = [], now = new Date(), today = isoDate(now), U = up
     L.push({ id: 'backup', t: '백업', go: 'backup', show: bakCanSee() && (age === null || age >= 7 || age === 0), auto: age === 0, sub: age === 0 ? '오늘 했어요' : age === null ? '아직 안 했어요' : age + '일 전에 했어요' }); } catch (e) {}
   try { const N = fbnNew(); L.push({ id: 'memo', t: '개선 메모 처리 내용 확인', go: 'memo', show: N.length > 0, bd: N.length + '건', sub: '새로 올라온 처리 내용이 있어요' }); } catch (e) {}
   return L; }
-const TD_AUTO_NAME = { am: '오전 주문 불러오기', pm: '오후 주문 불러오기', stock: '재고 입력', soldout: '품절 품목 확인', hold: '날짜 지정 주문 보내기', claim: '취소 · 반품 확인', call: '손님 연락 약속', inv: '송장 등록', cold: '보냉 · 보온 포장', backup: '백업', memo: '개선 메모 처리 내용 확인' };
-// 오늘 보여 줄 세 묶음 (각 줄: key · 제목 · 설명 · 체크 여부)
-function tdState() { const x = tdDoc(), dow = new Date().getDay(), stamp = k => x.done[k];
-  const f = x.fixed.filter(v => (TD_DAYN[v.days] || TD_DAYN.all).includes(dow)).map(v => { const s = stamp('f:' + v.id);
-    return { key: 'f:' + v.id, id: v.id, t: v.t, done: !!s, sub: s ? '✓ ' + s.w + ' · ' + s.at : (TD_DAYS.find(d => d[0] === v.days) || TD_DAYS[0])[1] + (v.time ? ' · ' + v.time + ' 알림' : ''), warn: !s && v.time && tdMinTo(v.time) <= 0, time: v.time }; });
-  const allAuto = tdAuto().map(v => x.names[v.id] ? Object.assign({}, v, { t: x.names[v.id] }) : v), a = allAuto.filter(v => v.show && !x.off.includes(v.id)).map(v => { const s = stamp('a:' + v.id), done = v.auto || !!s;
-    return Object.assign({}, v, { key: 'a:' + v.id, done, sub: v.auto ? '✓ 저절로 · ' + v.sub : s ? '✓ ' + s.w + ' · ' + s.at : v.sub }); });
-  const t = x.extra.map(v => { const s = stamp('x:' + v.id); return { key: 'x:' + v.id, id: v.id, t: v.t, by: v.by, done: !!s, sub: s ? '✓ ' + s.w + ' · ' + s.at : (v.by || '') + (v.at ? ' · ' + v.at : '') }; });
-  return { x, f, a, t, allAuto }; }
+const TD_AUTO_NAME = { am: '오전 주문 불러오기', pm: '오후 주문 불러오기', stock: '재고 입력', soldout: '품절 품목 확인', hold: '날짜 지정 주문 보내기', call: '손님 연락 약속', inv: '송장 등록', cold: '보냉 · 보온 포장', backup: '백업', memo: '개선 메모 처리 내용 확인' };
+const TD_GO = { run: '정리', stock: '재고', hold: '정리', crm: '고객', inv: '정리', wx: '날씨', backup: '홈', memo: '홈' };
+// 할 일이 그날 나오는지 (날짜 지정 · 매일 · 매주 · 매월)
+function tdOn(v, iso) { const d = dOf(iso), dom = d.getDate(), last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  if (v.rep === 'date') return iso >= v.date && iso <= (v.end || v.date); if (v.rep === 'weekly') return (v.wk || []).includes(d.getDay()); if (v.rep === 'monthly') return Math.min(Number(v.md) || 1, last) === dom; return true; }
+const tdMDs = iso => Number(iso.slice(5, 7)) + '/' + Number(iso.slice(8));
+const tdRepTxt = v => v.rep === 'date' ? (v.date ? tdMDs(v.date) + (v.end && v.end !== v.date ? '~' + tdMDs(v.end) : '') : '') : v.rep === 'weekly' ? '매주 ' + (v.wk || []).map(i => TD_WD[i]).join('·') : v.rep === 'monthly' ? '매월 ' + (v.md || 1) + '일' : '매일';
+// 이슈 목록: 이슈 관리의 취소 · 반품 · 교환 · 택배사고 (최근 60일)
+function tdIssues(x) { const lim = isoDate(new Date(Date.now() - 60 * 864e5)); let L = []; try { L = issAllRaw(); } catch (e) {}
+  return L.filter(v => (v.cat === 'claim' || v.cat === 'parcel') && v.day >= lim).map(v => { const s = (x.ist || {})[v.id] || {};
+    return { id: v.id, day: v.day, type: v.cat === 'parcel' ? '택배사고' : (TD_IT[v.ctype] ? v.ctype : '취소'), item: v.item || '', text: String(v.text || '').split('\n').join(' · '), oid: v.oid || '', st: s.st || '접수', m: s.m || '', re: s.re || '', log: s.log || [] }; }); }
+function tdState() { const x = tdDoc(), today = tdToday(), sel = tdSel || today, isT = sel === today, dm = x.dmap[sel] || {}, now = tdNowHM();
+  const f = x.fixed.filter(v => tdOn(v, sel)).map(v => { const s = dm['f:' + v.id], late = isT && !s && v.time && v.time <= now;
+    return { key: 'f:' + v.id, id: v.id, t: v.t, done: !!s, late, warn: late, sub: s ? '✓ ' + s.w + ' · ' + s.at : late ? '⏰ ' + v.time + ' 지났어요 · 아직 안 했어요' : v.time ? v.time + ' 알림' : '아직 안 했어요', rep: tdRepTxt(v) }; });
+  const allAuto = tdAuto().map(v => x.names[v.id] ? Object.assign({}, v, { t: x.names[v.id] }) : v);
+  const a = isT ? allAuto.filter(v => v.show && !x.off.includes(v.id)).map(v => { const s = dm['a:' + v.id], done = v.auto || !!s;
+    return Object.assign({}, v, { key: 'a:' + v.id, done, sub: v.auto ? '✓ 저절로 · ' + v.sub : s ? '✓ ' + s.w + ' · ' + s.at : v.sub }); }) : [];
+  const m = (x.memos[sel] || []).map(v => ({ id: v.id, t: v.t, sub: [v.by, v.at].filter(Boolean).join(' · '), by: v.by }));
+  const I = tdIssues(x);
+  return { x, sel, isT, f, a, m, I, allAuto }; }
 const tdCnt = L => [L.filter(v => v.done).length, L.length];
 const TD_CK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
-function tdRender() { const box = $('td-hd'); if (!box) return; const S = tdState(), C = { f: tdCnt(S.f), a: tdCnt(S.a), t: tdCnt(S.t) };
-  const d = C.f[0] + C.a[0] + C.t[0], n = C.f[1] + C.a[1] + C.t[1], pct = n ? Math.round(d / n * 100) : 0, now = new Date();
-  const urgent = S.a.filter(v => !v.done && v.warn).length, late = S.f.filter(v => !v.done && v.warn).length;
-  const tile = (k, lg, sm, c, extra, w) => `<button type="button" class="td-tb iczno${tdOpenOn && tdTab === k ? ' on' : ''}${tdEdit && tdOpenOn ? ' edg' : ''}" data-tdtab="${k}" aria-expanded="${tdOpenOn && tdTab === k}" aria-controls="td-in" aria-label="${lg} ${c[0]} / ${c[1]} · 눌러서 목록 ${tdOpenOn && tdTab === k ? '접기' : '보기'}"><span class="td-tl"><span class="lg">${lg}</span><span class="sm">${sm}</span></span><b>${c[0]}<small> / ${c[1]}</small></b><span class="td-mb"><i style="width:${c[1] ? Math.round(c[0] / c[1] * 100) : 0}%"></i></span><span class="td-x${w ? ' w' : ''}">${extra}</span></button>`;
-  const left = c => c[1] ? (c[1] - c[0] ? (c[1] - c[0]) + '개 남음' : '다 했어요') : '없어요';
-  const h = `<div class="hm-wt"><span class="hm-lb">오늘 할 일 <small class="td-day">· ${now.getMonth() + 1}월 ${now.getDate()}일 (${'일월화수목금토'[now.getDay()]})</small></span>${tdCanEdit() ? (tdEdit && tdOpenOn ? '<button type="button" class="td-ed sv iczno" data-tdedit="0" aria-label="저장" title="저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg></button>' : '<button type="button" class="td-ed iczno" data-tdedit="1" aria-label="고치기" title="고치기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>') : ''}</div>
-<div class="td-top"><b class="td-big">${d} / ${n}</b><div class="td-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-label="오늘 할 일 진행도"><i style="width:${pct}%"></i></div><span class="td-pct">${pct}%</span></div>
-<div class="td-tbs">${tile('f', '매일 할 일', '매일', C.f, S.x.fixed.length ? (late ? '시간 지남 ' + late : left(C.f)) : '＋ 더해 보세요', late)}${tile('a', '사이트가 알려 주는 할 일', '사이트 알림', C.a, urgent ? '마감 임박 ' + urgent : left(C.a), urgent)}${tile('t', '오늘만 할 일', '오늘만', C.t, C.t[1] ? left(C.t) : '＋ 적기', 0)}</div>`;
-  if (box._h !== h) { box.innerHTML = h; box._h = h; }
-  if (tdOpenOn) tdDrawer(S); }
+function tdRow(v, extra) { return `<div class="td-r${v.done ? ' done' : ''}${v.late ? ' td-blr' : ''}"><button type="button" class="td-c${v.done ? ' on' : v.warn ? ' w' : ''} iczno" data-tdck="${esc(v.key)}" aria-pressed="${v.done}" aria-label="${v.done ? '체크 풀기' : '했어요'}: ${esc(v.t)}">${v.done ? TD_CK : ''}</button><div class="td-t"><b>${esc(v.t)}${v.bd && !v.done ? `<em class="td-bd${v.warn ? ' w' : ''}">${esc(v.bd)}</em>` : ''}</b><span${v.warn && !v.done ? ' class="w"' : ''}>${esc(v.sub || '')}</span></div>${extra || ''}</div>`; }
+// 작은 달력
+function tdCalHtml(S) { const today = tdToday(), mon = tdMon || S.sel.slice(0, 7), [y, mo] = mon.split('-').map(Number), first = new Date(y, mo - 1, 1), n = new Date(y, mo, 0).getDate(), pad = first.getDay();
+  const iss = {}; S.I.forEach(v => { (iss[v.day] = iss[v.day] || []).push(TD_IT[v.type]); });
+  let cells = ''; for (let i = 0; i < pad; i++) cells += '<span></span>';
+  for (let dd = 1; dd <= n; dd++) { const iso = mon + '-' + String(dd).padStart(2, '0'), dots = (iss[iso] || []).slice(0, 2).concat((S.x.memos[iso] || []).length ? ['#2f7d55'] : []).slice(0, 3), dw = (pad + dd - 1) % 7;
+    cells += `<button type="button" class="td-cd${iso === S.sel ? ' on' : ''}${iso === today ? ' td-today' : ''}${dw === 0 ? ' sun' : ''} iczno" data-tdday="${iso}" aria-label="${mo}월 ${dd}일" aria-pressed="${iso === S.sel}"><span>${dd}</span><i>${dots.map(c => `<b style="background:${c}"></b>`).join('')}</i></button>`; }
+  return `<div class="td-cal"><div class="td-calh"><button type="button" class="td-nb iczno" data-tdmon="-1" aria-label="지난달">‹</button><b>${y}년 ${mo}월</b><button type="button" class="td-nb iczno" data-tdmon="1" aria-label="다음 달">›</button></div>
+    <div class="td-cg">${Array.from(TD_WD).map((w, i) => `<em class="${i ? '' : 'sun'}">${w}</em>`).join('')}${cells}</div>
+    ${tdCanEdit() ? '<button type="button" class="td-addb iczno" data-tdadd="1">＋ 추가</button>' : ''}</div>`; }
+function tdRender() { const box = $('td-hd'); if (!box) return; const S = tdState();
+  const C = { f: tdCnt(S.f), a: tdCnt(S.a) }, d = C.f[0] + C.a[0], n = C.f[1] + C.a[1], pct = n ? Math.round(d / n * 100) : 0, lateN = S.f.filter(v => v.late).length, openI = S.I.filter(v => v.st !== '완료').length;
+  const hd = `<div class="hm-wt"><span class="hm-lb">To Do</span><button type="button" class="td-calt${tdCalOpen ? ' on' : ''} iczno" data-tdcal="1" aria-label="${tdCalOpen ? '달력 접기' : '달력 펴기'}" aria-expanded="${tdCalOpen}" title="${tdCalOpen ? '달력 접기' : '달력 펴기'}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>${tdCalOpen ? '▴' : '▾'}</span></button>${tdCanEdit() ? (tdEdit ? '<button type="button" class="td-ed sv iczno" data-tdedit="0" aria-label="저장" title="저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg></button>' : '<button type="button" class="td-ed iczno" data-tdedit="1" aria-label="고치기" title="고치기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>') : ''}</div>
+<div class="td-top"><b class="td-big">${d} / ${n}</b><div class="td-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-label="To Do 진행도"><i style="width:${pct}%"></i></div><span class="td-pct">${pct}%</span></div>`;
+  if (box._h !== hd) { box.innerHTML = hd; box._h = hd; }
+  const g = $('td-grid'); if (g) g.classList.toggle('nocal', !tdCalOpen);
+  const cal = $('td-cal'); if (cal) { const h = tdCalOpen ? tdCalHtml(S) : ''; if (cal._h !== h) { cal.innerHTML = h; cal._h = h; } cal.classList.toggle('hidden', !tdCalOpen); }
+  const nav = $('td-nav'); if (nav) { const h = tdCalOpen ? '' : `<button type="button" class="td-nb iczno" data-tdstep="-1" aria-label="전날">‹</button><b>${tdMD(S.sel)}${S.isT ? '<small> · 오늘</small>' : ''}</b><button type="button" class="td-nb iczno" data-tdstep="1" aria-label="다음 날">›</button><span class="sp"></span>${tdCanEdit() ? '<button type="button" class="td-adds iczno" data-tdadd="1">＋ 추가</button>' : ''}`; if (nav._h !== h) { nav.innerHTML = h; nav._h = h; } nav.classList.toggle('hidden', tdCalOpen); }
+  const tb = $('td-tabs'); if (tb) { const T = [['f', '매일', C.f[0] + '/' + C.f[1], lateN], ['a', '사이트', S.isT ? C.a[0] + '/' + C.a[1] : '-', 0], ['m', '메모', String(S.m.length), 0], ['i', '이슈', openI + '건', 0]];
+    const h = T.map(([k, l, c, bl]) => `<button type="button" class="td-tab${tdTab === k ? ' on' : ''}${k === 'i' ? ' iss' : ''}${bl ? ' td-bl' : ''} iczno" data-tdtab="${k}" aria-pressed="${tdTab === k}"><span>${l}</span><b${k === 'i' && openI ? ' class="r"' : ''}>${c}</b></button>`).join('');
+    if (tb._h !== h) { tb.innerHTML = h; tb._h = h; } }
+  tdList(S); }
 function tdRenderAll() { try { tdRender(); } catch (e) {} try { ntRender(); } catch (e) {} }
-function tdRow(v, extra) { return `<div class="td-r${v.done ? ' done' : ''}"><button type="button" class="td-c${v.done ? ' on' : v.warn ? ' w' : ''} iczno" data-tdck="${esc(v.key)}" aria-pressed="${v.done}" aria-label="${v.done ? '체크 풀기' : '했어요'}: ${esc(v.t)}">${v.done ? TD_CK : ''}</button><div class="td-t"><b>${esc(v.t)}${v.bd && !v.done ? `<em class="td-bd${v.warn ? ' w' : ''}">${esc(v.bd)}</em>` : ''}</b><span${v.warn && !v.done ? ' class="w"' : ''}>${esc(v.sub || '')}</span></div>${extra || ''}</div>`; }
-const TD_GO = { run: '정리', stock: '재고', hold: '정리', claim: '이슈', crm: '고객', inv: '정리', wx: '날씨', backup: '홈', memo: '홈' };
-function tdDrawer(S) { const b = $('tdx-b'); if (!b) return; S = S || tdState(); if (b.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  const C = { f: tdCnt(S.f), a: tdCnt(S.a), t: tdCnt(S.t) }, ed = tdEdit && tdCanEdit();
-  let h = '';
-  if (ed) { const sw = k => S.x.off.includes(k);
-    h = '<p class="tdx-foot" style="margin-top:6px">고치는 중이에요. 위의 칸(매일 · 사이트 알림 · 오늘만)을 눌러 바꿔 가며 고치고, 저장 아이콘을 누르면 끝나요.</p>'
-      + (tdTab === 'f' ? '<h4 class="tdx-sh">매일 할 일 <small>요일 · 알림 단추는 누를 때마다 바뀌어요</small></h4>' + S.x.fixed.map((v, i) => `<div class="tdx-e" data-tdfid="${esc(v.id)}"><div class="tdx-er"><input type="text" maxlength="60" value="${esc(v.t)}" data-tdname="${esc(v.id)}" aria-label="할 일 이름"><button type="button" class="tdx-sq iczno" data-tdmv="-1" data-id="${esc(v.id)}" aria-label="위로"${i ? '' : ' disabled'}>▲</button><button type="button" class="tdx-sq iczno" data-tdmv="1" data-id="${esc(v.id)}" aria-label="아래로"${i < S.x.fixed.length - 1 ? '' : ' disabled'}>▼</button><button type="button" class="tdx-sq del iczno" data-tddel="${esc(v.id)}" aria-label="지우기">✕</button></div><div class="tdx-chips"><button type="button" class="iczno" data-tddays="${esc(v.id)}"><span class="lb">요일: </span>${(TD_DAYS.find(d => d[0] === v.days) || TD_DAYS[0])[1]}</button><button type="button" class="iczno" data-tdtime="${esc(v.id)}">알림: ${v.time || '끄기'}</button></div></div>`).join('') +
-        '<button type="button" class="tdx-addw iczno" data-tdaddf="1">＋ 매일 할 일 더하기</button>'
-        : tdTab === 'a' ? '<h4 class="tdx-sh">사이트 알림 <small>끄기 · 이름 바꾸기 (비우면 원래 이름)</small></h4>' + Object.keys(TD_AUTO_NAME).map(k => `<div class="tdx-tg"><button type="button" class="tdx-swb iczno" data-tdoff="${k}" aria-pressed="${!sw(k)}" aria-label="${esc(S.x.names[k] || TD_AUTO_NAME[k])} ${sw(k) ? '켜기' : '끄기'}"><span class="tdx-swi${sw(k) ? ' off' : ''}"></span></button><input type="text" maxlength="30" data-tdaname="${k}" value="${esc(S.x.names[k] || TD_AUTO_NAME[k])}" placeholder="${esc(TD_AUTO_NAME[k])}" aria-label="이름: ${esc(TD_AUTO_NAME[k])}"></div>`).join('')
-        : '<h4 class="tdx-sh">오늘만 할 일 <small>내일이면 사라져요</small></h4>' + (S.x.extra.length ? S.x.extra.map(v => `<div class="tdx-er tdx-xr"><input type="text" maxlength="80" data-tdxname="${esc(v.id)}" value="${esc(v.t)}" aria-label="오늘만 할 일 이름"><button type="button" class="tdx-sq del iczno" data-tdxdel="${esc(v.id)}" aria-label="지우기: ${esc(v.t)}">✕</button></div>`).join('') : '<p class="tdx-foot">아직 없어요</p>')
-      + '<form class="td-add" id="tdx-addf" autocomplete="off"><input type="text" maxlength="80" id="tdx-addt" placeholder="오늘만 할 일 적기" aria-label="오늘만 할 일 적기"><button type="submit" class="btn pri iczno">추가</button></form>')
-      + '<div class="tdx-okr"><button type="button" class="tdx-ok iczno" data-tdedit="0" aria-label="저장" title="저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg></button></div>'; }
-  else if (tdTab === 'f') {
-    { const hid = S.x.fixed.length - S.f.length;
-      h = '<p class="tdx-d">매일 저절로 나와요. 자정이 지나면 체크가 풀려요.</p>' + (S.f.length ? S.f.map(v => tdRow(v)).join('') : `<p class="hw-foot">${S.x.fixed.length ? '오늘은 할 차례인 일이 없어요' : '아직 매일 할 일이 없어요'}</p>`) + (hid > 0 ? `<p class="tdx-foot">오늘 요일이 아니라 숨은 할 일 ${hid}개</p>` : '') +
-        (tdCanEdit() ? '' : '<p class="tdx-foot">매일 할 일은 관리자가 고쳐요</p>'); } }
-  else if (tdTab === 'a') { const off = S.allAuto.filter(v => S.x.off.includes(v.id));
-    h = '<p class="tdx-d">사이트가 알아서 보여 줘요. 다 되면 저절로 체크돼요. 오른쪽 단추를 누르면 그 화면으로 가요.</p>' + (S.a.length ? S.a.map(v => tdRow(v, `<button type="button" class="td-go iczno" data-tdgo="${v.go}">${TD_GO[v.go] || ''} ›</button>`)).join('') : '<p class="hw-foot">지금은 사이트가 알려 줄 일이 없어요</p>') +
-      (off.length && !tdCanEdit() ? `<p class="tdx-foot">꺼 둔 알림 ${off.length}개</p>` : ''); }
-  else { h = '<p class="tdx-d">오늘 하루만 할 일이에요. 내일이 되면 사라져요.</p>' + (S.t.length ? S.t.map(v => tdRow(v, (tdCanEdit() || v.by === saleMe()) ? `<button type="button" class="td-del iczno" data-tdxdel="${esc(v.id)}" aria-label="지우기: ${esc(v.t)}">✕</button>` : '')).join('') : '<p class="hw-foot">아직 없어요</p>') +
-    '<form class="td-add" id="tdx-addf" autocomplete="off"><input type="text" maxlength="80" id="tdx-addt" placeholder="예: 반품 상자 우체국에 가져가기" aria-label="오늘만 할 일 적기"><button type="submit" class="btn pri iczno">추가</button></form>'; }
-  $('td-in').classList.toggle('tded', ed || (tdTab === 'a' && tdSwOpen && tdCanEdit())); if (b._h !== h) { b.innerHTML = h; b._h = h; } tdFade(); }
+function tdList(S) { const b = $('tdx-b'); if (!b) return; if (b.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  let h = ''; const ed = tdEdit && tdCanEdit();
+  if (ed) h = tdEditHtml(S);
+  else if (tdTab === 'f') h = S.f.length ? S.f.map(v => tdRow(v, `<span class="td-rp">${esc(v.rep)}</span>`)).join('') : `<p class="hw-foot">${tdMD(S.sel)}에 할 일이 없어요${tdCanEdit() ? ' · [＋ 추가]로 넣어요' : ''}</p>`;
+  else if (tdTab === 'a') h = !S.isT ? '<p class="hw-foot">사이트 알림은 오늘 날짜에만 보여요</p>' : S.a.length ? S.a.map(v => tdRow(v, `<button type="button" class="td-go iczno" data-tdgo="${v.go}">${TD_GO[v.go] || ''} ›</button>`)).join('') : '<p class="hw-foot">지금은 사이트가 알려 줄 일이 없어요</p>';
+  else if (tdTab === 'm') h = (S.m.length ? S.m.map(v => `<div class="td-mm"><p>${esc(v.t)}</p><small>${esc(v.sub)}</small>${tdCanEdit() || v.by === saleMe() ? `<button type="button" class="td-del iczno" data-tdmdel="${esc(v.id)}" aria-label="메모 지우기">✕</button>` : ''}</div>`).join('') : `<p class="hw-foot">${tdMD(S.sel)} 메모가 없어요</p>`)
+    + `<form class="td-add" id="td-mf" autocomplete="off"><input type="text" maxlength="200" id="td-mt" placeholder="이날 메모 적기" aria-label="메모 적기" value="${esc(tdMemo)}"><button type="submit" class="td-sq iczno" aria-label="메모 저장" title="메모 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg></button></form>`;
+  else { const cnt = t => S.I.filter(v => v.type === t && v.st !== '완료').length, L = S.I.filter(v => !tdIF || v.type === tdIF);
+    h = `<div class="td-isum">${Object.keys(TD_IT).map(t => `<button type="button" class="${tdIF === t ? 'on' : ''} iczno" data-tdif="${t}" style="--c:${TD_IT[t]}" aria-pressed="${tdIF === t}"><span>${t}</span><b>${cnt(t)}</b></button>`).join('')}</div>
+      <div class="td-ish"><span>${tdIF ? esc(tdIF) : '전체'} · ${L.length}건</span><button type="button" class="td-adds iczno" data-tdparcel="1">＋ 택배사고</button></div>`
+      + (L.length ? L.map(v => `<button type="button" class="td-ir iczno" data-tdiss="${esc(v.id)}"><span class="td-ic" style="background:${TD_IT[v.type]}">${v.type}</span><span class="td-it"><b>${esc(v.item || '(품목 없음)')}</b><small>${Number(v.day.slice(5, 7))}/${Number(v.day.slice(8))}${v.oid ? ' · 주문 ' + esc(v.oid.slice(-7)) : ''}${v.re ? ' · 재배송 ' + esc(v.re) : v.m ? ' · ' + esc(v.m) : ''}</small></span><span class="td-is" style="--c:${TD_ISTC[v.st]}">${v.st}</span></button>`).join('') : '<p class="hw-foot">이슈가 없어요</p>');
+    if (Date.now() - tdClaimAt > 5 * 60e3) { tdClaimAt = Date.now(); try { claimSync(); } catch (e) {} } }
+  if (b._h !== h) { b.innerHTML = h; b._h = h; } $('td-in').classList.toggle('tded', ed); tdFade(); }
+function tdEditHtml(S) { const x = S.x, sw = k => x.off.includes(k);
+  return '<p class="tdx-foot" style="margin-top:6px">고치는 중이에요. 칸에서 나가면 저장돼요. 다 고치면 위의 저장 아이콘을 눌러요.</p>'
+    + '<h4 class="tdx-sh">할 일 <small>새 할 일은 [＋ 추가]로 더해요</small></h4>' + (x.fixed.length ? x.fixed.map((v, i) => `<div class="tdx-e"><div class="tdx-er"><input type="text" maxlength="60" value="${esc(v.t)}" data-tdname="${esc(v.id)}" aria-label="할 일 이름"><button type="button" class="tdx-sq iczno" data-tdmv="-1" data-id="${esc(v.id)}" aria-label="위로"${i ? '' : ' disabled'}>▲</button><button type="button" class="tdx-sq iczno" data-tdmv="1" data-id="${esc(v.id)}" aria-label="아래로"${i < x.fixed.length - 1 ? '' : ' disabled'}>▼</button><button type="button" class="tdx-sq del iczno" data-tddel="${esc(v.id)}" aria-label="지우기">✕</button></div><div class="tdx-chips"><span class="td-rp">${esc(tdRepTxt(v))}</span>${v.time ? `<span class="td-rp">${esc(v.time)} 알림</span>` : ''}</div></div>`).join('') : '<p class="tdx-foot">아직 없어요. [＋ 추가]로 넣어요</p>')
+    + '<h4 class="tdx-sh">사이트 알림 <small>끄기 · 이름 바꾸기 (비우면 원래 이름)</small></h4>' + Object.keys(TD_AUTO_NAME).map(k => `<div class="tdx-tg"><button type="button" class="tdx-swb iczno" data-tdoff="${k}" aria-pressed="${!sw(k)}" aria-label="${esc(x.names[k] || TD_AUTO_NAME[k])} ${sw(k) ? '켜기' : '끄기'}"><span class="tdx-swi${sw(k) ? ' off' : ''}"></span></button><input type="text" maxlength="30" data-tdaname="${k}" value="${esc(x.names[k] || TD_AUTO_NAME[k])}" placeholder="${esc(TD_AUTO_NAME[k])}" aria-label="이름: ${esc(TD_AUTO_NAME[k])}"></div>`).join(''); }
 function tdFade() { const b = $('tdx-b'); if (b) b.parentElement.classList.toggle('end', b.scrollTop + b.clientHeight >= b.scrollHeight - 4); }
-function tdOpen(tab, edit) { const ch = tdTab !== (tab || tdTab); tdTab = tab || tdTab; tdEdit = !!edit; tdOpenOn = true; $('td-in').classList.remove('hidden'); tdRender(); if (ch || edit) { const b = $('tdx-b'); if (b) b.scrollTop = 0; tdFade(); }
-  if (ostOn() && Date.now() - tdHoldAt > 10 * 60e3) { tdHoldAt = Date.now(); try { dsLoadHolds().then(() => tdRenderAll()).catch(() => {}); } catch (e) {} } }
-function tdClose() { tdOpenOn = false; tdEdit = false; const d = $('td-in'); if (d) d.classList.add('hidden'); try { tdRender(); } catch (e) {} }
-function tdGo(go) { tdClose(); const tab = t => { const b = document.querySelector('.tab[data-t="' + t + '"]'); if (b && !b.classList.contains('on')) b.click(); };
+function tdGo(go) { const tab = t => { const b = document.querySelector('.tab[data-t="' + t + '"]'); if (b && !b.classList.contains('on')) b.click(); };
   if (go === 'run') { tab('run'); subSet('run', 'order', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (go === 'hold') { tab('run'); subSet('run', 'order', true); setTimeout(() => { try { dsOpen(); } catch (e) {} }, 120); }
   else if (go === 'inv') { tab('run'); subSet('run', 'inv'); }
@@ -10661,37 +10744,100 @@ function tdGo(go) { tdClose(); const tab = t => { const b = document.querySelect
   else if (go === 'backup') { tab('home'); setTimeout(() => { const b = $('hm-bakgo'); if (b) h5Hl(b); }, 80); }
   else if (go === 'memo') { tab('home'); setTimeout(() => { const h = $('hmfb'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }
   else { tab(go); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
-document.addEventListener('click', e => { if (!e.target.closest) return;
-  const tb = e.target.closest('[data-tdtab]'); if (tb) { const ed = tb.dataset.tdedit === '1'; if (tdEdit && tdOpenOn && !ed) { tdTab = tb.dataset.tdtab; tdRender(); const b = $('tdx-b'); if (b) b.scrollTop = 0; return; } if (tdOpenOn && !ed && tdTab === tb.dataset.tdtab) tdClose(); else tdOpen(tb.dataset.tdtab, ed); return; }
-  const ck = e.target.closest('[data-tdck]'); if (ck) { const k = ck.dataset.tdck; tdSave(x => { if (x.done[k]) delete x.done[k]; else x.done[k] = { w: saleMe(), at: tdNowHM() }; }); return; }
-  const go = e.target.closest('[data-tdgo]'); if (go) { tdGo(go.dataset.tdgo); return; }
-  const ed = e.target.closest('[data-tdedit]'); if (ed) { if (!tdCanEdit()) return; tdEdit = ed.dataset.tdedit === '1'; if (tdEdit && !tdOpenOn) tdTab = 'f'; tdOpenOn = true; $('td-in').classList.remove('hidden'); tdRender(); const b = $('tdx-b'); if (b) b.scrollTop = 0; tdFade(); return; }
-  if (!tdCanEdit()) { const xd = e.target.closest('[data-tdxdel]'); if (xd) tdSave(x => { x.extra = x.extra.filter(v => !(v.id === xd.dataset.tdxdel && v.by === saleMe())); }); return; }
-  const xd = e.target.closest('[data-tdxdel]'); if (xd) { tdSave(x => { x.extra = x.extra.filter(v => v.id !== xd.dataset.tdxdel); delete x.done['x:' + xd.dataset.tdxdel]; }); return; }
-  const af = e.target.closest('[data-tdaddf]'); if (af) { tdSave(x => { x.fixed.push({ id: 'f' + Date.now().toString(36), t: '새 할 일', days: 'all', time: '' }); }); setTimeout(() => { const L = document.querySelectorAll('[data-tdname]'); const i = L[L.length - 1]; if (i) { i.focus(); i.select(); } }, 80); return; }
-  const dl = e.target.closest('[data-tddel]'); if (dl) { if (!dl.dataset.sure) { dl.dataset.sure = 1; dl.classList.add('sure'); dl.textContent = '지울까요?'; setTimeout(() => { if (dl.isConnected) { delete dl.dataset.sure; dl.classList.remove('sure'); dl.textContent = '✕'; } }, 3000); return; } tdSave(x => { x.fixed = x.fixed.filter(v => v.id !== dl.dataset.tddel); }); return; }
-  const mv = e.target.closest('[data-tdmv]'); if (mv) { tdSave(x => { const i = x.fixed.findIndex(v => v.id === mv.dataset.id), j = i + Number(mv.dataset.tdmv); if (i < 0 || j < 0 || j >= x.fixed.length) return; [x.fixed[i], x.fixed[j]] = [x.fixed[j], x.fixed[i]]; }); return; }
-  const dy = e.target.closest('[data-tddays]'); if (dy) { tdSave(x => { const v = x.fixed.find(v => v.id === dy.dataset.tddays); if (v) { const i = TD_DAYS.findIndex(d => d[0] === v.days); v.days = TD_DAYS[(i + 1) % TD_DAYS.length][0]; } }); return; }
-  const tm = e.target.closest('[data-tdtime]'); if (tm) { tdSave(x => { const v = x.fixed.find(v => v.id === tm.dataset.tdtime); if (v) { const i = TD_TIMES.indexOf(v.time || ''); v.time = TD_TIMES[(i + 1) % TD_TIMES.length]; } }); return; }
-  const of = e.target.closest('[data-tdoff]'); if (of) { const k = of.dataset.tdoff; tdSave(x => { x.off = x.off.includes(k) ? x.off.filter(v => v !== k) : x.off.concat([k]); }); return; }
+
+// ---------- 추가 창 · 이슈 창 (가운데 작은 창) ----------
+function tdDlg(html) { let d = $('tddlg'); if (!d) { d = document.createElement('div'); d.className = 'cfx'; d.id = 'tddlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); document.body.appendChild(d); }
+  const a = document.activeElement, keep = a && d.contains(a) && a.id ? a.id : '', val = keep && a.value !== undefined ? a.value : null;
+  d.innerHTML = `<div class="cfx-b td-dlg">${html}</div>`; if (keep && $(keep)) { const e = $(keep); if (val !== null) e.value = val; e.focus(); } }
+function tdDlgClose() { const d = $('tddlg'); if (d) d.remove(); tdAdd = null; tdIss = null; tdRe = null; }
+function tdAddHtml() { const A = tdAdd, wk = A.wk || [];
+  return `<div class="td-dh"><b>${tdMD(tdSel || tdToday())}에 할 일 추가</b><button type="button" class="td-x iczno" data-tddx="1" aria-label="닫기">✕</button></div>
+    ${A.rep === 'date' ? `<div class="td-rng" role="group" aria-label="기간"><input type="number" id="td-m1" min="1" max="12" inputmode="numeric" value="${esc(A.m1)}" aria-label="시작 월"><span>월</span><input type="number" id="td-d1" min="1" max="31" inputmode="numeric" value="${esc(A.d1)}" aria-label="시작 일"><span>일 ~</span><input type="number" id="td-m2" min="1" max="12" inputmode="numeric" value="${esc(A.m2)}" aria-label="끝 월"><span>월</span><input type="number" id="td-d2" min="1" max="31" inputmode="numeric" value="${esc(A.d2)}" aria-label="끝 일"><span>일</span></div>` : ''}
+    <div class="td-seg">${TD_REP.map(([k, l]) => `<button type="button" class="${A.rep === k ? 'on' : ''} iczno" data-tdrep="${k}" aria-pressed="${A.rep === k}">${l}</button>`).join('')}</div>
+    <p class="td-hint">${A.rep === 'date' ? '적은 날에만 나와요 · 하루면 같은 날짜로 적어요' : '한 번 더 누르면 기간으로 돌아가요'}</p>
+    ${A.rep === 'weekly' ? `<div class="td-fl">요일 (여러 개 고를 수 있어요)<div class="td-wk">${Array.from(TD_WD).map((w, i) => `<button type="button" class="${wk.includes(i) ? 'on' : ''} iczno" data-tdwk="${i}" aria-pressed="${wk.includes(i)}">${w}</button>`).join('')}</div></div>` : ''}
+    ${A.rep === 'monthly' ? `<div class="td-fl">매월 며칠<div class="td-md"><button type="button" class="tdx-sq iczno" data-tdmd="-1" aria-label="하루 앞">−</button><b>${A.md}일</b><button type="button" class="tdx-sq iczno" data-tdmd="1" aria-label="하루 뒤">＋</button></div></div>` : ''}
+    <label class="td-fl">할 일<input type="text" id="td-an" maxlength="60" placeholder="예: 포장재 주문하기" value="${esc(A.t || '')}"></label>
+    <label class="td-fl">알림 시간 (안 넣어도 돼요 · 지나면 칸이 깜빡여요)<input type="time" id="td-at" value="${esc(A.time || '')}"></label>
+    <p class="msg err" id="td-am"></p><div class="td-da"><button type="button" class="tdx-ok iczno" data-tdasave="1" aria-label="저장" title="저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg></button></div>`; }
+function tdIssHtml() { const S = tdState(), v = S.I.find(z => z.id === tdIss); if (!v) return '<p class="msg">이슈를 찾지 못했어요</p><div class="td-da"><button type="button" class="btn iczno" data-tddx="1">닫기</button></div>';
+  const R = tdRe || {}, adm = tdCanEdit();
+  return `<div class="td-dh"><span class="td-ic" style="background:${TD_IT[v.type]}">${v.type}</span><b>${esc(v.item || '(품목 없음)')}</b><button type="button" class="td-x iczno" data-tddx="1" aria-label="닫기">✕</button></div>
+    <div class="d">${v.oid ? '주문 ' + esc(v.oid) + ' · ' : ''}${tdMD(v.day)}<br>${esc(v.text || '')}</div>
+    <div class="td-fl">상태<div class="td-seg">${TD_IST.map(s => `<button type="button" class="${v.st === s ? 'on' : ''} iczno" data-tdist="${s}" style="--c:${TD_ISTC[s]}" aria-pressed="${v.st === s}">${s}</button>`).join('')}</div></div>
+    ${v.re ? `<p class="td-ok">✓ 재배송 ${esc(v.re)}</p>` : `<div class="td-fl">처리 방법<div class="td-seg">${['재배송', '환불', '처리 없음'].map(m => `<button type="button" class="${(R.open ? '재배송' : v.m) === m ? 'on' : ''} iczno" data-tdmeth="${m}" aria-pressed="${(R.open ? '재배송' : v.m) === m}">${m}</button>`).join('')}</div></div>`}
+    ${R.open && !v.re ? (!adm ? '<p class="msg">재배송 등록은 관리자만 할 수 있어요</p>' : !v.oid ? '<p class="msg">주문번호가 없는 이슈라 카페24에 올릴 수 없어요</p>' : `<div class="td-re"><b>📦 재배송 · 새로 보내는 택배</b><small>택배사는 송장 등록에 쓰는 택배사로 올라가요</small>
+      <label class="td-fl">송장번호<input type="text" id="td-trk" inputmode="numeric" maxlength="20" placeholder="예: 6789 1234 5678" value="${esc(R.trk || '')}"></label>
+      ${R.ask ? `<div class="td-ask"><b>카페24 주문 ${esc(v.oid)}에 재배송 송장을 올릴까요?</b><br>송장 ${esc(R.trk)}<br><small>카페24 송장 칸에 올리고, 관리자 메모에도 남겨요. 상태는 '완료'가 돼요.</small><div class="td-da"><button type="button" class="btn iczno" data-tdreno="1">취소</button><button type="button" class="btn pri iczno" data-tdreyes="1"${R.busy ? ' disabled' : ''}>${R.busy ? '올리는 중…' : '올리기'}</button></div></div>` : '<button type="button" class="btn pri iczno" data-tdreask="1">카페24에 재배송 등록</button>'}
+      ${R.err ? `<p class="msg err">${esc(R.err)}</p>` : ''}</div>`) : ''}
+    ${v.log.length ? `<p class="td-log">기록: ${v.log.slice(-6).map(l => esc([l.at, l.w, l.t].filter(Boolean).join(' '))).join(' → ')}</p>` : ''}`; }
+const tdLog = (x, id, t) => { const s = x.ist[id] = x.ist[id] || {}; s.log = (s.log || []).concat([{ at: (new Date().getMonth() + 1) + '/' + new Date().getDate() + ' ' + tdNowHM(), w: saleMe(), t }]).slice(-20); return s; };
+async function tdReship() { const S = tdState(), v = S.I.find(z => z.id === tdIss), R = tdRe; if (!v || !R) return; R.busy = true; R.err = ''; tdDlg(tdIssHtml());
+  try { const d = await c24Call('/reship', { method: 'POST', body: JSON.stringify({ order_id: v.oid, tracking_no: R.trk, shipping_company_code: String(c24Cfg().carrier || ''), kind: v.type }) });
+    const txt = (d.carrier ? d.carrier + ' ' : '') + R.trk.replace(/\D/g, '');
+    await tdSave(x => { const s = tdLog(x, v.id, '재배송 ' + txt + (d.shipOk ? '' : ' (메모로만 남김)')); s.st = '완료'; s.m = '재배송'; s.re = txt; });
+    tdRe = d.shipOk ? null : { open: false, err: '' }; if (!d.shipOk) alert('카페24 송장 칸에는 못 넣었어요. 관리자 메모에 재배송 송장을 남겼어요.\n(' + (d.msg || '') + ')'); }
+  catch (e) { R.busy = false; R.err = /404|찾지 못한 경로|Not Found/i.test(String(e.message || e)) ? '새 worker.js를 Cloudflare에 붙여 넣어 배포해야 재배송을 올릴 수 있어요' : String(e.message || e); }
+  if (tdIss) tdDlg(tdIssHtml()); }
+// ---------- 누르기 ----------
+document.addEventListener('click', e => { if (!e.target.closest) return; let b;
+  if ((b = e.target.closest('[data-tdcal]'))) { tdCalOpen = !tdCalOpen; try { localStorage.setItem('h5_tdcal', tdCalOpen ? '1' : '0'); } catch (er) {} tdRender(); return; }
+  if ((b = e.target.closest('[data-tdday]'))) { tdSel = b.dataset.tdday; tdRender(); return; }
+  if ((b = e.target.closest('[data-tdmon]'))) { const S = tdState(), m = dOf((tdMon || S.sel.slice(0, 7)) + '-01'); m.setMonth(m.getMonth() + Number(b.dataset.tdmon)); tdMon = isoDate(m).slice(0, 7); tdRender(); return; }
+  if ((b = e.target.closest('[data-tdstep]'))) { const d = dOf(tdSel || tdToday()); d.setDate(d.getDate() + Number(b.dataset.tdstep)); tdSel = isoDate(d); tdMon = tdSel.slice(0, 7); tdRender(); return; }
+  if ((b = e.target.closest('[data-tdtab]'))) { tdTab = b.dataset.tdtab; tdRender(); const x = $('tdx-b'); if (x) x.scrollTop = 0; tdFade(); return; }
+  if ((b = e.target.closest('[data-tdedit]'))) { if (!tdCanEdit()) return; tdEdit = b.dataset.tdedit === '1'; tdRender(); const x = $('tdx-b'); if (x) x.scrollTop = 0; return; }
+  if ((b = e.target.closest('[data-tdck]'))) { const k = b.dataset.tdck, day = tdSel || tdToday(); tdSave(x => { const m = x.dmap[day] = x.dmap[day] || {}; if (m[k]) delete m[k]; else m[k] = { w: saleMe(), at: tdNowHM() }; }); return; }
+  if ((b = e.target.closest('[data-tdgo]'))) { tdGo(b.dataset.tdgo); return; }
+  if ((b = e.target.closest('[data-tdif]'))) { tdIF = tdIF === b.dataset.tdif ? '' : b.dataset.tdif; tdRender(); return; }
+  if ((b = e.target.closest('[data-tdmdel]'))) { const id = b.dataset.tdmdel, day = tdSel || tdToday(); tdSave(x => { x.memos[day] = (x.memos[day] || []).filter(v => !(v.id === id && (tdCanEdit() || v.by === saleMe()))); }); return; }
+  if ((b = e.target.closest('[data-tdparcel]'))) { try { issCat = 'parcel'; issDay = tdSel || tdToday(); issOpenModal(null); } catch (er) { alert('택배사고 창을 열지 못했어요'); } return; }
+  if ((b = e.target.closest('[data-tdadd]'))) { if (!tdCanEdit()) return; const day = tdSel || tdToday(); const dd0 = dOf(day); tdAdd = { rep: 'date', m1: dd0.getMonth() + 1, d1: dd0.getDate(), m2: dd0.getMonth() + 1, d2: dd0.getDate(), y: dd0.getFullYear(), wk: [dd0.getDay()], md: dd0.getDate(), t: '', time: '' }; tdDlg(tdAddHtml()); setTimeout(() => { const i = $('td-an'); if (i) i.focus(); }, 30); return; }
+  if ((b = e.target.closest('[data-tdiss]'))) { tdIss = b.dataset.tdiss; tdRe = null; tdDlg(tdIssHtml()); return; }
+  // 창 안
+  if (e.target.id === 'tddlg' || e.target.closest('[data-tddx]')) { tdDlgClose(); return; }
+  const keepA = () => { if (!tdAdd) return; const n = $('td-an'), t = $('td-at'); if (n) tdAdd.t = n.value; if (t) tdAdd.time = t.value; ['m1', 'd1', 'm2', 'd2'].forEach(k => { const i = $('td-' + k); if (i) tdAdd[k] = i.value; }); };
+  if ((b = e.target.closest('[data-tdrep]')) && tdAdd) { keepA(); tdAdd.rep = tdAdd.rep === b.dataset.tdrep ? 'date' : b.dataset.tdrep; tdDlg(tdAddHtml()); return; }
+  if ((b = e.target.closest('[data-tdwk]')) && tdAdd) { keepA(); const i = Number(b.dataset.tdwk); tdAdd.wk = tdAdd.wk.includes(i) ? tdAdd.wk.filter(v => v !== i) : tdAdd.wk.concat([i]).sort(); tdDlg(tdAddHtml()); return; }
+  if ((b = e.target.closest('[data-tdmd]')) && tdAdd) { keepA(); tdAdd.md = Math.min(31, Math.max(1, tdAdd.md + Number(b.dataset.tdmd))); tdDlg(tdAddHtml()); return; }
+  if ((b = e.target.closest('[data-tdasave]')) && tdAdd) { keepA(); const A = tdAdd, m = $('td-am'), t = (A.t || '').trim();
+    if (!t) { m.textContent = '할 일을 적어 주세요'; $('td-an').focus(); return; } let rs = '', re = ''; if (A.rep === 'date') { const mk = (y, mo, dd) => { mo = Number(mo); dd = Number(dd); if (!(mo >= 1 && mo <= 12 && dd >= 1 && dd <= 31)) return ''; const dt = new Date(y, mo - 1, dd); return dt.getMonth() === mo - 1 ? isoDate(dt) : ''; };
+      rs = mk(A.y, A.m1, A.d1); re = mk(A.y, A.m2 || A.m1, A.d2 || A.d1); if (rs && re && re < rs) re = mk(A.y + 1, A.m2, A.d2);
+      if (!rs || !re) { m.textContent = '월 · 일을 확인해 주세요 (예: 12월 1일 ~ 12월 3일)'; return; } } if (A.rep === 'weekly' && !A.wk.length) { m.textContent = '요일을 하나 이상 골라 주세요'; return; }
+    const v = { id: 'f' + Date.now().toString(36), t: t.slice(0, 60), rep: A.rep, time: A.time || '' }; if (A.rep === 'date') { v.date = rs; if (re !== rs) v.end = re; } if (A.rep === 'weekly') v.wk = A.wk; if (A.rep === 'monthly') v.md = A.md;
+    tdDlgClose(); tdTab = 'f'; if (v.rep === 'date') { tdSel = v.date; tdMon = v.date.slice(0, 7); } tdSave(x => { x.fixed.push(v); }); return; }
+  if ((b = e.target.closest('[data-tdist]')) && tdIss) { const st = b.dataset.tdist, id = tdIss; tdSave(x => { const s = tdLog(x, id, st); s.st = st; }).then(() => { if (tdIss) tdDlg(tdIssHtml()); }); return; }
+  if ((b = e.target.closest('[data-tdmeth]')) && tdIss) { const m = b.dataset.tdmeth, id = tdIss;
+    if (m === '재배송') { tdRe = { open: true, trk: '', ask: false }; tdDlg(tdIssHtml()); setTimeout(() => { const i = $('td-trk'); if (i) i.focus(); }, 30); return; }
+    tdRe = null; tdSave(x => { const s = tdLog(x, id, m); s.m = m; }).then(() => { if (tdIss) tdDlg(tdIssHtml()); }); return; }
+  if ((b = e.target.closest('[data-tdreask]')) && tdRe) { const i = $('td-trk'); tdRe.trk = i ? i.value.trim() : ''; if (tdRe.trk.replace(/[^0-9A-Za-z]/g, '').length < 8) { tdRe.err = '송장번호를 확인해 주세요'; tdDlg(tdIssHtml()); return; } tdRe.err = ''; tdRe.ask = true; tdDlg(tdIssHtml()); return; }
+  if ((b = e.target.closest('[data-tdreno]')) && tdRe) { tdRe.ask = false; tdDlg(tdIssHtml()); return; }
+  if ((b = e.target.closest('[data-tdreyes]')) && tdRe && !tdRe.busy) { tdReship(); return; }
+  // 고치기
+  if (!tdCanEdit()) return;
+  if ((b = e.target.closest('[data-tddel]'))) { if (!b.dataset.sure) { b.dataset.sure = 1; b.classList.add('sure'); b.textContent = '지울까요?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.classList.remove('sure'); b.textContent = '✕'; } }, 3000); return; } tdSave(x => { x.fixed = x.fixed.filter(v => v.id !== b.dataset.tddel); }); return; }
+  if ((b = e.target.closest('[data-tdmv]'))) { tdSave(x => { const i = x.fixed.findIndex(v => v.id === b.dataset.id), j = i + Number(b.dataset.tdmv); if (i < 0 || j < 0 || j >= x.fixed.length) return; [x.fixed[i], x.fixed[j]] = [x.fixed[j], x.fixed[i]]; }); return; }
+  if ((b = e.target.closest('[data-tdoff]'))) { const k = b.dataset.tdoff; tdSave(x => { x.off = x.off.includes(k) ? x.off.filter(v => v !== k) : x.off.concat([k]); }); return; }
 });
-// 이름 고치기: 칸에서 나가면 저장 (지운 칸은 '새 할 일'로)
-document.addEventListener('change', e => { const a = e.target.closest && e.target.closest('[data-tdaname]'); if (!a || !tdCanEdit()) return; const k = a.dataset.tdaname, v = a.value.trim().slice(0, 30); a.blur();
-  tdSave(x => { if (!v || v === TD_AUTO_NAME[k]) delete x.names[k]; else x.names[k] = v; }); });
-document.addEventListener('change', e => { const a = e.target.closest && e.target.closest('[data-tdxname]'); if (!a || !tdCanEdit()) return; const id = a.dataset.tdxname, v = a.value.trim().slice(0, 80); a.blur(); if (!v) return tdRenderAll();
-  tdSave(x => { const t = x.extra.find(z => z.id === id); if (t) t.t = v; }); });
-document.addEventListener('keydown', e => { const a = e.target.closest && e.target.closest('[data-tdaname],[data-tdname],[data-tdxname]'); if (a && e.key === 'Enter') { e.preventDefault(); a.blur(); } });
-document.addEventListener('change', e => { const n = e.target.closest && e.target.closest('[data-tdname]'); if (!n) return; const id = n.dataset.tdname, t = n.value.trim() || '새 할 일'; n.blur(); tdSave(x => { const v = x.fixed.find(v => v.id === id); if (v) v.t = t; }); });
-document.addEventListener('submit', e => { if (e.target.id !== 'tdx-addf') return; e.preventDefault(); const i = $('tdx-addt'), t = i.value.trim(); if (!t) { i.focus(); return; } i.value = ''; i.blur();
-  tdSave(x => { x.extra.push({ id: 'x' + Date.now().toString(36), t: t.slice(0, 80), by: saleMe(), at: tdNowHM() }); }); });
+document.addEventListener('change', e => { if (!e.target.closest) return; const a = e.target.closest('[data-tdaname]'), n = e.target.closest('[data-tdname]');
+  if (a && tdCanEdit()) { const k = a.dataset.tdaname, v = a.value.trim().slice(0, 30); a.blur(); tdSave(x => { if (!v || v === TD_AUTO_NAME[k]) delete x.names[k]; else x.names[k] = v; }); return; }
+  if (n && tdCanEdit()) { const id = n.dataset.tdname, t = n.value.trim() || '새 할 일'; n.blur(); tdSave(x => { const v = x.fixed.find(v => v.id === id); if (v) v.t = t; }); } });
+document.addEventListener('input', e => { if (e.target.id === 'td-mt') tdMemo = e.target.value; });
+document.addEventListener('keydown', e => { const a = e.target.closest && e.target.closest('[data-tdaname],[data-tdname]'); if (a && e.key === 'Enter') { e.preventDefault(); a.blur(); } if (e.key === 'Escape' && $('tddlg')) tdDlgClose(); });
+document.addEventListener('submit', e => { if (e.target.id !== 'td-mf') return; e.preventDefault(); const i = $('td-mt'), t = i.value.trim(); if (!t) { i.focus(); return; } const day = tdSel || tdToday(); tdMemo = ''; i.value = ''; i.blur();
+  tdSave(x => { x.memos[day] = (x.memos[day] || []).concat([{ id: 'm' + Date.now().toString(36), t: t.slice(0, 200), by: saleMe(), at: tdNowHM() }]); }); });
 document.addEventListener('scroll', e => { if (e.target && e.target.id === 'tdx-b') tdFade(); }, true);
-document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('tdx-sw')) { tdSwOpen = e.target.open; const d = $('td-in'); if (d) d.classList.toggle('tded', tdSwOpen || tdEdit); tdFade(); } }, true);
-// 종 알림: 알림 시간이 지난 매일 할 일 · 마감 임박 · 저녁 6시 남은 할 일
-function tdNt() { const L = []; let S; try { S = tdState(); } catch (e) { return L; }
-  S.f.filter(v => !v.done && v.time && tdMinTo(v.time) <= 0).forEach(v => L.push({ k: 'todo', n: 1, cls: 'warn', t: '할 시간이에요 · ' + v.t, d: v.time + ' 알림 · 다 했으면 오늘 할 일에서 체크해요', go: 'home', tab: 'f' }));
-  const now = new Date(), rest = [...S.f, ...S.a, ...S.t].filter(v => !v.done);
-  if (now.getHours() >= 18 && rest.length) L.push({ k: 'todo', n: 1, cls: '', t: '오늘 할 일 ' + rest.length + '개가 남았어요', d: rest.slice(0, 3).map(v => v.t).join(' · ') + (rest.length > 3 ? ' 외' : ''), go: 'home', tab: rest[0].key[0] === 'f' ? 'f' : rest[0].key[0] === 'a' ? 'a' : 't' });
+// 이슈 관리에는 품목 이슈만 남겨요 (취소 · 반품 · 교환 · 택배사고는 To Do [이슈]로)
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tab[data-t=issue]')) { try { if (issCat !== 'item') { issCat = 'item'; renderIssue(); } } catch (er) {} } }, true);
+// 종 알림: 알림 시간이 지난 매일 할 일 · 저녁 6시 남은 할 일
+function tdNt() { const L = []; let S; tdSel = tdSel || ''; try { const keep = tdSel; tdSel = ''; S = tdState(); tdSel = keep; } catch (e) { return L; }
+  S.f.filter(v => v.late).forEach(v => L.push({ k: 'todo', n: 1, cls: 'warn', t: '할 시간이에요 · ' + v.t, d: '시간이 지났어요 · 다 했으면 To Do에서 체크해요', go: 'home', tab: 'f' }));
+  const rest = [...S.f, ...S.a].filter(v => !v.done);
+  if (new Date().getHours() >= 18 && rest.length) L.push({ k: 'todo', n: 1, cls: '', t: 'To Do ' + rest.length + '개가 남았어요', d: rest.slice(0, 3).map(v => v.t).join(' · ') + (rest.length > 3 ? ' 외' : ''), go: 'home', tab: rest[0].key[0] === 'f' ? 'f' : 'a' });
   return L; }
+function tdOpen(tab) { tdTab = tab || 'f'; tdSel = ''; tdMon = ''; tdRender(); }
+// 날이 바뀌면(자정) 오늘로 돌아와요
+setInterval(() => { try { if (tdSel && tdSel < tdToday() && !$('tddlg')) { /* 다른 날을 보고 있으면 그대로 둬요 */ } tdRender(); } catch (e) {} }, 60e3);
 // ---------- 홈 개선 메모 (고정 칸 · 중계 서버에 모아 둬요 · 마이크로 말해서 적기) ----------
 // 허브다섯메 메모: 같은 칸에서 [허브아이] [허브다섯메]로 바꿔 봐요 (중계 서버에 따로 모여요 · 처리 내용은 fb_notes_farm.json)
 let hmfbSite = 'hi', hmfbFL = null, hmfbFN = {}, hmfbFOld = false;

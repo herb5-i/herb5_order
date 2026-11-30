@@ -36,6 +36,7 @@ export default {
       if (url.pathname === '/hold/release' && req.method === 'POST') { needAdmin(who); return json(await holdRelease(env, (await req.json()).ids, '직접'), cors); }
       if (url.pathname === '/holds') return json(await holdList(env), cors);
       if (url.pathname === '/oaddr' && req.method === 'POST') { needAdmin(who); return json(await oAddr(env, await req.json(), who), cors); }   // 주문 배송지 바꾸기 (관리자만 · 택배 나가기 전까지)
+      if (url.pathname === '/reship' && req.method === 'POST') { needAdmin(who); return json(await reship(env, await req.json(), who), cors); }   // 이슈 재배송: 송장 등록을 해 보고, 메모로도 남겨요 (관리자만)
       if (url.pathname === '/omemo' && req.method === 'POST') return json(await oMemoAdd(env, await req.json(), who), cors);   // 주문 메모 남기기 (카페24 관리자 메모)
       if (url.pathname === '/omemo') return json(await oMemoList(env, url.searchParams.get('order_id')), cors);
       if (url.pathname === '/ostmove' && req.method === 'POST') { needAdmin(who); return json(await ostMove(env, await req.json()), cors); }   // 입금전 · 상품준비중 → 배송준비중 (관리자만)
@@ -633,6 +634,15 @@ async function oMemoAdd(env, b, who) { const oid = b && b.order_id, t = String((
   const token = await accessToken(env), r = await c24post(env, token, '/admin/orders/' + encodeURIComponent(oid) + '/memos', { shop_no: 1, request: { content: '[' + whoName(who) + '] ' + t, use_customer_inquiry: 'F', topfix: 'F' } });
   if (!r.ok) throw fail(r.st || 500, 'cafe24', '메모를 남기지 못했어요: ' + r.msg);
   return Object.assign({ ok: true }, await oMemoList(env, oid)); }
+async function reship(env, b, who) { const oid = b && b.order_id, trk = String((b && b.tracking_no) || '').replace(/[^0-9A-Za-z]/g, ''), kind = String((b && b.kind) || '이슈').slice(0, 10);
+  if (!oidOk(oid)) throw fail(400, 'oid', '주문번호를 확인해 주세요'); if (trk.length < 8) throw fail(400, 'trk', '송장번호를 확인해 주세요');
+  const token = await accessToken(env), carrier = await carrierOf(env, token, b && b.shipping_company_code);
+  let shipOk = false, shipMsg = '';
+  const r = await c24post(env, token, '/admin/shipments', { shop_no: 1, requests: [{ order_id: String(oid), tracking_no: trk, shipping_company_code: carrier.code, carrier_id: carrier.id, status: 'shipping' }] });
+  if (r.ok) shipOk = true; else shipMsg = r.msg;
+  const m = await c24post(env, token, '/admin/orders/' + encodeURIComponent(oid) + '/memos', { shop_no: 1, request: { content: '[' + whoName(who) + '] ' + kind + ' 재배송 · ' + (carrier.name || '택배') + ' ' + trk + (shipOk ? '' : ' (카페24 송장 칸에는 못 넣었어요: ' + shipMsg + ')'), use_customer_inquiry: 'F', topfix: 'F' } });
+  if (!shipOk && !m.ok) throw fail(r.st || 500, 'cafe24', '카페24에 재배송을 남기지 못했어요: ' + shipMsg);
+  return { ok: true, shipOk, memoOk: m.ok, carrier: carrier.name || '', msg: shipOk ? '' : shipMsg }; }
 async function oAddr(env, b, who) { const oid = b && b.order_id, R = (b && b.receiver) || {}, cut = (v, n) => String(v || '').trim().slice(0, n);
   if (!oidOk(oid)) throw fail(400, 'oid', '주문번호를 확인해 주세요');
   const req = { name: cut(R.name, 30), cellphone: cut(R.cellphone, 20), zipcode: cut(R.zipcode, 10), address1: cut(R.address1, 200), address2: cut(R.address2, 200), shipping_message: cut(R.shipping_message, 200) };

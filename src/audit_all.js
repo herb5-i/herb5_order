@@ -1,4 +1,4 @@
-// 전체 점검: 화면 폭마다 모든 탭 · 하위 메뉴 · 창을 열어서 (1) 화면 밖으로 삐져나감 (2) 글자 잘림 (3) 하위 메뉴마다 폭이 바뀜 (4) 스크립트 오류를 찾아요
+// 전체 점검: 화면 폭마다 모든 탭 · 하위 메뉴 · 창을 열어서 (1) 화면 밖으로 삐져나감 (2) 글자 잘림 (3) 하위 메뉴마다 폭이 바뀜 (4) 스크립트 오류 (5) 버튼 글씨 꺾임 · 아이콘 밀림(WRAP · ICON)을 찾아요
 const { chromium } = (() => { try { return require('playwright'); } catch (e) { return require('/opt/npm-tools/node_modules/playwright'); } })();
 const WS = (process.argv[2] || '360,412,768,1024,1280,1600').split(',').map(Number), DARK = process.argv[3] === 'dark';
 const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 'mockcrm.txt'), 'utf8').replace(/^ await p\.evaluate\(\(\) => \{/, '').replace(/\}\);\s*$/, '');
@@ -20,6 +20,16 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
       let sc = false; for (let a = e.parentElement; a; a = a.parentElement) { const c = getComputedStyle(a); if (/(auto|scroll|hidden)/.test(c.overflowX) && a.scrollWidth > a.clientWidth + 1 && a !== document.body && a !== document.documentElement) { sc = true; break; } if (c.position === 'fixed' && a.getBoundingClientRect().right > W + 2) { sc = true; break; } }
       if (!sc && (r.right > W + 1 || r.left < -1)) out.push('OUT ' + e.tagName + '.' + String(e.className).slice(0, 28) + (e.id ? '#' + e.id : '') + ' [' + Math.round(r.left) + '~' + Math.round(r.right) + '] "' + (e.textContent || '').trim().slice(0, 18) + '"');
       if (e.children.length === 0 && (e.textContent || '').trim() && /(hidden|clip)/.test(cs.overflowX) && cs.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 2 && !/INPUT|TEXTAREA|SELECT|svg|path/i.test(e.tagName)) out.push('CLIP ' + e.tagName + '.' + String(e.className).slice(0, 28) + ' "' + e.textContent.trim().slice(0, 20) + '"');
+    }));
+    // 버튼 밀림: 짧은 버튼 글씨가 두 줄로 꺾이거나, 아이콘이 글씨와 다른 줄로 밀린 것 (휴대폰에서 자주 생겨요)
+    root.forEach(R => R.querySelectorAll('button, [role=tab], [role=button], a.btn, label.chip, .chip').forEach(e => { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .2) return; if (!e.offsetParent && cs.position !== 'fixed') return;
+      const dc = e.closest('details:not([open])'); if (dc && !e.closest('summary')) return; if (e.closest('.cd-cal,.geo-map,.wmap,.td-cal')) return;
+      const txt = (e.innerText || '').trim(); if (!txt || txt.includes('\n')) return; const rg = document.createRange(); const tops = new Set(), boxes = [];
+      const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { if (!n.textContent.trim()) continue; const pe = n.parentElement; const ps = getComputedStyle(pe); if (ps.display === 'none' || ps.visibility === 'hidden' || pe.closest('.sr-only,.vh')) continue; let ab = false; for (let a = pe; a && a !== e; a = a.parentElement) if (/absolute|fixed/.test(getComputedStyle(a).position)) { ab = true; break; } if (ab) continue; rg.selectNodeContents(n); const nt = new Set(); for (const x of rg.getClientRects()) if (x.width > 2 && x.height > 2) { nt.add(Math.round((x.top + x.bottom) / 8)); boxes.push(x); } if (nt.size > 1) tops.add(n.textContent.trim()); }
+      const nm = e.tagName + '.' + String(e.className).slice(0, 24) + ' "' + txt.slice(0, 16) + '"';
+      if (txt.replace(/\s/g, '').length <= 12 && tops.size) out.push('WRAP ' + nm);
+      if (cs.display.includes('flex') && cs.flexDirection === 'row' && cs.flexWrap === 'nowrap' && boxes.length > 1) { const ys = boxes.map(x => (x.top + x.bottom) / 2); if (Math.max(...ys) - Math.min(...ys) > 8) out.push('WRAP ' + nm); }
+      const ic = e.querySelector(':scope > svg, :scope > .ic, :scope > img'); if (ic && boxes.length && cs.flexDirection !== 'column' && cs.display !== 'grid') { const q = ic.getBoundingClientRect(); const cy = (q.top + q.bottom) / 2; if (q.height > 2 && !boxes.some(x => cy >= x.top - 3 && cy <= x.bottom + 3)) out.push('ICON ' + nm); }
     }));
     // 겹침: 글자 · 버튼끼리 서로 겹치는지 (지도 · 달력 그림 안은 빼고)
     const L = []; root.forEach(R => R.querySelectorAll('*').forEach(e => { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .2) return; if (!e.offsetParent && cs.position !== 'fixed') return;
