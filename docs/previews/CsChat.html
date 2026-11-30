@@ -1,0 +1,173 @@
+<title>손님 AI 상담 미리보기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shop tool, friendly
+   IDEA the customer's phone chat on the left, the shop's issue desk on the right
+   PICTURE a working phone chat (shop / TalkTalk / SMS skins) feeding live request cards
+   COLOUR herb green #2f7d55 on soft #f6f7f4, orange note #b86b00
+   TYPE Noto Sans KR 800 + Noto Sans KR
+   LAYOUT laptop: check table on top, phone + staff desk side by side; phone: stacked */
+:root{color-scheme:light;--bg:#f6f7f4;--card:#fff;--ink:#1c2620;--mute:#5d6a62;--line:#dfe5dc;--acc:#2f7d55;--acc2:#e5efe7;--accT:#215c3e;--soft:#eef2ec;--warn:#b86b00;--warnBg:#fff4e2;--bad:#b3261e;--ok:#2f7d55}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121614;--card:#1a1f1c;--ink:#e8eee9;--mute:#9fb0a5;--line:#2c352f;--acc:#3f9a6c;--acc2:#21362a;--accT:#9fd9b6;--soft:#202722;--warn:#f2a600;--warnBg:#2e2512;--bad:#ff8a80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121614;--card:#1a1f1c;--ink:#e8eee9;--mute:#9fb0a5;--line:#2c352f;--acc:#3f9a6c;--acc2:#21362a;--accT:#9fd9b6;--soft:#202722;--warn:#f2a600;--warnBg:#2e2512;--bad:#ff8a80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 60px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:#b86b00;border-radius:99px;padding:4px 12px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 0}
+h2{font-size:19px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700;border-top:0}
+.yes{color:var(--ok);font-weight:800;white-space:nowrap}.part{color:var(--warn);font-weight:800;white-space:nowrap}.no{color:var(--bad);font-weight:800;white-space:nowrap}
+.demo{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tb{min-height:40px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tb[aria-pressed=true]{border-color:var(--acc);background:var(--acc2);color:var(--accT)}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:640px;max-width:400px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.ph{display:flex;align-items:center;gap:10px;padding:14px 16px;color:#fff;background:var(--acc)}
+.ph b{font-size:16px;flex:1}
+.ph small{opacity:.85;font-size:12px}
+.phone.talk .ph{background:#1fa463}
+.phone.sms .ph{background:#4b5563}
+.log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;background:var(--bg)}
+.log::-webkit-scrollbar{display:none}
+.me{align-self:flex-end;max-width:82%;background:var(--acc);color:#fff;border-radius:16px 16px 4px 16px;padding:8px 12px;font-size:14.5px;overflow-wrap:anywhere;white-space:pre-wrap}
+.phone.talk .me{background:#1fa463}.phone.sms .me{background:#3b82f6}
+.bot{align-self:flex-start;max-width:88%;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:14.5px;overflow-wrap:anywhere;white-space:pre-wrap}
+.sys{align-self:center;font-size:12.5px;color:var(--mute);background:var(--soft);border-radius:99px;padding:3px 10px;text-align:center}
+.err{color:var(--bad)}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mute);animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%{opacity:.3}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dots span{animation:none}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:flex-end}
+textarea{flex:1;min-height:44px;max-height:110px;resize:none;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:16px/1.4 inherit;font-family:inherit}
+.ib{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer;padding:0}
+.send{background:var(--acc);border-color:var(--acc);color:#fff}
+.desk{display:flex;flex-direction:column;gap:12px}
+.req{border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:12px;padding:10px 12px;background:var(--card);font-size:14px}
+.req.human{border-left-color:var(--bad)}
+.req b{font-size:15px}
+.req .meta{color:var(--mute);font-size:13px}
+.empty{color:var(--mute);font-size:14px;border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+.orders{font-size:14px}
+.orders code{background:var(--soft);border-radius:6px;padding:1px 6px;font-size:13px;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fb{background:var(--acc2);color:var(--accT);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px}
+.note{font-size:14px;color:var(--mute)}
+.q{margin:6px 0 0;font-size:15px}
+</style>
+
+<div class="wrap">
+  <div>
+    <span class="tag">미리보기 · 진짜 AI가 답해요 · 주문은 가짜 예시</span>
+    <h1>손님용 AI 상담사</h1>
+  </div>
+
+  <section class="card" aria-labelledby="chk">
+    <h2 id="chk">어디서 할 수 있나요? (확인 결과)</h2>
+    <div class="scroll" id="feas"><p class="note">확인 중이에요…</p></div>
+  </section>
+
+  <section class="card" aria-labelledby="how">
+    <h2 id="how">이렇게 돌아가요</h2>
+    <div class="flow"><span class="fb">손님 (쇼핑몰 · 톡톡 · 문자)</span>→<span class="fb">우리 중계 서버<br><small>주문 확인 · 하루 한도</small></span>→<span class="fb">AI (Claude)</span>→<span class="fb">답 + 접수</span>→<span class="fb">직원: 이슈 관리에서<br><small>[환불] [재배송] 결정</small></span></div>
+    <p class="note" style="margin:10px 0 0">AI는 <b>안내와 접수만</b> 해요. 환불 · 재배송 · 취소 확정은 지금처럼 직원(관리자)이 이슈 관리에서 눌러요. 손님에게는 처음에 "AI 상담사"라고 밝혀요.</p>
+  </section>
+
+  <div class="demo">
+    <div>
+      <div class="tabs" role="group" aria-label="채널">
+        <button class="tb" data-ch="mall" aria-pressed="true">쇼핑몰 채팅</button>
+        <button class="tb" data-ch="talk" aria-pressed="false">네이버 톡톡</button>
+        <button class="tb" data-ch="sms" aria-pressed="false">문자</button>
+      </div>
+      <div class="phone" id="phone">
+        <div class="ph"><b id="phT">허브아이 상담</b><small id="phS">AI 상담사 · 언제든</small></div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form id="f">
+          <button type="button" class="ib" id="pic" aria-label="사진 올리기 (예시)" title="사진 올리기 (예시)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 7"/></svg></button>
+          <textarea id="q" rows="1" placeholder="메시지를 입력하세요" aria-label="메시지"></textarea>
+          <button class="ib send" aria-label="보내기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+    </div>
+    <div class="desk">
+      <div class="card orders">
+        <h2>시험용 가짜 주문 (이 번호로 물어보세요)</h2>
+        <div><code>20261130-0000123</code> 전화 뒤 <code>1234</code> · 식용꽃 혼합 30송이 · <b>배송중</b></div>
+        <div><code>20261201-0000456</code> 전화 뒤 <code>5678</code> · 애플민트 100g × 2 · <b>배송준비중</b></div>
+        <div><code>20261128-0000789</code> 전화 뒤 <code>9012</code> · 로즈마리 100g · <b>배송완료</b></div>
+      </div>
+      <div class="card">
+        <h2>직원 화면 · 이슈 관리에 들어온 접수</h2>
+        <div id="reqs"><div class="empty">손님이 취소 · 반품 · 택배 사고를 말하면 여기에 카드가 생겨요</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="dec">
+    <h2 id="dec">정해 주세요</h2>
+    <p class="q"><b>①</b> 어느 채널부터 할까요? (추천: 쇼핑몰 채팅 → 네이버 톡톡 → 문자)</p>
+    <p class="q"><b>②</b> 손님 상담 하루 한도 (직원용 100번과 따로, 예: 하루 200번)</p>
+    <p class="q"><b>③</b> 사람 상담원 연결은 누가 받나요? (예: 종 알림 + 사장님 휴대폰 알림)</p>
+    <p class="q"><b>④</b> 반품 · 교환 기준 (몇 시간 안에 알려야 하는지, 사진 필수인지)</p>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id), log=$('log');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ORD={
+ '20261130-0000123':{p4:'1234',st:'배송중',items:'식용꽃 혼합 30송이 × 1',paid:'11/30(월) 10:12',ship:'11/30(월) 발송 · 택배 송장 123-4567-8901 (예시)',to:'김*수'},
+ '20261201-0000456':{p4:'5678',st:'배송준비중',items:'애플민트 100g × 2',paid:'12/1(화) 09:40',ship:'오늘 오후 발송 예정 (아직 포장 전)',to:'이*영'},
+ '20261128-0000789':{p4:'9012',st:'배송완료',items:'로즈마리 100g × 1',paid:'11/27(금) 12:30',ship:'11/28(토) 도착 완료',to:'박*진'}
+};
+const CH={mall:['허브아이 상담','AI 상담사 · 언제든','지금은 쇼핑몰 채팅창이야. 버튼은 없으니 글로만 답해.'],talk:['허브아이 · 톡톡','AI 상담사 · 언제든','지금은 네이버 톡톡이야. 글로만 답해.'],sms:['허브아이 (문자)','010-0000-0000 (예시)','지금은 휴대폰 문자야. 아주 짧게 (2~4줄, 이모지 0~1개) 답해.']};
+const EX=['주문 취소하고 싶어요','꽃이 시들어서 왔어요 😢','언제 받을 수 있어요?','사람이랑 얘기하고 싶어요'];
+let ch='mall',turns=[],busy=false,RULES='',sample=null,nReq=0;
+function add(cls,t,html){const d=document.createElement('div');d.className=cls;if(html)d.innerHTML=t;else d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+function start(){turns=[];log.innerHTML='';add('sys','오늘 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
+ add('bot',ch==='sms'?'[허브아이] 안녕하세요, AI 상담사예요. 주문번호와 받는 분 전화 뒤 4자리를 보내 주시면 확인해 드릴게요.':'안녕하세요, 허브아이 AI 상담사예요 🌿\n주문 확인 · 취소 · 반품 · 교환 · 택배 사고를 도와드려요.\n무엇을 도와드릴까요?');
+ $('chips').innerHTML=EX.map(x=>`<button type="button" class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join('');}
+function setCh(c){ch=c;document.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===c));$('phone').className='phone '+(c==='mall'?'':c);$('phT').textContent=CH[c][0];$('phS').textContent=CH[c][1];start();}
+function card(kind,o,detail,human){const box=$('reqs');if(box.querySelector('.empty'))box.innerHTML='';nReq++;
+ const d=document.createElement('div');d.className='req'+(human?' human':'');
+ d.innerHTML=`<b>${human?'🙋 상담원 연결 요청':'📥 '+esc(kind)+' 접수'}</b> <span class="meta">· ${esc({mall:'쇼핑몰',talk:'톡톡',sms:'문자'}[ch])} · 방금</span><div>${o?'주문 '+esc(o)+' · ':''}${esc(detail||'')}</div><div class="meta">${human?'직원이 이어서 답해 주세요 (종 알림)':'이슈 관리 → [환불] [재배송] 중 골라 처리'}</div>`;box.prepend(d);}
+const TOOLS=[
+ {name:'find_order',description:'주문번호와 받는 분 전화번호 뒤 4자리로 주문을 확인해요. 맞으면 상태 · 상품 · 결제 시각 · 배송 정보를 돌려줘요. 틀리면 오류.',inputSchema:{type:'object',properties:{order_id:{type:'string'},phone_last4:{type:'string'}},required:['order_id','phone_last4']},
+  execute:i=>{const id=String(i.order_id||'').replace(/\s/g,''),o=ORD[id];add('sys','🔎 주문 확인 중…');if(!o||String(i.phone_last4||'').slice(-4)!==o.p4)throw new Error('주문번호나 전화번호 뒤 4자리가 맞지 않아요');return {order_id:id,status:o.st,items:o.items,paid:o.paid,shipping:o.ship,receiver:o.to};}},
+ {name:'make_request',description:'확인한 주문에 대해 취소 · 반품 · 교환 · 택배사고 요청을 접수해요. 직원이 이슈 관리에서 보고 처리해요. 접수번호를 돌려줘요.',inputSchema:{type:'object',properties:{order_id:{type:'string'},kind:{type:'string',enum:['취소','반품','교환','택배사고']},detail:{type:'string',description:'손님이 말한 문제 한 줄 (사진 있으면 사진 있음)'}},required:['order_id','kind','detail']},
+  execute:i=>{if(!ORD[String(i.order_id||'').replace(/\s/g,'')])throw new Error('먼저 주문을 확인해야 해요');card(String(i.kind),i.order_id,i.detail);add('sys','📥 '+i.kind+' 접수됨');return {ok:true,request_no:'R-'+(1000+nReq)};}},
+ {name:'call_human',description:'사람 상담원에게 이어 달라고 직원에게 알림을 보내요.',inputSchema:{type:'object',properties:{reason:{type:'string'}},required:['reason']},
+  execute:i=>{card('',null,i.reason,true);add('sys','🙋 상담원에게 알렸어요');return {ok:true};}}
+];
+async function ask(t){t=t.trim();if(busy||!t)return;
+ if(!sample){add('bot err','지금은 AI를 쓸 수 없어요. (claude.ai 안에서 열어야 답해요)');return;}
+ busy=true;add('me',t);turns.push({role:'user',content:t});if(turns.length>14)turns=turns.slice(-14);while(turns[0].role!=='user')turns.shift();
+ const b=add('bot','<span class="dots" aria-label="쓰는 중"><span></span><span></span><span></span></span>',true);
+ const sys=(RULES||'').split('{채널}').join(CH[ch][2]);
+ try{const {text}=await sample([{role:'user',content:sys+'\n\n(여기까지가 규칙이야. 이제 손님과 대화를 시작해.)'},{role:'assistant',content:'네, 알겠어요.'},...turns],{tools:TOOLS,modelTier:'quick',onText:({text})=>{b.textContent=text;log.scrollTop=log.scrollHeight;}});
+  b.textContent=text.trim();turns.push({role:'assistant',content:text.trim()});log.appendChild(b);}
+ catch(e){b.textContent=e&&e.text?e.text:'';const m={not_granted:'AI 사용을 허락하지 않아서 답할 수 없어요.',rate_limited:'잠시 뒤 다시 보내 주세요.',tools_unavailable:'이 화면에서는 주문 확인 기능을 쓸 수 없어요.'}[e&&e.code]||'잠깐 연결이 끊겼어요. 다시 보내 주세요.';add('bot err',m);turns.pop();}
+ finally{busy=false;log.scrollTop=log.scrollHeight;}}
+document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{if(!busy)setCh(b.dataset.ch);});
+$('chips').onclick=e=>{const b=e.target.closest('[data-q]');if(b)ask(b.dataset.q);};
+$('pic').onclick=()=>ask('(사진 1장을 올렸어요: 꽃잎 끝이 갈색으로 시든 사진)');
+$('f').onsubmit=e=>{e.preventDefault();const v=$('q').value;$('q').value='';ask(v);};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit();}};
+setCh('mall');
+fetch('cs_rules.md').then(r=>r.ok?r.text():'').then(t=>{RULES=t}).catch(()=>{});
+(window.claude?.use?window.claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s}).catch(()=>{});
+}
+</script>
