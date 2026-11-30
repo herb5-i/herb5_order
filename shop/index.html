@@ -2207,6 +2207,28 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .auc-fsug .ck.dim span{color:var(--mute)}.auc-chip.c{border-color:#2f6fd0;background:rgba(47,111,208,.1);color:#2f6fd0}html.dark .auc-chip.c{border-color:#7fb0f0;color:#7fb0f0;background:rgba(127,176,240,.12)}
 @media(max-width:380px){.auc-fsug .ck small{display:none}}
 @media(max-width:560px){.auc-r{grid-template-columns:minmax(0,1.4fr) minmax(0,.5fr) minmax(0,.9fr)}.auc-r .w{display:none}.auc-big{font-size:28px}}
+/* 경매 가격 · 기간 · 달력 점 · 비교 그래프 (A 꺾은선 + B 가로 막대) — 색 4개는 색약 검사 통과 */
+:root{--ac0:#257de0;--ac1:#f47230;--ac2:#00b894;--ac3:#f2a600}html.dark{--ac0:#338ced;--ac1:#e76624;--ac2:#00a888;--ac3:#d28e05}
+.auc-cg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1}.auc-cg button i{width:5px;height:5px;border-radius:50%;background:var(--acc);visibility:hidden}.auc-cg button.dt i{visibility:visible}.auc-cg button.on i{background:#fff}
+.auc-cg button.in{background:var(--acc2);border-radius:0}.auc-cg button.rs{border-radius:10px 0 0 10px}.auc-cg button.re{border-radius:0 10px 10px 0}.auc-cg button.pk{background:var(--acc2);color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}.auc-cg button.pk i{background:var(--acc)}
+.auc-cg{column-gap:0}.auc-dl{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:12px;color:var(--mute);min-height:18px}.auc-dl>i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--acc)}.auc-dl:empty{display:none}
+.auc-cmphint{margin:0;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;font-size:13.5px;color:var(--mute)}
+.auc-cmp{display:flex;flex-direction:column;gap:12px;min-width:0}.auc-by{display:flex;gap:6px;flex-wrap:wrap}.auc-by button{min-height:38px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}.auc-by button.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.auc-st{border:1px solid var(--line);border-radius:16px;overflow:hidden}.auc-sr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,.6fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:13.5px;align-items:center}
+.auc-sr.auc-th{background:var(--soft,var(--bg));font-size:12px;font-weight:700;color:var(--mute);padding-top:9px;padding-bottom:9px}.auc-sr .n{text-align:right;font-variant-numeric:tabular-nums}.auc-sr .nm{display:flex;align-items:center;gap:6px;min-width:0;font-weight:700}.auc-sr .nm span{min-width:0}
+.auc-sr .sht{display:none}.auc-sr .ch{font-weight:800;white-space:nowrap}.auc-sr.auc-th>span{white-space:nowrap}.auc-sr .ch.up{color:#d2453a}.auc-sr .ch.dn{color:#2f6fd0}html.dark .auc-sr .ch.up{color:#e0675d}html.dark .auc-sr .ch.dn{color:#7fb0f0}
+.auc-st.one .auc-sr{grid-template-columns:minmax(0,1.5fr) minmax(0,.6fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr)}.auc-st.one .g{display:none}
+.auc-sw{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ac0)}.auc-sw.k1,.auc-ln.k1,.auc-bar i.k1{background:var(--ac1)}.auc-sw.k2,.auc-ln.k2,.auc-bar i.k2{background:var(--ac2)}.auc-sw.k3,.auc-ln.k3,.auc-bar i.k3{background:var(--ac3)}
+.auc-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.auc-charts.one{grid-template-columns:minmax(0,1fr)}
+.auc-chart{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}.auc-cht{font-size:15px}.auc-chd{margin:0;font-size:13px;line-height:1.55;color:var(--mute)}.auc-chf{font-size:12px;color:var(--mute)}
+.auc-lcw{position:relative;min-height:220px;touch-action:pan-y}.auc-lcw svg{display:block;max-width:100%}.auc-lcw .gr{stroke:var(--line);stroke-width:1}.auc-lcw .ax{stroke:#cfd5d1;stroke-width:1}html.dark .auc-lcw .ax{stroke:#3a443e}.auc-lcw .tk{font-size:11px;fill:var(--mute)}.auc-lcw .el{font-size:11.5px;font-weight:700;fill:var(--ink)}
+.auc-lcw .ln{fill:none;stroke:var(--ac0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.auc-lcw .pt,.auc-lcw .pe{fill:var(--ac0);stroke:var(--card);stroke-width:2}.auc-lcw .k1{--c:var(--ac1)}.auc-lcw .k2{--c:var(--ac2)}.auc-lcw .k3{--c:var(--ac3)}.auc-lcw .ln.k1,.auc-lcw .ln.k2,.auc-lcw .ln.k3{stroke:var(--c)}.auc-lcw .pt.k1,.auc-lcw .pt.k2,.auc-lcw .pt.k3,.auc-lcw .pe.k1,.auc-lcw .pe.k2,.auc-lcw .pe.k3{fill:var(--c)}
+.auc-lcw .hv{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}.auc-tip{position:absolute;top:4px;min-width:150px;max-width:calc(100% - 8px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:8px 10px;font-size:12.5px;display:flex;flex-direction:column;gap:4px;pointer-events:none;z-index:2}.auc-tip[hidden]{display:none}
+.auc-tip div{display:flex;align-items:center;gap:6px}.auc-tip div span{flex:1;min-width:0}.auc-lg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px}.auc-lg span{display:inline-flex;align-items:center;gap:6px}.auc-ln{flex:none;display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--ac0)}
+.auc-bars{display:flex;flex-direction:column;gap:10px}.auc-bar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:8px;align-items:center}.auc-bar .bn{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.auc-bar .bt{height:22px;min-width:0}.auc-bar i{display:block;height:100%;min-width:4px;border-radius:0 4px 4px 0;background:var(--ac0)}.auc-bar .bv{font-size:13.5px;font-variant-numeric:tabular-nums}
+@media(max-width:1180px){.auc-charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.auc-sr{grid-template-columns:minmax(0,1.3fr) minmax(0,.5fr) minmax(0,.9fr) minmax(0,.8fr)}.auc-sr .x,.auc-sr .d,.auc-sr .lgt{display:none}.auc-sr .sht{display:inline}.auc-sr{grid-template-columns:minmax(0,1.2fr) minmax(0,.45fr) minmax(0,.85fr) minmax(0,.95fr);gap:6px;padding-left:12px;padding-right:12px}.auc-sr .ch{font-size:12.5px}.auc-st.one .auc-sr{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr) minmax(0,.9fr)}.auc-chart{padding:12px}.auc-bar{grid-template-columns:minmax(0,6em) minmax(0,1fr) auto}}
+@media(max-width:380px){.auc-sr{gap:6px;padding-left:10px;padding-right:10px;font-size:12.5px}}
 /* ---------- 거래명세서 ---------- */
 body.stm-on{overflow:hidden}
 .stm-bg{position:fixed;inset:0;z-index:300;background:rgba(15,20,17,.5);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto}
@@ -11141,6 +11163,7 @@ const AUC_LS = 'h5_auc_', AUC_DEF = { l: '13', m: '27', s: '04', n: '로즈마�
 let aucIt = (() => { try { return JSON.parse(localStorage.getItem(AUC_LS + 'it')) || AUC_DEF; } catch (e) { return AUC_DEF; } })();
 let aucMk = (() => { try { return localStorage.getItem(AUC_LS + 'mk') || '110001'; } catch (e) { return '110001'; } })();
 let aucDay = '', aucMon = '', aucMks = null, aucMem = new Map(), aucBusy = 0, aucErr = '', aucData = null;
+let aucEnd = '', aucPk = 0, aucProg = '', aucDots = null, aucDotsN = 0, aucBy = '';   // 기간: aucDay(시작) ~ aucEnd(끝, 없으면 하루) · aucPk = 끝 날 기다리는 중 · aucDots = 이번 달 경매 있던 날(점)
 let aucQ = '', aucSug = null, aucSel = 0, aucSugT = 0, aucSugN = 0, aucGoods = null, aucGoodsBusy = null;
 let aucFq = '', aucFopen = '', aucF = new Set(), aucFsel = 0, aucCorps = {};   // 고르기: 'c:경매 회사' · 'p:시도' · 'o:산지' / aucFopen = 'o'(산지 칸) · 'c'(경매 회사 칸)
 const aucToday = () => isoDate(new Date());
@@ -11195,15 +11218,30 @@ async function aucGetDay(d, it) { it = it || aucIt; const k = aucKey(d, it); if 
 const aucSidoOf = o => String(o || '').split(' ')[0];
 function aucPass(r) { if (!aucF.size) return true; const cs = [...aucF].filter(x => x[0] === 'c'), ps = [...aucF].filter(x => x[0] !== 'c');
   return (!cs.length || cs.includes('c:' + r.c)) && (!ps.length || ps.includes('o:' + r.o) || ps.includes('p:' + aucSidoOf(r.o))); }
-function aucSum(rows) { const R = rows.filter(aucPass); if (!R.length) return null;
+function aucSum(rows, pass) { const R = rows.filter(pass || aucPass); if (!R.length) return null;
   const kgR = R.filter(r => aucKg(r.u)), unit = kgR.length ? '1kg' : (Object.entries(R.reduce((m, r) => (m[r.u] = (m[r.u] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1])[0] || [''])[0];
   const U = kgR.length ? kgR : R.filter(r => r.u === unit), f = r => kgR.length ? 1 / aucKg(r.u) : 1, W = U.reduce((t, r) => t + (r.q || 1), 0);
   return { unit, avg: U.reduce((t, r) => t + r.a * f(r) * (r.q || 1), 0) / (W || 1), lo: Math.min(...U.map(r => r.lo * f(r))), hi: Math.max(...U.map(r => r.hi * f(r))), q: R.reduce((t, r) => t + (r.q || 0), 0), n: new Set(R.map(r => r.o)).size }; }
 async function aucPrev(d) { const x = dOf(d); for (let k = 0; k < 6; k++) { x.setDate(x.getDate() - 1); if (x.getDay() === 0) continue; const ds = isoDate(x); try { const r = await aucGetDay(ds); if (r.length) return { d: ds, rows: r }; } catch (e) { return null; } } return null; }
-async function aucLoad() { const d = aucDay, it = aucIt, tk = ++aucBusy; aucErr = ''; aucData = null; aucResRender();
-  try { const rows = await aucGetDay(d, it); const pv = rows.length ? await aucPrev(d) : null; if (tk !== aucBusy) return; aucData = { rows, pv }; }
+const aucDaysIn = (a, b) => { const o = [], x = dOf(a), last = aucLast(); for (let k = 0; k < 400; k++) { const ds = isoDate(x); if (ds > b || ds > last) break; if (x.getDay()) o.push(ds); x.setDate(x.getDate() + 1); } return o; };
+const aucMD = ds => { const x = dOf(ds); return (x.getMonth() + 1) + '월 ' + x.getDate() + '일'; };
+const aucRgTxt = () => { const a = aucDay, b = aucEnd; if (!b || b === a) { const x = dOf(a); return aucMD(a) + ' (' + '일월화수목금토'[x.getDay()] + ')'; } return aucMD(a) + ' ~ ' + (a.slice(0, 7) === b.slice(0, 7) ? dOf(b).getDate() + '일' : aucMD(b)); };
+async function aucLoad() { const it = aucIt, tk = ++aucBusy, a = aucDay, b = aucEnd || aucDay, days = aucDaysIn(a, b); aucErr = ''; aucData = null; aucProg = ''; aucResRender();
+  try { if (days.length <= 1) { const rows = await aucGetDay(a, it); const pv = rows.length ? await aucPrev(a) : null; if (tk !== aucBusy) return; aucData = { rows, pv, days: [{ d: a, rows }], rg: 0 }; }
+    else { const out = [], ix = { i: 0, done: 0 }; const run = async () => { while (ix.i < days.length && tk === aucBusy) { const k = ix.i++; out[k] = await aucGetDay(days[k], it); ix.done++; if (tk === aucBusy) { aucProg = ix.done + ' / ' + days.length + '일'; const pg = $('auc-prog'); if (pg) pg.textContent = aucProg; } } };
+      await Promise.all([0, 1, 2, 3].map(run)); if (tk !== aucBusy) return; const D = days.map((d, k) => ({ d, rows: out[k] || [] }));
+      aucData = { rows: D.flatMap(x => x.rows.map(r => Object.assign({ d: x.d }, r))), days: D, rg: 1 }; } }
   catch (e) { if (tk !== aucBusy) return; aucErr = aucErrTxt(e); }
   aucResRender(); aucFltRender(); }
+// ---- 달력 점: 이번 달에 고른 품목 경매가 있었던 날 (기기에 기억한 날은 바로, 아니면 3개씩 물어봐요) ----
+function aucDotsLoad() { const it = aucIt, key = [aucMk, it.l + it.m + it.s, aucMon].join(':'); if (aucDots && aucDots.key === key) return;
+  const n = ++aucDotsN, [y, mo] = aucMon.split('-').map(Number), min = isoDate(new Date(Date.now() - 3 * 366 * 864e5)), days = aucDaysIn(aucMon + '-01', aucMon + '-' + String(new Date(y, mo, 0).getDate()).padStart(2, '0')).filter(d => d >= min);
+  aucDots = { key, set: new Set(), done: 0, all: days.length, err: 0 }; const D = aucDots, ix = { i: 0 };
+  const run = async () => { while (ix.i < days.length && n === aucDotsN) { const ds = days[ix.i++]; try { const r = await aucGetDay(ds, it); if (n !== aucDotsN) return; if (r.length) D.set.add(ds); } catch (e) { D.err = 1; ix.i = days.length; } D.done++; aucDotsPaint(); } };
+  [0, 1, 2].forEach(run); }
+function aucDotsPaint() { const D = aucDots, el = $('auc-cal'); if (!D || !el) return; el.querySelectorAll('[data-aucday]').forEach(b => b.classList.toggle('dt', D.set.has(b.dataset.aucday)));
+  const lg = $('auc-dl'); if (lg) lg.innerHTML = aucDotTxt(); }
+const aucDotTxt = () => { const D = aucDots; if (!D) return ''; return '<i aria-hidden="true"></i><span>' + (D.err ? '점을 다 찍지 못했어요 (불러오기 오류)' : D.done < D.all ? `점 찾는 중… <span class="nw">${D.done} / ${D.all}일</span>` : `점 = ${esc(aucIt.n)} 경매가 있었던 날 <span class="nw">(이번 달 ${D.set.size}일)</span>`) + '</span>'; };
 // ---- 화면 (틀은 한 번만 그리고, 칸마다 따로 바꿔요) ----
 const ostOnSafe = () => { try { return !!(c24Cfg().worker && window.h5Fb); } catch (e) { return false; } };
 const aucMkOpts = () => (aucMks || []).map(m => `<option value="${esc(m.cd)}"${m.cd === aucMk ? ' selected' : ''}>${esc(m.nm)}</option>`).join('');
@@ -11222,11 +11260,15 @@ function aucShow() { const box = $('hauc'); if (!box) return; if (!aucDay) { auc
       <p class="mkcap">공공데이터포털 · 한국농수산식품유통공사 전국 공영도매시장 정산정보 · 경매 값은 도매 값이에요</p>`; }
   $('auc-q').placeholder = '품목 찾기 (예: 로즈 → 로즈마리)'; aucCalRender(); aucFltRender(); aucGoodsLoad(); aucCorpsLoad(); aucLoad(); }
 function aucCalRender() { const el = $('auc-cal'); if (!el) return; const [y, mo] = aucMon.split('-').map(Number), first = new Date(y, mo - 1, 1).getDay(), n = new Date(y, mo, 0).getDate(), last = aucLast(), min = isoDate(new Date(Date.now() - 3 * 366 * 864e5));
+  const a = aucDay, b = aucEnd || aucDay, dk = [aucMk, aucIt.l + aucIt.m + aucIt.s, aucMon].join(':'), dots = aucDots && aucDots.key === dk ? aucDots.set : null;
   let h = `<div class="auc-calh"><button type="button" class="td-nb iczno" data-aucmon="-1" aria-label="지난달"${aucMon <= min.slice(0, 7) ? ' disabled' : ''}>‹</button><b>${y}년 ${mo}월</b><button type="button" class="td-nb iczno" data-aucmon="1" aria-label="다음 달"${aucMon >= last.slice(0, 7) ? ' disabled' : ''}>›</button></div><div class="auc-cg">${Array.from('일월화수목금토').map((w, i) => `<em class="${i ? '' : 'sun'}">${w}</em>`).join('')}`;
   for (let i = 0; i < first; i++) h += '<span></span>';
-  for (let d = 1; d <= n; d++) { const ds = aucMon + '-' + String(d).padStart(2, '0'), sun = (first + d - 1) % 7 === 0, off = ds > last || ds < min;
-    h += `<button type="button" class="${ds === aucDay ? 'on' : ''}${sun ? ' sun' : ''} iczno" data-aucday="${ds}"${off || sun ? ' disabled' : ''} aria-pressed="${ds === aucDay}" aria-label="${mo}월 ${d}일${sun ? ' (경매 없음)' : ''}">${d}</button>`; }
-  el.innerHTML = h + `</div><p class="auc-pick">📅 ${esc(aucDay.replace(/-/g, '.'))} 경매</p>`; }
+  for (let d = 1; d <= n; d++) { const ds = aucMon + '-' + String(d).padStart(2, '0'), sun = (first + d - 1) % 7 === 0, off = ds > last || ds < min, end = ds === a || ds === b, inR = !aucPk && ds > a && ds < b;
+    const cl = [end ? 'on' : '', inR ? 'in' : '', end && a !== b && !aucPk ? (ds === a ? 'rs' : 're') : '', aucPk && ds === a ? 'pk' : '', sun ? 'sun' : '', dots && dots.has(ds) ? 'dt' : '', 'iczno'].filter(Boolean).join(' ');
+    h += `<button type="button" class="${cl}" data-aucday="${ds}"${off || sun ? ' disabled' : ''} aria-pressed="${end || inR}" aria-label="${mo}월 ${d}일${sun ? ' (경매 없음)' : ''}"><span>${d}</span><i aria-hidden="true"></i></button>`; }
+  const nd = aucDaysIn(a, b).length;
+  el.innerHTML = h + `</div><p class="auc-pick">📅 ${aucPk ? `${esc(aucMD(a))} ~ 끝 날을 눌러 주세요` : a === b ? `${esc(aucMD(a))} 하루` : `${esc(aucRgTxt())} <span class="nw">(경매 ${nd}일)</span>`}</p><p class="auc-dl" id="auc-dl">${aucDotTxt()}</p>`;
+  aucDotsLoad(); }
 function aucSugRender(err) { const el = $('auc-sl'); if (!el) return; const q = aucQ.trim();
   el.innerHTML = !q ? '' : err ? `<div class="auc-sug"><p class="msg err">${esc(err)}</p></div>` : aucSug === null ? '<div class="auc-sug"><p class="hw-foot">찾는 중…</p></div>'
     : aucSug.length ? `<div class="auc-sug" role="listbox" aria-label="품목 후보">${aucSug.map((g, i) => `<button type="button" role="option" aria-selected="${i === aucSel}" class="${i === aucSel ? 'on' : ''} iczno" data-aucpick="${i}"><span>${h5Hilite(g.sn, q)}</span><small>${esc(g.ln)} · ${esc(g.mn)}</small></button>`).join('')}</div>`
@@ -11244,30 +11286,81 @@ function aucFltRender() { const ch = $('auc-chips'); if (!ch) return;
     fl.innerHTML = `<div class="auc-sug auc-fsug" role="listbox" aria-multiselectable="true" aria-label="${kind === 'c' ? '경매 회사' : '산지'}"><button type="button" role="option" aria-selected="${none}" class="ck${none ? ' sel' : ''}${aucFsel === 0 ? ' on' : ''} iczno" data-aucfall="${kind}"><i class="bx" aria-hidden="true"></i><span>${kind === 'c' ? '경매 회사 전체' : '산지 전체'}</span></button>`
       + (L.length ? L.map((x, i) => `<button type="button" role="option" aria-selected="${aucF.has(x.k)}" class="ck${aucF.has(x.k) ? ' sel' : ''}${aucFsel === i + 1 ? ' on' : ''}${/없음/.test(x.t) ? ' dim' : ''} iczno" data-aucft="${esc(x.k)}"><i class="bx" aria-hidden="true"></i><span>${h5Hilite(x.l, q)}</span><small>${esc(x.t)}</small></button>`).join('')
         : `<p class="hw-foot">${q ? `'${esc(q)}'(이)가 들어간 ${kind === 'c' ? '경매 회사' : '산지'}가 없어요` : kind === 'c' ? '경매 회사 목록을 불러오는 중…' : aucData ? '이날은 고를 산지가 없어요' : '경매 기록을 불러오면 고를 수 있어요'}</p>`) + '<div class="auc-fdone"><button type="button" class="btn sm iczno" data-aucfclose="1">닫기</button></div></div>'; }); }
-function aucResRender() { const el = $('auc-res'); if (!el) return; const D = aucData, dl = (() => { const x = dOf(aucDay); return (x.getMonth() + 1) + '월 ' + x.getDate() + '일 (' + '일월화수목금토'[x.getDay()] + ')'; })();
+function aucResRender() { const el = $('auc-res'); if (!el) return; const D = aucData, rg = aucEnd && aucEnd !== aucDay, dl = aucRgTxt();
   const mkNm = ((aucMks || []).find(m => m.cd === aucMk) || {}).nm || '서울가락', fTxt = aucF.size ? ' · ' + [...aucF].map(k => k.slice(2) + (k[0] === 'p' ? ' 전체' : '')).join(', ') : '';
   let hero;
   if (aucErr) hero = `<p class="msg err">${esc(aucErr)}</p><button type="button" class="btn sm iczno" data-aucre="1">다시 불러오기</button>`;
-  else if (!D) hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)}</small><p class="hw-foot">경매 가격을 불러오는 중…</p>`;
-  else { const S = aucSum(D.rows);
-    if (!S) hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)} (${esc(aucIt.g || '')}) · ${esc(mkNm)}</small><p class="auc-none">${D.rows.length ? '고른 산지 · 경매 회사에서는 이날 거래가 없어요' : `이날은 ${esc(aucIt.n)} 경매 기록이 없어요`}</p><p class="hw-foot">${D.rows.length ? '[전체 보기]를 누르거나 다른 산지 · 경매 회사를 골라 보세요' : '일요일 · 휴일이거나, 이 시장에서 이 품목이 거래되지 않은 날이에요. 다른 날이나 다른 시장을 골라 보세요'}</p>`;
-    else { const PS = D.pv ? aucSum(D.pv.rows) : null, chg = PS && PS.unit === S.unit ? S.avg - PS.avg : null;
-      hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)} (${esc(aucIt.g || '')}) · ${esc(mkNm)}${esc(fTxt)}</small>
-        <div class="auc-hrow"><b class="auc-big">${aucNum(S.avg)}원</b><span class="auc-u">${esc(S.unit)} 평균</span>${chg !== null ? `<span class="auc-ch ${chg > 0 ? 'up' : chg < 0 ? 'dn' : ''}">${chg > 0 ? '▲ ' : chg < 0 ? '▼ ' : ''}${aucNum(Math.abs(chg))}원 ${chg > 0 ? '올랐어요' : chg < 0 ? '내렸어요' : '같아요'} <small>(${esc(D.pv.d.slice(5).replace('-', '/'))}보다)</small></span>` : ''}</div>
+  else if (!D) hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)}</small><p class="hw-foot">경매 가격을 불러오는 중…${rg ? ` <span class="nw" id="auc-prog">${esc(aucProg)}</span>` : ''}</p>`;
+  else { const S = aucSum(D.rows), nD = D.days.filter(x => x.rows.some(aucPass)).length;
+    if (!S) hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)} (${esc(aucIt.g || '')}) · ${esc(mkNm)}</small><p class="auc-none">${D.rows.length ? `고른 산지 · 경매 회사에서는 ${rg ? '이 기간에' : '이날'} 거래가 없어요` : `${rg ? '이 기간에는' : '이날은'} ${esc(aucIt.n)} 경매 기록이 없어요`}</p><p class="hw-foot">${D.rows.length ? '[전체 보기]를 누르거나 다른 산지 · 경매 회사를 골라 보세요' : '일요일 · 휴일이거나, 이 시장에서 이 품목이 거래되지 않은 날이에요. 달력에 점이 있는 날을 골라 보세요'}</p>`;
+    else { let chg = null, from = '';
+      if (rg) { const ok = D.days.map(x => ({ d: x.d, s: aucSum(x.rows) })).filter(x => x.s && x.s.unit === S.unit); if (ok.length > 1) { chg = ok[ok.length - 1].s.avg - ok[0].s.avg; from = `${ok[0].d.slice(5).replace('-', '/')} → ${ok[ok.length - 1].d.slice(5).replace('-', '/')}`; } }
+      else { const PS = D.pv ? aucSum(D.pv.rows) : null; if (PS && PS.unit === S.unit) { chg = S.avg - PS.avg; from = D.pv.d.slice(5).replace('-', '/') + '보다'; } }
+      hero = `<small class="auc-hl">${esc(dl)}${rg ? ` (경매 ${nD}일)` : ''} · ${esc(aucIt.n)} (${esc(aucIt.g || '')}) · ${esc(mkNm)}${esc(fTxt)}</small>
+        <div class="auc-hrow"><b class="auc-big">${aucNum(S.avg)}원</b><span class="auc-u">${esc(S.unit)} ${rg ? '기간 평균' : '평균'}</span>${chg !== null ? `<span class="auc-ch ${chg > 0 ? 'up' : chg < 0 ? 'dn' : ''}">${chg > 0 ? '▲ ' : chg < 0 ? '▼ ' : ''}${aucNum(Math.abs(chg))}원 ${chg > 0 ? '올랐어요' : chg < 0 ? '내렸어요' : '같아요'} <small>(${esc(from)})</small></span>` : ''}</div>
         <p class="auc-sub">최저 <span class="nw">${aucNum(S.lo)}원</span> · 최고 <span class="nw">${aucNum(S.hi)}원</span> · 산지 <span class="nw">${S.n}곳</span>에서 <span class="nw">${aucNum(S.q)}상자</span> 팔렸어요</p>`; } }
-  let tbl = ''; const R = D ? D.rows.filter(aucPass) : [];
+  let tbl = ''; let R = D ? D.rows.filter(aucPass) : [];
+  if (R.length && rg) { const m = {}; R.forEach(r => { const k = [r.c, r.o, r.u, r.g].join('|'), x = m[k]; if (!x) m[k] = Object.assign({}, r, { s: r.a * (r.q || 1), w: r.q || 1 }); else { x.q += r.q || 0; x.lo = Math.min(x.lo, r.lo); x.hi = Math.max(x.hi, r.hi); x.s += r.a * (r.q || 1); x.w += r.q || 1; } });
+    R = Object.values(m).map(x => Object.assign(x, { a: x.s / x.w })); }
   if (R.length) { const by = {}; R.forEach(r => (by[r.c] = by[r.c] || []).push(r)); const per = r => r.a / (aucKg(r.u) || 1);
-    tbl = `<div class="auc-tb"><div class="auc-tt"><b>어디서 얼마에 팔렸나요?</b><small>${esc(dl)} · 경매 회사 · 산지별 · 원</small></div>
+    tbl = `<div class="auc-tb"><div class="auc-tt"><b>어디서 얼마에 팔렸나요?</b><small>${esc(dl)}${rg ? ' 합계' : ''} · 경매 회사 · 산지별 · 원</small></div>
       <div class="auc-r auc-th"><span>산지</span><span class="w">단위</span><span class="w">등급</span><span class="n">상자</span><span class="n w">최저</span><span class="n w">최고</span><span class="n">평균</span></div>
       ${Object.keys(by).sort((a, b) => a.localeCompare(b, 'ko')).map(c => `<div class="auc-cp">${esc(c)}</div>` + by[c].slice().sort((a, b) => per(b) - per(a)).map(r => `<div class="auc-r"><span class="o">${esc(r.o || '산지 모름')}</span><span class="w${aucKg(r.u) && aucKg(r.u) !== 1 ? ' odd' : ''}">${esc(r.u || '-')}</span><span class="w">${esc(r.g || '-')}</span><span class="n">${aucNum(r.q)}</span><span class="n w">${aucNum(r.lo)}</span><span class="n w">${aucNum(r.hi)}</span><b class="n">${aucNum(r.a)}</b></div>`).join('')).join('')}</div>`; }
-  el.innerHTML = `<div class="auc-hero">${hero}</div>${tbl}`; }
+  el.innerHTML = `<div class="auc-hero">${hero}</div>${D && D.rows.some(aucPass) ? aucCmpHtml() : ''}${tbl}`; aucLineDraw(); }
+// ---- 2개 이상 고르면: 기간 통계 표 + A 꺾은선(날마다 평균) + B 가로 막대(기간 평균) ----
+const aucSerKeys = () => { const cs = [...aucF].filter(k => k[0] === 'c'), ps = [...aucF].filter(k => k[0] !== 'c'); let by = aucBy;
+  if (!(by === 'c' ? cs.length > 1 : by === 'o' ? ps.length > 1 : 0)) by = ps.length > 1 ? 'o' : cs.length > 1 ? 'c' : ''; return { by, cs, ps, both: cs.length > 1 && ps.length > 1 }; };
+const aucKeyPass = k => k[0] === 'c' ? r => r.c === k.slice(2) : k[0] === 'p' ? r => aucSidoOf(r.o) === k.slice(2) : r => r.o === k.slice(2);
+function aucSeries() { const D = aucData, K = aucSerKeys(); if (!D || !K.by) return null; const keys = (K.by === 'c' ? K.cs : K.ps), other = K.by === 'c' ? K.ps : K.cs;
+  const oPass = r => !other.length || other.some(k => aucKeyPass(k)(r));
+  const ser = keys.slice(0, 4).map((k, i) => { const kp = aucKeyPass(k), f = r => kp(r) && oPass(r), tot = aucSum(D.rows, f), v = D.days.map(x => { const t = aucSum(x.rows, f); return t ? t.avg : null; }), ok = v.filter(x => x !== null);
+    return { k, i, n: k.slice(2) + (k[0] === 'p' ? ' 전체' : ''), tot, v, ok, nd: ok.length }; });
+  return { K, by: K.by, more: keys.length - 4, ser }; }
+function aucCmpHtml() { const Q = aucSeries(), rg = aucEnd && aucEnd !== aucDay;
+  if (!Q) return `<p class="auc-cmphint">📊 산지나 경매 회사를 <b>2개 이상</b> 고르면 비교 그래프가 나와요</p>`;
+  const S = Q.ser, unit = (S.find(x => x.tot) || {}).tot ? S.find(x => x.tot).tot.unit : '1kg', lbl = Q.by === 'c' ? '경매 회사' : '산지';
+  const tog = Q.K.both ? `<div class="auc-by" role="group" aria-label="무엇끼리 비교할까요"><button type="button" class="${Q.by === 'o' ? 'on' : ''} iczno" data-aucby="o" aria-pressed="${Q.by === 'o'}">📍 산지끼리</button><button type="button" class="${Q.by === 'c' ? 'on' : ''} iczno" data-aucby="c" aria-pressed="${Q.by === 'c'}">🏷 경매 회사끼리</button></div>` : '';
+  const stat = `<div class="auc-st${rg ? '' : ' one'}"><div class="auc-tt"><b>${esc(aucRgTxt())} ${rg ? '통계' : '비교'}</b><small>${esc(unit)} 기준 · 원${Q.more > 0 ? ` · 앞의 4개만 보여요` : ''}</small></div>
+    <div class="auc-sr auc-th"><span>${lbl}</span><span class="n g d">경매한 날</span><span class="n">상자</span><span class="n x">최저</span><span class="n x">최고</span><span class="n">평균</span><span class="n g"><span class="lgt">처음 → 끝</span><span class="sht">변화</span></span></div>
+    ${S.map(x => { const t = x.tot, ch = x.ok.length > 1 ? (x.ok[x.ok.length - 1] - x.ok[0]) / x.ok[0] * 100 : null;
+      return `<div class="auc-sr"><span class="nm"><i class="auc-sw k${x.i}" aria-hidden="true"></i><span>${esc(x.n)}</span></span><span class="n g d">${x.nd}일</span><span class="n">${t ? aucNum(t.q) : 0}</span><span class="n x">${t ? aucNum(t.lo) : '-'}</span><span class="n x">${t ? aucNum(t.hi) : '-'}</span><b class="n">${t ? aucNum(t.avg) : '-'}</b><span class="n g ch ${ch > 0 ? 'up' : ch < 0 ? 'dn' : ''}">${ch === null ? '-' : (ch > 0 ? '▲ ' : ch < 0 ? '▼ ' : '') + Math.abs(ch).toFixed(1) + '%'}</span></div>`; }).join('')}</div>`;
+  const B = S.filter(x => x.tot).sort((a, b) => b.tot.avg - a.tot.avg), mx = Math.max(1, ...B.map(x => x.tot.avg));
+  const bar = `<div class="auc-chart"><b class="auc-cht">${rg ? '기간 평균' : '평균'} 누가 비싼가</b><p class="auc-chd">막대가 길수록 비싸요. 비싼 순서로 위에서부터예요.</p>
+    <div class="auc-bars">${B.map(x => `<div class="auc-bar" title="${esc(x.n)} ${aucNum(x.tot.avg)}원"><span class="bn">${esc(x.n)}</span><div class="bt"><i class="k${x.i}" style="width:${(x.tot.avg / mx * 100).toFixed(1)}%"></i></div><b class="bv nw">${aucNum(x.tot.avg)}원</b></div>`).join('') || '<p class="hw-foot">거래가 없어요</p>'}</div><small class="auc-chf">${esc(unit)} 평균 · 막대는 0원부터 그려요</small></div>`;
+  const line = rg ? `<div class="auc-chart"><b class="auc-cht">날마다 어떻게 변했나</b><p class="auc-chd">선이 올라가면 비싸진 거예요. 그래프를 누르거나 마우스를 올리면 그날 값이 나와요.</p>
+    <div class="auc-lcw" id="auc-lc" role="img" aria-label="날마다 ${esc(unit)} 평균 꺾은선 그래프"></div>
+    <div class="auc-lg">${S.map(x => `<span><i class="auc-ln k${x.i}" aria-hidden="true"></i>${esc(x.n)}</span>`).join('')}</div></div>` : '';
+  return `<div class="auc-cmp">${tog}${stat}<div class="auc-charts${rg ? '' : ' one'}">${line}${bar}</div></div>`; }
+function aucLineDraw() { const box = $('auc-lc'), Q = box && aucSeries(); if (!box || !Q) return; const days = aucData.days.map(x => x.d), S = Q.ser, W = Math.max(240, box.clientWidth || 300), H = 220, narrow = W < 430;
+  const all = S.flatMap(x => x.ok); let y0 = Math.min(...all), y1 = Math.max(...all); if (!all.length) { y0 = 0; y1 = 1; } const pad = (y1 - y0) * .2 || Math.max(500, y1 * .05); y0 = Math.max(0, y0 - pad); y1 += pad;
+  const L = 50, Rt = narrow ? 12 : 84, T = 12, Bm = 26, pw = W - L - Rt, ph = H - T - Bm, X = i => L + (days.length > 1 ? i / (days.length - 1) * pw : pw / 2), Y = v => T + ph - (v - y0) / (y1 - y0) * ph;
+  const st = (y1 - y0) / 3, mag = Math.pow(10, Math.floor(Math.log10(st || 1))), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= st) || st, ticks = []; for (let v = Math.ceil(y0 / step) * step; v <= y1; v += step) ticks.push(v);
+  const kTxt = v => v >= 10000 ? (v / 10000).toFixed(v % 10000 ? 1 : 0).replace(/\.0$/, '') + '만' : aucNum(v);
+  const nl = Math.max(2, Math.floor(pw / 58)), every = Math.max(1, Math.ceil(days.length / nl)), md = d => Number(d.slice(5, 7)) + '/' + Number(d.slice(8));
+  let g = ticks.map(v => `<line class="gr" x1="${L}" x2="${L + pw}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="tk" x="${L - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${kTxt(v)}</text>`).join('');
+  g += `<line class="ax" x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}"/>` + days.map((d, i) => i % every && i !== days.length - 1 ? '' : (i !== days.length - 1 && days.length - 1 - i < every * .6) ? '' : `<text class="tk" x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === days.length - 1 ? 'end' : 'middle'}">${md(d)}</text>`).join('');
+  const ends = []; S.forEach(x => { let d = '', ex = null; x.v.forEach((v, i) => { if (v === null) return; d += (d ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); ex = { x: X(i), y: Y(v) }; });
+    g += `<path class="ln k${x.i}" d="${d}"/>`; if (days.length <= 31) x.v.forEach((v, i) => { if (v !== null) g += `<circle class="pt k${x.i}" cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.5"/>`; });
+    if (ex) { g += `<circle class="pe k${x.i}" cx="${ex.x.toFixed(1)}" cy="${ex.y.toFixed(1)}" r="4.5"/>`; ends.push({ x, y: ex.y }); } });
+  if (!narrow) { ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    g += ends.map(o => `<text class="el" x="${L + pw + 8}" y="${(o.y + 4).toFixed(1)}">${esc(o.x.n.length > 6 ? o.x.n.replace(/^\S+\s/, '').slice(0, 6) : o.x.n)}</text>`).join(''); }
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${g}<line class="hv" id="auc-hv" x1="0" x2="0" y1="${T}" y2="${T + ph}" style="display:none"/></svg><div class="auc-tip" id="auc-tip" hidden></div>`;
+  box._lc = { X, L, pw, days, S, n: days.length, W }; }
+function aucLineHover(box, cx) { const c = box._lc; if (!c) return; const r = box.getBoundingClientRect(), x = cx - r.left, i = Math.max(0, Math.min(c.n - 1, Math.round((x - c.L) / (c.pw / Math.max(1, c.n - 1))))), hv = $('auc-hv'), tip = $('auc-tip'); if (!hv || !tip) return;
+  hv.setAttribute('x1', c.X(i)); hv.setAttribute('x2', c.X(i)); hv.style.display = ''; const d = dOf(c.days[i]);
+  tip.innerHTML = `<b>${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})</b>` + c.S.map(s => `<div><i class="auc-sw k${s.i}"></i><span>${esc(s.n)}</span><b class="nw">${s.v[i] === null ? '거래 없음' : aucNum(s.v[i]) + '원'}</b></div>`).join('');
+  tip.hidden = false; const left = c.X(i) > c.W / 2 ? Math.max(4, c.X(i) - tip.offsetWidth - 12) : Math.min(c.W - tip.offsetWidth - 4, c.X(i) + 12); tip.style.left = left + 'px'; }
+document.addEventListener('pointermove', e => { const box = e.target.closest && e.target.closest('#auc-lc'); if (box) aucLineHover(box, e.clientX); });
+document.addEventListener('pointerdown', e => { const box = e.target.closest && e.target.closest('#auc-lc'); if (box) aucLineHover(box, e.clientX); });
+document.addEventListener('pointerout', e => { const box = e.target.closest && e.target.closest('#auc-lc'); if (box && !(e.relatedTarget && box.contains(e.relatedTarget)) && e.pointerType === 'mouse') { const hv = $('auc-hv'), tip = $('auc-tip'); if (hv) hv.style.display = 'none'; if (tip) tip.hidden = true; } });
+{ let t = 0, w0 = 0; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { const b = $('auc-lc'); if (b && b.clientWidth !== w0) { w0 = b.clientWidth; aucLineDraw(); } }, 150); }); }
 function aucPick(g) { if (!g) return; aucIt = { l: g.l, m: g.m, s: g.s, n: g.sn, g: g.ln + ' · ' + g.mn }; try { localStorage.setItem(AUC_LS + 'it', JSON.stringify(aucIt)); } catch (e) {}
-  aucQ = ''; aucSug = null; const i = $('auc-q'); if (i) { i.value = ''; i.blur(); } aucSugRender(); aucLoad(); }
+  aucQ = ''; aucSug = null; const i = $('auc-q'); if (i) { i.value = ''; i.blur(); } aucSugRender(); aucCalRender(); aucLoad(); }
 const aucFclear = kind => { [...aucF].filter(k => !kind || (kind === 'c' ? k[0] === 'c' : k[0] !== 'c')).forEach(k => aucF.delete(k)); aucFltRender(); aucResRender(); };
 const aucFtoggle = k => { if (aucF.has(k)) aucF.delete(k); else aucF.add(k); aucFltRender(); aucResRender(); };
 document.addEventListener('input', e => { if (e.target.id === 'auc-q') { aucQ = e.target.value; aucFind(); } else if (e.target.classList && e.target.classList.contains('auc-fq')) { aucFq = e.target.value; aucFopen = e.target.dataset.fk; aucFsel = 0; aucFltRender(); } });
 document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('auc-fq') && aucFopen !== e.target.dataset.fk) { const o = document.querySelector('.auc-fq[data-fk="' + aucFopen + '"]'); if (o) o.value = ''; aucFq = e.target.value; aucFopen = e.target.dataset.fk; aucFsel = 0; if (aucFopen === 'c') aucCorpsLoad(); aucFltRender(); } });
-document.addEventListener('change', e => { if (e.target.id === 'auc-mk') { aucMk = e.target.value; try { localStorage.setItem(AUC_LS + 'mk', aucMk); } catch (er) {} [...aucF].filter(k => k[0] === 'c').forEach(k => aucF.delete(k)); aucCorpsLoad(); aucFltRender(); aucLoad(); } });   // 시장을 바꾸면 경매 회사 고른 건 풀어요
+document.addEventListener('change', e => { if (e.target.id === 'auc-mk') { aucMk = e.target.value; try { localStorage.setItem(AUC_LS + 'mk', aucMk); } catch (er) {} [...aucF].filter(k => k[0] === 'c').forEach(k => aucF.delete(k)); aucCorpsLoad(); aucFltRender(); aucCalRender(); aucLoad(); } });   // 시장을 바꾸면 경매 회사 고른 건 풀어요
 document.addEventListener('keydown', e => {
   if (e.target.id === 'auc-q') { if (e.isComposing) return; if (e.key === 'Escape') { aucQ = ''; e.target.value = ''; aucSug = null; aucSugRender(); return; } if (!aucSug || !aucSug.length) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); aucSel = (aucSel + (e.key === 'ArrowDown' ? 1 : -1) + aucSug.length) % aucSug.length; aucSugRender(); }
@@ -11285,7 +11378,11 @@ document.addEventListener('click', e => { if (!e.target.closest) return; const i
   if ((b = e.target.closest('[data-aucfall]'))) { aucFclear(b.dataset.aucfall === '1' ? '' : b.dataset.aucfall); return; }
   if ((b = e.target.closest('[data-aucfx]'))) { aucF.delete(b.dataset.aucfx); aucFltRender(); aucResRender(); return; }
   if (e.target.closest('[data-aucfclose]')) { const i = document.querySelector('.auc-fq[data-fk="' + aucFopen + '"]'); if (i) { i.value = ''; i.blur(); } aucFopen = ''; aucFq = ''; aucFltRender(); return; }
-  if ((b = e.target.closest('[data-aucday]'))) { aucDay = b.dataset.aucday; aucCalRender(); aucLoad(); return; }
+  if ((b = e.target.closest('[data-aucday]'))) { const ds = b.dataset.aucday;   /* 첫 번째 = 시작 날(바로 그날 값), 두 번째 = 끝 날 → 기간. 같은 날 두 번 = 하루 */
+    if (!aucPk) { aucDay = ds; aucEnd = ''; aucPk = 1; } else { aucPk = 0; if (ds < aucDay) { aucEnd = aucDay; aucDay = ds; } else aucEnd = ds === aucDay ? '' : ds;
+      if (aucEnd) { const x = dOf(aucDay); x.setMonth(x.getMonth() + 3); const mx = isoDate(x); if (aucEnd > mx) { aucEnd = mx; shareToast('기간은 3달까지 볼 수 있어요'); } } }
+    aucCalRender(); if (aucPk && aucData && aucData.days.length === 1 && aucData.days[0].d === ds && !aucErr) return; aucLoad(); return; }
+  if ((b = e.target.closest('[data-aucby]'))) { aucBy = b.dataset.aucby; aucResRender(); return; }
   if ((b = e.target.closest('[data-aucmon]'))) { const x = dOf(aucMon + '-01'); x.setMonth(x.getMonth() + Number(b.dataset.aucmon)); aucMon = isoDate(x).slice(0, 7); aucCalRender(); return; }
   if (e.target.closest('[data-aucre]')) { aucLoad(); return; } });
 // ---------- 홈 개선 메모 (고정 칸 · 중계 서버에 모아 둬요 · 마이크로 말해서 적기) ----------

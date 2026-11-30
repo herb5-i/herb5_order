@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>경매 가격 기간 통계</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font-family:inherit;cursor:pointer}</style>
+</helmet>
+<div style="{{ t.root }}">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #fff; background: #b86b00; border-radius: 99px; padding: 4px 12px">미리보기 · 예시 숫자</span>
+<h1 style="{{ t.h1 }}">경매 가격 · 기간 통계 + 그래프 고르기</h1>
+</div>
+
+<div style="{{ t.note }}">
+<b style="{{ t.noteHead }}">이렇게 해 볼게요</b><br>
+1. <b>달력에서 기간 고르기</b>: 23일을 누르고 28일을 누르면 23일 ~ 28일이 초록 띠로 칠해지고 그 기간 통계가 나와요.<br>
+1-1. <b>품목을 찾아 고르면 달력에 점</b>이 찍혀요 = 그 품목 경매가 있었던 날. 점 없는 날은 경매가 없던 날이에요.<br>
+2. <b>2개 이상 고르면 비교 그래프</b>: [산지] 또는 [경매 회사]로 비교할지 고르고, 2 ~ 4개를 눌러요. 하나만 고르면 그래프 없이 통계만 나와요.<br>
+3. 아래에 <b>같은 숫자를 그래프 네 가지로</b> 그려 봤어요. 마음에 드는 걸 골라 주세요 (두 개를 같이 둬도 돼요).<br>
+<span style="{{ t.small }}">달력 23 → 28, 산지 · 경매 회사 칸을 눌러 보세요. 그래프 위에 손가락(마우스)을 올리면 숫자가 나와요.</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ setPc }}" style="{{ sPc }}">PC 폭</button>
+<button type="button" onClick="{{ setMob }}" style="{{ sMob }}">휴대폰 폭</button>
+<button type="button" onClick="{{ toggleDark }}" style="{{ sDark }}">다크 모드</button>
+</div>
+
+<div style="{{ t.frame }}">
+<div style="{{ t.card }}">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><b style="font-size: 17px">경매 가격 · 로즈마리 (식용허브)</b><span style="flex: 1"></span><span style="{{ t.chipM }}">서울가락</span></div>
+
+<div style="{{ t.split }}">
+<!-- 달력 -->
+<div style="{{ t.calBox }}">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px"><span style="{{ t.nav }}">‹</span><b style="font-size: 15px">2026년 11월</b><span style="{{ t.nav }}">›</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 0; text-align: center">
+<sc-for list="{{ wd }}" as="w" hint-placeholder-count="7"><span style="{{ w.st }}">{{ w.l }}</span></sc-for>
+<sc-for list="{{ cells }}" as="d" hint-placeholder-count="35"><button type="button" onClick="{{ d.go }}" style="{{ d.st }}"><span>{{ d.l }}</span><i style="{{ d.dot }}"></i></button></sc-for>
+</div>
+<p style="{{ t.pick }}">{{ pickTxt }}</p>
+<div style="{{ t.dotLg }}"><i style="{{ t.dotI }}"></i>{{ dotTxt }}</div>
+</div>
+
+<!-- 고르기 + 통계 -->
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><b style="font-size: 14px">무엇끼리 비교할까요?</b>
+<button type="button" onClick="{{ byO }}" style="{{ sByO }}">📍 산지</button><button type="button" onClick="{{ byC }}" style="{{ sByC }}">🏷 경매 회사</button></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ opts }}" as="o" hint-placeholder-count="6"><button type="button" onClick="{{ o.go }}" style="{{ o.st }}"><i style="{{ o.dot }}"></i>{{ o.l }}</button></sc-for></div>
+<small style="{{ t.mute }}">{{ selHelp }}</small>
+
+<div style="{{ t.statBox }}">
+<div style="{{ t.statH }}"><b>{{ rangeTitle }}</b><small style="{{ t.mute }}">1kg 기준 · 원</small></div>
+<div style="{{ t.sth }}"><span>{{ byLbl }}</span><span style="text-align: right">경매한 날</span><span style="text-align: right">상자</span><span style="{{ t.hx }}">최저</span><span style="{{ t.hx }}">최고</span><span style="text-align: right">평균</span><span style="text-align: right">처음 → 끝</span></div>
+<sc-for list="{{ stats }}" as="r" hint-placeholder-count="3">
+<div style="{{ t.str }}"><span style="{{ t.nm }}"><i style="{{ r.dot }}"></i>{{ r.n }}</span><span style="{{ t.num }}">{{ r.d }}</span><span style="{{ t.num }}">{{ r.q }}</span><span style="{{ t.numx }}">{{ r.lo }}</span><span style="{{ t.numx }}">{{ r.hi }}</span><b style="{{ t.num }}">{{ r.avg }}</b><span style="{{ r.chSt }}">{{ r.ch }}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<sc-if value="{{ showCharts }}" hint-placeholder-val="{{ true }}">
+<div style="{{ t.grid4 }}">
+
+<!-- A 꺾은선 -->
+<div style="{{ t.chart }}">
+<div style="{{ t.chH }}"><b style="{{ t.chT }}">A. 꺾은선 — 날마다 어떻게 변했나</b><span style="{{ t.rec }}">추천 · 기간 흐름</span></div>
+<p style="{{ t.chD }}">날짜가 가로, 값이 세로예요. 선이 올라가면 비싸진 거예요. 기간이 길수록 좋아요.</p>
+<div style="position: relative">
+<svg viewBox="0 0 520 220" style="width: 100%; height: auto; display: block" role="img" aria-label="날마다 평균 가격 꺾은선 그래프">
+<line x1="56" y1="{{ gy0 }}" x2="470" y2="{{ gy0 }}" style="{{ t.grid }}"></line><text x="50" y="{{ gy0t }}" text-anchor="end" style="{{ t.tick }}">{{ gl0 }}</text>
+<line x1="56" y1="{{ gy1 }}" x2="470" y2="{{ gy1 }}" style="{{ t.grid }}"></line><text x="50" y="{{ gy1t }}" text-anchor="end" style="{{ t.tick }}">{{ gl1 }}</text>
+<line x1="56" y1="{{ gy2 }}" x2="470" y2="{{ gy2 }}" style="{{ t.grid }}"></line><text x="50" y="{{ gy2t }}" text-anchor="end" style="{{ t.tick }}">{{ gl2 }}</text>
+<line x1="56" y1="190" x2="470" y2="190" style="{{ t.axis }}"></line>
+<text x="56" y="210" style="{{ t.tick }}">{{ xA }}</text><text x="470" y="210" text-anchor="end" style="{{ t.tick }}">{{ xB }}</text>
+<path d="{{ l0 }}" style="{{ ls0 }}"></path><path d="{{ l1 }}" style="{{ ls1 }}"></path><path d="{{ l2 }}" style="{{ ls2 }}"></path><path d="{{ l3 }}" style="{{ ls3 }}"></path>
+<circle cx="{{ e0x }}" cy="{{ e0y }}" r="4.5" style="{{ es0 }}"></circle><circle cx="{{ e1x }}" cy="{{ e1y }}" r="4.5" style="{{ es1 }}"></circle><circle cx="{{ e2x }}" cy="{{ e2y }}" r="4.5" style="{{ es2 }}"></circle><circle cx="{{ e3x }}" cy="{{ e3y }}" r="4.5" style="{{ es3 }}"></circle>
+<text x="476" y="{{ e0ty }}" style="{{ et0 }}">{{ e0l }}</text><text x="476" y="{{ e1ty }}" style="{{ et1 }}">{{ e1l }}</text><text x="476" y="{{ e2ty }}" style="{{ et2 }}">{{ e2l }}</text><text x="476" y="{{ e3ty }}" style="{{ et3 }}">{{ e3l }}</text>
+</svg>
+<div style="{{ t.hovRow }}"><sc-for list="{{ hov }}" as="h" hint-placeholder-count="6"><button type="button" onMouseEnter="{{ h.on }}" onFocus="{{ h.on }}" onClick="{{ h.on }}" aria-label="{{ h.lbl }}" style="{{ h.st }}"></button></sc-for></div>
+<sc-if value="{{ hasTip }}" hint-placeholder-val="{{ false }}"><div style="{{ tipSt }}"><b>{{ tipD }}</b><sc-for list="{{ tipRows }}" as="x" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 6px"><i style="{{ x.dot }}"></i><span style="flex: 1">{{ x.n }}</span><b>{{ x.v }}</b></div></sc-for></div></sc-if>
+</div>
+<div style="{{ t.legend }}"><sc-for list="{{ legend }}" as="g" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 6px"><i style="{{ g.line }}"></i>{{ g.n }}</span></sc-for></div>
+</div>
+
+<!-- B 가로 막대 -->
+<div style="{{ t.chart }}">
+<div style="{{ t.chH }}"><b style="{{ t.chT }}">B. 가로 막대 — 기간 평균 누가 비싼가</b><span style="{{ t.rec }}">추천 · 한눈에 비교</span></div>
+<p style="{{ t.chD }}">기간 평균을 막대 길이로 비교해요. 비싼 순서로 위에서부터. 휴대폰에서 가장 읽기 쉬워요.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: minmax(0, 92px) minmax(0, 1fr); gap: 8px; align-items: center" title="{{ b.tip }}">
+<span style="{{ t.bl }}">{{ b.n }}</span>
+<div style="display: flex; align-items: center; gap: 8px; min-width: 0"><div style="{{ b.st }}"></div><b style="{{ t.bv }}">{{ b.v }}</b></div>
+</div>
+</sc-for>
+</div>
+<small style="{{ t.mute }}">막대는 0원부터 그려서 길이가 값과 맞아요</small>
+</div>
+
+<!-- C 범위 막대 -->
+<div style="{{ t.chart }}">
+<div style="{{ t.chH }}"><b style="{{ t.chT }}">C. 범위 막대 — 값이 얼마나 오르내렸나</b><span style="{{ t.rec2 }}">가격 폭 볼 때</span></div>
+<p style="{{ t.chD }}">막대 = 기간 동안 최저 ~ 최고, 점 = 평균. 막대가 길면 값이 들쭉날쭉한 곳이에요.</p>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 4px">
+<sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: minmax(0, 92px) minmax(0, 1fr); gap: 8px; align-items: center" title="{{ r.tip }}">
+<span style="{{ t.bl }}">{{ r.n }}</span>
+<div style="position: relative; height: 26px"><div style="{{ t.rTrack }}"></div><div style="{{ r.bar }}"></div><div style="{{ r.dot }}"></div><span style="{{ r.loL }}">{{ r.lo }}</span><span style="{{ r.hiL }}">{{ r.hi }}</span></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 11.5px; padding-left: 100px"><span style="{{ t.mute }}">{{ rMin }}</span><span style="{{ t.mute }}">{{ rMax }}</span></div>
+</div>
+
+<!-- D 날짜별 묶음 막대 -->
+<div style="{{ t.chart }}">
+<div style="{{ t.chH }}"><b style="{{ t.chT }}">D. 날짜별 묶음 막대 — 그날그날 나란히</b><span style="{{ t.rec2 }}">짧은 기간 (일주일 안)</span></div>
+<p style="{{ t.chD }}">날마다 막대를 나란히 세워요. 기간이 길면 막대가 너무 얇아져서 일주일 안쪽에 좋아요.</p>
+<div style="position: relative; height: 190px; margin: 4px 0 0 0">
+<div style="{{ t.gBase }}"></div>
+<sc-for list="{{ gbars }}" as="g" hint-placeholder-count="12"><div style="{{ g.st }}" title="{{ g.tip }}"></div></sc-for>
+<sc-for list="{{ glabels }}" as="x" hint-placeholder-count="6"><span style="{{ x.st }}">{{ x.l }}</span></sc-for>
+</div>
+<div style="{{ t.legend }}"><sc-for list="{{ legend }}" as="g" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 6px"><i style="{{ g.sq }}"></i>{{ g.n }}</span></sc-for></div>
+</div>
+
+</div>
+</sc-if>
+<sc-if value="{{ noCharts }}" hint-placeholder-val="{{ false }}"><div style="{{ t.empty }}">{{ emptyTxt }}</div></sc-if>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: false, pc: true, by: 'o', a: 23, b: 28, pick: 0, sel: { o: ['제주 제주시', '경기 양평군', '경기 용인시'], c: ['동화청과', '농협가락'] }, hov: -1 }; }
+  renderVals() {
+    const s = this.state, D = s.dark, P = s.pc;
+    const c = D ? { page: '#0f1311', card: '#1a1f1c', line: '#2a322d', ink: '#e4e9e5', mute: '#98a29b', acc: '#3f9a6c', accT: '#6cc28f', acc2: 'rgba(147,207,140,.14)', soft: '#151a17', surf: '#191919', red: '#e0675d', blue: '#7fb0f0' }
+                : { page: '#eef0ec', card: '#ffffff', line: '#e8eaed', ink: '#1d2329', mute: '#6b7480', acc: '#2f7d55', accT: '#2f7d55', acc2: '#e8f1e1', soft: '#f6f7f8', surf: '#ffffff', red: '#d2453a', blue: '#2f6fd0' };
+    const PAL = D ? ['#338ced', '#e76624', '#00a888', '#d28e05'] : ['#257de0', '#f47230', '#00b894', '#f2a600'];   // 검사 통과한 4색 (색약 구별 OK)
+    const won = n => Math.round(n).toLocaleString('ko-KR');
+    const OPT = { o: ['제주 제주시', '경기 양평군', '경기 용인시', '경기 성남시', '서울 송파구', '제주 서귀포시'], c: ['동화청과', '농협가락', '서울청과'] };
+    const BASE = { '제주 제주시': 39500, '경기 양평군': 37200, '경기 용인시': 38600, '경기 성남시': 41000, '서울 송파구': 34800, '제주 서귀포시': 36300, 동화청과: 38400, 농협가락: 36900, 서울청과: 40100 };
+    const hash = t => { let h = 7; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) % 100000; return h; };
+    const a = Math.min(s.a, s.b), b = Math.max(s.a, s.b);
+    const days = []; for (let d = a; d <= b; d++) { const dw = new Date(2026, 10, d).getDay(); if (dw) days.push(d); }
+    const sel = s.sel[s.by].filter(x => OPT[s.by].includes(x)), colorOf = n => PAL[OPT[s.by].indexOf(n) % 4 === -1 ? 0 : sel.indexOf(n)];
+    const val = (n, d) => { const h = hash(n + d); if (h % 9 === 0 && n !== sel[0]) return null; return Math.round(BASE[n] * (1 + Math.sin(d / 2.3 + (BASE[n] % 7)) * .05 + (h % 100 - 50) / 1500) / 100) * 100; };
+    const ser = sel.map((n, i) => { const v = days.map(d => val(n, d)), ok = v.filter(x => x !== null); const q = days.reduce((t, d) => t + (val(n, d) !== null ? 2 + hash(n + d + 'q') % 6 : 0), 0);
+      return { n, i, col: PAL[i], v, ok, avg: ok.length ? ok.reduce((t, x) => t + x, 0) / ok.length : 0, lo: ok.length ? Math.min(...ok) * .9 : 0, hi: ok.length ? Math.max(...ok) * 1.08 : 0, q, first: ok[0], last: ok[ok.length - 1] }; });
+    const pill = (on, col) => `display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1.5px solid ${on ? (col || c.acc) : c.line}; background: ${on ? c.card : c.card}; color: ${c.ink}; font-size: 13px; font-weight: 700; white-space: nowrap; ${on ? 'box-shadow: inset 0 0 0 1px ' + (col || c.acc) : ''}`;
+    const tb = on => `min-height: 40px; padding: 0 16px; border-radius: 12px; border: 1.5px solid ${on ? c.acc : c.line}; background: ${on ? c.acc2 : c.card}; color: ${on ? c.accT : c.ink}; font-size: 14px; font-weight: 700`;
+    // 달력
+    const first = new Date(2026, 10, 1).getDay(), cells = [];
+    const traded = d => new Date(2026, 10, d).getDay() !== 0 && hash('로즈마리' + d) % 7 !== 0;   // 그 품목 경매가 있었던 날 (예시)
+    for (let i = 0; i < first; i++) cells.push({ l: '', st: 'height: 38px; border: 0; background: none', dot: 'display: none', go: () => {} });
+    for (let d = 1; d <= 30; d++) { const sun = new Date(2026, 10, d).getDay() === 0, end = d === a || d === b, inR = d > a && d < b, pend = s.pick === 1 && d === s.a;
+      cells.push({ l: String(d), dot: `width: 5px; height: 5px; border-radius: 50%; background: ${end ? '#fff' : c.acc}; ${traded(d) ? '' : 'visibility: hidden'}`, go: () => { if (sun) return; if (s.pick === 0) this.setState({ a: d, b: d, pick: 1 }); else this.setState({ b: d, pick: 0 }); },
+        st: `height: 38px; border: 0; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; line-height: 1; font-size: 13.5px; font-weight: ${end ? 800 : 600}; cursor: ${sun ? 'default' : 'pointer'}; color: ${end ? '#fff' : sun ? c.red : c.ink}; opacity: ${sun ? .45 : 1};
+          background: ${end ? c.acc : inR ? c.acc2 : 'transparent'}; border-radius: ${a === b && end ? '10px' : d === a ? '10px 0 0 10px' : d === b ? '0 10px 10px 0' : inR ? '0' : '10px'}; ${pend ? 'box-shadow: 0 0 0 2px ' + c.acc + ' inset; color: ' + c.accT + '; background: ' + c.acc2 + ';' : ''}` }); }
+    // 꺾은선
+    const all = ser.flatMap(x => x.ok); let y0 = Math.min(...all, Infinity), y1 = Math.max(...all, -Infinity); if (!all.length) { y0 = 0; y1 = 1; } const pad = (y1 - y0) * .25 || 1000; y0 -= pad; y1 += pad;
+    const X = i => 56 + (days.length > 1 ? i / (days.length - 1) * 414 : 207), Y = v => 190 - (v - y0) / (y1 - y0) * 170;
+    const L = {}; for (let k = 0; k < 4; k++) { const x = ser[k]; let d = '', ex = -50, ey = -50, lab = ''; if (x) { x.v.forEach((v, i) => { if (v === null) return; d += (d ? ' L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); ex = X(i); ey = Y(v); lab = x.n.replace(/^(서울|경기|제주) /, ''); }); }
+      L['l' + k] = d; L['ls' + k] = `fill: none; stroke: ${x ? x.col : 'none'}; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round`; L['e' + k + 'x'] = ex.toFixed(1); L['e' + k + 'y'] = ey.toFixed(1); L['es' + k] = `fill: ${x ? x.col : 'none'}; stroke: ${c.surf}; stroke-width: 2`; L['e' + k + 'l'] = P ? lab : ''; L['_y' + k] = ey; L['et' + k] = `font-size: 11.5px; font-weight: 700; fill: ${c.ink}`; }
+    const ys = [0, 1, 2, 3].filter(k => ser[k]).map(k => ({ k, y: L['_y' + k] })).sort((p, q) => p.y - q.y); for (let i = 1; i < ys.length; i++) if (ys[i].y - ys[i - 1].y < 13) ys[i].y = ys[i - 1].y + 13; ys.forEach(o => L['e' + o.k + 'ty'] = (o.y + 4).toFixed(1)); [0, 1, 2, 3].forEach(k => { if (!L['e' + k + 'ty']) L['e' + k + 'ty'] = -50; });
+    const gv = [y0 + (y1 - y0) * .15, (y0 + y1) / 2, y1 - (y1 - y0) * .15].map(v => Math.round(v / 1000) * 1000);
+    const hovW = 414 / Math.max(1, days.length - 1 || 1), hi = s.hov;
+    // 막대 · 범위 · 묶음
+    const mx = Math.max(...ser.map(x => x.avg), 1), rLo = Math.min(...ser.map(x => x.lo)), rHi = Math.max(...ser.map(x => x.hi)), RX = v => (v - rLo) / ((rHi - rLo) || 1) * 100;
+    const gMax = Math.max(...all, 1), nS = Math.max(1, ser.length), slot = 100 / Math.max(1, days.length), bw = Math.min(18, slot * .7 / nS);
+    const gbars = []; days.forEach((d, di) => ser.forEach((x, si) => { const v = x.v[di]; if (v === null) return; gbars.push({ tip: `11/${d} ${x.n} ${won(v)}원`, st: `position: absolute; bottom: 22px; height: ${(v / gMax) * 150}px; width: ${bw}%; left: calc(${slot * di + slot / 2}% + ${(si - (nS - 1) / 2) * (bw + .4)}% - ${bw / 2}%); background: ${x.col}; border-radius: 4px 4px 0 0` }); }));
+    const t = {
+      root: `min-height: 100vh; background: ${c.page}; color: ${c.ink}; font-family: 'Noto Sans KR', sans-serif; padding: 24px 16px; box-sizing: border-box`,
+      h1: `margin: 0; font-size: 22px; font-weight: 800`, note: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 16px; padding: 14px 18px; font-size: 14.5px; line-height: 1.8`,
+      noteHead: `font-size: 15px; color: ${c.accT}`, small: `font-size: 12.5px; color: ${c.mute}`, mute: `font-size: 12px; color: ${c.mute}`,
+      frame: `${P ? 'width: 100%;' : 'width: 390px; margin: 0 auto;'} display: flex; flex-direction: column; gap: 14px`,
+      card: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 20px; padding: ${P ? '18px 20px' : '14px 12px'}; display: flex; flex-direction: column; gap: 12px`,
+      chipM: `font-size: 12.5px; font-weight: 700; color: ${c.accT}; background: ${c.acc2}; border-radius: 99px; padding: 3px 10px`,
+      split: `display: grid; grid-template-columns: ${P ? '290px minmax(0, 1fr)' : 'minmax(0, 1fr)'}; gap: 16px; align-items: start`,
+      calBox: `border: 1px solid ${c.line}; border-radius: 16px; padding: 12px`, nav: `width: 32px; height: 32px; border-radius: 10px; border: 1px solid ${c.line}; display: grid; place-items: center; color: ${c.mute}`,
+      dotLg: `display: flex; align-items: center; gap: 6px; font-size: 12px; color: ${c.mute}`, dotI: `width: 6px; height: 6px; border-radius: 50%; background: ${c.acc}; flex: none`,
+      pick: `margin: 10px 0 2px; font-size: 14px; font-weight: 800; color: ${c.accT}`,
+      statBox: `border: 1px solid ${c.line}; border-radius: 16px; overflow: hidden`, statH: `display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 12px 14px`,
+      sth: `display: grid; grid-template-columns: ${P ? 'minmax(0,1.5fr) .8fr .6fr .8fr .8fr .8fr .9fr' : 'minmax(0,1.3fr) .6fr .5fr .8fr .8fr'}; gap: 8px; padding: 9px 14px; background: ${c.soft}; font-size: 12px; font-weight: 700; color: ${c.mute}; border-top: 1px solid ${c.line}`,
+      str: `display: grid; grid-template-columns: ${P ? 'minmax(0,1.5fr) .8fr .6fr .8fr .8fr .8fr .9fr' : 'minmax(0,1.3fr) .6fr .5fr .8fr .8fr'}; gap: 8px; padding: 10px 14px; border-top: 1px solid ${c.line}; font-size: 13.5px; align-items: center`,
+      hx: `text-align: right; ${P ? '' : 'display: none'}`, nm: `display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 700`, num: `text-align: right; font-variant-numeric: tabular-nums`, numx: `text-align: right; font-variant-numeric: tabular-nums; ${P ? '' : 'display: none'}`,
+      grid4: `display: grid; grid-template-columns: ${P ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)'}; gap: 14px`,
+      chart: `background: ${c.card}; border: 1px solid ${c.line}; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0`,
+      chH: `display: flex; align-items: center; gap: 8px; flex-wrap: wrap`, chT: `font-size: 15px; flex: 1; min-width: 0`, chD: `margin: 0; font-size: 13px; line-height: 1.55; color: ${c.mute}`,
+      rec: `font-size: 12px; font-weight: 800; color: #fff; background: ${c.acc}; border-radius: 99px; padding: 3px 10px; white-space: nowrap`, rec2: `font-size: 12px; font-weight: 700; color: ${c.mute}; border: 1px solid ${c.line}; border-radius: 99px; padding: 2px 10px; white-space: nowrap`,
+      grid: `stroke: ${c.line}; stroke-width: 1`, axis: `stroke: ${D ? '#3a443e' : '#cfd5d1'}; stroke-width: 1`, tick: `font-size: 11px; fill: ${c.mute}`,
+      legend: `display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: ${c.ink}`,
+      hovRow: `position: absolute; left: ${56 / 520 * 100}%; width: ${414 / 520 * 100}%; top: 0; bottom: 0; display: flex`,
+      bl: `font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap`, bv: `font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap`,
+      rTrack: `position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: ${c.line}`, gBase: `position: absolute; left: 0; right: 0; bottom: 22px; height: 1px; background: ${D ? '#3a443e' : '#cfd5d1'}`,
+      empty: `background: ${c.card}; border: 1px dashed ${c.line}; border-radius: 20px; padding: 28px; text-align: center; font-size: 14.5px; color: ${c.mute}`
+    };
+    const tip = hi >= 0 && days[hi] ? ser.map(x => ({ n: x.n, v: x.v[hi] === null ? '거래 없음' : won(x.v[hi]) + '원', dot: `width: 10px; height: 10px; border-radius: 50%; background: ${x.col}; flex: none` })) : [];
+    return Object.assign({ t }, L, {
+      wd: [...'일월화수목금토'].map((l, i) => ({ l, st: `font-size: 11.5px; font-weight: 700; color: ${i ? c.mute : c.red}; padding: 2px 0` })), cells,
+      pickTxt: s.pick ? `📅 11월 ${s.a}일 ~ 끝 날을 눌러 주세요` : a === b ? `📅 11월 ${a}일 하루` : `📅 11월 ${a}일 ~ ${b}일 (경매 ${days.length}일)`, dotTxt: `점 = 로즈마리 경매가 있었던 날 (이번 달 ${[...Array(30)].filter((_, i) => traded(i + 1)).length}일)`,
+      byO: () => this.setState({ by: 'o', hov: -1 }), byC: () => this.setState({ by: 'c', hov: -1 }), sByO: tb(s.by === 'o'), sByC: tb(s.by === 'c'), byLbl: s.by === 'o' ? '산지' : '경매 회사',
+      opts: OPT[s.by].map(n => { const on = sel.includes(n), i = sel.indexOf(n); return { l: n, st: pill(on, on ? PAL[i] : null), dot: `width: 10px; height: 10px; border-radius: 50%; background: ${on ? PAL[i] : 'transparent'}; border: 1.5px solid ${on ? PAL[i] : c.line}; flex: none`,
+        go: () => { const cur = s.sel[s.by].slice(); const k = cur.indexOf(n); if (k >= 0) cur.splice(k, 1); else if (cur.length < 4) cur.push(n); this.setState({ sel: Object.assign({}, s.sel, { [s.by]: cur }), hov: -1 }); } }; }),
+      selHelp: sel.length >= 4 ? '최대 4개까지 비교해요 (색이 헷갈리지 않게)' : sel.length < 2 ? '2개 이상 고르면 비교 그래프가 나와요' : `${sel.length}개 비교 중 · 하나 더 누르면 추가, 고른 걸 누르면 빠져요`,
+      rangeTitle: a === b ? `11월 ${a}일 하루 통계` : `11월 ${a}일 ~ ${b}일 통계 (경매 ${days.length}일)`,
+      stats: ser.map(x => { const ch = x.ok.length > 1 ? (x.last - x.first) / x.first * 100 : 0; return { n: x.n, dot: `width: 10px; height: 10px; border-radius: 50%; background: ${x.col}; flex: none`, d: x.ok.length + '일', q: x.q, lo: won(x.lo), hi: won(x.hi), avg: won(x.avg),
+        ch: x.ok.length > 1 ? (ch > 0 ? '▲ ' : ch < 0 ? '▼ ' : '') + Math.abs(ch).toFixed(1) + '%' : '-', chSt: `text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; color: ${ch > 0 ? c.red : ch < 0 ? c.blue : c.ink}` }; }),
+      showCharts: sel.length >= 2 && days.length > 0, noCharts: !(sel.length >= 2 && days.length > 0), emptyTxt: sel.length < 2 ? '산지나 경매 회사를 2개 이상 고르면 여기에 비교 그래프가 나와요' : '고른 기간에 경매가 없어요',
+      gy0: Y(gv[0]).toFixed(1), gy0t: (Y(gv[0]) + 4).toFixed(1), gl0: won(gv[0]), gy1: Y(gv[1]).toFixed(1), gy1t: (Y(gv[1]) + 4).toFixed(1), gl1: won(gv[1]), gy2: Y(gv[2]).toFixed(1), gy2t: (Y(gv[2]) + 4).toFixed(1), gl2: won(gv[2]),
+      xA: `11/${days[0] || a}`, xB: `11/${days[days.length - 1] || b}`,
+      legend: ser.map(x => ({ n: x.n, line: `width: 16px; height: 3px; border-radius: 2px; background: ${x.col}`, sq: `width: 10px; height: 10px; border-radius: 3px; background: ${x.col}` })),
+      hov: days.map((d, i) => ({ lbl: `11월 ${d}일 값 보기`, on: () => this.setState({ hov: i }), st: `flex: 1; border: 0; background: ${hi === i ? (D ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.035)') : 'transparent'}; padding: 0; cursor: crosshair` })),
+      hasTip: tip.length > 0, tipD: hi >= 0 && days[hi] ? `11월 ${days[hi]}일` : '', tipRows: tip,
+      tipSt: `position: absolute; top: 6px; ${hi > days.length / 2 ? 'left: 70px' : 'right: 8px'}; min-width: 150px; background: ${c.card}; border: 1px solid ${c.line}; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 8px 10px; font-size: 12.5px; display: flex; flex-direction: column; gap: 4px; pointer-events: none`,
+      bars: ser.slice().sort((p, q) => q.avg - p.avg).map(x => ({ n: x.n, v: won(x.avg) + '원', tip: `${x.n} 기간 평균 ${won(x.avg)}원`, st: `height: 22px; width: ${x.avg / mx * 78}%; background: ${x.col}; border-radius: 0 4px 4px 0; flex: none` })),
+      ranges: ser.map(x => ({ n: x.n, lo: won(x.lo), hi: won(x.hi), tip: `${x.n} 최저 ${won(x.lo)} · 평균 ${won(x.avg)} · 최고 ${won(x.hi)}원`,
+        bar: `position: absolute; top: 9px; height: 8px; left: ${RX(x.lo)}%; width: ${RX(x.hi) - RX(x.lo)}%; background: ${x.col}; opacity: .45; border-radius: 4px`,
+        dot: `position: absolute; top: 5px; width: 16px; height: 16px; margin-left: -8px; left: ${RX(x.avg)}%; background: ${x.col}; border: 2px solid ${c.surf}; border-radius: 50%; box-sizing: border-box`,
+        loL: `position: absolute; top: -12px; left: ${RX(x.lo)}%; font-size: 10.5px; color: ${c.mute}; white-space: nowrap; ${P ? '' : 'display: none'}`, hiL: `position: absolute; top: -12px; right: ${100 - RX(x.hi)}%; font-size: 10.5px; color: ${c.mute}; white-space: nowrap; ${P ? '' : 'display: none'}` })),
+      rMin: won(rLo) + '원', rMax: won(rHi) + '원',
+      gbars, glabels: days.map((d, i) => ({ l: `${d}일`, st: `position: absolute; bottom: 0; left: ${slot * i}%; width: ${slot}%; text-align: center; font-size: 11px; color: ${c.mute}` })),
+      sPc: tb(P), sMob: tb(!P), sDark: tb(D), setPc: () => this.setState({ pc: true }), setMob: () => this.setState({ pc: false }), toggleDark: () => this.setState({ dark: !D }) });
+  }
+}
+</script>
+</body>
+</html>
