@@ -95,42 +95,58 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;border-radius:12px;
 .q b{color:#215c3e}
 </style>
 
+<style>
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:8px 16px 0}
+.rl{font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.r-super{background:#e7e0f7;color:#4b2a91}.r-admin{background:var(--acc2);color:var(--accT)}.r-guest{background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.dark .r-super{background:#2f2645;color:#cbb8f5}
+.rolepick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rolepick span{font-weight:700;font-size:14px}
+.bot .ans{white-space:normal}
+.bot .ans p{margin:0 0 8px}.bot .ans p:last-child{margin:0}
+.stop{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px inherit;font-family:inherit;cursor:pointer;margin-top:8px}
+.err{color:var(--bad)}
+.limit{background:var(--warnBg);border-radius:12px;padding:10px 12px;font-size:14px}
+.chips.s{margin-top:-4px}
+</style>
+
 <div class="wrap">
   <div>
-    <span class="tag">미리보기 · 예시 데이터 · 11월 30일</span>
-    <h1>AI 상담사 · 처음 쓰는 사람도 따라 하게</h1>
+    <span class="tag">미리보기 · 진짜 AI가 답해요 · 숫자는 예시</span>
+    <h1>AI 상담사 · 로그인한 사람에 맞춰 자세하게</h1>
   </div>
 
   <div class="note">
-    <b>이렇게 바뀌어요</b>
+    <b>이렇게 바뀌었어요 (지난 미리보기와 다른 점)</b>
     <ol>
-      <li>모든 화면 오른쪽 아래에 <b>[AI 상담사]</b> 둥근 버튼이 생겨요. PC는 오른쪽에 창이 열리고, 휴대폰은 화면 전체로 열려요.</li>
-      <li>처음 열면 <b>"이런 걸 도와줘요"</b> 안내와 예시 질문이 나와요. 예시를 누르기만 해도 돼요.</li>
-      <li>위 칸에서 고를 수 있어요: <b>사이트 사용법</b> · <b>손님 답장 쓰기</b> · <b>재고·주문 묻기</b>.</li>
-      <li>답은 <b>번호 순서로 자세히</b> 알려 주고, <b>[그 화면으로 가기]</b> 버튼으로 바로 옮겨 가요. 어려우면 <b>[더 쉽게 설명해 줘]</b>를 눌러요.</li>
-      <li>손님 이름 · 전화 · 주소는 AI에 보내기 전에 <b>저절로 가려요</b>(●●●). 카페24를 바꾸는 일(취소 · 송장 등)은 AI가 직접 하지 않고 <b>버튼으로 안내만</b> 해요.</li>
+      <li><b>정해 둔 예시 답이 없어요.</b> 무엇을 물어도 AI가 <b>허브아이 사이트 안내서</b>(모든 탭 · 버튼 · 가게 안내)를 읽고 그 자리에서 답해요.</li>
+      <li><b>로그인한 사람을 보고 답해요.</b> 서버관리자 · 관리자 · 게스트마다 볼 수 있는 탭과 누를 수 있는 버튼이 달라서, 못 하는 일을 물으면 "관리자에게 부탁하세요"처럼 알려 줘요.</li>
+      <li>질문은 <b>한 사람당 하루 100번</b>까지예요. 다 쓰면 다음 날(한국 시간 0시)에 다시 써요.</li>
+      <li>손님 답장은 <b>존댓말 + 이모지 조금</b>으로 써요. 손님 전화번호 · 주문번호 · 주소는 AI에 보내기 전에 <b>●●●로 가려요</b>.</li>
+      <li>설명은 <b>고등학생도 알아듣게</b> 쉬운 말로, 순서대로 써요.</li>
     </ol>
-    <div style="font-size:13.5px;color:#5d6a62;margin-top:6px">예시 질문 버튼, 아래 입력 칸, [더 쉽게 설명해 줘], [복사]를 눌러 보세요.</div>
+    <div style="font-size:13.5px;color:#5d6a62;margin-top:6px">아래 [지금 로그인한 사람]을 바꿔 가며 같은 질문을 해 보세요. 처음 물을 때 "AI 사용 허락" 창이 한 번 떠요. 답이 나오기까지 몇 초 ~ 30초쯤 걸려요.</div>
   </div>
 
+  <div class="rolepick" role="group" aria-label="미리보기용 로그인 바꾸기">
+    <span>지금 로그인한 사람 (미리보기용):</span>
+    <button class="tb" data-role="super" aria-pressed="false">서버관리자</button>
+    <button class="tb" data-role="admin" aria-pressed="true">관리자</button>
+    <button class="tb" data-role="guest" aria-pressed="false">게스트</button>
+  </div>
   <div class="tg" role="group" aria-label="보기 바꾸기">
     <button class="tb" id="bPc" aria-pressed="true">PC 폭</button>
     <button class="tb" id="bMob" aria-pressed="false">휴대폰 폭</button>
     <button class="tb" id="bDark" aria-pressed="false">다크 모드</button>
-    <button class="tb" id="bReset" aria-pressed="false">처음부터 다시</button>
   </div>
 
   <div class="site" id="site">
-    <nav class="side" aria-label="메뉴">
-      <div class="brand">허브아이</div>
-      <div class="mi on">🏠 홈</div><div class="mi">📋 정리</div><div class="mi">📊 집계 보기</div><div class="mi">📦 재고 관리</div><div class="mi">⚠️ 이슈 관리</div><div class="mi">👥 고객 관리</div><div class="mi">📈 시장</div>
-      <div class="mi ai" id="sideAi">💬 AI 상담사</div>
-    </nav>
+    <nav class="side" aria-label="메뉴" id="side"></nav>
     <div class="home" aria-hidden="true">
       <div class="ph"></div>
       <div class="blk"><b>To Do</b> · 오늘 할 일 3개 중 1개 했어요</div>
       <div class="blk"><b>주문 처리 현황</b> · 배송준비중 <b>18</b>건 · 배송중 <b>42</b>건</div>
-      <div class="blk"><b>재고 알림</b> · 바질 40 · 로즈마리 22 · 식용꽃(믹스) <span style="color:var(--bad)">품절</span></div>
+      <div class="blk"><b>재고 알림</b> · 바질 40 · 로즈마리 22 · 식용꽃 혼합 <span style="color:var(--bad)">품절</span></div>
       <div class="blk" style="flex:1"></div>
     </div>
     <section class="chat" id="chat" aria-label="AI 상담사">
@@ -139,14 +155,15 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;border-radius:12px;
         <button class="ib" id="bNew" aria-label="새 대화" title="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="ib" id="bClose" aria-label="닫기" title="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
+      <div class="who" id="who"></div>
       <div class="modes" id="modes" role="tablist"></div>
       <div class="log" id="log" aria-live="polite"></div>
       <form class="inp" id="form">
         <div class="row">
           <textarea id="q" rows="1" placeholder="궁금한 걸 편하게 물어보세요"></textarea>
-          <button class="send" aria-label="보내기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="send" id="send" aria-label="보내기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
-        <div class="foot"><span>오늘 <b id="cnt">12</b> / 100번 썼어요</span><span>AI 답은 틀릴 수 있어요. 꼭 읽어 보고 써요.</span></div>
+        <div class="foot"><span>오늘 <b id="cnt">0</b> / 100번 썼어요</span><span>AI 답은 틀릴 수 있어요. 꼭 읽어 보고 써요.</span></div>
       </form>
     </section>
     <button class="fab" id="fab" hidden>💬 AI 상담사</button>
@@ -155,16 +172,16 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;border-radius:12px;
 
   <div class="cols">
     <div class="note">
-      <h2>어떻게 돌아가요</h2>
-      <div class="flow"><span class="fb">직원이 질문</span>→<span class="fb">우리 중계 서버<br><small>이름·전화·주소 가리기</small></span>→<span class="fb">AI (Claude)</span>→<span class="fb">답 보여 주기</span></div>
-      <p style="font-size:14.5px;margin:10px 0 0">AI 사용 키는 지금 카페24 키처럼 Cloudflare 비밀 칸에만 넣어요. 질문 하나에 보통 <b>몇 원 ~ 수십 원</b>이고, 하루 한도(예: 100번)를 넘으면 멈춰요.</p>
+      <h2>실제 사이트에서는 이렇게 돌아가요</h2>
+      <div class="flow"><span class="fb">직원이 질문</span>→<span class="fb">우리 중계 서버<br><small>등급 확인 · 하루 100번 세기 · 개인정보 가리기</small></span>→<span class="fb">AI (Claude)</span>→<span class="fb">답 보여 주기</span></div>
+      <p style="font-size:14.5px;margin:10px 0 0">등급은 <b>로그인 정보에서 저절로</b> 읽어요(미리보기에선 위 버튼으로 바꿔요). 재고 · 주문 숫자는 질문할 때 사이트의 <b>지금 숫자</b>를 같이 보내요. 가게 안내는 사이트 설정이 바뀌면 안내서도 같이 고쳐요.</p>
     </div>
     <div class="note">
-      <h2>정해 주시면 좋은 것</h2>
-      <p class="q"><b>①</b> 누가 쓰나요? 관리자 · 직원 모두 / 게스트도</p>
-      <p class="q"><b>②</b> 하루 몇 번까지? (예: 100번)</p>
-      <p class="q"><b>③</b> 손님 답장 말투: 지금처럼 존댓말 + 이모지 조금 / 이모지 없이</p>
-      <p class="q"><b>④</b> AI가 꼭 알아야 할 가게 안내: 배송 요일 · 마감 시간 · 보관법 (없으면 제가 사이트 규칙으로 초안을 만들어요)</p>
+      <h2>사장님이 하실 일 (진행하면)</h2>
+      <p class="q"><b>①</b> AI 사용 키 받기 (Anthropic 콘솔, 카드 등록) → Cloudflare 비밀 칸에 넣기</p>
+      <p class="q"><b>②</b> 새 worker.js를 Cloudflare에 붙여 넣기</p>
+      <p class="q"><b>③</b> 안내서 읽어 보고 틀린 가게 정보 알려 주기</p>
+      <p style="font-size:13.5px;color:#5d6a62;margin:8px 0 0">하나씩 순서대로 알려 드릴게요. 키는 채팅으로 주시면 안 돼요.</p>
     </div>
   </div>
 </div>
@@ -174,68 +191,123 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;border-radius:12px;
 const $=id=>document.getElementById(id);
 const site=$('site'),log=$('log'),chat=$('chat'),fab=$('fab');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROLES={super:{t:'서버관리자',id:'owner'},admin:{t:'관리자',id:'staff1'},guest:{t:'게스트',id:'part1'}};
+const TABS=[['🏠 홈',0],['📋 정리',0],['📊 집계 보기',0],['📦 재고 관리',0],['⚠️ 이슈 관리',0],['👥 고객 관리',1],['📑 기록·통계',1],['📈 시장',1],['⚙️ 규칙 관리',1]];
 const MODES=[['use','🧭 사용법'],['reply','✉️ 답장 쓰기'],['data','📦 재고·주문']];
 const EX={
- use:['송장은 어떻게 등록해요?','취소 요청이 왔어요. 어떻게 해요?','오늘 포장할 양은 어디서 봐요?'],
- reply:['식용꽃이 시들었대요. 답장 써 줘','배송 언제 오냐는 문의 답장 써 줘'],
- data:['오늘 바질 재고 몇 개야?','배송준비중 주문 몇 건이야?']
+ use:['처음인데 이 사이트로 하루에 뭘 해요?','송장은 어떻게 등록해요?','고객 관리 탭이 안 보여요','취소 요청이 왔어요. 어떻게 해요?'],
+ reply:['식용꽃이 시들어서 왔어요. 교환 되나요? 010-1234-5678','언제 받을 수 있어요? 주문번호 20261130-0001234','추운데 로즈마리 얼지 않을까요?'],
+ data:['오늘 바질 재고 몇 개야?','오늘 포장할 거 전부 알려 줘','품절인 품목 뭐야?']
 };
-const A={
- '송장은 어떻게 등록해요?':{h:`송장 등록은 <b>4단계</b>예요. 천천히 따라 해 보세요.<ol><li>왼쪽 메뉴에서 <b>[정리]</b>를 눌러요.</li><li>위 칸에서 <b>[송장 등록]</b>을 눌러요.</li><li>택배사에서 받은 <b>엑셀 파일</b>을 끌어다 놓거나 [파일 고르기]로 올려요.</li><li>목록이 맞는지 보고 <b>[카페24에 올리기]</b> → 확인 창에서 <b>[네]</b>를 눌러요.</li></ol>올리면 주문이 <b>배송중</b>으로 바뀌어요. 빠진 주문이 있으면 빨간 글씨로 알려 줘요.<div class="warnbox">⚠️ 카페24를 바꾸는 일이라 <b>관리자</b>만 할 수 있어요.</div>`,go:'정리 › 송장 등록 열기',easy:`쉽게 말하면요 👇<ol><li><b>정리</b> 누르기</li><li><b>송장 등록</b> 누르기</li><li>택배 엑셀 <b>올리기</b></li><li><b>[카페24에 올리기]</b> 누르기</li></ol>끝! 손님한테 송장번호가 저절로 가요.`},
- '취소 요청이 왔어요. 어떻게 해요?':{h:`먼저 <b>택배가 나갔는지</b>에 따라 달라요.<ol><li><b>[이슈 관리]</b> 탭을 열어요. 취소 요청이 카드로 보여요.</li><li>카드를 눌러 상태를 봐요.<br>· <b>배송준비중</b>이면 → 포장 전이니 취소해도 괜찮아요.<br>· <b>배송중</b>이면 → 이미 나갔어요. 손님께 반품으로 안내해요.</li><li>처리 칸에서 <b>[환불]</b>을 고르고 <b>[저장]</b>해요.</li><li>필요하면 [손님 답장 쓰기]로 안내 문자를 만들어요.</li></ol><div class="warnbox">AI는 카페24 주문을 직접 취소하지 않아요. 버튼은 사람이 눌러요.</div>`,go:'이슈 관리 열기',easy:`포장 <b>전</b>이면 → 취소 OK 🙆<br>포장 <b>후</b>(배송중)면 → 반품 안내 📦<br>이슈 관리에서 <b>[환불] → [저장]</b>만 누르면 돼요.`},
- '오늘 포장할 양은 어디서 봐요?':{h:`<b>[집계 보기]</b> 탭에서 봐요.<ol><li>왼쪽 메뉴 <b>[집계 보기]</b>를 눌러요.</li><li>맨 위 <b>"작업할 양"</b> 줄이 오늘 포장할 개수예요.</li><li>그 옆 <b>재고 → 새 주문 → 남은 재고</b> 순서로 보여요.</li></ol>예) 바질: 재고 40 − 작업 25 = <b>남은 재고 15</b><br>다른 날을 보고 있으면 주황 테두리와 ⚠️ 띠가 나와요. 2분 뒤 오늘로 돌아와요.`,go:'집계 보기 열기',easy:`<b>집계 보기</b> 누르면 맨 위 숫자가 오늘 포장할 양이에요. 그게 다예요 😊`},
- '식용꽃이 시들었대요. 답장 써 줘':{h:`손님 글을 이렇게 읽었어요 (이름 · 전화는 가렸어요).<div class="cust">"안녕하세요 <span class="mask">●●●</span>입니다. 어제 받은 식용꽃이 몇 송이 시들어 있어요. 교환 되나요? 주문번호 <span class="mask">●●●●●</span>"</div>이렇게 답하면 어떨까요?<div class="draft">안녕하세요, 허브아이예요 🌿
-받으신 식용꽃 상태가 좋지 않았다니 정말 죄송해요.
-시든 꽃 사진을 한 장 보내 주시면 확인한 뒤 바로 다시 보내 드릴게요.
-식용꽃은 받으신 날 바로 냉장 보관해 주시면 더 오래 싱싱해요.
-불편을 드려 다시 한번 죄송합니다.</div><span class="src">참고: 이슈 관리 › 재배송 · 가게 안내 '식용꽃 보관법'</span>`,copy:1,easy:null},
- '배송 언제 오냐는 문의 답장 써 줘':{h:`주문 상태를 보고 답을 골라 드려요. 지금 예시 주문은 <b>배송중</b>(어제 출발)이에요.<div class="draft">안녕하세요, 허브아이예요 🌿
-주문하신 상품은 어제 택배로 출발했어요.
-보통 하루~이틀 안에 받으실 수 있어요.
-송장번호로 배송 위치를 확인하실 수 있어요.
-기다려 주셔서 감사합니다!</div><span class="src">근거: 주문 처리 현황 · 배송중 (예시)</span>`,copy:1,easy:null},
- '오늘 바질 재고 몇 개야?':{h:`바질은 지금 <b>40개</b> 있어요.<ol><li>오늘 작업할 양: <b>25개</b></li><li>작업하고 남는 재고: 40 − 25 = <b>15개</b></li><li>아직 정리 안 한 새 주문: <b>3개</b> → 다 하면 <b>12개</b> 남아요.</li></ol><span class="src">근거: 집계 보기 · 11/30 14:20 기준 (예시 숫자)</span>`,go:'재고 관리 열기',easy:`지금 <b>40개</b>, 오늘 다 보내면 <b>12개</b> 남아요.`},
- '배송준비중 주문 몇 건이야?':{h:`지금 <b>배송준비중 18건</b>이에요.<ol><li>오전에 불러온 주문: 11건</li><li>오후에 불러온 주문: 7건</li><li>그중 <b>날짜 지정</b>(비고에 보낼 날 적음): 2건</li></ol><span class="src">근거: 홈 · 주문 처리 현황 (예시 숫자)</span>`,go:'주문 처리 현황 열기',easy:`<b>18건</b> 포장하면 돼요. 그중 2건은 날짜가 정해진 주문이에요.`}
-};
-let mode='use',used=12,busy=false;
+// 미리보기용 예시 숫자 (실제 사이트에선 질문할 때 지금 숫자를 보냄)
+const DATA=`기준: 2026-11-30(월) 14:20 한국 시간 · 예시 숫자
+[주문 처리 현황] 입금전 3 · 상품준비중 5 · 배송보류중 2 · 배송준비중 18 · 배송대기 0 · 배송중 42 · 취소·반품 1
+[집계 보기 · 오늘] 품목: 재고 / 작업할 양 / 새 주문(아직 정리 안 함)
+바질 40/25/3 · 로즈마리 22/14/2 · 애플민트 30/12/0 · 타임 18/6/1 · 스피아민트 15/4/0 · 자스민 100잎 9/7/0 · 식용꽃 혼합 30송이 0/4/2(품절) · 식용꽃 비올라 30송이 12/5/0 · 딜 6/2/0
+[이슈] 취소 요청 1건(배송준비중), 택배 사고 0건
+[To Do] 오늘 할 일 3개 중 1개 완료, 남은 것: 포장재 주문하기(오후 4시 알림), 송장 등록`;
+let GUIDE='',role='admin',mode='use',turns=[],busy=false,ctl=null,sample=null;
+const today=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const key=()=>'h5ai_'+role+'_'+today();
+const getCnt=()=>{try{return +localStorage.getItem(key())||0}catch(_){return 0}};
+const addCnt=()=>{try{localStorage.setItem(key(),getCnt()+1)}catch(_){}};
+function mask(s){return s.replace(/01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/g,'●●●-●●●●-●●●●').replace(/\d{8}-\d{7}/g,'●●●●●●●●-●●●●●●●').replace(/(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|충청|전북|전남|전라|경북|경남|경상|제주)[^\n,.?!]{2,40}?(\d+(-\d+)?\s*(번지|호|동)?)/g,'●주소●').replace(/(저는|제 이름은)\s*[가-힣]{2,4}/g,'$1 ●●●');}
+function who(){const r=ROLES[role];$('who').innerHTML=`<span>${esc(r.id)} 로 로그인</span><span class="rl r-${role}">${r.t}</span>`;
+ $('side').innerHTML='<div class="brand">허브아이</div>'+TABS.filter(t=>role!=='guest'||!t[1]).map((t,i)=>`<div class="mi${i?'':' on'}">${t[0]}</div>`).join('')+'<div class="mi ai" id="sideAi">💬 AI 상담사</div>';
+ $('sideAi').onclick=()=>openChat(true);$('cnt').textContent=getCnt();
+ document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));}
 function modes(){$('modes').innerHTML=MODES.map(([k,l])=>`<button class="md${k===mode?' on':''}" role="tab" aria-selected="${k===mode}" data-m="${k}">${l}</button>`).join('');
- $('q').placeholder=mode==='reply'?'손님 글을 그대로 붙여 넣어요':mode==='data'?'예: 오늘 로즈마리 몇 개 남아?':'예: 송장 등록 어떻게 해요?';}
-function welcome(){
- log.innerHTML=`<div class="welcome"><h3>처음 오셨어요? 반가워요 👋</h3><p>저는 허브아이 사이트 도우미예요. 이런 걸 도와드려요.</p>
- <div class="steps"><div class="st"><i>1</i><span><b>사이트 사용법</b> — 어디서 무엇을 누르는지 순서대로 알려 줘요.</span></div>
- <div class="st"><i>2</i><span><b>손님 답장 쓰기</b> — 문의 글을 붙여 넣으면 답장 초안을 써 줘요.</span></div>
- <div class="st"><i>3</i><span><b>재고·주문 묻기</b> — 지금 사이트 숫자를 보고 답해요.</span></div></div>
- <p style="margin:0 0 6px">아래 질문을 눌러 보세요 👇</p><div class="chips">${EX[mode].map(x=>`<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;}
+ $('q').placeholder=mode==='reply'?'손님 글을 그대로 붙여 넣어요':mode==='data'?'예: 오늘 로즈마리 몇 개 남아?':'궁금한 걸 편하게 물어보세요';}
+function welcome(){turns=[];
+ const r=ROLES[role].t;
+ log.innerHTML=`<div class="welcome"><h3>안녕하세요, ${esc(ROLES[role].id)}님 👋</h3><p><b>${r}</b>로 로그인했어요. ${role==='guest'?'게스트는 고객 관리 · 기록·통계 · 시장 · 규칙 관리 탭을 못 봐요. 그 밖의 건 편하게 물어보세요.':'사이트에 있는 건 뭐든 물어보세요.'}</p>
+ <div class="steps"><div class="st"><i>1</i><span><b>사용법</b> — 어디서 무엇을 누르는지 순서대로 알려 줘요.</span></div>
+ <div class="st"><i>2</i><span><b>답장 쓰기</b> — 손님 글을 붙여 넣으면 답장 초안을 써 줘요.</span></div>
+ <div class="st"><i>3</i><span><b>재고·주문</b> — 지금 사이트 숫자를 보고 답해요.</span></div></div>
+ <p style="margin:0 0 6px">예를 들면 👇</p><div class="chips">${EX[mode].map(x=>`<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;site.appendChild(d);setTimeout(()=>d.remove(),1800);}
-function ask(text){
- if(busy||!text.trim())return;busy=true;
- add('me',esc(text));used++;$('cnt').textContent=used;
- const t=add('bot','<span class="dots" aria-label="쓰는 중"><span></span><span></span><span></span></span>');
- setTimeout(()=>{const a=A[text];
-  if(a){t.innerHTML=a.h+`<div class="acts">${a.go?`<button class="ab go" data-go="${esc(a.go)}">${esc(a.go)} →</button>`:''}${a.copy?'<button class="ab" data-copy>📋 복사</button><button class="ab" data-short>더 짧게</button>':''}${a.easy?`<button class="ab" data-easy="${esc(text)}">더 쉽게 설명해 줘</button>`:''}<button class="ab" data-good>👍 도움 됐어요</button></div>`;}
-  else t.innerHTML=`좋은 질문이에요! (미리보기라 정해진 예시 답만 보여 드려요.)<br>실제로는 사이트 안내와 지금 숫자를 보고 이렇게 순서대로 답해요.<ol><li>어느 탭으로 가는지</li><li>무엇을 누르는지</li><li>조심할 점</li></ol>모르는 건 <b>"잘 모르겠어요, 사장님께 여쭤봐 주세요"</b>라고 솔직히 말해요.`;
-  const nx=EX[mode].filter(x=>x!==text);
-  if(nx.length)add('chips',nx.map(x=>`<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join(''));
-  log.scrollTop=log.scrollHeight;busy=false;},700);
+function render(t){
+ const parts=String(t).split(/```[a-z]*\n?/);let h='';
+ parts.forEach((p,i)=>{if(i%2){h+=`<div class="draft">${esc(p.trim())}</div><div class="acts"><button class="ab" data-copy>📋 복사</button></div>`;return;}
+  let go='';p=p.replace(/@@이동:\s*([^\n]+)/g,(m,x)=>{go+=`<button class="ab go" data-go="${esc(x.trim())}">${esc(x.trim())} 열기 →</button>`;return ''});
+  let s=esc(p.trim()).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  h+=s.split(/\n{2,}/).filter(x=>x.trim()).map(x=>'<p>'+x.replace(/\n/g,'<br>')+'</p>').join('');
+  if(go)h+=`<div class="acts">${go}</div>`;});
+ return h;}
+function rules(){
+ const r=ROLES[role];
+ const perm={super:'서버관리자: 모든 탭과 모든 버튼을 쓸 수 있어요. 계정 관리(규칙 관리 › 계정 관리)도 서버관리자만 해요.',
+  admin:'관리자: 모든 탭을 보고, 카페24를 바꾸는 버튼(송장 등록, 배송보류, 배송지 바꾸기, 판매 관리, 재배송 송장 올리기 등)도 쓸 수 있어요. 단 계정 관리는 서버관리자만 해요.',
+  guest:'게스트: 홈 · 정리 · 집계 보기 · 재고 관리 · 이슈 관리만 보여요. 고객 관리 · 기록·통계 · 시장 · 규칙 관리 탭은 안 보여요. 카페24를 바꾸는 버튼(관리자만 표시된 것)은 못 눌러요.'}[role];
+ return `너는 허브(생잎) · 식용꽃 쇼핑몰 '허브아이'의 업무용 사이트 안에 있는 'AI 상담사'야. 직원이 사이트를 쓰다가 묻는 걸 도와줘.
+
+[지금 질문한 사람] 아이디 ${r.id} · 등급 ${r.t}
+${perm}
+- 이 사람이 못 보는 탭이나 못 누르는 버튼을 물으면: 그 등급이라 안 보이거나 못 한다고 먼저 친절하게 말하고, 누구에게(관리자 · 서버관리자) 무엇을 부탁하면 되는지 알려 줘. 게스트에게는 안 보이는 탭 안의 자세한 순서는 설명하지 마.
+- 이 사람이 할 수 있는 일은 이 사람 기준으로 바로 따라 할 수 있게 설명해.
+
+[말하는 법]
+- 고등학생도 알아듣게 쉬운 한국어 해요체. 짧은 문장. 어려운 말(API, 서버, 동기화 등)은 쓰지 말고 풀어서.
+- 무엇을 하는 순서면 "1. 2. 3." 번호 줄로. 화면 버튼 이름은 [송장 등록]처럼 대괄호로, 안내서에 있는 실제 이름 그대로.
+- 자세하게 쓰되 쓸데없이 길지 않게(보통 5~12줄). 중요한 말은 **굵게**. 표 · 제목(#) 쓰지 마.
+- 조심할 점이 있으면 마지막에 "⚠️ "로 한 줄.
+- 바로 가 볼 탭이 있으면 맨 끝 줄에 "@@이동: 탭 이름" 한 줄만 적어 (예: @@이동: 정리 › 송장 등록). 없으면 쓰지 마.
+- 아래 안내서와 숫자에 없는 건 지어내지 마. 모르면 "그건 안내서에 없어서 잘 모르겠어요. 사장님께 여쭤봐 주세요."라고 해.
+- 너는 카페24나 사이트 데이터를 직접 바꾸지 못해. "제가 해 드릴게요" 하지 말고 어디서 누르면 되는지 안내해.
+- 손님 개인정보(이름 · 전화 · 주소)를 되묻거나 적지 마. ●로 가려진 건 그대로 둬.
+
+[지금 고른 칸: ${MODES.find(m=>m[0]===mode)[1]}]
+${mode==='reply'?`직원이 붙여 넣은 손님 글에 보낼 답장 초안을 써. 먼저 한두 줄로 손님이 무엇을 원하는지와 직원이 확인할 것(예: 이슈 관리에서 재배송)을 적고, 그 다음 답장을 \`\`\` 와 \`\`\` 사이에 넣어. 답장은 존댓말 + 이모지 1~3개(🌿 😊 🙏 정도), "안녕하세요, 허브아이예요 🌿"로 시작, 4~7줄. 안내서의 가게 안내(배송 · 보관법 등)에 맞게 쓰고, 모르는 약속(날짜 · 환불 금액)은 하지 마.`:''}${mode==='data'?`아래 [지금 사이트 숫자]만 보고 답해. 계산하면 식을 보여 줘 (예: 재고 40 − 작업할 양 25 = 15). 첫 줄에 기준 시각을 짧게 적어.`:''}${mode==='use'?'사이트 사용법 질문이야. 안내서를 보고 이 사람 등급에 맞춰 순서대로 알려 줘.':''}
+
+[지금 사이트 숫자]
+${DATA}
+
+[허브아이 사이트 안내서]
+${GUIDE||'(안내서를 아직 못 불러왔어요)'}`;}
+async function ask(text){
+ text=text.trim();if(busy||!text)return;
+ if(getCnt()>=100){add('limit','오늘 질문 100번을 다 썼어요. 내일(한국 시간 0시)부터 다시 물어볼 수 있어요. 급한 건 사장님께 여쭤봐 주세요 🙏');return;}
+ if(!sample){add('bot err','지금은 AI를 쓸 수 없어요. (미리보기는 claude.ai 안에서 열어야 AI가 답해요.)');return;}
+ const shown=mode==='reply'?mask(text):text;
+ busy=true;$('send').disabled=true;
+ add('me',esc(shown).replace(/\n/g,'<br>'));addCnt();$('cnt').textContent=getCnt();
+ turns.push({role:'user',content:shown});if(turns.length>10)turns=turns.slice(-10);while(turns[0]&&turns[0].role!=='user')turns.shift();
+ const b=add('bot','<div class="ans"><span class="dots" aria-label="생각하는 중"><span></span><span></span><span></span></span> <span style="font-size:13px;color:var(--mute)">안내서를 읽고 있어요…</span></div><button class="stop" type="button">멈추기</button>');
+ const ans=b.querySelector('.ans');ctl=new AbortController();const my=ctl;
+ b.querySelector('.stop').onclick=()=>my.abort();
+ try{
+  const {text:out,truncated}=await sample([{role:'user',content:rules()},{role:'assistant',content:'네, 알겠어요. 질문해 주세요.'},...turns],{cache:false,signal:my.signal,onText:({text})=>{ans.innerHTML=render(text);log.scrollTop=log.scrollHeight;}});
+  ans.innerHTML=render(out)+(truncated?'<p class="err">답이 너무 길어서 잘렸어요. 나눠서 물어봐 주세요.</p>':'');
+  turns.push({role:'assistant',content:out});
+  b.querySelector('.stop').remove();
+  b.insertAdjacentHTML('beforeend',`<div class="acts"><button class="ab" data-easy>더 쉽게 설명해 줘</button><button class="ab" data-good>👍 도움 됐어요</button></div>`);
+ }catch(e){
+  b.querySelector('.stop')?.remove();
+  const msg={cancelled:'멈췄어요.',not_granted:'AI 사용을 허락하지 않아서 답할 수 없어요.',rate_limited:'지금 질문이 너무 많아요. 잠시 뒤 다시 물어봐 주세요.',refused:'이 질문에는 답할 수 없어요. 다르게 물어봐 주세요.',session_expired:'다시 로그인해 주세요.',prompt_too_large:'질문이나 대화가 너무 길어요. [새 대화]를 눌러 주세요.'}[e&&e.code]||'잠깐 연결이 끊겼어요. 다시 물어봐 주세요.';
+  ans.innerHTML=(e&&e.text?render(e.text):'')+`<p class="err">${esc(msg)}</p>`;
+  turns.pop();
+ }finally{busy=false;$('send').disabled=false;log.scrollTop=log.scrollHeight;}
 }
 function setView(mob){site.classList.toggle('mob',mob);$('bPc').setAttribute('aria-pressed',!mob);$('bMob').setAttribute('aria-pressed',mob);}
 function openChat(o){chat.hidden=!o;fab.hidden=o;site.classList.toggle('closed',!o);}
 $('bPc').onclick=()=>setView(false);$('bMob').onclick=()=>setView(true);
 $('bDark').onclick=e=>{const on=site.classList.toggle('dark');e.currentTarget.setAttribute('aria-pressed',on);};
-$('bReset').onclick=$('bNew').onclick=()=>{welcome();openChat(true);};
-$('bClose').onclick=()=>openChat(false);fab.onclick=$('sideAi').onclick=()=>openChat(true);
-$('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;modes();welcome();};
+document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(busy)ctl?.abort();role=b.dataset.role;who();welcome();});
+$('bNew').onclick=()=>{if(busy)ctl?.abort();welcome();};
+$('bClose').onclick=()=>openChat(false);fab.onclick=()=>openChat(true);
+$('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||busy)return;mode=b.dataset.m;modes();welcome();};
 $('form').onsubmit=e=>{e.preventDefault();const v=$('q').value;$('q').value='';ask(v);};
 $('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit();}};
 log.onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.q)ask(b.dataset.q);
- else if(b.dataset.easy){const a=A[b.dataset.easy];const me=b.closest('.bot');b.remove();const d=document.createElement('div');d.className='bot';d.innerHTML=a.easy;me.after(d);}
- else if(b.dataset.go)toast(`(미리보기) "${b.dataset.go.replace(' 열기','')}" 화면으로 옮겨 가요`);
- else if(b.hasAttribute('data-copy')){const d=b.closest('.bot').querySelector('.draft');try{navigator.clipboard.writeText(d.textContent).then(()=>toast('복사했어요. 카톡이나 카페24 답변에 붙여 넣어요'),()=>toast('복사했어요'));}catch(_){toast('복사했어요');}}
- else if(b.hasAttribute('data-short')){const d=b.closest('.bot').querySelector('.draft');d.textContent=d.textContent.split('\n').slice(0,3).join('\n');b.remove();toast('짧게 줄였어요');}
+ else if(b.hasAttribute('data-easy')){b.remove();ask('방금 설명을 더 쉽게, 더 짧게 다시 설명해 줘.');}
+ else if(b.dataset.go)toast(`실제 사이트에선 "${b.dataset.go}" 화면으로 옮겨 가요`);
+ else if(b.hasAttribute('data-copy')){const d=b.closest('.bot').querySelector('.draft');const p=navigator.clipboard?navigator.clipboard.writeText(d.textContent):Promise.reject();p.then(()=>toast('복사했어요. 카톡이나 카페24 답변에 붙여 넣어요'),()=>toast('복사를 못 했어요. 글을 길게 눌러 복사해 주세요'));}
  else if(b.hasAttribute('data-good')){b.textContent='👍 고마워요';b.disabled=true;}
 };
-modes();welcome();
+who();modes();welcome();
+fetch('ai_guide.md').then(r=>r.ok?r.text():'').then(t=>{GUIDE=t}).catch(()=>{});
+(window.claude?.use?window.claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s}).catch(()=>{});
 }
 </script>
