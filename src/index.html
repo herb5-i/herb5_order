@@ -10620,13 +10620,30 @@ function aucGoodsLoad() { if (aucGoods) return Promise.resolve(aucGoods); if (au
     aucGoods = r.list; try { localStorage.setItem(AUC_LS + 'goods', JSON.stringify({ at: Date.now(), list: r.list })); } catch (e) {} return aucGoods; }).catch(() => null).finally(() => { aucGoodsBusy = null; });
   return aucGoodsBusy; }
 const AUC_FOOD = g => /채소|양채|엽경채|산채|과채|근채|조미|약용|버섯|특작|과실|과일/.test(g.ln || '') ? 0 : /어류|패류|해조|수산|축산|육류|화|목|난|관엽|숙근|구근|초화/.test(g.ln || '') ? 2 : 1;
-function aucRank(L, q) { L = L.map(g => g.sn && g.sn !== '-' ? g : Object.assign({}, g, { sn: g.mn })); return L.map(g => ({ g, k: Math.min(...[h5Match(g.sn, q), h5Match(g.mn + g.sn, q)].map(x => x < 0 ? 9 : x)) })).filter(x => x.k < 9)
-  .sort((a, b) => AUC_FOOD(a.g) - AUC_FOOD(b.g) || ((/허브/.test(a.g.mn) && !AUC_FOOD(a.g) ? 0 : 1) - (/허브/.test(b.g.mn) && !AUC_FOOD(b.g) ? 0 : 1)) || a.k - b.k || a.g.sn.length - b.g.sn.length).map(x => x.g).slice(0, 12); }
+// ---- 허브다섯메 사이트에 올라온 품목만 찾아요 (사용자 요청 2026-11-30 · herbfive.com 2026-11-23 기준 129개) · 해산물 · 수산물 · 건어물 · 축산 · 가공품은 빼요 ----
+const H5_FARM = '프렌치라벤다|프렌치라벤다(퍼플)|프렌치라벤다(핑크)|프렌치라벤다(화이트)|스위트라벤다|잉글리쉬라벤다|황금라벤다|프린지드라벤다|로즈마리|클리핑로즈마리|황금로즈마리|로즈마리외대|핫립세이지|체리세이지|리틀잎핑크세이지|미스틱스파이어블루세이지|코랄림프핑크세이지|멕시칸세이지|멕시칸세이지(흰색)|러시안세이지|파인애플세이지|청세이지|클라리세이지|커몬세이지|실버세이지|스피아민트|페퍼민트|애플민트|쵸코민트|오데코롱민트|오데코롱민트(베트남)|파인애플민트|오렌지타임|레몬타임|골든레몬타임|실버타임|커몬타임|핑거볼제라늄|레몬제라늄|로즈제라늄|애플제라늄|애플사이다제라늄|페퍼민트제라늄|유럽제라늄|저먼캐모마일|로먼캐모마일|다이어즈캐모마일|스탠다드유칼리|레몬유칼리|스위트바질|차이브|코리안더(고수)|딜|차빌|이탈리안파슬리|로케트(루꼴라)|오레가노|마조람|레몬그라스|휀넬|휀넬브론즈|적쏘렐|베이(월계수)|캐러웨이|레몬밤|레몬버베나|스테비아|장미허브|병풀|발레리안|아니스히솝|히솝|벨가못|안젤리카|보리지|밀크시슬|세인트존스워트|휘버휴|탄지|잭폿탄지|루|서던우드|야로우|레드야로우|레이디스맨틀|커몬말로우|에키네시아|램즈이어|산토리나|커리플랜트|플렉트란서스(모나라벤다)|캔들플랜트|비올라|팬지|쥬리안|나스터튬(한련화)|메리골드슈퍼보이옐로우|메리골드슈퍼보이오렌지|헬리오트로프|페츄니아|설악초|황화코스모스|끈끈이대나물|원추리|옥잠화|아스터|콘포피|니겔라|캘리포니아포피|루피너스|홀리호크|콘플라워믹스|크라선세멈 옐로|크라선세멈 화이트|분홍낮달맞이|우단동자|마편초|난타나|쿠페아(구피아)|일지매|와일드스트로베리|가물레피시스(유리호프스)|올리브|티트리|율마|애니시다|호주매화|학자스민|마삭줄'.split('|');
+const AUC_BAD = /어류|패류|연체|해조|갑각|수산|건어|건해|젓갈|축산|육류|사료|가공/;
+const AUC_CORP_BAD = /수산|수협|건해|해산|어시장|어류|활어|선어|냉동|축산|육류|축협/;   // 경매 회사 목록에서도 수산 · 건해산물 · 수협 · 축산 회사는 빼요 (사용자 요청 2026-11-30)
+const AUC_CANON = [['바질', '바실'], ['쟈스민', '자스민'], ['재스민', '자스민'], ['라벤더', '라벤다'], ['페퍼', '페파'], ['루꼴라', '로케트'], ['루콜라', '로케트'], ['쵸코', '초코'], ['제랴늄', '제라늄'], ['바베나', '버베나'], ['헬리오트로트', '헬리오트로프'], ['프렌트', '플랜트'], ['서양톱풀', '야로우'], ['휀넬', '회향'], ['펜넬', '회향'], ['코리안더', '고수']];
+const aucCanon = t => { t = String(t || '').replace(/\s+/g, ''); AUC_CANON.forEach(([a, b]) => { t = t.split(a).join(b); }); return t; };
+const AUC_FARM = H5_FARM.map(n => ({ n, keys: [n.replace(/\(.*?\)/g, '')].concat((n.match(/\((.*?)\)/g) || []).map(x => x.slice(1, -1))).map(aucCanon).filter(k => k && !/^(퍼플|핑크|화이트|흰색|베트남)$/.test(k)) }));   // 괄호 속 색깔 · 나라는 이름이 아니에요
+const AUC_NOT = [['파인애플민트', '애플민트'], ['모나라벤다', '라벤다'], ['올리브', '올리브옥'], ['레몬버베나', '버베나']], AUC_YES = [['오데코롱민트', '데코롱'], ['캔들플랜트', '캔들']];   // 이름이 겹쳐도 다른 품목 / 이름이 달라도 같은 품목
+const AUC_STOP = ['허브', '기타', '혼합', '일반', '-', ''];
+const aucSp = g => { const herb = /^(식용허브|허브|새싹)$/.test(g.mn || ''); return aucCanon(String((herb ? g.sn : g.mn) || '').replace(/\(.*?\)/g, '')); };   // 허브 · 새싹 칸은 작은 이름이 품목, 그 밖은 가운데 이름이 품목(작은 이름은 품종)
+const aucRel = (sp, k) => !AUC_STOP.includes(sp) && !AUC_NOT.some(([a, b]) => k === a && sp === b) && (sp === k || (k.length >= 2 && sp.includes(k)) || (sp.length >= 2 && k.endsWith(sp)) || AUC_YES.some(([a, b]) => k === a && sp === b));   // 작은 쪽이 끝에 붙을 때만 (레몬타임 → 타임 O, 레몬 X)
+const aucFarmMem = new Map();
+function aucFarmOf(g) { const id = g.l + g.m + g.s; if (aucFarmMem.has(id)) return aucFarmMem.get(id); const sp = aucSp(g), r = AUC_BAD.test(g.ln || '') ? [] : AUC_FARM.filter(f => f.keys.some(k => aucRel(sp, k))); aucFarmMem.set(id, r); return r; }
+function aucRank(L, q) { L = L.map(g => g.sn && g.sn !== '-' ? g : Object.assign({}, g, { sn: g.mn })).filter(g => aucFarmOf(g).length);
+  const fm = new Set(AUC_FARM.filter(f => h5Match(f.n, q) >= 0)), ql = aucCanon(q).length;
+  return L.map(g => { let k = Math.min(...[h5Match(g.sn, q), h5Match(g.mn + g.sn, q)].map(x => x < 0 ? 9 : x)), via = ''; const F = aucFarmOf(g);
+      if (k === 9 && (F.length <= 2 || ql >= 4)) { const f = F.find(x => fm.has(x)); if (f) { k = 2; via = f.n; } }   /* 허브다섯메 이름으로 찾기 (스위트바질 → 바실) · 여러 품목에 걸친 이름(제라늄)은 길게 쳤을 때만 */ return { g: Object.assign({}, g, { farm: via || (F.length === 1 ? F[0].n : '') }), k }; }).filter(x => x.k < 9)
+    .sort((a, b) => AUC_FOOD(a.g) - AUC_FOOD(b.g) || ((/허브/.test(a.g.mn) && !AUC_FOOD(a.g) ? 0 : 1) - (/허브/.test(b.g.mn) && !AUC_FOOD(b.g) ? 0 : 1)) || a.k - b.k || a.g.sn.length - b.g.sn.length).map(x => x.g).slice(0, 12); }
 function aucFind() { clearTimeout(aucSugT); const q = aucQ.trim(), n = ++aucSugN; if (!q) { aucSug = null; aucSugRender(); return; }
   if (aucGoods) { aucSug = aucRank(aucGoods.map(a => ({ l: a[0], m: a[1], s: a[2], ln: a[3], mn: a[4], sn: a[5] && a[5] !== '-' ? a[5] : a[4] })), q); aucSel = 0; aucSugRender(); return; }
   aucSug = null; aucSugRender();
   aucSugT = setTimeout(() => { aucGoodsLoad().then(G => { if (n !== aucSugN) return; if (G) { aucFind(); return; }
-    let qs = q.replace(/\s+/g, '').replace(/[ㄱ-ㅎㅏ-ㅣ]+$/, '') || q; { const c = qs.charCodeAt(qs.length - 1) - 0xAC00; if (c >= 0 && c < 11172 && c % 28) qs = qs.slice(0, -1) + String.fromCharCode(0xAC00 + c - c % 28); }   /* 치는 중 받침은 떼고 물어봐요 (탕 → 타) */ c24Call('/auc/goods?q=' + encodeURIComponent(qs)).then(r => { if (n !== aucSugN) return; aucSug = aucRank(r.list || [], q).length ? aucRank(r.list || [], q) : (r.list || []).slice(0, 12); aucSel = 0; aucSugRender(); }).catch(e => { if (n !== aucSugN) return; aucSug = []; aucSugRender(aucErrTxt(e)); }); }); }, aucGoods ? 0 : 200); }
+    let qs = q.replace(/\s+/g, '').replace(/[ㄱ-ㅎㅏ-ㅣ]+$/, '') || q; { const c = qs.charCodeAt(qs.length - 1) - 0xAC00; if (c >= 0 && c < 11172 && c % 28) qs = qs.slice(0, -1) + String.fromCharCode(0xAC00 + c - c % 28); }   /* 치는 중 받침은 떼고 물어봐요 (탕 → 타) */ const extra = [...new Set(AUC_FARM.filter(f => h5Match(f.n, q) >= 0).slice(0, 2).flatMap(f => f.keys.flatMap(k => [k.slice(-2), k.slice(-3)])).filter(t => t.length >= 2 && t !== qs))].slice(0, 4);   /* 예전 worker: 허브다섯메 이름 끝부분으로도 물어봐요 (스위트바질 → 바실) */
+    Promise.all([qs].concat(extra).map(t => c24Call('/auc/goods?q=' + encodeURIComponent(t)).then(r => r.list || [], e => { if (t === qs) throw e; return []; }))).then(LL => { if (n !== aucSugN) return; const seen = new Set(); aucSug = aucRank(LL.flat().filter(g => { const id = g.l + g.m + g.s; if (seen.has(id)) return false; seen.add(id); return true; }), q); aucSel = 0; aucSugRender(); }).catch(e => { if (n !== aucSugN) return; aucSug = []; aucSugRender(aucErrTxt(e)); }); }); }, aucGoods ? 0 : 200); }
 // ---- 그 도매시장의 경매 회사 전부 (공공데이터 법인코드 · 기기에 7일 기억) ----
 function aucCorpsLoad() { const mk = aucMk; if (aucCorps[mk]) return;
   try { const v = JSON.parse(localStorage.getItem(AUC_LS + 'corps:' + mk) || 'null'); if (v && Date.now() - v.at < 7 * 864e5 && Array.isArray(v.list)) { aucCorps[mk] = v.list; return; } } catch (e) {}
@@ -10679,7 +10696,7 @@ function aucShow() { const box = $('hauc'); if (!box) return; if (!aucDay) { auc
       <div class="auc-chips" id="auc-chips"></div>
       <div class="auc-split"><div class="auc-cal" id="auc-cal"></div><div class="auc-res" id="auc-res"></div></div>
       <p class="mkcap">공공데이터포털 · 한국농수산식품유통공사 전국 공영도매시장 정산정보 · 경매 값은 도매 값이에요</p>`; }
-  $('auc-q').placeholder = '품목 찾기 (예: 로즈 → 로즈마리)'; aucCalRender(); aucFltRender(); aucGoodsLoad(); aucCorpsLoad(); aucLoad(); }
+  $('auc-q').placeholder = '허브다섯메 품목 찾기 (예: 로즈)'; aucCalRender(); aucFltRender(); aucGoodsLoad(); aucCorpsLoad(); aucLoad(); }
 function aucCalRender() { const el = $('auc-cal'); if (!el) return; const [y, mo] = aucMon.split('-').map(Number), first = new Date(y, mo - 1, 1).getDay(), n = new Date(y, mo, 0).getDate(), last = aucLast(), min = isoDate(new Date(Date.now() - 3 * 366 * 864e5));
   const a = aucDay, b = aucEnd || aucDay, dk = [aucMk, aucIt.l + aucIt.m + aucIt.s, aucMon].join(':'), dots = aucDots && aucDots.key === dk ? aucDots.set : null;
   let h = `<div class="auc-calh"><button type="button" class="td-nb iczno" data-aucmon="-1" aria-label="지난달"${aucMon <= min.slice(0, 7) ? ' disabled' : ''}>‹</button><b>${y}년 ${mo}월</b><button type="button" class="td-nb iczno" data-aucmon="1" aria-label="다음 달"${aucMon >= last.slice(0, 7) ? ' disabled' : ''}>›</button></div><div class="auc-cg">${Array.from('일월화수목금토').map((w, i) => `<em class="${i ? '' : 'sun'}">${w}</em>`).join('')}`;
@@ -10692,10 +10709,10 @@ function aucCalRender() { const el = $('auc-cal'); if (!el) return; const [y, mo
   aucDotsLoad(); }
 function aucSugRender(err) { const el = $('auc-sl'); if (!el) return; const q = aucQ.trim();
   el.innerHTML = !q ? '' : err ? `<div class="auc-sug"><p class="msg err">${esc(err)}</p></div>` : aucSug === null ? '<div class="auc-sug"><p class="hw-foot">찾는 중…</p></div>'
-    : aucSug.length ? `<div class="auc-sug" role="listbox" aria-label="품목 후보">${aucSug.map((g, i) => `<button type="button" role="option" aria-selected="${i === aucSel}" class="${i === aucSel ? 'on' : ''} iczno" data-aucpick="${i}"><span>${h5Hilite(g.sn, q)}</span><small>${esc(g.ln)} · ${esc(g.mn)}</small></button>`).join('')}</div>`
-    : `<div class="auc-sug"><p class="hw-foot">'${esc(q)}'(이)가 들어간 경매 품목이 없어요</p></div>`; }
+    : aucSug.length ? `<div class="auc-sug" role="listbox" aria-label="품목 후보">${aucSug.map((g, i) => `<button type="button" role="option" aria-selected="${i === aucSel}" class="${i === aucSel ? 'on' : ''} iczno" data-aucpick="${i}"><span>${h5Hilite(g.sn, q)}</span><small>${esc(g.ln)} · ${esc(g.mn)}${g.farm && g.farm !== g.sn ? ` · 허브다섯메 ${h5Hilite(g.farm, q)}` : ''}</small></button>`).join('')}</div>`
+    : `<div class="auc-sug"><p class="hw-foot">${AUC_FARM.some(f => h5Match(f.n, q) >= 0) ? `'${esc(q)}'은(는) 허브다섯메 품목이지만 도매시장 경매에는 나오지 않아요` : `'${esc(q)}'(이)가 들어간 허브다섯메 품목이 없어요`}</p></div>`; }
 function aucFltOpts(kind) { const R = (aucData && aucData.rows) || [], has = new Set(R.map(r => r.c)), q = aucFq.trim(); let L;
-  if (kind === 'c') { const all = [...new Set([].concat(aucCorps[aucMk] || [], [...has], [...aucF].filter(k => k[0] === 'c').map(k => k.slice(2))))];
+  if (kind === 'c') { const all = [...new Set([].concat(aucCorps[aucMk] || [], [...has], [...aucF].filter(k => k[0] === 'c').map(k => k.slice(2))))].filter(c => !AUC_CORP_BAD.test(c));
     all.sort((a, b) => (has.has(b) - has.has(a)) || a.localeCompare(b, 'ko')); L = all.map(c => ({ k: 'c:' + c, l: c, t: has.has(c) ? '이날 거래 있음' : aucData ? '이날 거래 없음' : '' })); }
   else { const os = [...new Set(R.map(r => r.o).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')), ps = [...new Set(os.map(aucSidoOf))], keep = [...aucF].filter(k => k[0] !== 'c' && !(k[0] === 'p' ? ps.includes(k.slice(2)) : os.includes(k.slice(2))));
     L = [].concat(ps.map(p => ({ k: 'p:' + p, l: p + ' 전체', t: '시 · 도' })), os.map(o => ({ k: 'o:' + o, l: o, t: '산지' })), keep.map(k => ({ k, l: k.slice(2) + (k[0] === 'p' ? ' 전체' : ''), t: '이날 거래 없음' }))); }
