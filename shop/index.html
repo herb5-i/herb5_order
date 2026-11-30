@@ -2177,7 +2177,7 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .iss-chip .ip-bd{display:block;font-size:12.5px;font-weight:700;color:#2f7d55;white-space:normal}html.dark .iss-chip .ip-bd{color:#6cc28f}
 @media(max-width:420px){.ip-row{flex-wrap:wrap}.ip-row input{flex-basis:100%}.ip-row .btn{flex:1}}
 /* ---------- 시장 › 경매 가격 ---------- */
-#v-crm[data-cur="grade"] > [data-sub]:not([data-sub="grade"]),#v-crm[data-cur="todo"] > [data-sub]:not([data-sub="todo"]),#v-market[data-cur="market"] > [data-sub]:not([data-sub="market"]),#v-market[data-cur="auc"] > [data-sub]:not([data-sub="auc"]){display:none}
+#v-crm[data-cur="grade"] > [data-sub]:not([data-sub="grade"]),#v-crm[data-cur="todo"] > [data-sub]:not([data-sub="todo"]),#v-crm[data-cur="ai"] > [data-sub]:not([data-sub="ai"]),#v-market[data-cur="market"] > [data-sub]:not([data-sub="market"]),#v-market[data-cur="auc"] > [data-sub]:not([data-sub="auc"]){display:none}
 .auc .hh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.auc .hh .sp{flex:1}.auc-mk{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:100%}
 .auc-finds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;margin:12px 0 8px}.auc-qw{position:relative;min-width:0}.auc-q{display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--acc);border-radius:14px;padding:0 12px;background:var(--card)}.auc-q svg{width:20px;height:20px;flex:none;color:var(--mute)}
 .auc-q input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;min-height:44px}.auc-fw .auc-q{border-color:var(--line)}.auc-fw .auc-q:focus-within{border-color:var(--acc)}
@@ -3059,10 +3059,8 @@ html{scrollbar-gutter:stable}
 
 #v-crm .crm-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px}#v-crm .crm-bar .sp{flex:1}
 /* ---------- 고객 관리 › AI 고객상담 ---------- */
-#v-crm.ai-on{max-width:1320px!important}
-#v-crm.ai-on>:not(.crm-bar):not(#crm-ai){display:none!important}
-#v-crm.ai-on .crm-bar>:not(#crm-pills){display:none!important}
-#v-crm:not(.ai-on) #crm-ai{display:none}
+#v-crm[data-cur="ai"]{max-width:1320px!important}
+#v-crm[data-cur="ai"] > .crm-sync{display:none!important}
 .csd{display:flex;flex-direction:column;gap:10px}
 .csd .hidden{display:none!important}
 .csd-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -3687,7 +3685,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
   </section>
 
   <section id="v-crm" class="hidden" data-cur="grade">
-    <nav class="subtabs" data-subfor="crm" role="tablist"><button type="button" role="tab" data-subgo="grade"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17.5 4.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor"/></svg><span>등급 · 고객</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>챙길 손님</span><b class="sub-n" id="cg-todon"></b><i class="sdot"></i></button></nav>
+    <nav class="subtabs" data-subfor="crm" role="tablist"><button type="button" role="tab" data-subgo="grade"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17.5 4.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor"/></svg><span>등급 · 고객</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>챙길 손님</span><b class="sub-n" id="cg-todon"></b><i class="sdot"></i></button><button type="button" role="tab" data-subgo="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 20 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>AI 고객상담</span><b class="sub-n" id="csd-n"></b><i class="sdot"></i></button></nav>
     <div class="crm-sync"><span id="crm-st" class="msg"></span><span class="sp"></span><button class="btn sm" type="button" id="crm-stop" hidden>멈추기</button><button class="btn sm" type="button" id="crm-load">카페24에서 3년치 받기</button></div>
     <div class="crm-board" id="crm-board" data-sub="grade"></div>
     <div class="cg-tasks" id="cg-tasks" data-sub="todo"></div>
@@ -3704,7 +3702,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="crm-geo hidden" id="crm-geo" data-sub="grade"></div>
     <div class="crm-scrim" id="crm-scrim"></div>
     <aside class="crm-drawer" id="crm-drawer" aria-label="고객 자세히"></aside>
-    <div class="csd" id="crm-ai"></div>
+    <div class="csd" id="crm-ai" data-sub="ai"></div>
   </section>
 
   <section id="v-issue" class="hidden">
@@ -5957,6 +5955,7 @@ function subSet(tab, key, noScroll) {
   if (tab === 'stock' && key === 'sale') setTimeout(() => { try { saleShow(); } catch (e) {} }, 0);
   if (tab === 'run' && key === 'inc') setTimeout(() => { try { incShow(); } catch (e) {} }, 0);
   if (tab === 'market' && key === 'auc') setTimeout(() => { try { aucShow(); } catch (e) {} }, 0);
+  if (tab === 'crm' && key === 'ai') setTimeout(() => { try { csdRender(); } catch (e) {} }, 0);   // AI 고객상담
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-subgo]'); if (!b) return; subSet(b.closest('.subtabs').dataset.subfor, b.dataset.subgo); });
 ['run', 'hist', 'stock', 'rules', 'market', 'crm'].forEach(t => { let k = null; try { k = sessionStorage.getItem('herb5_sub_' + t); } catch (e) {} if (k && !$('v-' + t).querySelector('[data-subgo="' + k + '"]')) k = null; subSet(t, k || $('v-' + t).dataset.cur, true); });
@@ -8715,12 +8714,12 @@ function crmRender() {
   if (!$('v-crm')) return; crmSyncLine();
   const D = crmData(), q = crmQ.trim().toLowerCase().replace(/\s+/g, '');
   crmGrade(D, crmGd || crmGcfg()); crmBoard();
-  if (!D.list.length) { $('crm-pills').innerHTML = csdPill(); csdApply(); $('crm-sum').innerHTML = ''; $('crm-list').innerHTML = '<p class="crm-none">아직 고객 데이터가 없어요. 위의 <b>카페24에서 3년치 받기</b>를 눌러 주세요.</p>'; return; }
+  if (!D.list.length) { $('crm-pills').innerHTML = ''; $('crm-sum').innerHTML = ''; $('crm-list').innerHTML = '<p class="crm-none">아직 고객 데이터가 없어요. 위의 <b>카페24에서 3년치 받기</b>를 눌러 주세요.</p>'; return; }
   if (!CRM_TABS.includes(crmP)) crmP = 'all';
   const isMap = crmView === 'map', cnt = k => { const f = CRM_P.find(p => p[0] === k)[2]; return D.list.filter(c => f(c, D)).length; }, due = crmFuDue(D), over = due.filter(c => c.fu.d < D.today).length;
   $('crm-pills').innerHTML = CRM_TABS.map(k => { const P = CRM_P.find(p => p[0] === k); let badge = '';
     if (k === 'call') { const n = cnt('call'); badge = (over ? ` <b class="crm-n" title="기한 지난 연락 약속">약속 ${over}</b>` : due.length ? ` <b class="crm-n soft" title="오늘 연락 약속">약속 ${due.length}</b>` : '') + (n ? ` <span class="crm-cnt">${n.toLocaleString('ko-KR')}</span>` : ''); }
-    return `<button type="button" role="tab" aria-selected="${k === crmP && !csdOn}" data-crmp="${k}" class="${k === crmP && !csdOn ? 'on' : ''}">${P[1]}${badge}</button>`; }).join('') + csdPill(); csdApply();
+    return `<button type="button" role="tab" aria-selected="${k === crmP}" data-crmp="${k}" class="${k === crmP ? 'on' : ''}">${P[1]}${badge}</button>`; }).join('');
   const fs = $('crm-flt'), fh = CRM_F.map(([k, l]) => `<option value="${k}">${l}</option>`).join(''); if (fs._h !== fh) { fs.innerHTML = fh; fs._h = fh; } fs.value = crmF;
   $('crm-geob').innerHTML = `<button type="button" data-crmview="list" class="${isMap ? '' : 'on'}" aria-pressed="${!isMap}">목록</button><button type="button" data-crmview="map" class="${isMap ? 'on' : ''}" aria-pressed="${isMap}">지도</button>`;
   $('crm-geo').classList.toggle('hidden', !isMap); $('crm-list').classList.toggle('hidden', isMap); document.querySelector('.crm-sumrow').classList.toggle('hidden', isMap);
@@ -8811,7 +8810,7 @@ function tblCrm() {
 // ---------- 고객 관리 › AI 고객상담 (사용자 요청 2026-12-01: 화면만 먼저 · 설정은 ⚙에서 나중에 고쳐요) ----------
 // 손님용 AI 상담사(쇼핑몰 · 톡톡 · 문자)를 연결하면 상담이 여기에 모여요. 지금은 연결 전이라 [예시 보기]로 모양만 볼 수 있어요.
 // 설정은 공용 규칙 rules.csai {on, auto, dayMax, notify, within, photo, ch:{mall,talk,sms}} — 관리자만 고쳐요.
-let csdOn = false, csdEx = false, csdSel = 0, csdF = 'open', csdCh = 'all', csdMob = 'list', csdSet = false, csdDec = {};
+let csdEx = false, csdSel = 0, csdF = 'open', csdCh = 'all', csdMob = 'list', csdSet = false, csdDec = {};
 const CSD_CH = { mall: '쇼핑몰', talk: '톡톡', sms: '문자' }, CSD_ST = { need: '확인 필요', human: '상담원 요청', doing: '처리 중', done: '처리 완료' };
 const CSD_ACT = ['재배송', '환불', '교환', '반품 받기', '취소 승인', '답만 하기'];
 const CSD_DEF = { on: false, auto: 'take', dayMax: 200, notify: 'bell', within: '받은 날', photo: true, ch: { mall: true, talk: false, sms: false } };
@@ -8835,10 +8834,10 @@ function csdExData() { if (CSD_EX) return CSD_EX; return CSD_EX = [
     msgs: [['c', '오늘 주문하면 언제 와요?', '11:04'], ['a', '안녕하세요, 허브아이 AI 상담사예요 🌿\n평일 오후 1시 10분까지 결제하시면 그날 보내 드려요 📦', '11:04'], ['sys', '✅ AI가 답하고 끝났어요', '11:05']], log: [['11:04', '손님 문의'], ['11:05', 'AI가 답하고 끝냄']], ai: true }]; }
 const csdData = () => csdEx ? csdExData() : [];   // 손님용 AI 상담사를 연결하면 여기서 진짜 상담을 불러와요
 const csdOpenN = () => csdData().filter(c => c.st !== 'done').length;
-function csdPill() { const n = csdOpenN(); return `<button type="button" role="tab" aria-selected="${csdOn}" data-csdon="1" class="${csdOn ? 'on' : ''}">AI 고객상담${n ? ` <b class="crm-n">${n}</b>` : ''}</button>`; }
-function csdApply() { const v = $('v-crm'); if (!v) return; v.classList.toggle('ai-on', csdOn); if (csdOn) csdRender(); }
+const csdOn = () => { const v = $('v-crm'); return !!v && v.dataset.cur === 'ai'; };
+function csdBadge() { const b = $('csd-n'); if (b) { const n = csdOpenN(); b.textContent = n || ''; } }   // [AI 고객상담] 칸 옆 숫자 = 확인할 상담
 function csdRender() {
-  const box = $('crm-ai'); if (!box) return; const L = csdData(), adm = csdAdm(), cfg = csdCfg();
+  const box = $('crm-ai'); if (!box) return; csdBadge(); const L = csdData(), adm = csdAdm(), cfg = csdCfg();
   const F = L.filter(c => (csdF === 'open' ? c.st !== 'done' : csdF === 'all' || c.st === csdF) && (csdCh === 'all' || c.ch === csdCh));
   if (!F.find(c => c.id === csdSel)) csdSel = F.length ? F[0].id : 0;
   const cnt = k => L.filter(c => k === 'open' ? c.st !== 'done' : k === 'all' || c.st === k).length;
@@ -8891,14 +8890,12 @@ async function csdSaveCfg() { const m = $('cs-msg'), keep = JSON.stringify(rules
     csdSet = false; csdRender(); shareToast('설정을 저장했어요'); }
   catch (er) { rules.csai = JSON.parse(keep); if (m) { m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + (er.message || er); } } }
 document.addEventListener('click', e => {
-  const t = e.target.closest && e.target.closest('[data-csdon],[data-crmp],[data-csdf],[data-csdc],[data-csdex],[data-csdset],[data-csdsave],[data-csdsel],[data-csdback],[data-csdact],[data-csdai],[data-csdsend],[data-csdsave2],[data-csddone]'); if (!t) return;
-  if (t.dataset.crmp) { if (csdOn) { csdOn = false; csdApply(); } return; }   // 다른 고객 보기 칸으로
-  if (t.dataset.csdon) { csdOn = true; crmRender(); return; }
+  const t = e.target.closest && e.target.closest('[data-csdf],[data-csdc],[data-csdex],[data-csdset],[data-csdsave],[data-csdsel],[data-csdback],[data-csdact],[data-csdai],[data-csdsend],[data-csdsave2],[data-csddone]'); if (!t) return;
   if (!t.closest('#crm-ai')) return;
   const c = csdData().find(x => x.id === csdSel);
   if (t.dataset.csdf) { csdKeep(); csdF = t.dataset.csdf; csdRender(); }
   else if (t.dataset.csdc) { csdKeep(); csdCh = t.dataset.csdc; csdRender(); }
-  else if (t.dataset.csdex) { csdEx = !csdEx; csdSel = 0; csdMob = 'list'; crmRender(); }
+  else if (t.dataset.csdex) { csdEx = !csdEx; csdSel = 0; csdMob = 'list'; csdRender(); }
   else if (t.dataset.csdset) { csdSet = !csdSet; csdRender(); }
   else if (t.dataset.csdsave) csdSaveCfg();
   else if (t.dataset.csdsel) { csdKeep(); csdSel = +t.dataset.csdsel; csdMob = 'thread'; csdRender(); }
@@ -8906,14 +8903,14 @@ document.addEventListener('click', e => {
   else if (t.dataset.csdact) { csdKeep(); csdDec[csdSel].act = t.dataset.csdact; csdRender(); }
   else if (!c) return;
   else if (t.dataset.csdai) { c.ai = !c.ai; c.log.push([csdNow(), c.ai ? 'AI 자동 답 다시 켬' : 'AI 멈춤 · 직원이 답하기']); csdRender(); }
-  else if (t.dataset.csdsend) { csdKeep(); const v = ($('csd-rp').value || '').trim(); if (!v) return; c.msgs.push(['staff', v, csdNow()]); c.ai = false; c.log.push([csdNow(), '직원이 직접 답함 (AI 멈춤)']); if (c.st !== 'done') c.st = 'doing'; crmRender(); }
-  else if (t.dataset.csdsave2) { csdKeep(); if (c.st !== 'done') c.st = 'doing'; c.log.push([csdNow(), '관리자 저장 · ' + csdDec[c.id].act]); shareToast('저장했어요 · 아직 안 보냈어요'); crmRender(); }
+  else if (t.dataset.csdsend) { csdKeep(); const v = ($('csd-rp').value || '').trim(); if (!v) return; c.msgs.push(['staff', v, csdNow()]); c.ai = false; c.log.push([csdNow(), '직원이 직접 답함 (AI 멈춤)']); if (c.st !== 'done') c.st = 'doing'; csdRender(); }
+  else if (t.dataset.csdsave2) { csdKeep(); if (c.st !== 'done') c.st = 'doing'; c.log.push([csdNow(), '관리자 저장 · ' + csdDec[c.id].act]); shareToast('저장했어요 · 아직 안 보냈어요'); csdRender(); }
   else if (t.dataset.csddone) { csdKeep(); const d = csdDec[c.id], c24 = ['재배송', '환불', '취소 승인', '교환', '반품 받기'].includes(d.act);
     if (c24 && !confirmTap(t, 'csd' + c.id, '한 번 더 누르면 카페24에 반영돼요')) return;
-    if (d.reply && d.reply.trim()) c.msgs.push(['staff', d.reply.trim(), csdNow()]); c.st = 'done'; c.log.push([csdNow(), '처리 완료 · ' + d.act + (csdEx ? ' (예시라 카페24에는 반영 안 함)' : '')]); shareToast(d.act + ' 처리 완료' + (csdEx ? ' (예시)' : '')); crmRender(); }
+    if (d.reply && d.reply.trim()) c.msgs.push(['staff', d.reply.trim(), csdNow()]); c.st = 'done'; c.log.push([csdNow(), '처리 완료 · ' + d.act + (csdEx ? ' (예시라 카페24에는 반영 안 함)' : '')]); shareToast(d.act + ' 처리 완료' + (csdEx ? ' (예시)' : '')); csdRender(); }
 });
 let csdMq = matchMedia('(max-width:760px)').matches;
-addEventListener('resize', () => { const m = matchMedia('(max-width:760px)').matches; if (csdOn && m !== csdMq) { csdKeep(); csdRender(); } csdMq = m; });   // 휴대폰 ↔ PC 폭이 바뀔 때만 다시 그려요 (휴대폰 자판이 올라와도 쓰던 글은 그대로)
+addEventListener('resize', () => { const m = matchMedia('(max-width:760px)').matches; if (csdOn() && m !== csdMq) { csdKeep(); csdRender(); } csdMq = m; });   // 휴대폰 ↔ PC 폭이 바뀔 때만 다시 그려요 (휴대폰 자판이 올라와도 쓰던 글은 그대로)
 function crmTsv(L) { return ['고객\t받는 분\t지역\t채널\t첫 구매\t마지막 주문\t주문 수\t평소 주기\t사는 품목\t태그\t메모'].concat(L.map(c => [c.label, c.rn || '', c.r, CRM_CHN[c.chMain], c.first, c.last, c.n, c.cyc || '', c.top.map(x => x[0] + ' ' + x[1]).join(', '), c.tags.join(','), c.note.replace(/\s+/g, ' ')].join('\t'))).join('\n'); }
 document.addEventListener('click', async e => {
   const t = e.target;
