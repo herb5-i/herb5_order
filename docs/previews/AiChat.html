@@ -1,0 +1,290 @@
+<title>AI 상담사 미리보기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for a small herb shop, friendly
+   IDEA the real 허브아이 staff site with the new AI helper panel open
+   PICTURE the live site mock (PC / phone / dark) with a working chat
+   COLOUR herb green #2f7d55 on soft #f6f7f4, orange note #b86b00
+   TYPE Noto Sans KR 800 + Noto Sans KR
+   LAYOUT note + toggles on top, mock site full width, decisions below */
+:root{color-scheme:light;--bg:#f6f7f4;--card:#fff;--ink:#1c2620;--mute:#5d6a62;--line:#dfe5dc;--acc:#2f7d55;--acc2:#e5efe7;--accT:#215c3e;--soft:#eef2ec;--warn:#b86b00;--warnBg:#fff4e2;--bad:#b3261e}
+.dark{--bg:#121614;--card:#1a1f1c;--ink:#e8eee9;--mute:#9fb0a5;--line:#2c352f;--acc:#3f9a6c;--acc2:#21362a;--accT:#9fd9b6;--soft:#202722;--warn:#f2a600;--warnBg:#2e2512;--bad:#ff8a80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#eceee9;color:#1c2620;font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:#0d100e;color:#e8eee9}}
+:root[data-theme=dark] body{background:#0d100e;color:#e8eee9}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 60px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:#b86b00;border-radius:99px;padding:4px 12px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 0}
+.note{background:#fff;border:1px solid #dfe5dc;border-radius:16px;padding:16px 18px;color:#1c2620}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .note{background:#1a1f1c;border-color:#2c352f;color:#e8eee9}}
+:root[data-theme=dark] .note{background:#1a1f1c;border-color:#2c352f;color:#e8eee9}
+.note ol{margin:6px 0 0;padding-left:22px}.note li{margin:3px 0}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tb{min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid #cfd8cc;background:#fff;color:#1c2620;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.tb[aria-pressed=true]{border-color:#2f7d55;background:#e5efe7;color:#215c3e}
+/* mock site */
+.site{background:var(--bg);color:var(--ink);border-radius:20px;border:1px solid var(--line);overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr) 400px;height:760px;margin:0 auto;width:100%;position:relative}
+.site.mob{grid-template-columns:minmax(0,1fr);max-width:390px;height:780px}
+@media(max-width:1000px){.site:not(.mob){grid-template-columns:170px minmax(0,1fr)}.site:not(.mob) .home{display:none}.site.closed:not(.mob) .home{display:flex}}
+.side{background:var(--card);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:4px}
+.brand{font-weight:800;font-size:18px;padding:4px 10px 12px;color:var(--acc)}
+.mi{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:14.5px;color:var(--mute);white-space:nowrap}
+.mi.on{background:var(--acc2);color:var(--accT);font-weight:700}
+.mi.ai{margin-top:auto;border:1.5px solid var(--acc);color:var(--accT);font-weight:700;cursor:pointer}
+.home{padding:20px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.ph{height:22px;width:40%;border-radius:8px;background:var(--line)}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--mute);font-size:14px}
+.blk b{color:var(--ink)}
+.fab{position:absolute;right:18px;bottom:18px;height:54px;padding:0 18px 0 14px;border-radius:99px;border:0;background:var(--acc);color:#fff;font:800 15px inherit;font-family:inherit;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+.site.mob .fab{bottom:76px}
+.bnav{display:none}
+.site.mob .side{display:none}
+.site.mob .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:absolute;left:0;right:0;bottom:0;height:62px;background:var(--card);border-top:1px solid var(--line);font-size:11.5px;color:var(--mute);text-align:center;align-items:center}
+/* chat panel */
+.chat{background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;height:100%}
+.site.mob .chat{position:absolute;right:12px;left:12px;bottom:146px;height:540px;border:1px solid var(--line);border-radius:20px;z-index:3;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.site.mob .chat::after{content:"";position:absolute;right:28px;bottom:-9px;width:16px;height:16px;background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.site.mob .fab{width:54px;padding:0;justify-content:center;font-size:0;gap:0}
+.site.mob .fab::before{content:"💬";font-size:22px}
+.chat[hidden]{display:none}
+.site.closed{grid-template-columns:200px minmax(0,1fr)}
+.site.mob.closed{grid-template-columns:minmax(0,1fr)}
+.ch{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.ch b{font-size:17px;flex:1;white-space:nowrap}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer;flex:none}
+.modes{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.md{flex:none;min-height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 13.5px inherit;font-family:inherit;white-space:nowrap;cursor:pointer}
+.md.on{border-color:var(--acc);background:var(--acc2);color:var(--accT)}
+.log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.welcome{background:var(--soft);border-radius:16px;padding:14px}
+.welcome h3{margin:0 0 6px;font-size:16px}
+.welcome p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.steps{display:grid;gap:8px;margin-bottom:12px}
+.st{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.st i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13.5px inherit;font-family:inherit;text-align:left;cursor:pointer}
+.chip:hover{border-color:var(--acc)}
+.me{align-self:flex-end;max-width:85%;background:var(--acc);color:#fff;border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:14.5px}
+.bot{align-self:flex-start;max-width:94%;background:var(--soft);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14.5px}
+.bot ol{margin:6px 0;padding-left:20px}.bot li{margin:3px 0}
+.bot .src{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--mute);background:var(--card);border-radius:8px;padding:3px 8px}
+.draft{background:var(--card);border:1.5px dashed var(--acc);border-radius:12px;padding:10px 12px;margin:8px 0;white-space:pre-wrap}
+.cust{background:var(--card);border-left:4px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;color:var(--mute);font-size:13.5px}
+.mask{background:var(--line);border-radius:4px;padding:0 4px;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ab{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.ab.go{background:var(--acc);border-color:var(--acc);color:#fff}
+.warnbox{background:var(--warnBg);color:var(--ink);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13.5px}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mute);animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%{opacity:.3}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dots span{animation:none}}
+.inp{border-top:1px solid var(--line);padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;min-height:46px;max-height:120px;resize:none;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 12px;font:16px/1.4 inherit;font-family:inherit}
+.send{width:46px;height:46px;border-radius:12px;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.foot{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 14px;border-radius:10px;font-size:13.5px;z-index:5;white-space:nowrap}
+/* below */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.fb{background:#e5efe7;color:#215c3e;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px}
+:root[data-theme=dark] .fb{background:#21362a;color:#9fd9b6}
+.note h2{font-size:18px;margin:0 0 6px}
+.q{margin:8px 0 0;font-size:15px}
+.q b{color:#215c3e}
+</style>
+
+<style>
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:8px 16px 0}
+.rl{font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.r-super{background:#e7e0f7;color:#4b2a91}.r-admin{background:var(--acc2);color:var(--accT)}.r-guest{background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.dark .r-super{background:#2f2645;color:#cbb8f5}
+.rolepick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rolepick span{font-weight:700;font-size:14px}
+.bot .ans{white-space:normal}
+.bot .ans p{margin:0 0 12px}.bot .ans p:last-child{margin:0}
+.bot .hd{display:block;font-weight:800;color:var(--acc);margin-bottom:2px}.dark .bot .hd{color:#9fd9b6}
+.stop{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px inherit;font-family:inherit;cursor:pointer;margin-top:8px}
+.err{color:var(--bad)}
+.limit{background:var(--warnBg);border-radius:12px;padding:10px 12px;font-size:14px}
+.chips.s{margin-top:-4px}
+</style>
+
+<div class="wrap">
+  <div>
+    <span class="tag">미리보기 · 진짜 AI가 답해요 · 숫자는 예시</span>
+    <h1>AI 상담사 · 사이트 사용 설명서</h1>
+  </div>
+
+  <div class="note">
+    <b>이렇게 바뀌었어요 (지난 미리보기와 다른 점)</b>
+    <ol>
+      <li><b>사이트 사용 설명서만 해요.</b> 무슨 기능인지 · 어떻게 쓰는지 · 어디로 가는지만 알려 줘요.</li>
+      <li>손님 답장 · 재고 숫자 · 가게 정보 같은 다른 질문에는 "사용법만 알려 드려요"라고만 답해요.</li>
+      <li>관리자 · 게스트 모두 같아요. 그 등급이 못 쓰는 기능이면 한 줄로만 알려 줘요.</li>
+      <li>[도움 됐어요] 버튼과 오늘 쓴 횟수는 없앴어요. (하루 100번 한도는 그대로예요)</li>
+      <li><b>답 모양:</b> 개선 메모 답변처럼 📌 한 줄 요약 · ✅ 이렇게 써요 · 👉 어디로 가요 제목으로 친절하게 써요. 창 위 ＋ 버튼은 <b>↻ 새 대화</b> 아이콘으로 바꿨어요.</li>
+</ol>
+    <div style="font-size:13.5px;color:#5d6a62;margin-top:6px">아래 [지금 로그인한 사람]을 바꿔 가며 같은 질문을 해 보세요. 처음 물을 때 "AI 사용 허락" 창이 한 번 떠요. 답이 나오기까지 몇 초 ~ 30초쯤 걸려요.</div>
+  </div>
+
+  <div class="rolepick" role="group" aria-label="미리보기용 로그인 바꾸기">
+    <span>지금 로그인한 사람 (미리보기용):</span>
+    <button class="tb" data-role="super" aria-pressed="false">서버관리자</button>
+    <button class="tb" data-role="admin" aria-pressed="true">관리자</button>
+    <button class="tb" data-role="guest" aria-pressed="false">게스트</button>
+  </div>
+  <div class="tg" role="group" aria-label="보기 바꾸기">
+    <button class="tb" id="bPc" aria-pressed="true">PC 폭</button>
+    <button class="tb" id="bMob" aria-pressed="false">휴대폰 폭</button>
+    <button class="tb" id="bDark" aria-pressed="false">다크 모드</button>
+  </div>
+
+  <div class="site" id="site">
+    <nav class="side" aria-label="메뉴" id="side"></nav>
+    <div class="home" aria-hidden="true">
+      <div class="ph"></div>
+      <div class="blk"><b>To Do</b> · 오늘 할 일 3개 중 1개 했어요</div>
+      <div class="blk"><b>주문 처리 현황</b> · 배송준비중 <b>18</b>건 · 배송중 <b>42</b>건</div>
+      <div class="blk"><b>재고 알림</b> · 바질 40 · 로즈마리 22 · 식용꽃 혼합 <span style="color:var(--bad)">품절</span></div>
+      <div class="blk" style="flex:1"></div>
+    </div>
+    <section class="chat" id="chat" aria-label="AI 상담사">
+      <div class="ch">
+        <b>💬 AI 상담사</b>
+        <button class="ib" id="bNew" aria-label="새 대화" title="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
+        <button class="ib" id="bClose" aria-label="닫기" title="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="who" id="who"></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="inp" id="form">
+        <div class="row">
+          <textarea id="q" rows="1" placeholder="궁금한 걸 편하게 물어보세요"></textarea>
+          <button class="send" id="send" aria-label="보내기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="foot"><span>AI 답은 틀릴 수 있어요.</span></div>
+      </form>
+    </section>
+    <button class="fab" id="fab" hidden>💬 AI 상담사</button>
+    <div class="bnav" aria-hidden="true"><span>🏠<br>홈</span><span>📋<br>정리</span><span>📊<br>집계</span><span>📦<br>재고</span><span>☰<br>더보기</span></div>
+  </div>
+
+  <div class="cols">
+    <div class="note">
+      <h2>실제 사이트에서는 이렇게 돌아가요</h2>
+      <div class="flow"><span class="fb">직원이 질문</span>→<span class="fb">우리 중계 서버<br><small>등급 확인 · 하루 100번 세기 · 개인정보 가리기</small></span>→<span class="fb">AI (Claude)</span>→<span class="fb">답 보여 주기</span></div>
+      <p style="font-size:14.5px;margin:10px 0 0">등급은 <b>로그인 정보에서 저절로</b> 읽어요(미리보기에선 위 버튼으로 바꿔요). 재고 · 주문 숫자는 질문할 때 사이트의 <b>지금 숫자</b>를 같이 보내요. 가게 안내는 사이트 설정이 바뀌면 안내서도 같이 고쳐요.</p>
+    </div>
+    <div class="note">
+      <h2>사장님이 하실 일 (진행하면)</h2>
+      <p class="q"><b>①</b> AI 사용 키 받기 (Anthropic 콘솔, 카드 등록) → Cloudflare 비밀 칸에 넣기</p>
+      <p class="q"><b>②</b> 새 worker.js를 Cloudflare에 붙여 넣기</p>
+      <p class="q"><b>③</b> 안내서 읽어 보고 틀린 가게 정보 알려 주기</p>
+      <p style="font-size:13.5px;color:#5d6a62;margin:8px 0 0">하나씩 순서대로 알려 드릴게요. 키는 채팅으로 주시면 안 돼요.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const site=$('site'),log=$('log'),chat=$('chat'),fab=$('fab');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROLES={super:{t:'서버관리자',id:'owner'},admin:{t:'관리자',id:'staff1'},guest:{t:'게스트',id:'part1'}};
+const TABS=[['🏠 홈',0],['📋 정리',0],['📊 집계 보기',0],['📦 재고 관리',0],['⚠️ 이슈 관리',0],['👥 고객 관리',1],['📑 기록·통계',1],['📈 시장',1],['⚙️ 규칙 관리',1]];
+const MODES=[['use','🧭 사용법'],['reply','✉️ 답장 쓰기'],['data','📦 재고·주문']];
+const EX={
+ use:['송장은 어떻게 등록해요?','재고는 어디서 고쳐요?','취소 요청은 어디서 봐요?','손님 답장 써 줘'],
+ reply:['식용꽃이 시들어서 왔어요. 교환 되나요? 010-1234-5678','언제 받을 수 있어요? 주문번호 20261130-0001234','추운데 로즈마리 얼지 않을까요?'],
+ data:['오늘 바질 재고 몇 개야?','오늘 포장할 거 전부 알려 줘','품절인 품목 뭐야?']
+};
+// 미리보기용 예시 숫자 (실제 사이트에선 질문할 때 지금 숫자를 보냄)
+const DATA=`기준: 2026-11-30(월) 14:20 한국 시간 · 예시 숫자
+[주문 처리 현황] 입금전 3 · 상품준비중 5 · 배송보류중 2 · 배송준비중 18 · 배송대기 0 · 배송중 42 · 취소·반품 1
+[집계 보기 · 오늘] 품목: 재고 / 작업할 양 / 새 주문(아직 정리 안 함)
+바질 40/25/3 · 로즈마리 22/14/2 · 애플민트 30/12/0 · 타임 18/6/1 · 스피아민트 15/4/0 · 자스민 100잎 9/7/0 · 식용꽃 혼합 30송이 0/4/2(품절) · 식용꽃 비올라 30송이 12/5/0 · 딜 6/2/0
+[이슈] 취소 요청 1건(배송준비중), 택배 사고 0건
+[To Do] 오늘 할 일 3개 중 1개 완료, 남은 것: 포장재 주문하기(오후 4시 알림), 송장 등록`;
+let GUIDE='',role='admin',mode='use',turns=[],busy=false,ctl=null,sample=null;
+const today=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const key=()=>'h5ai_'+role+'_'+today();
+const getCnt=()=>{try{return +localStorage.getItem(key())||0}catch(_){return 0}};
+const addCnt=()=>{try{localStorage.setItem(key(),getCnt()+1)}catch(_){}};
+function mask(s){return s.replace(/01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/g,'●●●-●●●●-●●●●').replace(/\d{8}-\d{7}/g,'●●●●●●●●-●●●●●●●').replace(/(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|충청|전북|전남|전라|경북|경남|경상|제주)[^\n,.?!]{2,40}?(\d+(-\d+)?\s*(번지|호|동)?)/g,'●주소●').replace(/(저는|제 이름은)\s*[가-힣]{2,4}/g,'$1 ●●●');}
+function who(){const r=ROLES[role];$('who').innerHTML=`<span>${esc(r.id)} 로 로그인</span><span class="rl r-${role}">${r.t}</span>`;
+ $('side').innerHTML='<div class="brand">허브아이</div>'+TABS.filter(t=>role!=='guest'||!t[1]).map((t,i)=>`<div class="mi${i?'':' on'}">${t[0]}</div>`).join('')+'<div class="mi ai" id="sideAi">💬 AI 상담사</div>';
+ $('sideAi').onclick=()=>openChat(true);
+ document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));}
+function modes(){}
+function welcome(){turns=[];
+ const r=ROLES[role].t;
+ log.innerHTML=`<div class="welcome"><h3>안녕하세요, ${esc(ROLES[role].id)}님 👋</h3><p><b>${r}</b>로 로그인했어요. ${role==='guest'?'게스트는 모든 탭에서 보기만 할 수 있어요(추가 · 수정 불가). 어디서 무엇을 보는지 편하게 물어보세요.':'사이트에 있는 건 뭐든 물어보세요.'}</p>
+ <div class="steps"><div class="st"><i>1</i><span><b>무슨 기능</b>인지</span></div>
+ <div class="st"><i>2</i><span><b>어떻게 쓰는지</b> 순서대로</span></div>
+ <div class="st"><i>3</i><span><b>어디로 가는지</b> — 버튼을 누르면 그 탭으로 가요</span></div></div>
+ <p style="margin:0 0 6px">예를 들면 👇</p><div class="chips">${EX[mode].map(x=>`<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;}
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;site.appendChild(d);setTimeout(()=>d.remove(),1800);}
+function render(t){
+ const parts=String(t).split(/```[a-z]*\n?/);let h='';
+ parts.forEach((p,i)=>{if(i%2){h+=`<div class="draft">${esc(p.trim())}</div><div class="acts"><button class="ab" data-copy>📋 복사</button></div>`;return;}
+  let go='';p=p.replace(/@@이동:\s*([^\n]+)/g,(m,x)=>{go+=`<button class="ab go" data-go="${esc(x.trim())}">${esc(x.trim())} 열기 →</button>`;return ''});
+  let s=esc(p.trim()).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  h+=s.split(/\n{2,}/).filter(x=>x.trim()).map(x=>'<p>'+x.split('\n').map(l=>/^(📌|✅|👉|😥|💡|😊)/.test(l.trim())&&l.trim().length<40?`<span class="hd">${l.trim()}</span>`:l).join('<br>').replace(/<\/span><br>/g,'</span>')+'</p>').join('');
+  if(go)h+=`<div class="acts">${go}</div>`;});
+ return h;}
+let RULES='';
+function rules(){
+ const r=ROLES[role];
+ return (RULES||'(규칙을 아직 못 불러왔어요)').split('{등급}').join(r.t).split('{부탁}').join(role==='admin'?'서버관리자':'관리자')+'\n\n[허브아이 사이트 안내서]\n'+(GUIDE||'(안내서를 아직 못 불러왔어요)');}
+async function ask(text){
+ text=text.trim();if(busy||!text)return;
+ if(getCnt()>=100){add('limit','오늘 질문 100번을 다 썼어요. 내일(한국 시간 0시)부터 다시 물어볼 수 있어요. 급한 건 사장님께 여쭤봐 주세요 🙏');return;}
+ if(!sample){add('bot err','지금은 AI를 쓸 수 없어요. (미리보기는 claude.ai 안에서 열어야 AI가 답해요.)');return;}
+ const shown=text;
+ busy=true;$('send').disabled=true;
+ add('me',esc(shown).replace(/\n/g,'<br>'));addCnt();
+ turns.push({role:'user',content:shown});if(turns.length>10)turns=turns.slice(-10);while(turns[0]&&turns[0].role!=='user')turns.shift();
+ const b=add('bot','<div class="ans"><span class="dots" aria-label="생각하는 중"><span></span><span></span><span></span></span> <span style="font-size:13px;color:var(--mute)">안내서를 읽고 있어요…</span></div><button class="stop" type="button">멈추기</button>');
+ const ans=b.querySelector('.ans');ctl=new AbortController();const my=ctl;
+ b.querySelector('.stop').onclick=()=>my.abort();
+ try{
+  const {text:out,truncated}=await sample([{role:'user',content:rules()},{role:'assistant',content:'네, 알겠어요. 질문해 주세요.'},...turns],{cache:false,signal:my.signal,onText:({text})=>{ans.innerHTML=render(text);log.scrollTop=log.scrollHeight;}});
+  ans.innerHTML=render(out)+(truncated?'<p class="err">답이 너무 길어서 잘렸어요. 나눠서 물어봐 주세요.</p>':'');
+  turns.push({role:'assistant',content:out});
+  b.querySelector('.stop').remove();
+  b.insertAdjacentHTML('beforeend',`<div class="acts"><button class="ab" data-easy>더 쉽게 설명해 줘</button></div>`);
+ }catch(e){
+  b.querySelector('.stop')?.remove();
+  const msg={cancelled:'멈췄어요.',not_granted:'AI 사용을 허락하지 않아서 답할 수 없어요.',rate_limited:'지금 질문이 너무 많아요. 잠시 뒤 다시 물어봐 주세요.',refused:'이 질문에는 답할 수 없어요. 다르게 물어봐 주세요.',session_expired:'다시 로그인해 주세요.',prompt_too_large:'질문이나 대화가 너무 길어요. [새 대화]를 눌러 주세요.'}[e&&e.code]||'잠깐 연결이 끊겼어요. 다시 물어봐 주세요.';
+  ans.innerHTML=(e&&e.text?render(e.text):'')+`<p class="err">${esc(msg)}</p>`;
+  turns.pop();
+ }finally{busy=false;$('send').disabled=false;log.scrollTop=log.scrollHeight;}
+}
+function setView(mob){site.classList.toggle('mob',mob);fab.hidden=!chat.hidden&&!mob;$('bPc').setAttribute('aria-pressed',!mob);$('bMob').setAttribute('aria-pressed',mob);}
+function openChat(o){chat.hidden=!o;fab.hidden=o&&!site.classList.contains('mob');site.classList.toggle('closed',!o);}
+$('bPc').onclick=()=>setView(false);$('bMob').onclick=()=>setView(true);
+$('bDark').onclick=e=>{const on=site.classList.toggle('dark');e.currentTarget.setAttribute('aria-pressed',on);};
+document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(busy)ctl?.abort();role=b.dataset.role;who();welcome();});
+$('bNew').onclick=()=>{if(busy)ctl?.abort();welcome();};
+$('bClose').onclick=()=>openChat(false);fab.onclick=()=>openChat(chat.hidden);
+
+$('form').onsubmit=e=>{e.preventDefault();const v=$('q').value;$('q').value='';ask(v);};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit();}};
+log.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.q)ask(b.dataset.q);
+ else if(b.hasAttribute('data-easy')){b.remove();ask('방금 설명을 더 쉽게, 더 짧게 다시 설명해 줘.');}
+ else if(b.dataset.go)toast(`실제 사이트에선 "${b.dataset.go}" 화면으로 옮겨 가요`);
+ else if(b.hasAttribute('data-copy')){const d=b.closest('.bot').querySelector('.draft');const p=navigator.clipboard?navigator.clipboard.writeText(d.textContent):Promise.reject();p.then(()=>toast('복사했어요. 카톡이나 카페24 답변에 붙여 넣어요'),()=>toast('복사를 못 했어요. 글을 길게 눌러 복사해 주세요'));}
+
+};
+who();modes();welcome();
+fetch('ai_guide.md').then(r=>r.ok?r.text():'').then(t=>{GUIDE=t}).catch(()=>{});
+fetch('ai_rules.md').then(r=>r.ok?r.text():'').then(t=>{RULES=t}).catch(()=>{});
+(window.claude?.use?window.claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s}).catch(()=>{});
+}
+</script>

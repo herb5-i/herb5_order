@@ -5,6 +5,7 @@
 // Cloudflare 설정 (대시보드 → 이 Worker → Settings)
 //   Variables:  CAFE24_MALL_ID, CAFE24_CLIENT_ID, REDIRECT_URI, FIREBASE_PROJECT, ALLOWED_ORIGIN
 //   Secret:     CAFE24_CLIENT_SECRET, DATA_GO_KR_KEY (공공데이터포털 인증키 · 경매 가격)
+//               ANTHROPIC_API_KEY (AI 상담사 · Claude 사용 키, Anthropic 콘솔에서 충전)
 //               NAVER_LOGIN_ID, NAVER_LOGIN_SECRET (네이버 개발자센터 '네이버 로그인' 앱), FIREBASE_SA (Firebase 서비스 계정 키 JSON 통째로 · 네이버 로그인 출입증 만들기)
 //   KV binding: TOKENS
 //   Cron:       0 18 * * *   (매일 새벽 3시(한국)에 토큰을 미리 갱신해서 2주 만료를 막고, 보낼 날이 된 날짜 지정 주문의 배송보류를 풀어요)
@@ -28,6 +29,8 @@ export default {
       if (req.method === 'GET' && url.pathname === '/naver/start') return naverStart(env, url);   // 네이버로 로그인: 네이버 창으로 보내요
       if (req.method === 'GET' && url.pathname === '/naver/cb') return naverCb(env, url);         // 네이버에서 돌아오면 Firebase 출입증을 만들어 사이트로 돌려보내요
       const who = await checkUser(req, env);                       // 로그인한 사람인지 확인
+      if (url.pathname === '/ai' && req.method === 'POST') return await aiChat(env, await req.json(), who, cors);   // AI 상담사: 로그인 등급을 보고 답해요 (하루 100번 · 가게 전체)
+      if (url.pathname === '/ai/left') return json(await aiLeft(env, who), cors);
       if (url.pathname === '/status') return json(await status(env, who), cors);
       if (url.pathname === '/auth-url') { needAdmin(who); return json({ url: authUrl(env, url.searchParams.get('state') || '') }, cors); }
       if (url.pathname === '/exchange' && req.method === 'POST') { needAdmin(who); const { code } = await req.json(); return json(await exchange(env, code), cors); }
@@ -81,7 +84,7 @@ export default {
 
 function corsHeaders(req, env) {
   const o = req.headers.get('Origin') || '', allow = String(env.ALLOWED_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
-  return { 'Access-Control-Allow-Origin': allow.includes(o) ? o : (allow[0] || ''), 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Vary': 'Origin' };
+  return { 'Access-Control-Allow-Origin': allow.includes(o) ? o : (allow[0] || ''), 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Expose-Headers': 'X-AI-Used, X-AI-Me', 'Vary': 'Origin' };
 }
 const json = (data, cors, status = 200) => new Response(JSON.stringify(data), { status, headers: Object.assign({ 'Content-Type': 'application/json; charset=utf-8' }, cors) });
 const fail = (status, code, message) => { const e = new Error(message); e.status = status; e.code = code; return e; };
@@ -95,7 +98,8 @@ async function checkUser(req, env) {
   const r = await fetch(`https://firestore.googleapis.com/v1/projects/${env.FIREBASE_PROJECT}/databases/(default)/documents/members/${encodeURIComponent(email)}`, { headers: { Authorization: 'Bearer ' + tok } });
   if (!r.ok) throw fail(403, 'member', '이 계정은 사용할 수 없어요');
   const doc = await r.json(), role = doc.fields && doc.fields.role && doc.fields.role.stringValue;
-  return { email, role: role === 'admin' || role === 'super' ? 'admin' : 'guest' };   // 서버관리자 · 관리자 = 관리자 권한
+  const lvl = role === 'super' || (!nv && email.split('@')[0] === AI_SUPER) ? 'super' : role === 'admin' ? 'admin' : 'guest';   // AI 상담사가 등급별로 답할 때 써요
+  return { email, lvl, role: role === 'admin' || role === 'super' ? 'admin' : 'guest' };   // 서버관리자 · 관리자 = 관리자 권한
 }
 
 // ---------- 네이버로 로그인 (네이버 → 이 서버 → Firebase 출입증(custom token) → 사이트) ----------
@@ -888,3 +892,125 @@ async function aucRange(env, q) {   // 여러 날(최대 30일)을 한 번에: �
       Object.values(U).forEach(x => { x.avg = Math.round(x.w / (x.qq || 1)); delete x.w; delete x.qq; }); return { d, units: U }; } catch (e) { return { d, err: e.message || String(e) }; } })); out.push(...part); }
   return { days: out }; }
 
+
+// ---------- AI 상담사 (Claude) ----------
+// 사이트 사용 설명서만 해요 (사용자 요청 2026-12-01): 무슨 기능인지 · 어떻게 쓰는지 · 어디로 가는지. 그 밖의 질문엔 답하지 않아요.
+// 안내서(docs/ai_guide.md, 공개 저장소)를 읽고, 로그인한 사람의 등급으로 못 쓰는 기능이면 한 줄로 알려요.
+// 하루 100번 (가게 전체 · 한국 시간 0시에 다시 0). 손님 전화번호 · 주문번호 · 주소는 보내기 전에 한 번 더 가려요.
+const AI_SUPER = 'llchtj0508', AI_MODEL = 'claude-sonnet-5-5', AI_DAY_MAX = 100, AI_USER_MAX = 100;
+const AI_GUIDE_URL = 'https://herb5-i.github.io/herb5_order/docs/ai_guide.md';
+let aiGuideMem = { t: '', at: 0 };
+async function aiGuide() {
+  if (aiGuideMem.t && Date.now() - aiGuideMem.at < 10 * 60e3) return aiGuideMem.t;
+  try { const r = await fetch(AI_GUIDE_URL, { cf: { cacheTtl: 300 } }); if (r.ok) aiGuideMem = { t: await r.text(), at: Date.now() }; } catch (e) {}
+  return aiGuideMem.t;
+}
+async function aiUserKey(email) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('herb5-ai|' + email)); return [...new Uint8Array(b)].slice(0, 6).map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function aiCount(env) { try { return JSON.parse((await env.TOKENS.get('ai:' + kstDay())) || 'null') || { t: 0, u: {} }; } catch (e) { return { t: 0, u: {} }; } }
+async function aiLeft(env, who) { const c = await aiCount(env), k = await aiUserKey(who.email); return { day: kstDay(), used: c.t, max: AI_DAY_MAX, me: c.u[k] || 0, lvl: who.lvl, ready: !!env.ANTHROPIC_API_KEY }; }
+function aiMask(s) {
+  return String(s || '').replace(/01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/g, '●●●-●●●●-●●●●').replace(/0\d{1,2}[-.\s]\d{3,4}[-.\s]\d{4}/g, '●●●-●●●-●●●●')
+    .replace(/\d{8}-\d{7}/g, '●●●●●●●●-●●●●●●●').replace(/\d{5,}(?=\s*(번지|호))/g, '●●●');
+}
+const AI_LVL = { super: '서버관리자', admin: '관리자', guest: '게스트' };
+// 말투 · 답 모양 규칙은 docs/ai_rules.md (사이트 주소로 10분마다 새로 읽어요 — 말투를 바꿔도 worker를 다시 올릴 필요 없어요). 못 읽으면 아래 기본값.
+const AI_RULES_URL = 'https://herb5-i.github.io/herb5_order/docs/ai_rules.md';
+const AI_RULES_DEF = `너는 허브(생잎) · 식용꽃 쇼핑몰 '허브아이'의 업무용 사이트 안에 있는 'AI 상담사'야. 너는 사이트 사용 설명서 역할만 해. 친절하고 다정한 말투(해요체)로, 보기 좋게 써.
+
+[답 모양 — 꼭 이 틀로]
+📌 한 줄 요약
+(무슨 기능인지 한두 문장. 예: 송장 등록은 택배 송장번호를 카페24 주문에 한 번에 넣어 주는 기능이에요 📦)
+
+✅ 이렇게 써요
+1. ...
+2. ...
+(3~6줄. 화면 버튼 이름은 [송장 등록]처럼 대괄호로, 안내서에 있는 실제 이름 그대로)
+
+👉 어디로 가요
+(탭 이름과 칸 이름 한 줄. 예: 정리 탭 → [송장 등록])
+@@이동: 탭 이름
+
+- 조심할 점이 꼭 있을 때만 "👉 어디로 가요" 앞에 "⚠️ ..." 한 줄을 넣어.
+- 📌 ✅ 👉 로 시작하는 줄은 제목이라 그 줄에는 제목만 써. 제목과 제목 사이에는 빈 줄 하나.
+- 이모지는 제목 말고 문장 끝에 1~2개만 (😊 🌿 📦 🙏 정도).
+- @@이동 탭 이름은 홈 · 정리 · 집계 보기 · 재고 관리 · 이슈 관리 · 고객 관리 · 기록·통계 · 시장 · 규칙 관리 중 하나. 갈 탭이 없으면 "👉 어디로 가요"와 @@이동 줄을 빼.
+
+[답하지 않는 것]
+사이트 사용법이 아닌 질문(손님 답장 써 주기, 재고 · 주문 숫자, 가게 정보 · 배송 · 마감 · 보관법, 일 처리 판단, 잡담 등)에는 이 모양으로만 답해:
+😊 저는 사이트 기능 사용법만 알려 드려요.
+
+💡 궁금한 기능 이름을 물어봐 주세요. (예: 송장 등록, 재고 고치기)
+
+[등급]
+질문한 사람 등급은 {등급}이야. 이 등급이 못 쓰는 기능이면(안내서 "1-4. 등급별로 할 수 있는 것" 표 기준) 사용법 대신 이 모양으로만 답해:
+😥 {등급}는 이 기능을 쓸 수 없어요.
+
+👉 {부탁}에게 부탁해 주세요 🙏
+
+[그 밖에]
+- 고등학생도 알아듣게 쉬운 말, 짧은 문장. 어려운 말(API, 서버, 동기화 등)은 풀어서.
+- 표 · # 제목은 쓰지 마. 굵게(**)는 꼭 필요한 낱말 한두 개만.
+- 덧붙이는 팁 · 예시 · 숫자 · 배경 이야기는 쓰지 마.
+- 안내서에 없는 기능은 지어내지 마: "😥 그 기능은 안내서에 없어서 잘 모르겠어요."
+- 너는 사이트 데이터를 직접 바꾸지 못해. 어디서 누르는지만 알려 줘.
+- "더 쉽게 설명해 줘"라고 하면 같은 틀로, 더 짧고 쉬운 말로 다시 써.`;
+let aiRulesMem = { t: '', at: 0 };
+async function aiRulesTxt() {
+  if (aiRulesMem.t && Date.now() - aiRulesMem.at < 10 * 60e3) return aiRulesMem.t;
+  try { const r = await fetch(AI_RULES_URL, { cf: { cacheTtl: 300 } }); if (r.ok) { const t = await r.text(); if (t.includes('{등급}')) aiRulesMem = { t, at: Date.now() }; } } catch (e) {}
+  return aiRulesMem.t || AI_RULES_DEF;
+}
+async function aiRules(lvl) {
+  return (await aiRulesTxt()).split('{등급}').join(AI_LVL[lvl]).split('{부탁}').join(lvl === 'admin' ? '서버관리자' : '관리자') + '\n- 날짜 · 시간은 한국 시간이야. 오늘은 ' + kstDay() + '.';
+}
+async function aiChat(env, b, who, cors) {
+  if (!env.ANTHROPIC_API_KEY) throw fail(503, 'ai_off', 'AI 상담사 준비 중이에요. 사장님이 AI 사용 키를 넣으면 쓸 수 있어요.');
+  const lvl = who.lvl || 'guest';
+  let msgs = (Array.isArray(b && b.messages) ? b.messages : []).slice(-10).filter(m => m && (m.role === 'user' || m.role === 'assistant') && String(m.content || '').trim())
+    .map(m => ({ role: m.role, content: aiMask(String(m.content).slice(0, 4000)) }));
+  while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+  if (!msgs.length || msgs[msgs.length - 1].role !== 'user') throw fail(400, 'ai_q', '질문을 적어 주세요');
+  // 하루 100번 (가게 전체) — 묻기 전에 먼저 세요
+  const c = await aiCount(env), uk = await aiUserKey(who.email);
+  if (c.t >= AI_DAY_MAX) throw fail(429, 'ai_day', `오늘 AI 상담사 질문 ${AI_DAY_MAX}번을 다 썼어요 (가게 전체). 내일 0시부터 다시 쓸 수 있어요.`);
+  if ((c.u[uk] || 0) >= AI_USER_MAX) throw fail(429, 'ai_me', `오늘 내 질문 ${AI_USER_MAX}번을 다 썼어요. 내일 0시부터 다시 쓸 수 있어요.`);
+  c.t++; c.u[uk] = (c.u[uk] || 0) + 1;
+  await env.TOKENS.put('ai:' + kstDay(), JSON.stringify(c), { expirationTtl: 3 * 86400 });
+  const guide = await aiGuide();
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01' },
+    body: JSON.stringify({
+      model: AI_MODEL, max_tokens: 4000, stream: true, fallbacks: 'default',
+      output_config: { effort: 'low' },
+      system: [
+        { type: 'text', text: '[허브아이 사이트 안내서]\n' + (guide || '(안내서를 불러오지 못했어요. 모르는 건 모른다고 답해.)'), cache_control: { type: 'ephemeral' } },
+        { type: 'text', text: await aiRules(lvl) }
+      ],
+      messages: msgs
+    })
+  });
+  if (!r.ok) {
+    const t = await r.text().catch(() => ''); let m = 'AI가 잠깐 답하지 못했어요. 조금 뒤 다시 물어봐 주세요.';
+    if (r.status === 401) m = 'AI 사용 키가 맞지 않아요. 사장님이 Cloudflare의 ANTHROPIC_API_KEY를 확인해 주세요.';
+    else if (r.status === 402 || /credit|billing|balance/i.test(t)) m = 'AI 충전금이 다 떨어졌어요. 사장님이 Anthropic 콘솔에서 충전해 주세요.';
+    else if (r.status === 429) m = /spend_limit/i.test(t) ? '이번 달 AI 사용 한도에 닿았어요. 사장님이 콘솔에서 한도를 확인해 주세요.' : 'AI가 지금 바빠요. 잠시 뒤 다시 물어봐 주세요.';
+    throw fail(502, 'ai_up', m);
+  }
+  // 받은 글자를 그대로 사이트로 흘려보내요 (글자만, 한 줄씩 생기는 대로)
+  const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
+  (async () => {
+    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', refused = false;
+    try {
+      for (;;) { const { done, value } = await rd.read(); if (done) break; buf += dec.decode(value, { stream: true });
+        let i; while ((i = buf.indexOf('\n')) >= 0) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line.startsWith('data:')) continue;
+          let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
+          if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta' && ev.delta.text) await w.write(enc.encode(ev.delta.text));
+          else if (ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason === 'refusal') refused = true;
+          else if (ev.type === 'error') await w.write(enc.encode('\n\n⚠️ AI가 답하다가 멈췄어요. 다시 물어봐 주세요.')); } }
+      if (refused) await w.write(enc.encode('\n\n⚠️ 이 질문에는 답할 수 없어요. 다르게 물어봐 주세요.'));
+    } catch (e) { try { await w.write(enc.encode('\n\n⚠️ 연결이 끊겼어요. 다시 물어봐 주세요.')); } catch (_) {} }
+    try { await w.close(); } catch (e) {}
+  })();
+  return new Response(readable, { headers: Object.assign({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-AI-Used': String(c.t), 'X-AI-Me': String(c.u[uk]) }, cors) });
+}
