@@ -1,8 +1,11 @@
 // ---------- Firebase 실시간 동기화 (웹사이트용) ----------
 // 아이디 · 비밀번호로 로그인해요. 계정마다 관리자/게스트가 정해져 있어서 로그인하면 저절로 구분돼요.
 // 아이디는 안에서 '아이디@프로젝트.firebaseapp.com' 꼴의 이메일로 바꿔서 Firebase 로그인에 써요.
-let fbUser = null, fbRole = null, fbStore = null, fbAuth = null, justLogin = false;
-const ROLE_TXT = { admin: '관리자', staff: '게스트', guest: '게스트' };
+let fbUser = null, fbRole = null, fbStore = null, fbAuth = null, justLogin = false, fbMail = '', fbHow = '', mustSetPw = false, nvErr = '';
+const ROLE_TXT = { super: '서버관리자', admin: '관리자', staff: '게스트', guest: '게스트' };
+// 서버관리자는 한 명으로 고정 (사용자 요청 2026-11-30) · 네이버로 로그인은 중계 서버를 거쳐 Firebase 출입증을 받아요
+const SUPER_ID = 'llchtj0508', H5_WORKER = 'https://herb5-cafe24.lemontea9605.workers.dev';
+const isAdm = r => r === 'admin' || r === 'super';
 function fbConfigOk() { const c = window.HERB5_FIREBASE; return !!(c && c.apiKey && c.projectId && !/여기|YOUR|붙여/.test(c.apiKey + c.projectId)); }
 const idDomain = () => { const c = window.HERB5_FIREBASE || {}; return String(c.authDomain || (c.projectId + '.firebaseapp.com')).toLowerCase(); };
 const idToEmail = v => { v = String(v || '').trim().toLowerCase(); return v.includes('@') ? v : v + '@' + idDomain(); };
@@ -19,7 +22,7 @@ function fbErr(e) {
     'auth/too-many-requests': '잠시 너무 많이 시도했어요. 몇 분 뒤 다시 해 주세요',
     'auth/unauthorized-domain': '이 사이트 주소가 Firebase에 등록되지 않았어요. Firebase 콘솔 → Authentication → 설정 → 승인된 도메인에 이 주소를 추가해 주세요',
     'auth/network-request-failed': '인터넷 연결을 확인해 주세요', 'auth/operation-not-allowed': 'Firebase 콘솔에서 이메일/비밀번호 로그인이 꺼져 있어요 (Authentication → 로그인 방법 → 이메일/비밀번호 → 사용 설정)',
-    'permission-denied': '권한이 없어요'
+    'permission-denied': '권한이 없어요', 'auth/requires-recent-login': '다시 로그인한 뒤 바꿔 주세요', 'auth/invalid-custom-token': '네이버 로그인 출입증이 맞지 않아요 (Cloudflare의 FIREBASE_SA를 확인해 주세요)', 'auth/custom-token-mismatch': '네이버 로그인 출입증이 다른 Firebase 프로젝트 것이에요 (FIREBASE_SA 확인)'
   };
   return M[c] || ((e && e.message) || String(e));
 }
@@ -37,8 +40,8 @@ function authShow(view, extra) {
   const box = $('authbody'); w.dataset.view = view;
   if (view === 'loading') { box.innerHTML = '<div class="aload"><span></span><span></span><span></span></div>'; return; }
   if (view === 'welcome') {
-    const adm = extra === 'admin';
-    box.innerHTML = `<div class="awel ${adm ? 'adm' : 'gst'}"><i>${adm ? AIC.shield : AIC.leaf}</i><b>${adm ? '관리자' : '게스트'}로 들어가요</b><span>${esc(showId(fbUser && fbUser.email))}</span></div>`;
+    const adm = isAdm(extra);
+    box.innerHTML = `<div class="awel ${adm ? 'adm' : 'gst'}"><i>${adm ? AIC.shield : AIC.leaf}</i><b>${esc(ROLE_TXT[extra] || '게스트')}로 들어가요</b><span>${esc(showId(fbMail))}${fbHow === 'naver' ? ' · 네이버' : ''}</span></div>`;
     return;
   }
   if (view === 'verify') {
@@ -49,8 +52,22 @@ function authShow(view, extra) {
     $('av_out').onclick = () => fbAuth.signOut();
     return;
   }
+  if (view === 'setpw') {   // 서버관리자 · 관리자가 처음 비밀번호(0000)로 들어오면 새 비밀번호를 정해요
+    box.innerHTML = `<form id="sp_form" class="aform" autocomplete="off" novalidate><h2>새 비밀번호 정하기</h2><p class="help"><b>${esc(showId(fbMail))}</b>(${esc(ROLE_TXT[extra] || '')})님, 처음 들어왔어요. 앞으로 쓸 새 비밀번호를 정해 주세요.</p>
+      <label class="afield"><i>${AIC.lock}</i><input type="password" id="sp1" placeholder="새 비밀번호 (4자 이상)" autocomplete="new-password"></label>
+      <label class="afield"><i>${AIC.lock}</i><input type="password" id="sp2" placeholder="한 번 더" autocomplete="new-password"></label>
+      <button class="abtn" id="sp_go" type="submit"><span>비밀번호 정하고 들어가기</span></button><button type="button" class="btn" id="sp_out">다른 아이디로 로그인</button></form><p class="msg" id="authmsg"></p>`;
+    $('sp_out').onclick = () => { mustSetPw = false; fbAuth.signOut(); };
+    $('sp_form').onsubmit = async e => { e.preventDefault(); const a = $('sp1').value, b = $('sp2').value;
+      if (a.length < 4) return setMsg('새 비밀번호는 4자 이상으로 해 주세요', 'err'); if (a === '0000') return setMsg('0000은 쓸 수 없어요. 다른 비밀번호로 해 주세요', 'err'); if (a !== b) return setMsg('두 칸의 비밀번호가 달라요', 'err');
+      const go = $('sp_go'); go.disabled = true; go.classList.add('busy');
+      try { await fbUser.updatePassword(fbPw(a)); mustSetPw = false; setMsg('새 비밀번호로 바꿨어요', 'ok'); await new Promise(r => setTimeout(r, 700)); enter(extra); }
+      catch (er) { go.disabled = false; go.classList.remove('busy'); setMsg(fbErr(er), 'err'); } };
+    setTimeout(() => { const i = $('sp1'); if (i) i.focus(); }, 60);
+    return;
+  }
   if (view === 'denied') {
-    box.innerHTML = `<h2>들어갈 수 없는 아이디예요</h2><p class="help"><b>${esc(showId(fbUser && fbUser.email))}</b> 계정은 아직 사용 허락을 받지 않았어요. 관리자에게 아이디를 받아 다시 로그인해 주세요.</p>
+    box.innerHTML = `<h2>들어갈 수 없는 아이디예요</h2><p class="help"><b>${esc(fbMail || showId(fbUser && fbUser.email))}</b> 계정은 아직 사용 허락을 받지 않았어요. 관리자에게 아이디를 받아 다시 로그인해 주세요.</p>
       <div class="authbtns"><button class="abtn" id="ad_out">다른 아이디로 로그인</button></div><p class="msg err" id="authmsg">${extra ? esc(extra) : ''}</p>`;
     $('ad_out').onclick = () => fbAuth.signOut();
     return;
@@ -59,8 +76,11 @@ function authShow(view, extra) {
       <label class="afield"><i>${AIC.user}</i><input id="a_id" name="username" placeholder="아이디" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
       <label class="afield"><i>${AIC.lock}</i><input type="password" id="a_pw" name="password" placeholder="비밀번호" autocomplete="current-password" required><button type="button" class="aeye" id="a_eye" aria-label="비밀번호 보기" aria-pressed="false">${AIC.eye}</button></label>
       <button class="abtn" id="a_go" type="submit"><span>로그인</span></button>
+      <div class="aor" aria-hidden="true"><span class="aorl"></span><span>또는</span><span class="aorl"></span></div>
+      <button class="abtn anv" id="a_nv" type="button"><b aria-hidden="true">N</b><span>네이버로 로그인</span></button>
     </form>
     <p class="msg" id="authmsg">${extra ? esc(extra) : ''}</p>`;
+  $('a_nv').onclick = () => { $('a_nv').disabled = true; $('a_nv').classList.add('busy'); location.href = H5_WORKER + '/naver/start?ret=' + encodeURIComponent(location.href.split('#')[0]); };
   $('a_eye').onclick = () => { const p = $('a_pw'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; $('a_eye').setAttribute('aria-pressed', on); $('a_eye').classList.toggle('on', on); p.focus(); };
   $('a_form').onsubmit = async e => {
     e.preventDefault();
@@ -68,8 +88,9 @@ function authShow(view, extra) {
     if (!id) { setMsg('아이디를 넣어 주세요', 'err'); $('a_id').focus(); return; }
     if (!pw) { setMsg('비밀번호를 넣어 주세요', 'err'); $('a_pw').focus(); return; }
     const go = $('a_go'); go.disabled = true; go.classList.add('busy'); setMsg('');
+    mustSetPw = pw === '0000' && isIdEmail(idToEmail(id));   // 처음 비밀번호로 들어오면(서버관리자 · 관리자) 새로 정하게 해요
     try { justLogin = true; await fbAuth.signInWithEmailAndPassword(idToEmail(id), isIdEmail(idToEmail(id)) ? fbPw(pw) : pw); }
-    catch (er) { justLogin = false; go.disabled = false; go.classList.remove('busy'); setMsg(fbErr(er), 'err'); $('a_form').classList.remove('shake'); void $('a_form').offsetWidth; $('a_form').classList.add('shake'); $('a_pw').select(); }
+    catch (er) { justLogin = false; mustSetPw = false; go.disabled = false; go.classList.remove('busy'); setMsg(fbErr(er), 'err'); $('a_form').classList.remove('shake'); void $('a_form').offsetWidth; $('a_form').classList.add('shake'); $('a_pw').select(); }
   };
   setTimeout(() => { const i = $('a_id'); if (i && !i.value) i.focus(); }, 60);
 }
@@ -81,20 +102,28 @@ function enter(role) {
   if (changed) { location.reload(); return; }
   applyRole();
   if (!fbReady) { fbReady = true; fbResolve(fbStore); }
-  window.h5Fb = { ready: true, token: () => fbUser.getIdToken(), role: () => fbRole };
+  window.h5Fb = { ready: true, token: () => fbUser.getIdToken(), role: () => fbRole, mail: () => fbMail, how: () => fbHow };
   setTimeout(() => window.dispatchEvent(new Event('h5ready')), 0);
 }
 async function handleUser(u) {
   fbUser = u;
-  if (!u) { if (fbReady) { location.reload(); return; } authShow('login'); return; }
+  if (!u) { if (fbReady) { location.reload(); return; } authShow('login', nvErr); nvErr = ''; return; }
   if (u.isAnonymous) { try { await fbAuth.signOut(); } catch (e) { authShow('login'); } return; }   // 예전 손님(익명) 접속은 정리하고 로그인 화면으로
   const isPw = (u.providerData || []).some(p => p && p.providerId === 'password');
   if (isPw && !u.emailVerified && !isIdEmail(u.email)) { authShow('verify'); return; }
   if (!justLogin) authShow('loading');
   try {
-    const snap = await fbStore.doc('members/' + String(u.email || '').toLowerCase()).get();
-    if (!snap.exists) { justLogin = false; authShow('denied'); return; }
-    const role = snap.data().role === 'admin' ? 'admin' : 'guest';
+    const nv = /^naver:/.test(u.uid || '');   // 네이버로 들어온 사람: 네이버 메일(nmail)로 알아봐요
+    fbHow = nv ? 'naver' : 'id';
+    fbMail = nv ? String(((await u.getIdTokenResult()).claims || {}).nmail || '').toLowerCase() : String(u.email || '').toLowerCase();
+    if (!fbMail) { justLogin = false; authShow('denied', '로그인 정보를 확인할 수 없어요'); return; }
+    const ref = fbStore.doc('members/' + fbMail); let snap = await ref.get(), data = snap.exists ? snap.data() : null;
+    if (!data && nv) { data = { role: 'guest', name: fbMail, how: 'naver', addedBy: 'auto', addedAt: new Date().toISOString(), lastAt: new Date().toISOString() }; await ref.set(data); }   // 처음 들어온 네이버 계정은 저절로 게스트
+    if (!data) { justLogin = false; authShow('denied'); return; }
+    const role = fbMail === SUPER_ID + '@' + idDomain() ? 'super' : data.role === 'admin' ? 'admin' : 'guest';
+    if (justLogin) ref.update({ how: fbHow, lastAt: new Date().toISOString() }).catch(() => {});   // 어떻게 로그인했는지 (계정 관리에 보여요)
+    if (mustSetPw && isAdm(role)) { justLogin = false; authShow('setpw', role); return; }
+    mustSetPw = false;
     if (justLogin) { justLogin = false; authShow('welcome', role); await new Promise(r => setTimeout(r, 1100)); }
     enter(role);
   } catch (e) { justLogin = false; authShow('denied', e.code === 'permission-denied' ? '' : fbErr(e)); }
@@ -108,6 +137,10 @@ async function herb5Firebase() {
   try { await fbStore.enablePersistence({ synchronizeTabs: true }); } catch (e) {}
   fbAuth = firebase.auth();
   authShow('loading');
+  { const h = location.hash || '', mt = h.match(/[#&]h5nt=([^&]+)/), me = h.match(/[#&]h5ne=([^&]+)/);   // 네이버에서 돌아왔어요 (주소의 출입증은 바로 지워요)
+    if (mt || me) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    if (me) nvErr = decodeURIComponent(me[1]);
+    if (mt) { justLogin = true; fbAuth.signInWithCustomToken(decodeURIComponent(mt[1])).catch(e => { justLogin = false; nvErr = fbErr(e); authShow('login', nvErr); }); } }
   return new Promise(res => { fbResolve = res; fbAuth.onAuthStateChanged(handleUser); });
 }
 function webBanner(t) {
@@ -117,17 +150,20 @@ function webBanner(t) {
 }
 function applyRole() {
   document.body.classList.add('fbmode');
-  document.body.classList.toggle('is-admin', fbRole === 'admin');
-  document.body.classList.toggle('is-staff', fbRole !== 'admin');
-  document.body.classList.toggle('is-guest', fbRole !== 'admin');
-  const a = $('acct');
-  a.innerHTML = `<span class="em">${esc(showId(fbUser.email || ''))}</span><span class="rl ${fbRole === 'admin' ? 'r-adm' : 'r-gst'}">${ROLE_TXT[fbRole]}</span><button class="btn sm" id="logout">로그아웃</button>`;
-  a.hidden = false; a.title = showId(fbUser.email || '') + ' · ' + ROLE_TXT[fbRole];
+  const adm = isAdm(fbRole);
+  document.body.classList.toggle('is-admin', adm);
+  document.body.classList.toggle('is-super', fbRole === 'super');
+  document.body.classList.toggle('is-staff', !adm);
+  document.body.classList.toggle('is-guest', !adm);
+  const a = $('acct'), nm = showId(fbMail);
+  a.innerHTML = `<span class="em">${esc(nm)}</span><span class="rl ${adm ? 'r-adm' : 'r-gst'}">${ROLE_TXT[fbRole]}</span><button class="btn sm" id="logout">로그아웃</button>`;
+  a.hidden = false; a.title = nm + ' · ' + ROLE_TXT[fbRole] + (fbHow === 'naver' ? ' · 네이버로 로그인' : '');
   $('logout').onclick = () => fbAuth.signOut();
   setRulesOpen(true);   // 규칙은 게스트도 고칠 수 있어요 (내보내기·가져오기·초기화·계정 관리는 관리자만)
   const at = document.querySelector('.tab.admin'); if (at) at.title = '규칙 관리';
   const ht = document.querySelector('.tab[data-t=hist]'); if (ht && fbRole !== 'admin') { ht.title = '기록·통계 (관리자만)'; ht.setAttribute('aria-label', '기록·통계 · 관리자만'); }
-  if (fbRole === 'admin') membersInit();
+  if (fbRole === 'super') membersInit();
+  else if (fbRole === 'admin') fbStore.doc('members/' + SUPER_ID + '@' + idDomain()).get().then(d => { if (!d.exists) { document.body.classList.add('is-super'); membersInit(); } }).catch(() => {});   // 서버관리자 아이디가 아직 없을 때만: 관리자가 계정 관리에서 서버관리자 아이디(llchtj0508)를 만들 수 있어요
   else { document.querySelectorAll('[data-rsub]').forEach(b => b.classList.toggle('on', b.dataset.rsub === 'rules')); $('v-rules').classList.remove('sub-admin'); }
   if (typeof homeSoon === 'function') homeSoon();
 }
@@ -141,12 +177,13 @@ function membersInit() {
   if (membersSub || !fbStore) return;
   membersSub = fbStore.collection('members').onSnapshot(qs => {
     const list = []; (qs.docs || []).forEach(d => list.push({ id: d.id, ...d.data() }));
-    const rk = r => r === 'admin' ? 0 : 1;
-    list.sort((a, b) => rk(a.role) - rk(b.role) || showId(a.id).localeCompare(showId(b.id)));
-    const me = String(fbUser.email).toLowerCase();
-    $('mlist').innerHTML = list.map(m => `<tr><td><span class="mav ${m.role === 'admin' ? 'adm' : 'gst'}">${esc(showId(m.id).slice(0, 1).toUpperCase())}</span><b>${esc(showId(m.id))}</b>${m.id === me ? ' <span class="msg">(나)</span>' : ''}</td>
-      <td><select data-mrole="${esc(m.id)}" ${m.id === me ? 'disabled' : ''}><option value="guest" ${m.role !== 'admin' ? 'selected' : ''}>게스트</option><option value="admin" ${m.role === 'admin' ? 'selected' : ''}>관리자</option></select></td>
-      <td>${m.id === me ? '' : `<button class="btn sm" data-mdel="${esc(m.id)}">빼기</button>`}</td></tr>`).join('') || '<tr><td colspan="3" class="msg">아직 아무도 없어요</td></tr>';
+    const sup = SUPER_ID + '@' + idDomain(), rk = m => m.id === sup ? 0 : m.role === 'admin' ? 1 : 2, me = fbMail;
+    list.sort((a, b) => rk(a) - rk(b) || showId(a.id).localeCompare(showId(b.id)));
+    const HOW = { naver: ['nv', '네이버로 로그인'], id: ['id', '아이디로 로그인'] };   // 계정 관리에는 어떻게 로그인했는지만 보여요 (사용자 요청 2026-11-30)
+    $('mlist').innerHTML = list.map(m => { const s0 = m.id === sup, h = HOW[m.how] || ['no', '아직 로그인 안 함'];
+      return `<tr><td><div class="mwho"><span class="mav ${s0 ? 'sup' : m.role === 'admin' ? 'adm' : 'gst'}">${esc(showId(m.id).slice(0, 1).toUpperCase())}</span><div class="mnm"><b>${esc(showId(m.id))}${m.id === me ? ' <span class="msg">(나)</span>' : ''}</b><span class="mhow ${h[0]}">${h[1]}</span></div></div></td>
+      <td>${s0 ? '<span class="msup">서버관리자</span>' : `<select data-mrole="${esc(m.id)}" aria-label="${esc(showId(m.id))} 등급"><option value="guest" ${m.role !== 'admin' ? 'selected' : ''}>게스트</option><option value="admin" ${m.role === 'admin' ? 'selected' : ''}>관리자</option></select>`}</td>
+      <td>${s0 || m.id === me ? '' : `<button class="btn sm" data-mdel="${esc(m.id)}">빼기</button>`}</td></tr>`; }).join('') || '<tr><td colspan="3" class="msg">아직 아무도 없어요</td></tr>';
   }, e => { $('mmsg').className = 'msg err'; $('mmsg').textContent = '계정 목록을 불러오지 못했어요: ' + fbErr(e); });
 }
 async function makeAccount(id, pw) {   // 지금 로그인은 그대로 두고, 따로 연 연결로 계정만 만들어요
@@ -171,7 +208,7 @@ function membersBind() {
     const btn = $('madd').querySelector('button[type=submit]'); btn.disabled = true; m.className = 'msg'; m.textContent = '만드는 중…';
     try {
       const how = await makeAccount(id, pw);
-      await fbStore.doc('members/' + idToEmail(id)).set({ role, name: id, addedBy: fbUser.email, addedAt: new Date().toISOString() });
+      await fbStore.doc('members/' + idToEmail(id)).set({ role, name: id, addedBy: fbMail, addedAt: new Date().toISOString() });
       m.className = 'msg ok'; m.textContent = `${id} (${ROLE_TXT[role]}) ${how === 'new' ? '계정을 만들었어요' : '계정을 다시 쓸 수 있게 했어요'}. 이 아이디와 비밀번호로 로그인하면 돼요.`;
       $('mid').value = ''; $('mpw').value = '';
     } catch (er) { m.className = 'msg err'; m.textContent = '만들지 못했어요: ' + fbErr(er); }

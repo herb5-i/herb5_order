@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>로그인 · 처음 비밀번호 설정 · 권한</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button,input{font-family:inherit}@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}.shake{animation:sh .35s}</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; padding: 24px 18px; font-family: 'Noto Sans KR', system-ui, sans-serif; color: #1f2620; background: #f4f5f3">
+<div style="max-width: 1060px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="align-self: flex-start; font-size: 12.5px; font-weight: 700; color: #fff; background: #b86b00; border-radius: 99px; padding: 3px 10px">미리보기 · 직접 로그인해 보세요</span>
+<h1 style="margin: 0; font-size: 22px; font-weight: 800">아이디 · 비밀번호 새로 정하기 + 볼 수 있는 탭</h1>
+</div>
+<div style="background: #fff; border: 1px solid #e5e8e3; border-radius: 16px; padding: 14px 18px; font-size: 14px; line-height: 1.85">
+<b style="color: #2f7d55">이렇게 바뀌어요</b><br>
+1. 아이디는 세 개: <b>서버관리자</b> llchtj0508 · <b>관리자</b> jjojojo@naver.com · <b>게스트</b> Guest — 처음 비밀번호는 모두 <b>0000</b><br>
+2. 로그인 칸 아래에 <b>[네이버로 로그인]</b> 버튼도 생겨요. 비밀번호 정하기 없이 바로 들어가요. <b>처음 들어오는 사람은 저절로 게스트</b>가 되고 계정 관리 목록에 올라와요. 관리자로 바꿔 줄 때만 관리자예요 (서버관리자는 사장님 한 분 고정).<br>
+3. 아이디로 들어올 때: 서버관리자 · 관리자가 <b>0000으로 처음 들어오면</b> 바로 <b>새 비밀번호 정하기</b> 화면이 나와요. 정해야 들어가져요.<br>
+4. 게스트는 0000 그대로 들어가요 (비밀번호 정하기 없음).<br>
+5. <b>규칙 관리 · 기록·통계 · 고객 관리</b>는 서버관리자 · 관리자만 보이고 고칠 수 있어요. 게스트 화면에선 탭이 사라져요.<br>
+<span style="font-size: 12.5px; color: #6b7480">왼쪽 칸에 아이디와 0000을 넣어 보세요. 오른쪽은 들어간 뒤 보이는 탭과 계정 관리 모습이에요.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; align-items: start">
+<!-- 로그인 카드 -->
+<div style="display: flex; justify-content: center; padding: 26px 12px; border-radius: 22px; background: linear-gradient(160deg,#f6f2e6 0%,#eef3e4 55%,#f7eadf 100%)">
+<div class="{{ shakeCls }}" style="width: 100%; max-width: 380px; background: #fffdf8; border-radius: 26px; box-shadow: 0 24px 50px -24px rgba(50,70,35,.4); overflow: hidden">
+<div style="padding: 22px 24px 16px; background: #eef4e6">
+<p style="margin: 0; font-size: 12.5px; font-weight: 700; color: #2f7d55">허브아이 업무 사이트</p>
+<p style="margin: 4px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -.6px">{{ heroT }}</p>
+</div>
+<div style="padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{ vLogin }}" hint-placeholder-val="{{ true }}">
+<input value="{{ id }}" onInput="{{ setId }}" placeholder="아이디" aria-label="아이디" autocapitalize="none" style="{{ inp }}">
+<input type="password" value="{{ pw }}" onInput="{{ setPw }}" placeholder="비밀번호" aria-label="비밀번호" style="{{ inp }}">
+<button type="button" onClick="{{ login }}" style="{{ btn }}">로그인</button>
+<div style="display: flex; align-items: center; gap: 10px; color: #9aa196; font-size: 12.5px"><i style="flex: 1; height: 1px; background: #e5e8e3"></i>또는<i style="flex: 1; height: 1px; background: #e5e8e3"></i></div>
+<button type="button" onClick="{{ naver }}" style="{{ nbtn }}"><b style="font: 900 17px/1 Arial, sans-serif">N</b><span>네이버로 로그인</span></button>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<button type="button" onClick="{{ fillS }}" style="{{ chip }}">서버관리자 넣기</button><button type="button" onClick="{{ fillA }}" style="{{ chip }}">관리자 넣기</button><button type="button" onClick="{{ fillG }}" style="{{ chip }}">게스트 넣기</button>
+</div>
+</sc-if>
+<sc-if value="{{ vSet }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4d574b"><b style="color: #1f2620">{{ who }}</b>님, 처음 들어왔어요.<br>앞으로 쓸 <b>새 비밀번호</b>를 정해 주세요.</p>
+<input type="password" value="{{ n1 }}" onInput="{{ setN1 }}" placeholder="새 비밀번호 (4자 이상)" aria-label="새 비밀번호" style="{{ inp }}">
+<input type="password" value="{{ n2 }}" onInput="{{ setN2 }}" placeholder="한 번 더" aria-label="새 비밀번호 한 번 더" style="{{ inp }}">
+<button type="button" onClick="{{ savePw }}" style="{{ btn }}">비밀번호 정하고 들어가기</button>
+<button type="button" onClick="{{ back }}" style="{{ ghost }}">다른 아이디로 로그인</button>
+</sc-if>
+<sc-if value="{{ vNav }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #e5e8e3; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #fff">
+<div style="display: flex; align-items: center; gap: 8px"><b style="width: 26px; height: 26px; border-radius: 7px; background: #03c75a; color: #fff; display: grid; place-items: center; font: 900 15px/1 Arial, sans-serif">N</b><b style="font-size: 15px">네이버 로그인 (네이버 창 · 예시)</b></div>
+<p style="margin: 0; font-size: 13px; color: #6b7480; line-height: 1.6">진짜 사이트에선 네이버 창이 떠요. 우리 사이트는 네이버 비밀번호를 볼 수 없어요. 아래에서 들어올 네이버 계정을 골라 보세요.</p>
+<button type="button" onClick="{{ navA }}" style="{{ ghost }}">jjojojo@naver.com (계정 목록에 있음)</button>
+<button type="button" onClick="{{ navX }}" style="{{ ghost }}">newbie@naver.com (처음 들어오는 사람)</button>
+<button type="button" onClick="{{ back }}" style="{{ ghost }}">취소</button>
+</div>
+</sc-if>
+<sc-if value="{{ vIn }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0">
+<span style="{{ badge }}">{{ roleT }}</span>
+<b style="font-size: 18px">{{ roleT }}로 들어가요</b>
+<span style="font-size: 13px; color: #6b7480">{{ idShow }}{{ viaT }}</span>
+<button type="button" onClick="{{ back }}" style="{{ ghost }}">로그아웃 (처음부터 다시)</button>
+</div>
+</sc-if>
+<p style="{{ msgS }}">{{ msg }}</p>
+</div>
+</div>
+</div>
+<!-- 오른쪽: 탭 + 계정 관리 -->
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="background: #fff; border: 1px solid #e5e8e3; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><b style="font-size: 15px">들어가면 보이는 탭</b><span style="flex: 1"></span>
+<sc-for list="{{ segs }}" as="g" hint-placeholder-count="4"><button type="button" onClick="{{ g.go }}" style="{{ g.st }}">{{ g.l }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="9"><span style="{{ t.st }}">{{ t.l }}</span></sc-for>
+</div>
+<small style="font-size: 12.5px; color: #6b7480">{{ tabNote }}</small>
+</div>
+<div style="background: #fff; border: 1px solid #e5e8e3; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-size: 15px">규칙 관리 › 계정 관리 <span style="font-size: 12.5px; font-weight: 500; color: #6b7480">(서버관리자만)</span></b>
+<sc-for list="{{ mem }}" as="m" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #eef0ec">
+<span style="{{ m.av }}">{{ m.a }}</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; overflow-wrap: anywhere">{{ m.id }}</b><span style="{{ m.hs }}">{{ m.how }}</span></div>
+<sc-if value="{{ m.fix }}" hint-placeholder-val="{{ false }}"><span style="{{ m.rs }}">{{ m.r }}</span></sc-if>
+<sc-if value="{{ m.can }}" hint-placeholder-val="{{ true }}"><select onChange="{{ m.set }}" value="{{ m.rv }}" aria-label="등급" style="{{ m.sel }}"><option value="a">관리자</option><option value="g">게스트</option></select></sc-if>
+</div>
+</sc-for>
+<small style="font-size: 12.5px; color: #6b7480; line-height: 1.6">처음 들어온 사람은 저절로 <b>게스트</b>로 목록에 올라와요. 이름 아래에는 <b>어떻게 로그인했는지</b>만 보여요 (네이버 · 아이디 · 아직 안 들어옴). 등급을 <b>게스트</b>로 바꾸면 그 사람 화면에서 고객 관리 · 기록·통계 · 시장 · 규칙 관리가 바로 사라져요. 위 '들어가면 보이는 탭'에서 그 사람을 눌러 확인해 보세요.</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { view: 'login', id: '', pw: '', n1: '', n2: '', msg: '', err: false, role: '', shake: 0, set: { s: false, a: false }, tabsFor: 'llchtj0508', roles: { llchtj0508: 's', 'jjojojo@naver.com': 'a', 'staff01@naver.com': 'a', guest: 'g' }, how: { 'staff01@naver.com': 'n', guest: 'i' }, via: '' }; }
+  renderVals() {
+    const s = this.state;
+    const ACC = {}; Object.keys(s.roles).forEach(k => ACC[k] = { r: s.roles[k] });
+    const RC = { s: '#7a4fc2', a: '#2f7d55', g: '#b86b00' }, RN = { s: '서버관리자', a: '관리자', g: '게스트' };
+    const inp = 'height: 48px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #e1e4dd; background: #fff; padding: 0 14px; font-size: 16px; color: #1f2620; outline: none; width: 100%';
+    const btn = 'height: 50px; border: 0; border-radius: 14px; background: #2f7d55; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer';
+    const ghost = 'height: 42px; border: 1px solid #e1e4dd; border-radius: 12px; background: #fff; color: #4d574b; font-size: 14px; font-weight: 700; cursor: pointer';
+    const chip = 'min-height: 32px; padding: 0 10px; border-radius: 99px; border: 1px dashed #c8cdc4; background: #fff; color: #6b7480; font-size: 12.5px; cursor: pointer; white-space: nowrap';
+    const seg = on => `min-height: 34px; padding: 0 12px; border-radius: 10px; border: 1.5px solid ${on ? '#2f7d55' : '#e1e4dd'}; background: ${on ? '#e8f1e1' : '#fff'}; color: ${on ? '#2f7d55' : '#1f2620'}; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap`;
+    const say = (msg, err) => this.setState({ msg, err, shake: err ? s.shake + 1 : s.shake });
+    const login = () => { const id = s.id.trim().toLowerCase(), a = ACC[id];
+      if (!id || !s.pw) return say('아이디와 비밀번호를 넣어 주세요', true);
+      if (!a) return say('아이디 또는 비밀번호가 맞지 않아요', true);
+      const first = a.r !== 'g' && !s.set[a.r];
+      if (s.pw !== (first || a.r === 'g' ? '0000' : s.set[a.r])) return say('아이디 또는 비밀번호가 맞지 않아요', true);
+      if (first) return this.setState({ view: 'set', role: a.r, msg: '', err: false, n1: '', n2: '' });
+      this.setState({ view: 'in', role: a.r, tabsFor: id, how: Object.assign({}, s.how, { [id]: 'i' }), msg: '', err: false, via: '' }); };
+    const savePw = () => { if (s.n1.length < 4) return say('새 비밀번호는 4자 이상으로 해 주세요', true); if (s.n1 === '0000') return say('0000은 쓸 수 없어요. 다른 비밀번호로 해 주세요', true); if (s.n1 !== s.n2) return say('두 칸의 비밀번호가 달라요', true);
+      const id0 = s.id.trim().toLowerCase(); this.setState({ view: 'in', set: Object.assign({}, s.set, { [s.role]: s.n1 }), tabsFor: id0, how: Object.assign({}, s.how, { [id0]: 'i' }), msg: '새 비밀번호로 바꿨어요. 다음부터는 새 비밀번호로 들어와요', err: false }); };
+    const ALL = ['홈', '정리', '집계 보기', '재고 관리', '이슈 관리', '고객 관리', '기록·통계', '시장', '규칙 관리'], ADM = ['고객 관리', '기록·통계', '시장', '규칙 관리'];
+    const curR = s.roles[s.tabsFor] || 'g';
+    const tabs = ALL.map(l => { const hide = curR === 'g' && ADM.includes(l); return { l: hide ? l + ' ✕' : l, st: `font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 99px; ${hide ? 'color: #b0b6ad; background: #f4f5f3; text-decoration: line-through' : ADM.includes(l) ? 'color: #2f7d55; background: #e8f1e1' : 'color: #1f2620; background: #f1f3ef'}` }; });
+    const HOW = { n: '네이버로 로그인', i: '아이디로 로그인' }, HC = { n: '#03a04a', i: '#2f6fd0' };
+    const segs = Object.keys(s.roles).map(k => ({ l: k.replace('@naver.com', '') + ' · ' + RN[s.roles[k]], go: () => this.setState({ tabsFor: k }), st: seg(s.tabsFor === k) }));
+    const mem = Object.keys(s.roles).map(id => { const r = s.roles[id], h = s.how[id]; return { id, a: id[0].toUpperCase(), r: RN[r], rv: r, fix: r === 's', can: r !== 's',
+      how: h ? HOW[h] : '아직 로그인 안 함', hs: `align-self: flex-start; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 1px 8px; color: ${h ? HC[h] : '#8a9187'}; background: ${h ? (h === 'n' ? '#e6f7ec' : '#e8f0fb') : '#f1f3ef'}`,
+      set: e => this.setState({ roles: Object.assign({}, s.roles, { [id]: e.target.value }), tabsFor: id }),
+      sel: `height: 34px; border-radius: 10px; border: 1.5px solid ${RC[r]}; color: ${RC[r]}; background: #fff; font-weight: 800; font-size: 13px; padding: 0 8px`,
+      av: `width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: ${RC[r]}; flex: none`, rs: `font-size: 12.5px; font-weight: 800; color: ${RC[r]}; border: 1.5px solid ${RC[r]}; border-radius: 99px; padding: 2px 10px; white-space: nowrap` }; });
+    const nbtn = 'height: 50px; border: 0; border-radius: 14px; background: #03c75a; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px';
+    return { inp, btn, ghost, chip, nbtn, vNav: s.view === 'nav', viaT: s.via ? ' · 네이버로 들어옴' : '',
+      naver: () => this.setState({ view: 'nav', msg: '', err: false }),
+      navA: () => this.setState({ view: 'in', role: s.roles['jjojojo@naver.com'], tabsFor: 'jjojojo@naver.com', how: Object.assign({}, s.how, { 'jjojojo@naver.com': 'n' }), id: 'jjojojo@naver.com', via: 'n', msg: '네이버 계정으로 들어왔어요 (비밀번호 정하기 없음)', err: false }),
+      navX: () => { const nid = 'newbie@naver.com', r = s.roles[nid] || 'g'; this.setState({ view: 'in', role: r, roles: Object.assign({}, s.roles, { [nid]: r }), how: Object.assign({}, s.how, { [nid]: 'n' }), tabsFor: nid, id: nid, via: 'n', msg: s.roles[nid] ? '' : '처음 들어온 계정이라 저절로 게스트가 됐어요', err: false }); }, id: s.id, pw: s.pw, n1: s.n1, n2: s.n2, msg: s.msg,
+      msgS: `margin: 0; min-height: 20px; font-size: 13.5px; font-weight: 600; color: ${s.err ? '#d2453a' : '#2f7d55'}`, shakeCls: s.shake % 2 ? 'shake' : '',
+      vLogin: s.view === 'login', vSet: s.view === 'set', vIn: s.view === 'in', heroT: s.view === 'set' ? '새 비밀번호 정하기' : '로그인',
+      who: RN[s.role] || '', roleT: RN[s.role] || '', idShow: s.id.trim(), badge: `font-size: 13px; font-weight: 800; color: #fff; background: ${RC[s.role] || '#2f7d55'}; border-radius: 99px; padding: 4px 12px`,
+      setId: e => this.setState({ id: e.target.value }), setPw: e => this.setState({ pw: e.target.value }), setN1: e => this.setState({ n1: e.target.value }), setN2: e => this.setState({ n2: e.target.value }),
+      login, savePw, back: () => this.setState({ view: 'login', pw: '', msg: '', err: false }),
+      fillS: () => this.setState({ id: 'llchtj0508', pw: s.set.s ? '' : '0000' }), fillA: () => this.setState({ id: 'jjojojo@naver.com', pw: s.set.a ? '' : '0000' }), fillG: () => this.setState({ id: 'Guest', pw: '0000' }),
+      segs, tabs, tabNote: curR === 'g' ? '게스트는 고객 관리 · 기록·통계 · 시장 · 규칙 관리가 안 보여요 (시장은 지금도 게스트에게 안 보여요)' : '초록 탭 = 서버관리자 · 관리자만 보는 탭', mem };
+  }
+}
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@
 // Cloudflare 설정 (대시보드 → 이 Worker → Settings)
 //   Variables:  CAFE24_MALL_ID, CAFE24_CLIENT_ID, REDIRECT_URI, FIREBASE_PROJECT, ALLOWED_ORIGIN
 //   Secret:     CAFE24_CLIENT_SECRET, DATA_GO_KR_KEY (공공데이터포털 인증키 · 경매 가격)
+//               NAVER_LOGIN_ID, NAVER_LOGIN_SECRET (네이버 개발자센터 '네이버 로그인' 앱), FIREBASE_SA (Firebase 서비스 계정 키 JSON 통째로 · 네이버 로그인 출입증 만들기)
 //   KV binding: TOKENS
 //   Cron:       0 18 * * *   (매일 새벽 3시(한국)에 토큰을 미리 갱신해서 2주 만료를 막고, 보낼 날이 된 날짜 지정 주문의 배송보류를 풀어요)
 
@@ -21,6 +22,8 @@ export default {
       if (req.method === 'GET' && url.pathname.startsWith('/auc/')) {   // 경매 가격(공공데이터): 로그인한 사람, 또는 개선 메모 읽기 키가 맞을 때(Claude가 확인용으로) — 읽기만 해요
         const k = url.searchParams.get('k'), fk = k ? await env.TOKENS.get('fbkey') : null; if (!(k && fk && k === fk)) await checkUser(req, env);
         return json(await aucRoute(env, url), cors); }
+      if (req.method === 'GET' && url.pathname === '/naver/start') return naverStart(env, url);   // 네이버로 로그인: 네이버 창으로 보내요
+      if (req.method === 'GET' && url.pathname === '/naver/cb') return naverCb(env, url);         // 네이버에서 돌아오면 Firebase 출입증을 만들어 사이트로 돌려보내요
       const who = await checkUser(req, env);                       // 로그인한 사람인지 확인
       if (url.pathname === '/status') return json(await status(env, who), cors);
       if (url.pathname === '/auth-url') { needAdmin(who); return json({ url: authUrl(env, url.searchParams.get('state') || '') }, cors); }
@@ -84,11 +87,54 @@ const fail = (status, code, message) => { const e = new Error(message); e.status
 async function checkUser(req, env) {
   const m = (req.headers.get('Authorization') || '').match(/^Bearer\s+(.+)$/); if (!m) throw fail(401, 'login', '사이트에 로그인해 주세요');
   const tok = m[1], p64 = (tok.split('.')[1] || '').replace(/-/g, '+').replace(/_/g, '/'), payload = JSON.parse(decodeURIComponent(escape(atob(p64 + '='.repeat((4 - p64.length % 4) % 4)))));
-  const email = String(payload.email || '').toLowerCase(); if (!email) throw fail(401, 'login', '로그인 정보를 확인할 수 없어요');
+  const nv = payload.firebase && payload.firebase.sign_in_provider === 'custom' && /^naver:/.test(String(payload.user_id || payload.sub || ''));   // 네이버로 들어온 사람은 nmail(네이버 메일)로 알아봐요
+  const email = String((nv ? payload.nmail : payload.email) || '').toLowerCase(); if (!email) throw fail(401, 'login', '로그인 정보를 확인할 수 없어요');
   const r = await fetch(`https://firestore.googleapis.com/v1/projects/${env.FIREBASE_PROJECT}/databases/(default)/documents/members/${encodeURIComponent(email)}`, { headers: { Authorization: 'Bearer ' + tok } });
   if (!r.ok) throw fail(403, 'member', '이 계정은 사용할 수 없어요');
   const doc = await r.json(), role = doc.fields && doc.fields.role && doc.fields.role.stringValue;
-  return { email, role: role === 'admin' ? 'admin' : 'guest' };
+  return { email, role: role === 'admin' || role === 'super' ? 'admin' : 'guest' };   // 서버관리자 · 관리자 = 관리자 권한
+}
+
+// ---------- 네이버로 로그인 (네이버 → 이 서버 → Firebase 출입증(custom token) → 사이트) ----------
+// 네이버 비밀번호는 우리가 못 봐요. 네이버가 알려 준 '이메일'로 누구인지 알아보고, 계정 목록(members)에 그 이메일로 올라가요.
+const NV_SITE = 'https://herb5-i.github.io/';
+const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64uStr = t => b64u(new TextEncoder().encode(t));
+const unb64u = t => { t = t.replace(/-/g, '+').replace(/_/g, '/'); return atob(t + '='.repeat((4 - t.length % 4) % 4)); };
+async function nvHmac(env, data) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode('nvstate:' + env.NAVER_LOGIN_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); return b64u(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(data))); }
+const nvRet = r => { r = String(r || ''); return r.startsWith(NV_SITE) ? r.split('#')[0] : NV_SITE + 'herb5_order/shop/'; };
+const nvBack = (ret, key, val) => new Response(null, { status: 302, headers: { Location: nvRet(ret) + '#' + key + '=' + encodeURIComponent(val), 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+async function naverStart(env, url) {
+  const ret = nvRet(url.searchParams.get('ret'));
+  if (!env.NAVER_LOGIN_ID || !env.NAVER_LOGIN_SECRET) return nvBack(ret, 'h5ne', 'Cloudflare에 NAVER_LOGIN_ID · NAVER_LOGIN_SECRET이 아직 없어요');
+  if (!env.FIREBASE_SA) return nvBack(ret, 'h5ne', 'Cloudflare에 FIREBASE_SA(Firebase 서비스 계정 키)가 아직 없어요');
+  const body = b64uStr(JSON.stringify({ r: ret, t: Date.now(), n: crypto.randomUUID() })), state = body + '.' + await nvHmac(env, body);
+  const u = new URL('https://nid.naver.com/oauth2.0/authorize');
+  u.searchParams.set('response_type', 'code'); u.searchParams.set('client_id', env.NAVER_LOGIN_ID); u.searchParams.set('redirect_uri', url.origin + '/naver/cb'); u.searchParams.set('state', state);
+  return new Response(null, { status: 302, headers: { Location: u.toString(), 'Cache-Control': 'no-store' } });
+}
+async function naverCb(env, url) {
+  const state = url.searchParams.get('state') || '', [body, sig] = state.split('.'); let st = null;
+  try { if (body && sig && sig === await nvHmac(env, body)) st = JSON.parse(unb64u(body)); } catch (e) {}
+  if (!st || Date.now() - st.t > 10 * 60e3) return nvBack('', 'h5ne', '로그인 시간이 지났어요. 다시 눌러 주세요');
+  if (url.searchParams.get('error')) return nvBack(st.r, 'h5ne', '네이버 로그인을 취소했어요');
+  try {
+    const tq = new URLSearchParams({ grant_type: 'authorization_code', client_id: env.NAVER_LOGIN_ID, client_secret: env.NAVER_LOGIN_SECRET, code: url.searchParams.get('code') || '', state });
+    const tr = await fetch('https://nid.naver.com/oauth2.0/token?' + tq.toString()), tj = await tr.json().catch(() => ({}));
+    if (!tj.access_token) return nvBack(st.r, 'h5ne', '네이버 확인에 실패했어요 (' + (tj.error_description || tj.error || tr.status) + ')');
+    const mr = await fetch('https://openapi.naver.com/v1/nid/me', { headers: { Authorization: 'Bearer ' + tj.access_token } }), mj = await mr.json().catch(() => ({})), me = mj.response || {};
+    if (!me.id) return nvBack(st.r, 'h5ne', '네이버 계정 정보를 받지 못했어요');
+    const mail = String(me.email || '').toLowerCase().trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return nvBack(st.r, 'h5ne', '네이버 이메일 제공에 동의해야 들어올 수 있어요. 다시 눌러 [이메일 주소]에 동의해 주세요');
+    return nvBack(st.r, 'h5nt', await fbCustomToken(env, 'naver:' + me.id, { nmail: mail }));
+  } catch (e) { return nvBack(st.r, 'h5ne', '네이버 로그인 중 오류: ' + (e.message || e)); }
+}
+async function fbCustomToken(env, uid, claims) {   // Firebase 출입증 (서비스 계정 키로 서명, 1시간짜리 — 사이트가 바로 로그인에 써요)
+  let sa; try { sa = JSON.parse(env.FIREBASE_SA); } catch (e) { throw new Error('FIREBASE_SA 값이 JSON이 아니에요. 내려받은 파일 내용을 통째로 넣어 주세요'); }
+  const pem = String(sa.private_key || '').replace(/-----[^-]+-----/g, '').replace(/\s+/g, ''), der = Uint8Array.from(atob(pem), c => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']), now = Math.floor(Date.now() / 1000);
+  const head = b64uStr(JSON.stringify({ alg: 'RS256', typ: 'JWT' })), pay = b64uStr(JSON.stringify({ iss: sa.client_email, sub: sa.client_email, aud: 'https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit', iat: now, exp: now + 3600, uid, claims }));
+  return head + '.' + pay + '.' + b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(head + '.' + pay)));
 }
 const needAdmin = who => { if (who.role !== 'admin') throw fail(403, 'admin', '관리자만 할 수 있어요'); };
 

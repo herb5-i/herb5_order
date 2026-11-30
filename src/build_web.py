@@ -46,8 +46,8 @@ rep('<div class="wrap">', f'''<div class="authwrap" id="authwrap" hidden>
 <div class="wrap">''')
 # 사용자 관리 (관리자)
 rep('''    <div class="card rbak" data-sub="set">''', '''    <div class="card fbonly adminpane" style="display:block" id="memcard" data-sub="admin">
-      <div class="hh"><h2>계정 관리</h2><span class="msg">관리자만 보여요</span></div>
-      <p class="help">여기서 만든 <b>아이디 · 비밀번호</b>로 로그인하면 관리자인지 게스트인지 저절로 알아봐요. <b>관리자</b>는 모든 화면과 규칙 바꾸기·기록 지우기·계정 관리까지, <b>게스트</b>는 정리하기·집계 보기·재고 관리만 쓰고 <b>기록·통계는 잠겨</b> 있어요.</p>
+      <div class="hh"><h2>계정 관리</h2><span class="msg">서버관리자만 보여요</span></div>
+      <p class="help"><b>서버관리자</b>(llchtj0508)와 <b>관리자</b>는 모든 화면을 보고, <b>게스트</b>는 고객 관리 · 기록·통계 · 시장 · 규칙 관리가 안 보여요. <b>네이버로 처음 들어온 사람은 저절로 게스트</b>로 여기에 올라와요 — 관리자로 바꿔 주면 바로 관리자예요. 아이디 계정은 아래에서 만들어요 (서버관리자 · 관리자는 비밀번호 0000으로 처음 들어오면 새 비밀번호를 정해요).</p>
       <table class="mtbl"><tbody id="mlist"><tr><td class="msg">불러오는 중…</td></tr></tbody></table>
       <form class="madd" id="madd" autocomplete="off">
         <input type="text" id="mid" placeholder="새 아이디 (영문·숫자)" autocapitalize="none" spellcheck="false" required>
@@ -55,7 +55,7 @@ rep('''    <div class="card rbak" data-sub="set">''', '''    <div class="card fb
         <select id="mrole"><option value="guest">게스트</option><option value="admin">관리자</option></select>
         <button class="btn pri" type="submit">계정 만들기</button>
       </form>
-      <p class="cardnote">빼기를 누르면 그 아이디로는 더 못 들어와요. 비밀번호를 바꾸려면 새 아이디를 만들고 예전 아이디를 빼 주세요.</p>
+      <p class="cardnote">빼기를 누르면 그 아이디로는 더 못 들어와요 (네이버 계정은 다시 들어오면 게스트로 다시 올라와요 — 막으려면 네이버 개발자센터 테스트 ID에서도 빼 주세요).</p>
       <p class="msg" id="mmsg"></p>
       <div class="appicon" id="appicon">
         <div class="ai-h"><b>앱 아이콘</b><span class="msg">휴대폰 · PC에 설치하는 앱의 아이콘이에요. 고르면 모든 기기에 같이 적용돼요</span></div>
@@ -103,7 +103,7 @@ rep("    renderRules(); srcLabel('공유 저장소에 연결되지 않아 이 �
 rep("  setSync(true);\n  histInit(db);", "  setSync(true);\n  histInit(db);\n  webWeatherAuto();\n  setTimeout(() => migCheck(false), 3000);\n  $('hmig').onclick = () => migCheck(true);")
 rep("b.title = on ? '규칙 · 날씨 · 기록이 휴대폰과 컴퓨터에서 바로 같이 보여요' : '이 파일은 이 기기의 브라우저에만 저장돼요. 실시간으로 같이 쓰려면 온라인 사이트를 쓰세요.';",
     "b.title = on ? '규칙 · 날씨 · 기록이 로그인한 휴대폰과 컴퓨터에서 바로 같이 보여요' : 'Firebase에 연결되지 않아 이 기기의 브라우저에만 저장돼요.';")
-rep("@media(prefers-reduced-motion:reduce)", open('web_fb.css', encoding='utf8').read() + "\n#v-rules[data-cur=\"admin\"] [data-sub]:not([data-sub=\"admin\"]),#v-rules[data-cur=\"admin\"] .savebar,#v-rules:not([data-cur=\"admin\"]) .adminpane{display:none!important}\nbody:not(.is-admin) [data-subgo=\"admin\"]{display:none!important}\nbody.fbmode .nofb{display:none}\n.rtabs button{padding:7px 16px;font-size:14px}\n.framebanner{background:#fff6e6;border:1px solid #f0d9b0;color:#7a4a00;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13px}\n@media(prefers-reduced-motion:reduce)")
+rep("@media(prefers-reduced-motion:reduce)", open('web_fb.css', encoding='utf8').read() + "\n#v-rules[data-cur=\"admin\"] [data-sub]:not([data-sub=\"admin\"]),#v-rules[data-cur=\"admin\"] .savebar,#v-rules:not([data-cur=\"admin\"]) .adminpane{display:none!important}\nbody:not(.is-super) [data-subgo=\"admin\"]{display:none!important}\nbody.fbmode .nofb{display:none}\n.rtabs button{padding:7px 16px;font-size:14px}\n.framebanner{background:#fff6e6;border:1px solid #f0d9b0;color:#7a4a00;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13px}\n@media(prefers-reduced-motion:reduce)")
 out = sys.argv[1] if len(sys.argv) > 1 else 'site_fb'
 os.makedirs(out, exist_ok=True)
 shutil.copy('splash/icon-180.png', os.path.join(out, 'apple-touch-icon.png'))

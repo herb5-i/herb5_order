@@ -5,27 +5,51 @@ service cloud.firestore {
     // 아이디 · 비밀번호로 로그인한 계정 중 members 목록에 있는 계정만 써요.
     // 아이디 계정은 '아이디@<프로젝트>.firebaseapp.com' 이메일이라 인증 메일 없이도 돼요.
     function anyUser() { return request.auth != null; }
-    function hasEmail() {
+    // 네이버로 로그인한 사람: 중계 서버가 만든 출입증(custom token, uid = 'naver:…')의 nmail(네이버 메일)로 알아봐요
+    function isNaver() {
       return anyUser()
+        && request.auth.token.firebase.sign_in_provider == 'custom'
+        && request.auth.uid.matches('^naver:.+$')
+        && ('nmail' in request.auth.token)
+        && request.auth.token.nmail is string;
+    }
+    function hasEmail() {
+      return isNaver() || (anyUser()
         && ('email' in request.auth.token)
         && request.auth.token.email is string
         && (request.auth.token.email_verified == true
-            || request.auth.token.email.lower().matches('^[a-z0-9._-]+@[a-z0-9-]+[.]firebaseapp[.]com$'));
+            || request.auth.token.email.lower().matches('^[a-z0-9._-]+@[a-z0-9-]+[.]firebaseapp[.]com$')));
     }
-    function me() { return request.auth.token.email.lower(); }
+    function me() { return isNaver() ? request.auth.token.nmail.lower() : request.auth.token.email.lower(); }
+    // 서버관리자는 한 명으로 고정 (llchtj0508)
+    function superId() { return 'llchtj0508@herb5-order.firebaseapp.com'; }
+    function superDoc() { return /databases/$(database)/documents/members/$(superId()); }
     function memberDoc() { return /databases/$(database)/documents/members/$(me()); }
     function isMember() { return hasEmail() && exists(memberDoc()); }
-    function isAdmin() { return isMember() && get(memberDoc()).data.role == 'admin'; }
+    function isSuper() { return isMember() && me() == superId(); }
+    function isAdmin() { return isMember() && (isSuper() || get(memberDoc()).data.role == 'admin'); }
+    // 계정 관리: 서버관리자만 (서버관리자 아이디가 아직 없을 때만 관리자가 만들 수 있어요)
+    function canManage() { return isSuper() || (isAdmin() && !exists(superDoc())); }
     function canUse() { return isMember(); }
     function isDateId(id) { return id.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
 
-    // 계정 목록 (관리자 / 게스트)
+    // 계정 목록 (서버관리자 / 관리자 / 게스트)
     match /members/{email} {
       allow read: if hasEmail() && (email == me() || isAdmin());
-      allow create, update: if isAdmin()
-        && email == email.lower()
-        && request.resource.data.role in ['admin', 'guest', 'staff'];
-      allow delete: if isAdmin() && email != me();
+      allow create: if (canManage()
+          && email == email.lower()
+          && request.resource.data.role in ['admin', 'guest', 'staff'])
+        // 네이버로 처음 들어온 사람은 자기 자신을 게스트로만 올릴 수 있어요
+        || (isNaver() && email == me()
+          && request.resource.data.role == 'guest'
+          && request.resource.data.keys().hasOnly(['role', 'name', 'how', 'addedBy', 'addedAt', 'lastAt']));
+      allow update: if (canManage()
+          && email == email.lower()
+          && request.resource.data.role in ['admin', 'guest', 'staff'])
+        // 자기 계정은 '어떻게 로그인했는지 · 마지막 로그인'만 바꿀 수 있어요
+        || (hasEmail() && email == me()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['how', 'lastAt']));
+      allow delete: if canManage() && email != me() && email != superId();
     }
 
     // 규칙: 게스트도 읽고 저장할 수 있어요 (지우기는 관리자만). 엉뚱한 내용은 막아요.

@@ -1806,7 +1806,7 @@ html.dark .lay-pl{background:rgba(255,255,255,.04);border-color:rgba(255,255,255
 .lay-r.off .lay-n{color:var(--mute);text-decoration:line-through}.lay-r .ibtn:disabled{opacity:.3}.lay-r .ibtn.on{color:var(--acc)}
 .appicon{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.ai-h{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.ai-h b{font-size:15px}
 .ai-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:460px}.ai-o{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
-.ai-o img{width:72px;height:72px;border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.12)}.ai-o.on{border-color:var(--acc);background:var(--acc2);font-weight:700}
+.ai-o img{width:72px;height:auto;max-width:100%;aspect-ratio:1;border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.12)}.ai-o.on{border-color:var(--acc);background:var(--acc2);font-weight:700}
 .dsdr{width:min(520px,94vw)}.dsdr .sd-b{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
 .ds-f{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}.ds-f .msg{flex:1;min-width:150px}
 .ds-help{margin:0;font-size:12.5px;color:var(--mute);line-height:1.6}.ds-msg{margin:0;font-size:13px;font-weight:700;color:var(--acc);background:var(--acc2,#eef6f1);border-radius:10px;padding:8px 11px;line-height:1.5}
@@ -2729,6 +2729,7 @@ body.is-guest .tab[data-t=crm]{display:none!important}
 .navs .tab[data-t=market]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20h18'/%3E%3Cpath d='M4 16l5-6 4 3 7-8'/%3E%3Cpath d='M15 5h5v5'/%3E%3C/svg%3E")}
 header.top .tabs .tab[data-t=market]::before{color:#c4893b}
 body.is-guest .tab[data-t=market],body.is-guest #v-market{display:none!important}
+body.is-guest .tab[data-t=hist],body.is-guest #v-hist,body.is-guest .tab[data-t=rules],body.is-guest #v-rules,body.is-guest #v-crm{display:none!important}   /* 게스트: 고객 관리 · 기록·통계 · 시장 · 규칙 관리 안 보여요 (사용자 요청 2026-11-30) */
 .crm-sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px!important}.crm-sync .sp{flex:1}
 .crm-empty{text-align:center;color:var(--mute);padding:40px 20px!important}
 .crm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -3851,7 +3852,9 @@ function homeHead() {
 }
 setInterval(homeHead, 5000);
 document.body.classList.add('is-home'); homeHead();
+const H5_GUEST_OFF = ['crm', 'hist', 'market', 'rules'];   // 게스트는 못 여는 탭 → 홈으로
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  if (document.body.classList.contains('is-guest') && H5_GUEST_OFF.includes(b.dataset.t)) { const h = document.querySelector('.tab[data-t=home]'); if (h && h !== b) h.click(); return; }
   if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[b.dataset.t] || '';
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
   document.body.classList.toggle('is-home', b.dataset.t === 'home');
@@ -5128,7 +5131,7 @@ instShow();
 let h5fSel = 0, h5fHits = [];
 function h5fTab(t) { const b = document.querySelector('.tab[data-t="' + t + '"]'); return b ? String(b.getAttribute('aria-label') || b.title || b.textContent || t).replace(/\s+/g, ' ').trim() : t; }
 function h5fIdx() {
-  const out = [], seen = new Set(), boxes = new Set(), add = (t, path, to, ic) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 44 || seen.has(path)) return;
+  const out = [], seen = new Set(), boxes = new Set(), add = (t, path, to, ic) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 44 || seen.has(path)) return; if (document.body.classList.contains('is-guest') && H5_GUEST_OFF.includes(to.t)) return;   /* 게스트는 못 여는 탭은 찾기에도 안 나와요 */
     if (to.el) { const bx = to.el.closest('.card,details,.upcard') || to.el; if (boxes.has(bx) && to.el.tagName !== 'SUMMARY' && !to.el.closest('summary')) return; boxes.add(bx); } seen.add(path); out.push({ t, path, to, ic }); };
   try { Object.entries(LAY).forEach(([t, L]) => { const sec = $(L.sec), tn = h5fTab(t); if (!sec) return; L.items.forEach(([k, n, sel]) => { const el = sec.querySelector(sel.split(',')[0]); if (!el || el.closest('.lay-off')) return; const sb = el.closest('[data-sub]'); add(n.replace(/\s*\(.*\)$/, ''), tn + ' › ' + n.replace(/\s*\(.*\)$/, ''), { t, sub: sb ? sb.dataset.sub : '', el }, '📍'); }); }); } catch (e) {}
   [...new Set([...document.querySelectorAll('.tab[data-t]')].map(b => b.dataset.t))].forEach(t => { const sec = $('v-' + t); if (!sec || t === 'home') return; const tn = h5fTab(t); if (document.querySelector('.tab[data-t="' + t + '"]').closest('.hidden,.lay-off')) return;

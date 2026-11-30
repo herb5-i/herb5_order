@@ -103,3 +103,17 @@ body.is-guest .g-hist{filter:saturate(.55)}
 html.dark .ah-k{background:rgba(0,0,0,.25)}
 .authhero .mark{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;object-fit:contain!important;width:84px!important;height:84px!important;overflow:visible}
 .authfoot{display:none}
+/* 네이버로 로그인 · 처음 비밀번호 정하기 · 계정 관리 (서버관리자) */
+.aor::before,.aor::after{display:none!important}
+.aor{display:flex;align-items:center;gap:10px;margin:2px 0 -2px;color:var(--mute);font-size:12.5px}.aor .aorl{flex:1;height:1px;background:var(--line)}
+.abtn.anv{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:0;background:#03c75a;box-shadow:0 14px 24px -14px rgba(3,140,60,.8)}.abtn.anv b{font:900 18px/1 Arial,sans-serif}
+.abtn.anv.busy b{opacity:0}
+#sp_form h2{margin:0 0 2px!important}#sp_form .btn{min-height:44px}
+.mwho{display:flex;align-items:center;gap:0;min-width:0}.mnm{display:flex;flex-direction:column;gap:3px;min-width:0}.mnm b{overflow-wrap:anywhere}
+.mhow{align-self:flex-start;font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 8px;white-space:nowrap}.mhow.nv{color:#03a04a;background:#e6f7ec}.mhow.id{color:#2f6fd0;background:#e8f0fb}.mhow.no{color:var(--mute);background:rgba(0,0,0,.05)}
+html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.id{color:#8db8f4;background:rgba(47,111,208,.18)}html.dark .mhow.no{background:rgba(255,255,255,.07)}
+.mav.sup{background:linear-gradient(180deg,#9b78d6,#6a45b0)}.msup{font-size:12.5px;font-weight:800;color:#6a45b0;border:1.5px solid currentColor;border-radius:99px;padding:2px 10px;white-space:nowrap}html.dark .msup{color:#b89cf0}
+.mav{flex:none}
+#memcard .mtbl{table-layout:fixed}#memcard .mtbl td:nth-child(2){width:112px;text-align:right}#memcard .mtbl td:nth-child(3){width:58px;text-align:right}#memcard .mtbl td:first-child{word-break:normal}.mnm b{word-break:break-all}
+@media(max-width:480px){#memcard .mtbl,#memcard .mtbl tbody{display:block}#memcard .mtbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:8px;border-top:1px solid var(--line);padding:6px 0}#memcard .mtbl td{display:block;width:auto!important;border-top:0;padding:2px 2px}#memcard .mtbl td:first-child{grid-column:1/-1}#memcard .mtbl td:nth-child(2){grid-column:2}#memcard .mtbl td:nth-child(3){grid-column:3}#memcard .mtbl td:last-child:empty{display:none}}
+@media(max-width:480px){#memcard .mav{display:none}#memcard .mnm{gap:2px}#memcard .mhow{font-size:11px;padding:1px 6px}}
