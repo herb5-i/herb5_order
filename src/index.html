@@ -1713,7 +1713,7 @@ html.dark .subtabs{background:rgba(28,36,30,.86);border-color:rgba(255,255,255,.
 .hm-noti{position:relative;white-space:nowrap}.hm-noti svg{flex:none;width:18px;height:18px}.hm-noti span{white-space:nowrap}.hm-noti .ntc{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#d9483b;color:#fff;font:700 12px/20px var(--body);text-align:center}.hm-noti .ntc.hidden{display:none}
 .tabs .tab{position:relative}.tbadge{position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:#d9483b;color:#fff;font:700 10.5px/17px var(--body);text-align:center;pointer-events:none;z-index:2}
 .icz{display:inline-flex;align-items:center;justify-content:center;gap:6px}.icz.hidden{display:none!important}.icz>.icz-h{display:none!important}.icz svg.bic{width:18px;height:18px;flex:none;pointer-events:none}button svg,a.btn svg{pointer-events:none}.btn.icz-o{padding-left:0;padding-right:0;width:38px;min-width:38px}.btn.sm.icz-o{width:34px;min-width:34px}.hm-ghost.icz-o{padding:13px 14px}
-.subtabs:not([data-subfor=hist]):not([data-subfor=market]):not([data-subfor=stock]) [data-subgo] span{display:none}
+.subtabs:not([data-subfor=hist]):not([data-subfor=market]):not([data-subfor=stock]):not([data-subfor=crm]) [data-subgo] span{display:none}
 .hm-noti{padding:13px 14px!important}.hm-noti .ntc{position:absolute;top:-6px;right:-6px}
 .fold-c{position:relative}.fold-c > .sh{cursor:pointer}.fold-c > .sh:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}.foldt{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer}
 .foldt svg{width:20px;height:20px;transition:transform .2s;transform:rotate(180deg)}.fold-c.folded .foldt svg{transform:none}.fold-c.folded .foldt{color:var(--acc);border-color:var(--acc)}
@@ -2094,7 +2094,7 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .iss-chip .ip-bd{display:block;font-size:12.5px;font-weight:700;color:#2f7d55;white-space:normal}html.dark .iss-chip .ip-bd{color:#6cc28f}
 @media(max-width:420px){.ip-row{flex-wrap:wrap}.ip-row input{flex-basis:100%}.ip-row .btn{flex:1}}
 /* ---------- 시장 › 경매 가격 ---------- */
-#v-market[data-cur="market"] > [data-sub]:not([data-sub="market"]),#v-market[data-cur="auc"] > [data-sub]:not([data-sub="auc"]){display:none}
+#v-crm[data-cur="grade"] > [data-sub]:not([data-sub="grade"]),#v-crm[data-cur="todo"] > [data-sub]:not([data-sub="todo"]),#v-market[data-cur="market"] > [data-sub]:not([data-sub="market"]),#v-market[data-cur="auc"] > [data-sub]:not([data-sub="auc"]){display:none}
 .auc .hh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.auc .hh .sp{flex:1}.auc-mk{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:100%}
 .auc-finds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;margin:12px 0 8px}.auc-qw{position:relative;min-width:0}.auc-q{display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--acc);border-radius:14px;padding:0 12px;background:var(--card)}.auc-q svg{width:20px;height:20px;flex:none;color:var(--mute)}
 .auc-q input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;min-height:44px}.auc-fw .auc-q{border-color:var(--line)}.auc-fw .auc-q:focus-within{border-color:var(--acc)}
@@ -2734,6 +2734,8 @@ body.is-admin:not(.is-super) .rsubs [data-subgo="sum"],body.is-admin:not(.is-sup
 body.is-guest .tab[data-t=hist],body.is-guest #v-hist,body.is-guest .tab[data-t=rules],body.is-guest #v-rules,body.is-guest #v-crm{display:none!important}   /* 게스트: 고객 관리 · 기록·통계 · 시장 · 규칙 관리 안 보여요 (사용자 요청 2026-11-30) */
 .crm-sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px!important}.crm-sync .sp{flex:1}
 /* 고객 관리 › 등급 보드 (사용자 요청 2026-12-01) */
+.subtabs .sub-n{font-size:11.5px;font-weight:800;min-width:20px;padding:0 6px;border-radius:99px;background:#e2603f;color:#fff;line-height:18px}.subtabs .sub-n:empty{display:none}
+#v-crm .cg-tasks{margin-bottom:16px}
 .crm-board{--gv:#7a4fc2;--gvb:#f4effc;--gf:#2f7d55;--gfb:#ecf6ef;--gn:#2f6fd0;--gnb:#edf3fc;--gb:#c7841f;--gbb:#fdf5e4;display:flex;flex-direction:column;gap:14px;margin:0 0 16px}
 html.dark .crm-board{--gv:#b89cf0;--gvb:rgba(184,156,240,.12);--gf:#6cc28f;--gfb:rgba(108,194,143,.12);--gn:#8db8f4;--gnb:rgba(141,184,244,.12);--gb:#e0b23a;--gbb:rgba(224,178,58,.12)}
 .crm-board:empty{display:none}
@@ -3384,20 +3386,22 @@ html.dark .mkt{--mkb:#7fa8de;--mkr:#e8798a;--mkg:#6fd09c;--mkrb:rgba(232,121,138
     </div>
   </section>
 
-  <section id="v-crm" class="hidden">
+  <section id="v-crm" class="hidden" data-cur="grade">
+    <nav class="subtabs" data-subfor="crm" role="tablist"><button type="button" role="tab" data-subgo="grade"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17.5 4.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor"/></svg><span>등급 · 고객</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>챙길 손님</span><b class="sub-n" id="cg-todon"></b><i class="sdot"></i></button></nav>
     <div class="crm-sync"><span id="crm-st" class="msg"></span><span class="sp"></span><button class="btn sm" type="button" id="crm-stop" hidden>멈추기</button><button class="btn sm" type="button" id="crm-load">카페24에서 3년치 받기</button></div>
-    <div class="crm-board" id="crm-board"></div>
-    <div class="crm-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="crm-q" type="search" placeholder="이름 · 품목 · 지역 · 메모로 찾기 (예: 로즈마리, 마포)" autocomplete="off"></div>
-    <div class="crm-bar">
+    <div class="crm-board" id="crm-board" data-sub="grade"></div>
+    <div class="cg-tasks" id="cg-tasks" data-sub="todo"></div>
+    <div class="crm-search" data-sub="grade"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="crm-q" type="search" placeholder="이름 · 품목 · 지역 · 메모로 찾기 (예: 로즈마리, 마포)" autocomplete="off"></div>
+    <div class="crm-bar" data-sub="grade">
       <nav class="crm-tabs" id="crm-pills" role="tablist" aria-label="고객 보기"></nav>
       <span class="sp"></span>
       <span class="crm-flt"><select id="crm-flt" aria-label="고객 종류"></select></span>
       <div class="crm-seg" id="crm-geob" role="group" aria-label="보기 방식"></div>
       <span class="crm-share" id="crm-share"></span>
     </div>
-    <div class="crm-sumrow"><p class="crm-sum" id="crm-sum"></p></div>
-    <div class="crm-list" id="crm-list"></div>
-    <div class="crm-geo hidden" id="crm-geo"></div>
+    <div class="crm-sumrow" data-sub="grade"><p class="crm-sum" id="crm-sum"></p></div>
+    <div class="crm-list" id="crm-list" data-sub="grade"></div>
+    <div class="crm-geo hidden" id="crm-geo" data-sub="grade"></div>
     <div class="crm-scrim" id="crm-scrim"></div>
     <aside class="crm-drawer" id="crm-drawer" aria-label="고객 자세히"></aside>
   </section>
@@ -5244,7 +5248,7 @@ function subSet(tab, key, noScroll) {
   if (tab === 'market' && key === 'auc') setTimeout(() => { try { aucShow(); } catch (e) {} }, 0);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-subgo]'); if (!b) return; subSet(b.closest('.subtabs').dataset.subfor, b.dataset.subgo); });
-['run', 'hist', 'stock', 'rules', 'market'].forEach(t => { let k = null; try { k = sessionStorage.getItem('herb5_sub_' + t); } catch (e) {} if (k && !$('v-' + t).querySelector('[data-subgo="' + k + '"]')) k = null; subSet(t, k || $('v-' + t).dataset.cur, true); });
+['run', 'hist', 'stock', 'rules', 'market', 'crm'].forEach(t => { let k = null; try { k = sessionStorage.getItem('herb5_sub_' + t); } catch (e) {} if (k && !$('v-' + t).querySelector('[data-subgo="' + k + '"]')) k = null; subSet(t, k || $('v-' + t).dataset.cur, true); });
 // 배송일 · 날씨에 확인할 게 있으면 작은 점으로 알려줘요
 (() => { const w = $('wneed'), dot = () => { const b = document.querySelector('[data-subfor="run"] [data-subgo="order"]'); if (b && w) b.classList.toggle('alert', !w.classList.contains('hidden')); };
   if (w) { try { new MutationObserver(dot).observe(w, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} dot(); } })();
@@ -7886,7 +7890,7 @@ function crmKpi(D) {
 }
 function crmBoard() {
   const el = $('crm-board'); if (!el) return; const D = crmData();
-  if (!D.list.length) { el.innerHTML = ''; return; }
+  if (!D.list.length) { el.innerHTML = ''; el._built = 0; const tk = $('cg-tasks'); if (tk) tk.innerHTML = '<p class="crm-none">아직 고객 데이터가 없어요. 위의 <b>카페24에서 3년치 받기</b>를 눌러 주세요.</p>'; const n = $('cg-todon'); if (n) n.textContent = ''; return; }
   if (!el._built) { el._built = 1;
     el.innerHTML = `<div class="cg-head"><b class="cg-t">등급 보드</b><span class="sp"></span><div class="cg-seg" id="cg-seg"></div>
       <button type="button" class="cg-ib iczno" id="cg-calb" title="기간 직접 고르기" aria-label="기간 직접 고르기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
@@ -7895,8 +7899,7 @@ function crmBoard() {
       <div class="cg-edit hidden" id="cg-edit"></div>
       <div class="cg-kpis" id="cg-kpi"></div>
       <div class="cg-cards" id="cg-cards"></div>
-      <div class="cg-msubs" id="cg-msubs"></div>
-      <div class="cg-tasks" id="cg-tasks"></div>`; }
+      <div class="cg-msubs" id="cg-msubs"></div>`; }
   crmBoardHead(); crmBoardCards(); if (crmCalO) crmCalDraw();
 }
 function crmBoardHead() {
@@ -7928,7 +7931,8 @@ function crmTasks(D) {   // 오늘 할 일: 급해요(뜸해진 VIP · 뜸해진
   const row = c => `<div class="cg-task" data-crmc="${c.id}" role="button" tabindex="0"><button type="button" class="cg-ok iczno" data-crmcalled="${c.id}" title="연락했어요 (2주 동안 빠져요)" aria-label="${esc(c.label)} 연락했어요"></button><span class="cg-tw"><span class="cg-tn"><b>${esc(c.label)}</b><span class="cg-chip g-${c.gr}">${CRM_GR[c.gr][0]} ${CRM_GR[c.gr][1]}</span></span><small class="cg-why ${cls(c)}">${esc(why(c))}</small></span><span class="cg-ti" aria-hidden="true">›</span></div>`;
   const grp = (k, h, L) => { if (!L.length) return ''; const more = crmTaskMore[k], show = more ? L.slice(0, 100) : L.slice(0, 5);
     return `<div class="cg-grp"><small class="cg-gh ${k}">${h} · ${L.length.toLocaleString('ko-KR')}</small>${show.map(row).join('')}${L.length > 5 ? `<button type="button" class="btn sm cg-more iczno" data-cgmore="${k}">${more ? '접기' : (L.length - 5).toLocaleString('ko-KR') + '명 더 보기'}</button>` : ''}</div>`; };
-  el.innerHTML = `<div class="cg-th"><b>✅ 오늘 할 일</b><span class="cg-cnt">${(urg.length + wk.length).toLocaleString('ko-KR')}</span><small class="msg">동그라미 = 연락했어요 (2주 동안 빠져요) · 줄을 누르면 자세히</small></div>` + (grp('urg', '🔥 급해요', urg) + grp('wk', '🗓 이번 주 안에', wk) || '<p class="cg-done">🎉 오늘 챙길 손님을 다 챙겼어요</p>');
+  const tn = $('cg-todon'); if (tn) tn.textContent = urg.length + wk.length ? (urg.length + wk.length).toLocaleString('ko-KR') : '';
+  el.innerHTML = `<div class="cg-th"><b>⭐ 챙길 손님</b><span class="cg-cnt">${(urg.length + wk.length).toLocaleString('ko-KR')}</span><small class="msg">동그라미 = 연락했어요 (2주 동안 빠져요) · 줄을 누르면 자세히</small></div>` + (grp('urg', '🔥 급해요', urg) + grp('wk', '🗓 이번 주 안에', wk) || '<p class="cg-done">🎉 챙길 손님을 다 챙겼어요</p>');
 }
 function crmCalDraw() {
   const p = $('cg-cal'); if (!p) return; p.classList.toggle('hidden', !crmCalO); if (!crmCalO) return; const T = crmData().today, [a, b] = crmCust || crmRange(T), y = T.slice(0, 4), m = Number(T.slice(5, 7));
@@ -7952,7 +7956,7 @@ function crmEditDraw() {
     <small class="msg">💤 쉬는 손님 (등급에서 빠짐): <b id="cg-sleep"></b>명</small>`;
 }
 document.addEventListener('click', async e => {
-  const t = e.target; if (!t.closest || !t.closest('#crm-board, #crm-sum')) return; let b;
+  const t = e.target; if (!t.closest || !t.closest('#crm-board, #crm-sum, #cg-tasks')) return; let b;
   if ((b = t.closest('[data-cgrng]'))) { crmRng = Number(b.dataset.cgrng); crmCust = null; crmCalO = false; crmCalDraw(); crmBoardHead(); return; }
   if (t.closest('#cg-calb') || t.closest('[data-cgcal]')) { crmCalO = !crmCalO; crmCalDraw(); crmBoardHead(); return; }
   if (t.closest('[data-cgcalx]')) { crmCalO = false; crmCalDraw(); crmBoardHead(); return; }
