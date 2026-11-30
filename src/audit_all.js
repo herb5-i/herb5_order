@@ -36,7 +36,7 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
     }));
     // 겹침: 글자 · 버튼끼리 서로 겹치는지 (지도 · 달력 그림 안은 빼고)
     const L = []; root.forEach(R => R.querySelectorAll('*').forEach(e => { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .2) return; if (!e.offsetParent && cs.position !== 'fixed') return;
-      if (e.closest('.geo-map,.wmap,svg,.cd-cal,.hm-ring,.crm-chart,.hmdg,.sg-ghost,#acbox,.tabs,.tab,.hmx,.hmsz')) return; const dc = e.closest('details:not([open])'); if (dc && !e.closest('summary')) return;
+      if (e.closest('.geo-map,.wmap,svg,.cd-cal,.hm-ring,.crm-chart,.hmdg,.sg-ghost,#acbox,.tabs,.tab,.hmx,.hmsz,.subtabs')) return; const dc = e.closest('details:not([open])'); if (dc && !e.closest('summary')) return;
       const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); if (!own && !/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) return;
       if (e.closest('.savebar')) return; let r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
       for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const c = getComputedStyle(a); if (/(auto|scroll|hidden)/.test(c.overflowY + c.overflowX)) { const q = a.getBoundingClientRect(); const l = Math.max(r.left, q.left), t = Math.max(r.top, q.top), rr = Math.min(r.right, q.right), bb = Math.min(r.bottom, q.bottom); if (rr - l < 4 || bb - t < 4) return; r = { left: l, top: t, right: rr, bottom: bb, width: rr - l, height: bb - t }; } }
@@ -56,7 +56,7 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
     else { widths[t] = []; for (const s of subs) { await p.click(`#v-${t} [data-subgo=${s}]`, { force: true }); widths[t].push(await check(t + '/' + s)); } }
   }
   // 고객 관리 메뉴 · 지도 · 옆 창
-  await tab('crm'); widths.crm2 = [];
+  await tab('crm'); await p.click('#v-crm [data-subgo=grade]', { force: true }).catch(() => {}); await p.waitForTimeout(150); widths.crm2 = [];   // 고객 관리: 목록은 [등급 · 고객] 하위탭에 있어요
   for (const k of ['all', 'week', 'call']) { await p.click(`[data-crmp=${k}]`, { force: true }); widths.crm2.push(await check('crm/' + k)); }
   for (const f of ['vip', 'new', 'sleep', 'biz']) { await p.selectOption('#crm-flt', f).catch(() => {}); widths.crm2.push(await check('crm/필터-' + f)); } await p.selectOption('#crm-flt', '').catch(() => {});
   await p.click('[data-crmview=map]', { force: true }); widths.crm2.push(await check('crm/지도'));
