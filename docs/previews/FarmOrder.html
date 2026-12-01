@@ -8,8 +8,8 @@
    COLOUR cool grey ground, white cards, violet #5b4cf5 lead, navy #2e3a8c support, orange for warnings
    TYPE Noto Sans KR throughout
    LAYOUT laptop: desk (sidebar + cards) left, phone app right; phone: one app at a time, bottom tab bar */
-:root{color-scheme:light dark;--page:light-dark(#e8eaf0,#0b0c10);--bg:light-dark(#f3f4f8,#111318);--card:light-dark(#fff,#1a1d24);--ink:light-dark(#1b1d29,#e8eaf0);--mute:light-dark(#6b7080,#9aa0ad);--line:light-dark(#e6e8ef,#2a2e38);--soft:light-dark(#f6f7fa,#20242c);--acc:light-dark(#5b4cf5,#968cff);--acc2:light-dark(#efedff,#272348);--navy:light-dark(#2e3a8c,#7d8ee6);--gray:light-dark(#8b8f9c,#5a5f6c);--warn:light-dark(#d9580b,#ff9a52);--warnBg:light-dark(#fff3e8,#33230f);--bad:light-dark(#d92d20,#ff7a70);--badBg:light-dark(#fdeceb,#3a1f1d);--ok:light-dark(#12865a,#4cd39a);--okBg:light-dark(#e7f6ef,#15302a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--page:light-dark(#e8eaf0,#0b0c10);--bg:light-dark(#f3f4f8,#111318);--card:light-dark(#fff,#1a1d24);--ink:light-dark(#1b1d29,#e8eaf0);--mute:light-dark(#6b7080,#9aa0ad);--line:light-dark(#e6e8ef,#2a2e38);--soft:light-dark(#f6f7fa,#20242c);--acc:light-dark(#5b4cf5,#968cff);--acc2:light-dark(#efedff,#272348);--navy:light-dark(#2e3a8c,#7d8ee6);--gray:light-dark(#8b8f9c,#5a5f6c);--warn:light-dark(#d9580b,#ff9a52);--warnBg:light-dark(#fff3e8,#33230f);--bad:light-dark(#d92d20,#ff7a70);--badBg:light-dark(#fdeceb,#3a1f1d);--ok:light-dark(#12865a,#4cd39a);--okBg:light-dark(#e7f6ef,#15302a)}
+:root,:root[data-theme]{color-scheme:light!important}:root.dk,:root.dk[data-theme]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -353,7 +353,7 @@ h1{font-size:clamp(24px,3.2vw,34px);line-height:1.15;letter-spacing:-.02em;margi
 
 <script>
 {
-document.documentElement.dataset.theme='light';
+document.documentElement.classList.remove('dk');
 const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M16 4.5a3.5 3.5 0 0 1 0 7M22 21c0-3-1.8-5.6-4.5-6.6"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',won:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',redo:'<path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/>',msg:'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',tag:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24">${IC[k]}</svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -565,7 +565,7 @@ const stage=document.getElementById('stage');
 function syncBar(){document.querySelectorAll('#vw button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.view));document.querySelectorAll('#dv button').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.d===S.dev);x.disabled=S.view==='both'});document.getElementById('dvhint').hidden=S.view!=='both';stage.className='stage '+(S.view==='both'?'both':'');stage.children[0].hidden=S.view==='client';stage.children[1].hidden=S.view==='admin';fa.classList.toggle('mob',S.view==='admin'&&S.dev==='mob');fc.classList.toggle('mob',S.view==='both'||S.dev==='mob');render()}
 document.getElementById('vw').onclick=e=>{const b=e.target.closest('button');if(b){S.view=b.dataset.v;syncBar()}};
 document.getElementById('dv').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){S.dev=b.dataset.d;syncBar()}};
-document.getElementById('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.dataset.theme=b.dataset.t;document.querySelectorAll('#th button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+document.getElementById('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.classList.toggle('dk',b.dataset.t==='dark');document.querySelectorAll('#th button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 if(innerWidth<700){S.view='client';S.dev='mob'}
 syncBar();
 }
