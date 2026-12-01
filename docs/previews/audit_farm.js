@@ -89,13 +89,20 @@ function CHECK(sel) {
       for (const t of CTABS) await run('관리 고객분석/' + t, '#fa', new Function(`document.querySelector('#fa [data-act=apg][data-k=crm]').click();document.querySelector('#fa [data-act=actab][data-k=${t}]').click()`));
       for (const k of ['0', '1', '2', '3', '4', 'r']) await run('관리 주문처리현황 칸 ' + k, '#fa', new Function(`document.querySelector('#fa [data-act=apg][data-k=home]').click();document.querySelector('#fa [data-act=aosb][data-k="${k}"]').click()`));
       await run('관리 대신 넣기 · 담음', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=proxy]').click(); document.querySelector('#px-t').value = '바질 1kg 3\n허브티 1'; document.querySelector('#fa [data-act=pxparse]').click(); document.querySelector('#fa .pg button.pg-c[data-k="p13|1"]').click(); });
-      await run('관리 설정 · 휴무 고름', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=set]').click(); document.querySelector('#fa [data-act=sholi][data-k="2026-12-08"]').click(); });
+      await run('관리 설정 · 휴무 고름', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=set]').click(); document.querySelector('#fa [data-act=calpick][data-k=holi][data-d="2026-12-08"]').click(); });
       await run('관리 수확지시 채우기', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=hvp]').click(); document.querySelector('#fa [data-act=hvfill]').click(); });
       for (const r of ['곤지암', '서울', '평창']) await run('관리 수확지시 ' + r, '#fa', new Function(`document.querySelector('#fa [data-act=areg][data-k=${r}]').click()`));
-      await run('관리 수확실적 평창', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=hvr]').click(); });
+      await run('관리 수확실적 날짜 달력', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=hvr]').click(); document.querySelector('#fa [data-act=calopen][data-k=hvd]').click(); });
+      await run('관리 판매 기간 달력', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=sale]').click(); document.querySelector('#fa [data-act=calopen][data-k=sale]').click(); document.querySelector('#fa [data-act=calpick][data-k=sale][data-d="2026-12-01"]').click(); });
+      await run('관리 선주문 날짜 달력', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=pre]').click(); document.querySelector('#fa [data-act=calopen][data-k=pf]').click(); });
+      await run('관리 복사 창', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=stock]').click(); document.querySelector('#fa .card [data-act=copy]').click(); });
+      await run('관리 작업 현황 복사 창', '#fa', () => { document.querySelector('#fa [data-act=aclose]').click(); document.querySelector('#fa [data-act=apg][data-k=share]').click(); document.querySelector('#fa [data-act=copy][data-k=share]').click(); });
+      await p.evaluate(() => { const x = document.querySelector('#fa [data-act=aclose]'); x && x.click(); });
       await run('관리 이슈 등록 창', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=iss]').click(); document.querySelector('#fa [data-act=inew]').click(); });
       await run('관리 이슈 보기 창', '#fa', () => { document.querySelector('#fa [data-act=aclose]').click(); document.querySelector('#fa #sl-iss tr[data-act=iopen]').click(); });
-      await run('관리 이슈 날짜', '#fa', () => { document.querySelector('#fa [data-act=aclose]').click(); document.querySelector('#fa [data-act=iday][data-k="2026-11-30"]').click(); });
+      await run('관리 이슈 날짜', '#fa', () => { document.querySelector('#fa [data-act=aclose]').click(); document.querySelector('#fa [data-act=calpick][data-k=iss][data-d="2026-12-01"]').click(); });
+      await run('관리 이슈 등록 날짜 달력', '#fa', () => { document.querySelector('#fa [data-act=inew]').click(); document.querySelector('#fa [data-act=calopen][data-k=ifd]').click(); });
+      await p.evaluate(() => { const x = document.querySelector('#fa [data-act=aclose]'); x && x.click(); });
       await run('관리 품목 서랍', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=stock]').click(); document.querySelector('#fa [data-act=pdraw]').click(); });
       await p.evaluate(() => document.querySelector('#fa [data-act=aclose]').click());
       await p.fill('#fa .sin[data-sk=stk]', '탕'); await run('관리 재고 검색 + 후보', '#fa');
@@ -115,6 +122,8 @@ function CHECK(sel) {
       await run('업체 적어서 주문', '#fc', () => { document.querySelector('#fc [data-act=cclose]').click(); document.querySelector('#fc [data-act=cpg][data-k=home]').click(); document.querySelector('#fc [data-act=csheet][data-k=kakao]').click(); document.querySelector('#fc [data-act=cparse]').click(); });
       await run('업체 예약 문의', '#fc', () => { document.querySelector('#fc [data-act=cclose]').click(); document.querySelector('#fc [data-act=csheet][data-k=rsv]').click(); });
       await run('업체 주문 후 내역', '#fc', () => { document.querySelector('#fc [data-act=cclose]').click(); document.querySelector('#fc [data-act=cpg][data-k=shop]').click(); document.querySelector('#fc [data-act=csheet][data-k=checkout]').click(); document.querySelector('#fc [data-act=corder]').click(); });
+      await run('업체 지난 주문', '#fc', () => document.querySelector('#fc [data-act=chtab][data-k=past]').click());
+      await run('업체 예약 탭', '#fc', () => document.querySelector('#fc [data-act=chtab][data-k=rsv]').click());
       if (view === 'both') await run('연동 후 관리 홈', '#fa');
     }
     if (errs.length) issues.push(['스크립트 오류', errs]);
