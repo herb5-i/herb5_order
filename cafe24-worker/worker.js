@@ -96,7 +96,9 @@ async function checkUser(req, env) {
   const nv = payload.firebase && payload.firebase.sign_in_provider === 'custom' && /^naver:/.test(String(payload.user_id || payload.sub || ''));   // 네이버로 들어온 사람은 nmail(네이버 메일)로 알아봐요
   const email = String((nv ? payload.nmail : payload.email) || '').toLowerCase(); if (!email) throw fail(401, 'login', '로그인 정보를 확인할 수 없어요');
   const r = await fetch(`https://firestore.googleapis.com/v1/projects/${env.FIREBASE_PROJECT}/databases/(default)/documents/members/${encodeURIComponent(email)}`, { headers: { Authorization: 'Bearer ' + tok } });
-  if (!r.ok) throw fail(403, 'member', '이 계정은 사용할 수 없어요');
+  if (r.status === 401) throw fail(401, 'login', '로그인이 오래됐어요. 로그아웃 후 다시 로그인해 주세요');
+  if (r.status === 404) throw fail(403, 'member', '계정 목록에 없는 계정이에요 (' + email.replace(/@herb5-order\.firebaseapp\.com$/, '') + ') — 서버관리자에게 계정 관리에서 추가해 달라고 해 주세요');
+  if (!r.ok) throw fail(403, 'member', '이 계정은 사용할 수 없어요 (계정 확인 ' + r.status + (env.FIREBASE_PROJECT ? '' : ' · Cloudflare 변수 FIREBASE_PROJECT가 비어 있어요') + ')');
   const doc = await r.json(), role = doc.fields && doc.fields.role && doc.fields.role.stringValue;
   const lvl = role === 'super' || (!nv && email.split('@')[0] === AI_SUPER) ? 'super' : role === 'admin' ? 'admin' : 'guest';   // AI 상담사가 등급별로 답할 때 써요
   return { email, lvl, role: role === 'admin' || role === 'super' ? 'admin' : 'guest' };   // 서버관리자 · 관리자 = 관리자 권한

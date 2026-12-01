@@ -1610,7 +1610,7 @@ html.dark .invset .msg code{background:rgba(255,255,255,.08)}html.dark .inv-warn
 .mr-rank .bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9cc48a,#4c8a5b)}
 .mr-rank .qt{flex:none;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .mr-rank .mv{flex:none;width:42px;text-align:right;font-style:normal;font-size:11.5px;font-weight:800;color:var(--mute)}
-.mr-rank .mv.up{color:#3c7550}.mr-rank .mv.dn{color:#b44a64}.mr-rank .mv.new{color:#e9a93a}
+.mr-rank i.mv,html.dark .mr-rank i.mv{display:block;padding:0;border:0;border-radius:0;background:none;margin:0;gap:0;white-space:nowrap}.mr-rank .mv.up{color:#3c7550}.mr-rank .mv.dn{color:#b44a64}.mr-rank .mv.new{color:#e9a93a}
 .mr-iss{display:flex;flex-direction:column;gap:6px}
 .mr-issrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.7);font:inherit;color:var(--ink);text-align:left;cursor:pointer}
 .mr-issrow .nm{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4632,7 +4632,7 @@ function enter(role) {
   if (changed) { location.reload(); return; }
   applyRole();
   if (!fbReady) { fbReady = true; fbResolve(fbStore); }
-  window.h5Fb = { ready: true, token: () => fbUser.getIdToken(), role: () => fbRole, mail: () => fbMail, how: () => fbHow };
+  window.h5Fb = { ready: true, token: (f) => fbUser.getIdToken(!!f), role: () => fbRole, mail: () => fbMail, how: () => fbHow };
   setTimeout(() => window.dispatchEvent(new Event('h5ready')), 0);
 }
 async function handleUser(u) {
@@ -10863,9 +10863,10 @@ function c24ShowWin() {
 async function c24Call(path, opt) {
   const c = c24Cfg(); if (!c.worker) throw new Error('관리자가 [연결 설정]에서 중계 서버 주소를 넣어 주세요');
   if (!window.h5Fb) throw new Error('웹 버전에서 로그인해야 쓸 수 있어요');
-  const tok = await window.h5Fb.token();
   const wb = /^https?:\/\//i.test(c.worker) ? c.worker : 'https://' + c.worker;
-  const r = await fetch(wb.replace(/\/+$/, '') + path, Object.assign({}, opt || {}, { headers: Object.assign({ Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, (opt && opt.headers) || {}) }));
+  const go = async f => { const tok = await window.h5Fb.token(f); return fetch(wb.replace(/\/+$/, '') + path, Object.assign({}, opt || {}, { headers: Object.assign({ Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, (opt && opt.headers) || {}) })); };
+  let r = await go(false);
+  if (r.status === 401 || r.status === 403) { const d0 = await r.clone().json().catch(() => ({})); if (d0.error === 'member' || d0.error === 'login') r = await go(true); }   // 로그인 출입증이 오래됐으면 새로 받아서 한 번 더
   const d = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(d.message || ('중계 서버 오류 ' + r.status)); e.code = d.error; throw e; }
   return d;

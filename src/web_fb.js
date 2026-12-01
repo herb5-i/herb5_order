@@ -102,7 +102,7 @@ function enter(role) {
   if (changed) { location.reload(); return; }
   applyRole();
   if (!fbReady) { fbReady = true; fbResolve(fbStore); }
-  window.h5Fb = { ready: true, token: () => fbUser.getIdToken(), role: () => fbRole, mail: () => fbMail, how: () => fbHow };
+  window.h5Fb = { ready: true, token: (f) => fbUser.getIdToken(!!f), role: () => fbRole, mail: () => fbMail, how: () => fbHow };
   setTimeout(() => window.dispatchEvent(new Event('h5ready')), 0);
 }
 async function handleUser(u) {
