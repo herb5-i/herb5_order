@@ -2325,6 +2325,17 @@ html.dark .td-is[style*="2f7d55"]{--c:#6cc28f!important}
 .td-dlg{display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 32px);overflow:auto}
 .td-dh{display:flex;align-items:center;gap:8px}.td-dh b{font-size:16px;flex:1;min-width:0}
 .td-x{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:16px;cursor:pointer;flex:none}
+.td-pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;max-width:340px;box-sizing:border-box;width:100%}
+.td-pch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.td-pch b{font-size:14.5px;white-space:nowrap}
+.td-pcg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.td-pcg s{text-decoration:none;text-align:center;font-size:11.5px;font-weight:700;color:var(--mute);padding:2px 0}.td-pcg s.red{color:#d0505f}.td-pcg s.blue{color:#3f74b8}
+.td-pcg button{aspect-ratio:1;min-height:34px;width:100%;border:0;border-radius:50%;background:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;padding:0;cursor:pointer}.td-pcg button.red{color:#d0505f}.td-pcg button.blue{color:#3f74b8}
+.td-pcg button.tdy{box-shadow:inset 0 0 0 1.5px var(--acc)}.td-pcg button.on{background:var(--acc);color:#fff;font-weight:800}.td-pcg button:not(.on):hover{background:var(--acc2)}
+.td-pcs{margin:8px 2px 0;font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.td-pcs b{color:var(--acc)}.td-pcx{border:0;background:none;color:var(--mute);font:inherit;font-size:12.5px;text-decoration:underline;padding:4px 2px;cursor:pointer;margin-left:auto}
+.td-pw{display:none}
+@media(max-width:560px){.td-pc{padding:8px;max-width:none}.td-pc>.td-pch,.td-pcg{display:none}.td-pw{display:block}.td-pch .tdx-sq{width:34px;height:34px;min-height:34px}.td-pch b{font-size:13.5px}
+.td-pwg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:4px}.td-pwg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:50px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:0;cursor:pointer}
+.td-pwg button small{font-size:10.5px;font-weight:700;color:var(--mute)}.td-pwg button.red,.td-pwg button.red small{color:#d0505f}.td-pwg button.blue,.td-pwg button.blue small{color:#3f74b8}
+.td-pwg button.tdy{box-shadow:inset 0 0 0 1.5px var(--acc)}.td-pwg button.on,.td-pwg button.on small{background:var(--acc);color:#fff}.td-pcs{margin-top:6px;font-size:12px}}
 .td-seg{display:flex;flex-wrap:wrap;gap:6px}.td-seg button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .td-seg button.on{border-color:var(--c,var(--acc));background:color-mix(in srgb,var(--c,var(--acc)) 14%,transparent);color:var(--c,var(--acc))}
 .td-fl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}
@@ -11349,9 +11360,10 @@ const TD_AUTO_NAME = { am: '오전 주문 불러오기', pm: '오후 주문 불�
 const TD_GO = { run: '정리', stock: '재고', hold: '정리', crm: '고객', inv: '정리', wx: '날씨', backup: '홈', memo: '홈' };
 // 할 일이 그날 나오는지 (날짜 지정 · 매일 · 매주 · 매월)
 function tdOn(v, iso) { const d = dOf(iso), dom = d.getDate(), last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
-  if (v.rep === 'date') return iso >= v.date && iso <= (v.end || v.date); if (v.rep === 'weekly') return (v.wk || []).includes(d.getDay()); if (v.rep === 'monthly') return Math.min(Number(v.md) || 1, last) === dom; return true; }
+  if (v.rep === 'date') return Array.isArray(v.ds) && v.ds.length ? v.ds.includes(iso) : iso >= v.date && iso <= (v.end || v.date); if (v.rep === 'weekly') return (v.wk || []).includes(d.getDay()); if (v.rep === 'monthly') return Math.min(Number(v.md) || 1, last) === dom; return true; }
 const tdMDs = iso => Number(iso.slice(5, 7)) + '/' + Number(iso.slice(8));
-const tdRepTxt = v => v.rep === 'date' ? (v.date ? tdMDs(v.date) + (v.end && v.end !== v.date ? '~' + tdMDs(v.end) : '') : '') : v.rep === 'weekly' ? '매주 ' + (v.wk || []).map(i => TD_WD[i]).join('·') : v.rep === 'monthly' ? '매월 ' + (v.md || 1) + '일' : '매일';
+const tdDsTxt = ds => ds.length <= 3 ? ds.map(tdMDs).join('·') : tdMDs(ds[0]) + ' 외 ' + (ds.length - 1) + '일';
+const tdRepTxt = v => v.rep === 'date' ? (Array.isArray(v.ds) && v.ds.length ? tdDsTxt(v.ds) : v.date ? tdMDs(v.date) + (v.end && v.end !== v.date ? '~' + tdMDs(v.end) : '') : '') : v.rep === 'weekly' ? '매주 ' + (v.wk || []).map(i => TD_WD[i]).join('·') : v.rep === 'monthly' ? '매월 ' + (v.md || 1) + '일' : '매일';
 // 이슈 목록: 이슈 관리의 취소 · 반품 · 교환 · 택배사고 (최근 60일)
 function tdIssues(x) { const lim = isoDate(new Date(Date.now() - 60 * 864e5)); let L = []; try { L = issAllRaw(); } catch (e) {}
   return L.filter(v => (v.cat === 'claim' || v.cat === 'parcel') && v.day >= lim).map(v => { const s = (x.ist || {})[v.id] || {};
@@ -11422,9 +11434,21 @@ function tdDlg(html) { let d = $('tddlg'); if (!d) { d = document.createElement(
   const a = document.activeElement, keep = a && d.contains(a) && a.id ? a.id : '', val = keep && a.value !== undefined ? a.value : null;
   d.innerHTML = `<div class="cfx-b td-dlg">${html}</div>`; if (keep && $(keep)) { const e = $(keep); if (val !== null) e.value = val; e.focus(); } }
 function tdDlgClose() { const d = $('tddlg'); if (d) d.remove(); tdIss = null; tdRe = null; tdDr = null; tdAsk = false; }
+// 할 일 날짜: 달력에서 날짜를 하나씩 눌러 골라요 (여러 날 · 떨어진 날도 돼요)
+function tdPickHtml(A) { const ds = A.ds || [], m = A.cm || tdToday().slice(0, 7), y = +m.slice(0, 4), mo = +m.slice(5, 7), first = new Date(y, mo - 1, 1).getDay(), last = new Date(y, mo, 0).getDate(), today = tdToday();
+  let cells = Array.from(TD_WD).map((w, i) => `<s class="${i === 0 ? 'red' : i === 6 ? 'blue' : ''}">${w}</s>`).join('') + '<i></i>'.repeat(first);
+  for (let d = 1; d <= last; d++) { const iso = m + '-' + pad2(d), on = ds.includes(iso), wd = (first + d - 1) % 7;
+    cells += `<button type="button" class="iczno${on ? ' on' : ''}${iso === today ? ' tdy' : ''}${wd === 0 ? ' red' : wd === 6 ? ' blue' : ''}" data-tdpd="${iso}" aria-pressed="${on}" aria-label="${mo}월 ${d}일${on ? ' 고름' : ''}">${d}</button>`; }
+  return `<div class="td-pc" role="group" aria-label="날짜 고르기"><div class="td-pch"><button type="button" class="tdx-sq iczno" data-tdpm="-1" aria-label="지난달">‹</button><b>${y}년 ${mo}월</b><button type="button" class="tdx-sq iczno" data-tdpm="1" aria-label="다음 달">›</button></div>
+    <div class="td-pcg">${cells}</div>${tdWeekHtml(A)}<p class="td-pcs">${ds.length ? `고른 날 <b>${ds.length}일</b> · ${esc(tdDsTxt(ds))}${ds.length > 1 ? ' <button type="button" class="td-pcx iczno" data-tdpclr="1">모두 지우기</button>' : ''}` : '날짜를 눌러 골라 주세요 · 여러 날 골라도 돼요'}</p></div>`; }
+// 휴대폰: 달력 대신 한 주 줄 (‹ 주 › 로 넘겨요)
+function tdWeekHtml(A) { const ds = A.ds || [], today = tdToday(), w0 = A.cw || (() => { const d = dOf(today); d.setDate(d.getDate() - d.getDay()); return isoDate(d); })();
+  const days = Array.from({ length: 7 }, (_, i) => { const d = dOf(w0); d.setDate(d.getDate() + i); return isoDate(d); }), a = days[0], z = days[6];
+  return `<div class="td-pw"><div class="td-pch"><button type="button" class="tdx-sq iczno" data-tdpw="-7" aria-label="지난주">‹</button><b>${tdMDs(a)} ~ ${tdMDs(z)}</b><button type="button" class="tdx-sq iczno" data-tdpw="7" aria-label="다음 주">›</button></div>
+    <div class="td-pwg">${days.map((iso, i) => { const on = ds.includes(iso); return `<button type="button" class="iczno${on ? ' on' : ''}${iso === today ? ' tdy' : ''}${i === 0 ? ' red' : i === 6 ? ' blue' : ''}" data-tdpd="${iso}" aria-pressed="${on}" aria-label="${tdMDs(iso)}${on ? ' 고름' : ''}"><small>${TD_WD[i]}</small>${Number(iso.slice(8))}</button>`; }).join('')}</div></div>`; }
 function tdAddHtml() { const A = tdAdd, wk = A.wk || [];
   return `<div class="td-af" role="group" aria-label="할 일 적기"><input type="text" id="td-an" maxlength="60" placeholder="할 일 (예: 포장재 주문하기)" aria-label="할 일" value="${esc(A.t || '')}">
-    ${A.rep === 'date' ? `<div class="td-dr" role="group" aria-label="날짜"><input type="date" id="td-ad1" value="${esc(A.d1)}" aria-label="시작 날짜"><span>~</span><input type="date" id="td-ad2" value="${esc(A.d2)}" min="${esc(A.d1)}" aria-label="끝 날짜"></div>` : ''}
+    ${A.rep === 'date' ? tdPickHtml(A) : ''}
     <div class="td-seg">${TD_REP.map(([k, l]) => `<button type="button" class="${A.rep === k ? 'on' : ''} iczno" data-tdrep="${k}" aria-pressed="${A.rep === k}"${A.rep === k ? ' title="한 번 더 누르면 날짜로 돌아가요"' : ''}>${l}</button>`).join('')}</div>
     ${A.rep === 'weekly' ? `<div class="td-wk" role="group" aria-label="요일">${Array.from(TD_WD).map((w, i) => `<button type="button" class="${wk.includes(i) ? 'on' : ''} iczno" data-tdwk="${i}" aria-pressed="${wk.includes(i)}">${w}</button>`).join('')}</div>` : ''}
     ${A.rep === 'monthly' ? `<div class="td-md"><span>매월</span><button type="button" class="tdx-sq iczno" data-tdmd="-1" aria-label="하루 앞">−</button><b>${A.md}일</b><button type="button" class="tdx-sq iczno" data-tdmd="1" aria-label="하루 뒤">＋</button></div>` : ''}
@@ -11466,7 +11490,7 @@ document.addEventListener('click', e => { if (!e.target.closest) return; let b;
   if ((b = e.target.closest('[data-tdif]'))) { tdIF = tdIF === b.dataset.tdif ? '' : b.dataset.tdif; tdRender(); return; }
   if ((b = e.target.closest('[data-tdmdel]'))) { const id = b.dataset.tdmdel, day = tdSel || tdToday(); tdSave(x => { x.memos[day] = (x.memos[day] || []).filter(v => !(v.id === id && (tdCanEdit() || v.by === saleMe()))); }); return; }
   if ((b = e.target.closest('[data-tdparcel]'))) { try { issCat = 'parcel'; issDay = tdSel || tdToday(); issOpenModal(null); } catch (er) { alert('택배사고 창을 열지 못했어요'); } return; }
-  if ((b = e.target.closest('[data-tdadd]'))) { if (!tdCanEdit()) return; const day = tdSel || tdToday(), dd0 = dOf(day); tdAdd = { rep: 'date', d1: day, d2: day, wk: [dd0.getDay()], md: dd0.getDate(), t: '', time: '' }; tdRender(); setTimeout(() => { const i = $('td-an'); if (i) i.focus(); }, 30); return; }
+  if ((b = e.target.closest('[data-tdadd]'))) { if (!tdCanEdit()) return; const day = tdSel || tdToday(), dd0 = dOf(day); tdAdd = { rep: 'date', ds: [day], cm: day.slice(0, 7), wk: [dd0.getDay()], md: dd0.getDate(), t: '', time: '' }; tdRender(); setTimeout(() => { const i = $('td-an'); if (i) i.focus(); }, 30); return; }
   if ((b = e.target.closest('[data-tdtmp]'))) { const i = $('td-at'); if (i) { try { i.showPicker(); } catch (er) { i.focus(); } } return; }
   if ((b = e.target.closest('[data-tdacl]'))) { tdAdd = null; tdRender(); return; }
   if ((b = e.target.closest('[data-tdiss]'))) { tdIss = b.dataset.tdiss; tdRe = null; tdAsk = false; const v = tdState().I.find(z => z.id === tdIss); tdDr = v ? { st: v.st, m: v.m } : null; tdDlg(tdIssHtml()); return; }
@@ -11474,15 +11498,19 @@ document.addEventListener('click', e => { if (!e.target.closest) return; let b;
   if (e.target.id === 'tddlg' || e.target.closest('[data-tddx]')) { tdIssTry(); return; }
   if ((b = e.target.closest('[data-tdaskno]'))) { tdAsk = false; tdDlg(tdIssHtml()); return; }
   if ((b = e.target.closest('[data-tdaskyes]'))) { tdDlgClose(); return; }
-  const keepA = () => { if (!tdAdd) return; const n = $('td-an'), t = $('td-at'), a1 = $('td-ad1'), a2 = $('td-ad2'); if (n) tdAdd.t = n.value; if (t) tdAdd.time = t.value; if (a1) tdAdd.d1 = a1.value; if (a2) tdAdd.d2 = a2.value; };
+  const keepA = () => { if (!tdAdd) return; const n = $('td-an'), t = $('td-at'); if (n) tdAdd.t = n.value; if (t) tdAdd.time = t.value; };
+  if ((b = e.target.closest('[data-tdpd]')) && tdAdd) { keepA(); const iso = b.dataset.tdpd, ds = tdAdd.ds || []; tdAdd.ds = ds.includes(iso) ? ds.filter(x => x !== iso) : ds.concat([iso]).sort(); tdRender(); return; }
+  if ((b = e.target.closest('[data-tdpm]')) && tdAdd) { keepA(); const m = tdAdd.cm || tdToday().slice(0, 7), d = new Date(+m.slice(0, 4), +m.slice(5, 7) - 1 + Number(b.dataset.tdpm), 1); tdAdd.cm = d.getFullYear() + '-' + pad2(d.getMonth() + 1); tdRender(); return; }
+  if ((b = e.target.closest('[data-tdpw]')) && tdAdd) { keepA(); const t = tdToday(), d = dOf(tdAdd.cw || t); if (!tdAdd.cw) d.setDate(d.getDate() - d.getDay()); d.setDate(d.getDate() + Number(b.dataset.tdpw)); tdAdd.cw = isoDate(d); tdRender(); return; }
+  if ((b = e.target.closest('[data-tdpclr]')) && tdAdd) { keepA(); tdAdd.ds = []; tdRender(); return; }
   if ((b = e.target.closest('[data-tdrep]')) && tdAdd) { keepA(); tdAdd.rep = tdAdd.rep === b.dataset.tdrep ? 'date' : b.dataset.tdrep; tdRender(); return; }
   if ((b = e.target.closest('[data-tdwk]')) && tdAdd) { keepA(); const i = Number(b.dataset.tdwk); tdAdd.wk = tdAdd.wk.includes(i) ? tdAdd.wk.filter(v => v !== i) : tdAdd.wk.concat([i]).sort(); tdRender(); return; }
   if ((b = e.target.closest('[data-tdmd]')) && tdAdd) { keepA(); tdAdd.md = Math.min(31, Math.max(1, tdAdd.md + Number(b.dataset.tdmd))); tdRender(); return; }
   if ((b = e.target.closest('[data-tdasave]')) && tdAdd) { keepA(); const A = tdAdd, m = $('td-am'), t = (A.t || '').trim();
-    if (!t) { m.textContent = '할 일을 적어 주세요'; $('td-an').focus(); return; } let rs = '', re = '';
-    if (A.rep === 'date') { rs = /^\d{4}-\d{2}-\d{2}$/.test(A.d1) ? A.d1 : ''; re = /^\d{4}-\d{2}-\d{2}$/.test(A.d2) ? A.d2 : rs; if (!rs) { m.textContent = '날짜를 골라 주세요'; return; } if (re < rs) { m.textContent = '끝 날짜가 시작 날짜보다 앞이에요'; return; } }
+    if (!t) { m.textContent = '할 일을 적어 주세요'; $('td-an').focus(); return; } 
+    const ds = (A.ds || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort(); if (A.rep === 'date' && !ds.length) { m.textContent = '날짜를 하나 이상 골라 주세요'; return; }
     if (A.rep === 'weekly' && !A.wk.length) { m.textContent = '요일을 하나 이상 골라 주세요'; return; }
-    const v = { id: 'f' + Date.now().toString(36), t: t.slice(0, 60), rep: A.rep, time: A.time || '' }; if (A.rep === 'date') { v.date = rs; if (re !== rs) v.end = re; } if (A.rep === 'weekly') v.wk = A.wk; if (A.rep === 'monthly') v.md = A.md;
+    const v = { id: 'f' + Date.now().toString(36), t: t.slice(0, 60), rep: A.rep, time: A.time || '' }; if (A.rep === 'date') { v.date = ds[0]; if (ds.length > 1) { v.end = ds[ds.length - 1]; v.ds = ds; } } if (A.rep === 'weekly') v.wk = A.wk; if (A.rep === 'monthly') v.md = A.md;
     tdAdd = null; tdTab = 'f'; if (v.rep === 'date' && !(tdOn(v, tdSel || tdToday()))) { tdSel = v.date; tdMon = v.date.slice(0, 7); } tdSave(x => { x.fixed.push(v); }); return; }
   if ((b = e.target.closest('[data-tdist]')) && tdIss && tdDr) { tdDr.st = b.dataset.tdist; tdAsk = false; tdDlg(tdIssHtml()); return; }
   if ((b = e.target.closest('[data-tdmeth]')) && tdIss && tdDr) { const m = b.dataset.tdmeth, t = $('td-trk'); if (t && tdRe) tdRe.trk = t.value; tdDr.m = tdDr.m === m ? '' : m; tdAsk = false;
@@ -11506,7 +11534,7 @@ document.addEventListener('change', e => { if (!e.target.closest) return; const 
   if (a && tdCanEdit()) { const k = a.dataset.tdaname, v = a.value.trim().slice(0, 30); a.blur(); tdSave(x => { if (!v || v === TD_AUTO_NAME[k]) delete x.names[k]; else x.names[k] = v; }); return; }
   if (n && tdCanEdit()) { const id = n.dataset.tdname, t = n.value.trim() || '새 할 일'; n.blur(); tdSave(x => { const v = x.fixed.find(v => v.id === id); if (v) v.t = t; }); } });
 document.addEventListener('input', e => { if (e.target.id === 'td-mt') tdMemo = e.target.value;
-  if (tdAdd) { const k = { 'td-an': 't', 'td-at': 'time', 'td-ad1': 'd1', 'td-ad2': 'd2' }[e.target.id]; if (k) { tdAdd[k] = e.target.value; if (k === 'd1') { const a2 = $('td-ad2'); if (a2) { a2.min = tdAdd.d1; if (!tdAdd.d2 || tdAdd.d2 < tdAdd.d1) { a2.value = tdAdd.d2 = tdAdd.d1; } } } } }
+  if (tdAdd) { const k = { 'td-an': 't', 'td-at': 'time' }[e.target.id]; if (k) tdAdd[k] = e.target.value; }
   if (e.target.id === 'td-trk' && tdIss) { if (tdRe) tdRe.trk = e.target.value; const v = tdState().I.find(z => z.id === tdIss), ch = tdIssChanged(v), sv = document.querySelector('#tddlg .td-sv'); if (sv) { sv.querySelector('small').textContent = ch ? '● 바꾼 게 있어요 · 저장해야 적용돼요' : '바꾼 게 없어요'; sv.querySelector('small').classList.toggle('on', ch); sv.querySelector('button').disabled = !ch; } } });
 document.addEventListener('keydown', e => { const a = e.target.closest && e.target.closest('[data-tdaname],[data-tdname]'); if (a && e.key === 'Enter') { e.preventDefault(); a.blur(); } if (e.key === 'Escape' && $('tddlg')) tdIssTry(); });
 document.addEventListener('submit', e => { if (e.target.id !== 'td-mf') return; e.preventDefault(); const i = $('td-mt'), t = i.value.trim(); if (!t) { i.focus(); return; } const day = tdSel || tdToday(); tdMemo = ''; i.value = ''; i.blur();
