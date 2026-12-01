@@ -9,7 +9,7 @@ const WS = (process.argv[2] || '340,390,768,1280').split(',').map(Number);
 const DARK = process.argv[3] === 'dark';
 const html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body>' + fs.readFileSync(path.join(__dirname, 'FarmOrder.html'), 'utf8') + '</body></html>';
 const VIEWS = [['both', 'pc'], ['admin', 'pc'], ['admin', 'mob'], ['client', 'pc'], ['client', 'mob']];
-const APAGES = ['home', 'iss', 'orders', 'pre', 'proxy', 'pack', 'stock', 'hvp', 'hvr', 'lot', 'share', 'crm', 'biz', 'req', 'sale', 'buy', 'quote', 'money', 'staff', 'qna'];
+const APAGES = ['home', 'iss', 'orders', 'proxy', 'pre', 'stock', 'hvp', 'hvr', 'lot', 'share', 'crm', 'biz', 'req', 'sale', 'buy', 'quote', 'money', 'staff', 'acct', 'qna', 'set'];
 const CTABS = ['amt', 'unpaid', 'long', 'item', 'surge', 'new'];
 const CPAGES = ['home', 'shop', 'hist', 'pay', 'qna'];
 
@@ -67,6 +67,8 @@ function CHECK(sel) {
       for (const k of APAGES) await run('관리 ' + k, '#fa', new Function(`document.querySelector('#fa [data-act=apg][data-k=${k}]').click()`));
       for (const t of CTABS) await run('관리 고객분석/' + t, '#fa', new Function(`document.querySelector('#fa [data-act=apg][data-k=crm]').click();document.querySelector('#fa [data-act=actab][data-k=${t}]').click()`));
       for (const k of ['0', '1', '2', '3', '4', 'r']) await run('관리 주문처리현황 칸 ' + k, '#fa', new Function(`document.querySelector('#fa [data-act=apg][data-k=home]').click();document.querySelector('#fa [data-act=aosb][data-k="${k}"]').click()`));
+      await run('관리 대신 넣기 · 담음', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=proxy]').click(); document.querySelector('#px-t').value = '바질 1kg 3\n허브티 1'; document.querySelector('#fa [data-act=pxparse]').click(); document.querySelector('#fa .pg button.pg-c[data-k="p13|1"]').click(); });
+      await run('관리 설정 · 휴무 고름', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=set]').click(); document.querySelector('#fa [data-act=sholi][data-k="2026-12-08"]').click(); });
       await run('관리 수확지시 채우기', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=hvp]').click(); document.querySelector('#fa [data-act=hvfill]').click(); });
       for (const r of ['곤지암', '서울', '평창']) await run('관리 수확지시 ' + r, '#fa', new Function(`document.querySelector('#fa [data-act=areg][data-k=${r}]').click()`));
       await run('관리 수확실적 평창', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=hvr]').click(); });
