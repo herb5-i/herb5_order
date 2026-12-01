@@ -85,7 +85,8 @@ function CHECK(sel) {
     }
     if (view !== 'admin') {
       for (const k of CPAGES) await run('업체 ' + k, '#fc', new Function(`document.querySelector('#fc [data-act=cpg][data-k=${k}]').click()`));
-      await run('업체 단가표', '#fc', () => { document.querySelector('#fc [data-act=cpg][data-k=shop]').click(); document.querySelector('#fc [data-act=cview][data-k=tbl]').click(); });
+      await run('업체 단가표로 주문', '#fc', () => { document.querySelector('#fc [data-act=cpg][data-k=shop]').click(); document.querySelector('#fc [data-act=cview][data-k=grid]').click(); document.querySelector('#fc .pg [data-act=cqk][data-k="p1|0"]').click(); document.querySelector('#fc .pg [data-act=cqk][data-k="p13|1"]').click(); });
+      await p.fill('#fc .sin[data-sk=cgrid]', 'ㅁㅌ'); await run('업체 단가표 검색', '#fc'); await p.evaluate(() => { const i = document.querySelector('#fc .sin[data-sk=cgrid]'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); document.querySelectorAll('#fc .sug').forEach(x => x.hidden = true); });
       await run('업체 담기 + 장바구니', '#fc', () => { document.querySelector('#fc [data-act=cview][data-k=buy]').click(); document.querySelector('#fc .plist [data-act=copt][data-k=p2][data-v="2"]').click(); document.querySelector('#fc .plist [data-act=cq][data-k=p2][data-v="1"]').click(); document.querySelector('#fc .plist [data-act=cq][data-k=p13][data-v="1"]').click(); });
       await run('업체 주문서', '#fc', () => document.querySelector('#fc [data-act=csheet][data-k=checkout]').click());
       await run('업체 적어서 주문', '#fc', () => { document.querySelector('#fc [data-act=cclose]').click(); document.querySelector('#fc [data-act=cpg][data-k=home]').click(); document.querySelector('#fc [data-act=csheet][data-k=kakao]').click(); document.querySelector('#fc [data-act=cparse]').click(); });
