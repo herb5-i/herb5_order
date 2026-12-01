@@ -67,7 +67,6 @@ function CHECK(sel) {
       for (const k of APAGES) await run('관리 ' + k, '#fa', new Function(`document.querySelector('#fa [data-act=apg][data-k=${k}]').click()`));
       for (const t of CTABS) await run('관리 고객분석/' + t, '#fa', new Function(`document.querySelector('#fa [data-act=apg][data-k=crm]').click();document.querySelector('#fa [data-act=actab][data-k=${t}]').click()`));
       for (const k of ['0', '1', '2', '3', '4', 'r']) await run('관리 주문처리현황 칸 ' + k, '#fa', new Function(`document.querySelector('#fa [data-act=apg][data-k=home]').click();document.querySelector('#fa [data-act=aosb][data-k="${k}"]').click()`));
-      await run('관리 주문처리현황 품목별', '#fa', () => { document.querySelector('#fa [data-act=aosb][data-k="0"]').click(); document.querySelector('#fa [data-act=aosv][data-k=item]').click(); });
       await run('관리 수확지시 채우기', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=hvp]').click(); document.querySelector('#fa [data-act=hvfill]').click(); });
       for (const r of ['곤지암', '서울', '평창']) await run('관리 수확지시 ' + r, '#fa', new Function(`document.querySelector('#fa [data-act=areg][data-k=${r}]').click()`));
       await run('관리 수확실적 평창', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=hvr]').click(); });
