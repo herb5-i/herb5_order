@@ -110,6 +110,19 @@ GitHub Pages로 열려요: https://herb5-i.github.io/herb5_order/
    - **허브다섯메 메모** (사용자 요청, 2026-11-27): 읽기 주소 아래쪽 '허브다섯메 사이트 개선 메모'에 따로 나와요. 번호는 허브아이와 따로 세요. 처리 내용은 맨 위 `fb_notes_farm.json`에 같은 틀로 적고, 사진은 `fb_img/farm-번호-1.png`처럼 앞에 `farm-`을 붙여요. 허브다섯메 첫 화면 메모 칸과 허브아이 홈 메모 칸의 [허브다섯메]에 보여요.
 4. 처리 내용을 올린 뒤에는 **사용자 휴대폰으로 알림**(PushNotification)을 보내요: 몇 번 메모를 어떻게 처리했는지 한 줄로. 사이트에서도 `fb_notes.json`이 바뀌면 직원들 알림(종 · 앱 아이콘 숫자)에 "개선 메모 처리 내용 N건이 올라왔어요"가 떠요.
 
+## 허브다섯메 업체 주문 · 주문관리 (만드는 중)
+
+- 미리보기: `docs/previews/FarmOrder.html` (https://claude.ai/artifact/EmSAMcDvmstzswta7KvcTt) — 주문관리(대시보드 · 5단계 상품주문 → 준비중 → 배송대기 → 배송중 → 배송완료 · 고객 분석 · 생산 가능량 · 경쟁 농장 · 선주문) + 업체 주문앱, 서로 연동. 기기가 다크 모드여도 밝게 열려요(`:root.dk`로만 어둡게).
+- **고칠 때마다 항상 점검해요** (사용자 요청, 2026-12-01): 모든 탭 · 하위 칸 · 창을 PC · 휴대폰 · 다크 모드에서, 허브아이와 같은 항목(OUT · STICK · CLIP · OVER · WRAP · ICON · SQUISH · WRAP2) + 달력 점 밀림(DOT).
+  ```
+  node docs/previews/audit_farm.js 320,340,360,390
+  node docs/previews/audit_farm.js 412,480,600,700
+  node docs/previews/audit_farm.js 768,820,900,960
+  node docs/previews/audit_farm.js 1024,1100,1180,1280
+  node docs/previews/audit_farm.js 1366,1440,1600,1920
+  ```
+  같은 5줄을 끝에 `dark`를 붙여 한 번 더 돌려요. 모두 `총 0건`이어야 해요.
+
 ## 참고
 
 - **이어 받기 문서: `docs/작업기록.md`** — claude.ai 대화에서 한 일 · 정한 규칙 · 남은 일(고객 관리 새 화면 CrmFlow 답 기다림, 카카오톡 보내기, 허브다섯메 로그인). 새 대화를 시작하면 먼저 읽어요.
