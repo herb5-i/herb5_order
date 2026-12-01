@@ -2248,7 +2248,11 @@ html.dark .td-is[style*="2f7d55"]{--c:#6cc28f!important}
 .td-pcg button{aspect-ratio:1;min-height:34px;width:100%;border:0;border-radius:50%;background:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;padding:0;cursor:pointer}.td-pcg button.red{color:#d0505f}.td-pcg button.blue{color:#3f74b8}
 .td-pcg button.tdy{box-shadow:inset 0 0 0 1.5px var(--acc)}.td-pcg button.on{background:var(--acc);color:#fff;font-weight:800}.td-pcg button:not(.on):hover{background:var(--acc2)}
 .td-pcs{margin:8px 2px 0;font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.td-pcs b{color:var(--acc)}.td-pcx{border:0;background:none;color:var(--mute);font:inherit;font-size:12.5px;text-decoration:underline;padding:4px 2px;cursor:pointer;margin-left:auto}
-@media(max-width:560px){.td-pc{padding:8px 8px 6px;max-width:none}.td-pch{margin-bottom:2px}.td-pch .tdx-sq{width:32px;height:32px;min-height:32px}.td-pch b{font-size:13.5px}.td-pcg{gap:1px 2px}.td-pcg s{font-size:11px;padding:0}.td-pcg button{aspect-ratio:auto;height:30px;min-height:30px;border-radius:10px;font-size:13px}.td-pcs{margin-top:4px;font-size:12px}}
+.td-pw{display:none}
+@media(max-width:560px){.td-pc{padding:8px;max-width:none}.td-pc>.td-pch,.td-pcg{display:none}.td-pw{display:block}.td-pch .tdx-sq{width:34px;height:34px;min-height:34px}.td-pch b{font-size:13.5px}
+.td-pwg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:4px}.td-pwg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:50px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:0;cursor:pointer}
+.td-pwg button small{font-size:10.5px;font-weight:700;color:var(--mute)}.td-pwg button.red,.td-pwg button.red small{color:#d0505f}.td-pwg button.blue,.td-pwg button.blue small{color:#3f74b8}
+.td-pwg button.tdy{box-shadow:inset 0 0 0 1.5px var(--acc)}.td-pwg button.on,.td-pwg button.on small{background:var(--acc);color:#fff}.td-pcs{margin-top:6px;font-size:12px}}
 .td-seg{display:flex;flex-wrap:wrap;gap:6px}.td-seg button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .td-seg button.on{border-color:var(--c,var(--acc));background:color-mix(in srgb,var(--c,var(--acc)) 14%,transparent);color:var(--c,var(--acc))}
 .td-fl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}
@@ -10805,7 +10809,12 @@ function tdPickHtml(A) { const ds = A.ds || [], m = A.cm || tdToday().slice(0, 7
   for (let d = 1; d <= last; d++) { const iso = m + '-' + pad2(d), on = ds.includes(iso), wd = (first + d - 1) % 7;
     cells += `<button type="button" class="iczno${on ? ' on' : ''}${iso === today ? ' tdy' : ''}${wd === 0 ? ' red' : wd === 6 ? ' blue' : ''}" data-tdpd="${iso}" aria-pressed="${on}" aria-label="${mo}월 ${d}일${on ? ' 고름' : ''}">${d}</button>`; }
   return `<div class="td-pc" role="group" aria-label="날짜 고르기"><div class="td-pch"><button type="button" class="tdx-sq iczno" data-tdpm="-1" aria-label="지난달">‹</button><b>${y}년 ${mo}월</b><button type="button" class="tdx-sq iczno" data-tdpm="1" aria-label="다음 달">›</button></div>
-    <div class="td-pcg">${cells}</div><p class="td-pcs">${ds.length ? `고른 날 <b>${ds.length}일</b> · ${esc(tdDsTxt(ds))}${ds.length > 1 ? ' <button type="button" class="td-pcx iczno" data-tdpclr="1">모두 지우기</button>' : ''}` : '날짜를 눌러 골라 주세요 · 여러 날 골라도 돼요'}</p></div>`; }
+    <div class="td-pcg">${cells}</div>${tdWeekHtml(A)}<p class="td-pcs">${ds.length ? `고른 날 <b>${ds.length}일</b> · ${esc(tdDsTxt(ds))}${ds.length > 1 ? ' <button type="button" class="td-pcx iczno" data-tdpclr="1">모두 지우기</button>' : ''}` : '날짜를 눌러 골라 주세요 · 여러 날 골라도 돼요'}</p></div>`; }
+// 휴대폰: 달력 대신 한 주 줄 (‹ 주 › 로 넘겨요)
+function tdWeekHtml(A) { const ds = A.ds || [], today = tdToday(), w0 = A.cw || (() => { const d = dOf(today); d.setDate(d.getDate() - d.getDay()); return isoDate(d); })();
+  const days = Array.from({ length: 7 }, (_, i) => { const d = dOf(w0); d.setDate(d.getDate() + i); return isoDate(d); }), a = days[0], z = days[6];
+  return `<div class="td-pw"><div class="td-pch"><button type="button" class="tdx-sq iczno" data-tdpw="-7" aria-label="지난주">‹</button><b>${tdMDs(a)} ~ ${tdMDs(z)}</b><button type="button" class="tdx-sq iczno" data-tdpw="7" aria-label="다음 주">›</button></div>
+    <div class="td-pwg">${days.map((iso, i) => { const on = ds.includes(iso); return `<button type="button" class="iczno${on ? ' on' : ''}${iso === today ? ' tdy' : ''}${i === 0 ? ' red' : i === 6 ? ' blue' : ''}" data-tdpd="${iso}" aria-pressed="${on}" aria-label="${tdMDs(iso)}${on ? ' 고름' : ''}"><small>${TD_WD[i]}</small>${Number(iso.slice(8))}</button>`; }).join('')}</div></div>`; }
 function tdAddHtml() { const A = tdAdd, wk = A.wk || [];
   return `<div class="td-af" role="group" aria-label="할 일 적기"><input type="text" id="td-an" maxlength="60" placeholder="할 일 (예: 포장재 주문하기)" aria-label="할 일" value="${esc(A.t || '')}">
     ${A.rep === 'date' ? tdPickHtml(A) : ''}
@@ -10861,6 +10870,7 @@ document.addEventListener('click', e => { if (!e.target.closest) return; let b;
   const keepA = () => { if (!tdAdd) return; const n = $('td-an'), t = $('td-at'); if (n) tdAdd.t = n.value; if (t) tdAdd.time = t.value; };
   if ((b = e.target.closest('[data-tdpd]')) && tdAdd) { keepA(); const iso = b.dataset.tdpd, ds = tdAdd.ds || []; tdAdd.ds = ds.includes(iso) ? ds.filter(x => x !== iso) : ds.concat([iso]).sort(); tdRender(); return; }
   if ((b = e.target.closest('[data-tdpm]')) && tdAdd) { keepA(); const m = tdAdd.cm || tdToday().slice(0, 7), d = new Date(+m.slice(0, 4), +m.slice(5, 7) - 1 + Number(b.dataset.tdpm), 1); tdAdd.cm = d.getFullYear() + '-' + pad2(d.getMonth() + 1); tdRender(); return; }
+  if ((b = e.target.closest('[data-tdpw]')) && tdAdd) { keepA(); const t = tdToday(), d = dOf(tdAdd.cw || t); if (!tdAdd.cw) d.setDate(d.getDate() - d.getDay()); d.setDate(d.getDate() + Number(b.dataset.tdpw)); tdAdd.cw = isoDate(d); tdRender(); return; }
   if ((b = e.target.closest('[data-tdpclr]')) && tdAdd) { keepA(); tdAdd.ds = []; tdRender(); return; }
   if ((b = e.target.closest('[data-tdrep]')) && tdAdd) { keepA(); tdAdd.rep = tdAdd.rep === b.dataset.tdrep ? 'date' : b.dataset.tdrep; tdRender(); return; }
   if ((b = e.target.closest('[data-tdwk]')) && tdAdd) { keepA(); const i = Number(b.dataset.tdwk); tdAdd.wk = tdAdd.wk.includes(i) ? tdAdd.wk.filter(v => v !== i) : tdAdd.wk.concat([i]).sort(); tdRender(); return; }
