@@ -5106,14 +5106,32 @@ const WDK = ['일', '월', '화', '수', '목', '금', '토'];
 const fmtDay = iso => { const d = dOf(iso); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WDK[d.getDay()] + ')'; };
 
 // 집계 보기용: 업로드한 날(올린 시각 기준) · 오전/오후별로 올린 파일 내용을 그대로 저장
+// 읽기 아끼기 (Firebase 무료 하루 5만 번): 최근 21일만 실시간으로 듣고, 그 전 날짜는 기기에 저장된 것을 써요 (서버에서 다시 받는 건 기기마다 하루 한 번)
+const H5_LIVE_D = 21;
+function h5ColSync(db, name, apply, onErr) {
+  const FP = firebase.firestore.FieldPath.documentId(), cut = isoDate(new Date(Date.now() - H5_LIVE_D * 864e5)), lk = 'h5_old_' + name;
+  let oldM = {}, newM = {}, oldOk = false, newOk = false;
+  const emit = () => { if (oldOk || newOk) apply(Object.assign({}, oldM, newM)); };
+  const take = qs => { const m = {}; qs.forEach(d => { m[d.id] = d.data(); }); return m; };
+  (async () => {
+    let last = 0; try { last = +localStorage.getItem(lk) || 0; } catch (e) {}
+    const q = db.collection(name).where(FP, '<', cut);
+    let qs = null;
+    if (Date.now() - last < 864e5) { try { qs = await q.get({ source: 'cache' }); if (!qs.size) qs = null; } catch (e) { qs = null; } }
+    try { if (!qs) { qs = await q.get({ source: 'server' }); try { localStorage.setItem(lk, String(Date.now())); } catch (e) {} } oldM = take(qs); oldOk = true; emit(); }
+    catch (e) { oldOk = true; emit(); if (onErr) onErr(e); }
+  })();
+  db.collection(name).where(FP, '>=', cut).onSnapshot(qs => { newM = take(qs); newOk = true; emit(); }, e => { if (onErr) onErr(e); });
+  return { put(id, v) { if (id < cut) { if (v) oldM[id] = v; else delete oldM[id]; } } };   // 이 기기에서 지난 날짜를 고쳤을 때 바로 반영
+}
+let uplSync = null, histSync = null;
 let upl = {}, uplDb = null, uplRulesKey = '';
 const uplCache = new Map();
 function uplInit(db) {
   if (db) {
     uplDb = db;
-    try { db.collection('uploads').onSnapshot(qs => {
-      const next = {}, list = qs.docs || (qs.forEach ? (() => { const a = []; qs.forEach(x => a.push(x)); return a; })() : []);
-      list.forEach(d => { const v = d.data(); if (v && (v.am || v.pm)) next[d.id] = v; });
+    try { uplSync = h5ColSync(db, 'uploads', all => {
+      const next = {}; Object.keys(all).forEach(id => { const v = all[id]; if (v && (v.am || v.pm)) next[id] = v; });
       upl = next; uplRev++; uplCache.clear(); if (!$('v-sum').classList.contains('hidden')) renderSum(); else renderSumCal(); if (stkOpen()) renderStock(); homeSoon();
     }, () => {}); } catch (e) {}
   } else { try { upl = JSON.parse(localStorage.getItem('herb5_uploads') || '{}') || {}; } catch (e) { upl = {}; } }
@@ -5122,6 +5140,7 @@ let uplRev = 0;
 async function uplWrite(day, entry) {
   uplRev++;
   if (entry) upl[day] = entry; else delete upl[day]; [...uplCache.keys()].forEach(k => { if (k.startsWith(day)) uplCache.delete(k); });
+  if (uplSync) uplSync.put(day, entry);
   if (uplDb) { if (entry) await uplDb.doc('uploads/' + day).set(entry); else await uplDb.doc('uploads/' + day).delete(); }
   else { try { localStorage.setItem('herb5_uploads', JSON.stringify(upl)); } catch (e) { throw new Error('이 브라우저 저장 공간이 꽉 찼어요'); } }
   if (stkOpen()) renderStock(); homeSoon();
@@ -5146,9 +5165,9 @@ function histInit(db) {
     histDb = db;
     const t = setTimeout(() => { if (!Object.keys(hist).length) $('histmsg').textContent = '기록을 아직 불러오지 못했어요'; }, 10000);
     try {
-      db.collection('history').onSnapshot(qs => {
+      histSync = h5ColSync(db, 'history', all => {
         clearTimeout(t); $('histmsg').textContent = '';
-        const next = {}, list = qs.docs || (qs.forEach ? (() => { const a = []; qs.forEach(x => a.push(x)); return a; })() : []); list.forEach(d => { const v = d.data(); if (v && Array.isArray(v.rows) && v.rows.length) next[d.id] = v; });
+        const next = {}; Object.keys(all).forEach(id => { const v = all[id]; if (v && Array.isArray(v.rows) && v.rows.length) next[id] = v; });
         hist = next; histCache.clear(); renderHist();
       }, err => { clearTimeout(t); $('histmsg').textContent = '기록을 불러오지 못했어요 (' + ((err && err.code) || '') + ')'; });
     } catch (e) { clearTimeout(t); }
@@ -5161,6 +5180,7 @@ function histPersistLocal() { try { localStorage.setItem('herb5_history', JSON.s
 async function histWrite(d, entry) {
   if (entry) hist[d] = entry; else delete hist[d];
   [...histCache.keys()].forEach(k => { if (k === d || k.startsWith(d + '|')) histCache.delete(k); });
+  if (histSync) histSync.put(d, entry);
   if (histDb) { if (entry) await histDb.doc('history/' + d).set(entry); else await histDb.doc('history/' + d).delete(); }
   else if (!histPersistLocal()) throw new Error('이 브라우저 저장 공간이 꽉 찼어요. 기록 백업(⬇) 후 오래된 날짜를 지워 주세요.');
 }
@@ -10868,7 +10888,7 @@ async function c24Call(path, opt) {
   let r = await go(false);
   if (r.status === 401 || r.status === 403) { const d0 = await r.clone().json().catch(() => ({})); if (d0.error === 'member' || d0.error === 'login') r = await go(true); }   // 로그인 출입증이 오래됐으면 새로 받아서 한 번 더
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error(d.message || ('중계 서버 오류 ' + r.status)); e.code = d.error; throw e; }
+  if (!r.ok) { const e = new Error(/계정 확인 429/.test(d.message || '') ? '오늘 Firebase 무료 사용량(하루 읽기 5만 번)을 다 썼어요. 오후 5시(한국 시간)에 다시 풀려요' : (d.message || ('중계 서버 오류 ' + r.status))); e.code = d.error; throw e; }
   return d;
 }
 function c24ScopeTxt(sc) { const M = { read_order: '주문 읽기', write_order: '주문 쓰기', read_shipping: '배송 읽기', read_community: '게시판 읽기', read_product: '상품 읽기', write_product: '상품 쓰기', read_category: '상품분류 읽기', read_salesreport: '매출통계 읽기', read_application: '앱 읽기', write_application: '앱 쓰기' };
