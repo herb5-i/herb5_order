@@ -9,7 +9,7 @@ const WS = (process.argv[2] || '340,390,768,1280').split(',').map(Number);
 const DARK = process.argv[3] === 'dark';
 const html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body>' + fs.readFileSync(path.join(__dirname, 'FarmOrder.html'), 'utf8') + '</body></html>';
 const VIEWS = [['both', 'pc'], ['admin', 'pc'], ['admin', 'mob'], ['client', 'pc'], ['client', 'mob']];
-const APAGES = ['home', 'orders', 'pre', 'proxy', 'pack', 'crm', 'req', 'comp', 'stock', 'qna', 'biz'];
+const APAGES = ['home', 'iss', 'orders', 'pre', 'proxy', 'pack', 'stock', 'hvp', 'hvr', 'lot', 'share', 'crm', 'biz', 'req', 'sale', 'buy', 'quote', 'money', 'staff', 'qna'];
 const CTABS = ['amt', 'unpaid', 'long', 'item', 'surge', 'new'];
 const CPAGES = ['home', 'shop', 'hist', 'pay', 'qna'];
 
@@ -41,7 +41,7 @@ function CHECK(sel) {
     b.querySelectorAll('.dots i').forEach(i => { const q = i.getBoundingClientRect(); if (q.top < s.bottom - .5 || q.bottom > br.bottom + .5 || q.left < br.left || q.right > br.right) out.push('DOT 점이 밀림 ' + b.textContent); });
     const d = b.querySelector('.dots').getBoundingClientRect(); if (d.width && Math.abs((d.left + d.right) / 2 - cx) > 1.5) out.push('DOT 점이 가운데가 아님 ' + b.textContent); });
   // 겹침
-  const L = []; all.forEach(e => { const cs = vis(e); if (!cs || +cs.opacity < .2) return; if (e.closest('svg,.cg,.bars,.mini,.toast,.ov,.cartbar')) return;
+  const L = []; all.forEach(e => { const cs = vis(e); if (!cs || +cs.opacity < .2) return; if (e.closest('svg,.cg,.bars,.mini,.toast,.ov,.cartbar,.sug')) return; { const sg = [...F.querySelectorAll('.sug:not([hidden])')]; if (sg.some(g => { const q = g.getBoundingClientRect(), r = e.getBoundingClientRect(); return r.bottom > q.top && r.top < q.bottom && r.right > q.left && r.left < q.right; })) return; }
     const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); if (!own && !/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) return;
     let r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
     for (let a = e.parentElement; a && a !== F; a = a.parentElement) { const c = getComputedStyle(a); if (/(auto|scroll|hidden)/.test(c.overflowY + c.overflowX)) { const q = a.getBoundingClientRect(); const l = Math.max(r.left, q.left), t = Math.max(r.top, q.top), rr = Math.min(r.right, q.right), bb = Math.min(r.bottom, q.bottom); if (rr - l < 4 || bb - t < 4) return; r = { left: l, top: t, right: rr, bottom: bb, width: rr - l, height: bb - t }; } }
@@ -66,15 +66,28 @@ function CHECK(sel) {
     if (view !== 'client') {
       for (const k of APAGES) await run('관리 ' + k, '#fa', new Function(`document.querySelector('#fa [data-act=apg][data-k=${k}]').click()`));
       for (const t of CTABS) await run('관리 고객분석/' + t, '#fa', new Function(`document.querySelector('#fa [data-act=apg][data-k=crm]').click();document.querySelector('#fa [data-act=actab][data-k=${t}]').click()`));
-      await run('관리 주문창(상품주문)', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=orders]').click(); document.querySelector('#fa [data-act=aflt][data-k="0"]').click(); document.querySelector('#fa tr[data-act=aopen]').click(); document.querySelector('#fa [data-act=awk]').click(); });
-      await run('관리 주문창(준비중)', '#fa', () => { document.querySelector('#fa [data-act=aclose]').click(); document.querySelector('#fa [data-act=aflt][data-k="1"]').click(); document.querySelector('#fa tr[data-act=aopen]').click(); document.querySelector('#fa [data-act=asent][data-v="-1"]').click(); });
+      for (const k of ['0', '1', '2', '3', '4', 'r']) await run('관리 주문처리현황 칸 ' + k, '#fa', new Function(`document.querySelector('#fa [data-act=apg][data-k=home]').click();document.querySelector('#fa [data-act=aosb][data-k="${k}"]').click()`));
+      await run('관리 주문처리현황 품목별', '#fa', () => { document.querySelector('#fa [data-act=aosb][data-k="0"]').click(); document.querySelector('#fa [data-act=aosv][data-k=item]').click(); });
+      await run('관리 수확지시 채우기', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=hvp]').click(); document.querySelector('#fa [data-act=hvfill]').click(); });
+      for (const r of ['곤지암', '서울', '평창']) await run('관리 수확지시 ' + r, '#fa', new Function(`document.querySelector('#fa [data-act=areg][data-k=${r}]').click()`));
+      await run('관리 수확실적 평창', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=hvr]').click(); });
+      await run('관리 이슈 등록 창', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=iss]').click(); document.querySelector('#fa [data-act=inew]').click(); });
+      await run('관리 이슈 보기 창', '#fa', () => { document.querySelector('#fa [data-act=aclose]').click(); document.querySelector('#fa #sl-iss tr[data-act=iopen]').click(); });
+      await run('관리 이슈 날짜', '#fa', () => { document.querySelector('#fa [data-act=aclose]').click(); document.querySelector('#fa [data-act=iday][data-k="2026-11-30"]').click(); });
+      await run('관리 품목 서랍', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=stock]').click(); document.querySelector('#fa [data-act=pdraw]').click(); });
+      await p.evaluate(() => document.querySelector('#fa [data-act=aclose]').click());
+      await p.fill('#fa .sin[data-sk=stk]', '탕'); await run('관리 재고 검색 + 후보', '#fa');
+      await p.fill('#fa .sin[data-sk=go]', 'ㅅㅎ'); await run('관리 바로가기 후보', '#fa');
+      await p.evaluate(() => { document.querySelector('#fa .sin[data-sk=go]').value = ''; document.querySelectorAll('#fa .sug').forEach(x => x.hidden = true); });
+      await run('관리 주문창(상품주문)', '#fa', () => { document.querySelector('#fa [data-act=apg][data-k=orders]').click(); document.querySelector('#fa [data-act=aflt][data-k="0"]').click(); document.querySelector('#fa #sl-ord tr[data-act=aopen]').click(); document.querySelector('#fa [data-act=awk]').click(); });
+      await run('관리 주문창(준비중)', '#fa', () => { document.querySelector('#fa [data-act=aclose]').click(); document.querySelector('#fa [data-act=aflt][data-k="1"]').click(); document.querySelector('#fa #sl-ord tr[data-act=aopen]').click(); document.querySelector('#fa [data-act=asent][data-v="-1"]').click(); });
       await run('관리 문의창', '#fa', () => { document.querySelector('#fa [data-act=aclose]').click(); document.querySelector('#fa [data-act=apg][data-k=qna]').click(); document.querySelector('#fa [data-act=aqa]').click(); });
       await p.evaluate(() => { const x = document.querySelector('#fa [data-act=aclose]'); x && x.click(); document.querySelector('#fa [data-act=apg][data-k=home]').click(); });
     }
     if (view !== 'admin') {
       for (const k of CPAGES) await run('업체 ' + k, '#fc', new Function(`document.querySelector('#fc [data-act=cpg][data-k=${k}]').click()`));
       await run('업체 단가표', '#fc', () => { document.querySelector('#fc [data-act=cpg][data-k=shop]').click(); document.querySelector('#fc [data-act=cview][data-k=tbl]').click(); });
-      await run('업체 담기 + 장바구니', '#fc', () => { document.querySelector('#fc [data-act=cview][data-k=buy]').click(); document.querySelector('#fc .plist [data-act=cq][data-k=p4][data-v="1"]').click(); document.querySelector('#fc .plist [data-act=cq][data-k=p1][data-v="1"]').click(); });
+      await run('업체 담기 + 장바구니', '#fc', () => { document.querySelector('#fc [data-act=cview][data-k=buy]').click(); document.querySelector('#fc .plist [data-act=copt][data-k=p2][data-v="2"]').click(); document.querySelector('#fc .plist [data-act=cq][data-k=p2][data-v="1"]').click(); document.querySelector('#fc .plist [data-act=cq][data-k=p13][data-v="1"]').click(); });
       await run('업체 주문서', '#fc', () => document.querySelector('#fc [data-act=csheet][data-k=checkout]').click());
       await run('업체 적어서 주문', '#fc', () => { document.querySelector('#fc [data-act=cclose]').click(); document.querySelector('#fc [data-act=cpg][data-k=home]').click(); document.querySelector('#fc [data-act=csheet][data-k=kakao]').click(); document.querySelector('#fc [data-act=cparse]').click(); });
       await run('업체 예약 문의', '#fc', () => { document.querySelector('#fc [data-act=cclose]').click(); document.querySelector('#fc [data-act=csheet][data-k=rsv]').click(); });
