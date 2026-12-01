@@ -1,0 +1,428 @@
+<title>허브다섯메 업체 주문</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for a herb nursery and the shops that buy from it
+   IDEA two linked apps on one sheet: the farm's order desk (sample screenshot layout) and the business customer's order app
+   PICTURE the live dashboard + phone order app side by side; an order placed on the phone lands on the desk at once
+   COLOUR cool grey ground, white cards, violet #5b4cf5 lead, navy #2e3a8c support, orange for warnings
+   TYPE Noto Sans KR throughout
+   LAYOUT laptop: desk (sidebar + cards) left, phone app right; phone: one app at a time, bottom tab bar */
+:root{color-scheme:light dark;--page:light-dark(#e8eaf0,#0b0c10);--bg:light-dark(#f3f4f8,#111318);--card:light-dark(#fff,#1a1d24);--ink:light-dark(#1b1d29,#e8eaf0);--mute:light-dark(#6b7080,#9aa0ad);--line:light-dark(#e6e8ef,#2a2e38);--soft:light-dark(#f6f7fa,#20242c);--acc:light-dark(#5b4cf5,#968cff);--acc2:light-dark(#efedff,#272348);--navy:light-dark(#2e3a8c,#7d8ee6);--gray:light-dark(#8b8f9c,#5a5f6c);--warn:light-dark(#d9580b,#ff9a52);--warnBg:light-dark(#fff3e8,#33230f);--bad:light-dark(#d92d20,#ff7a70);--badBg:light-dark(#fdeceb,#3a1f1d);--ok:light-dark(#12865a,#4cd39a);--okBg:light-dark(#e7f6ef,#15302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1440px;margin:0 auto;padding-block:22px 60px;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:16px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:8px;font-weight:600;font-size:14px;color:var(--mute);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.seg button:disabled{opacity:.4;cursor:default}
+.bar small{color:var(--mute);font-weight:600}
+.stage{display:grid;gap:18px;align-items:start}
+.stage.both{grid-template-columns:minmax(0,1fr) 390px}
+@media(max-width:1180px){.stage.both{grid-template-columns:minmax(0,1fr)}.stage.both .fcli{justify-self:center}}
+.flabel{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 6px 4px}
+.frame{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;container-type:inline-size}
+.frame.mob{width:min(390px,100%);height:min(800px,calc(100svh - 40px));display:flex;flex-direction:column;margin-inline:auto;border-radius:28px;border:8px solid light-dark(#1b1d29,#2a2e38)}
+.stage.both .fcli{position:sticky;top:12px}
+.frame.mob .scr{flex:1;overflow-y:auto;scrollbar-width:none}
+.frame.mob .scr::-webkit-scrollbar{display:none}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* shared bits */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.ch h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.ch .basis{font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:4px}
+.ch .basis::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--line)}
+.more{margin-left:auto;border:0;background:none;color:var(--mute);font-size:12.5px;white-space:nowrap;padding:2px 0}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap;background:var(--soft);color:var(--mute)}
+.chip.s0{background:var(--warnBg);color:var(--warn)}.chip.s1{background:var(--acc2);color:var(--acc)}.chip.s2{background:light-dark(#e8ecfb,#1e2547);color:var(--navy)}.chip.s3{background:var(--okBg);color:var(--ok)}.chip.s9{background:var(--badBg);color:var(--bad)}
+.nw{white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.arm{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps{display:flex;gap:4px;margin:8px 0}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--acc)}
+.stl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
+.stl b{color:var(--acc)}
+.empty{padding:22px;text-align:center;color:var(--mute);font-size:14px}
+/* ---------- 주문관리(관리자) ---------- */
+.adm{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100%}
+.side{background:var(--card);border-right:1px solid var(--line);padding:22px 16px}
+.brand{font-size:19px;font-weight:800;line-height:1.3;letter-spacing:-.02em;margin:0 0 18px 6px}
+.who{display:flex;align-items:center;margin:0 0 6px 6px}.who b{font-size:14px;display:block}.who small{color:var(--mute);font-size:12px}
+.who button{margin-left:auto;border:0;background:none;color:var(--mute);padding:4px}
+.golink{border:0;background:none;color:var(--mute);font-size:12px;text-decoration:underline;margin:0 0 22px 6px;padding:0;display:inline-flex;align-items:center;gap:2px}
+.mg{margin-bottom:12px}
+.mg>b{display:flex;align-items:center;gap:8px;font-size:14.5px;padding:6px}
+.mg button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 6px 6px 32px;font-size:13.5px;color:var(--mute);border-radius:8px}
+.mg button.on{color:var(--acc);font-weight:700;background:var(--acc2)}
+.amain{padding:24px 26px 30px;display:flex;flex-direction:column;gap:16px}
+.hello{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.hello h2{margin:0;font-size:25px;letter-spacing:-.02em}
+.dl{margin-left:auto;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.dl b{color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{padding:0 18px;border-left:1px solid var(--line)}
+.kpi:first-child{padding-left:0;border-left:0}
+.kpi small{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
+.kpi .v{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.kpi.hi .v{color:var(--acc)}
+.kpi.wn .v{color:var(--warn)}
+.kpi .sub{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;margin-top:2px;white-space:nowrap}
+.r2{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px}
+.stats button{border:0;background:none;padding:2px 0;font-size:14px;font-weight:700;white-space:nowrap}
+.stats b{margin-left:6px;color:var(--mute)}
+.stats b.hot{color:var(--acc)}.stats b.wn{color:var(--warn)}
+.stats button.pulse b{animation:pl 1s 3}
+@keyframes pl{50%{background:var(--acc2);border-radius:4px}}
+.r3{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2fr);gap:16px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:200px;align-items:end;border-bottom:1px solid var(--line);padding-top:20px}
+.bars button{border:0;background:none;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0;gap:4px}
+.bars .bv{font-size:12px;color:var(--ink);font-weight:600}
+.bars .bb{width:min(22px,70%);background:var(--gray);border-radius:3px 3px 0 0;min-height:2px}
+.bars button.on .bb{background:var(--acc)}
+.bars button.past .bb{background:var(--navy)}
+.bx{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+.cal2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);margin:-18px -20px;min-height:100%}
+.cal2>div{padding:18px 20px}
+.cal2>div+div{border-left:1px solid var(--line)}
+.mh{display:flex;align-items:center;justify-content:space-between;font-weight:800;margin:4px 0 8px}
+.mh button{border:0;background:none;color:var(--mute);padding:4px 8px;font-size:18px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:13px;row-gap:2px}
+.cg .w{font-size:11.5px;color:var(--mute);padding:4px 0}
+.cg .w.sun,.cg button.sun{color:var(--bad)}
+.cg button{border:0;background:none;height:34px;display:grid;place-items:center;position:relative;padding:0}
+.cg button span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+.cg button.out{color:var(--line)}
+.cg button.td span{background:var(--ink);color:var(--card);font-weight:700}
+.cg button.sel span{background:var(--navy);color:#fff;font-weight:700}
+.cg button.dot::after{content:"";position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:var(--ink)}
+.dlh{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:700}
+.dlh small{margin-left:auto;font-weight:500;color:var(--mute);font-size:12.5px}
+.dlh small b{color:var(--acc)}
+.olist{max-height:300px;overflow-y:auto;scrollbar-width:none}
+.olist::-webkit-scrollbar{display:none}
+.orow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 2px;align-items:start}
+.orow:last-child{border-bottom:0}
+.orow .on1{font-size:11.5px;color:var(--mute)}
+.orow .on2{font-weight:700;font-size:14px}
+.orow .on3{font-size:12.5px;color:var(--mute)}
+.orow .no{font-size:12px;color:var(--mute);text-align:right;white-space:nowrap}
+.orow .warn{grid-column:2/-1;font-size:12px;color:var(--warn)}
+.r4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pk{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:0 14px;font-size:13.5px}
+.pk>*{padding:6px 0;border-bottom:1px solid var(--line)}
+.pk .h{font-size:12px;color:var(--mute);font-weight:600}
+.pk .r{text-align:right;white-space:nowrap}
+.pk .lack{color:var(--bad);font-weight:700}
+.qa{display:flex;flex-direction:column}
+.qa button{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:9px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.qa button:last-child{border-bottom:0}
+.qa b{font-size:14px}.qa small{font-size:11.5px;color:var(--mute);font-weight:400;margin-left:6px}
+.qa p{margin:0;grid-column:1;font-size:12.5px;color:var(--mute);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.qa .chip{grid-row:1/3;grid-column:2;align-self:center}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.tbl tr[data-act]{cursor:pointer}
+.tbl tr[data-act]:hover td{background:var(--soft)}
+.scroll{overflow-x:auto}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.plan{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.plan li{margin:4px 0}
+.bnav{display:none}
+@container (max-width:1100px){.r3{grid-template-columns:minmax(0,1fr)}.r4{grid-template-columns:repeat(2,minmax(0,1fr))}.r4>:first-child{grid-column:1/-1}}
+@container (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}.kpi:nth-child(3){border-left:0;padding-left:0}.r2{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:700px){
+.adm{grid-template-columns:minmax(0,1fr)}.side{display:none}.amain{padding:16px 14px 20px;gap:12px}
+.hello h2{font-size:21px}.dl{margin-left:0}
+.card{padding:16px}.kpi .v{font-size:19px}
+.cal2{grid-template-columns:minmax(0,1fr)}.cal2>div+div{border-left:0;border-top:1px solid var(--line)}
+.r4{grid-template-columns:minmax(0,1fr)}
+.bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.bnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);padding:4px 0;position:relative}
+.bnav button.on{color:var(--acc);font-weight:700}
+.bnav .bd{position:absolute;top:0;left:calc(50% + 6px);background:var(--bad);color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:0 5px;line-height:16px}
+.mtbl thead{display:none}.mtbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid var(--line)}.mtbl td{border:0;padding:1px 0}.mtbl td.hm{display:none}
+}
+/* ---------- 업체 주문앱 ---------- */
+.cli{min-height:100%;display:flex;flex-direction:column}
+.ctop{display:flex;align-items:center;gap:18px;background:var(--card);border-bottom:1px solid var(--line);padding:12px 22px}
+.ctop .lg{font-weight:800;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.ctop .lg small{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.cnav{display:flex;gap:2px}
+.cnav button{border:0;background:none;padding:8px 12px;border-radius:8px;font-weight:600;color:var(--mute);white-space:nowrap}
+.cnav button.on{color:var(--acc);background:var(--acc2)}
+.cart-b{margin-left:auto;position:relative}
+.cart-b .bd,.ctab .bd{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;font-size:10.5px;font-weight:800;border-radius:99px;padding:0 5px;line-height:17px}
+.cbody{padding:20px 22px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.hi2{margin:0;font-size:22px;letter-spacing:-.02em}
+.hi2 small{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-top:2px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.big{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.lim{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.lim i{display:block;height:100%;background:var(--navy)}
+.lim i.wn{background:var(--warn)}
+.qk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qk button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.qk button b{font-size:14.5px}.qk button small{color:var(--mute);font-size:12px}
+.qk .ic{width:22px;height:22px;color:var(--acc)}
+.fav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fav>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.fav b{font-size:14px}.fav small{color:var(--mute);font-size:12px}
+.shop{display:grid;grid-template-columns:160px minmax(0,1fr) 280px;gap:16px;align-items:start}
+.cats{display:flex;flex-direction:column;gap:2px;position:sticky;top:0}
+.cats button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px;font-weight:600;color:var(--mute);white-space:nowrap}
+.cats button.on{background:var(--acc2);color:var(--acc)}
+.srch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:10px}
+.srch input{border:0;background:none;outline:0;padding:11px 0;width:100%;font-size:16px}
+.srch .ic{color:var(--mute)}
+.plist{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center}
+.prow:last-child{border-bottom:0}
+.prow .pn{font-weight:700;font-size:14.5px}
+.prow .pn mark{background:light-dark(#ffe58a,#6b5300);color:inherit;border-radius:2px}
+.prow .pm{font-size:12.5px;color:var(--mute)}
+.prow .pp{font-size:13.5px}
+.prow .pp s{color:var(--mute);font-size:12px;margin-left:4px}
+.stk{font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px}
+.stk.ok{background:var(--okBg);color:var(--ok)}.stk.low{background:var(--warnBg);color:var(--warn)}.stk.no{background:var(--badBg);color:var(--bad)}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;grid-row:1/4;grid-column:2}
+.stp button{border:0;background:var(--soft);width:36px;height:36px;font-size:18px;font-weight:700}
+.stp span{min-width:44px;text-align:center;font-weight:800;font-size:14px;white-space:nowrap}
+.alert-b{grid-row:1/4;grid-column:2}
+.cartp{position:sticky;top:0}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.cl small{color:var(--mute)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin:10px 0}
+.cartbar{display:none}
+.ctab{display:none}
+.hist{display:flex;flex-direction:column;gap:10px}
+.hcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.hcard .t1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hcard .t1 small{color:var(--mute);font-size:12px}
+.hcard .t1 .amt{margin-left:auto;font-weight:800;white-space:nowrap}
+.hcard .t2{font-size:13.5px;margin:6px 0 2px}
+.hcard .t3{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hcard .t3 .btn{padding:6px 10px;font-size:13px}
+.trk{font-size:12.5px;color:var(--mute)}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld>b{font-size:13.5px}
+.fld input,.fld textarea{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+.dchips{display:flex;gap:6px;flex-wrap:wrap}
+.dchips button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;min-width:58px}
+.dchips button small{font-size:11px;color:var(--mute);font-weight:500}
+.dchips button.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.dchips button:disabled{opacity:.4;text-decoration:line-through}
+.radio{display:flex;flex-direction:column;gap:6px}
+.radio label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
+.radio input{accent-color:var(--acc);width:18px;height:18px}
+.parsed{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.parsed div{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:6px 10px;border-radius:8px;background:var(--soft)}
+.parsed div.miss{background:var(--badBg);color:var(--bad)}
+@container (max-width:860px){.shop{grid-template-columns:150px minmax(0,1fr)}.cartp{display:none}.cartbar{display:flex}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cgrid>:first-child{grid-column:1/-1}.fav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:640px){
+.ctop{padding:12px 16px}.cnav{display:none}.cart-b{display:none}
+.cbody{padding:14px 14px 18px;gap:12px}
+.cgrid{grid-template-columns:minmax(0,1fr)}
+.qk{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.qk button{padding:10px;align-items:center;text-align:center}.qk button small{display:none}.qk button b{font-size:13px}
+.shop{grid-template-columns:minmax(0,1fr)}
+.cats{flex-direction:row;overflow-x:auto;scrollbar-width:none;position:static;gap:6px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;background:var(--card)}
+.cats button.on{border-color:var(--acc)}
+.ctab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.ctab button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);padding:4px 0;position:relative}
+.ctab button.on{color:var(--acc);font-weight:700}
+.ctab .bd{top:0;right:auto;left:calc(50% + 6px)}
+}
+.cartbar{position:sticky;bottom:0;margin:0 -14px -18px;padding:10px 14px;background:var(--card);border-top:1px solid var(--line);align-items:center;gap:10px}
+.cartbar div{flex:1;font-size:13.5px}.cartbar b{font-size:15px}
+/* overlay / toast */
+.ov{position:absolute;inset:0;background:rgba(10,12,20,.45);display:flex;align-items:flex-start;justify-content:center;padding:20px 16px;z-index:20}
+.frame.mob .ov{position:absolute;align-items:flex-end;padding:0}
+.sheet{background:var(--card);border-radius:16px;width:min(560px,100%);max-height:calc(100svh - 40px);overflow-y:auto;padding:20px;scrollbar-width:none}
+.frame.mob .sheet{border-radius:18px 18px 0 0;max-height:88%}
+.sheet h3{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sheet h3 .x{margin-left:auto;border:0;background:none;font-size:22px;color:var(--mute);padding:0 4px}
+.sheet .sub{color:var(--mute);font-size:13px;margin-bottom:12px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:13.5px;margin:12px 0}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.wbox{background:var(--warnBg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts .btn.p{flex:1}
+.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:76px;background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:30;max-width:90%;box-shadow:0 6px 20px rgba(0,0,0,.18);animation:tin .25s}
+.frame:not(.mob) .toast{top:16px;bottom:auto}
+@keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<div class="wrap">
+  <h1>허브다섯메 업체 주문 · 주문관리</h1>
+  <p class="lead">업체가 휴대폰으로 주문하면 농장 주문관리 화면에 바로 들어와요. 관리에서 상태를 바꾸면 업체 앱에도 바로 보여요. 오른쪽 휴대폰에서 [주문하기]로 담고 주문해 보세요.</p>
+  <div class="bar">
+    <div class="seg" id="vw"><button data-v="both" aria-pressed="true">나란히 보기</button><button data-v="admin" aria-pressed="false">주문관리</button><button data-v="client" aria-pressed="false">업체 주문앱</button></div>
+    <div class="seg" id="dv"><button data-d="pc" aria-pressed="true">PC</button><button data-d="mob" aria-pressed="false">휴대폰</button></div>
+    <div class="seg" id="th"><button data-t="light" aria-pressed="true">밝게</button><button data-t="dark" aria-pressed="false">어둡게</button></div>
+    <small id="dvhint">나란히 보기: 주문관리는 PC, 업체 앱은 휴대폰으로 보여요</small>
+  </div>
+  <div class="stage both" id="stage">
+    <div class="fadm"><p class="flabel">농장 · 주문관리 (사장님 · 직원)</p><div class="frame" id="fa"></div></div>
+    <div class="fcli"><p class="flabel">업체 · 주문앱 (초록정원 화원으로 로그인)</p><div class="frame mob" id="fc"></div></div>
+  </div>
+  <p class="note">모든 업체 · 주문 · 금액은 예시예요. 오늘은 2026년 12월 1일(화) 오전 11:48로 맞춰 두었어요.</p>
+</div>
+
+<script>
+{
+const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M16 4.5a3.5 3.5 0 0 1 0 7M22 21c0-3-1.8-5.6-4.5-6.6"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5.9z"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',won:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',redo:'<path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',msg:'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/>',truck:'<path d="M1 4h14v12H1zM15 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>'};
+const ic=(k)=>'<svg class="ic" viewBox="0 0 24 24">'+IC[k]+'</svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W=n=>Math.round(n).toLocaleString('ko-KR');
+const TODAY='2026-12-01',HOLI=['2026-12-25'];
+const dt=s=>new Date(s+'T00:00:00Z');
+const ds=d=>d.toISOString().slice(0,10);
+const add=(s,n)=>{const d=dt(s);d.setUTCDate(d.getUTCDate()+n);return ds(d)};
+const dow=s=>dt(s).getUTCDay();
+const WD='일월화수목금토';
+const md=s=>(+s.slice(5,7))+'.'+(+s.slice(8))+'('+WD[dow(s)]+')';
+const off=s=>dow(s)===0||HOLI.includes(s);
+const nextShip=s=>{let d=add(s,1);while(off(d))d=add(d,1);return d};
+const ST=['접수','확인','포장중','출고','도착'];
+const P=[['p1','프렌치라벤다','라벤더','10.5cm 포트',2400,24,38],['p2','잉글리쉬라벤다','라벤더','10.5cm 포트',2600,24,12],['p3','스위트라벤다','라벤더','12cm 화분',4200,15,6],['p4','로즈마리','로즈마리','10.5cm 포트',2200,24,64],['p5','황금로즈마리','로즈마리','10.5cm 포트',2800,24,4],['p6','클리핑로즈마리','로즈마리','10.5cm 포트',2600,24,0],['p7','파인애플세이지','세이지','10.5cm 포트',2400,24,22],['p8','체리세이지','세이지','10.5cm 포트',2400,24,15],['p9','핫립세이지','세이지','12cm 화분',3800,15,9],['p10','애플민트','민트','10.5cm 포트',1900,24,55],['p11','페퍼민트','민트','10.5cm 포트',1900,24,40],['p12','스피아민트','민트','10.5cm 포트',1900,24,31],['p13','쵸코민트','민트','10.5cm 포트',2100,24,3],['p14','레몬타임','타임','9cm 포트',2000,30,18],['p15','커몬타임','타임','9cm 포트',1900,30,26],['p16','로즈제라늄','제라늄','10.5cm 포트',2500,24,14],['p17','애플제라늄','제라늄','10.5cm 포트',2500,24,0],['p18','스위트바질','요리 허브','9cm 포트',1800,30,33],['p19','이탈리안파슬리','요리 허브','9cm 포트',1800,30,20],['p20','로케트(루꼴라)','요리 허브','9cm 포트',1700,30,12],['p21','레몬밤','요리 허브','10.5cm 포트',2000,24,17],['p22','비올라','식용꽃','9cm 포트',1500,30,48],['p23','나스터튬(한련화)','식용꽃','10.5cm 포트',2200,24,10],['p24','보리지','식용꽃','10.5cm 포트',2300,24,7]].map(a=>({id:a[0],n:a[1],cat:a[2],size:a[3],price:a[4],per:a[5],stock:a[6]}));
+const PB={};P.forEach(p=>PB[p.id]=p);
+const CATS=['전체','라벤더','로즈마리','세이지','민트','타임','제라늄','요리 허브','식용꽃'];
+const C=[{id:'c1',n:'초록정원 화원',g:'A',disc:.10,limit:3000000,unpaid:820000,addr:['본점 · 경기 고양시 (예시)','하우스 창고 · 경기 파주시 (예시)']},{id:'c2',n:'숲속카페 연남',g:'B',disc:.05,limit:1000000,unpaid:0},{id:'c3',n:'한빛조경',g:'A',disc:.10,limit:5000000,unpaid:2150000},{id:'c4',n:'봄날플라워',g:'B',disc:.05,limit:1500000,unpaid:310000},{id:'c5',n:'그린랜드 원예',g:'C',disc:0,limit:800000,unpaid:760000},{id:'c6',n:'해오름 농원',g:'B',disc:.05,limit:2000000,unpaid:0},{id:'c7',n:'라온 가든센터',g:'A',disc:.10,limit:4000000,unpaid:1240000}];
+const CB={};C.forEach(c=>CB[c.id]=c);
+const ME='c1';
+const unitP=(p,cid)=>Math.round(p.price*(1-CB[cid].disc)/10)*10;
+const panP=(p,cid)=>unitP(p,cid)*p.per;
+const otot=o=>o.items.reduce((s,i)=>s+panP(PB[i.p],o.c)*i.q,0);
+const osum=o=>{const f=PB[o.items[0].p].n;return o.items.length>1?f+' 외 '+(o.items.length-1)+'개':f};
+const opan=o=>o.items.reduce((s,i)=>s+i.q,0);
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const O=[];const seq={};
+function mk(d,c,items,st,extra){seq[d]=(seq[d]||0)+1;const o=Object.assign({no:'HF'+d.replace(/-/g,'').slice(2)+'-'+String(seq[d]).padStart(3,'0'),d,c,items,st,ship:nextShip(d),to:0,memo:'',inv:'',via:'앱'},extra||{});O.push(o);return o}
+for(let d='2026-11-02';d<TODAY;d=add(d,1)){if(off(d))continue;const n=2+Math.floor(rnd()*3);for(let k=0;k<n;k++){const its=[];const m=1+Math.floor(rnd()*3);for(let j=0;j<m;j++){const p=pick(P);if(!its.find(x=>x.p===p.id))its.push({p:p.id,q:1+Math.floor(rnd()*3)})}const c=k===0&&dow(d)%2?'c1':pick(C).id;mk(d,c,its,d<'2026-11-30'?4:3,{inv:d>='2026-11-30'?'화물 예시-'+(4100+O.length):''})}}
+mk(TODAY,'c3',[{p:'p4',q:4},{p:'p10',q:3},{p:'p16',q:2}],2,{via:'전화 · 대신 등록'});
+mk(TODAY,'c1',[{p:'p1',q:2},{p:'p4',q:2},{p:'p22',q:1}],1,{memo:'오전 도착 부탁드려요'});
+mk(TODAY,'c4',[{p:'p7',q:1},{p:'p8',q:1}],1);
+mk(TODAY,'c5',[{p:'p2',q:1},{p:'p13',q:1}],0);
+mk(TODAY,'c7',[{p:'p4',q:2},{p:'p11',q:2},{p:'p14',q:1}],0,{req:'로즈마리 2판 → 3판으로 바꿔 주세요'});
+mk(TODAY,'c2',[{p:'p18',q:1},{p:'p20',q:1}],0,{memo:'뒷문으로 넣어 주세요'});
+const Q=[{c:'c4',t:'반품 문의',b:'체리세이지 한 판 잎끝이 말라서 왔어요. 사진 보내 드려요.',at:'12.01 10:12',st:0},{c:'c3',t:'대량 주문 견적',b:'1월 조경 현장용 로즈마리 40판 견적 부탁드려요.',at:'12.01 09:40',st:0},{c:'c1',t:'배송 시간',b:'다음 주부터 오전 9시 전에 받을 수 있을까요?',at:'11.30 16:05',st:1,a:'네, 화요일 · 금요일은 오전 8시 반쯤 도착해요.'},{c:'c6',t:'새 품목 문의',b:'레몬버베나도 판으로 받을 수 있나요?',at:'11.29 11:22',st:1,a:'12월 둘째 주부터 가능해요.'}];
+const N=[{t:'[휴무] 12월 25일(금) 출고 쉬어요',b:'24일(목) 오후 2시 주문까지 26일(토)에 받아요.',at:'12.01'},{t:'[작황] 클리핑로즈마리 · 애플제라늄 품절',b:'12월 셋째 주에 다시 들어와요. [입고 알림]을 눌러 두세요.',at:'11.28'},{t:'[단가] 1월부터 9cm 포트 단가가 바뀌어요',b:'업체 등급별 새 단가는 1월 1일에 앱에 저절로 바뀌어요.',at:'11.25'}];
+const S={view:'both',dev:'pc',a:{pg:'home',sel:TODAY,mon:TODAY.slice(0,7),flt:-1,open:null,q:null,arm:''},c:{pg:'home',cat:'전체',q:'',cart:{},sheet:null,ship:null,to:0,memo:'',kakao:'로즈마리 2판\n애플민트 1\n비올라 3판\n황금 로즈마리 1판\n허브티 2판',parsed:null,qopen:false},pulse:false};
+const fa=document.getElementById('fa'),fc=document.getElementById('fc');
+function toast(fr,msg){fr.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.textContent=msg;fr.appendChild(t);setTimeout(()=>t.remove(),2600)}
+const live=()=>O.filter(o=>o.st!==9);
+const over=o=>{const c=CB[o.c];return o.st===0&&c.unpaid+otot(o)>c.limit};
+// ---- 주문관리 ----
+const AMENU=[['주문관리','cart',[['home','주문 현황 홈'],['orders','주문 목록'],['proxy','주문 대신 넣기'],['pack','출고 집계']]],['품목관리','box',[['items','품목 · 재고'],['price','업체별 단가'],['close','마감 · 휴무일']]],['거래처관리','users',[['biz','거래처 현황'],['pay','입금 · 미수금'],['stm','거래명세서']]],['문의 · 공지','chat',[['qna','1:1 문의'],['notice','공지사항']]],['설정','gear',[['acct','직원 · 권한'],['set','기본 설정']]]];
+const PLAN={proxy:['전화 · 카톡으로 받은 주문을 업체를 골라 대신 넣어요','업체 앱 주문과 같은 목록에 들어가고 [전화 · 대신 등록] 표시가 붙어요','카톡 글을 붙여 넣으면 품목을 알아서 찾아 줘요 (업체 앱의 [적어서 주문]과 같은 방식)'],items:['품목 · 규격(포트 크기) · 1판 개수 · 기본 단가 · 재고(판)','품절로 바꾸면 업체 앱에 바로 [품절] · [입고 알림]이 떠요','허브아이처럼 묶음 · 순서를 정하고, 검색은 초성 · 중간 글자도 찾아요'],price:['업체 등급(A 10% · B 5% · C 기본가)마다 단가를 정해요','특정 업체만 따로 단가를 줄 수도 있어요','바뀐 단가는 업체 앱에 저절로 보여요'],close:['주문 마감 시간(지금 오후 2시)과 출고 요일','휴무일을 달력에서 고르면 업체 앱 배송일 고르기에서 막혀요','휴무 공지를 같이 올릴지 물어봐요'],biz:['업체 목록 · 등급 · 이번 달 주문 · 미수금 · 한도','업체 앱 아이디 만들기 · 비밀번호 0000으로 처음 로그인하면 새 비밀번호 정하기','받는 곳 여러 개(본점 · 창고) 관리'],pay:['업체마다 이번 달 주문액 · 입금 · 남은 미수금','한도를 넘으면 새 주문을 확인하기 전에 경고해요','입금을 적으면 업체 앱 정산 화면에 바로 반영돼요'],stm:['허브아이 거래명세서와 같은 모양으로 만들어요','주문을 고르면 품목 · 수량 · 단가가 저절로 들어가요','업체 앱에서도 [거래명세서]로 같은 그림을 내려받아요'],notice:['공지를 올리면 업체 앱 홈 · 알림에 같이 떠요','휴무 · 작황 · 단가 같은 머리말을 골라요'],acct:['허브아이와 같은 등급: 서버관리자 · 관리자 · 직원','직원은 주문 확인 · 포장까지, 단가 · 미수금은 관리자만'],set:['우리 정보 · 도장(거래명세서용)','알림: 새 주문 · 문의가 오면 종 알림과 휴대폰 알림']};
+function aSide(){let h='<aside class="side"><p class="brand">허브다섯메<br>주문관리</p><div class="who"><div><b>사장님</b><small>서버관리자</small></div><button title="로그아웃">'+ic('out')+'</button></div><button class="golink" data-act="goCli">업체 주문앱 바로가기 ›</button>';AMENU.forEach(g=>{h+='<div class="mg"><b>'+ic(g[1])+g[0]+'</b>'+g[2].map(m=>'<button data-act="apg" data-k="'+m[0]+'" class="'+(S.a.pg===m[0]?'on':'')+'">'+m[1]+'</button>').join('')+'</div>'});return h+'</aside>'}
+function aStats(){const L=live(),td=L.filter(o=>o.d===TODAY);const cnt=s=>L.filter(o=>o.st===s).length;const req=L.filter(o=>o.req).length;const arr=[['새 주문',cnt(0),0,'hot'],['확인',cnt(1),1,''],['포장중',cnt(2),2,''],['출고',cnt(3),3,''],['변경 · 취소 요청',req,'r','wn']];return '<div class="card"><div class="ch"><h3>주문 처리 현황</h3><span class="basis">기준: 오늘 '+td.length+'건</span><button class="more" data-act="apg" data-k="orders">더보기 ›</button></div><div class="stats">'+arr.map(a=>'<button data-act="aflt" data-k="'+a[2]+'" class="'+(a[2]===0&&S.pulse?'pulse':'')+'">'+a[0]+'<b class="'+a[3]+'">'+a[1]+'건</b></button>').join('')+'</div></div>'}
+function aKpi(){const L=live();const sum=f=>{const a=L.filter(f);return[a.reduce((s,o)=>s+otot(o),0),a.length]};const t=sum(o=>o.d===TODAY),m=sum(o=>o.d.startsWith('2026-12')),l=sum(o=>o.d.startsWith('2026-11'));const un=C.reduce((s,c)=>s+c.unpaid,0),unN=C.filter(c=>c.unpaid>0).length;const k=(cl,lab,v,n,u)=>'<div class="kpi '+cl+'"><small>'+lab+'</small><div class="v num">'+W(v)+'원</div><div class="sub"><span class="chip">'+n+u+'</span></div></div>';return '<div class="card"><div class="ch"><h3>매출 현황</h3><span class="basis">기준: 확인된 주문</span></div><div class="kpis">'+k('hi','오늘 매출',t[0],t[1],'건')+k('','이번 달 매출',m[0],m[1],'건')+k('','지난달 매출',l[0],l[1],'건')+k('wn','미수금 합계',un,unN,'곳')+'</div></div>'}
+function aBiz(){const L=live();const act=new Set(L.filter(o=>o.d.startsWith('2026-12')).map(o=>o.c)).size;const ov=C.filter(c=>c.unpaid>=c.limit*.9).length;return '<div class="card"><div class="ch"><h3>거래처 현황</h3><span class="basis">기준: 12월</span><button class="more" data-act="apg" data-k="biz">더보기 ›</button></div><div class="stats"><button data-act="apg" data-k="biz">전체 업체<b>'+C.length+'</b></button><button data-act="apg" data-k="biz">이번 달 주문<b class="hot">'+act+'</b></button><button data-act="apg" data-k="pay">한도 가까움<b class="wn">'+ov+'</b></button></div></div>'}
+function aWeek(){const days=[];for(let i=6;i>=0;i--)days.push(add(TODAY,-i));const v=days.map(d=>live().filter(o=>o.d===d).reduce((s,o)=>s+otot(o),0)/10000);const mx=Math.max(...v,1);return '<div class="card"><div class="ch"><h3>주간 매출 현황</h3><span class="more" style="cursor:default">단위: 만원</span></div><div style="font-size:12.5px;color:var(--mute);margin-top:-8px">'+md(days[0])+' ~ '+md(days[6])+'</div><div class="bars">'+days.map((d,i)=>'<button data-act="asel" data-k="'+d+'" class="'+(d===S.a.sel?'on':'past')+'" title="'+md(d)+'"><span class="bv num">'+(off(d)?'휴무':W(v[i]))+'</span><span class="bb" style="height:'+(v[i]/mx*78)+'%"></span></button>').join('')+'</div><div class="bx">'+days.map(d=>'<span>'+d.slice(5).replace('-','.')+'</span>').join('')+'</div></div>'}
+function aCal(){const [y,m]=S.a.mon.split('-').map(Number);const f=y+'-'+String(m).padStart(2,'0')+'-01';const st=add(f,-dow(f));const has=new Set(live().map(o=>o.d));let g='<div class="cg">'+[...WD].map((w,i)=>'<span class="w'+(i?'':' sun')+'">'+w+'</span>').join('');for(let i=0;i<35;i++){const d=add(st,i);const cl=[d.slice(0,7)!==S.a.mon?'out':'',dow(d)===0?'sun':'',d===TODAY?'td':'',d===S.a.sel&&d!==TODAY?'sel':'',has.has(d)?'dot':''].join(' ');g+='<button data-act="asel" data-k="'+d+'" class="'+cl+'"><span>'+(+d.slice(8))+'</span></button>'}g+='</div>';const L=live().filter(o=>o.d===S.a.sel);const c1=L.filter(o=>o.st>=1).length;return '<div class="card"><div class="cal2"><div><div class="ch" style="margin-bottom:0"><h3>일별 주문 현황</h3><button class="more" data-act="apg" data-k="orders">더보기 ›</button></div><div class="mh"><button data-act="amon" data-k="-1">‹</button><span>'+y+'년 '+String(m).padStart(2,'0')+'월</span><button data-act="amon" data-k="1">›</button></div>'+g+'</div><div><div class="dlh">'+S.a.sel.replace(/-/g,'.')+'<small>확인 <b>'+c1+'건</b> · 확인 전 '+(L.length-c1)+'건</small></div><div class="olist">'+(L.length?L.map(oRow).join(''):'<div class="empty">'+(off(S.a.sel)?'쉬는 날이에요':'이날 주문이 없어요')+'</div>')+'</div></div></div></div>'}
+function oRow(o){return '<button class="orow" data-act="aopen" data-k="'+o.no+'"><span class="chip s'+(o.st===0?0:o.st===4?3:o.st)+'">'+ST[o.st]+'</span><span><div class="on1">'+CB[o.c].n+(o.via!=='앱'?' · '+o.via:'')+'</div><div class="on2">'+osum(o)+' · '+opan(o)+'판</div><div class="on3 num">'+W(otot(o))+'원</div></span><span class="no">'+o.no+' ›</span>'+(over(o)?'<span class="warn">미수금 한도를 넘어서 확인 전에 살펴봐야 해요.</span>':'')+(o.req?'<span class="warn">변경 요청: '+o.req+'</span>':'')+'</button>'}
+function aPack(full){const need={};live().filter(o=>o.st===1||o.st===2).forEach(o=>o.items.forEach(i=>need[i.p]=(need[i.p]||0)+i.q));let ks=Object.keys(need).sort((a,b)=>need[b]-need[a]);if(!full)ks=ks.slice(0,6);return '<div class="card"><div class="ch"><h3>출고 집계</h3><span class="basis">'+md(nextShip(TODAY))+' 출고 · 확인 + 포장중</span>'+(full?'':'<button class="more" data-act="apg" data-k="pack">더보기 ›</button>')+'</div>'+(ks.length?'<div class="pk"><span class="h">품목</span><span class="h r">작업</span><span class="h r">재고</span><span class="h r">남는 재고</span>'+ks.map(k=>{const p=PB[k],l=p.stock-need[k];return '<span>'+p.n+'</span><span class="r num"><b>'+need[k]+'판</b></span><span class="r num">'+p.stock+'판</span><span class="r num '+(l<0?'lack':'')+'">'+l+'판</span>'}).join('')+'</div>':'<div class="empty">확인된 주문이 없어요</div>')+'</div>'}
+function aQna(){return '<div class="card"><div class="ch"><h3>1:1 문의</h3><button class="more" data-act="apg" data-k="qna">더보기 ›</button></div><div class="qa">'+Q.slice(0,4).map((q,i)=>'<button data-act="aqa" data-k="'+i+'"><b>'+esc(q.t)+'<small>'+CB[q.c].n+' · '+q.at+'</small></b><p>'+esc(q.b)+'</p><span class="chip '+(q.st?'':'s0')+'">'+(q.st?'답변 완료':'답변 대기')+'</span></button>').join('')+'</div></div>'}
+function aNotice(){return '<div class="card"><div class="ch"><h3>공지사항</h3><button class="more" data-act="apg" data-k="notice">더보기 ›</button></div><div class="qa">'+N.map(n=>'<button><b>'+n.t+'<small>'+n.at+'</small></b><p>'+n.b+'</p></button>').join('')+'</div></div>'}
+function aOrders(){const f=S.a.flt;let L=live().filter(o=>f==='r'?o.req:f===-1||f==='-1'?o.d>=add(TODAY,-6):o.st===+f).sort((a,b)=>b.no.localeCompare(a.no));const pl=[['-1','최근 7일'],['0','새 주문'],['1','확인'],['2','포장중'],['3','출고'],['4','도착'],['r','변경 · 취소 요청']];return '<div class="card"><div class="ch"><h3>주문 목록</h3><span class="basis">'+L.length+'건</span></div><div class="flt">'+pl.map(p=>'<button class="pill '+(String(f)===p[0]?'on':'')+'" data-act="aflt" data-k="'+p[0]+'">'+p[1]+'</button>').join('')+'</div><div class="scroll"><table class="tbl mtbl"><thead><tr><th>상태</th><th>업체</th><th>품목</th><th>판</th><th>금액</th><th>받는 날</th><th>주문번호</th></tr></thead><tbody>'+L.slice(0,40).map(o=>'<tr data-act="aopen" data-k="'+o.no+'"><td><span class="chip s'+(o.st===0?0:o.st===4?3:o.st)+'">'+ST[o.st]+'</span></td><td><b>'+CB[o.c].n+'</b></td><td>'+osum(o)+'</td><td class="hm num">'+opan(o)+'</td><td class="num nw">'+W(otot(o))+'원</td><td class="hm nw">'+md(o.ship)+'</td><td class="hm nw" style="color:var(--mute)">'+o.no+'</td></tr>').join('')+'</tbody></table></div>'+(L.length?'':'<div class="empty">해당하는 주문이 없어요</div>')+'</div>'}
+function aPlan(k){let name='';AMENU.forEach(g=>g[2].forEach(m=>{if(m[0]===k)name=m[1]}));return '<div class="card"><div class="ch"><h3>'+name+'</h3><span class="basis">다음 미리보기에서 그려요</span></div><ul class="plan">'+(PLAN[k]||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'}
+function aQnaPage(){return '<div class="card"><div class="ch"><h3>1:1 문의</h3></div><div class="qa">'+Q.map((q,i)=>'<button data-act="aqa" data-k="'+i+'"><b>'+esc(q.t)+'<small>'+CB[q.c].n+' · '+q.at+'</small></b><p>'+esc(q.b)+'</p><span class="chip '+(q.st?'':'s0')+'">'+(q.st?'답변 완료':'답변 대기')+'</span></button>').join('')+'</div></div>'}
+function aModal(){if(S.a.q!==null){const q=Q[S.a.q];return '<div class="ov" data-act="aclose"><div class="sheet" data-stop><h3>'+esc(q.t)+'<button class="x" data-act="aclose">×</button></h3><div class="sub">'+CB[q.c].n+' · '+q.at+'</div><p style="margin:0 0 12px">'+esc(q.b)+'</p>'+(q.st?'<div class="wbox" style="background:var(--okBg);color:var(--ok)">답변: '+esc(q.a)+'</div>':'<div class="fld"><b>답변</b><textarea id="aqa-t" rows="3" placeholder="업체 앱 문의 화면에 바로 보여요"></textarea></div><div class="acts"><button class="btn p" data-act="aqsend">답변 보내기</button></div>')+'</div></div>'}
+const o=O.find(x=>x.no===S.a.open);if(!o)return '';const c=CB[o.c];const nx=['확인하기','포장 시작','출고하기 (송장 넣기)','도착 처리'][o.st];return '<div class="ov" data-act="aclose"><div class="sheet" data-stop><h3><span class="chip s'+(o.st===0?0:o.st===4?3:o.st)+'">'+ST[o.st]+'</span>'+c.n+'<button class="x" data-act="aclose">×</button></h3><div class="sub">'+o.no+' · '+md(o.d)+' 주문 · '+o.via+' · '+c.g+'등급</div><div class="steps">'+ST.map((s,i)=>'<i class="'+(i<=o.st?'on':'')+'"></i>').join('')+'</div><div class="stl">'+ST.map((s,i)=>i===o.st?'<b>'+s+'</b>':'<span>'+s+'</span>').join('')+'</div><div class="scroll" style="margin-top:12px"><table class="tbl"><thead><tr><th>품목</th><th>규격</th><th>수량</th><th style="text-align:right">금액</th></tr></thead><tbody>'+o.items.map(i=>{const p=PB[i.p];return '<tr><td><b>'+p.n+'</b></td><td style="color:var(--mute)">'+p.size+'</td><td class="nw">'+i.q+'판 <small style="color:var(--mute)">('+i.q*p.per+'개)</small></td><td class="num nw" style="text-align:right">'+W(panP(p,o.c)*i.q)+'원</td></tr>'}).join('')+'</tbody></table></div><div class="tot"><span>합계</span><span class="num">'+W(otot(o))+'원</span></div><dl class="kv"><dt>받는 날</dt><dd>'+md(o.ship)+'</dd><dt>받는 곳</dt><dd>'+(c.addr?c.addr[o.to]:c.n+' 매장 (예시)')+'</dd><dt>요청사항</dt><dd>'+(esc(o.memo)||'없음')+'</dd><dt>미수금 · 한도</dt><dd class="num">'+W(c.unpaid)+'원 / '+W(c.limit)+'원</dd>'+(o.inv?'<dt>송장</dt><dd>'+o.inv+'</dd>':'')+'</dl>'+(over(o)?'<div class="wbox">이 주문을 확인하면 미수금이 한도를 넘어요 ('+W(c.unpaid+otot(o))+'원). 입금을 먼저 확인해 보세요.</div>':'')+(o.req?'<div class="wbox">업체 변경 요청: '+esc(o.req)+'</div>':'')+'<div class="acts">'+(o.st<4?'<button class="btn p" data-act="anext">'+nx+'</button>':'')+(o.req?'<button class="btn" data-act="areq">요청대로 바꾸기</button>':'')+'<button class="btn" data-act="astm">거래명세서</button>'+(o.st<3?'<button class="btn '+(S.a.arm==='cx'?'arm':'')+'" data-act="acancel">주문 취소</button>':'')+'</div></div></div>'}
+function aBnav(){const n=live().filter(o=>o.st===0).length;const it=[['home','home','홈'],['orders','list','주문'],['pack','box','집계'],['biz','users','거래처'],['qna','chat','문의']];return '<nav class="bnav">'+it.map(x=>'<button data-act="apg" data-k="'+x[0]+'" class="'+(S.a.pg===x[0]?'on':'')+'">'+ic(x[1])+x[2]+(x[0]==='orders'&&n?'<span class="bd">'+n+'</span>':'')+'</button>').join('')+'</nav>'}
+function renderA(){const pg=S.a.pg;let m='<div class="hello"><h2>안녕하세요, 사장님!</h2><div class="dl">'+ic('clock')+'오늘 주문 마감 오후 2시 · <b>2시간 12분 남음</b></div></div>';if(pg==='home')m+=aKpi()+'<div class="r2">'+aStats()+aBiz()+'</div><div class="r3">'+aWeek()+aCal()+'</div><div class="r4">'+aPack()+aQna()+aNotice()+'</div>';else if(pg==='orders')m+=aStats()+aOrders();else if(pg==='pack')m+=aPack(true);else if(pg==='qna')m+=aQnaPage();else m+=aPlan(pg);const sc=fa.querySelector('.scr');const top=sc?sc.scrollTop:0;fa.innerHTML='<div class="scr"><div class="adm">'+aSide()+'<main class="amain">'+m+'</main></div></div>'+aBnav()+aModal();const s2=fa.querySelector('.scr');if(s2)s2.scrollTop=top;placeOv(fa)}
+// ---- 업체 주문앱 ----
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const cho=s=>[...s].map(ch=>{const c=ch.charCodeAt(0)-44032;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch}).join('');
+const norm=s=>s.replace(/\s/g,'').replace(/바실/g,'바질').replace(/라벤더/g,'라벤다').toLowerCase();
+function match(n,q){q=norm(q);if(!q)return{ok:1,i:-1};const nn=norm(n);let i=nn.indexOf(q);if(i>=0)return{ok:1,i,l:q.length};if(/^[ㄱ-ㅎ]+$/.test(q)){i=cho(nn).indexOf(q);if(i>=0)return{ok:1,i,l:q.length}}return{ok:0}}
+function hil(n,m){if(m.i<0)return esc(n);let c=0,out='';[...n].forEach(ch=>{if(/\s/.test(ch)){out+=ch;return}const on=c>=m.i&&c<m.i+m.l;out+=on?'<mark>'+esc(ch)+'</mark>':esc(ch);c++});return out.replace(/<\/mark><mark>/g,'')}
+const cartN=()=>Object.values(S.c.cart).reduce((s,v)=>s+v,0);
+const cartT=()=>Object.entries(S.c.cart).reduce((s,[k,v])=>s+panP(PB[k],ME)*v,0);
+const myO=()=>O.filter(o=>o.c===ME).sort((a,b)=>b.no.localeCompare(a.no));
+function stockB(p){return p.stock===0?'<span class="stk no">품절</span>':p.stock<=6?'<span class="stk low">'+p.stock+'판 남음</span>':'<span class="stk ok">넉넉</span>'}
+function pRows(){const L=[];P.forEach(p=>{if(S.c.cat!=='전체'&&p.cat!==S.c.cat)return;const m=match(p.n,S.c.q);if(m.ok)L.push([p,m])});L.sort((a,b)=>(a[1].i===0?0:1)-(b[1].i===0?0:1));if(!L.length)return '<div class="empty">찾는 품목이 없어요. 초성(ㄹㅈㅁㄹ)으로도 찾아져요.</div>';return L.map(([p,m])=>{const q=S.c.cart[p.id]||0;return '<div class="prow"><span class="pn">'+hil(p.n,m)+stockB(p)+'</span>'+(p.stock===0?'<button class="btn alert-b" data-act="calert" data-k="'+p.id+'">'+ic('bell')+'입고 알림</button>':'<span class="stp"><button data-act="cq" data-k="'+p.id+'" data-v="-1" aria-label="빼기">−</button><span>'+q+'판</span><button data-act="cq" data-k="'+p.id+'" data-v="1" aria-label="더하기">+</button></span>')+'<span class="pm">'+p.size+' · 1판 '+p.per+'개</span><span class="pp"><b class="num">'+W(panP(p,ME))+'원</b>/판 <s class="num">'+W(p.price*p.per)+'원</s></span></div>'}).join('')}
+function cartPanel(){const e=Object.entries(S.c.cart);return '<div class="card cartp"><div class="ch"><h3>장바구니</h3><span class="basis">'+cartN()+'판</span></div>'+(e.length?e.map(([k,v])=>'<div class="cl"><span>'+PB[k].n+'</span><span class="num nw">'+v+'판</span><small class="num">'+W(panP(PB[k],ME))+'원 × '+v+'</small><small class="num nw">'+W(panP(PB[k],ME)*v)+'원</small></div>').join('')+'<div class="tot"><span>합계</span><span class="num">'+W(cartT())+'원</span></div><button class="btn p" style="width:100%" data-act="csheet" data-k="checkout">주문서 보기</button>':'<div class="empty">품목 옆 + 를 눌러 담아요</div>')+'</div>'}
+function cHome(){const c=CB[ME];const mo=myO();const act=mo.find(o=>o.st<4);const month=mo.filter(o=>o.d.startsWith('2026-12')).reduce((s,o)=>s+otot(o),0);const used=c.unpaid/c.limit;const fq={};mo.forEach(o=>o.items.forEach(i=>fq[i.p]=(fq[i.p]||0)+i.q));const fav=Object.keys(fq).sort((a,b)=>fq[b]-fq[a]).slice(0,4);
+return '<h2 class="hi2">안녕하세요, '+c.n+'님<small>'+c.g+'등급 · 모든 품목 '+Math.round(c.disc*100)+'% 할인된 단가로 보여요</small></h2><div class="cgrid"><div class="card"><div class="ch"><h3>'+(act?'진행 중인 주문':'주문 마감')+'</h3>'+(act?'<button class="more" data-act="cpg" data-k="hist">자세히 ›</button>':'')+'</div>'+(act?'<div style="font-size:13.5px"><b>'+osum(act)+'</b> · '+opan(act)+'판</div><div class="steps">'+ST.map((s,i)=>'<i class="'+(i<=act.st?'on':'')+'"></i>').join('')+'</div><div class="stl">'+ST.map((s,i)=>i===act.st?'<b>'+s+'</b>':'<span>'+s+'</span>').join('')+'</div><div class="trk" style="margin-top:6px">'+md(act.ship)+' 도착 예정'+(act.inv?' · 송장 '+act.inv:'')+'</div>':'<div class="trk">오늘 오후 2시까지 주문하면 '+md(nextShip(TODAY))+'에 받아요</div>')+'</div><div class="card"><div class="ch"><h3>이번 달 주문</h3></div><div class="big num">'+W(month)+'원</div><div class="trk">오후 2시까지 주문 → '+md(nextShip(TODAY))+' 도착</div></div><div class="card"><div class="ch"><h3>미수금</h3><button class="more" data-act="cpg" data-k="pay">정산 ›</button></div><div class="big num">'+W(c.unpaid)+'원</div><div class="lim"><i class="'+(used>.8?'wn':'')+'" style="width:'+Math.min(100,used*100)+'%"></i></div><div class="trk num">한도 '+W(c.limit)+'원 중 '+Math.round(used*100)+'% 썼어요</div></div></div>'+
+'<div class="qk"><button data-act="creorder">'+ic('redo')+'<b>지난 주문 다시</b><small>지난번 품목 · 수량 그대로 담아요</small></button><button data-act="csheet" data-k="kakao">'+ic('msg')+'<b>적어서 주문</b><small>카톡처럼 적으면 품목을 찾아요</small></button><button data-act="cpg" data-k="shop">'+ic('cart')+'<b>품목 보기</b><small>재고 · 단가 보고 고르기</small></button></div>'+
+'<div class="card"><div class="ch"><h3>자주 사는 품목</h3><span class="basis">지난 주문 기준</span></div><div class="fav">'+fav.map(k=>{const p=PB[k];return '<div><b>'+p.n+'</b><small class="num">'+W(panP(p,ME))+'원/판 · '+(p.stock?p.stock+'판 있음':'품절')+'</small>'+(p.stock?'<button class="btn" data-act="cq" data-k="'+k+'" data-v="1">+1판 담기</button>':'<button class="btn" data-act="calert" data-k="'+k+'">입고 알림</button>')+'</div>'}).join('')+'</div></div>'+
+'<div class="card"><div class="ch"><h3>농장 공지</h3></div><div class="qa">'+N.slice(0,2).map(n=>'<button><b>'+n.t+'<small>'+n.at+'</small></b><p>'+n.b+'</p></button>').join('')+'</div></div>'}
+function cShop(){return '<div class="shop"><div class="cats">'+CATS.map(k=>'<button data-act="ccat" data-k="'+k+'" class="'+(S.c.cat===k?'on':'')+'">'+k+'</button>').join('')+'</div><div><label class="srch">'+ic('srch')+'<input id="cq-in" value="'+esc(S.c.q)+'" placeholder="품목 찾기 (예: 로즈, ㄹㅈㅁㄹ)" autocomplete="off"></label><div class="plist" id="cl-list">'+pRows()+'</div></div>'+cartPanel()+'</div>'+(cartN()?'<div class="cartbar"><div><b class="num">'+cartN()+'판 · '+W(cartT())+'원</b><br><span style="color:var(--mute);font-size:12px">오후 2시까지 주문하면 '+md(nextShip(TODAY))+' 도착</span></div><button class="btn p" data-act="csheet" data-k="checkout">주문서 보기</button></div>':'')}
+function cHist(){const mo=myO().slice(0,12);return '<h2 class="hi2">주문 내역<small>상태는 농장에서 바꾸면 바로 바뀌어요</small></h2><div class="hist">'+mo.map(o=>'<div class="hcard"><div class="t1"><span class="chip s'+(o.st===0?0:o.st===4?3:o.st)+'">'+ST[o.st]+'</span><small>'+md(o.d)+' · '+o.no+'</small><span class="amt num">'+W(otot(o))+'원</span></div><div class="t2">'+o.items.map(i=>PB[i.p].n+' '+i.q+'판').join(', ')+'</div><div class="trk">'+(o.st===4?md(o.ship)+' 도착했어요':md(o.ship)+' 도착 예정')+(o.inv?' · 송장 '+o.inv:'')+(o.req?' · 변경 요청 보냄':'')+'</div><div class="t3"><button class="btn" data-act="cagain" data-k="'+o.no+'">'+ic('redo')+'같은 걸 다시 담기</button><button class="btn" data-act="cstm">거래명세서</button>'+(o.st<2&&!o.req?'<button class="btn" data-act="creq" data-k="'+o.no+'">변경 · 취소 요청</button>':'')+'</div></div>').join('')+'</div>'}
+function cPay(){const c=CB[ME];const nov=myO().filter(o=>o.d.startsWith('2026-11')).reduce((s,o)=>s+otot(o),0);return '<h2 class="hi2">정산<small>한 달 주문을 모아 다음 달 10일까지 입금해요</small></h2><div class="cgrid"><div class="card"><div class="ch"><h3>지금 미수금</h3></div><div class="big num">'+W(c.unpaid)+'원</div><div class="trk">12월 10일까지 입금해 주세요</div></div><div class="card"><div class="ch"><h3>11월 주문</h3></div><div class="big num">'+W(nov)+'원</div><div class="trk num">입금 '+W(nov-c.unpaid)+'원 · 남은 '+W(c.unpaid)+'원</div></div><div class="card"><div class="ch"><h3>입금 계좌</h3></div><div style="font-weight:700">예시은행 000-0000-0000</div><div class="trk">예금주 허브다섯메 (예시)</div></div></div><div class="card"><div class="ch"><h3>월별 명세</h3></div><div class="scroll"><table class="tbl"><thead><tr><th>달</th><th>주문</th><th>입금</th><th>남은</th><th></th></tr></thead><tbody><tr><td>11월</td><td class="num nw">'+W(nov)+'</td><td class="num nw">'+W(nov-c.unpaid)+'</td><td class="num nw" style="color:var(--warn)">'+W(c.unpaid)+'</td><td><button class="btn" data-act="cstm">명세서</button></td></tr><tr><td>10월</td><td class="num nw">1,284,000</td><td class="num nw">1,284,000</td><td class="num">0</td><td><button class="btn" data-act="cstm">명세서</button></td></tr></tbody></table></div></div>'}
+function cQna(){const my=Q.map((q,i)=>[q,i]).filter(x=>x[0].c===ME);return '<h2 class="hi2">문의 · 공지<small>문의를 남기면 농장 주문관리 1:1 문의로 바로 가요</small></h2><div class="card"><div class="ch"><h3>새 문의</h3></div><div class="fld"><input id="cq-t" placeholder="제목 (예: 배송 시간)"></div><div class="fld"><textarea id="cq-b" rows="3" placeholder="궁금한 걸 적어 주세요"></textarea></div><button class="btn p" data-act="cqsend">문의 보내기</button></div><div class="card"><div class="ch"><h3>내 문의</h3></div><div class="qa">'+my.map(([q])=>'<button><b>'+esc(q.t)+'<small>'+q.at+'</small></b><p>'+(q.st?'답변: '+esc(q.a):esc(q.b))+'</p><span class="chip '+(q.st?'':'s0')+'">'+(q.st?'답변 완료':'답변 대기')+'</span></button>').join('')+'</div></div><div class="card"><div class="ch"><h3>공지사항</h3></div><div class="qa">'+N.map(n=>'<button><b>'+n.t+'<small>'+n.at+'</small></b><p>'+n.b+'</p></button>').join('')+'</div></div>'}
+function cSheet(){const sh=S.c.sheet;if(!sh)return '';const c=CB[ME];if(sh==='kakao'){const ps=S.c.parsed;return '<div class="ov" data-act="cclose"><div class="sheet" data-stop><h3>적어서 주문<button class="x" data-act="cclose">×</button></h3><div class="sub">카톡에 쓰듯 한 줄에 하나씩 적어요. "판"은 빼도 돼요.</div><div class="fld"><textarea id="ck-t" rows="5">'+esc(S.c.kakao)+'</textarea></div><button class="btn" data-act="cparse">품목 찾기</button>'+(ps?'<div class="parsed">'+ps.map(x=>x.p?'<div><span>'+esc(x.line)+' → <b>'+PB[x.p].n+'</b></span><span class="nw">'+x.q+'판</span></div>':'<div class="miss"><span>'+esc(x.line)+'</span><span class="nw">못 찾았어요</span></div>').join('')+'</div><div class="acts"><button class="btn p" data-act="cpadd">찾은 '+ps.filter(x=>x.p).length+'개 담기</button></div>':'')+'</div></div>'}
+const e=Object.entries(S.c.cart);let ship=S.c.ship||nextShip(TODAY);const days=[];for(let i=1;days.length<6;i++){const d=add(TODAY,i);days.push(d)}const tot=cartT();const ov=c.unpaid+tot>c.limit;
+return '<div class="ov" data-act="cclose"><div class="sheet" data-stop><h3>주문서<button class="x" data-act="cclose">×</button></h3><div class="sub">'+c.n+' · '+c.g+'등급 단가</div>'+(e.length?e.map(([k,v])=>'<div class="cl"><span>'+PB[k].n+' <small>'+PB[k].size+'</small></span><span class="stp" style="grid-row:1/3;grid-column:2"><button data-act="cq" data-k="'+k+'" data-v="-1">−</button><span>'+v+'판</span><button data-act="cq" data-k="'+k+'" data-v="1">+</button></span><small class="num">'+W(panP(PB[k],ME)*v)+'원</small></div>').join(''):'<div class="empty">담은 품목이 없어요</div>')+'<div class="tot"><span>합계</span><span class="num">'+W(tot)+'원</span></div><div class="fld"><b>받는 날</b><div class="dchips">'+days.map(d=>'<button data-act="cship" data-k="'+d+'" class="'+(d===ship?'on':'')+'" '+(off(d)?'disabled':'')+'>'+(+d.slice(5,7))+'.'+(+d.slice(8))+'<small>'+(off(d)?'휴무':WD[dow(d)])+'</small></button>').join('')+'</div></div><div class="fld"><b>받는 곳</b><div class="radio">'+c.addr.map((a,i)=>'<label><input type="radio" name="cto" data-act="cto" data-k="'+i+'" '+(S.c.to===i?'checked':'')+'>'+a+'</label>').join('')+'</div></div><div class="fld"><b>요청사항</b><textarea id="cm-t" rows="2" placeholder="예: 오전 도착 부탁드려요">'+esc(S.c.memo)+'</textarea></div><dl class="kv"><dt>결제</dt><dd>월말 정산 (다음 달 10일까지 입금)</dd><dt>미수금</dt><dd class="num">'+W(c.unpaid)+'원 → '+W(c.unpaid+tot)+'원</dd></dl>'+(ov?'<div class="wbox">이 주문을 더하면 한도('+W(c.limit)+'원)를 넘어요. 주문은 들어가고, 농장에서 확인 전에 연락드려요.</div>':'')+'<div class="acts"><button class="btn p" data-act="corder" '+(e.length?'':'disabled')+'>'+W(tot)+'원 주문 넣기</button></div></div></div>'}
+function cTab(){const it=[['home','home','홈'],['shop','cart','주문하기'],['hist','list','주문내역'],['pay','won','정산'],['qna','chat','문의']];const n=cartN();return '<nav class="ctab">'+it.map(x=>'<button data-act="cpg" data-k="'+x[0]+'" class="'+(S.c.pg===x[0]?'on':'')+'">'+ic(x[1])+x[2]+(x[0]==='shop'&&n?'<span class="bd">'+n+'</span>':'')+'</button>').join('')+'</nav>'}
+function renderC(){const pg=S.c.pg;const it=[['home','홈'],['shop','주문하기'],['hist','주문내역'],['pay','정산'],['qna','문의 · 공지']];const body=pg==='home'?cHome():pg==='shop'?cShop():pg==='hist'?cHist():pg==='pay'?cPay():cQna();const sc=fc.querySelector('.scr');const top=sc?sc.scrollTop:0;fc.innerHTML='<div class="scr"><div class="cli"><header class="ctop"><div class="lg">허브다섯메<small>업체 주문</small></div><nav class="cnav">'+it.map(x=>'<button data-act="cpg" data-k="'+x[0]+'" class="'+(pg===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</nav><button class="btn cart-b" data-act="cpg" data-k="shop">'+ic('cart')+'장바구니'+(cartN()?'<span class="bd">'+cartN()+'</span>':'')+'</button></header><div class="cbody">'+body+'</div></div></div>'+cTab()+cSheet();const s2=fc.querySelector('.scr');if(s2)s2.scrollTop=top;placeOv(fc)}
+function placeOv(fr){const ov=fr.querySelector('.ov');if(ov&&!fr.classList.contains('mob'))ov.style.paddingTop=Math.max(20,20-fr.getBoundingClientRect().top)+'px'}
+function render(){renderA();renderC()}
+// ---- 동작 ----
+function parseK(txt){return txt.split('\n').map(l=>l.trim()).filter(Boolean).map(line=>{const qm=line.match(/(\d+)\s*판?\s*$/);const q=qm?+qm[1]:1;const name=line.replace(/(\d+)\s*판?\s*$/,'').trim();let best=null;P.forEach(p=>{const m=match(p.n,name);if(m.ok&&(!best||m.i<best.i))best={p:p.id,i:m.i}});return{line,q,p:best?best.p:null}})}
+function cMemo(){const t=fc.querySelector('#cm-t');if(t)S.c.memo=t.value;const k=fc.querySelector('#ck-t');if(k)S.c.kakao=k.value}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.classList.contains('ov')&&e.target!==b)return;const a=b.dataset.act,k=b.dataset.k;
+if(a.startsWith('c'))cMemo();
+switch(a){
+case'apg':S.a.pg=k;S.a.open=null;S.a.q=null;if(k==='orders'&&S.a.flt===-1)S.a.flt='-1';renderA();break;
+case'aflt':S.a.flt=k;S.a.pg='orders';if(k==='0')S.pulse=false;renderA();break;
+case'asel':S.a.sel=k;S.a.mon=k.slice(0,7);if(S.a.pg!=='home')S.a.pg='home';renderA();break;
+case'amon':{const [y,m]=S.a.mon.split('-').map(Number);const d=new Date(Date.UTC(y,m-1+(+k),1));S.a.mon=ds(d).slice(0,7);renderA();break}
+case'aopen':S.a.open=k;S.a.arm='';renderA();break;
+case'aclose':S.a.open=null;S.a.q=null;renderA();break;
+case'aqa':S.a.q=+k;renderA();break;
+case'aqsend':{const t=fa.querySelector('#aqa-t').value.trim();if(!t){toast(fa,'답변을 적어 주세요');break}Object.assign(Q[S.a.q],{st:1,a:t});const who=CB[Q[S.a.q].c].n;S.a.q=null;render();toast(fa,'답변을 보냈어요');if(Q.find(q=>q.a===t).c===ME)toast(fc,'농장에서 문의에 답했어요');else toast(fa,who+' 업체 앱에 답변이 보여요');break}
+case'anext':{const o=O.find(x=>x.no===S.a.open);if(over(o)&&S.a.arm!=='ov'){S.a.arm='ov';toast(fa,'한도를 넘는 주문이에요. 한 번 더 누르면 확인돼요');b.classList.add('arm');break}o.st++;if(o.st===3)o.inv='화물 예시-'+(5000+O.length);S.a.arm='';render();toast(fa,CB[o.c].n+' 주문을 \''+ST[o.st]+'\'(으)로 바꿨어요');if(o.c===ME)toast(fc,'주문이 \''+ST[o.st]+'\' 단계가 됐어요');break}
+case'areq':{const o=O.find(x=>x.no===S.a.open);const it=o.items.find(i=>i.p==='p4');if(it)it.q=3;o.req='';render();toast(fa,'요청대로 바꿨어요. 업체에 알림이 가요');break}
+case'acancel':{if(S.a.arm!=='cx'){S.a.arm='cx';renderA();toast(fa,'한 번 더 누르면 주문이 취소돼요');break}const o=O.find(x=>x.no===S.a.open);o.st=9;S.a.open=null;S.a.arm='';render();toast(fa,'주문을 취소했어요');break}
+case'astm':case'cstm':toast(a==='astm'?fa:fc,'거래명세서 그림을 만들어요 (허브아이 거래명세서와 같은 모양)');break;
+case'goCli':S.view='client';syncBar();break;
+case'cpg':S.c.pg=k;S.c.sheet=null;renderC();break;
+case'ccat':S.c.cat=k;renderC();break;
+case'cq':{const p=PB[k];const v=(S.c.cart[k]||0)+(+b.dataset.v);if(v>p.stock){toast(fc,p.n+'은(는) '+p.stock+'판까지 있어요');break}if(v<=0)delete S.c.cart[k];else S.c.cart[k]=v;renderC();break}
+case'calert':toast(fc,PB[k].n+' 들어오면 알려 드릴게요');break;
+case'csheet':S.c.sheet=k;S.c.parsed=null;renderC();break;
+case'cclose':S.c.sheet=null;renderC();break;
+case'cship':S.c.ship=k;renderC();break;
+case'cto':S.c.to=+k;break;
+case'cparse':S.c.parsed=parseK(S.c.kakao);renderC();break;
+case'cpadd':{let n=0;S.c.parsed.filter(x=>x.p).forEach(x=>{const p=PB[x.p];const v=Math.min(p.stock,(S.c.cart[x.p]||0)+x.q);if(v>0){S.c.cart[x.p]=v;n++}});S.c.sheet='checkout';renderC();toast(fc,n+'개 품목을 담았어요. 품절은 빼고 담았어요');break}
+case'creorder':{const o=myO().find(x=>x.st!==9);if(o)o.items.forEach(i=>{const p=PB[i.p];const v=Math.min(p.stock,(S.c.cart[i.p]||0)+i.q);if(v>0)S.c.cart[i.p]=v});S.c.sheet='checkout';renderC();toast(fc,'지난 주문('+md(o.d)+')을 담았어요');break}
+case'cagain':{const o=O.find(x=>x.no===k);o.items.forEach(i=>{const p=PB[i.p];const v=Math.min(p.stock,(S.c.cart[i.p]||0)+i.q);if(v>0)S.c.cart[i.p]=v});S.c.sheet='checkout';renderC();break}
+case'creq':{const o=O.find(x=>x.no===k);o.req='수량 · 날짜를 바꾸고 싶어요 (업체 앱에서 보냄)';render();toast(fc,'변경 요청을 보냈어요');toast(fa,CB[ME].n+'에서 변경 요청이 왔어요');break}
+case'corder':{const its=Object.entries(S.c.cart).map(([p,q])=>({p,q}));const o=mk(TODAY,ME,its,0,{ship:S.c.ship||nextShip(TODAY),to:S.c.to,memo:S.c.memo});O.sort((x,y)=>x.no.localeCompare(y.no));S.c.cart={};S.c.sheet=null;S.c.memo='';S.c.pg='hist';S.pulse=true;S.a.sel=TODAY;S.a.mon=TODAY.slice(0,7);render();toast(fc,'주문을 넣었어요 · '+o.no);toast(fa,'새 주문이 들어왔어요 · '+CB[ME].n+' · '+opan(o)+'판');break}
+case'cqsend':{const t=fc.querySelector('#cq-t').value.trim(),bd=fc.querySelector('#cq-b').value.trim();if(!t||!bd){toast(fc,'제목과 내용을 적어 주세요');break}Q.unshift({c:ME,t,b:bd,at:'12.01 11:48',st:0});render();toast(fc,'문의를 보냈어요');toast(fa,'새 1:1 문의 · '+CB[ME].n);break}
+}});
+fc.addEventListener('input',e=>{if(e.target.id==='cq-in'){S.c.q=e.target.value;fc.querySelector('#cl-list').innerHTML=pRows()}});
+// ---- 보기 전환 ----
+const stage=document.getElementById('stage');
+function syncBar(){document.querySelectorAll('#vw button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.view));document.querySelectorAll('#dv button').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.d===S.dev);x.disabled=S.view==='both'});document.getElementById('dvhint').hidden=S.view!=='both';stage.className='stage '+(S.view==='both'?'both':'');stage.children[0].hidden=S.view==='client';stage.children[1].hidden=S.view==='admin';fa.classList.toggle('mob',S.view==='admin'&&S.dev==='mob');fc.classList.toggle('mob',S.view==='both'||S.dev==='mob');render()}
+document.getElementById('vw').onclick=e=>{const b=e.target.closest('button');if(b){S.view=b.dataset.v;syncBar()}};
+document.getElementById('dv').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){S.dev=b.dataset.d;syncBar()}};
+document.getElementById('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.dataset.theme=b.dataset.t;document.querySelectorAll('#th button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+if(matchMedia('(prefers-color-scheme: dark)').matches&&!document.documentElement.dataset.theme){document.querySelectorAll('#th button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='dark'))}
+if(innerWidth<700){S.view='client';S.dev='mob'}
+syncBar();
+}
+</script>
