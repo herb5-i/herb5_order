@@ -238,23 +238,31 @@ async function crm(env, q) {
   const r = await fetch(u, { headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'X-Cafe24-Api-Version': API_VERSION } });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw fail(r.status, 'cafe24', '카페24에서 주문을 가져오지 못했어요: ' + ((d.error && d.error.message) || r.status));
-  const list = d.orders || [];
+  const list = d.orders || [], cx = [];
+  const ip = i => (Number(i.product_price) || 0) + (Number(i.option_price) || 0), nn = v => Number(v) || 0;
   for (const o of list) {
-    if (o.paid !== 'T' || o.canceled === 'T' || !o.payment_date) continue;
+    if (o.paid !== 'T' || !o.payment_date) continue;
     const t = kst(o.payment_date); if (t < from || t >= to) continue;
+    // 분석용 (사용자 요청 2026-12-02): 결제 수단 · 취소 · 반품된 품목 · 1개 가격 · 할인 · 손님이 낸 배송비 (손님 정보 없음)
+    const pm = [].concat(o.payment_method_name || o.payment_method || []).filter(Boolean).join('+'), mk = { market_id: o.market_id || '', order_place_id: o.order_place_id || '', order_place_name: o.order_place_name || '' };
+    const cxL = (o.items || []).filter(i => o.canceled === 'T' || /^[CR]/.test(i.order_status || '')).map(i => [i.product_name || '', i.option_value || '', nn(i.quantity), ip(i), /^R/.test(i.order_status || '') ? 'R' : 'C']);
+    if (o.canceled === 'T') { if (cxL.length) cx.push(Object.assign({ i: o.order_id, d: day(t), pm, cx: cxL }, mk)); continue; }
     const rc = (o.receivers || [])[0] || {}, by = o.buyer || {};
     const its = (o.items || []).filter(i => !/^[CR]/.test(i.order_status || ''));
-    if (!its.length) continue;
+    if (!its.length) { if (cxL.length) cx.push(Object.assign({ i: o.order_id, d: day(t), pm, cx: cxL }, mk)); continue; }
+    const A = o.actual_order_amount || {}, sh = nn(A.shipping_fee != null ? A.shipping_fee : o.shipping_fee), pay = nn(A.payment_amount != null ? A.payment_amount : o.payment_amount),
+      lst = its.reduce((s, i) => s + ip(i) * nn(i.quantity), 0), dcI = its.reduce((s, i) => s + nn(i.additional_discount_price) + nn(i.coupon_discount_price) + nn(i.app_item_discount_amount), 0),
+      dc = Math.max(0, Math.round(cxL.length || !pay ? dcI : Math.max(dcI, lst + sh - pay)));
     const mem = String(o.member_id || '').trim();
     const cid = mem ? 'm' + await h16('m|' + mem) : 'g' + await h16(crmNorm(rc.address1) + '|' + crmNorm(rc.name || by.name));
     const ph = String(rc.cellphone || rc.phone || '').replace(/\D/g, '');
     const bn = String(by.name || '').trim(), rn = String(rc.name || '').trim();
     const ah = rc.address1 ? 'a' + await h16('a|' + crmNorm(rc.address1) + '|' + crmNorm(rc.address2)) : '';   // 주소 번호(해시): 주문자 · 받는 분이 달라도 같은 주소면 한 손님으로 묶어요 (주소는 안 보내요)
     out.push({ i: o.order_id, d: day(t), c: cid, ah, nm: bn || rn, rn: rn && rn !== bn ? rn : '', market_id: o.market_id || '', order_place_id: o.order_place_id || '', order_place_name: o.order_place_name || '', r: crmRegion(rc.address1), l4: ph.length >= 8 && !/^050/.test(ph) ? ph.slice(-4) : '',
-      a: its.reduce((s, i) => s + ((Number(i.product_price) || 0) + (Number(i.option_price) || 0)) * (Number(i.quantity) || 0), 0),
-      it: its.map(i => [i.product_name || '', i.option_value || '', Number(i.quantity) || 0]) });
+      a: lst, pm, sh, pay, dc, cx: cxL.length ? cxL : undefined,
+      it: its.map(i => [i.product_name || '', i.option_value || '', nn(i.quantity), ip(i)]) });
   }
-  return { orders: out, next: list.length < lim || offset + lim > 15000 ? null : offset + lim };
+  return { orders: out, cx, next: list.length < lim || offset + lim > 15000 ? null : offset + lim };
 }
 // 고객 카드에서 [이름 · 연락처 보기]를 누를 때만: 그 주문의 주문자 · 수령인을 보여주고 어디에도 저장하지 않아요
 // ---------- 개선 메모 (홈 화면 고정 칸): 직원이 적은 불편한 점 · 바라는 점. KV 'fb'에 모아 둬요 ----------
