@@ -7983,14 +7983,14 @@ const crmDocGet = () => { const d = stock[CRM_DOC]; return d && d.kind === 'crm'
 async function crmDocSave(f) { const d = JSON.parse(JSON.stringify(crmDocGet())); f(d); d.updatedAt = new Date().toISOString(); await stockWrite(CRM_DOC, d); crmCache = null; }
 async function crmFetchMonth(ym) {
   const [y, m] = ym.split('-').map(Number), from = new Date(isoDate(new Date(y, m - 1, 1)) + 'T00:00:00+09:00'), to = new Date(isoDate(new Date(y, m, 1)) + 'T00:00:00+09:00');
-  const all = [], cx = []; let off = 0, guard = 0;
+  const all = [], cx = []; let off = 0, guard = 0, ver = 0;
   while (off !== null && guard++ < 80) {
     if (crmStop) throw new Error('멈췄어요');
     const d = await c24Call('/crm?offset=' + off + '&from=' + encodeURIComponent(from.toISOString()) + '&to=' + encodeURIComponent(to.toISOString()));
-    all.push(...(d.orders || [])); if (Array.isArray(d.cx)) cx.push(...d.cx); off = d.next === undefined ? null : d.next;
+    all.push(...(d.orders || [])); if (Array.isArray(d.cx)) cx.push(...d.cx); if (d.ver) ver = d.ver; off = d.next === undefined ? null : d.next;
   }
   // v3 = 품목 1개 가격 · 할인 · 결제 수단 · 취소/반품(cx)까지 있는 자료 (분석 탭)
-  const v = { at: Date.now(), v: all.some(o => (o.it || []).some(x => x.length > 3)) || (cx.length && !all.length) ? 3 : all.some(o => o.ah) ? 2 : 1, o: all, cx }; crmMem.set(ym, v);   // v2 = 주소 번호(ah)가 있는 자료 (같은 주소 손님 묶기)
+  const v = { at: Date.now(), v: ver || all.some(o => (o.it || []).some(x => x.length > 3)) || (cx.length && !all.length) ? 3 : all.some(o => o.ah) ? 2 : 1, o: all, cx }; crmMem.set(ym, v);   // v2 = 주소 번호(ah)가 있는 자료 (같은 주소 손님 묶기)
   await crmIdbPut(ym, v); crmCache = null; return v;
 }
 async function crmLoad(opt) {
@@ -9513,7 +9513,7 @@ function anaData() {   // 주문 · 취소 목록 + 품목 · 옵션 목록(집�
     (M.o || []).forEach(o => { if (!o || !o.i || seen.has(o.i) || !o.d) return; seen.add(o.i); const ch = anaChOf(o), adj = ch === 'ss' && o.pay > 0 ? ssAdj(o) : null, its = (o.it || []).map((x, i) => adj ? [x[0], x[1], x[2], adj[i]] : x);
       const L = []; its.forEach(([n, op, q, p]) => { if (p != null) v3 = true; const u0 = p != null ? Number(p) : its.length === 1 && q > 0 && o.a > 0 ? o.a / q : null; lines(n, op, q, u0).forEach(z => { addP(z.x, z.q, n); ob(z.k, ch, o.d, z.p); L.push({ k: z.k, q: z.q, p: z.p }); }); });
       const cx = []; (o.cx || []).forEach(([n, op, q, p, w]) => lines(n, op, q, p).forEach(z => cx.push({ k: z.k, q: z.q, p: z.p || 0, w })));
-      orders.push({ i: o.i, d: o.d, ch, pm: o.pm || '', sh: Number(o.sh) || 0, dc: adj ? 0 : Number(o.dc) || 0, pay: Number(o.pay) || 0, a: Number(o.a) || 0, L, cx, r: o.r }); });   // 스마트스토어 즉시할인은 판매가에 이미 넣었어요
+      orders.push({ i: o.i, d: o.d, ch, pm: o.pm || '', sh: Number(o.sh) || 0, dc: adj || ch === 'cp' || /ncheckout/i.test(o.market_id || '') ? 0 : Number(o.dc) || 0, pay: Number(o.pay) || 0, a: Number(o.a) || 0, L, cx, r: o.r }); });   // 스마트스토어 즉시할인은 판매가에 이미 넣었어요 · 쿠팡 · 네이버페이는 결제 금액 차이가 환불 · 네이버 포인트라서 할인으로 안 봐요 (자사몰 회원 할인 · 적립금만 할인)
     (M.cx || []).forEach(o => { if (!o || !o.i || seen.has(o.i) || !o.d) return; seen.add(o.i);   // 통째로 취소된 주문
       const cx = []; (o.cx || []).forEach(([n, op, q, p, w]) => lines(n, op, q, p).forEach(z => cx.push({ k: z.k, q: z.q, p: z.p || 0, w })));
       orders.push({ i: o.i, d: o.d, ch: anaChOf(o), pm: o.pm || '', sh: 0, dc: 0, pay: 0, a: 0, L: [], cx, x: 1 }); }); });

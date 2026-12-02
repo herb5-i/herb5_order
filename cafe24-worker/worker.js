@@ -248,7 +248,7 @@ async function crm(env, q) {
     const cxL = (o.items || []).filter(i => o.canceled === 'T' || /^[CR]/.test(i.order_status || '')).map(i => [i.product_name || '', i.option_value || '', nn(i.quantity), ip(i), /^R/.test(i.order_status || '') ? 'R' : 'C']);
     if (o.canceled === 'T') { if (cxL.length) cx.push(Object.assign({ i: o.order_id, d: day(t), pm, cx: cxL }, mk)); continue; }
     const rc = (o.receivers || [])[0] || {}, by = o.buyer || {};
-    const its = (o.items || []).filter(i => !/^[CR]/.test(i.order_status || ''));
+    const its = (o.items || []).filter(i => !/^[CRE]/.test(i.order_status || ''));   // E = 교환으로 바뀐 원래 품목 (새로 보낸 품목은 따로 있어요)
     if (!its.length) { if (cxL.length) cx.push(Object.assign({ i: o.order_id, d: day(t), pm, cx: cxL }, mk)); continue; }
     const A = o.actual_order_amount || {}, sh = nn(A.shipping_fee != null ? A.shipping_fee : o.shipping_fee), pay = nn(A.payment_amount != null ? A.payment_amount : o.payment_amount),
       lst = its.reduce((s, i) => s + ip(i) * nn(i.quantity), 0), dcI = its.reduce((s, i) => s + nn(i.additional_discount_price) + nn(i.coupon_discount_price) + nn(i.app_item_discount_amount), 0),
@@ -262,7 +262,7 @@ async function crm(env, q) {
       a: lst, pm, sh, pay, dc, cx: cxL.length ? cxL : undefined, raw: q.get('dbg') ? { A: o.actual_order_amount || null, it: its.map(i => ({ pp: i.product_price, op: i.option_price, q: i.quantity, adc: i.additional_discount_price, cdc: i.coupon_discount_price, appdc: i.app_item_discount_amount, pay: i.payment_amount, opt: i.option_value, st: i.order_status })) } : undefined,
       it: its.map(i => [i.product_name || '', i.option_value || '', nn(i.quantity), ip(i)]) });
   }
-  return { orders: out, cx, next: list.length < lim || offset + lim > 15000 ? null : offset + lim };
+  return { orders: out, cx, ver: 4, next: list.length < lim || offset + lim > 15000 ? null : offset + lim };   // ver 4 = 교환 품목 빼기 (사이트가 예전 달 자료를 한 번 새로 받아요)
 }
 // 고객 카드에서 [이름 · 연락처 보기]를 누를 때만: 그 주문의 주문자 · 수령인을 보여주고 어디에도 저장하지 않아요
 // ---------- 개선 메모 (홈 화면 고정 칸): 직원이 적은 불편한 점 · 바라는 점. KV 'fb'에 모아 둬요 ----------
