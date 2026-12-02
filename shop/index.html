@@ -2487,7 +2487,7 @@ html.dark .hai-bot{background:rgba(255,255,255,.05)}.hai-bot p{margin:0 0 6px}.h
 .ana-tip{margin:0;font-size:13px;line-height:1.6;color:var(--mute);background:var(--bg);border-radius:10px;padding:8px 12px}.ana-tip b{color:var(--ink)}
 .ana-btw{max-height:320px;overflow-y:auto}.ana-bt tr.on td{background:var(--acc2)}
 .ana-wfs{display:flex;flex-direction:column;gap:6px}.ana-wf{display:grid;grid-template-columns:86px minmax(0,1fr) 150px;gap:10px;align-items:center;font-size:13.5px}.ana-wf s{display:block;position:relative;height:14px;border-radius:7px;background:var(--bg);text-decoration:none}.ana-wf s i{position:absolute;top:0;bottom:0;border-radius:7px;background:#c4503a;opacity:.75;min-width:2px}.ana-wf.g s i{background:#8a9a8c;opacity:1}.ana-wf.net s i{background:var(--acc);opacity:1}.ana-wf.neg b{color:#c4503a}.ana-wf b{text-align:right;white-space:nowrap}.ana-wf b small{color:var(--mute);font-weight:600}.ana-wf.net{font-weight:800}
-.ana-ft{width:100%;min-width:520px;border-collapse:collapse;table-layout:fixed;font-size:13.5px}.ana-ft col.l{width:24%}.ana-ft th,.ana-ft td{padding:8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.ana-ft thead th{border-top:0;font-size:12.5px;color:var(--mute)}.ana-ft thead th i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.ana-ft tbody th{text-align:left;font-weight:700;background:none}.ana-ft thead th{background:none}.ana-ft tr.ana-frnet th,.ana-ft tr.ana-frnet td{border-top:2px solid var(--ink);font-weight:800}.ana-ft tbody tr:not(.ana-frg):not(.ana-frnet) td{color:#b4503a}html.dark .ana-ft tbody tr:not(.ana-frg):not(.ana-frnet) td{color:#ef9a85}.ana-ft tbody tr:not(.ana-frg):not(.ana-frnet) th::before{content:'− ';color:var(--mute)}.ana-ft tr.ana-frg td{font-weight:700}
+.ana-ft{width:100%;min-width:520px;border-collapse:collapse;table-layout:fixed;font-size:13.5px}.ana-ft col.l{width:24%}.ana-ft th,.ana-ft td{padding:8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.ana-ft thead th{border-top:0;font-size:12.5px;color:var(--mute)}.ana-ft thead th i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.ana-ft tbody th{text-align:left;font-weight:700;background:none}.ana-ft thead th{background:none}.ana-ft tr.ana-frnet th,.ana-ft tr.ana-frnet td{border-top:2px solid var(--ink);font-weight:800}.ana-ft tr.off td,.ana-ft tr.off th{color:var(--mute);font-weight:400}.ana-ft tr.off th small{display:block;font-size:10.5px}.ana-inc{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ana-inc>span{font-size:13px;font-weight:700;margin-right:2px}.ana-inc small{font-size:12px;color:var(--mute)}.ana-inc button{min-height:34px;border-radius:99px;border:1px dashed var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:13px;font-weight:700;padding:0 12px;cursor:pointer;white-space:nowrap}.ana-inc button.on{border:1px solid var(--acc);background:var(--acc2);color:var(--acc)}.ana-ft tr.ana-frg td{font-weight:700}
 .ana-cost{border:1px solid var(--line);border-radius:16px;overflow:hidden}.ana-cb{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}.ana-cgr{display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:6px 8px;align-items:center;font-size:13px;max-width:640px}.ana-cgr .h{display:flex;align-items:center;gap:5px;font-weight:700;color:var(--mute)}.ana-cgr .h i{width:10px;height:10px;border-radius:3px}.ana-cgr .l{color:var(--mute)}.ana-cbf{display:flex;justify-content:flex-end}
 .ana-pm div{grid-template-columns:120px minmax(0,1fr) 170px}.ana-pm b small{color:var(--mute);font-weight:600}
 .ana-pt{min-width:880px}.ana-pt col.o{width:15%}.ana-pt col.c{width:10%}.ana-pt td.c{text-align:left;font-weight:700}.ana-pt td.c i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.ana-pt tr.f td{border-top:2px solid var(--line)}.ana-pt td.o{vertical-align:top;padding-top:10px}.ana-pt .in{background:var(--acc2)}.ana-pt thead .in{background:none;color:var(--acc)}.ana-pt tr.sub2 th{font-size:11px;font-weight:600;text-align:center;padding-top:0}.ana-pt thead tr:first-child th{text-align:right;font-size:12.5px}.ana-pt thead tr:first-child th:first-child,.ana-pt thead tr:first-child th:nth-child(2){text-align:left}.ana-pt tr.hr td{padding:0;background:var(--bg)}
@@ -10043,12 +10043,15 @@ function tblMonthly() {
 }
 // ===== 분석 탭 (사용자 요청 2026-12-02): [매출] [쇼핑몰 비교] [상품] [고객] =====
 // 주문 자료 = 고객 관리에서 받아 둔 카페24 주문(crmMem, 이름 · 연락처 없이 품목 · 수량 · 1개 가격 · 할인 · 결제 수단 · 채널, 취소 · 반품은 cx)
-// 계산 순서 (사용자 요청): 판매가 − 원가 − 쿠폰 · 할인 − 취소 · 반품 − 배송비 − 광고비 = 매출
+// 칸 순서 (사용자 요청): 판매가 · 원가 · 쿠폰 · 할인 · 취소 · 반품 · 배송비 · 광고비 · 매출 — 판매가 말고는 고른 것만 매출 계산에 넣어요
 // 가격표 = 공용 stock/anaprice { cur: {'품목‖옵션': {cp|ss|sf: [판매가, 원가]}} = 지금(오늘까지) 가격,
 //   per: {'품목‖옵션': {ch: {'바뀐 날': [판매가, 원가]}}} = 가격 기록 칸을 고친 값, ship: {ch: 택배 1건}, ad: {'YYYY-MM': {ch: 광고비}} }
 // 지난 가격은 카페24 주문의 1개 가격을 날마다 보고 바뀐 날 · 유지된 기간을 찾아요 (카페24는 상품 가격을 바꾼 기록을 주지 않아요)
 const ANA_ID = 'anaprice', ANA_CH = [['cp', '쿠팡'], ['ss', '스마트스토어'], ['sf', '자사몰']], ANA_CHS = { cp: '쿠팡', ss: '스마트', sf: '자사몰' };
-const ANA_ROWS = [['g', '판매가'], ['c', '원가'], ['dc', '쿠폰 · 할인'], ['cx', '취소 · 반품'], ['sh', '배송비'], ['ad', '광고비'], ['net', '매출']];
+const ANA_ROWS = [['g', '판매가'], ['c', '원가'], ['dc', '쿠폰 · 할인'], ['cx', '취소 · 반품'], ['sh', '배송비'], ['ad', '광고비'], ['net', '매출']], ANA_OPT = ANA_ROWS.slice(1, 6);
+// 판매가 말고는 모두 고르기 (사용자 요청 2026-12-02): 고른 것만 매출 계산에 넣어요 · 이 기기에 기억 (h5_ana_inc). 아무것도 안 고르면 매출 = 판매가
+let anaInc = new Set(); try { anaInc = new Set(JSON.parse(localStorage.getItem('h5_ana_inc') || '[]')); } catch (e) {}
+const anaIncHtml = () => `<div class="ana-inc" role="group" aria-label="매출 계산에 넣을 것"><span>매출 계산에 넣을 것</span>${ANA_OPT.map(([f, l]) => `<button type="button" class="iczno${anaInc.has(f) ? ' on' : ''}" data-anainc="${f}" aria-pressed="${anaInc.has(f)}">${anaInc.has(f) ? '✓ ' : ''}${l}</button>`).join('')}<small>${anaInc.size ? '고른 것을 판매가에서 빼요' : '안 고르면 매출 = 판매가'}</small></div>`;
 let anaFrom = '', anaTo = '', anaPick = '', anaCalOpen = false, anaCalYm = '', anaQ = '', anaDraft = {}, anaMsg = '', anaBusy = false;
 let anaUnit = '', anaMeas = 'g', anaCmp = 'prev', anaCostOpen = true;
 const anaOpen = new Set(), anaHistOpen = new Set();
@@ -10061,27 +10064,51 @@ const anaKey = (n, op) => String(n || '').trim() + '‖' + anaOpt(op);
 const anaDoc = () => stock[ANA_ID] || {};
 const anaDk = (...a) => JSON.stringify(a), anaDv = (path, base) => { const k = anaDk(...path); return k in anaDraft ? anaDraft[k] : base; };
 const anaNum = v => v === '' || v == null || isNaN(v) ? null : Number(v);
+// 옵션 통일 (사용자 요청 2026-12-02): 집계 보기와 똑같이 정리 규칙(CORE) → [합칠 이름] · [옵션 합치기] 규칙으로 품목 · 옵션 이름을 맞춰요
+let anaNormC = new Map(), anaNormSig = '';
+function anaNormMap(pairs) {   // pairs: '상품명\u0001옵션' 묶음 → anaNormC: 같은 키 → [{ n, op, f(1개가 몇 개로 세지는지) }]
+  const sig = JSON.stringify(rules.summary || {}).length + '|' + JSON.stringify(rules).length; if (sig !== anaNormSig) { anaNormC = new Map(); anaNormSig = sig; }
+  const todo = [...pairs].filter(k => !anaNormC.has(k)); if (!todo.length) return anaNormC;
+  const H = ['주문번호', '주문상품명', '옵션', '수량', '비고', '수령인'], out = new Map(), S = rules.summary || {};
+  const merge = new Map((S.merge || []).map(m => [String(m.from || '').trim(), String(m.to || '').trim()])), om = (S.optionMerge || []).map(m => ({ p: String(m.product || '').trim(), f: String(m.from || '').trim(), t: String(m.to || '').trim() }));
+  for (let st = 0; st < todo.length; st += 400) { const part = todo.slice(st, st + 400), rows = [H].concat(part.map((k, i) => { const [n, o] = k.split('\u0001'); return ['u' + (st + i), n, o || null, 1, null, '-']; }));
+    try { const R = CORE.process(rows, rules, {}), h = R.sheet1[0], ix = x => h.indexOf(x);
+      R.sheet1.slice(1).forEach(r => { const id = String(r[ix('주문번호')]), q = Number(r[ix('수량')]) || 0; if (!q) return; const n0 = String(r[ix('주문상품명')] ?? '').trim(), n = merge.get(n0) || n0; let op = String(r[ix('옵션')] ?? '').trim(); const m = om.find(x => x.p === n && x.f === op); if (m) op = m.t;
+        if (!out.has(id)) out.set(id, []); out.get(id).push({ n, op: op || '기본', f: q }); }); } catch (e) {} }
+  todo.forEach((k, i) => { const L = out.get('u' + i), [n, o] = k.split('\u0001'); anaNormC.set(k, L && L.length ? L : [{ n: String(n || '').trim(), op: anaOpt(o), f: 1 }]); });
+  return anaNormC; }
+const anaNorm1 = (n, op) => { const k = String(n || '').trim() + '\u0001' + String(op || '').trim(); anaNormMap([k]); return anaNormC.get(k); };
+// 예전에 넣은 가격(통일 전 이름 · 달마다 값)도 통일한 이름으로 찾아 써요
+function anaOldKeys() { const D = anaData(); if (D.old) return D.old; const d = anaDoc(), M = new Map();
+  [...Object.keys(d.cur || {}), ...Object.keys(d.map || {})].forEach(k => { const [n, o] = k.split('‖'); (anaNorm1(n, o === '기본' ? '' : o) || []).forEach(x => { const nk = x.n + '‖' + x.op; if (nk !== k && !M.has(nk)) M.set(nk, k); }); });
+  D.old = M; return M; }
 function anaCurBase(k, ch) { const d = anaDoc(), c = ((d.cur || {})[k] || {})[ch]; if (c) return c;
-  const m = (d.map || {})[k]; if (!m) return [null, null]; const ym = Object.keys(m).filter(x => m[x][ch] && (m[x][ch][0] != null || m[x][ch][1] != null)).sort().pop(); return ym ? m[ym][ch] : [null, null]; }   // 예전(달마다 넣던) 값은 가장 최근 달을 지금 가격으로
+  const ok = anaOldKeys().get(k); if (ok && ((d.cur || {})[ok] || {})[ch]) return d.cur[ok][ch];
+  const m = (d.map || {})[k] || (d.map || {})[ok]; if (!m) return [null, null]; const ym = Object.keys(m).filter(x => m[x][ch] && (m[x][ch][0] != null || m[x][ch][1] != null)).sort().pop(); return ym ? m[ym][ch] : [null, null]; }   // 예전(달마다 넣던) 값은 가장 최근 달을 지금 가격으로
 const anaCur = (k, ch) => { const b = anaCurBase(k, ch); return [0, 1].map(i => anaNum(anaDv(['cur', k, ch, i], b[i]))); };
 const anaPer = (k, ch, f) => { const b = ((((anaDoc().per || {})[k] || {})[ch] || {})[f]) || [null, null]; return [0, 1].map(i => anaNum(anaDv(['per', k, ch, f, i], b[i]))); };
 const anaShip = ch => anaNum(anaDv(['ship', ch], (anaDoc().ship || {})[ch]));
 const anaAd = (ym, ch) => anaNum(anaDv(['ad', ym, ch], ((anaDoc().ad || {})[ym] || {})[ch]));
 let anaDataC = null;
-function anaData() {   // 주문 · 취소 목록 + 품목 · 옵션 목록 + 날마다 1개 가격(가격 바뀐 날 찾기)
-  const sig = crmMem.size + '|' + [...crmMem.values()].reduce((a, v) => a + (v.at || 0), 0); if (anaDataC && anaDataC.sig === sig) return anaDataC;
+function anaData() {   // 주문 · 취소 목록 + 품목 · 옵션 목록(집계 보기처럼 통일) + 날마다 1개 가격(가격 바뀐 날 찾기)
+  const sig = crmMem.size + '|' + [...crmMem.values()].reduce((a, v) => a + (v.at || 0), 0) + '|' + JSON.stringify(rules.summary || {}).length + '|' + JSON.stringify(rules).length; if (anaDataC && anaDataC.sig === sig) return anaDataC;
+  const pairs = new Set(), RAW = new Map(); crmMem.forEach(M => { (M.o || []).forEach(o => (o.it || []).concat(o.cx || []).forEach(x => pairs.add(String(x[0] || '').trim() + '\u0001' + String(x[1] || '').trim()))); (M.cx || []).forEach(o => (o.cx || []).forEach(x => pairs.add(String(x[0] || '').trim() + '\u0001' + String(x[1] || '').trim()))); });
+  anaNormMap(pairs);
   const seen = new Set(), orders = [], P = new Map(), obs = new Map(); let v3 = false;
-  const addP = (n, op, q) => { const pn = String(n || '').trim(); if (!P.has(pn)) P.set(pn, new Map()); const m = P.get(pn), oo = anaOpt(op); m.set(oo, (m.get(oo) || 0) + (Number(q) || 0)); };
+  const norm = (n, op) => anaNormC.get(String(n || '').trim() + '\u0001' + String(op || '').trim()) || [{ n: String(n || '').trim(), op: anaOpt(op), f: 1 }];
+  const addP = (x, q, raw) => { if (!P.has(x.n)) P.set(x.n, new Map()); const m = P.get(x.n); m.set(x.op, (m.get(x.op) || 0) + q); if (!RAW.has(x.n)) RAW.set(x.n, new Set()); RAW.get(x.n).add(String(raw || '').trim()); };
   const ob = (k, ch, d, u) => { if (!(u > 0)) return; const K = k + '\t' + ch; let D = obs.get(K); if (!D) obs.set(K, D = new Map()); let m = D.get(d); if (!m) D.set(d, m = new Map()); m.set(u, (m.get(u) || 0) + 1); };
+  const lines = (n, op, q, p) => { const L = norm(n, op), ft = L.reduce((a, x) => a + x.f, 0) || 1; return L.map(x => ({ x, k: x.n + '‖' + x.op, q: (Number(q) || 0) * x.f, p: p != null ? Math.round(Number(p) / ft) : null })); };
   [...crmMem.keys()].sort().forEach(ym => { const M = crmMem.get(ym);
     (M.o || []).forEach(o => { if (!o || !o.i || seen.has(o.i) || !o.d) return; seen.add(o.i); const ch = anaChOf(o), its = o.it || [];
-      const L = its.map(([n, op, q, p]) => { q = Number(q) || 0; if (p != null) v3 = true; const k = anaKey(n, op), u = p != null ? Number(p) : its.length === 1 && q > 0 && o.a > 0 ? o.a / q : null; addP(n, op, q); ob(k, ch, o.d, u); return { k, q, p: u }; });
-      const cx = (o.cx || []).map(([n, op, q, p, w]) => ({ k: anaKey(n, op), q: Number(q) || 0, p: Number(p) || 0, w }));
+      const L = []; its.forEach(([n, op, q, p]) => { if (p != null) v3 = true; const u0 = p != null ? Number(p) : its.length === 1 && q > 0 && o.a > 0 ? o.a / q : null; lines(n, op, q, u0).forEach(z => { addP(z.x, z.q, n); ob(z.k, ch, o.d, z.p); L.push({ k: z.k, q: z.q, p: z.p }); }); });
+      const cx = []; (o.cx || []).forEach(([n, op, q, p, w]) => lines(n, op, q, p).forEach(z => cx.push({ k: z.k, q: z.q, p: z.p || 0, w })));
       orders.push({ i: o.i, d: o.d, ch, pm: o.pm || '', sh: Number(o.sh) || 0, dc: Number(o.dc) || 0, pay: Number(o.pay) || 0, a: Number(o.a) || 0, L, cx, r: o.r }); });
     (M.cx || []).forEach(o => { if (!o || !o.i || seen.has(o.i) || !o.d) return; seen.add(o.i);   // 통째로 취소된 주문
-      orders.push({ i: o.i, d: o.d, ch: anaChOf(o), pm: o.pm || '', sh: 0, dc: 0, pay: 0, a: 0, L: [], cx: (o.cx || []).map(([n, op, q, p, w]) => ({ k: anaKey(n, op), q: Number(q) || 0, p: Number(p) || 0, w })), x: 1 }); }); });
+      const cx = []; (o.cx || []).forEach(([n, op, q, p, w]) => lines(n, op, q, p).forEach(z => cx.push({ k: z.k, q: z.q, p: z.p || 0, w })));
+      orders.push({ i: o.i, d: o.d, ch: anaChOf(o), pm: o.pm || '', sh: 0, dc: 0, pay: 0, a: 0, L: [], cx, x: 1 }); }); });
   orders.sort((a, b) => a.d.localeCompare(b.d));
-  anaDataC = { sig, orders, P, obs, v3, hist: new Map() }; return anaDataC; }
+  anaDataC = { sig, orders, P, RAW, obs, v3, hist: new Map() }; return anaDataC; }
 // 가격 바뀐 날 찾기: 날마다 가장 많이 팔린 1개 가격 → 하루만 다른 값은 빼고(바로 다음 날 원래대로면) → 바뀐 날 ~ 다음 바뀐 날 전날까지
 function anaHist(k, ch) { const D = anaData(), K = k + '\t' + ch; if (D.hist.has(K)) return D.hist.get(K);
   const days = [...(D.obs.get(K) || new Map()).entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([d, m]) => [d, [...m.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0][0], [...m.values()].reduce((a, b) => a + b, 0)]);
@@ -10089,7 +10116,7 @@ function anaHist(k, ch) { const D = anaData(), K = k + '\t' + ch; if (D.hist.has
   days.forEach(([d, u, n], i) => { u = Math.round(u);
     if (!cur) { cur = { from: d, s: u, n, last: d }; return; }
     if (u === cur.s) { cur.n += n; cur.last = d; return; }
-    const nx = days[i + 1]; if (nx && Math.round(nx[1]) === cur.s) { cur.n += n; return; }   // 하루만 다른 값(할인 행사 등)은 무시
+    const nx = days[i + 1]; if (nx && Math.round(nx[1]) !== u) { cur.n += n; return; }   // 하루만 다른 값(할인 행사 등)은 무시 — 다음 날에도 같은 값이어야 바뀐 것으로 봐요
     segs.push(cur); cur = { from: d, s: u, n, last: d }; });
   if (cur) segs.push(cur);
   const today = isoDate(new Date()); segs.forEach((s, i) => { s.to = i < segs.length - 1 ? isoDate(new Date(dOf(segs[i + 1].from).getTime() - 864e5)) : today; });
@@ -10132,7 +10159,7 @@ function anaCalc(from, to, unit) { const D = anaData(), T = anaZ(), CH = {}, IT 
   for (let d = dOf(from); d <= dOf(to); d = new Date(d.getTime() + 864e5)) { const iso = isoDate(d), b = bk(iso);
     ANA_CH.forEach(([c]) => { const a = anaAd(iso.slice(0, 7), c); if (!a) return; const v = a / anaDim(iso); T.ad += v; CH[c].ad += v; b.ad += v; b[c].ad += v; }); }
   IT.forEach(it => ANA_CH.forEach(([c]) => { const ic = it.ch[c], v = CH[c].g ? CH[c].ad * ic.g / CH[c].g : 0; ic.ad += v; it.ad += v; }));
-  const net = x => { x.net = x.g - x.c - x.dc - x.cx - x.sh - x.ad; };
+  const net = x => { x.net = x.g - ANA_OPT.reduce((a, [f]) => a + (anaInc.has(f) ? x[f] : 0), 0); };
   [T, ...Object.values(CH)].forEach(net); B.forEach(x => { net(x); ANA_CH.forEach(([c]) => net(x[c])); }); IT.forEach(it => { net(it); ANA_CH.forEach(([c]) => net(it.ch[c])); });
   return { T, CH, IT: [...IT.values()].sort((a, b) => b.g - a.g), byO, B, PM: [...PM.entries()].sort((a, b) => b[1].g - a[1].g) }; }
 function anaRangeInit() { if (anaFrom) return; const t = new Date(), f = new Date(t.getFullYear(), t.getMonth(), 1); anaFrom = isoDate(f); anaTo = isoDate(t); }
@@ -10152,17 +10179,18 @@ function anaRangeHtml() {
     <div class="ana-qk">${[['m0', '이번 달'], ['m1', '지난달'], ['m3', '최근 3개월'], ['y0', '올해'], ['y1', '작년']].map(([k, l]) => `<button type="button" class="iczno" data-anaqk="${k}">${l}</button>`).join('')}</div></div>${anaCalHtml()}`; }
 function anaNeedData(box) { box.innerHTML = `<div class="ana-empty"><p>📭 카페24 주문 자료가 아직 없어요.</p><p class="sub">분석은 <b>고객 관리</b>에서 받아 둔 카페24 주문(최근 3년)으로 계산해요. 처음 한 번 몇 분 걸려요.</p>${document.body.classList.contains('fbmode') ? `<button type="button" class="btn pri iczno" data-anaload="1"${anaBusy ? ' disabled' : ''}>${anaBusy ? '받는 중… ' + esc(crmMsg || '') : '카페24에서 3년치 받기'}</button>` : '<p class="sub">로그인한 사이트에서 받을 수 있어요.</p>'}</div>`; }
 const anaSeg = (attr, cur, list) => `<div class="ana-seg" role="group">${list.map(([k, l]) => `<button type="button" class="iczno${cur === k ? ' on' : ''}" ${attr}="${k}" aria-pressed="${cur === k}">${l}</button>`).join('')}</div>`;
+const anaIncSet = () => anaInc.size;
 const anaDirty = () => Object.keys(anaDraft).length;
 const anaSaveBtn = () => anaAdm() ? `<button type="button" class="btn pri iczno" data-anasave="1"${anaDirty() ? '' : ' disabled'}>저장${anaDirty() ? ' (' + anaDirty() + '칸)' : ''}</button>` : '';
 const anaMsgHtml = () => anaMsg ? `<p class="msg ${/못/.test(anaMsg) ? 'err' : 'ok'}">${esc(anaMsg)}</p>` : '';
 const anaDataNote = () => anaData().v3 ? '' : `<p class="ana-warn">⚠ 쿠폰 · 할인, 취소 · 반품, 결제 수단, 1개 가격은 <b>새로 받은 카페24 자료</b>부터 보여요. ${document.body.classList.contains('fbmode') ? '<button type="button" class="btn sm iczno" data-anaload="1">카페24에서 다시 받기</button>' : ''}</p>`;
 // 판매가 → 매출: 빼는 돈 계단 + 채널별 표
 function anaFlow(R) { const T = R.T, mx = Math.max(1, T.g); let left = 0;
-  const bars = ANA_ROWS.map(([f, l]) => { const v = T[f]; if (f === 'g') { left = 0; return `<div class="ana-wf g"><span>${l}</span><s><i style="left:0;width:100%"></i></s><b>${anaW(v)}원</b></div>`; }
+  const bars = ANA_ROWS.filter(([f]) => f === 'g' || f === 'net' || anaInc.has(f)).map(([f, l]) => { const v = T[f]; if (f === 'g') { left = 0; return `<div class="ana-wf g"><span>${l}</span><s><i style="left:0;width:100%"></i></s><b>${anaW(v)}원</b></div>`; }
     if (f === 'net') return `<div class="ana-wf net${v < 0 ? ' neg' : ''}"><span>${l}</span><s><i style="left:0;width:${Math.max(0, v) / mx * 100}%"></i></s><b>${anaWs(v)}원 <small>${T.g ? Math.round(v / T.g * 100) + '%' : ''}</small></b></div>`;
-    const w = Math.max(0, Math.min(100 - left, v / mx * 100)), h = `<div class="ana-wf m"><span>${l}</span><s><i style="left:${left}%;width:${w}%"></i></s><b>− ${anaW(v)}원${f === 'c' && T.est ? ' <small class="ana-est">≈</small>' : ''}</b></div>`; left += w; return h; }).join('');
+    const w = Math.max(0, Math.min(100 - left, v / mx * 100)), h = `<div class="ana-wf m"><span>${l}</span><s><i style="left:${left}%;width:${w}%"></i></s><b>${anaW(v)}원${f === 'c' && T.est ? ' <small class="ana-est">≈</small>' : ''}</b></div>`; left += w; return h; }).join('');
   const cell = (x, f) => f === 'net' ? `<b class="${x.net < 0 ? 'dn' : ''}">${anaWs(x.net)}</b>` : f === 'g' ? anaW(x.g) : x[f] ? anaW(x[f]) : '<span class="mu">0</span>';
-  const tbl = `<div class="ana-tw"><table class="ana-ft"><colgroup><col class="l">${ANA_CH.map(() => '<col>').join('')}<col></colgroup><thead><tr><th></th>${ANA_CH.map(([c, l]) => `<th><i class="ana-c${c}"></i>${ANA_CHS[c]}</th>`).join('')}<th>합계</th></tr></thead><tbody>${ANA_ROWS.map(([f, l]) => `<tr class="ana-fr${f}"><th>${l}</th>${ANA_CH.map(([c]) => `<td>${cell(R.CH[c], f)}</td>`).join('')}<td>${cell(T, f)}</td></tr>`).join('')}</tbody></table></div>`;
+  const tbl = `<div class="ana-tw"><table class="ana-ft"><colgroup><col class="l">${ANA_CH.map(() => '<col>').join('')}<col></colgroup><thead><tr><th></th>${ANA_CH.map(([c, l]) => `<th><i class="ana-c${c}"></i>${ANA_CHS[c]}</th>`).join('')}<th>합계</th></tr></thead><tbody>${ANA_ROWS.map(([f, l]) => `<tr class="ana-fr${f}${f !== 'g' && f !== 'net' && !anaInc.has(f) ? ' off' : ''}"><th>${l}${f !== 'g' && f !== 'net' && !anaInc.has(f) ? '<small>안 넣음</small>' : ''}</th>${ANA_CH.map(([c]) => `<td>${cell(R.CH[c], f)}</td>`).join('')}<td>${cell(T, f)}</td></tr>`).join('')}</tbody></table></div>`;
   return `<div class="ana-wfs">${bars}</div>${tbl}`; }
 // 기간별 그래프 (막대 = 이번 기간 채널별, 회색 점선 = 비교 기간) + 아래 표
 function anaChart(R, P, unit, bl, pbl) { const meas = anaMeas, val = x => x ? (meas === 'n' ? x.n : meas === 'net' ? x.net : x.g) : 0;
@@ -10175,7 +10203,7 @@ function anaChart(R, P, unit, bl, pbl) { const meas = anaMeas, val = x => x ? (m
   const tb = rows.slice().reverse().map(r => `<tr data-anabkr="${rows.indexOf(r)}"><td>${anaBkTxt(r.b, unit, y2)}</td>${meas === 'net' ? '' : r.ch.map(v => `<td class="ana-hm">${anaW(v)}</td>`).join('')}<td><b>${anaWs(r.v)}</b></td>${anaCmp === 'none' ? '' : `<td class="ana-hm">${r.pv == null ? '—' : anaWs(r.pv)}</td><td>${r.pv == null ? '' : `<span class="${r.v >= r.pv ? 'up' : 'dn'}">${(r.v - r.pv >= 0 ? '+' : '−') + anaW(Math.abs(r.v - r.pv))}${r.pv ? ' <small>' + anaPct(r.v, r.pv).replace(/[▲▼] /, '') + '</small>' : ''}</span>`}</td>`}</tr>`).join('');
   return `<div class="ana-ith"><h3>기간별 ${meas === 'n' ? '주문 수' : meas === 'net' ? '매출' : '판매가'}</h3>${anaSeg('data-anaunit', unit, [['day', '일별'], ['week', '주별'], ['month', '월별'], ['year', '년별']])}</div>
     <div class="ana-ctl">${anaSeg('data-anameas', meas, [['g', '판매가'], ['net', '매출'], ['n', '주문 수']])}${anaSeg('data-anacmp', anaCmp, [['prev', '앞 기간과'], ['yoy', '작년과'], ['none', '비교 안 함']])}</div>
-    <div class="ana-leg">${meas === 'net' ? '<span><i class="ana-cnet"></i>매출 (빼고 남은 돈)</span>' : ANA_CH.map(([c, l]) => `<span><i class="ana-c${c}"></i>${l}</span>`).join('')}${anaCmp !== 'none' ? `<span><i class="ana-ccmp"></i>${cmpW} (${anaDTxt(pbl.length ? P.from : anaFrom)} ~ ${anaDTxt(P.to || anaTo, false)})</span>` : ''}</div>
+    <div class="ana-leg">${meas === 'net' ? '<span><i class="ana-cnet"></i>매출</span>' : ANA_CH.map(([c, l]) => `<span><i class="ana-c${c}"></i>${l}</span>`).join('')}${anaCmp !== 'none' ? `<span><i class="ana-ccmp"></i>${cmpW} (${anaDTxt(pbl.length ? P.from : anaFrom)} ~ ${anaDTxt(P.to || anaTo, false)})</span>` : ''}</div>
     <div class="ana-tot">이번 기간 <b>${anaWs(tv)}${unitW}</b>${anaCmp !== 'none' ? ` · ${cmpW} <b>${anaWs(pv)}${unitW}</b> · <span class="${tv >= pv ? 'up' : 'dn'}">${tv - pv >= 0 ? '+' : '−'}${anaW(Math.abs(tv - pv))}${unitW}${pv ? ' (' + anaPct(tv, pv).replace(/[▲▼] /, '') + ')' : ''}</span>` : ''}</div>
     <div class="ana-chw"><div class="ana-cbars${many ? ' many' : ''}" style="--n:${rows.length}">${rows.map(col).join('')}</div></div>
     <p class="ana-tip" id="ana-tip">막대를 누르면 그날(그 주 · 달) 숫자가 여기 보여요</p>
@@ -10194,17 +10222,17 @@ function anaCostHtml() { const adm = anaAdm(), ms = []; for (let d = dOf(anaFrom
 function anaSales() { const box = $('ana-sales'); if (!box) return; anaRangeInit(); if (!anaData().orders.length) { anaNeedData(box); return; }
   const unit = anaUnit || anaAutoUnit(), R = anaCalc(anaFrom, anaTo, unit), [pf, pt] = anaPrev(anaCmp === 'none' ? 'prev' : anaCmp), P = anaCalc(pf, pt, unit), T = R.T, PT = P.T;
   P.from = pf; P.to = pt; const bl = anaBkList(anaFrom, anaTo, unit), pbl = anaBkList(pf, pt, unit);
-  box.innerHTML = `<div class="hh"><h2>매출</h2><span class="sub">판매가 − 원가 − 쿠폰 · 할인 − 취소 · 반품 − 배송비 − 광고비 = 매출</span></div>${anaRangeHtml()}${anaDataNote()}${anaMsgHtml()}
+  box.innerHTML = `<div class="hh"><h2>매출</h2><span class="sub">판매가 · 원가 · 쿠폰 · 할인 · 취소 · 반품 · 배송비 · 광고비 · 매출</span></div>${anaRangeHtml()}${anaDataNote()}${anaMsgHtml()}${anaIncHtml()}
     <div class="ana-kpi"><div class="ana-k tot"><span>판매가 합계</span><b>${anaW(T.g)}원</b><em>${anaPct(T.g, PT.g) ? anaPctC(T.g, PT.g) + ' 앞 기간보다' : '앞 기간 자료 없음'}</em></div>
-      <div class="ana-k"><span>빼는 돈</span><b>${anaW(T.g - T.net)}원</b><em class="${T.est ? 'ana-est' : ''}">${T.noCost ? '⚠ 원가 안 넣은 품목 있음' : T.est ? '≈ 원가 어림 포함' : '원가 · 할인 · 취소 · 배송 · 광고'}</em></div>
-      <div class="ana-k net"><span>매출 (남은 돈)</span><b class="${T.net < 0 ? 'dn' : ''}">${anaWs(T.net)}원</b><em>${T.g ? Math.round(T.net / T.g * 100) + '% · ' : ''}${anaPct(T.net, PT.net) ? anaPctC(T.net, PT.net) : ''}</em></div>
+      <div class="ana-k"><span>계산에 넣은 것</span><b>${anaIncSet() ? anaW(T.g - T.net) + '원' : '없음'}</b><em class="${T.est && anaInc.has('c') ? 'ana-est' : ''}">${!anaIncSet() ? '위에서 고르면 판매가에서 빼요' : T.noCost && anaInc.has('c') ? '⚠ 원가 안 넣은 품목 있음' : T.est && anaInc.has('c') ? '≈ 원가 어림 포함' : ANA_OPT.filter(([f]) => anaInc.has(f)).map(([, l]) => l).join(' · ')}</em></div>
+      <div class="ana-k net"><span>매출</span><b class="${T.net < 0 ? 'dn' : ''}">${anaWs(T.net)}원</b><em>${T.g ? Math.round(T.net / T.g * 100) + '% · ' : ''}${anaPct(T.net, PT.net) ? anaPctC(T.net, PT.net) : ''}</em></div>
       <div class="ana-k"><span>주문</span><b>${anaW(T.n)}건</b><em>주문당 판매가 ${anaW(T.g / (T.n || 1))}원</em></div></div>
     <div class="ana-ith"><h3>판매가 → 매출</h3></div>${anaFlow(R)}
     <p class="ana-note">택배 1건 값 · 광고비 · 판매가 · 원가는 <b>[수정]</b>에서 넣어요.</p>
     ${anaChart(R, P, unit, bl, pbl)}
     <div class="ana-ith"><h3>결제 수단별</h3><span class="sub">손님이 실제로 낸 돈</span></div>${anaPmHtml(R)}
     <div class="ana-ith"><h3>품목 · 옵션별</h3><button type="button" class="btn sm iczno" data-anaxl="1">엑셀로 받기</button></div>
-    ${R.IT.length ? `<div class="ana-tw"><table class="ana-t"><thead><tr><th>품목 · 옵션</th><th>수량</th><th>판매가</th><th class="ana-hm">빼는 돈</th><th>매출</th></tr></thead><tbody>${R.IT.slice(0, 200).map(it => `<tr><td>${esc(it.n)}<small>${esc(it.op)}${it.noCost ? ' · ⚠ 원가 안 넣음' : ''}</small></td><td>${anaW(it.q)}</td><td>${anaW(it.g)}</td><td class="ana-hm${it.est ? ' ana-est' : ''}">${it.est ? '≈ ' : ''}${anaW(it.g - it.net)}</td><td><b class="${it.net < 0 ? 'dn' : ''}">${anaWs(it.net)}</b> <small>${it.g ? Math.round(it.net / it.g * 100) + '%' : ''}</small></td></tr>`).join('')}</tbody></table></div>` : '<p class="ana-note">이 기간엔 주문이 없어요.</p>'}`;
+    ${R.IT.length ? `<div class="ana-tw"><table class="ana-t"><thead><tr><th>품목 · 옵션</th><th>수량</th><th>판매가</th><th class="ana-hm">계산에 넣은 것</th><th>매출</th></tr></thead><tbody>${R.IT.slice(0, 200).map(it => `<tr><td>${esc(it.n)}<small>${esc(it.op)}${it.noCost ? ' · ⚠ 원가 안 넣음' : ''}</small></td><td>${anaW(it.q)}</td><td>${anaW(it.g)}</td><td class="ana-hm${it.est ? ' ana-est' : ''}">${it.est ? '≈ ' : ''}${anaW(it.g - it.net)}</td><td><b class="${it.net < 0 ? 'dn' : ''}">${anaWs(it.net)}</b> <small>${it.g ? Math.round(it.net / it.g * 100) + '%' : ''}</small></td></tr>`).join('')}</tbody></table></div>` : '<p class="ana-note">이 기간엔 주문이 없어요.</p>'}`;
   box._ana = { R, P, unit, bl, pbl }; }
 // 쇼핑몰 비교 (기록·통계에서 옮겨 옴): 분석 기간과 같은 기간으로 맞추고, 위에 채널별 돈을 붙여요
 function anaMall() { const box = $('ana-mall'); if (!box) return; anaRangeInit();
@@ -10214,8 +10242,14 @@ function anaMall() { const box = $('ana-mall'); if (!box) return; anaRangeInit()
   if (mallPer !== 'custom' || mallFrom !== anaFrom || mallTo !== anaTo) { mallPer = 'custom'; mallFrom = anaFrom; mallTo = anaTo; }
   try { mallInit().then(() => { renderMall(); mallLoad(); }); } catch (e) {} }
 // 상품: 품목 → 옵션 × 채널 줄, 칸 = 판매가 · 원가(넣는 칸) · 쿠폰 · 할인 · 취소 · 반품 · 배송비 · 광고비 · 매출 (1개당 · 고른 기간)
-function anaPlist(R) { const D = anaData(), adm = anaAdm(), q = anaQ.trim(); R = R || anaCalc(anaFrom, anaTo);
-  let prods = [...D.P.entries()].map(([n, m]) => ({ n, opts: [...m.entries()].sort((a, b) => b[1] - a[1]).map(([o]) => o), qty: [...m.values()].reduce((a, b) => a + b, 0) }));
+// 진열된 상품만 (사용자 요청 2026-12-02): 판매 관리에서 받은 카페24 상품 목록(saleL)의 진열(display) 상품 이름을 통일해서 맞춰 봐요
+function anaShown() { if (!Array.isArray(saleL) || !saleL.length) return null; const D = anaData(); if (D.shown && D.shownSrc === saleL) return D.shown;
+  const on = saleL.filter(p => p && p.display), raw = new Set(on.map(p => String(p.name || '').trim())), nn = new Set();
+  on.forEach(p => (anaNorm1(p.name, '') || []).forEach(x => nn.add(x.n)));
+  const keep = n => nn.has(n) || [...(D.RAW.get(n) || [])].some(r => raw.has(r));
+  D.shown = { keep, n: on.length, all: saleL.length }; D.shownSrc = saleL; return D.shown; }
+function anaPlist(R) { const D = anaData(), adm = anaAdm(), q = anaQ.trim(), SH = anaShown(); R = R || anaCalc(anaFrom, anaTo);
+  let prods = [...D.P.entries()].filter(([n]) => !SH || anaAllP || SH.keep(n)).map(([n, m]) => ({ n, opts: [...m.entries()].sort((a, b) => b[1] - a[1]).map(([o]) => o), qty: [...m.values()].reduce((a, b) => a + b, 0) }));
   if (q) prods = prods.map(p => ({ p, m: Math.min(h5Match(p.n, q) < 0 ? 9 : h5Match(p.n, q), ...p.opts.map(o => h5Match(p.n + ' ' + o, q) < 0 ? 9 : 2)) })).filter(z => z.m < 9).sort((a, b) => a.m - b.m || b.p.qty - a.p.qty).map(z => z.p); else prods.sort((a, b) => b.qty - a.qty);
   const noCost = prods.reduce((a, p) => a + p.opts.filter(o => !ANA_CH.some(([c]) => anaCur(p.n + '‖' + o, c)[1] != null)).length, 0), RI = new Map(R.IT.map(x => [x.k, x]));
   const inp = (k, c, i, lab) => { const cur = anaCur(k, c), v = cur[i], H = anaHist(k, c), last = H[H.length - 1], ph = v != null ? '' : i === 0 ? (last ? '≈ ' + anaW(last.s) : '') : (cur[0] || last) && anaRate(k, c) != null ? '≈ ' + anaW((cur[0] || last.s) * anaRate(k, c)) : '';
@@ -10243,9 +10277,10 @@ function anaEdit() { const box = $('ana-edit'); if (!box) return; anaRangeInit()
     <div class="ana-sr"><input type="search" id="ana-q" placeholder="품목 · 옵션 찾기 (예: 로즈)" value="${esc(anaQ)}" autocomplete="off" aria-label="품목 찾기">${noCost ? `<span class="ana-tag w">⚠ 원가 안 넣은 옵션 ${noCost}개</span>` : ''}</div>
     ${anaCostHtml()}
     <div class="ana-ith"><h3>품목 · 옵션 · 채널별 판매가 · 원가</h3></div>
+    <p class="ana-note">카페24에서 받은 3년치 주문에 나온 품목만, 이름 · 옵션은 <b>집계 보기처럼 사이트 규칙대로 통일</b>해서 보여요. ${(() => { const SH = anaShown(); return SH ? (anaAllP ? `진열 안 된 상품까지 다 보여요 · <button type="button" class="btn sm iczno" data-anaallp="0">진열된 상품만</button>` : `<b>진열된 상품 ${anaW(SH.n)}개</b>에 해당하는 품목만 보여요 · <button type="button" class="btn sm iczno" data-anaallp="1">다 보기</button>`) : `진열된 상품만 보려면 카페24 상품 목록이 필요해요 · ${document.body.classList.contains('fbmode') ? `<button type="button" class="btn sm iczno" data-anasale="1"${saleBusy ? ' disabled' : ''}>${saleBusy ? '불러오는 중…' : '카페24 상품 목록 불러오기'}</button>` : ''}`; })()}</p>
     <div id="ana-plist">${PL.html}</div>`; }
 // [상품] 상품별 매출 분석: 많이 판 · 많이 남긴 품목, 판매가 → 매출 칸, 앞 기간보다
-const anaPOpen = new Set(); let anaPSort = 'net';
+const anaPOpen = new Set(); let anaPSort = 'net', anaAllP = false;
 function anaProd() { const box = $('ana-prod'); if (!box) return; anaRangeInit(); if (!anaData().orders.length) { anaNeedData(box); return; }
   const R = anaCalc(anaFrom, anaTo), [pf, pt] = anaPrev('prev'), P = anaCalc(pf, pt), F = ['g', 'c', 'dc', 'cx', 'sh', 'ad', 'net', 'q', 'noCost', 'est'];
   const grp = IT => { const G = new Map(); IT.forEach(it => { let g = G.get(it.n); if (!g) { g = Object.assign(anaZ(), { n: it.n, opts: [] }); G.set(it.n, g); } F.forEach(f => g[f] += it[f] || 0); g.opts.push(it); }); return G; };
@@ -10259,13 +10294,13 @@ function anaProd() { const box = $('ana-prod'); if (!box) return; anaRangeInit()
   const tb = L.map(x => { const op = anaPOpen.has(x.n), px = PG.get(x.n);
     return `<tr class="pi${op ? ' on' : ''}"><td><button type="button" class="ana-pn iczno" data-anapi="${esc(x.n)}" aria-expanded="${op}">${op ? '▾' : '▸'} ${esc(x.n)}</button><small>${x.opts.length}개 옵션 · 앞 기간보다 ${cmp(x.net, px ? px.net : 0)}</small></td>${row(x)}</tr>`
       + (op ? x.opts.sort((a, b) => b.g - a.g).map(o => `<tr class="po"><td>${esc(o.op)}<small>${ANA_CH.filter(([c]) => o.ch[c].q).map(([c]) => `<span class="nw"><i class="ana-c${c}"></i>${ANA_CHS[c]} ${anaW(o.ch[c].q)}</span>`).join(' ')}</small></td>${row(o)}</tr>`).join('') : ''); }).join('');
-  box.innerHTML = `<div class="hh"><h2>상품</h2><span class="sub">품목마다 판매가 → 매출 · 가격은 [수정]에서 넣어요</span></div>${anaRangeHtml()}${anaDataNote()}
+  box.innerHTML = `<div class="hh"><h2>상품</h2><span class="sub">품목마다 판매가 → 매출 · 가격은 [수정]에서 넣어요</span></div>${anaRangeHtml()}${anaDataNote()}${anaIncHtml()}
     <div class="ana-kpi"><div class="ana-k tot"><span>팔린 품목</span><b>${anaW(L.length)}개</b><em>${anaW(R.T.q)}개 팔렸어요</em></div>
       <div class="ana-k"><span>가장 많이 판 품목</span><b>${esc(top.n)}</b><em>판매가 ${anaW(top.g)}원</em></div>
       <div class="ana-k net"><span>매출 가장 많이 남긴 품목</span><b>${esc(best.n)}</b><em>매출 ${anaWs(best.net)}원 · ${Math.round(rate(best) * 100)}%</em></div>
       <div class="ana-k"><span>매출률 가장 낮은 품목</span><b>${low ? esc(low.n) : '—'}</b><em class="${low && rate(low) < .1 ? 'dn' : ''}">${low ? Math.round(rate(low) * 100) + '% · 매출 ' + anaWs(low.net) + '원' : '원가를 넣으면 보여요'}</em></div></div>
     <div class="ana-ith"><h3>품목 TOP ${T10.length}</h3>${anaSeg('data-anapsort', anaPSort, [['net', '매출순'], ['g', '판매가순'], ['q', '수량순'], ['r', '매출률순']])}</div>
-    <div class="ana-leg"><span><i class="ana-cgross"></i>판매가</span><span><i class="ana-cnet"></i>매출 (빼고 남은 돈)</span></div>
+    <div class="ana-leg"><span><i class="ana-cgross"></i>판매가</span><span><i class="ana-cnet"></i>매출</span></div>
     <div class="ana-ptop">${T10.map(x => `<div><span>${esc(x.n)}</span><s><i class="g" style="width:${x.g / mx * 100}%"></i><i class="n${x.net < 0 ? ' neg' : ''}" style="width:${Math.abs(x.net) / mx * 100}%"></i></s><b>${anaWs(x.net)}원 <small>/ ${anaW(x.g)}</small></b></div>`).join('')}</div>
     <div class="ana-ith"><h3>품목별 판매가 → 매출</h3><span class="sub">품목을 누르면 옵션 · 채널별로 보여요</span></div>
     <div class="ana-tw"><table class="ana-t ana-pa"><thead><tr><th>품목</th><th>수량</th><th>판매가</th><th class="ana-hm">원가</th><th class="ana-hm">쿠폰 · 할인</th><th class="ana-hm">취소 · 반품</th><th class="ana-hm">배송비</th><th class="ana-hm">광고비</th><th>매출</th><th class="ana-hm">매출률</th></tr></thead><tbody>${tb}</tbody></table></div>`; }
@@ -10307,6 +10342,9 @@ document.addEventListener('click', async e => { const t = e.target; if (!t.close
   if ((b = t.closest('[data-anaqk]'))) { const n = new Date(), k = b.dataset.anaqk; anaTo = isoDate(n);
     if (k === 'm0') anaFrom = isoDate(new Date(n.getFullYear(), n.getMonth(), 1)); else if (k === 'm1') { anaFrom = isoDate(new Date(n.getFullYear(), n.getMonth() - 1, 1)); anaTo = isoDate(new Date(n.getFullYear(), n.getMonth(), 0)); } else if (k === 'm3') anaFrom = isoDate(new Date(n.getFullYear(), n.getMonth() - 2, 1)); else if (k === 'y1') { anaFrom = (n.getFullYear() - 1) + '-01-01'; anaTo = (n.getFullYear() - 1) + '-12-31'; } else anaFrom = isoDate(new Date(n.getFullYear(), 0, 1));
     anaCalOpen = false; anaPick = ''; anaUnit = ''; anaRender(); return; }
+  if ((b = t.closest('[data-anaallp]'))) { anaAllP = b.dataset.anaallp === '1'; anaEdit(); return; }
+  if ((b = t.closest('[data-anasale]'))) { b.disabled = true; try { await saleLoad(); } catch (er) {} const D = anaData(); D.shown = null; anaEdit(); return; }
+  if ((b = t.closest('[data-anainc]'))) { const f = b.dataset.anainc; anaInc.has(f) ? anaInc.delete(f) : anaInc.add(f); try { localStorage.setItem('h5_ana_inc', JSON.stringify([...anaInc])); } catch (er) {} anaRender(); return; }
   if ((b = t.closest('[data-anaunit]'))) { anaUnit = b.dataset.anaunit; anaSales(); return; }
   if ((b = t.closest('[data-anameas]'))) { anaMeas = b.dataset.anameas; anaSales(); return; }
   if ((b = t.closest('[data-anacmp]'))) { anaCmp = b.dataset.anacmp; anaSales(); return; }
