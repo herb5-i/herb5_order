@@ -2423,7 +2423,7 @@ html.dark .td-c{border-color:#4a544e}
 .hmfb-site button.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}.hmfb-mic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);display:grid;place-items:center;cursor:pointer;flex:none}.hmfb-mic svg{width:22px;height:22px}
 .hmfb-mic.on{background:#d9483b;border-color:#d9483b;color:#fff;animation:hmfbp 1.2s infinite}@keyframes hmfbp{0%{box-shadow:0 0 0 0 rgba(217,72,59,.45)}70%{box-shadow:0 0 0 12px rgba(217,72,59,0)}100%{box-shadow:0 0 0 0 rgba(217,72,59,0)}}
 .hai .hai-hd{display:flex;align-items:center;gap:8px}.hai-t{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;white-space:nowrap}.hai-t i{width:30px;height:30px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
-.hai-sp{flex:1}.hai-ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;padding:0;flex:none;cursor:pointer}.hai-ib.on{color:var(--acc);border-color:var(--acc);background:var(--acc2)}
+.hai-sp{flex:1}.hai-ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;padding:0;flex:none;cursor:pointer}.hai-ib.on{color:var(--acc);border-color:var(--acc);background:var(--acc2)}.hai-ib.hai-mb{width:auto;padding:0 12px;font:inherit;font-size:13px;font-weight:800;white-space:nowrap}@media(max-width:380px){.hai .hai-hd{gap:6px}.hai-t{font-size:15px;gap:6px}.hai-t i{width:26px;height:26px;font-size:12px}.hai-ib{width:36px;height:36px}.hai-ib.hai-mb{padding:0 9px;font-size:12px}}
 .hai-log{display:flex;flex-direction:column;gap:10px;margin:12px 0 4px;max-height:440px;overflow-y:auto}
 .hai-me{align-self:flex-end;max-width:85%;background:var(--acc);color:#fff;border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:14px;overflow-wrap:anywhere}
 .hai-bot{align-self:flex-start;max-width:min(92%,640px);background:var(--bg2,#f3f6f2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:14px;line-height:1.55;overflow-wrap:anywhere;box-sizing:border-box}
@@ -3466,7 +3466,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="hm-w hmnsw hidden" id="hmnsw"></div>
     <div class="hm-w td" id="todo" aria-label="To Do"><div id="td-hd"></div><div class="td-grid" id="td-grid"><div id="td-cal"></div><div class="td-side"><div class="td-nav hidden" id="td-nav"></div><div class="td-tabs" id="td-tabs" role="group" aria-label="To Do 묶음"></div><div class="td-in" id="td-in"><div class="td-in-b" id="tdx-b" role="region" aria-label="할 일 목록"></div></div></div></div></div>
     <div class="hm-w hai" id="hai" role="region" aria-label="AI 비서">
-      <div class="hm-wt hai-hd"><span class="hai-t"><i aria-hidden="true">AI</i>AI 비서</span><span class="hai-sp"></span><button type="button" class="hai-ib iczno" id="hai-memo" title="개선 메모 쓰기" aria-label="개선 메모 쓰기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button><button type="button" class="hai-ib iczno" id="hai-new" title="새 대화" aria-label="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="hm-wt hai-hd"><span class="hai-t"><i aria-hidden="true">AI</i>AI 비서</span><span class="hai-sp"></span><button type="button" class="hai-ib hai-mb iczno" id="hai-memo" title="개선 메모 쓰기" aria-label="개선 메모 쓰기" aria-pressed="false">개선 메모</button><button type="button" class="hai-ib iczno" id="hai-new" title="새 대화" aria-label="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="hai-log" id="hai-log" aria-live="polite"></div>
       <form class="hai-in" id="hai-f" autocomplete="off"><button type="button" class="hai-mic iczno" id="hai-mic" title="말로 하기" aria-label="말로 하기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="hai-q" rows="1" maxlength="1000" placeholder="시킬 일을 적어 주세요" aria-label="AI 비서에게 시키기 · 물어보기"></textarea><button class="hai-snd iczno" id="hai-send" aria-label="보내기" title="보내기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
     </div>
@@ -12149,7 +12149,7 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
   try { A.msg = await P.run(); A.st = 'done'; } catch (er) { A.st = ''; A.err = (er && er.message) || '하지 못했어요'; } haiRedraw(id); });
 // 개선 메모 쓰기 (사용자 요청 2026-12-02): 연필을 누르면 AI 비서 입력 칸이 개선 메모 칸이 되고, 적으면 바로 아래 메모 목록에 남아요 (예전 메모 입력 칸은 없앴어요)
 function haiMemoMode(on) { const h = $('hai'), b = $('hai-memo'); h.classList.toggle('memo', on); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = b.ariaLabel = on ? '개선 메모 그만 쓰기' : '개선 메모 쓰기';
-  $('hmfb').classList.toggle('hidden', !on); $('hai-q').placeholder = on ? '개선 메모를 적어 주세요' : '시킬 일을 적어 주세요';
+  $('hmfb').classList.toggle('hidden', !on); $('hai-q').placeholder = on ? '개선 메모 적기' : '시킬 일을 적어 주세요';
   if (on) { try { hmfbLoad(); } catch (e) {} setTimeout(() => $('hai-q').focus({ preventScroll: true }), 50); } }
 async function haiMemoSend(t) { t = String(t || '').trim(); if (!t) { shareToast('개선 메모를 적어 주세요'); return; }
   const wel = $('hai-log').querySelector('.hai-wel'); if (wel) wel.remove();
@@ -13320,13 +13320,20 @@ html.dark .aip-bot .aip-hd{color:#9fd9b6}
   let ready = false; const sync = () => { const off = OFF.includes(curTab()); if (off && !pan.hidden) open(false); fab.hidden = !ready || off || !pan.hidden; };
   function open(on) {
     if (on) { pan.appendChild(hai); pan.hidden = false; } else { slot.parentNode.insertBefore(hai, slot.nextSibling); pan.hidden = true; }
-    document.body.classList.toggle('aip-side', on); fab.hidden = on || !ready || OFF.includes(curTab()); fab.setAttribute('aria-expanded', on);
+    document.body.classList.toggle('aip-side', on); if (!on) { pan.style.top = pan.style.bottom = pan.style.height = ''; } fab.hidden = on || !ready || OFF.includes(curTab()); fab.setAttribute('aria-expanded', on);
     const l = g('hai-log'); if (l) l.scrollTop = l.scrollHeight; if (on) focusQ(50);
   }
   fab.onclick = () => { if (!pan.hidden) { open(false); return; } if (onHome()) { hai.scrollIntoView({ behavior: 'smooth', block: 'start' }); focusQ(350); return; } open(true); };
   g('hai-x').onclick = () => open(false);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) open(false); });
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tab[data-t],[data-go],[data-haitab]')) setTimeout(sync, 0); });   // 홈 · 정리로 가면 창을 닫고 홈 칸으로 돌려놔요
+  // 휴대폰 글자판(키보드)이 올라오면 채팅 칸을 글자판 바로 위로 올려서 입력 칸이 가려지지 않게 (사용자 요청 2026-12-02)
+  const vv = window.visualViewport, kb = () => { const S = pan.style; if (!vv || pan.hidden) { S.top = S.bottom = S.height = ''; return; }
+    if (matchMedia('(min-width:1000px)').matches) { const hd = innerHeight - vv.height - vv.offsetTop; S.top = S.height = ''; S.bottom = hd > 120 ? hd + 'px' : ''; return; }   // 태블릿 옆 칸: 글자판만큼 아래를 올려요
+    const hidden = innerHeight - vv.height - vv.offsetTop, typing = pan.contains(document.activeElement) && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
+    if (hidden > 120 || (typing && vv.height < innerHeight * 0.8)) { const H = Math.round(Math.max(200, vv.height * 0.68)); S.height = H + 'px'; S.top = Math.round(vv.offsetTop + vv.height - H - 6) + 'px'; S.bottom = 'auto'; }
+    else { S.top = S.bottom = S.height = ''; } const l = g('hai-log'); if (l) l.scrollTop = l.scrollHeight; };
+  if (vv) { vv.addEventListener('resize', kb); vv.addEventListener('scroll', kb); } pan.addEventListener('focusin', () => setTimeout(kb, 250)); pan.addEventListener('focusout', () => setTimeout(kb, 250));
   const start = () => { ready = true; sync(); }; setInterval(sync, 1500);
   if (window.h5Fb && window.h5Fb.ready) start(); else window.addEventListener('h5ready', start, { once: true });
 })();
