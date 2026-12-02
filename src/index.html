@@ -1055,7 +1055,7 @@ header.top .tabs .tab.on{background:linear-gradient(180deg,#72b07a 0%,#4c8a5b 55
 @media(min-width:1000px){
   html body .wrap{grid-template-columns:232px minmax(0,1fr)!important;column-gap:24px!important}
   html body .wrap>header.top,html.dark body .wrap>header.top{flex-wrap:nowrap!important;overflow:visible!important;padding:18px 12px 14px!important;align-items:stretch!important;gap:14px!important;height:auto!important;max-height:none!important;min-height:calc(100vh - 48px)}   /* 메뉴 안 스크롤 없음: 화면에 다 들어가면 고정, 더 길면 페이지와 같이 내려가요 (허브다섯메 샘플처럼) */
-  html body .wrap>header.top.snav-long{position:relative!important;top:auto!important}
+  html body .wrap>header.top.snav-long{position:sticky!important;top:var(--snt,24px)!important}
   html body .wrap>header.top::-webkit-scrollbar{width:0}
   html body .brand,html.dark body .brand{flex-direction:row!important;align-items:center!important;gap:10px!important;padding:0 6px!important}
   html body .brand .mark{width:40px!important;height:40px!important}
@@ -11236,7 +11236,12 @@ function snavBuild() { if (!matchMedia('(min-width:1000px)').matches) return;
     if (box.innerHTML !== html) box.innerHTML = html;
     box.hidden = getComputedStyle(tb).display === 'none'; }); snavFit(); }
 // 메뉴가 화면보다 길면 한 단계씩 줄여요 (스크롤 없이 늘 한 화면에)
-function snavFit() { const h = document.querySelector('header.top'); if (!h) return; const long = h.offsetHeight > innerHeight - 40; if (h.classList.contains('snav-long') !== long) h.classList.toggle('snav-long', long); }   // 화면보다 긴 메뉴는 고정하지 않고 페이지와 같이 내려가요 (메뉴 안 스크롤 없음)
+function snavFit() { const h = document.querySelector('header.top'); if (!h) return; const long = h.offsetHeight > innerHeight - 40; if (h.classList.contains('snav-long') !== long) h.classList.toggle('snav-long', long); snavFollow(); }
+// 화면보다 긴 메뉴: 페이지를 내리면 메뉴도 같이 내려오다가 메뉴 끝이 화면 바닥에 닿으면 멈춰 있고, 올리면 메뉴 위쪽부터 다시 보여요 (사용자 요청 2026-12-02 · 메뉴 안 스크롤 없음)
+let snavY = scrollY, snavTop = 24;
+function snavFollow() { const h = document.querySelector('header.top'); if (!h || !matchMedia('(min-width:1000px)').matches) return; if (!h.classList.contains('snav-long')) { snavTop = 24; h.style.removeProperty('--snt'); snavY = scrollY; return; }
+  const min = Math.min(24, innerHeight - h.offsetHeight - 24), dy = scrollY - snavY; snavY = scrollY; snavTop = Math.max(min, Math.min(24, snavTop - dy)); h.style.setProperty('--snt', Math.round(snavTop) + 'px'); }
+addEventListener('scroll', () => { try { snavFollow(); } catch (e) {} }, { passive: true });
 window.addEventListener('resize', () => { try { snavFit(); } catch (e) {} });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-snav]'); if (!b) return; const [t, k] = b.dataset.snav.split(':'), tb = document.querySelector(`header.top .tab[data-t="${t}"]`);
   if (tb && !tb.classList.contains('on')) tb.click(); setTimeout(() => { try { if (k) subSet(t, k); } catch (er) {} snavBuild(); }, 0); });
