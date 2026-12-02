@@ -594,7 +594,6 @@ th{background:rgba(223,241,238,.8)}
   .navs .acct .em{max-width:100%;flex-basis:100%}
   .pagehead{display:block}
 }
-@media(max-width:999px){.snav-theme{display:none}}
 @media(max-width:999px){.pagehead h2{font-size:26px}.pagehead{margin:0 0 14px}}
 /* ---------- 다크 모드 (html.dark) ---------- */
 .themebtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;color:var(--mute);background:rgba(255,255,255,.55);border:1px solid var(--glassb);border-radius:99px;padding:5px 11px;cursor:pointer;white-space:nowrap}
@@ -1133,61 +1132,6 @@ header.top .tabs .tab.on{background:linear-gradient(180deg,#72b07a 0%,#4c8a5b 55
   .navs .acct:hover::before,.navs .acct:focus-within::before{display:none}
   .navs .acct .em{max-width:220px!important}
   html.dark .navs .acct{background:rgba(255,255,255,.07)}html.dark .navs .acct:hover,html.dark .navs .acct:focus-within{background:#222b24}
-}
-/* 컴퓨터: 이름 · 작은 메뉴가 보이는 왼쪽 메뉴 (사용자 요청 2026-12-02 · 허브다섯메 주문관리 샘플 방식, 초록색) */
-@media(min-width:1000px){
-  html body .wrap{grid-template-columns:232px minmax(0,1fr)!important;column-gap:24px!important}
-  html body .wrap>header.top,html.dark body .wrap>header.top{flex-wrap:nowrap!important;overflow:visible!important;padding:18px 12px 14px!important;align-items:stretch!important;gap:14px!important;height:auto!important;max-height:none!important;min-height:calc(100vh - 48px)}   /* 메뉴 안 스크롤 없음: 화면에 다 들어가면 고정, 더 길면 페이지와 같이 내려가요 (허브다섯메 샘플처럼) */
-  html body .wrap>header.top.snav-long{position:sticky!important;top:var(--snt,24px)!important}
-  html body .wrap>header.top::-webkit-scrollbar{width:0}
-  html body .brand,html.dark body .brand{flex-direction:row!important;align-items:center!important;gap:10px!important;padding:0 6px!important}
-  html body .brand .mark{width:40px!important;height:40px!important}
-  html body .brand::after{content:"허브아이";font:800 17px/1.2 var(--body);letter-spacing:-.02em;color:var(--ink)}
-  html body .navs{align-items:stretch!important;gap:8px!important;flex:0 0 auto!important;flex-wrap:nowrap!important;min-width:0;max-width:100%}
-  html body .brand{flex:0 0 auto!important}
-  html body .navs .tabs{align-items:stretch!important;gap:1px!important;width:100%!important}
-  html body .navs .tabs .tab,html body .navs .tab.admin{width:100%!important;height:36px!important;padding:0 10px!important;border-radius:11px!important;justify-content:flex-start!important;gap:11px!important;font:700 14px var(--body)!important;letter-spacing:-.01em;color:var(--ink)!important;background:none!important;box-shadow:none!important}
-  html body .navs .tabs .tab::before,html body .navs .tab.admin::before{display:block!important;content:''!important;position:static!important;width:19px!important;height:19px!important;background:currentColor!important;-webkit-mask:var(--ic2) center/contain no-repeat!important;mask:var(--ic2) center/contain no-repeat!important;color:var(--ink)!important;opacity:.85!important}
-  html body .navs .tab[data-t=home]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3C/svg%3E")}
-  html body .navs .tab[data-t=run]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4h8M8 4a2 2 0 0 0-2 2H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-1a2 2 0 0 0-2-2'/%3E%3Cpath d='m8.5 13 2.5 2.5 4.5-5'/%3E%3C/svg%3E")}
-  html body .navs .tab[data-t=sum]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E")}
-  html body .navs .tab[data-t=stock]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z'/%3E%3Cpath d='M3.5 7.5 12 12l8.5-4.5M12 12v9'/%3E%3C/svg%3E")}
-  html body .navs .tab[data-t=issue]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19z'/%3E%3Cpath d='M12 10v4.5M12 17.2v.3'/%3E%3C/svg%3E")}
-  html body .navs .tab[data-t=crm]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.4'/%3E%3Cpath d='M3 20a6 6 0 0 1 12 0'/%3E%3Ccircle cx='17' cy='9' r='2.6'/%3E%3Cpath d='M15.5 14.2A5 5 0 0 1 21 19'/%3E%3C/svg%3E")}
-  html body .navs .tab[data-t=hist]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V4M4 20h16'/%3E%3Cpath d='M8 16v-4M12 16V8M16 16v-6'/%3E%3C/svg%3E")}
-  html body .navs .tab[data-t=ana]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 9 9h-9z'/%3E%3Cpath d='M15 3.5A9 9 0 0 1 20.5 9H15z'/%3E%3C/svg%3E")}
-  html body .navs .tab[data-t=market]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17 9 11l4 4 8-8'/%3E%3Cpath d='M15 7h6v6'/%3E%3C/svg%3E")}
-  html body .navs .tab[data-t=rules]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7'/%3E%3C/svg%3E")}
-  html body .navs .tab.admin svg{display:none!important}
-  html body .navs .tab::after{display:none!important}
-  html body .navs .tabs .tab:hover,html body .navs .tab.admin:hover{background:var(--soft,rgba(0,0,0,.04))!important}
-  html body .navs .tabs .tab.on,html body .navs .tab.admin.on,html:not(.dark) body header.top .navs .tabs .tab.on{background:none!important;color:#1f6b45!important;box-shadow:none!important}
-  html body header.top .tabs .tab.on::before,html body .navs .tab.admin.on::before{color:#1f7a4d!important;opacity:1!important}
-  html.dark body .navs .tabs .tab.on,html.dark body .navs .tab.admin.on,html.dark body header.top .navs .tabs .tab.on{background:none!important;color:#7fdcac!important}html.dark body header.top .tabs .tab.on::before{color:#7fdcac!important}
-  html body .navs .tab.admin{margin-top:10px!important;color:var(--ink)!important;gap:11px!important}
-  html body .navs .tab.admin span{display:inline!important}
-  html body .navs .tab.admin svg{width:19px!important;height:19px!important;color:var(--mute)}
-  html body .navs .tabs .tab,html body .navs .tabs .snav-sub{order:0!important}html body .navs>.snav-sub{order:2!important}
-  .snav-sub{display:flex;flex-direction:column;gap:0;margin:0 0 10px}
-
-  .snav-sub button{border:0;background:none;text-align:left;font:500 13.5px/1.3 var(--body);color:var(--mute);padding:6px 10px 6px 40px;border-radius:9px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .snav-sub button:hover{background:var(--soft,rgba(0,0,0,.04));color:var(--ink)}
-  .snav-sub button.on{color:#1f6b45;font-weight:700;background:#e5f2ea}
-  html.dark .snav-sub button.on{color:#7fdcac;background:#183527}
-  html body header.top .tabs .tab .tbadge{position:static!important;transform:none!important;margin-left:2px!important;min-width:0!important;height:18px!important;padding:0 7px!important;border-radius:6px!important;font-size:11.5px!important;line-height:18px!important;background:#fdeceb!important;color:#d92d20!important;box-shadow:none!important;border:0!important}
-  html.dark body header.top .tabs .tab .tbadge{background:#3a1f1d!important;color:#ff7a70!important}
-  html body .navs .sync{order:9!important;margin-top:8px!important;align-self:stretch!important;width:auto!important;height:auto!important;font-size:12.5px!important;padding:8px 10px!important;justify-content:flex-start!important;gap:7px!important;border-radius:10px!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--mute)!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding-top:12px!important}
-  html body .navs .sync i{width:8px!important;height:8px!important}
-  html body .navs .themebtn{display:none!important}
-  .snav-theme{order:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--soft,#f3f6f2);border:1px solid var(--line);border-radius:11px;padding:3px}
-  .snav-theme button{border:0;background:none;border-radius:8px;height:32px;display:flex;align-items:center;justify-content:center;gap:5px;font:600 12.5px var(--body);color:var(--mute);cursor:pointer;white-space:nowrap}
-  .snav-theme button svg{width:15px;height:15px}
-  .snav-theme button.on{background:var(--card,#fff);color:#1f6b45;box-shadow:0 1px 3px rgba(20,40,30,.14)}
-  html.dark .snav-theme button.on{background:#24302a;color:#7fdcac}
-  html body .wrap>header.top .navs .acct:hover,html body .wrap>header.top .navs .acct:focus-within,html.dark body .wrap>header.top .navs .acct,html body .wrap>header.top .navs .acct{order:0!important;align-self:stretch!important;width:auto!important;height:auto!important;border-radius:12px!important;padding:10px 12px!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px!important;cursor:default;position:static!important;background:var(--soft,#f3f6f2)!important;box-shadow:none!important}
-  html body .wrap>header.top .navs .acct::before{display:none!important}
-  html body .wrap>header.top .navs .acct>*{display:inline-flex!important}
-  html body .wrap>header.top .navs .acct .em{max-width:100%!important;flex-basis:100%;font-weight:700;color:var(--ink)}
 }
 /* 휴대폰: 아래에 떠 있는 아이콘 메뉴 */
 @media(max-width:999px){
@@ -11853,39 +11797,6 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-lay]
       catch (er) { rules.roleTabs = JSON.parse(keep) || undefined; if (!rules.roleTabs) delete rules.roleTabs; layApply(); if (m) { m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + (er.message || er); } } })(); return; }
   if (e.target.closest('#layreset')) { Object.keys(LAY).forEach(t => layMobSet(t, null)); laySave(Lo => { Object.keys(LAY).forEach(t => delete Lo[t]); }); } });
 layApply();
-// ---------- 컴퓨터 왼쪽 메뉴: 탭 아래 작은 메뉴(하위 탭) 같이 보여 주기 (사용자 요청 2026-12-02) ----------
-// 하위 탭 버튼(.subtabs [data-subgo])을 그대로 읽어서 만들어요 · 숨긴 칸(lay-off) · 등급별로 숨긴 탭은 빼요
-function snavBuild() { if (!matchMedia('(min-width:1000px)').matches) return;
-  document.querySelectorAll('header.top .tab[data-t]').forEach(tb => { const t = tb.dataset.t, sub = document.querySelector(`.subtabs[data-subfor="${t}"]`), sec = $('v-' + t);
-    let box = tb.nextElementSibling && tb.nextElementSibling.classList.contains('snav-sub') ? tb.nextElementSibling : null;
-    const items = sub ? [...sub.querySelectorAll('[data-subgo]')].filter(b => !b.classList.contains('lay-off') && getComputedStyle(b).display !== 'none') : [];
-    const one = { home: '대시보드', sum: '집계 보기', issue: '이슈 관리' }[t];   // 작은 메뉴가 없는 탭은 한 칸 (샘플처럼)
-    if (!items.length && !one) { if (box) box.remove(); return; }   // 작은 메뉴는 늘 다 펼쳐요 (사용자 요청 2026-12-02) — 화면이 낮으면 snavFit이 줄여서 스크롤 없이 한 화면에
-    if (!box) { box = document.createElement('div'); box.className = 'snav-sub'; tb.after(box); }
-    const cur = sec ? sec.dataset.cur : '', on = tb.classList.contains('on');
-    const html = !items.length ? `<button type="button" class="iczno${on ? ' on' : ''}" data-snav="${t}:">${one}</button>` : items.map(b => { const k = b.dataset.subgo, l = ((b.querySelector('span') || b).textContent || '').replace(/\s+/g, ' ').trim(); return `<button type="button" class="iczno${on && cur === k ? ' on' : ''}" data-snav="${t}:${k}">${esc(l)}</button>`; }).join('');
-    if (box.innerHTML !== html) box.innerHTML = html;
-    box.hidden = getComputedStyle(tb).display === 'none'; }); snavFit(); }
-// 메뉴가 화면보다 길면 한 단계씩 줄여요 (스크롤 없이 늘 한 화면에)
-function snavFit() { const h = document.querySelector('header.top'); if (!h) return; const long = h.offsetHeight > innerHeight - 40; if (h.classList.contains('snav-long') !== long) h.classList.toggle('snav-long', long); snavFollow(); }
-// 화면보다 긴 메뉴: 페이지를 내리면 메뉴도 같이 내려오다가 메뉴 끝이 화면 바닥에 닿으면 멈춰 있고, 올리면 메뉴 위쪽부터 다시 보여요 (사용자 요청 2026-12-02 · 메뉴 안 스크롤 없음)
-let snavY = scrollY, snavTop = 24;
-function snavFollow() { const h = document.querySelector('header.top'); if (!h || !matchMedia('(min-width:1000px)').matches) return; if (!h.classList.contains('snav-long')) { snavTop = 24; h.style.removeProperty('--snt'); snavY = scrollY; return; }
-  const min = Math.min(24, innerHeight - h.offsetHeight - 24), dy = scrollY - snavY; snavY = scrollY; snavTop = Math.max(min, Math.min(24, snavTop - dy)); h.style.setProperty('--snt', Math.round(snavTop) + 'px'); }
-addEventListener('scroll', () => { try { snavFollow(); } catch (e) {} }, { passive: true });
-window.addEventListener('resize', () => { try { snavFit(); } catch (e) {} });
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-snav]'); if (!b) return; const [t, k] = b.dataset.snav.split(':'), tb = document.querySelector(`header.top .tab[data-t="${t}"]`);
-  if (tb && !tb.classList.contains('on')) tb.click(); setTimeout(() => { try { if (k) subSet(t, k); } catch (er) {} snavBuild(); }, 0); });
-// 화면 밝기: 자동 · 밝게 · 어둡게 세 칸 (컴퓨터 메뉴 맨 아래)
-function snavTheme() { const nv = document.querySelector('header.top .navs'); if (!nv) return; let box = nv.querySelector('.snav-theme'); if (!box) { box = document.createElement('div'); box.className = 'snav-theme'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', '화면 밝기'); nv.appendChild(box); }
-  const m = themeMode(), I = { auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>', light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>', dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>' };
-  const h = [['auto', '자동'], ['light', '밝게'], ['dark', '어둡게']].map(([k, l]) => `<button type="button" class="iczno${m === k ? ' on' : ''}" data-snavth="${k}" aria-pressed="${m === k}" title="화면 ${l}">${I[k]}<span>${l}</span></button>`).join(''); if (box.innerHTML !== h) box.innerHTML = h; }
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-snavth]'); if (!b) return; try { localStorage.setItem('herb5_theme', b.dataset.snavth); } catch (er) {} applyTheme(); snavTheme(); });
-snavTheme();
-(() => { let q = false; const run = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; try { snavBuild(); } catch (e) {} }); };
-  new MutationObserver(() => { run(); try { snavTheme(); } catch (e) {} }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  new MutationObserver(ms => { if (ms.every(m => m.target.matches && m.target.matches('header.top, .snav-sub, .snav-sub *'))) return; run(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'data-cur', 'hidden'] });
-  try { matchMedia('(min-width:1000px)').addEventListener('change', () => { if (!matchMedia('(min-width:1000px)').matches) document.querySelectorAll('.snav-sub').forEach(x => x.remove()); else run(); }); } catch (e) {} run(); })();
 // ---------- 앱 아이콘 고르기 (규칙 관리 → 계정 관리, 관리자) ----------
 // rules.appIcon(hi · farm · both)에 맞춰 이 화면의 앱 설치 파일 · 아이콘 링크를 바꿔요. 첫 화면(맨 앞 주소)도 이 기기에 적어 둔 값을 따라가요.
 const APPICON = { hi: '허브아이', farm: '허브다섯메', both: '두 로고 함께' };
