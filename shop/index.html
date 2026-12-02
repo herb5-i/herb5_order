@@ -586,6 +586,8 @@ th{background:rgba(223,241,238,.8)}
   .navs .tab[data-t=run]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='7.5' height='7.5' rx='2'/%3E%3Crect x='13.5' y='3' width='7.5' height='7.5' rx='2'/%3E%3Crect x='3' y='13.5' width='7.5' height='7.5' rx='2'/%3E%3Crect x='13.5' y='13.5' width='7.5' height='7.5' rx='2'/%3E%3C/svg%3E")}
   .navs .tab[data-t=sum]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Crect x='7' y='2' width='2.5' height='5' rx='1'/%3E%3Crect x='14.5' y='2' width='2.5' height='5' rx='1'/%3E%3C/svg%3E")}
   .navs .tab[data-t=hist]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4.5' height='9' rx='1.5'/%3E%3Crect x='9.75' y='7' width='4.5' height='14' rx='1.5'/%3E%3Crect x='16.5' y='3' width='4.5' height='18' rx='1.5'/%3E%3C/svg%3E")}
+  .navs .tab[data-t=ana]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 9 9h-9z'/%3E%3Cpath d='M15 3.5A9 9 0 0 1 20.5 9H15z'/%3E%3C/svg%3E")}
+.navs .tab[data-t=ana]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 9 9h-9z'/%3E%3Cpath d='M15 3.5A9 9 0 0 1 20.5 9H15z'/%3E%3C/svg%3E")}
   .navs .tab[data-t=stock]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7.5 12 3l9 4.5-9 4.5z'/%3E%3Cpath d='M3 9.3l8.2 4.1V21L3 16.9zM21 9.3l-8.2 4.1V21l8.2-4.1z'/%3E%3C/svg%3E")}
   .navs .sync{order:3;margin-top:auto;align-self:flex-start}
   .navs .acct{order:4;flex-wrap:wrap;white-space:normal;gap:6px}
@@ -1095,6 +1097,7 @@ html.dark .sp-name{color:#c9c7ad}
 .navs .tab[data-t=sum]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Crect x='7' y='2' width='2.5' height='5' rx='1'/%3E%3Crect x='14.5' y='2' width='2.5' height='5' rx='1'/%3E%3C/svg%3E")}
 .navs .tab[data-t=hist]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4.5' height='9' rx='1.5'/%3E%3Crect x='9.75' y='7' width='4.5' height='14' rx='1.5'/%3E%3Crect x='16.5' y='3' width='4.5' height='18' rx='1.5'/%3E%3C/svg%3E")}
 .navs .tab[data-t=stock]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7.5 12 3l9 4.5-9 4.5z'/%3E%3Cpath d='M3 9.3l8.2 4.1V21L3 16.9zM21 9.3l-8.2 4.1V21l8.2-4.1z'/%3E%3C/svg%3E")}
+.navs .tab[data-t=ana]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 9 9h-9z'/%3E%3Cpath d='M15 3.5A9 9 0 0 1 20.5 9H15z'/%3E%3C/svg%3E")}
 header.top .tabs .tab{font-size:0!important;position:relative;display:flex!important;align-items:center;justify-content:center;gap:0!important}
 header.top .tabs .tab::before{content:"";width:22px;height:22px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;opacity:1}
 header.top .tabs .tab[data-t=home]::before{color:var(--moss)}header.top .tabs .tab[data-t=run]::before{color:#5d9c66}header.top .tabs .tab[data-t=sum]::before{color:var(--honey)}header.top .tabs .tab[data-t=stock]::before{color:var(--petal)}header.top .tabs .tab[data-t=hist]::before{color:var(--sky)}
@@ -1796,7 +1799,7 @@ html.dark .subtabs{background:rgba(28,36,30,.86);border-color:rgba(255,255,255,.
 .hm-noti{position:relative;white-space:nowrap}.hm-noti svg{flex:none;width:18px;height:18px}.hm-noti span{white-space:nowrap}.hm-noti .ntc{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#d9483b;color:#fff;font:700 12px/20px var(--body);text-align:center}.hm-noti .ntc.hidden{display:none}
 .tabs .tab{position:relative}.tbadge{position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:#d9483b;color:#fff;font:700 10.5px/17px var(--body);text-align:center;pointer-events:none;z-index:2}
 .icz{display:inline-flex;align-items:center;justify-content:center;gap:6px}.icz.hidden{display:none!important}.icz>.icz-h{display:none!important}.icz svg.bic{width:18px;height:18px;flex:none;pointer-events:none}button svg,a.btn svg{pointer-events:none}.btn.icz-o{padding-left:0;padding-right:0;width:38px;min-width:38px}.btn.sm.icz-o{width:34px;min-width:34px}.hm-ghost.icz-o{padding:13px 14px}
-.subtabs:not([data-subfor=hist]):not([data-subfor=market]):not([data-subfor=stock]):not([data-subfor=crm]) [data-subgo] span{display:none}
+.subtabs:not([data-subfor=hist]):not([data-subfor=market]):not([data-subfor=stock]):not([data-subfor=crm]):not([data-subfor=ana]) [data-subgo] span{display:none}
 .hm-noti{padding:13px 14px!important}.hm-noti .ntc{position:absolute;top:-6px;right:-6px}
 .fold-c{position:relative}.fold-c > .sh{cursor:pointer}.fold-c > .sh:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}.foldt{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer}
 .foldt svg{width:20px;height:20px;transition:transform .2s;transform:rotate(180deg)}.fold-c.folded .foldt svg{transform:none}.fold-c.folded .foldt{color:var(--acc);border-color:var(--acc)}
@@ -2181,7 +2184,7 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .iss-chip .ip-bd{display:block;font-size:12.5px;font-weight:700;color:#2f7d55;white-space:normal}html.dark .iss-chip .ip-bd{color:#6cc28f}
 @media(max-width:420px){.ip-row{flex-wrap:wrap}.ip-row input{flex-basis:100%}.ip-row .btn{flex:1}}
 /* ---------- 시장 › 경매 가격 ---------- */
-#v-crm[data-cur="grade"] > [data-sub]:not([data-sub="grade"]),#v-crm[data-cur="todo"] > [data-sub]:not([data-sub="todo"]),#v-crm[data-cur="ai"] > [data-sub]:not([data-sub="ai"]),#v-market[data-cur="market"] > [data-sub]:not([data-sub="market"]),#v-market[data-cur="auc"] > [data-sub]:not([data-sub="auc"]){display:none}
+#v-ana[data-cur="sales"] > [data-sub]:not([data-sub="sales"]),#v-ana[data-cur="prod"] > [data-sub]:not([data-sub="prod"]),#v-ana[data-cur="cust"] > [data-sub]:not([data-sub="cust"]),#v-crm[data-cur="grade"] > [data-sub]:not([data-sub="grade"]),#v-crm[data-cur="todo"] > [data-sub]:not([data-sub="todo"]),#v-crm[data-cur="ai"] > [data-sub]:not([data-sub="ai"]),#v-market[data-cur="market"] > [data-sub]:not([data-sub="market"]),#v-market[data-cur="auc"] > [data-sub]:not([data-sub="auc"]){display:none}
 .auc .hh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.auc .hh .sp{flex:1}.auc-mk{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:100%}
 .auc-finds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;margin:12px 0 8px}.auc-qw{position:relative;min-width:0}.auc-q{display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--acc);border-radius:14px;padding:0 12px;background:var(--card)}.auc-q svg{width:20px;height:20px;flex:none;color:var(--mute)}
 .auc-q input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;min-height:44px}.auc-fw .auc-q{border-color:var(--line)}.auc-fw .auc-q:focus-within{border-color:var(--acc)}
@@ -2443,6 +2446,33 @@ html.dark .hai-bot{background:rgba(255,255,255,.05)}.hai-bot p{margin:0 0 6px}.h
 .hai-foot{font-size:12px;color:var(--mute);margin-top:6px}#hmfb-f{display:none!important}   /* 개선 메모는 AI 비서의 연필로 적어요 */
 .hai.memo .hai-in textarea{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
 #hai-x{display:none}.aip #hai-x{display:grid}.aip>#hai{flex:1 1 auto;min-height:0;height:100%;display:flex;flex-direction:column;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;padding:14px;box-sizing:border-box}.aip .hai-log{flex:1 1 auto;max-height:none;min-height:0}
+.ana-box{display:flex;flex-direction:column;gap:12px}.ana-box .hh{margin:0}.ana-box h3{margin:0;font-size:15px}
+.ana-rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ana-rng{display:flex;align-items:center;gap:8px;min-height:44px;border-radius:14px;border:1.5px solid var(--acc);background:var(--acc2);color:var(--ink);font:inherit;font-weight:800;font-size:15px;padding:0 14px;cursor:pointer;white-space:nowrap}.ana-rng svg{width:18px;height:18px;color:var(--acc);flex:none}.ana-rng small{font-weight:500;color:var(--mute)}@media(max-width:380px){.ana-rng{white-space:normal;flex-wrap:wrap;max-width:100%;font-size:14px;padding:6px 12px;row-gap:0;text-align:left}}
+.ana-qk{display:flex;gap:6px;flex-wrap:wrap}.ana-qk button,.ana-mt button{min-height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:0 12px;cursor:pointer;white-space:nowrap}.ana-mt button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.ana-cal{border:1px solid var(--line);border-radius:16px;padding:10px 12px;max-width:620px;background:var(--card)}.ana-calh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-bottom:6px}.ana-cms{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ana-cm>b{display:block;text-align:center;margin-bottom:4px;font-size:14px}
+.ana-cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.ana-cg s{text-decoration:none;font-size:11px;color:var(--mute)}.ana-cg s.red{color:#d0505f}.ana-cg s.blue{color:#3f74b8}.ana-cg button{height:32px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:13px;padding:0;cursor:pointer}.ana-cg button.in{background:var(--acc2)}.ana-cg button.a{background:var(--acc);color:#fff;font-weight:800}.ana-cg button:disabled{opacity:.3;cursor:default}
+.ana-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ana-k{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}.ana-k span{font-size:12.5px;color:var(--mute)}.ana-k b{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ana-k em{font-style:normal;font-size:12px;color:var(--mute)}.ana-k.tot{background:var(--acc2);border-color:transparent}
+.ana-est,.ana-k em.ana-est{color:#9a6200}html.dark .ana-est,html.dark .ana-k em.ana-est{color:#e0b36a}
+.ana-chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ana-ch{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;min-width:0}.ana-ch .t{grid-column:1/-1;font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}.ana-ch .t small{font-weight:500;color:var(--mute)}.ana-ch span{color:var(--mute)}.ana-ch b{text-align:right;white-space:nowrap}.ana-ch b em{font-style:normal;font-weight:600;color:var(--mute);font-size:12px}
+.ana-ccp,.ana-ch i.ana-ccp{background:#d9663f}.ana-css,.ana-ch i.ana-css{background:#2f86c4}.ana-csf,.ana-ch i.ana-csf{background:#3d7a4f}html.dark .ana-ccp{background:#e8875f}html.dark .ana-css{background:#5aa7df}html.dark .ana-csf{background:#5fb07e}
+.ana-ch .t i,.ana-pt th i,.ana-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.ana-note{margin:0;font-size:12.5px;color:var(--mute);line-height:1.6}
+.ana-ith{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}.ana-ith h3{flex:1 1 auto}
+.ana-tw{overflow-x:auto}.ana-t{width:100%;border-collapse:collapse;font-size:13.5px}.ana-t th,.ana-t td{padding:9px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.ana-t th{font-size:12px;color:var(--mute);font-weight:700;border-top:0}.ana-t td:first-child,.ana-t th:first-child{text-align:left;white-space:normal;min-width:120px}.ana-t td small{display:block;color:var(--mute);font-size:11.5px}
+.ana-sr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ana-sr input{flex:1 1 220px;min-width:0;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:14px;box-sizing:border-box}
+.ana-tag{font-size:12px;border-radius:99px;padding:3px 9px;background:var(--acc2);color:var(--acc);font-weight:700;white-space:nowrap}.ana-tag.w{background:#fff4e6;color:#8a4b00}html.dark .ana-tag.w{background:rgba(232,135,95,.14);color:#f0b48f}
+.ana-it{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:8px}.ana-ih{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;flex-wrap:wrap}.ana-ih b{font-size:15px}.ana-ih .sp{flex:1}.ana-ih .sub{font-size:12.5px;color:var(--mute)}.ana-ar{color:var(--mute)}
+.ana-mt{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px;align-items:center}.ana-addm{position:relative;display:inline-flex;align-items:center;min-height:36px;border-radius:99px;border:1px dashed var(--acc);color:var(--acc);font-size:13px;font-weight:700;padding:0 12px;cursor:pointer;white-space:nowrap}.ana-addm input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.ana-ptw{overflow-x:auto;border-top:1px solid var(--line)}.ana-pt{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13.5px}.ana-pt col.o{width:20%}.ana-pt th,.ana-pt td{padding:6px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.ana-pt td:first-child,.ana-pt th:first-child{text-align:left;padding-left:12px}
+.ana-pt thead th{border-top:0;font-size:12px;color:var(--mute);font-weight:700}.ana-pt thead tr:first-child th{font-size:13px;color:var(--ink);text-align:center}.ana-pt .gc{border-left:1px solid var(--line)}.ana-pt tr.mh td{background:var(--acc2);font-weight:800;color:var(--acc)}.ana-pt td.o b{display:block}.ana-pt td.o small{color:var(--mute);font-size:11.5px}
+.ana-pi{width:100%;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;text-align:right;padding:0 8px;box-sizing:border-box;min-width:0}.ana-pi.e{border-style:dashed}.ana-pi.e::placeholder{color:#9a6200;font-style:italic;opacity:1}html.dark .ana-pi.e::placeholder{color:#e0b36a}.ana-pi:disabled{opacity:.85}
+.ana-oc{display:none}.ana-it .ana-note{padding:0 14px 12px}
+.ana-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}.ana-leg span{display:flex;align-items:center;gap:5px}
+.ana-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:160px;padding:14px 0 22px}.ana-bars div{display:flex;flex-direction:column-reverse;gap:2px;height:100%;position:relative}.ana-bars s{display:block;text-decoration:none;border-radius:4px 4px 0 0;min-height:0}.ana-bars span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11.5px;color:var(--mute);white-space:nowrap}.ana-bars em{position:absolute;top:-16px;left:0;right:0;text-align:center;font-style:normal;font-size:11.5px;color:var(--mute)}
+.ana-rg{display:flex;flex-direction:column;gap:8px}.ana-rg div{display:grid;grid-template-columns:64px minmax(0,1fr) 100px;gap:10px;align-items:center;font-size:13.5px}.ana-rg i{display:block;height:12px;border-radius:6px;background:var(--acc);min-width:4px}.ana-rg b{text-align:right}
+.ana-empty{text-align:center;padding:20px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}.ana-empty p{margin:0}.ana-empty .sub{color:var(--mute);font-size:13px}
+@media(max-width:999px){.ana-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.ana-k b{font-size:17px}.ana-chs{grid-template-columns:1fr}}
+@media(max-width:700px){.ana-cms{grid-template-columns:1fr}.ana-cm.m0{display:none}.ana-hm{display:none}.ana-ptw{display:none}.ana-oc{display:block;border-top:1px solid var(--line);padding:10px 14px}.ana-ocm{display:block;color:var(--acc);margin-bottom:4px}.ana-og{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center;font-size:12.5px;padding:6px 0}.ana-og>b{grid-column:1/-1;font-size:14px}.ana-og .h{color:var(--mute);font-size:11.5px}.ana-og>b+.h{grid-column:2}.ana-bars{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.ana-bars span{font-size:10px}.ana-rg div{grid-template-columns:48px minmax(0,1fr) 84px}}
 .hmfb-b .msg{flex:1 1 160px;min-width:0}#hmfb-list{margin-top:12px}.hmfb-it{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.hmfb-it p{margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
 .hmfb-it small{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:12px}.hmfb-st{border:0;font:inherit;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);cursor:default}.hmfb-st.new{background:#fde8e4;color:#b04a33}.hmfb-st.done{background:var(--line);color:var(--mute)}
 body.is-admin .hmfb-st{cursor:pointer}.hmfb-del{margin-left:auto;width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;flex:none}.hmfb-del svg{width:17px;height:17px}.hmfb-del:hover{background:rgba(0,0,0,.06);color:#c0392b}.hmfb-del.sure{background:#d9483b;color:#fff}
@@ -2850,7 +2880,7 @@ body.is-guest .tab[data-t=crm]{display:none!important}
 header.top .tabs .tab[data-t=market]::before{color:#c4893b}
 body.is-guest .tab[data-t=market],body.is-guest #v-market{display:none!important}
 body.is-admin:not(.is-super) .rsubs [data-subgo="sum"],body.is-admin:not(.is-super) .rsubs [data-subgo="wx"],body.is-admin:not(.is-super) .rsubs [data-subgo="stock"],body.is-admin:not(.is-super) #v-rules [data-sub="sum"],body.is-admin:not(.is-super) #v-rules [data-sub="wx"],body.is-admin:not(.is-super) #v-rules [data-sub="stock"]{display:none!important}   /* 관리자: 규칙 관리는 주문 정리 · 설정 · 백업만 */
-body.is-guest .tab[data-t=hist],body.is-guest #v-hist,body.is-guest .tab[data-t=rules],body.is-guest #v-rules,body.is-guest #v-crm{display:none!important}   /* 게스트: 고객 관리 · 기록·통계 · 시장 · 규칙 관리 안 보여요 (사용자 요청 2026-11-30) */
+body.is-guest .tab[data-t=hist],body.is-guest #v-hist,body.is-guest .tab[data-t=ana],body.is-guest #v-ana,body.is-guest .tab[data-t=rules],body.is-guest #v-rules,body.is-guest #v-crm{display:none!important}   /* 게스트: 고객 관리 · 기록·통계 · 시장 · 규칙 관리 안 보여요 (사용자 요청 2026-11-30) */
 .crm-sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px!important}.crm-sync .sp{flex:1}
 /* 고객 관리 › 등급 보드 (사용자 요청 2026-12-01) */
 .subtabs .sub-n{font-size:11.5px;font-weight:800;min-width:20px;padding:0 6px;border-radius:99px;background:#e2603f;color:#fff;line-height:18px}.subtabs .sub-n:empty{display:none}
@@ -2986,7 +3016,7 @@ html.dark .g-biz{background:rgba(90,143,176,.18);color:#9cc6dd}html.dark .g-cl{b
 html.dark .cc-av{background:rgba(63,154,108,.16)}html.dark .cc-tagset button.on{background:rgba(90,143,176,.18);border-color:rgba(90,143,176,.4);color:#9cc6dd}
 @media(max-width:899px){.crm-split,.crm-g2{grid-template-columns:1fr}.crm-cc{position:static;max-height:none}.crm-kpis{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.crm-hm{display:none}.cc-mini{grid-template-columns:1fr 1fr}.crm-kpis b{font-size:24px}}
-@media(max-width:999px){header.top .navs .tabs{grid-template-columns:repeat(8,minmax(0,1fr))!important;width:min(540px,calc(100% - 16px))!important}body.is-guest header.top .navs .tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:999px){header.top .navs .tabs{grid-template-columns:repeat(9,minmax(0,1fr))!important;width:min(600px,calc(100% - 16px))!important;gap:2px!important;padding:6px!important}body.is-guest header.top .navs .tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 .crm-tbl td:first-child{white-space:normal;min-width:130px}.crm-tbl td.crm-hm:last-child{white-space:normal;min-width:110px}
 
 /* 고객 관리 (간단) */
@@ -3445,6 +3475,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
         <button class="tab" data-t="issue" aria-label="이슈 관리" title="이슈 관리">이슈 관리</button>
         <button class="tab" data-t="crm" aria-label="고객 관리" title="고객 관리">고객 관리</button>
         <button class="tab" data-t="hist" aria-label="기록·통계" title="기록·통계">기록·통계</button>
+        <button class="tab" data-t="ana" aria-label="분석" title="분석">분석</button>
         <button class="tab" data-t="market" aria-label="시장" title="시장">시장</button>
       </nav>
       <button class="tab admin" data-t="rules" aria-label="규칙 관리" title="비밀번호가 필요해요"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>규칙 관리</span></button>
@@ -3827,6 +3858,12 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="card mall" id="hmall" data-sub="mall"></div>
   </section>
 
+  <section id="v-ana" class="hidden" data-cur="sales">
+    <nav class="subtabs" data-subfor="ana" role="tablist"><button type="button" role="tab" data-subgo="sales"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 14 4-4 3 3 5-6"/></svg><span>매출</span></button><button type="button" role="tab" data-subgo="prod"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-2-7-6-7-11a7 7 0 0 1 14 0c0 5-3 9-7 11z"/><path d="M12 21V9"/></svg><span>상품</span></button><button type="button" role="tab" data-subgo="cust"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg><span>고객</span></button></nav>
+    <div class="card ana-box" data-sub="sales" id="ana-sales"></div>
+    <div class="card ana-box" data-sub="prod" id="ana-prod"></div>
+    <div class="card ana-box" data-sub="cust" id="ana-cust"></div>
+  </section>
   <section id="v-market" class="hidden" data-cur="market">
     <nav class="subtabs" data-subfor="market" role="tablist"><button type="button" role="tab" data-subgo="market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9.5 12l4 3.5L20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>검색 추이 비교</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="auc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 4.5 5 5M12 7l5 5M6.5 12.5l5 5M9 10l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 20h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>경매 가격</span><i class="sdot"></i></button></nav>
     <div class="card mkt" id="hmarket" data-sub="market"></div>
@@ -4273,7 +4310,7 @@ const fmt = v => v instanceof Date ? ymd(v) : (v ?? '');
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 
 // tabs
-const PAGE_TITLE = { crm: '고객 관리', issue: '이슈 관리', home: '홈', run: '정리', sum: '집계 보기', stock: '재고 관리', hist: '기록·통계', market: '시장', rules: '규칙 관리' };
+const PAGE_TITLE = { ana: '분석', crm: '고객 관리', issue: '이슈 관리', home: '홈', run: '정리', sum: '집계 보기', stock: '재고 관리', hist: '기록·통계', market: '시장', rules: '규칙 관리' };
 const helloTxt = () => { const d = new Date(), W = ['일', '월', '화', '수', '목', '금', '토']; return '허브아이 · ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + W[d.getDay()] + '요일'; };
 function tabbarTick() {
   const d = new Date(), W = ['일', '월', '화', '수', '목', '금', '토'], h = d.getHours();
@@ -4290,7 +4327,7 @@ function homeHead() {
 }
 setInterval(homeHead, 5000);
 document.body.classList.add('is-home'); homeHead();
-const H5_GUEST_OFF = ['crm', 'hist', 'market', 'rules'];   // 게스트는 못 여는 탭 → 홈으로
+const H5_GUEST_OFF = ['crm', 'hist', 'ana', 'market', 'rules'];   // 게스트는 못 여는 탭 → 홈으로
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   if (document.body.classList.contains('is-guest') && H5_GUEST_OFF.includes(b.dataset.t)) { const h = document.querySelector('.tab[data-t=home]'); if (h && h !== b) h.click(); return; }
   if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[b.dataset.t] || '';
@@ -4304,6 +4341,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   if (b.dataset.t === 'rules') showLock();
   $('v-sum').classList.toggle('hidden', b.dataset.t !== 'sum');
   $('v-hist').classList.toggle('hidden', b.dataset.t !== 'hist');
+  $('v-ana').classList.toggle('hidden', b.dataset.t !== 'ana'); if (b.dataset.t === 'ana') anaRender();
   $('v-market').classList.toggle('hidden', b.dataset.t !== 'market');
   $('v-stock').classList.toggle('hidden', b.dataset.t !== 'stock');
   $('v-issue').classList.toggle('hidden', b.dataset.t !== 'issue');
@@ -6022,9 +6060,10 @@ function subSet(tab, key, noScroll) {
   if (tab === 'run' && key === 'inc') setTimeout(() => { try { incShow(); } catch (e) {} }, 0);
   if (tab === 'market' && key === 'auc') setTimeout(() => { try { aucShow(); } catch (e) {} }, 0);
   if (tab === 'crm' && key === 'ai') setTimeout(() => { try { csdRender(); } catch (e) {} }, 0);   // AI 고객상담
+  if (tab === 'ana') setTimeout(() => { try { anaRender(); } catch (e) {} }, 0);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-subgo]'); if (!b) return; subSet(b.closest('.subtabs').dataset.subfor, b.dataset.subgo); });
-['run', 'hist', 'stock', 'rules', 'market', 'crm'].forEach(t => { let k = null; try { k = sessionStorage.getItem('herb5_sub_' + t); } catch (e) {} if (k && !$('v-' + t).querySelector('[data-subgo="' + k + '"]')) k = null; subSet(t, k || $('v-' + t).dataset.cur, true); });
+['run', 'hist', 'stock', 'rules', 'market', 'crm', 'ana'].forEach(t => { let k = null; try { k = sessionStorage.getItem('herb5_sub_' + t); } catch (e) {} if (k && !$('v-' + t).querySelector('[data-subgo="' + k + '"]')) k = null; subSet(t, k || $('v-' + t).dataset.cur, true); });
 // 배송일 · 날씨에 확인할 게 있으면 작은 점으로 알려줘요
 (() => { const w = $('wneed'), dot = () => { const b = document.querySelector('[data-subfor="run"] [data-subgo="order"]'); if (b && w) b.classList.toggle('alert', !w.classList.contains('hidden')); };
   if (w) { try { new MutationObserver(dot).observe(w, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} dot(); } })();
@@ -9964,6 +10003,140 @@ function tblMonthly() {
   if (R.turn.length) sections.push({ title: '재고 회전', cols: [['품목', 'l'], ['빠진 양', 'r'], ['회전', 'r'], ['판정', 'l']], rows: R.turn.map(t => ({ cells: [t.key, stkShow(t.unit, t.used), t.rate === null ? '—' : t.rate === Infinity ? '다 나감' : t.rate.toFixed(1) + '회', turnBadge(t.rate)[0]] })) });
   return { title: '허브아이 ' + ymLabel(R.ym) + ' 보고서', sub: (R.isCur ? '진행 중 · ' : '') + shareTime() + ' 기준', sections };
 }
+// ===== 분석 탭 (사용자 요청 2026-12-02): [매출] [상품] [고객] — 채널(쿠팡 · 스마트스토어 · 자사몰)마다 직접 넣은 판매가 · 원가로 계산 =====
+// 주문 자료 = 고객 관리에서 받아 둔 카페24 주문(crmMem, 이름 · 연락처 없이 품목 · 수량 · 금액 · 채널). 가격표 = 공용 stock/anaprice { map: { '품목‖옵션': { 'YYYY-MM': { cp:[판매가,원가], ss:[..], sf:[..] } } } }
+const ANA_ID = 'anaprice', ANA_CH = [['cp', '쿠팡'], ['ss', '스마트스토어'], ['sf', '자사몰']], ANA_CHS = { cp: '쿠팡', ss: '스마트', sf: '자사몰' };
+let anaFrom = '', anaTo = '', anaPick = '', anaCalOpen = false, anaCalYm = '', anaQ = '', anaDraft = {}, anaMsg = '', anaBusy = false;
+const anaOpen = new Set(), anaMonF = {}, anaAddM = {};
+const anaYm = d => d.slice(0, 7), anaYmTxt = ym => ym.slice(2, 4) + '년 ' + Number(ym.slice(5, 7)) + '월', anaDTxt = (d, y = true) => (y ? d.slice(2, 4) + '년 ' : '') + Number(d.slice(5, 7)) + '월 ' + Number(d.slice(8)) + '일';
+const anaMi = ym => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)) - 1;
+const anaW = n => Math.round(Number(n) || 0).toLocaleString('ko-KR');
+const anaAdm = () => { const b = document.body.classList; return !b.contains('fbmode') || b.contains('is-admin'); };
+const anaChOf = o => { const c = mallChOf(o); return c === 'coupang' ? 'cp' : c === 'smart' ? 'ss' : 'sf'; };   // 네이버페이 · 자사몰 · 기타 = 자사몰
+const anaOpt = op => String(op || '').replace(/[^\s=:]*\s*[=:]/g, ' ').replace(/\s+/g, ' ').trim() || '기본';
+const anaKey = (n, op) => String(n || '').trim() + '‖' + anaOpt(op);
+const anaMap = () => (stock[ANA_ID] && stock[ANA_ID].map) || {};
+function anaEnt(key) { const base = anaMap()[key] || {}, dr = anaDraft[key] || {}, out = {}; new Set([...Object.keys(base), ...Object.keys(dr)]).forEach(ym => { out[ym] = {}; ANA_CH.forEach(([c]) => { const b = (base[ym] || {})[c] || [null, null], d = (dr[ym] || {})[c] || []; out[ym][c] = [d[0] !== undefined ? d[0] : b[0], d[1] !== undefined ? d[1] : b[1]]; }); }); return out; }
+let anaDataC = null;
+function anaData() {   // 주문 목록 + 품목 · 옵션 목록 + 카페24 단가(한 품목만 산 주문에서)
+  const sig = crmMem.size + '|' + [...crmMem.values()].reduce((a, v) => a + (v.at || 0), 0); if (anaDataC && anaDataC.sig === sig) return anaDataC;
+  const seen = new Set(), orders = [], P = new Map(), unit = new Map();
+  [...crmMem.keys()].sort().forEach(ym => (crmMem.get(ym).o || []).forEach(o => { if (!o || !o.i || seen.has(o.i) || !o.d) return; seen.add(o.i); orders.push(o);
+    (o.it || []).forEach(([n, op, q]) => { const k = anaKey(n, op), pn = String(n || '').trim(); if (!P.has(pn)) P.set(pn, new Map()); const m = P.get(pn), oo = anaOpt(op); m.set(oo, (m.get(oo) || 0) + (Number(q) || 0));
+      if ((o.it || []).length === 1 && q > 0 && o.a > 0) { const u = unit.get(k) || [0, 0]; u[0] += o.a; u[1] += q; unit.set(k, u); } }); }));
+  orders.sort((a, b) => a.d.localeCompare(b.d));
+  anaDataC = { sig, orders, P, unit: new Map([...unit].map(([k, [a, q]]) => [k, Math.round(a / q)])) }; return anaDataC; }
+// 그 달 · 그 채널 판매가 · 원가. 빈칸은 가까운 달 값 · 원가율로 어림 (est = true)
+function anaPrice(key, ch, ym) { const E = anaEnt(key), ms = Object.keys(E), mi = anaMi(ym);
+  const near = f => ms.filter(f).sort((a, b) => Math.abs(anaMi(a) - mi) - Math.abs(anaMi(b) - mi) || anaMi(a) - anaMi(b))[0];
+  let s = (E[ym] || {})[ch] ? E[ym][ch][0] : null, sE = false, c = (E[ym] || {})[ch] ? E[ym][ch][1] : null, cE = false;
+  if (s == null) { const m = near(x => E[x][ch] && E[x][ch][0] != null); if (m) { s = E[m][ch][0]; sE = true; } else { const u = anaData().unit.get(key); if (u) { s = u; sE = 'c24'; } } }
+  if (c == null && s != null) { let m = near(x => E[x][ch] && E[x][ch][0] && E[x][ch][1] != null), r = m ? E[m][ch][1] / E[m][ch][0] : null;
+    if (r == null) { for (const [c2] of ANA_CH) { m = near(x => E[x][c2] && E[x][c2][0] && E[x][c2][1] != null); if (m) { r = E[m][c2][1] / E[m][c2][0]; break; } } }
+    if (r != null) { c = Math.round(s * r); cE = true; } }
+  return { s, c, sE, cE }; }
+// 기간 통계
+function anaCalc(from, to) { const D = anaData(), T = { rev: 0, cost: 0, costEst: 0, noCost: 0, c24: 0, n: 0 }, CH = {}, IT = new Map(), byO = new Map();
+  ANA_CH.forEach(([c]) => CH[c] = { rev: 0, cost: 0, costEst: 0, noCost: 0, n: 0 });
+  D.orders.forEach(o => { if (o.d < from || o.d > to) return; const ch = anaChOf(o), ym = anaYm(o.d), its = o.it || [], tq = its.reduce((a, x) => a + (Number(x[2]) || 0), 0) || 1; let orev = 0;
+    its.forEach(([n, op, q]) => { q = Number(q) || 0; const k = anaKey(n, op), p = anaPrice(k, ch, ym), s = p.s != null ? p.s : (o.a || 0) / tq, rv = s * q;
+      orev += rv; T.rev += rv; CH[ch].rev += rv; const it = IT.get(k) || { k, n: String(n).trim(), op: anaOpt(op), q: 0, rev: 0, cost: 0, est: false, noCost: false, chq: { cp: 0, ss: 0, sf: 0 } }; it.q += q; it.rev += rv; it.chq[ch] += q;
+      if (p.c != null) { const cv = p.c * q; T.cost += cv; CH[ch].cost += cv; it.cost += cv; if (p.cE) { T.costEst += cv; CH[ch].costEst += cv; it.est = true; } } else { T.noCost += rv; CH[ch].noCost += rv; it.noCost = true; }
+      IT.set(k, it); });
+    T.c24 += o.a || 0; T.n++; CH[ch].n++; byO.set(o.i, orev); });
+  return { T, CH, IT: [...IT.values()].sort((a, b) => b.rev - a.rev), byO }; }
+function anaRangeInit() { if (anaFrom) return; const t = new Date(), f = new Date(t.getFullYear(), t.getMonth(), 1); anaFrom = isoDate(f); anaTo = isoDate(t); }
+function anaPrev() { const d = (dOf(anaTo) - dOf(anaFrom)) / 864e5 + 1, pt = new Date(dOf(anaFrom).getTime() - 864e5), pf = new Date(pt.getTime() - (d - 1) * 864e5); return [isoDate(pf), isoDate(pt)]; }
+const anaPct = (a, b) => !b ? '' : (a >= b ? '▲ ' : '▼ ') + Math.abs(Math.round((a - b) / b * 100)) + '%';
+function anaCalHtml() { if (!anaCalOpen) return ''; const ym0 = anaCalYm || anaYm(anaTo), ym1 = ymShift(ym0, 1), sel = anaPick ? [anaPick, anaPick] : [anaFrom, anaTo], today = isoDate(new Date());
+  const mon = (ym, cls) => { const y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1, f = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate(); let h = '';
+    for (let d = 1; d <= n; d++) { const iso = ym + '-' + pad2(d), c = iso === sel[0] || iso === sel[1] ? ' a' : iso > sel[0] && iso < sel[1] ? ' in' : ''; h += `<button type="button" class="iczno${c}${iso > today ? ' fut' : ''}" data-anad="${iso}"${iso > today ? ' disabled' : ''}>${d}</button>`; }
+    return `<div class="ana-cm ${cls}"><b>${anaYmTxt(ym)}</b><div class="ana-cg">${Array.from(TD_WD).map((w, i) => `<s class="${i === 0 ? 'red' : i === 6 ? 'blue' : ''}">${w}</s>`).join('')}${'<i></i>'.repeat(f)}${h}</div></div>`; };
+  return `<div class="ana-cal"><div class="ana-calh"><button type="button" class="tdx-sq iczno" data-anacm="-1" aria-label="이전 달">‹</button><span>${anaPick ? '끝 날을 눌러 주세요' : '시작 날을 눌러 주세요'}</span><button type="button" class="tdx-sq iczno" data-anacm="1" aria-label="다음 달">›</button></div><div class="ana-cms">${mon(ym0, 'm0')}${mon(ym1, 'm1')}</div></div>`; }
+function anaRangeHtml() { const days = Math.round((dOf(anaTo) - dOf(anaFrom)) / 864e5) + 1;
+  return `<div class="ana-rh"><button type="button" class="ana-rng iczno" data-anacal="1" aria-expanded="${anaCalOpen}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${anaDTxt(anaFrom)} ~ ${anaDTxt(anaTo, anaFrom.slice(0, 4) !== anaTo.slice(0, 4))} <small>${days}일</small></button>
+    <div class="ana-qk">${[['m0', '이번 달'], ['m1', '지난달'], ['m3', '최근 3개월'], ['y0', '올해']].map(([k, l]) => `<button type="button" class="iczno" data-anaqk="${k}">${l}</button>`).join('')}</div></div>${anaCalHtml()}`; }
+function anaNeedData(box) { box.innerHTML = `<div class="ana-empty"><p>📭 카페24 주문 자료가 아직 없어요.</p><p class="sub">분석은 <b>고객 관리</b>에서 받아 둔 카페24 주문(최근 3년)으로 계산해요. 처음 한 번 몇 분 걸려요.</p>${document.body.classList.contains('fbmode') ? `<button type="button" class="btn pri iczno" data-anaload="1"${anaBusy ? ' disabled' : ''}>${anaBusy ? '받는 중… ' + esc(crmMsg || '') : '카페24에서 3년치 받기'}</button>` : '<p class="sub">로그인한 사이트에서 받을 수 있어요.</p>'}</div>`; }
+function anaSales() { const box = $('ana-sales'); if (!box) return; anaRangeInit(); if (!anaData().orders.length) { anaNeedData(box); return; }
+  const R = anaCalc(anaFrom, anaTo), [pf, pt] = anaPrev(), P = anaCalc(pf, pt), T = R.T, gain = T.rev - T.cost, cost0 = T.noCost > 0;
+  const chCard = ([c, l]) => { const x = R.CH[c], g = x.rev - x.cost; return `<div class="ana-ch"><div class="t"><i class="ana-c${c}"></i>${l}${c === 'sf' ? ' <small>(N페이 포함)</small>' : ''}</div><span>매출</span><b>${anaW(x.rev)}원</b><span>원가</span><b class="${x.costEst ? 'ana-est' : ''}">${x.cost ? (x.costEst ? '≈ ' : '') + anaW(x.cost) + '원' : '—'}</b><span>남는 돈</span><b>${x.cost ? anaW(g) + '원 · ' + Math.round(g / (x.rev - x.noCost || 1) * 100) + '%' : '—'}</b><span>주문</span><b>${anaW(x.n)}건 <em>${anaPct(x.rev, P.CH[c].rev)}</em></b></div>`; };
+  const rows = R.IT.slice(0, 200).map(it => { const g = it.rev - it.cost, ac = it.q && !it.noCost ? it.cost / it.q : null;
+    return `<tr><td>${esc(it.n)}<small>${esc(it.op)}${it.noCost ? ' · ⚠ 원가 안 넣음' : ''}</small></td><td>${anaW(it.q)}</td><td>${anaW(it.rev / (it.q || 1))}</td><td class="ana-hm${it.est ? ' ana-est' : ''}">${ac == null ? '—' : (it.est ? '≈ ' : '') + anaW(ac)}</td><td>${anaW(it.rev)}</td><td class="ana-hm">${it.noCost ? '—' : anaW(g) + ' · ' + Math.round(g / (it.rev || 1) * 100) + '%'}</td></tr>`; }).join('');
+  box.innerHTML = `<div class="hh"><h2>매출</h2><span class="sub">직접 넣은 판매가 · 원가로 계산해요</span></div>${anaRangeHtml()}
+    <div class="ana-kpi"><div class="ana-k tot"><span>매출 (판매가 × 수량)</span><b>${anaW(T.rev)}원</b><em>주문 ${anaW(T.n)}건 · ${anaPct(T.rev, P.T.rev) || '지난 기간 자료 없음'}</em></div>
+      <div class="ana-k"><span>원가</span><b>${T.cost ? anaW(T.cost) + '원' : '—'}</b><em class="${T.costEst ? 'ana-est' : ''}">${T.costEst ? '≈ 어림 포함 ' + anaW(T.costEst) + '원' : cost0 ? '원가 안 넣은 품목 있음' : '직접 넣은 값'}</em></div>
+      <div class="ana-k"><span>남는 돈 (매출 − 원가)</span><b>${T.cost ? anaW(gain - T.noCost) + '원' : '—'}</b><em>${T.cost ? '이익률 ' + Math.round((gain - T.noCost) / (T.rev - T.noCost || 1) * 100) + '%' + (cost0 ? ' · 원가 없는 품목은 빼고' : '') : '상품에서 원가를 넣어 주세요'}</em></div>
+      <div class="ana-k"><span>주문당 매출</span><b>${anaW(T.rev / (T.n || 1))}원</b><em>카페24 금액 ${anaW(T.c24)}원</em></div></div>
+    <p class="ana-note">카페24에 찍힌 금액은 <b>${anaW(T.c24)}원</b>이에요 · 넣은 가격으로 다시 계산하니 <b>${anaW(Math.abs(T.rev - T.c24))}원 ${T.rev >= T.c24 ? '많아요' : '적어요'}</b>. ≈ 는 그달 원가를 안 넣어서 가까운 달 <b>원가율(원가 ÷ 판매가)</b>로 어림한 값이에요.</p>
+    <div class="ana-chs">${ANA_CH.map(chCard).join('')}</div>
+    <div class="ana-ith"><h3>품목 · 옵션별 · ${anaDTxt(anaFrom)} ~ ${anaDTxt(anaTo, false)}</h3><button type="button" class="btn sm iczno" data-anaxl="1">엑셀로 받기</button></div>
+    ${R.IT.length ? `<div class="ana-tw"><table class="ana-t"><thead><tr><th>품목 · 옵션</th><th>수량</th><th>평균 판매가</th><th class="ana-hm">평균 원가</th><th>매출</th><th class="ana-hm">남는 돈</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="ana-note">이 기간엔 주문이 없어요.</p>'}`; }
+function anaPlist() { const D = anaData(), adm = anaAdm(), cur = anaYm(isoDate(new Date())), q = anaQ.trim(), M = anaMap();
+  let prods = [...D.P.entries()].map(([n, m]) => ({ n, opts: [...m.entries()].sort((a, b) => b[1] - a[1]).map(([o]) => o), qty: [...m.values()].reduce((a, b) => a + b, 0) }));
+  if (q) prods = prods.map(p => ({ p, m: Math.min(h5Match(p.n, q) < 0 ? 9 : h5Match(p.n, q), ...p.opts.map(o => h5Match(p.n + ' ' + o, q) < 0 ? 9 : 2)) })).filter(z => z.m < 9).sort((a, b) => a.m - b.m || b.p.qty - a.p.qty).map(z => z.p); else prods.sort((a, b) => b.qty - a.qty);
+  const noCost = prods.reduce((a, p) => a + p.opts.filter(o => !Object.values(anaEnt(p.n + '‖' + o)).some(e => ANA_CH.some(([c]) => e[c] && e[c][1] != null))).length, 0);
+  const card = p => { const open = anaOpen.has(p.n), keys = p.opts.map(o => p.n + '‖' + o), ms = [...new Set([...keys.flatMap(k => Object.keys(anaEnt(k))), ...(anaAddM[p.n] || [])])].sort().reverse(), nc = keys.some(k => !Object.values(anaEnt(k)).some(e => ANA_CH.some(([c]) => e[c] && e[c][1] != null)));
+    const rates = keys.flatMap(k => Object.values(anaEnt(k)).flatMap(e => ANA_CH.map(([c]) => e[c] && e[c][0] && e[c][1] != null ? e[c][1] / e[c][0] : null))).filter(x => x != null), rate = rates.length ? Math.round(rates.reduce((a, b) => a + b, 0) / rates.length * 100) : null;
+    let body = ''; if (open) { const show = anaMonF[p.n] && anaMonF[p.n] !== 'all' ? [anaMonF[p.n]] : ms.length ? ms : [cur];
+      const cell = (k, ym, c, i) => { const E = anaEnt(k), v = ((E[ym] || {})[c] || [])[i], pr = anaPrice(k, c, ym), est = i === 0 ? pr.s : pr.c, ph = v == null && est != null ? '≈ ' + anaW(est) : ''; return `<input class="ana-pi${v == null ? ' e' : ''}" inputmode="numeric" data-anak="${esc(k)}" data-anam="${ym}" data-anac="${c}" data-anai="${i}" value="${v == null ? '' : anaW(v)}" placeholder="${ph}" aria-label="${esc(p.n)} ${anaYmTxt(ym)} ${ANA_CHS[c]} ${i ? '원가' : '판매가'}"${adm ? '' : ' disabled'}>`; };
+      const tbl = `<div class="ana-ptw"><table class="ana-pt"><colgroup><col class="o"><col><col><col><col><col><col></colgroup><thead><tr><th></th>${ANA_CH.map(([c, l]) => `<th colspan="2" class="gc"><i class="ana-c${c}"></i>${l}</th>`).join('')}</tr><tr><th>옵션</th>${ANA_CH.map(() => '<th class="gc">판매가</th><th>원가</th>').join('')}</tr></thead><tbody>${show.map(ym => `<tr class="mh"><td colspan="7">${anaYmTxt(ym)}</td></tr>` + p.opts.map(o => { const k = p.n + '‖' + o, u = D.unit.get(k); return `<tr><td class="o"><b>${esc(o)}</b><small>${u ? '카페24 ' + anaW(u) : ''}</small></td>${ANA_CH.map(([c]) => `<td class="gc">${cell(k, ym, c, 0)}</td><td>${cell(k, ym, c, 1)}</td>`).join('')}</tr>`; }).join('')).join('')}</tbody></table></div>`;
+      const mob = show.map(ym => `<div class="ana-oc"><b class="ana-ocm">${anaYmTxt(ym)}</b>${p.opts.map(o => { const k = p.n + '‖' + o; return `<div class="ana-og"><b>${esc(o)}</b><span class="h">판매가</span><span class="h">원가</span>${ANA_CH.map(([c]) => `<span>${ANA_CHS[c]}</span>${cell(k, ym, c, 0)}${cell(k, ym, c, 1)}`).join('')}</div>`; }).join('')}</div>`).join('');
+      body = `<div class="ana-mt">${['all', ...ms].map(m => `<button type="button" class="iczno${(anaMonF[p.n] || 'all') === m ? ' on' : ''}" data-anamf="${esc(p.n)}" data-m="${m}">${m === 'all' ? '전체' : anaYmTxt(m)}</button>`).join('')}${adm ? `<label class="ana-addm"><span>＋ 달 추가</span><input type="month" data-anaadd="${esc(p.n)}" max="${cur}" aria-label="달 추가"></label>` : ''}</div>${tbl}${mob}<p class="ana-note">빈칸(점선)은 가까운 달 값 · 원가율로 어림한 값이에요. 칸에 적으면 그 값을 써요.</p>`; }
+    return `<div class="ana-it${open ? ' open' : ''}"><button type="button" class="ana-ih iczno" data-anaop="${esc(p.n)}" aria-expanded="${open}"><b>${q ? h5Hilite(p.n, q) : esc(p.n)}</b><span class="ana-tag${nc ? ' w' : ''}">${nc ? '원가 없음' : '옵션 ' + p.opts.length + ' · ' + ms.length + '달'}</span><span class="sp"></span><span class="sub">${rate != null ? '평균 원가율 ' + rate + '%' : '옵션 ' + p.opts.length}</span><span class="ana-ar">${open ? '▾' : '▸'}</span></button>${body}</div>`; };
+  return { html: prods.length ? prods.slice(0, 120).map(card).join('') : '<p class="ana-note">찾는 품목이 없어요.</p>', noCost }; }
+function anaProd() { const box = $('ana-prod'); if (!box) return; anaRangeInit(); if (!anaData().orders.length) { anaNeedData(box); return; }
+  const adm = anaAdm(), dirty = Object.keys(anaDraft).length, PL = anaPlist(), noCost = PL.noCost, R = anaCalc(anaFrom, anaTo);
+  box.innerHTML = `<div class="hh"><h2>상품별 판매가 · 원가</h2><span class="sub">${adm ? '품목 → 옵션 → 달 → 채널마다 넣어요 · 빈칸은 가까운 달 원가율로 어림해요' : '보기만 할 수 있어요 (넣기는 관리자)'}</span><span class="sp"></span>${adm ? `<button type="button" class="btn pri iczno" data-anasave="1"${dirty ? '' : ' disabled'}>저장${dirty ? ' (' + dirty + '품목)' : ''}</button>` : ''}</div>
+    ${anaMsg ? `<p class="msg ${/못/.test(anaMsg) ? 'err' : 'ok'}">${esc(anaMsg)}</p>` : ''}
+    <div class="ana-sr"><input type="search" id="ana-q" placeholder="품목 · 옵션 찾기 (예: 로즈)" value="${esc(anaQ)}" autocomplete="off" aria-label="품목 찾기">${noCost ? `<span class="ana-tag w">⚠ 원가 안 넣은 옵션 ${noCost}개</span>` : ''}</div>
+    <div id="ana-plist">${PL.html}</div>
+    <div class="ana-ith"><h3>상품 순위 · ${anaDTxt(anaFrom)} ~ ${anaDTxt(anaTo, false)}</h3></div>${anaRangeHtml()}
+    ${R.IT.length ? `<div class="ana-tw"><table class="ana-t"><thead><tr><th>품목 · 옵션</th><th>수량</th><th>매출</th><th class="ana-hm">남는 돈</th><th>이익률</th></tr></thead><tbody>${R.IT.slice(0, 30).map(it => `<tr><td>${esc(it.n)}<small>${esc(it.op)}</small></td><td>${anaW(it.q)}</td><td>${anaW(it.rev)}</td><td class="ana-hm">${it.noCost ? '—' : anaW(it.rev - it.cost)}</td><td>${it.noCost ? '—' : Math.round((it.rev - it.cost) / (it.rev || 1) * 100) + '%'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="ana-note">이 기간엔 주문이 없어요.</p>'}`; }
+function anaCust() { const box = $('ana-cust'); if (!box) return; anaRangeInit(); if (!anaData().orders.length) { anaNeedData(box); return; }
+  const L = crmData().list, R = anaCalc(anaFrom, anaTo), [pf, pt] = anaPrev(), by = new Map(), CHc = { cp: new Set(), ss: new Set(), sf: new Set() }, CHr = { cp: 0, ss: 0, sf: 0 }, CHrev = { cp: 0, ss: 0, sf: 0 }, reg = new Map();
+  let nNew = 0, nRe = 0, nPrevRe = 0, nPrev = 0, rev = 0; const newCh = { cp: 0, ss: 0, sf: 0 };
+  L.forEach(c => { const inR = c.orders.filter(o => o.d >= anaFrom && o.d <= anaTo), inP = c.orders.filter(o => o.d >= pf && o.d <= pt); if (inP.length) { nPrev++; if (c.orders.some(o => o.d < pf) || inP.length > 1) nPrevRe++; }
+    if (!inR.length) return; const re = c.orders.some(o => o.d < anaFrom) || inR.length > 1; re ? nRe++ : nNew++; let cr = 0;
+    inR.forEach(o => { const ch = anaChOf(o), v = R.byO.get(o.i) || 0; cr += v; CHc[ch].add(c.id); CHrev[ch] += v; const s = String(o.r || '').split(' ')[0] || '모름'; reg.set(s, (reg.get(s) || 0) + v); });
+    rev += cr; ['cp', 'ss', 'sf'].forEach(ch => { if (inR.some(o => anaChOf(o) === ch)) { if (re) CHr[ch]++; } }); if (!re) newCh[anaChOf(inR[0])]++; });
+  const n = nNew + nRe, top = [...reg.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5), mx = top.length ? top[0][1] : 1, gain = R.T.cost ? (R.T.rev - R.T.cost - R.T.noCost) : null;
+  const end = anaYm(anaTo), months = Array.from({ length: 6 }, (_, i) => ymShift(end, i - 5)), MB = months.map(ym => { let a = 0, b = 0; L.forEach(c => { if (!c.orders.some(o => anaYm(o.d) === ym)) return; anaYm(c.first) === ym ? a++ : b++; }); return [ym, a, b]; }), mm = Math.max(1, ...MB.map(x => x[1] + x[2]));
+  const newTop = Object.entries(newCh).sort((a, b) => b[1] - a[1])[0];
+  box.innerHTML = `<div class="hh"><h2>고객</h2><span class="sub">고객 관리의 묶은 손님(같은 주소 = 한 손님) 기준</span></div>${anaRangeHtml()}
+    <div class="ana-kpi"><div class="ana-k tot"><span>산 손님</span><b>${anaW(n)}명</b><em>주문 ${anaW(R.T.n)}건</em></div>
+      <div class="ana-k"><span>다시 산 손님</span><b>${n ? Math.round(nRe / n * 100) : 0}%</b><em>${anaW(nRe)}명${nPrev ? ' · 지난 기간 ' + Math.round(nPrevRe / nPrev * 100) + '%' : ''}</em></div>
+      <div class="ana-k"><span>손님당 매출</span><b>${anaW(rev / (n || 1))}원</b><em>${gain != null ? '남는 돈 ' + anaW(gain / (n || 1)) + '원' : '원가를 넣으면 남는 돈도 보여요'}</em></div>
+      <div class="ana-k"><span>새 손님</span><b>${anaW(nNew)}명</b><em>${nNew && newTop ? '그중 ' + ANA_CHS[newTop[0]] + ' ' + Math.round(newTop[1] / nNew * 100) + '%' : ''}</em></div></div>
+    <div class="ana-chs">${ANA_CH.map(([c, l]) => { const k = CHc[c].size; return `<div class="ana-ch"><div class="t"><i class="ana-c${c}"></i>${l} 손님</div><span>손님</span><b>${anaW(k)}명</b><span>다시 산</span><b>${k ? Math.round(CHr[c] / k * 100) : 0}%</b><span>손님당</span><b>${anaW(CHrev[c] / (k || 1))}원</b></div>`; }).join('')}</div>
+    <div class="ana-ith"><h3>새 손님 · 다시 온 손님 (달마다)</h3><div class="ana-leg"><span><i class="ana-css"></i>새 손님</span><span><i class="ana-csf"></i>다시 온 손님</span></div></div>
+    <div class="ana-bars">${MB.map(([ym, a, b]) => `<div title="${anaYmTxt(ym)} · 새 ${a}명 · 다시 ${b}명"><s class="ana-css" style="height:${a / mm * 100}%"></s><s class="ana-csf" style="height:${b / mm * 100}%"></s><span>${anaYmTxt(ym)}</span><em>${a + b}</em></div>`).join('')}</div>
+    <div class="ana-ith"><h3>지역별 매출 TOP 5</h3></div>${top.length ? `<div class="ana-rg">${top.map(([s, v]) => `<div><span>${esc(s)}</span><i style="width:${v / mx * 100}%"></i><b>${anaW(v)}</b></div>`).join('')}</div>` : '<p class="ana-note">이 기간엔 주문이 없어요.</p>'}`; }
+async function anaRender() { try { await crmInit(); } catch (e) {} const cur = ($('v-ana') || {}).dataset ? $('v-ana').dataset.cur : 'sales'; if (cur === 'prod') anaProd(); else if (cur === 'cust') anaCust(); else anaSales(); }
+document.addEventListener('click', async e => { const t = e.target; if (!t.closest || !t.closest('#v-ana')) return; let b;
+  if ((b = t.closest('[data-anacal]'))) { anaCalOpen = !anaCalOpen; anaPick = ''; anaCalYm = ymShift(anaYm(anaTo), -1); anaRender(); return; }
+  if ((b = t.closest('[data-anacm]'))) { anaCalYm = ymShift(anaCalYm || anaYm(anaTo), Number(b.dataset.anacm)); anaRender(); return; }
+  if ((b = t.closest('[data-anad]'))) { const d = b.dataset.anad; if (!anaPick) { anaPick = d; anaRender(); return; } const [a, z] = [anaPick, d].sort(); anaFrom = a; anaTo = z; anaPick = ''; anaCalOpen = false; anaRender(); return; }
+  if ((b = t.closest('[data-anaqk]'))) { const n = new Date(), k = b.dataset.anaqk; anaTo = isoDate(n);
+    if (k === 'm0') anaFrom = isoDate(new Date(n.getFullYear(), n.getMonth(), 1)); else if (k === 'm1') { anaFrom = isoDate(new Date(n.getFullYear(), n.getMonth() - 1, 1)); anaTo = isoDate(new Date(n.getFullYear(), n.getMonth(), 0)); } else if (k === 'm3') anaFrom = isoDate(new Date(n.getFullYear(), n.getMonth() - 2, 1)); else anaFrom = isoDate(new Date(n.getFullYear(), 0, 1));
+    anaCalOpen = false; anaPick = ''; anaRender(); return; }
+  if ((b = t.closest('[data-anaop]'))) { const k = b.dataset.anaop; anaOpen.has(k) ? anaOpen.delete(k) : anaOpen.add(k); anaProd(); return; }
+  if ((b = t.closest('[data-anamf]'))) { anaMonF[b.dataset.anamf] = b.dataset.m; anaProd(); return; }
+  if ((b = t.closest('[data-anaload]'))) { if (anaBusy) return; anaBusy = true; anaRender(); try { await crmLoad({ all: true }); } catch (er) {} anaBusy = false; anaDataC = null; anaRender(); return; }
+  if ((b = t.closest('[data-anasave]'))) { if (!anaAdm()) return; const map = JSON.parse(JSON.stringify(anaMap()));
+    Object.entries(anaDraft).forEach(([k, yms]) => Object.entries(yms).forEach(([ym, chs]) => Object.entries(chs).forEach(([c, v]) => { map[k] = map[k] || {}; map[k][ym] = map[k][ym] || {}; const cur = map[k][ym][c] || [null, null]; if (v[0] !== undefined) cur[0] = v[0]; if (v[1] !== undefined) cur[1] = v[1]; map[k][ym][c] = cur;
+      if (cur[0] == null && cur[1] == null) delete map[k][ym][c]; if (!Object.keys(map[k][ym]).length) delete map[k][ym]; if (!Object.keys(map[k]).length) delete map[k]; })));
+    b.disabled = true; try { await stockWrite(ANA_ID, { kind: 'anaprice', name: '__anaprice', map, updatedAt: new Date().toISOString(), by: saleMe() }); anaDraft = {}; anaMsg = '저장했어요 · 매출 · 고객 통계에 바로 써요'; } catch (er) { anaMsg = '저장하지 못했어요: ' + (er.message || er.code); } anaProd(); return; }
+  if ((b = t.closest('[data-anaxl]'))) { try { const R = anaCalc(anaFrom, anaTo), aoa = [['품목', '옵션', '수량', '쿠팡 수량', '스마트 수량', '자사몰 수량', '평균 판매가', '평균 원가', '매출', '원가', '남는 돈']].concat(R.IT.map(it => [it.n, it.op, it.q, it.chq.cp, it.chq.ss, it.chq.sf, Math.round(it.rev / (it.q || 1)), it.noCost ? '' : Math.round(it.cost / (it.q || 1)), Math.round(it.rev), it.noCost ? '' : Math.round(it.cost), it.noCost ? '' : Math.round(it.rev - it.cost)]));
+      const ws = XLSX.utils.aoa_to_sheet(aoa), wb = XLSX.utils.book_new(); ws['!cols'] = [{ wch: 26 }, { wch: 16 }].concat(Array(9).fill({ wch: 12 })); XLSX.utils.book_append_sheet(wb, ws, '매출');
+      await saveFile('매출_' + anaFrom.replace(/-/g, '').slice(2) + '-' + anaTo.replace(/-/g, '').slice(2) + '.xlsx', new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); } catch (er) { if (!er || er.code !== 'declined') shareToast('엑셀을 만들지 못했어요'); } return; }
+});
+document.addEventListener('input', e => { const t = e.target;
+  if (t.id === 'ana-q') { anaQ = t.value; const box = $('ana-plist'); if (box) box.innerHTML = anaPlist().html; return; }   // 검색 칸은 다시 그리지 않아요 (한글 조합이 끊겨요) — 목록만 바꿔요
+  if (t.dataset && t.dataset.anak) { const raw = t.value.replace(/[^\d]/g, ''), v = raw === '' ? null : Number(raw), { anak: k, anam: ym, anac: c, anai: i } = t.dataset; anaDraft[k] = anaDraft[k] || {}; anaDraft[k][ym] = anaDraft[k][ym] || {}; anaDraft[k][ym][c] = anaDraft[k][ym][c] || []; anaDraft[k][ym][c][+i] = v; t.classList.toggle('e', v == null);
+    const sb = document.querySelector('[data-anasave]'); if (sb) { const n = Object.keys(anaDraft).length; sb.disabled = !n; sb.textContent = '저장' + (n ? ' (' + n + '품목)' : ''); } anaMsg = ''; }
+});
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.anaadd && t.value) { const p = t.dataset.anaadd; anaAddM[p] = [...new Set([...(anaAddM[p] || []), t.value])]; anaMonF[p] = 'all'; anaProd(); }
+  if (t.dataset && t.dataset.anak) { const raw = t.value.replace(/[^\d]/g, ''); if (raw) t.value = Number(raw).toLocaleString('ko-KR'); } });
 // ---------- 매출 · 비용 ----------
 const won = n => (Math.round(n) < 0 ? '−' : '') + Math.abs(Math.round(n)).toLocaleString('ko-KR') + '원';
 const wonS = n => { const a = Math.abs(n); return a >= 1e8 ? (Math.round(n / 1e7) / 10) + '억' : a >= 1e4 ? (Math.round(n / 1e3) / 10).toLocaleString('ko-KR') + '만' : Math.round(n).toLocaleString('ko-KR'); };
@@ -10453,10 +10626,10 @@ setInterval(() => { if (!document.hidden) claimSync(); }, 10 * 60e3);
 const MALL_CH = [['self', '자사몰', '#3d7a4f', '자사'], ['npay', '네이버페이', '#1fae5b', 'N페이'], ['smart', '스마트스토어', '#2f86c4', '스마트'], ['coupang', '쿠팡', '#d9663f', '쿠팡'], ['etc', '기타', '#9a9a92', '기타']];
 const mallPlace = o => [o.order_place_id, o.order_place_name].filter(Boolean).join(' ');
 const mallChOf = o => { const m = String(o.market_id || '').toLowerCase(), pl = mallPlace(o).toLowerCase();
-  if (/smartstore|storefarm|nstore|스마트스토어/.test(m + ' ' + pl) || (/naver/.test(m) && m !== 'self')) return 'smart';   // 네이버 스마트스토어(마켓통합관리로 들어온 주문)
+  if (/shopn|smartstore|storefarm|nstore|스마트스토어/.test(m + ' ' + pl) || (/naver/.test(m) && m !== 'self')) return 'smart';   // shopn = 카페24 마켓통합의 스마트스토어 코드   // 네이버 스마트스토어(마켓통합관리로 들어온 주문)
   if (/coupang|쿠팡/.test(m + ' ' + pl)) return 'coupang';
-  if (/ncheckout|naverpay|네이버페이|naver|네이버/.test(pl)) return 'npay';   // 자사몰 상품을 네이버페이로 결제 (네이버쇼핑)
-  if (!m || m === 'self') return 'self';
+  if (/ncheckout|naverpay/.test(m) || /ncheckout|naverpay|네이버페이|naver|네이버/.test(pl)) return 'npay';   // market_id NCHECKOUT = 네이버페이   // 자사몰 상품을 네이버페이로 결제 (네이버쇼핑)
+  if (!m || m === 'self' || m === 'mobile' || m === 'pc') return 'self';
   return 'etc'; };
 const mallZ = () => Object.fromEntries(MALL_CH.map(c => [c[0], 0]));
 const MALL_ALIAS0 = [{ item: '식용꽃 비올라', keywords: '비올라', exclude: '' }, { item: '식용꽃 혼합', keywords: '혼합', exclude: '' }, { item: '식용꽃 패랭이', keywords: '패랭이', exclude: '' }, { item: '식용꽃 보리지', keywords: '보리지', exclude: '' }, { item: '식용꽃 팬지', keywords: '팬지', exclude: '' },
@@ -11987,7 +12160,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) hmfb
 let fbnVis = 0;
 // ===== 홈 AI 비서 (사용자 요청 2026-12-02): 시킬 일을 말하면 AI가 확인 카드를 만들고, [진행]을 눌러야 실제로 바뀌어요 =====
 // AI 답 끝의 '@@작업: {...}' 줄을 카드로 바꿔요 (말투 · 작업 규칙은 docs/ai_rules.md). 실제로 바꾸는 건 사이트에 있던 기능 그대로 (stkChange · wstAdd · tdSave · 개선 메모)
-const HAI_TABS = { '홈': 'home', '정리': 'run', '집계 보기': 'sum', '재고 관리': 'stock', '이슈 관리': 'issue', '고객 관리': 'crm', '기록·통계': 'hist', '시장': 'market', '규칙 관리': 'rules' };
+const HAI_TABS = { '홈': 'home', '정리': 'run', '집계 보기': 'sum', '재고 관리': 'stock', '이슈 관리': 'issue', '고객 관리': 'crm', '기록·통계': 'hist', '분석': 'ana', '시장': 'market', '규칙 관리': 'rules' };
 const HAI_WD = { '일': 0, '월': 1, '화': 2, '수': 3, '목': 4, '금': 5, '토': 6 };
 let haiTurns = [], haiBusy = false, haiCtl = null, haiN = 0; const haiActs = {};
 const haiWurl = () => { try { const w = c24Cfg().worker; if (!w) return ''; return (/^https?:\/\//i.test(w) ? w : 'https://' + w).replace(/\/+$/, ''); } catch (e) { return ''; } };
