@@ -1137,7 +1137,8 @@ header.top .tabs .tab.on{background:linear-gradient(180deg,#72b07a 0%,#4c8a5b 55
 /* 컴퓨터: 이름 · 작은 메뉴가 보이는 왼쪽 메뉴 (사용자 요청 2026-12-02 · 허브다섯메 주문관리 샘플 방식, 초록색) */
 @media(min-width:1000px){
   html body .wrap{grid-template-columns:232px minmax(0,1fr)!important;column-gap:24px!important}
-  html body .wrap>header.top,html.dark body .wrap>header.top{flex-wrap:nowrap!important;overflow:hidden!important;padding:16px 12px 12px!important;align-items:stretch!important;gap:14px!important;height:calc(100vh - 48px);max-height:calc(100vh - 48px)}   /* 메뉴는 화면에 고정 · 스크롤 없음 (사용자 요청 2026-12-02) */
+  html body .wrap>header.top,html.dark body .wrap>header.top{flex-wrap:nowrap!important;overflow:visible!important;padding:18px 12px 14px!important;align-items:stretch!important;gap:14px!important;height:auto!important;max-height:none!important;min-height:calc(100vh - 48px)}   /* 메뉴 안 스크롤 없음: 화면에 다 들어가면 고정, 더 길면 페이지와 같이 내려가요 (허브다섯메 샘플처럼) */
+  html body .wrap>header.top.snav-long{position:relative!important;top:auto!important}
   html body .wrap>header.top::-webkit-scrollbar{width:0}
   html body .brand,html.dark body .brand{flex-direction:row!important;align-items:center!important;gap:10px!important;padding:0 6px!important}
   html body .brand .mark{width:40px!important;height:40px!important}
@@ -1145,7 +1146,7 @@ header.top .tabs .tab.on{background:linear-gradient(180deg,#72b07a 0%,#4c8a5b 55
   html body .navs{align-items:stretch!important;gap:8px!important;flex:0 0 auto!important;flex-wrap:nowrap!important;min-width:0;max-width:100%}
   html body .brand{flex:0 0 auto!important}
   html body .navs .tabs{align-items:stretch!important;gap:1px!important;width:100%!important}
-  html body .navs .tabs .tab,html body .navs .tab.admin{width:100%!important;height:34px!important;padding:0 10px!important;border-radius:11px!important;justify-content:flex-start!important;gap:11px!important;font:700 14px var(--body)!important;letter-spacing:-.01em;color:var(--ink)!important;background:none!important;box-shadow:none!important}
+  html body .navs .tabs .tab,html body .navs .tab.admin{width:100%!important;height:36px!important;padding:0 10px!important;border-radius:11px!important;justify-content:flex-start!important;gap:11px!important;font:700 14px var(--body)!important;letter-spacing:-.01em;color:var(--ink)!important;background:none!important;box-shadow:none!important}
   html body .navs .tabs .tab::before,html body .navs .tab.admin::before{display:block!important;content:''!important;position:static!important;width:19px!important;height:19px!important;background:currentColor!important;-webkit-mask:var(--ic2) center/contain no-repeat!important;mask:var(--ic2) center/contain no-repeat!important;color:var(--ink)!important;opacity:.85!important}
   html body .navs .tab[data-t=home]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3C/svg%3E")}
   html body .navs .tab[data-t=run]{--ic2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4h8M8 4a2 2 0 0 0-2 2H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-1a2 2 0 0 0-2-2'/%3E%3Cpath d='m8.5 13 2.5 2.5 4.5-5'/%3E%3C/svg%3E")}
@@ -1167,21 +1168,15 @@ header.top .tabs .tab.on{background:linear-gradient(180deg,#72b07a 0%,#4c8a5b 55
   html body .navs .tab.admin span{display:inline!important}
   html body .navs .tab.admin svg{width:19px!important;height:19px!important;color:var(--mute)}
   html body .navs .tabs .tab,html body .navs .tabs .snav-sub{order:0!important}html body .navs>.snav-sub{order:2!important}
-  .snav-sub{display:flex;flex-direction:column;gap:0;margin:0 0 6px}
-  html body header.top.snt1 .navs .tabs .tab,html body header.top.snt1 .navs .tab.admin{height:28px!important}html body header.top.snt1{gap:6px!important}html body header.top.snt1 .brand .mark{width:30px!important;height:30px!important}html body header.top.snt1 .snav-sub button{padding-top:3px;padding-bottom:3px}html body header.top.snt1 .navs{gap:5px!important}html body header.top.snt1 .navs .acct{padding:6px 10px!important}
-  html body header.top.snt2 .snav-sub{flex-direction:row;flex-wrap:wrap;gap:3px;padding:2px 0 4px 34px}html body header.top.snt2 .snav-sub button{padding:3px 8px;font-size:12.5px;border:1px solid var(--line);border-radius:99px}
-  html body header.top.snt2 .navs .tabs .tab,html body header.top.snt2 .navs .tab.admin{height:26px!important;font-size:13.5px!important}html body header.top.snt2 .snav-sub{padding:1px 0 3px 30px}html body header.top.snt2 .snav-sub button{padding:2px 7px;font-size:12px}
-  html body header.top.snt4{gap:2px!important;padding-top:10px!important;padding-bottom:8px!important}html body header.top.snt4 .brand{display:none!important}html body header.top.snt4 .navs .tabs .tab,html body header.top.snt4 .navs .tab.admin{height:22px!important;font-size:13px!important}html body header.top.snt4 .navs .tab.admin{margin-top:4px!important}html body header.top.snt4 .snav-sub{margin:0;padding:0 0 2px 30px;gap:2px}html body header.top.snt4 .snav-sub button{font-size:11px;padding:0 5px;line-height:18px}html body header.top.snt4 .snav-theme button{height:24px}html body header.top.snt4 .navs{gap:3px!important}
-  html body header.top.snt5 .navs .acct{display:none!important}html body header.top.snt5 .snav-sub button{border:0!important;padding:0 4px}html body header.top.snt5 .navs .tabs .tab,html body header.top.snt5 .navs .tab.admin{height:20px!important;font-size:12.5px!important}html body header.top.snt5 .navs .tabs .tab::before{width:15px!important;height:15px!important}
-  html body header.top.snt3 .navs .sync{display:none!important}html body header.top.snt3 .snav-sub button{font-size:11.5px;padding:1px 6px}html body header.top.snt3 .navs .tabs .tab,html body header.top.snt3 .navs .tab.admin{height:24px!important}html body header.top.snt3 .brand::after{display:none}html body header.top.snt3 .navs .acct .rl{display:none!important}html body header.top.snt3 .navs .acct{flex-wrap:nowrap!important;padding:5px 8px!important}html body header.top.snt3 .navs .acct .em{flex:1 1 auto!important;flex-basis:auto!important;font-size:12.5px}html body header.top.snt3 .navs .acct .btn{padding:2px 8px;font-size:12px}html body header.top.snt3 .snav-theme button span{display:none}
-  @media(max-height:820px){html body .navs .tabs .tab,html body .navs .tab.admin{height:30px!important}html body .brand .mark{width:34px!important;height:34px!important}.snav-sub button{padding-top:4px;padding-bottom:4px}html body .wrap>header.top{gap:8px!important}}
-  .snav-sub button{border:0;background:none;text-align:left;font:500 13.5px/1.3 var(--body);color:var(--mute);padding:5px 10px 5px 40px;border-radius:9px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .snav-sub{display:flex;flex-direction:column;gap:0;margin:0 0 10px}
+
+  .snav-sub button{border:0;background:none;text-align:left;font:500 13.5px/1.3 var(--body);color:var(--mute);padding:6px 10px 6px 40px;border-radius:9px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .snav-sub button:hover{background:var(--soft,rgba(0,0,0,.04));color:var(--ink)}
   .snav-sub button.on{color:#1f6b45;font-weight:700;background:#e5f2ea}
   html.dark .snav-sub button.on{color:#7fdcac;background:#183527}
   html body header.top .tabs .tab .tbadge{position:static!important;transform:none!important;margin-left:2px!important;min-width:0!important;height:18px!important;padding:0 7px!important;border-radius:6px!important;font-size:11.5px!important;line-height:18px!important;background:#fdeceb!important;color:#d92d20!important;box-shadow:none!important;border:0!important}
   html.dark body header.top .tabs .tab .tbadge{background:#3a1f1d!important;color:#ff7a70!important}
-  html body .navs .sync{order:9!important;margin-top:auto!important;align-self:stretch!important;width:auto!important;height:auto!important;font-size:12.5px!important;padding:8px 10px!important;justify-content:flex-start!important;gap:7px!important;border-radius:10px!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--mute)!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding-top:12px!important}
+  html body .navs .sync{order:9!important;margin-top:8px!important;align-self:stretch!important;width:auto!important;height:auto!important;font-size:12.5px!important;padding:8px 10px!important;justify-content:flex-start!important;gap:7px!important;border-radius:10px!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--mute)!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding-top:12px!important}
   html body .navs .sync i{width:8px!important;height:8px!important}
   html body .navs .themebtn{display:none!important}
   .snav-theme{order:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--soft,#f3f6f2);border:1px solid var(--line);border-radius:11px;padding:3px}
@@ -11872,7 +11867,7 @@ function snavBuild() { if (!matchMedia('(min-width:1000px)').matches) return;
     if (box.innerHTML !== html) box.innerHTML = html;
     box.hidden = getComputedStyle(tb).display === 'none'; }); snavFit(); }
 // 메뉴가 화면보다 길면 한 단계씩 줄여요 (스크롤 없이 늘 한 화면에)
-function snavFit() { const h = document.querySelector('header.top'); if (!h) return; const L = ['snt1', 'snt2', 'snt3', 'snt4', 'snt5']; L.forEach(c => h.classList.remove(c)); for (const c of L) { if (h.scrollHeight <= h.clientHeight + 1) break; h.classList.add(c); } }
+function snavFit() { const h = document.querySelector('header.top'); if (!h) return; const long = h.offsetHeight > innerHeight - 40; if (h.classList.contains('snav-long') !== long) h.classList.toggle('snav-long', long); }   // 화면보다 긴 메뉴는 고정하지 않고 페이지와 같이 내려가요 (메뉴 안 스크롤 없음)
 window.addEventListener('resize', () => { try { snavFit(); } catch (e) {} });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-snav]'); if (!b) return; const [t, k] = b.dataset.snav.split(':'), tb = document.querySelector(`header.top .tab[data-t="${t}"]`);
   if (tb && !tb.classList.contains('on')) tb.click(); setTimeout(() => { try { if (k) subSet(t, k); } catch (er) {} snavBuild(); }, 0); });
