@@ -3468,7 +3468,6 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
       <div class="hm-wt hai-hd"><span class="hai-t"><i aria-hidden="true">AI</i>AI 비서</span><span class="hai-sp"></span><button type="button" class="hai-ib iczno" id="hai-memo" title="개선 메모 남기기" aria-label="개선 메모 남기기" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button><button type="button" class="hai-ib iczno" id="hai-new" title="새 대화" aria-label="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="hai-log" id="hai-log" aria-live="polite"></div>
       <form class="hai-in" id="hai-f" autocomplete="off"><button type="button" class="hai-mic iczno" id="hai-mic" title="말로 하기" aria-label="말로 하기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="hai-q" rows="1" maxlength="1000" placeholder="시킬 일을 적어 주세요" aria-label="AI 비서에게 시키기 · 물어보기"></textarea><button class="hai-snd iczno" id="hai-send" aria-label="보내기" title="보내기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
-      <div class="hai-foot">AI는 준비만 해요. <b>[진행]</b>을 눌러야 실제로 바뀌어요.</div>
     </div>
     <div class="hm-w hmfb hidden" id="hmfb">
       <div class="hm-wt"><span class="hm-lb">개선 메모 <small>불편한 점 · 고칠 점 · 바라는 기능을 적어 주세요. 모두 같이 봐요</small></span><span class="hmfb-pin" title="홈에 고정된 칸이에요"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3-1-5Z"/><path d="M12 14v6"/></svg></span></div>
@@ -11987,7 +11986,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) hmfb
 let fbnVis = 0;
 // ===== 홈 AI 비서 (사용자 요청 2026-12-02): 시킬 일을 말하면 AI가 확인 카드를 만들고, [진행]을 눌러야 실제로 바뀌어요 =====
 // AI 답 끝의 '@@작업: {...}' 줄을 카드로 바꿔요 (말투 · 작업 규칙은 docs/ai_rules.md). 실제로 바꾸는 건 사이트에 있던 기능 그대로 (stkChange · wstAdd · tdSave · 개선 메모)
-const HAI_EX = ['애플민트 보통잎 3kg 추가해줘', '바질 품절 처리해줘', '내일 10시 포장재 주문 할 일 추가', '모자란 재고 뭐야?'];
 const HAI_TABS = { '홈': 'home', '정리': 'run', '집계 보기': 'sum', '재고 관리': 'stock', '이슈 관리': 'issue', '고객 관리': 'crm', '기록·통계': 'hist', '시장': 'market', '규칙 관리': 'rules' };
 const HAI_WD = { '일': 0, '월': 1, '화': 2, '수': 3, '목': 4, '금': 5, '토': 6 };
 let haiTurns = [], haiBusy = false, haiCtl = null, haiN = 0; const haiActs = {};
@@ -12148,8 +12146,7 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
   if (b.dataset.haino) { A.st = 'no'; haiRedraw(id); return; }
   const P = haiPlan(A.a); if (P.err || P.wait || !P.run) return; A.P = P; A.st = 'run'; A.err = ''; haiRedraw(id);
   try { A.msg = await P.run(); A.st = 'done'; } catch (er) { A.st = ''; A.err = (er && er.message) || '하지 못했어요'; } haiRedraw(id); });
-function haiWelcome() { haiTurns = [];
-  $('hai-log').innerHTML = `<div class="hai-wel"><p>📌 시킬 일을 말해 주세요. AI가 준비하고, <b>[진행]</b>을 누르면 그때 바뀌어요 🌿</p><div class="hai-chips">${HAI_EX.map(x => `<button type="button" class="iczno" data-haiq="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="hai-sm">재고 더하기 · 빼기 · 폐기 · 재고 보기 · To Do 할 일 · 체크 · 메모 · 카페24 품절 · 판매 재개 · 가격 · 손님 연락 약속 · 손님 메모 · 거래명세서 · 이슈 환불 · 재배송 · 개선 메모를 할 수 있어요. 사이트 사용법도 물어보세요.</p></div>`; }
+function haiWelcome() { haiTurns = []; $('hai-log').innerHTML = ''; }   // 안내 문구 · 예시 칩은 뺐어요 (사용자 요청 2026-12-02)
 function haiAdd(cls, html) { const log = $('hai-log'), d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
 async function haiAsk(text) { text = String(text || '').trim(); if (haiBusy || !text) return; const log = $('hai-log');
   const w = haiWurl(); if (!w || !window.h5Fb) { haiAdd('hai-bot', '<p class="msg err">로그인한 사이트에서 쓸 수 있어요 (중계 서버 연결이 필요해요)</p>'); return; }
@@ -13284,10 +13281,15 @@ html.dark .aip-bot .aip-hd{color:#9fd9b6}
   .aif{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:14px;width:52px;height:52px;padding:0;justify-content:center}
   .aif .aif-t{display:none}
   .aif svg{width:24px;height:24px}
-  .aip{right:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100% - 24px));height:min(540px,calc(100dvh - 180px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));border-radius:20px;overflow:visible}
-  .aip::after{content:"";position:absolute;right:20px;bottom:-9px;width:16px;height:16px;background:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg);border-bottom-right-radius:3px}   /* 말풍선 꼬리: 아래 💬 버튼을 가리켜요 */
-  .aip>.aip-h{border-radius:20px 20px 0 0}.aip>.aip-in{border-radius:0 0 20px 20px;background:inherit;position:relative;z-index:1}
-  .aif.on{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+}
+/* 💬 AI 비서 = 화면을 나눠서 나란히 (사용자 요청 2026-12-02): PC는 오른쪽 옆 칸, 휴대폰 · 태블릿은 아래 반쪽 */
+@media(min-width:1000px){
+  .aip{top:0;right:0;bottom:0;width:420px;height:auto;border-radius:0;border-width:0 0 0 1px;box-shadow:-8px 0 30px rgba(0,0,0,.08)}
+  body.aip-side{padding-right:420px}
+}
+@media(max-width:999px){
+  .aip{left:8px;right:8px;bottom:calc(80px + env(safe-area-inset-bottom,0px));top:auto;width:auto;height:min(46dvh,480px);border-radius:20px;box-shadow:0 -8px 30px rgba(0,0,0,.14);z-index:70}   /* 아래 메뉴 바로 위 · 메뉴는 그대로 눌러요 */
+  body.aip-side{padding-bottom:calc(min(46dvh,480px) + 20px)}
 }
 @media(max-width:360px){@media print{.aif,.aip{display:none!important}}
 </style>
@@ -13301,17 +13303,19 @@ html.dark .aip-bot .aip-hd{color:#9fd9b6}
   const slot = document.createComment('hai-slot'); hai.parentNode.insertBefore(slot, hai);
   const mob = () => matchMedia('(max-width:999px)').matches, onHome = () => { const h = g('v-home'); return h && !h.classList.contains('hidden'); };
   const focusQ = d => setTimeout(() => { const q = g('hai-q'); if (q) q.focus({ preventScroll: true }); }, d);
+  const OFF = ['home', 'run'];   // 홈 · 정리에서는 💬 버튼을 안 보여요 (집계 보기부터)
+  const curTab = () => { const v = [...document.querySelectorAll('section[id^="v-"]')].find(x => !x.classList.contains('hidden') && x.parentElement && x.parentElement.closest('.wrap')); return v ? v.id.slice(2) : 'home'; };
+  let ready = false; const sync = () => { const off = OFF.includes(curTab()); if (off && !pan.hidden) open(false); fab.hidden = !ready || off || !pan.hidden; };
   function open(on) {
     if (on) { pan.appendChild(hai); pan.hidden = false; } else { slot.parentNode.insertBefore(hai, slot.nextSibling); pan.hidden = true; }
-    fab.hidden = on && !mob(); fab.classList.toggle('on', on && mob()); fab.setAttribute('aria-label', on ? 'AI 비서 닫기' : 'AI 비서 열기'); fab.setAttribute('aria-expanded', on);
+    document.body.classList.toggle('aip-side', on); fab.hidden = on || !ready || OFF.includes(curTab()); fab.setAttribute('aria-expanded', on);
     const l = g('hai-log'); if (l) l.scrollTop = l.scrollHeight; if (on) focusQ(50);
   }
   fab.onclick = () => { if (!pan.hidden) { open(false); return; } if (onHome()) { hai.scrollIntoView({ behavior: 'smooth', block: 'start' }); focusQ(350); return; } open(true); };
   g('hai-x').onclick = () => open(false);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) open(false); });
-  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.tab[data-t]'); if (t && !pan.hidden && t.dataset.t === 'home') open(false); }, true);   // 홈으로 가면 창을 닫고 홈 칸으로 돌려놔요
-  hai.addEventListener('click', e => { if (e.target.closest('[data-haitab]') && !pan.hidden && mob()) setTimeout(() => { if (!pan.hidden) open(false); }, 0); });
-  const start = () => { if (pan.hidden) fab.hidden = false; };
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tab[data-t],[data-go],[data-haitab]')) setTimeout(sync, 0); });   // 홈 · 정리로 가면 창을 닫고 홈 칸으로 돌려놔요
+  const start = () => { ready = true; sync(); }; setInterval(sync, 1500);
   if (window.h5Fb && window.h5Fb.ready) start(); else window.addEventListener('h5ready', start, { once: true });
 })();
 </script>
