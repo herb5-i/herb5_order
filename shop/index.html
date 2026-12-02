@@ -8550,7 +8550,8 @@ async function crmFetchMonth(ym) {
     const d = await c24Call('/crm?offset=' + off + '&from=' + encodeURIComponent(from.toISOString()) + '&to=' + encodeURIComponent(to.toISOString()));
     all.push(...(d.orders || [])); off = d.next === undefined ? null : d.next;
   }
-  const v = { at: Date.now(), v: all.some(o => o.ah) ? 2 : 1, o: all }; crmMem.set(ym, v);   // v2 = 주소 번호(ah)가 있는 자료 (같은 주소 손님 묶기) await crmIdbPut(ym, v); crmCache = null; return v;
+  const v = { at: Date.now(), v: all.some(o => o.ah) ? 2 : 1, o: all }; crmMem.set(ym, v);   // v2 = 주소 번호(ah)가 있는 자료 (같은 주소 손님 묶기)
+  await crmIdbPut(ym, v); crmCache = null; return v;
 }
 async function crmLoad(opt) {
   opt = opt || {}; await crmInit(); if (crmBusy) return;
