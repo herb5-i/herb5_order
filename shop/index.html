@@ -10454,7 +10454,7 @@ function anaCust() { const box = $('ana-cust'); if (!box) return; anaRangeInit()
       ${anaCustX(L, R)}
     </div>`; }
 
-// ===== 분석 › 고객: 매출 × 고객 관리 연결 (사용자 요청 2026-12-02 · 2 등급별 매출 · 3 채널별 손님 가치 · 6 품목 → 손님 · 7 가격 바꾼 뒤 반응 · 8 할인 효과) =====
+// ===== 분석 › 고객: 매출 × 고객 관리 연결 (사용자 요청 2026-12-02 · 2 등급별 매출 · 3 채널별 손님 가치 · 6 품목 → 손님 · 8 할인 효과) =====
 const ANA_GR = [['v', 'VIP', '#145c39'], ['f', '단골', '#2f8a58'], ['n', '일반', '#6fb98c'], ['b', '새 손님', '#b5dcc3'], ['z', '쉬는 손님', '#a5aaa6']];
 function anaCustX(L, R) { const D = anaData(), CD = crmData(); try { crmGrade(CD, crmGd || crmGcfg()); } catch (e) {}
   const cOf = new Map(); L.forEach(c => c.orders.forEach(o => cOf.set(o.i, c))); const inR = o => o.d >= anaFrom && o.d <= anaTo, today = isoDate(new Date()), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -10481,16 +10481,7 @@ function anaCustX(L, R) { const D = anaData(), CD = crmData(); try { crmGrade(CD
     if (inR(o)) ns.forEach(n => { if (!IR.has(n)) IR.set(n, new Set()); IR.get(n).add(c.id); if (!CO.has(n)) CO.set(n, new Map()); ns.forEach(n2 => { if (n2 !== n) CO.get(n).set(n2, (CO.get(n).get(n2) || 0) + 1); }); }); });
   const I6 = [...IR.entries()].map(([n, S]) => { const A = IA.get(n), rep = [...S].filter(id => (A.get(id) || new Set()).size >= 2).length, co = [...(CO.get(n) || new Map()).entries()].sort((a, b) => b[1] - a[1])[0]; return { n, cn: S.size, rp: pct(rep, S.size), co }; }).sort((a, b) => b.cn - a.cn).slice(0, 12);
   const p6 = card('품목 → 손님', '다시 사는 손님 · 같이 사는 품목', I6.length ? `<div class="ana-tw"><table class="ana-t ana-tsm"><thead><tr><th>품목</th><th>산 손님</th><th>다시 산</th><th class="ana-hm">같이 많이 사는 품목</th></tr></thead><tbody>${I6.map(x => `<tr><td>${esc(x.n)}${x.co ? `<small class="ana-mo">같이: ${esc(x.co[0])}</small>` : ''}</td><td>${anaW(x.cn)}</td><td><span class="ana-rp" style="--p:${x.rp}%">${x.rp}%</span></td><td class="ana-co ana-hm">${x.co ? esc(x.co[0]) + ' <small>' + x.co[1] + '번</small>' : '<span class="mu">—</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="ana-note">이 기간엔 주문이 없어요.</p>');
-  // 7) 가격 바꾼 뒤 반응 (바뀐 날 앞 60일 · 뒤 60일)
-  const KQ = new Map(); D.orders.forEach(o => { if (o.x) return; const c = cOf.get(o.i); o.L.forEach(l => { const K = l.k + '\t' + o.ch; if (!KQ.has(K)) KQ.set(K, []); KQ.get(K).push([o.d, l.q, c ? c.id : '']); }); });
-  const add = (d, n) => isoDate(new Date(dOf(d).getTime() + n * 864e5)), lim = add(today, -400), C7 = [];
-  KQ.forEach((rows, K) => { const [k, ch] = K.split('\t'), H = anaHist(k, ch); if (H.length < 2) return; const F1 = new Map(); rows.forEach(r => { if (r[2] && (!F1.has(r[2]) || r[0] < F1.get(r[2]))) F1.set(r[2], r[0]); }); for (let i = 1; i < H.length; i++) { const f = H[i].from; if (f < lim) continue; const aEnd = add(f, 59) < today ? add(f, 59) : today, aDays = Math.round((dOf(aEnd) - dOf(f)) / 864e5) + 1; if (aDays < 14) continue;
-      const bS = add(f, -60), win = (a, z) => rows.filter(r => r[0] >= a && r[0] <= z), B = win(bS, add(f, -1)), A = win(f, aEnd); if (B.length + A.length < 4) continue;
-      const qd = (W, n) => W.reduce((s2, r) => s2 + r[1], 0) / n, rp = (W, st) => { const cs = [...new Set(W.map(r => r[2]).filter(Boolean))]; return cs.length ? pct(cs.filter(id => F1.get(id) < st).length, cs.length) : null; };   // 그 품목을 전에 산 적 있는 손님
-      C7.push({ k, ch, f, s0: H[i - 1].s, s1: H[i].s, q0: qd(B, 60), q1: qd(A, aDays), r0: rp(B, bS), r1: rp(A, f) }); } });
-  C7.sort((a, b) => b.f.localeCompare(a.f));
-  const dlt = (a, b) => !a ? '' : `<em class="${b >= a ? 'up' : 'dn'}">${b >= a ? '▲' : '▼'}${Math.abs(Math.round((b - a) / a * 100))}%</em>`;
-  const p7 = card('가격 바꾼 뒤 반응', '바뀐 날 앞 60일 → 뒤 60일 · 최근 1년', C7.length ? `<div class="ana-tw"><table class="ana-t ana-tsm"><thead><tr><th>품목 · 채널</th><th>가격</th><th>하루 판매</th><th class="ana-hm">다시 사는 손님</th></tr></thead><tbody>${C7.slice(0, 10).map(x => `<tr><td>${esc(x.k.replace('‖', ' '))}<small><i class="ana-dot ana-c${x.ch}"></i>${ANA_CHS[x.ch]} · ${anaDTxt(x.f)}</small></td><td>${anaW(x.s0)} → <b class="${x.s1 > x.s0 ? 'dn' : 'up'}">${anaW(x.s1)}</b></td><td>${(Math.round(x.q0 * 10) / 10)} → <b>${Math.round(x.q1 * 10) / 10}</b>개 ${dlt(x.q0, x.q1)}</td><td class="ana-hm">${x.r0 == null ? '—' : x.r0 + '%'} → ${x.r1 == null ? '—' : '<b>' + x.r1 + '%</b>'}</td></tr>`).join('')}</tbody></table></div><p class="ana-note">가격이 오르면 빨강, 내리면 초록 · 하루 판매는 1일 평균 개수예요.</p>` : '<p class="ana-note">최근 1년 안에 가격이 바뀐 품목이 없어요.</p>');
+  const add = (d, n) => isoDate(new Date(dOf(d).getTime() + n * 864e5));
   // 8) 할인 효과 (첫 주문이 할인 · 적립금이었던 손님 vs 아니었던 손님 → 90일 안에 다시 샀나)
   const E8 = { y: [0, 0], n: [0, 0] }; let dcN = 0, dcSum = 0, dcCust = new Set();
   D.orders.forEach(o => { if (inR(o) && !o.x && o.dc > 0) { dcN++; dcSum += o.dc; const c = cOf.get(o.i); if (c) dcCust.add(c.id); } });
@@ -10500,7 +10491,7 @@ function anaCustX(L, R) { const D = anaData(), CD = crmData(); try { crmGrade(CD
   const r8 = k => E8[k][0] ? pct(E8[k][1], E8[k][0]) : null;
   const p8 = card('할인 · 회원 할인 효과', '자사몰 첫 주문 손님 · 90일 안에 다시 샀나', `<div class="ana-e8"><div><span>할인 · 적립금 쓴 첫 주문</span><b>${r8('y') == null ? '—' : r8('y') + '%'}</b><small>${anaW(E8.y[0])}명 중 ${anaW(E8.y[1])}명 다시</small></div><div><span>할인 없는 첫 주문</span><b>${r8('n') == null ? '—' : r8('n') + '%'}</b><small>${anaW(E8.n[0])}명 중 ${anaW(E8.n[1])}명 다시</small></div></div>
     <p class="ana-note">이 기간 할인 받은 주문 <b>${anaW(dcN)}건</b> · 할인 ${anaW(dcSum)}원 · 손님 ${anaW(dcCust.size)}명${r8('y') != null && r8('n') != null ? ` · 할인 손님이 <b>${r8('y') >= r8('n') ? '더 많이' : '덜'}</b> 다시 와요` : ''}. 쿠팡 · 스마트스토어 할인은 판매가에 이미 들어 있어서 자사몰만 봐요. 90일이 안 지난 손님은 빼요.</p>`);
-  return p2 + p3 + p6 + p8 + p7.replace('class="ana-px"', 'class="ana-px wide"'); }   // 가격 반응 표는 칸이 많아서 한 줄 다 써요
+  return p2 + p3 + p6 + p8; }   // 7) 가격 바꾼 뒤 반응은 뺐어요 (사용자 요청 2026-12-02)
 let anaAuto = false;
 async function anaRender() { try { await crmInit(); } catch (e) {} if (!anaAuto && crmMem.size && document.body.classList.contains('fbmode') && c24Cfg().worker) { anaAuto = true; setTimeout(() => crmLoad(), 300); } const cur = ($('v-ana') || {}).dataset ? $('v-ana').dataset.cur : 'sales'; if (cur === 'prod') anaProd(); else if (cur === 'edit') anaEdit(); else if (cur === 'cust') anaCust(); else if (cur === 'mall') anaMall(); else anaSales(); }
 function anaSaveDoc(map) { const d = JSON.parse(JSON.stringify(anaDoc())); d.kind = 'anaprice'; d.name = '__anaprice'; d.v = 2;
