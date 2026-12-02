@@ -2358,6 +2358,7 @@ html.dark .hai-bot{background:rgba(255,255,255,.05)}.hai-bot p{margin:0 0 6px}.h
 .hai-snd{width:46px;height:46px;border-radius:14px;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none;cursor:pointer;padding:0}.hai-snd:disabled{opacity:.5}
 .hai-mic{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;flex:none;cursor:pointer;padding:0}.hai-mic.on{color:#fff;background:#c4506d;border-color:#c4506d}
 .hai-foot{font-size:12px;color:var(--mute);margin-top:6px}
+#hai-x{display:none}.aip #hai-x{display:grid}.aip>#hai{flex:1 1 auto;min-height:0;height:100%;display:flex;flex-direction:column;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;padding:14px;box-sizing:border-box}.aip .hai-log{flex:1 1 auto;max-height:none;min-height:0}
 .hmfb-b .msg{flex:1 1 160px;min-width:0}#hmfb-list{margin-top:12px}.hmfb-it{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.hmfb-it p{margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
 .hmfb-it small{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:12px}.hmfb-st{border:0;font:inherit;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);cursor:default}.hmfb-st.new{background:#fde8e4;color:#b04a33}.hmfb-st.done{background:var(--line);color:var(--mute)}
 body.is-admin .hmfb-st{cursor:pointer}.hmfb-del{margin-left:auto;width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;flex:none}.hmfb-del svg{width:17px;height:17px}.hmfb-del:hover{background:rgba(0,0,0,.06);color:#c0392b}.hmfb-del.sure{background:#d9483b;color:#fff}
@@ -3243,7 +3244,7 @@ html.dark .mkt{--mkb:#7fa8de;--mkr:#e8798a;--mkg:#6fd09c;--mkrb:rgba(232,121,138
     <div class="hm-w hmnsw hidden" id="hmnsw"></div>
     <div class="hm-w td" id="todo" aria-label="To Do"><div id="td-hd"></div><div class="td-grid" id="td-grid"><div id="td-cal"></div><div class="td-side"><div class="td-nav hidden" id="td-nav"></div><div class="td-tabs" id="td-tabs" role="group" aria-label="To Do 묶음"></div><div class="td-in" id="td-in"><div class="td-in-b" id="tdx-b" role="region" aria-label="할 일 목록"></div></div></div></div></div>
     <div class="hm-w hai" id="hai" role="region" aria-label="AI 비서">
-      <div class="hm-wt hai-hd"><span class="hai-t"><i aria-hidden="true">AI</i>AI 비서</span><span class="hai-sp"></span><button type="button" class="hai-ib iczno" id="hai-memo" title="개선 메모 남기기" aria-label="개선 메모 남기기" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button><button type="button" class="hai-ib iczno" id="hai-new" title="새 대화" aria-label="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button></div>
+      <div class="hm-wt hai-hd"><span class="hai-t"><i aria-hidden="true">AI</i>AI 비서</span><span class="hai-sp"></span><button type="button" class="hai-ib iczno" id="hai-memo" title="개선 메모 남기기" aria-label="개선 메모 남기기" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button><button type="button" class="hai-ib iczno" id="hai-new" title="새 대화" aria-label="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="hai-log" id="hai-log" aria-live="polite"></div>
       <form class="hai-in" id="hai-f" autocomplete="off"><button type="button" class="hai-mic iczno" id="hai-mic" title="말로 하기" aria-label="말로 하기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="hai-q" rows="1" maxlength="1000" placeholder="시킬 일을 적거나 물어보세요" aria-label="AI 비서에게 시키기"></textarea><button class="hai-snd iczno" id="hai-send" aria-label="보내기" title="보내기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
       <div class="hai-foot">AI는 준비만 해요. <b>[진행]</b>을 눌러야 실제로 바뀌어요.</div>
@@ -12547,87 +12548,27 @@ html.dark .aip-bot .aip-hd{color:#9fd9b6}
 }
 @media(max-width:360px){@media print{.aif,.aip{display:none!important}}
 </style>
-<button type="button" class="aif" id="aif" hidden aria-label="AI 상담사 열기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span class="aif-t">AI 상담사</span></button>
-<section class="aip" id="aip" hidden role="dialog" aria-label="AI 상담사">
-  <div class="aip-h"><b>AI 상담사</b>
-    <button type="button" class="aip-ib" id="aip-new" aria-label="새 대화 (처음부터)" title="새 대화 (처음부터)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
-    <button type="button" class="aip-ib" id="aip-x" aria-label="닫기" title="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <div class="aip-who" id="aip-who"></div>
-  <div class="aip-log" id="aip-log" aria-live="polite"></div>
-  <form class="aip-in" id="aip-f">
-    <div class="aip-row"><textarea id="aip-q" rows="1" placeholder="궁금한 기능을 물어보세요" aria-label="AI 상담사에게 물어보기"></textarea>
-      <button class="aip-send" id="aip-send" aria-label="보내기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-    <div class="aip-foot"><span>AI 답은 틀릴 수 있어요.</span></div>
-  </form>
-</section>
+<button type="button" class="aif" id="aif" hidden aria-label="AI 비서 열기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span class="aif-t">AI 비서</span></button>
+<section class="aip" id="aip" hidden role="dialog" aria-label="AI 비서"></section>
 <script>
+// 💬 버튼 = 홈 AI 비서와 하나 (사용자 요청 2026-12-02 '상담사를 비서에 합쳐줘'): 다른 탭에서는 홈의 AI 비서 칸을 이 작은 창으로 옮겨 와서 같은 대화를 이어 써요
 (() => {
-  const g = id => document.getElementById(id), fab = g('aif'), pan = g('aip'), log = g('aip-log');
-  const LV = { super: '서버관리자', admin: '관리자', guest: '게스트' };
-  const EX = ['송장은 어떻게 등록해요?', '재고는 어디서 고쳐요?', '취소 요청은 어디서 봐요?', '오늘 포장할 양은 어디서 봐요?'];
-  const TABS = { '홈': 'home', '정리': 'run', '집계 보기': 'sum', '재고 관리': 'stock', '이슈 관리': 'issue', '고객 관리': 'crm', '기록·통계': 'hist', '시장': 'market', '규칙 관리': 'rules' };
-  let turns = [], busy = false, ctl = null, lvl = 'guest';
-  const wurl = () => { try { const w = c24Cfg().worker; if (!w) return ''; return (/^https?:\/\//i.test(w) ? w : 'https://' + w).replace(/\/+$/, ''); } catch (e) { return ''; } };
-  function who() {
-    try { lvl = window.h5Fb.role() || 'guest'; } catch (e) { lvl = 'guest'; }
-    let id = ''; try { id = String(window.h5Fb.mail() || '').split('@')[0]; } catch (e) {}
-    g('aip-who').innerHTML = `<span>${esc(id)}</span><span class="aip-rl ${lvl === 'guest' ? 'guest' : ''}">${LV[lvl] || '게스트'}</span>`;
+  const g = id => document.getElementById(id), fab = g('aif'), pan = g('aip'), hai = g('hai');
+  if (!fab || !pan || !hai) return;
+  const slot = document.createComment('hai-slot'); hai.parentNode.insertBefore(slot, hai);
+  const mob = () => matchMedia('(max-width:999px)').matches, onHome = () => { const h = g('v-home'); return h && !h.classList.contains('hidden'); };
+  const focusQ = d => setTimeout(() => { const q = g('hai-q'); if (q) q.focus({ preventScroll: true }); }, d);
+  function open(on) {
+    if (on) { pan.appendChild(hai); pan.hidden = false; } else { slot.parentNode.insertBefore(hai, slot.nextSibling); pan.hidden = true; }
+    fab.hidden = on && !mob(); fab.classList.toggle('on', on && mob()); fab.setAttribute('aria-label', on ? 'AI 비서 닫기' : 'AI 비서 열기'); fab.setAttribute('aria-expanded', on);
+    const l = g('hai-log'); if (l) l.scrollTop = l.scrollHeight; if (on) focusQ(50);
   }
-  function welcome() {
-    turns = [];
-    log.innerHTML = `<div class="aip-wel"><h3>안녕하세요 👋</h3><p>사이트 기능을 물어보시면 친절하게 알려 드릴게요 😊</p>
-      <div class="aip-st"><i>1</i><span><b>무슨 기능</b>인지</span></div>
-      <div class="aip-st"><i>2</i><span><b>어떻게 쓰는지</b> 순서대로</span></div>
-      <div class="aip-st"><i>3</i><span><b>어디로 가는지</b> — 버튼을 누르면 그 탭으로 가요</span></div>
-      <p style="margin:6px 0">예를 들면 👇</p><div class="aip-chips">${EX.map(x => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;
-  }
-  function render(t) {   // 굵은 글씨 · 줄바꿈 · 맨 끝 [그 탭 열기 →] 버튼만
-    let go = ''; const p = String(t).replace(/```[a-z]*\n?/g, '').replace(/@@작업:[^\n]*/g, '').replace(/@@[^\n]*$/, '').replace(/@@이동:\s*([^\n]+)/g, (m, x) => { x = x.trim(); const k = Object.keys(TABS).find(n => x.startsWith(n)); if (k && !go) go = `<div class="aip-acts"><button type="button" class="go" data-go="${TABS[k]}">${esc(k)} 열기 →</button></div>`; return ''; });
-    return esc(p.trim()).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/\n{2,}/).filter(x => x.trim()).map(x => '<p>' + x.split('\n').map(l => /^(📌|✅|👉|😥|💡|😊)/.test(l.trim()) && l.trim().length < 40 ? `<span class="aip-hd">${l.trim()}</span>` : l).join('<br>').replace(/<\/span><br>/g, '</span>') + '</p>').join('') + go;   // 📌 ✅ 👉 줄은 초록 굵은 제목 (개선 메모 답변처럼)
-  }
-  function add(cls, html) { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
-  async function ask(text) {
-    text = String(text || '').trim(); if (busy || !text) return;
-    const w = wurl(); if (!w || !window.h5Fb) { add('aip-bot aip-err', '중계 서버에 연결되어 있지 않아요. 관리자가 [연결 설정]을 확인해 주세요.'); return; }
-    const shown = text; busy = true; g('aip-send').disabled = true;
-    add('aip-me', esc(shown).replace(/\n/g, '<br>'));
-    turns.push({ role: 'user', content: shown }); if (turns.length > 10) turns = turns.slice(-10);
-    const b = add('aip-bot', '<div class="ans"><span class="aip-dots" aria-label="생각하는 중"><span></span><span></span><span></span></span> <span class="aip-wait">안내서를 읽고 있어요…</span></div><div class="aip-acts"><button type="button" data-stop>멈추기</button></div>');
-    const ans = b.querySelector('.ans'); ctl = new AbortController(); const my = ctl; b.querySelector('[data-stop]').onclick = () => my.abort();
-    let out = '';
-    try {
-      const tok = await window.h5Fb.token();
-      const r = await fetch(w + '/ai', { method: 'POST', signal: my.signal, headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: turns }) });
-      if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(d.message || ('중계 서버 오류 ' + r.status + (r.status === 404 ? ' · 새 worker.js를 Cloudflare에 배포해야 해요' : ''))); }
-      const rd = r.body.getReader(), dec = new TextDecoder();
-      for (;;) { const { done, value } = await rd.read(); if (done) break; out += dec.decode(value, { stream: true }); ans.innerHTML = render(out); log.scrollTop = log.scrollHeight; }
-      if (!out.trim()) throw new Error('AI가 답을 주지 않았어요. 다시 물어봐 주세요.');
-      turns.push({ role: 'assistant', content: out });
-      b.querySelector('[data-stop]').parentElement.remove();
-      try { const A = haiSplit(out).acts; if (A.length) ans.insertAdjacentHTML('beforeend', haiCardsHtml(A)); } catch (er) {}   // 일 시키기: 홈 AI 비서와 같은 확인 카드
-      if (/✅|\n\s*1\./.test(out)) b.insertAdjacentHTML('beforeend', '<div class="aip-acts"><button type="button" data-easy>더 쉽게 설명해 줘</button></div>');   // 사용법 답에만
-    } catch (e) {
-      const st = b.querySelector('[data-stop]'); if (st) st.parentElement.remove();
-      ans.innerHTML = (out ? render(out) : '') + `<p class="aip-err">${esc(e.name === 'AbortError' ? '멈췄어요.' : e.message || '잠깐 연결이 끊겼어요. 다시 물어봐 주세요.')}</p>`;
-      if (out) turns.push({ role: 'assistant', content: out }); else turns.pop();
-    } finally { busy = false; g('aip-send').disabled = false; log.scrollTop = log.scrollHeight; }
-  }
-  async function left() { const w = wurl(); if (!w) return; try { const tok = await window.h5Fb.token(); const r = await fetch(w + '/ai/left', { headers: { Authorization: 'Bearer ' + tok } }); if (r.ok) { const d = await r.json(); if (d.ready === false && !turns.length) add('aip-bot aip-err', 'AI 상담사 준비 중이에요. 사장님이 AI 사용 키를 넣으면 쓸 수 있어요.'); } } catch (e) {} }
-  function open(on) { const mob = matchMedia('(max-width:999px)').matches; pan.hidden = !on; fab.hidden = on && !mob; fab.classList.toggle('on', on && mob); fab.setAttribute('aria-label', on && mob ? 'AI 상담사 닫기' : 'AI 상담사 열기'); fab.setAttribute('aria-expanded', on);   // 휴대폰: 💬 버튼 위 작은 말풍선 창, 버튼은 그대로 (다시 누르면 닫혀요)
-    if (on) { who(); if (!log.children.length) welcome(); left(); setTimeout(() => g('aip-q').focus({ preventScroll: true }), 50); } }
-  fab.onclick = () => open(pan.hidden);
-  g('aip-x').onclick = () => open(false);
-  g('aip-new').onclick = () => { if (busy && ctl) ctl.abort(); who(); welcome(); };
-  g('aip-f').onsubmit = e => { e.preventDefault(); const v = g('aip-q').value; g('aip-q').value = ''; ask(v); };
-  g('aip-q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); g('aip-f').requestSubmit(); } };
+  fab.onclick = () => { if (!pan.hidden) { open(false); return; } if (onHome()) { hai.scrollIntoView({ behavior: 'smooth', block: 'start' }); focusQ(350); return; } open(true); };
+  g('hai-x').onclick = () => open(false);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) open(false); });
-  log.onclick = e => { const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.q) ask(b.dataset.q);
-    else if (b.hasAttribute('data-easy')) { b.parentElement.remove(); ask('방금 설명을 더 쉽게, 더 짧게 다시 설명해 줘.'); }
-    else if (b.dataset.go) { const t = document.querySelector('.tab[data-t=' + b.dataset.go + ']'); if (t && getComputedStyle(t).display !== 'none') { t.click(); if (matchMedia('(max-width:999px)').matches) open(false); } else shareToast('이 등급에서는 그 탭이 안 보여요'); }
-  };
-  const start = () => { if (pan.hidden) fab.hidden = false; };   // 로그인하면 바로 보여요 (중계 서버 설정은 로그인 뒤에 늦게 와서, 물어볼 때 확인해요)
+  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.tab[data-t]'); if (t && !pan.hidden && t.dataset.t === 'home') open(false); }, true);   // 홈으로 가면 창을 닫고 홈 칸으로 돌려놔요
+  hai.addEventListener('click', e => { if (e.target.closest('[data-haitab]') && !pan.hidden && mob()) setTimeout(() => { if (!pan.hidden) open(false); }, 0); });
+  const start = () => { if (pan.hidden) fab.hidden = false; };
   if (window.h5Fb && window.h5Fb.ready) start(); else window.addEventListener('h5ready', start, { once: true });
 })();
 </script>
