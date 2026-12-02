@@ -10133,11 +10133,18 @@ function anaData() {   // 주문 · 취소 목록 + 품목 · 옵션 목록(집�
   const addP = (x, q, raw) => { if (!P.has(x.n)) P.set(x.n, new Map()); const m = P.get(x.n); m.set(x.op, (m.get(x.op) || 0) + q); if (!RAW.has(x.n)) RAW.set(x.n, new Set()); RAW.get(x.n).add(String(raw || '').trim()); };
   const ob = (k, ch, d, u) => { if (!(u > 0)) return; const K = k + '\t' + ch; let D = obs.get(K); if (!D) obs.set(K, D = new Map()); let m = D.get(d); if (!m) D.set(d, m = new Map()); m.set(u, (m.get(u) || 0) + 1); };
   const lines = (n, op, q, p) => { const L = norm(n, op), ft = L.reduce((a, x) => a + x.f, 0) || 1; return L.map(x => ({ x, k: x.n + '‖' + x.op, q: (Number(q) || 0) * x.f, p: p != null ? Math.round(Number(p) / ft) : null })); };
+  // 스마트스토어 (사용자 요청 2026-12-02): 카페24에는 정가(예: 20,000)가 찍히고 즉시할인(예: 8,100)은 결제 금액에만 들어가요 → 실제 판 가격 = 정가 − 즉시할인으로 판매가를 맞춰요
+  //   한 품목만 산 주문에서 1개당 즉시할인을 배우고, 여러 품목 주문은 그 비율로 나눠요 (모르면 1개당 똑같이)
+  const ssKey = (n, op) => String(n || '').trim() + '\u0001' + String(op || '').trim(), ssD = new Map(), ssDisc = o => Math.max(0, (o.it || []).reduce((a, x) => a + (Number(x[3]) || 0) * (Number(x[2]) || 0), 0) + (Number(o.sh) || 0) - (Number(o.pay) || 0));
+  crmMem.forEach(M => (M.o || []).forEach(o => { if (!o || anaChOf(o) !== 'ss' || !(o.pay > 0) || (o.it || []).length !== 1 || o.cx) return; const x = o.it[0], q = Number(x[2]) || 0; if (!q || x[3] == null) return; const k = ssKey(x[0], x[1]); if (!ssD.has(k)) ssD.set(k, []); ssD.get(k).push(ssDisc(o) / q); }));
+  const ssMed = new Map([...ssD].map(([k, L]) => { L.sort((a, b) => a - b); return [k, L[Math.floor(L.length / 2)]]; }));
+  const ssAdj = o => { const its = o.it || [], D = ssDisc(o); if (!D || o.cx) return null; const w = its.map(x => (Number(x[2]) || 0) * Math.max(1, ssMed.get(ssKey(x[0], x[1])) || 1)), W = w.reduce((a, b) => a + b, 0) || 1;
+    return its.map((x, i) => { const q = Number(x[2]) || 0; return q ? Math.max(0, Math.round(((Number(x[3]) || 0) - D * w[i] / W / q) / 10) * 10) : Number(x[3]) || 0; }); };   // 10원 단위로
   [...crmMem.keys()].sort().forEach(ym => { const M = crmMem.get(ym);
-    (M.o || []).forEach(o => { if (!o || !o.i || seen.has(o.i) || !o.d) return; seen.add(o.i); const ch = anaChOf(o), its = o.it || [];
+    (M.o || []).forEach(o => { if (!o || !o.i || seen.has(o.i) || !o.d) return; seen.add(o.i); const ch = anaChOf(o), adj = ch === 'ss' && o.pay > 0 ? ssAdj(o) : null, its = (o.it || []).map((x, i) => adj ? [x[0], x[1], x[2], adj[i]] : x);
       const L = []; its.forEach(([n, op, q, p]) => { if (p != null) v3 = true; const u0 = p != null ? Number(p) : its.length === 1 && q > 0 && o.a > 0 ? o.a / q : null; lines(n, op, q, u0).forEach(z => { addP(z.x, z.q, n); ob(z.k, ch, o.d, z.p); L.push({ k: z.k, q: z.q, p: z.p }); }); });
       const cx = []; (o.cx || []).forEach(([n, op, q, p, w]) => lines(n, op, q, p).forEach(z => cx.push({ k: z.k, q: z.q, p: z.p || 0, w })));
-      orders.push({ i: o.i, d: o.d, ch, pm: o.pm || '', sh: Number(o.sh) || 0, dc: Number(o.dc) || 0, pay: Number(o.pay) || 0, a: Number(o.a) || 0, L, cx, r: o.r }); });
+      orders.push({ i: o.i, d: o.d, ch, pm: o.pm || '', sh: Number(o.sh) || 0, dc: adj ? 0 : Number(o.dc) || 0, pay: Number(o.pay) || 0, a: Number(o.a) || 0, L, cx, r: o.r }); });   // 스마트스토어 즉시할인은 판매가에 이미 넣었어요
     (M.cx || []).forEach(o => { if (!o || !o.i || seen.has(o.i) || !o.d) return; seen.add(o.i);   // 통째로 취소된 주문
       const cx = []; (o.cx || []).forEach(([n, op, q, p, w]) => lines(n, op, q, p).forEach(z => cx.push({ k: z.k, q: z.q, p: z.p || 0, w })));
       orders.push({ i: o.i, d: o.d, ch: anaChOf(o), pm: o.pm || '', sh: 0, dc: 0, pay: 0, a: 0, L: [], cx, x: 1 }); }); });

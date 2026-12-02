@@ -25,7 +25,7 @@ export default {
         return json(await aucRoute(env, url), cors); }
       if (req.method === 'GET' && url.pathname === '/crm/stats') {   // 고객 등급 분석용 (읽기만): 이름 · 전화 · 주소 없이 손님 번호(해시) · 날짜 · 금액 · 품목 · 시도만 — 로그인한 관리자, 또는 개선 메모 읽기 키(Claude 확인용)
         const k = url.searchParams.get('k'), fk = k ? await env.TOKENS.get('fbkey') : null; if (!(k && fk && k === fk)) needAdmin(await checkUser(req, env));
-        const r = await crm(env, url.searchParams); return json({ next: r.next, orders: r.orders.map(o => ({ d: o.d, c: o.c, a: o.a, r: o.r, mk: o.market_id || '', it: o.it })) }, cors); }
+        const r = await crm(env, url.searchParams); return json({ next: r.next, orders: r.orders.map(o => Object.assign({ d: o.d, c: o.c, a: o.a, r: o.r, mk: o.market_id || '', it: o.it }, url.searchParams.get('dbg') ? { pay: o.pay, dc: o.dc, sh: o.sh, raw: o.raw } : {})) }, cors); }   // dbg=1: 가격 확인용 (결제 금액 · 할인 · 품목 가격 나눠 보기, 손님 정보 없음)
       if (req.method === 'GET' && url.pathname === '/naver/start') return naverStart(env, url);   // 네이버로 로그인: 네이버 창으로 보내요
       if (req.method === 'GET' && url.pathname === '/naver/cb') return naverCb(env, url);         // 네이버에서 돌아오면 Firebase 출입증을 만들어 사이트로 돌려보내요
       const who = await checkUser(req, env);                       // 로그인한 사람인지 확인
@@ -259,7 +259,7 @@ async function crm(env, q) {
     const bn = String(by.name || '').trim(), rn = String(rc.name || '').trim();
     const ah = rc.address1 ? 'a' + await h16('a|' + crmNorm(rc.address1) + '|' + crmNorm(rc.address2)) : '';   // 주소 번호(해시): 주문자 · 받는 분이 달라도 같은 주소면 한 손님으로 묶어요 (주소는 안 보내요)
     out.push({ i: o.order_id, d: day(t), c: cid, ah, nm: bn || rn, rn: rn && rn !== bn ? rn : '', market_id: o.market_id || '', order_place_id: o.order_place_id || '', order_place_name: o.order_place_name || '', r: crmRegion(rc.address1), l4: ph.length >= 8 && !/^050/.test(ph) ? ph.slice(-4) : '',
-      a: lst, pm, sh, pay, dc, cx: cxL.length ? cxL : undefined,
+      a: lst, pm, sh, pay, dc, cx: cxL.length ? cxL : undefined, raw: q.get('dbg') ? { A: o.actual_order_amount || null, it: its.map(i => ({ pp: i.product_price, op: i.option_price, q: i.quantity, adc: i.additional_discount_price, cdc: i.coupon_discount_price, appdc: i.app_item_discount_amount, pay: i.payment_amount, opt: i.option_value, st: i.order_status })) } : undefined,
       it: its.map(i => [i.product_name || '', i.option_value || '', nn(i.quantity), ip(i)]) });
   }
   return { orders: out, cx, next: list.length < lim || offset + lim > 15000 ? null : offset + lim };
