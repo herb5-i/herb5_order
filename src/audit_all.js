@@ -48,7 +48,7 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
       if (ix > 4 && iy > 4 && ix * iy > 0.25 * Math.min(ra.width * ra.height, rc.width * rc.height)) out.push('OVER "' + (a.textContent || a.tagName).trim().slice(0, 14) + '" × "' + (c.textContent || c.tagName).trim().slice(0, 14) + '"'); }
     const sec = document.querySelector('section:not(.hidden)'); return { out: [...new Set(out)].slice(0, 12), w: sec ? Math.round(sec.getBoundingClientRect().width) : 0 }; }, [W, scope || null]);
     if (r.out.length) issues.push([name, r.out]); return r.w; };
-  const tab = async t => { await p.click(`.tab[data-t=${t}]`, { force: true }); await p.waitForTimeout(250); };
+  const tab = async t => { await p.evaluate(t => document.querySelector(`.tab[data-t=${t}]`).click(), t); await p.waitForTimeout(250); };   // 메뉴가 화면을 따라 움직여서(snavFollow) 직접 눌러요
   for (const t of ['home', 'run', 'sum', 'stock', 'crm', 'issue', 'hist', 'market', 'rules']) {
     await tab(t); if (t === 'rules') await p.evaluate(() => $('v-rules').classList.remove('locked'));
     const subs = await p.$$eval(`#v-${t} .subtabs [data-subgo]`, a => a.filter(x => x.offsetParent).map(x => x.dataset.subgo));
