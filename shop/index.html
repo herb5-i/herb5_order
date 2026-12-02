@@ -2518,6 +2518,9 @@ html.dark .hai-bot{background:rgba(255,255,255,.05)}.hai-bot p{margin:0 0 6px}.h
 .ana-e8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ana-e8>div{background:var(--soft,#f5f7f4);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px}.ana-e8 span{font-size:12.5px;color:var(--mute)}.ana-e8 b{font-size:22px}.ana-e8 small{font-size:12px;color:var(--mute)}
 @media(max-width:999px){.ana-cx{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.ana-px .ana-tw{overflow-x:visible}.ana-px .ana-tsm{table-layout:fixed;width:100%;min-width:0}.ana-px .ana-tsm th,.ana-px .ana-tsm td{white-space:normal;font-size:11.5px}.ana-px .ana-tsm td:first-child,.ana-px .ana-tsm th:first-child{min-width:0;width:34%}.ana-px .ana-tsm td b,.ana-px .ana-tsm td span{white-space:nowrap}.ana-px .ana-tsm td em{display:block;margin:0}.ana-px{padding:12px}.ana-tsm{font-size:12px}.ana-tsm th,.ana-tsm td{padding:6px 3px}.ana-t3 thead th{font-size:11.5px}.ana-t3 .ana-dot{margin-right:3px}.ana-rp{min-width:38px}.ana-t td small.ana-mo{display:block}}
+.ana-din{display:inline-flex;align-items:center;gap:4px;min-height:44px;border:1.5px solid var(--acc);border-radius:14px;background:var(--card);padding:0 8px}.ana-din input{width:84px;height:34px;border:0;background:var(--acc2);border-radius:9px;text-align:center;font:inherit;font-weight:800;font-size:15px;color:var(--ink);padding:0 4px;min-width:0}.ana-din input:focus{outline:2px solid var(--acc);background:var(--card)}.ana-din input.bad{outline:2px solid #c4503a;background:#fdeceb}.ana-din i{font-style:normal;color:var(--mute);font-weight:700}
+.ana-rh .ana-rng{gap:6px;padding:0 12px}
+@media(max-width:380px){.ana-din input{width:74px;font-size:14px}}
 .ana-ctp{display:flex;flex-direction:column;gap:8px}.ana-cts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.ana-cts button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--mute);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;min-width:0}.ana-cts button svg{width:30px;height:30px}.ana-cts button.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}.ana-cts button:disabled{cursor:default;opacity:.8}.ana-cts button span{text-align:center;line-height:1.3}
 @media(max-width:700px){.ana-cts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ana-cbars{position:relative}.ana-svg{position:absolute;left:0;right:0;top:0;bottom:18px;width:100%;height:calc(100% - 18px);pointer-events:none;overflow:visible}
@@ -10232,8 +10235,21 @@ function anaCalHtml() { if (!anaCalOpen) return ''; const ym0 = anaCalYm || anaY
 const anaLast = () => { const c = crmMem.get(ymOf(new Date())); return c && c.at ? new Date(c.at) : null; };
 const anaRefreshHtml = () => { const t = anaLast(), fb = document.body.classList.contains('fbmode'); if (!fb) return '';
   return `<span class="ana-rf"><button type="button" class="ibtn iczno${crmBusy ? ' spin' : ''}" data-anarefresh="1"${crmBusy ? ' disabled' : ''} title="카페24에서 새로 받기" aria-label="카페24에서 새로 받기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg></button><small>${crmBusy ? esc(crmMsg || '받는 중…') : t ? '새로고침 · ' + (t.getMonth() + 1) + '/' + t.getDate() + ' ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) : '새로고침 · 아직 안 받았어요'}</small></span>`; };
+// 날짜 직접 적기 (사용자 요청 2026-12-02): 26.9.1 · 2026-09-01 · 9/1 · 260901 · 9월 1일 · 26년 9월 1일 모두 돼요 (연도를 빼면 올해, 오늘보다 뒤면 작년)
+function anaParseD(v) { let t = String(v || '').trim().replace(/\s+/g, ''); if (!t) return ''; let y, m, d, mt;
+  if ((mt = t.match(/^(\d{2}|\d{4})년(\d{1,2})월(\d{1,2})일?$/))) [, y, m, d] = mt;
+  else if ((mt = t.match(/^(\d{1,2})월(\d{1,2})일?$/))) [, m, d] = mt;
+  else if ((mt = t.match(/^(\d{8})$/))) { y = t.slice(0, 4); m = t.slice(4, 6); d = t.slice(6); }
+  else if ((mt = t.match(/^(\d{6})$/))) { y = t.slice(0, 2); m = t.slice(2, 4); d = t.slice(4); }
+  else if ((mt = t.match(/^(\d{4})$/))) { m = t.slice(0, 2); d = t.slice(2); }
+  else { const P = t.split(/[.\-\/]/).filter(Boolean); if (P.length === 3) [y, m, d] = P; else if (P.length === 2) [m, d] = P; else return ''; }
+  const now = new Date(); m = +m; d = +d; if (y == null) y = now.getFullYear(); y = +y; if (y < 100) y += 2000;
+  const dt = new Date(y, m - 1, d); if (!m || !d || dt.getMonth() !== m - 1 || dt.getDate() !== d) return '';
+  let iso = isoDate(dt); if (iso > isoDate(now) && String(v).replace(/\D/g, '').length <= 4) iso = isoDate(new Date(y - 1, m - 1, d));
+  return iso; }
+const anaDinTxt = d => d.slice(2, 4) + '.' + Number(d.slice(5, 7)) + '.' + Number(d.slice(8));
 function anaRangeHtml() {
-  return `<div class="ana-rh"><button type="button" class="ana-rng iczno" data-anacal="1" aria-expanded="${anaCalOpen}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${anaDTxt(anaFrom)} ~ ${anaDTxt(anaTo, anaFrom.slice(0, 4) !== anaTo.slice(0, 4))} <small>${anaDays()}일</small></button>
+  return `<div class="ana-rh"><button type="button" class="ana-rng iczno" data-anacal="1" aria-expanded="${anaCalOpen}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><small>${anaDays()}일</small></button><span class="ana-din"><input type="text" inputmode="text" data-anadin="f" value="${anaDinTxt(anaFrom)}" aria-label="시작 날 (예: 26.9.1)" title="시작 날 · 예: 26.9.1 · 9/1 · 260901" autocomplete="off"><i>~</i><input type="text" inputmode="text" data-anadin="t" value="${anaDinTxt(anaTo)}" aria-label="끝 날 (예: 26.11.30)" title="끝 날 · 예: 26.11.30 · 11/30" autocomplete="off"></span>
     <div class="ana-qk">${[['m0', '이번 달'], ['m1', '지난달'], ['m3', '최근 3개월'], ['y0', '올해'], ['y1', '작년']].map(([k, l]) => `<button type="button" class="iczno" data-anaqk="${k}">${l}</button>`).join('')}</div>${anaRefreshHtml()}</div>${anaCalHtml()}`; }
 function anaNeedData(box) { box.innerHTML = `<div class="ana-empty"><p>📭 카페24 주문 자료가 아직 없어요.</p><p class="sub">분석은 <b>고객 관리</b>에서 받아 둔 카페24 주문(최근 3년)으로 계산해요. 처음 한 번 몇 분 걸려요.</p>${document.body.classList.contains('fbmode') ? `<button type="button" class="btn pri iczno" data-anarefresh="1"${crmBusy ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg><span>${crmBusy ? '받는 중… ' + esc(crmMsg || '') : '새로고침'}</span></button>` : '<p class="sub">로그인한 사이트에서 받을 수 있어요.</p>'}</div>`; }
 const anaSeg = (attr, cur, list) => `<div class="ana-seg" role="group">${list.map(([k, l]) => `<button type="button" class="iczno${cur === k ? ' on' : ''}" ${attr}="${k}" aria-pressed="${cur === k}">${l}</button>`).join('')}</div>`;
@@ -10540,6 +10556,12 @@ document.addEventListener('input', e => { const t = e.target;
   if (t.dataset && t.dataset.anap) { const raw = t.value.replace(/[^\d]/g, ''), v = raw === '' ? null : Number(raw); anaDraft[anaDk(...JSON.parse(t.dataset.anap))] = v; t.classList.toggle('e', v == null);
     document.querySelectorAll('[data-anasave]').forEach(sb => { const n = anaDirty(); sb.disabled = !n; sb.textContent = '저장' + (n ? ' (' + n + '칸)' : ''); }); anaMsg = ''; }
 });
+function anaDinApply(el) { const box = el.closest('.ana-din'); if (!box) return; const [fi, ti] = box.querySelectorAll('input'), f = anaParseD(fi.value), t = anaParseD(ti.value);
+  if (!f || !t) { (f ? ti : fi).classList.add('bad'); shareToast('날짜를 이렇게 적어 주세요 · 예: 26.9.1 · 9/1 · 260901'); return; }
+  const [a, z] = [f, t].sort(); if (a === anaFrom && z === anaTo) { fi.value = anaDinTxt(a); ti.value = anaDinTxt(z); return; } anaFrom = a; anaTo = z; anaCalOpen = false; anaPick = ''; anaUnit = ''; anaRender(); }
+document.addEventListener('keydown', e => { const t = e.target; if (e.key === 'Enter' && t.dataset && t.dataset.anadin) { e.preventDefault(); anaDinApply(t); } });
+document.addEventListener('focusout', e => { const t = e.target; if (t.dataset && t.dataset.anadin) setTimeout(() => { const a = document.activeElement; if (a && a.dataset && a.dataset.anadin && a.closest('.ana-din') === t.closest('.ana-din')) return; anaDinApply(t); }, 0); });
+document.addEventListener('input', e => { const t = e.target; if (t.dataset && t.dataset.anadin) t.classList.remove('bad'); });
 document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.anap) { const raw = t.value.replace(/[^\d]/g, ''); if (raw) t.value = Number(raw).toLocaleString('ko-KR'); } });
 // ---------- 매출 · 비용 ----------
 const won = n => (Math.round(n) < 0 ? '−' : '') + Math.abs(Math.round(n)).toLocaleString('ko-KR') + '원';
