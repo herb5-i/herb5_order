@@ -1137,13 +1137,14 @@ header.top .tabs .tab.on{background:linear-gradient(180deg,#72b07a 0%,#4c8a5b 55
 /* 컴퓨터: 이름 · 작은 메뉴가 보이는 왼쪽 메뉴 (사용자 요청 2026-12-02 · 허브다섯메 주문관리 샘플 방식, 초록색) */
 @media(min-width:1000px){
   html body .wrap{grid-template-columns:232px minmax(0,1fr)!important;column-gap:24px!important}
-  html body .wrap>header.top,html.dark body .wrap>header.top{padding:18px 12px 14px!important;align-items:stretch!important;gap:14px!important;max-height:calc(100vh - 48px);overflow-y:auto!important;scrollbar-width:none}
+  html body .wrap>header.top,html.dark body .wrap>header.top{flex-wrap:nowrap!important;overflow-x:hidden!important;padding:18px 12px 14px!important;align-items:stretch!important;gap:14px!important;max-height:calc(100vh - 48px);overflow-y:auto!important;scrollbar-width:none}
   html body .wrap>header.top::-webkit-scrollbar{width:0}
   html body .wrap>header.top:hover{scrollbar-width:thin}
   html body .brand,html.dark body .brand{flex-direction:row!important;align-items:center!important;gap:10px!important;padding:0 6px!important}
   html body .brand .mark{width:40px!important;height:40px!important}
   html body .brand::after{content:"허브아이";font:800 17px/1.2 var(--body);letter-spacing:-.02em;color:var(--ink)}
-  html body .navs{align-items:stretch!important;gap:8px!important}
+  html body .navs{align-items:stretch!important;gap:8px!important;flex:0 0 auto!important;flex-wrap:nowrap!important;min-width:0;max-width:100%}
+  html body .brand{flex:0 0 auto!important}
   html body .navs .tabs{align-items:stretch!important;gap:1px!important;width:100%!important}
   html body .navs .tabs .tab,html body .navs .tab.admin{width:100%!important;height:36px!important;padding:0 10px!important;border-radius:11px!important;justify-content:flex-start!important;gap:11px!important;font:700 14px var(--body)!important;letter-spacing:-.01em;color:var(--ink)!important;background:none!important;box-shadow:none!important}
   html body .navs .tabs .tab::before,html body .navs .tab.admin::before{display:block!important;content:''!important;position:static!important;width:19px!important;height:19px!important;background:currentColor!important;-webkit-mask:var(--ic2) center/contain no-repeat!important;mask:var(--ic2) center/contain no-repeat!important;color:var(--ink)!important;opacity:.85!important}
@@ -1182,10 +1183,10 @@ header.top .tabs .tab.on{background:linear-gradient(180deg,#72b07a 0%,#4c8a5b 55
   .snav-theme button svg{width:15px;height:15px}
   .snav-theme button.on{background:var(--card,#fff);color:#1f6b45;box-shadow:0 1px 3px rgba(20,40,30,.14)}
   html.dark .snav-theme button.on{background:#24302a;color:#7fdcac}
-  html body .navs .acct{order:0!important;align-self:stretch!important;width:auto!important;height:auto!important;border-radius:12px!important;padding:10px 12px!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px!important;cursor:default;position:static!important;background:var(--soft,#f3f6f2)!important;box-shadow:none!important}
-  html body .navs .acct::before{display:none!important}
-  html body .navs .acct>*{display:inline-flex!important}
-  html body .navs .acct .em{max-width:100%!important;flex-basis:100%;font-weight:700;color:var(--ink)}
+  html body .wrap>header.top .navs .acct:hover,html body .wrap>header.top .navs .acct:focus-within,html.dark body .wrap>header.top .navs .acct,html body .wrap>header.top .navs .acct{order:0!important;align-self:stretch!important;width:auto!important;height:auto!important;border-radius:12px!important;padding:10px 12px!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px!important;cursor:default;position:static!important;background:var(--soft,#f3f6f2)!important;box-shadow:none!important}
+  html body .wrap>header.top .navs .acct::before{display:none!important}
+  html body .wrap>header.top .navs .acct>*{display:inline-flex!important}
+  html body .wrap>header.top .navs .acct .em{max-width:100%!important;flex-basis:100%;font-weight:700;color:var(--ink)}
 }
 /* 휴대폰: 아래에 떠 있는 아이콘 메뉴 */
 @media(max-width:999px){
