@@ -3246,7 +3246,7 @@ html.dark .mkt{--mkb:#7fa8de;--mkr:#e8798a;--mkg:#6fd09c;--mkrb:rgba(232,121,138
     <div class="hm-w hai" id="hai" role="region" aria-label="AI 비서">
       <div class="hm-wt hai-hd"><span class="hai-t"><i aria-hidden="true">AI</i>AI 비서</span><span class="hai-sp"></span><button type="button" class="hai-ib iczno" id="hai-memo" title="개선 메모 남기기" aria-label="개선 메모 남기기" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button><button type="button" class="hai-ib iczno" id="hai-new" title="새 대화" aria-label="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="hai-log" id="hai-log" aria-live="polite"></div>
-      <form class="hai-in" id="hai-f" autocomplete="off"><button type="button" class="hai-mic iczno" id="hai-mic" title="말로 하기" aria-label="말로 하기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="hai-q" rows="1" maxlength="1000" placeholder="시킬 일을 적거나 물어보세요" aria-label="AI 비서에게 시키기"></textarea><button class="hai-snd iczno" id="hai-send" aria-label="보내기" title="보내기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+      <form class="hai-in" id="hai-f" autocomplete="off"><button type="button" class="hai-mic iczno" id="hai-mic" title="말로 하기" aria-label="말로 하기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="hai-q" rows="1" maxlength="1000" placeholder="시킬 일을 적어 주세요" aria-label="AI 비서에게 시키기 · 물어보기"></textarea><button class="hai-snd iczno" id="hai-send" aria-label="보내기" title="보내기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
       <div class="hai-foot">AI는 준비만 해요. <b>[진행]</b>을 눌러야 실제로 바뀌어요.</div>
     </div>
     <div class="hm-w hmfb hidden" id="hmfb">
@@ -5022,7 +5022,7 @@ function claimOrdLoad(oid) {
 function claimOrdHtml(oid, oic) {
   const m = claimOrdMem.get(oid); if (!m) { setTimeout(() => claimOrdLoad(oid), 0); return c24Cfg().worker && window.h5Fb ? '<p class="msg">카페24 주문 정보를 불러오는 중…</p>' : ''; }
   if (m.busy) return '<p class="msg">카페24 주문 정보를 불러오는 중…</p>'; if (m.err) return `<p class="msg err">${esc(m.err)}</p>`;
-  const o = m.o, its = (o.items || []).filter(i => !oic || i.order_item_code === oic), L = its.length ? its : (o.items || []), dt = v => v ? String(v).replace('T', ' ').slice(0, 19).replace(/\+.*$/, '') : '-';
+  const o = m.o || {}, its = (o.items || []).filter(i => !oic || i.order_item_code === oic), L = its.length ? its : (o.items || []), dt = v => v ? String(v).replace('T', ' ').slice(0, 19).replace(/\+.*$/, '') : '-';
   const stName = i => { const s = i.order_status || '', t = ({ C: 'cancel', R: 'return', E: 'exchange' })[s[0]]; return t ? claimStat(t, s) : (OST_N[s] || { N40: '배송완료', N50: '구매확정' }[s] || s); };
   return `<div class="cord-t"><table><thead><tr><th>품목별 주문번호<br>배송번호</th><th class="l">상품명 / 옵션</th><th>수량</th><th>상품구매금액<br>(판매가)</th><th>운송장번호</th><th>주문상태</th></tr></thead><tbody>${L.map(i => `<tr><td>${esc(i.order_item_code)}<br><small>${esc(i.shipping_code || '')}</small></td><td class="l"><b>${esc(i.product_name)}</b>${i.option_value ? `<br><span class="op">- 옵션 : ${esc(incOpt(i.option_value))}</span>` : ''}</td><td>${i.quantity}</td><td class="r">${issWon((i.product_price + (i.option_price || 0)) * i.quantity).replace('원', '')}<br><small>(${issWon(i.product_price).replace('원', '')})</small></td><td><b>${esc(i.tracking_no || '-')}</b>${i.shipping_company_name ? `<br><small>${esc(i.shipping_company_name)}</small>` : ''}</td><td><b class="st">${esc(stName(i))}</b>${i.claim_by ? `<br><small>[${esc(i.claim_by)}]</small>` : ''}</td></tr>`).join('')}</tbody></table></div>
     <b class="cord-h">결제 정보</b><div class="cord-g">${[['상품구매금액', o.price || (o.items || []).reduce((t, i) => t + ((i.product_price || 0) + (i.option_price || 0)) * (i.quantity || 0), 0)], ['배송비', o.shipping_fee], ['할인혜택', o.discount], ['총 실결제금액', o.payment]].map(([k, v]) => `<div><span>${k}</span><b>${v == null ? '-' : Number(v).toLocaleString('ko-KR')}</b></div>`).join('')}</div>
@@ -11341,7 +11341,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) hmfb
 let fbnVis = 0;
 // ===== 홈 AI 비서 (사용자 요청 2026-12-02): 시킬 일을 말하면 AI가 확인 카드를 만들고, [진행]을 눌러야 실제로 바뀌어요 =====
 // AI 답 끝의 '@@작업: {...}' 줄을 카드로 바꿔요 (말투 · 작업 규칙은 docs/ai_rules.md). 실제로 바꾸는 건 사이트에 있던 기능 그대로 (stkChange · wstAdd · tdSave · 개선 메모)
-const HAI_EX = ['애플민트 보통잎 3kg 추가해줘', '로즈마리 2kg 폐기했어', '내일 10시 포장재 주문 할 일 추가'];
+const HAI_EX = ['애플민트 보통잎 3kg 추가해줘', '바질 품절 처리해줘', '내일 10시 포장재 주문 할 일 추가', '모자란 재고 뭐야?'];
 const HAI_TABS = { '홈': 'home', '정리': 'run', '집계 보기': 'sum', '재고 관리': 'stock', '이슈 관리': 'issue', '고객 관리': 'crm', '기록·통계': 'hist', '시장': 'market', '규칙 관리': 'rules' };
 const HAI_WD = { '일': 0, '월': 1, '화': 2, '수': 3, '목': 4, '금': 5, '토': 6 };
 let haiTurns = [], haiBusy = false, haiCtl = null, haiN = 0; const haiActs = {};
@@ -11391,14 +11391,108 @@ function haiPlan(a) { const k = String(a['종류'] || '').replace(/\s/g, ''), ad
   if (k === '개선메모') { const t = String(a['내용'] || '').trim().slice(0, 1000), T = '✏️ 개선 메모 남기기';
     if (!t) return { t: T, err: '메모 내용이 없어요' };
     return { t: T, rows: [['메모', esc(t)]], note: '사이트 고칠 점으로 모두 같이 봐요', run: async () => { $('hmfb-t').value = t; $('hmfb-f').requestSubmit(); await new Promise(r => setTimeout(r, 1500)); const m = $('hmfb-msg'); if (m && /err/.test(m.className)) throw new Error(m.textContent); return '개선 메모를 남겼어요'; } }; }
+  const p2 = haiPlan2(k, a); if (p2) return p2;
   return { t: '🤔 아직 준비 못 한 일', err: '그 일은 아직 AI 비서가 준비할 수 없어요' }; }
+// ── 일 시키기 2차 (사용자 요청 2026-12-02 '시킬 수 있는 일 전부'): 카페24 판매 · 고객 · 거래명세서 · 이슈 · To Do 완료 · 재고 보기
+const haiGuest = () => document.body.classList.contains('is-guest');
+const haiAdm = () => { const b = document.body.classList; return !b.contains('fbmode') || b.contains('is-admin'); };
+const haiNz = s => String(s || '').replace(/\s+/g, '');
+function haiPick(list, name, key, lim) { const n = haiNz(name); if (!n) return { x: null, c: [] };   // 똑같은 이름 → 하나뿐인 후보 → 여러 개면 고르기
+  const ex = list.filter(o => haiNz(key(o)) === n); if (ex.length === 1) return { x: ex[0], c: [] }; if (ex.length > 1) return { x: null, c: ex.slice(0, lim || 8) };
+  const c = list.map(o => ({ o, m: h5Match(key(o), name) })).filter(z => z.m >= 0).sort((a, b) => a.m - b.m || key(a.o).length - key(b.o).length).map(z => z.o);
+  return c.length === 1 ? { x: c[0], c: [] } : { x: null, c: c.slice(0, lim || 8) }; }
+const haiWon = n => (Math.round(Number(n) || 0)).toLocaleString('ko-KR') + '원';
+const haiDay = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : '';
+function haiPlan2(k, a) {
+  // 카페24 판매: 품절 · 판매재개 · 가격 (관리자만 · [진행] = 카페24에 반영)
+  if (k === '품절' || k === '판매재개' || k === '가격') { const T = { '품절': '🚫 카페24 품절로 바꾸기', '판매재개': '🟢 카페24 판매 다시 하기', '가격': '💰 카페24 판매가 바꾸기' }[k];
+    if (!haiAdm()) return { t: T, err: '카페24 판매는 관리자만 바꿀 수 있어요' };
+    if (!saleL || !saleL.length) return { t: T, wait: saleErr ? '' : '카페24 상품 목록을 불러오는 중이에요…', err: saleErr ? '카페24 상품 목록을 못 불러왔어요: ' + saleErr : '', load: 'sale' };
+    const f = a.__pick ? { x: saleL.find(p => String(p.no) === String(a.__pick)), c: [] } : haiPick(saleL, a['품목'], p => p.name), p = f.x;
+    if (!p && f.c.length) return { t: T, rows: [['찾는 상품', esc(a['품목'] || '')]], pickL: f.c.map(q => [q.no, q.name]), err: '비슷한 상품이 여러 개예요. 하나 골라 주세요' };
+    if (!p) return { t: T, rows: [['찾는 상품', esc(a['품목'] || '')]], err: a['품목'] ? '카페24 상품에서 찾지 못했어요. 이름을 확인해 주세요' : '상품 이름을 알려 주세요' };
+    if (k === '가격') { const won = Math.round(Number(String(a['가격'] ?? '').replace(/[^\d.]/g, '')) || 0);
+      if (!(won > 0) || won > 10000000) return { t: T, rows: [['상품', esc(p.name)]], err: '바꿀 판매가를 숫자로 알려 주세요 (예: 9900원)' };
+      if (won === p.price) return { t: T, rows: [['상품', esc(p.name)], ['판매가', haiWon(won)]], err: '지금 판매가와 같아요' };
+      return { t: T, rows: [['상품', esc(p.name)]], num: { a: haiWon(p.price), b: haiWon(won) }, note: '자사몰 · 스마트스토어 · 쿠팡 가격이 바뀌어요', c24: 1, go: 'stock',
+        run: async () => { const ok = await saleSend(p, { prod: { price: won } }, [saleLE(p, null, 'edit', '판매가 ' + saleWon(p.price) + ' → ' + saleWon(won))], p.name + ' 판매가를 바꿨어요'); if (!ok) throw new Error(saleErr || '카페24에 반영하지 못했어요'); return p.name + ' 판매가 ' + haiWon(won); } }; }
+    const on = k === '판매재개', on2 = String(a['옵션'] || '').trim();
+    let v = null; if (on2 && p.v.length) { const fv = haiPick(p.v, on2, x => x.name); v = fv.x; if (!v) return { t: T, rows: [['상품', esc(p.name)], ['찾는 옵션', esc(on2)]], err: '그 옵션을 못 찾았어요. 있는 옵션: ' + p.v.map(x => x.name).join(', ') }; }
+    const st = v ? (v.selling ? 'on' : 'off') : saleStat(p);
+    if (on && st === 'on') return { t: T, rows: [['상품', esc(p.name + (v ? ' · ' + v.name : ''))]], err: '이미 팔고 있어요' };
+    if (!on && st === 'off') return { t: T, rows: [['상품', esc(p.name + (v ? ' · ' + v.name : ''))]], err: '이미 품절이에요' };
+    const body = v ? { vars: [{ variant_code: v.code, selling: on ? 'T' : 'F' }] } : on ? { prod: { selling: 'T' }, vars: p.v.filter(x => !x.selling).map(x => ({ variant_code: x.code, selling: 'T' })) } : { prod: { selling: 'F' } };
+    const zero = on && !v ? p.v.filter(x => x.inv && x.qty != null && x.qty <= 0).map(x => x.name) : [];
+    return { t: T, rows: [['상품', esc(p.name)], ['범위', v ? '옵션 ' + esc(v.name) + '만' : '상품 전체']], note: (on ? '자사몰 · 스마트스토어 · 쿠팡에서 다시 살 수 있어요' : '자사몰 · 스마트스토어 · 쿠팡에서 품절로 보여요') + (zero.length ? ' · 수량 0개 옵션(' + zero.join(', ') + ')은 수량을 넣어야 팔려요' : ''), c24: 1, go: 'stock',
+      run: async () => { const ok = await saleSend(p, body, [saleLE(p, v, on ? 'on' : 'off', v ? '' : on ? '옵션 전체' : '상품 전체')], ''); if (!ok) throw new Error(saleErr || '카페24에 반영하지 못했어요'); return p.name + (v ? ' · ' + v.name : '') + (on ? ' 판매를 다시 시작했어요' : ' 품절로 바꿨어요'); } }; }
+  // 고객: 연락 약속 · 손님 메모
+  if (k === '연락약속' || k === '손님메모') { const T = k === '연락약속' ? '📞 손님 연락 약속' : '🗒 손님 메모';
+    if (haiGuest()) return { t: T, err: '게스트는 고객 관리를 쓸 수 없어요' };
+    if (!crmReady) return { t: T, wait: '손님 목록을 불러오는 중이에요…', load: 'crm' };
+    const L = crmData().list; if (!L.length) return { t: T, err: '손님 목록이 비어 있어요. 고객 관리 탭에서 [주문 불러오기]를 먼저 해 주세요', go: 'crm' };
+    const f = a.__pick ? { x: L.find(c => c.id === a.__pick), c: [] } : haiPick(L, a['손님'], c => c.nm || c.label, 6), c = f.x, last = c2 => (c2.orders.slice(-1)[0] || {}).d || '';
+    if (!c && f.c.length) return { t: T, rows: [['찾는 손님', esc(a['손님'] || '')]], pickL: f.c.map(x => [x.id, (x.nm || x.label) + ' · ' + (x.r || '지역 모름') + (last(x) ? ' · 최근 ' + tdMDs(last(x)) : '')]), err: '같거나 비슷한 이름이 여러 명이에요. 한 분을 골라 주세요' };
+    if (!c) return { t: T, rows: [['찾는 손님', esc(a['손님'] || '')]], err: a['손님'] ? '손님 목록에서 찾지 못했어요' : '손님 이름을 알려 주세요' };
+    const who = esc((c.nm || c.label) + (c.r ? ' · ' + c.r : '')), tx = String(a['내용'] || '').trim().slice(0, 300);
+    if (k === '손님메모') { if (!tx) return { t: T, rows: [['손님', who]], err: '메모 내용을 알려 주세요' }; const cur = (crmDocGet().notes || {})[c.id];
+      return { t: T, rows: [['손님', who], ['메모', esc(tx)]], note: cur && cur.t ? '지금 메모 뒤에 이어서 적어요' : '', go: 'crm',
+        run: async () => { await crmDocSave(d => { d.notes = d.notes || {}; const o = (d.notes[c.id] || {}).t || ''; d.notes[c.id] = { t: (o ? o + '\n' : '') + tx, at: new Date().toISOString(), by: retWho() }; }); try { crmRender(); } catch (e) {} return (c.nm || c.label) + ' 손님 메모를 남겼어요'; } }; }
+    const dd = haiDay(a['날짜']); if (!dd) return { t: T, rows: [['손님', who]], err: '언제 연락할지 날짜를 알려 주세요' };
+    const old = (crmDocGet().follow || {})[c.id];
+    return { t: T, rows: [['손님', who], ['연락할 날', tdMDs(dd) + '(' + TD_WD[dOf(dd).getDay()] + ')'], ...(tx ? [['내용', esc(tx)]] : [])], note: old && old.d ? '전에 잡은 약속(' + tdMDs(old.d) + ')을 이걸로 바꿔요' : '그날 홈 To Do [사이트]에 "손님 연락 약속"으로 떠요', go: 'crm',
+      run: async () => { await crmDocSave(d => { d.follow = d.follow || {}; d.follow[c.id] = { d: dd, t: tx, by: retWho(), at: new Date().toISOString() }; }); try { crmRender(); } catch (e) {} return (c.nm || c.label) + ' 손님 ' + tdMDs(dd) + ' 연락 약속을 잡았어요'; } }; }
+  // 거래명세서: 칸을 채워서 열어 줘요 (저장 · 인쇄는 명세서 화면에서)
+  if (k === '거래명세서') { const T = '📄 거래명세서 만들기';
+    if (haiGuest()) return { t: T, err: '게스트는 거래명세서를 쓸 수 없어요' };
+    const BL = stmBizL(), f = a.__pick ? { x: BL.find(b => b.id === a.__pick), c: [] } : haiPick(BL, a['업체'], b => b.co), b = f.x, co = b ? b.co : String(a['업체'] || '').trim();
+    if (!b && f.c.length) return { t: T, rows: [['찾는 업체', esc(a['업체'] || '')]], pickL: f.c.map(x => [x.id, x.co]), err: '비슷한 업체가 여러 곳이에요. 한 곳을 골라 주세요' };
+    if (!co) return { t: T, err: '받는 업체 이름을 알려 주세요' };
+    const last = stmLastOf({ co, id: '' }), its = (Array.isArray(a['품목']) ? a['품목'] : []).slice(0, 15).map(r => { const n = String(r['이름'] || r['품목'] || '').trim(), pv = (last && (last.rows || []).find(x => haiNz(x.n) === haiNz(n))) || null;
+      return { n, s: String(r['규격'] || (pv && pv.s) || ''), q: Number(String(r['수량'] ?? '').replace(/[^\d.]/g, '')) || '', p: Number(String(r['단가'] ?? '').replace(/[^\d.]/g, '')) || (pv ? pv.p : ''), r: '', prevP: !r['단가'] && pv }; }).filter(r => r.n);
+    if (!its.length) return { t: T, rows: [['받는 곳', esc(co)]], err: '품목과 수량을 알려 주세요 (예: 로즈마리 2kg)' };
+    const sum = its.reduce((s, r) => s + (Number(r.q) || 0) * (Number(r.p) || 0), 0), noP = its.filter(r => !r.p).map(r => r.n);
+    return { t: T, rows: [['받는 곳', esc(co) + (b ? '' : ' <small>(처음 쓰는 업체)</small>')], ...its.map(r => ['품목', esc(r.n + (r.s ? ' ' + r.s : '')) + ` · ${r.q || '?'} × ${r.p ? haiWon(r.p) : '단가 ?'}${r.prevP ? ' <small>(지난 단가)</small>' : ''}`]), ['공급가 합계', sum ? haiWon(sum) : '—']],
+      note: (noP.length ? '단가를 모르는 품목(' + noP.join(', ') + ')은 명세서 화면에서 적어 주세요 · ' : '') + '[진행]을 누르면 칸을 채운 명세서가 열려요. 저장 · 인쇄는 그 화면에서 해요' + (last ? ' · 전미수금은 지난 명세서에서 저절로' : ''),
+      run: async () => { stmNew(); stmF.co = co; if (b) { ['reg', 'ceo', 'addr', 'biz', 'item', 'tel'].forEach(x => { stmF[x] = b[x] || ''; }); stmF.bid = b.id; } if (last) stmF.prev = String(last.tot || 0);
+        stmF.rows = its.map(r => ({ n: r.n, s: r.s, q: String(r.q), p: r.p ? String(r.p) : '', r: '' })).concat([stmRow()]); stmOpen(); return co + ' 거래명세서를 열었어요 · 확인하고 저장해 주세요'; } }; }
+  // 이슈 처리: 환불 표시 · 재배송(송장 적는 창까지)
+  if (k === '이슈처리') { const T = '🧾 이슈 처리', how = String(a['방법'] || '').includes('재배송') ? '재배송' : String(a['방법'] || '').includes('환불') ? '환불' : '', oid = String(a['주문번호'] || '').replace(/[^\d-]/g, '');
+    if (!ipAdm()) return { t: T, err: '이슈 처리는 관리자만 할 수 있어요' };
+    if (!how) return { t: T, err: '[환불]인지 [재배송]인지 알려 주세요' };
+    if (!/^\d{8}-\d{5,}$/.test(oid)) return { t: T, err: '주문번호를 알려 주세요 (예: 20261201-0000123)' };
+    const x = issAllRaw().find(v => v.cat === 'claim' && claimOid(v) === oid) || issAllRaw().find(v => v.cat === 'parcel' && (() => { try { const o = issOrdOf(v.item); return o && String(o.order_id) === oid; } catch (e) { return false; } })());
+    if (!x) return { t: T, rows: [['주문번호', oid]], err: '이슈 관리에서 이 주문을 찾지 못했어요 (취소·반품·교환 · 택배사고에 올라온 주문만 돼요)', go: 'issue' };
+    const key = ipK(x.day, x.cat, x.item), cur = ipMap()[key];
+    if (cur && cur.m === how) return { t: T, rows: [['주문번호', oid], ['처리', how]], err: '이미 ' + how + '로 처리돼 있어요', go: 'issue' };
+    return { t: T, rows: [['주문번호', oid], ['이슈', esc(String(x.item || x.text || '').slice(0, 60))], ['처리', how === '환불' ? '💳 환불' : '🚚 재배송']], note: how === '재배송' ? '[진행]을 누르면 그 이슈 창이 [재배송]으로 열려요. 송장번호는 거기서 넣어요' : '환불했다고 표시만 해요 (카페24 환불은 카페24에서 해요)', go: 'issue',
+      run: async () => { if (how === '환불') { await ipWrite(key, { m: '환불', at: new Date().toISOString(), by: saleMe() }); try { renderIssue(); } catch (e) {} return oid + ' 환불로 표시했어요'; }
+        const t = document.querySelector('.tab[data-t="issue"]'); if (t) t.click(); issCat = x.cat; issDay = x.day; issOpenModal(x.item); ipKey = ''; renderIssProc(true); if (ipDr) { ipDr.m = '재배송'; renderIssProc(true); } return oid + ' 재배송 창을 열었어요 · 송장번호를 넣어 주세요'; } }; }
+  // To Do 할 일 다 했어요 (체크)
+  if (k === '할일완료') { const T = '☑️ To Do 할 일 체크', day = haiDay(a['날짜']) || tdToday(), x = tdDoc();
+    const L = (x.fixed || []).filter(v => tdOn(v, day)), f = haiPick(L, a['내용'], v => v.t), v = a.__pick ? L.find(z => z.id === a.__pick) : f.x;
+    if (!v && f.c.length) return { t: T, rows: [['찾는 할 일', esc(a['내용'] || '')]], pickL: f.c.map(z => [z.id, z.t]), err: '비슷한 할 일이 여러 개예요. 하나 골라 주세요' };
+    if (!v) return { t: T, rows: [['찾는 할 일', esc(a['내용'] || '')]], err: tdMDs(day) + ' 할 일에서 찾지 못했어요' };
+    const done = ((x.dmap || {})[day] || {})['f:' + v.id];
+    if (done) return { t: T, rows: [['할 일', esc(v.t)]], err: '이미 체크했어요 (' + esc(done.w || '') + ' ' + esc(done.at || '') + ')' };
+    return { t: T, rows: [['할 일', esc(v.t)], ['날짜', tdMDs(day)]], go: 'home', run: async () => { await tdSave(z => { const m = z.dmap[day] = z.dmap[day] || {}; m['f:' + v.id] = { w: saleMe(), at: tdNowHM() }; }); return v.t + ' 체크했어요'; } }; }
+  // 재고 보기 (바꾸지 않아요)
+  if (k === '재고조회') { const T = '🔎 재고 보기', items = stkCompute().items, name = String(a['품목'] || '').trim();
+    if (!name) { const low = items.filter(i => i.cur !== null && (i.cur <= 0 || i.low)).slice(0, 12); return { t: T, rows: low.length ? low.map(i => [esc(i.key), (i.cur <= 0 ? '품절 ' : '모자람 ') + `<span class="nw">${esc(stkShow(i.unit, i.cur))}</span>`]) : [['모자란 품목', '없어요 👍']], view: 1, go: 'stock' }; }
+    const f = haiPick(items, name, i => i.key, 12), L = f.x ? [f.x] : f.c;
+    if (!L.length) return { t: T, rows: [['찾는 품목', esc(name)]], err: '재고에 없는 품목이에요', go: 'stock' };
+    return { t: T, rows: L.map(i => [esc(i.key), i.cur === null ? '수량 안 넣음' : `<span class="nw">${esc(stkShow(i.unit, i.cur))}</span>` + (i.cur <= 0 ? ' · 품절' : i.low ? ' · 모자람' : '')]), view: 1, go: 'stock' }; }
+  return null; }
 function haiCard(id) { const A = haiActs[id], P = A.P && (A.st === 'done' || A.st === 'run') ? A.P : haiPlan(A.a);   // 진행한 카드는 그때 내용 그대로
   const body = (P.rows || []).map(([l, v]) => `<span>${l}</span><b>${v}</b>`).join('');
   const num = P.num ? `<div class="hai-num${P.num.neg ? ' neg' : ''}"><s>지금 <span class="nw">${esc(P.num.a)}</span></s> → <em>바뀐 뒤 <span class="nw">${esc(P.num.b)}</span></em></div>` : '';
-  const pick = P.pick ? `<div class="hai-pick">${P.pick.map(k => `<button type="button" class="iczno" data-haipick="${id}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : '';
+  const pl = P.pickL || (P.pick ? P.pick.map(k => [k, k]) : null), pick = pl && !A.st ? `<div class="hai-pick">${pl.map(([k, l]) => `<button type="button" class="iczno" data-haipick="${id}" data-k="${esc(String(k))}">${esc(l)}</button>`).join('')}</div>` : '';
+  if (P.load && !A.loading && !A.st) { A.loading = 1; const fin = () => { A.loading = 0; A.loaded = 1; haiRedraw(id); };   // 카페24 상품 · 손님 목록이 아직 없으면 불러와서 다시 그려요
+    if (P.load === 'sale') { if (A.loaded) A.loading = 0; else Promise.resolve(saleBusy ? new Promise(r => setTimeout(r, 2500)) : saleLoad(false)).catch(() => {}).then(() => { if (!saleL || !saleL.length) saleErr = saleErr || '카페24 연결을 확인해 주세요'; fin(); }); }
+    else if (P.load === 'crm') crmInit().catch(() => {}).then(fin); }
   const foot = A.st === 'done' ? `<div class="hai-done">✅ ${esc(A.msg || '했어요')}${P.go ? ` <button type="button" class="linkbtn iczno" data-haitab="${P.go}">보러 가기 ›</button>` : ''}</div>` : A.st === 'no' ? '<div class="hai-no">취소했어요 · 아무것도 안 바뀌었어요</div>'
-    : `${A.err ? `<p class="msg err">${esc(A.err)}</p>` : ''}<div class="hai-btns"><button type="button" class="btn iczno" data-haino="${id}">취소</button>${P.err ? '' : `<button type="button" class="btn pri iczno" data-haigo="${id}"${A.st === 'run' ? ' disabled' : ''}>${A.st === 'run' ? '하는 중…' : '진행'}</button>`}</div>`;
-  return `<div class="hai-act${A.st === 'done' ? ' done' : A.st === 'no' ? ' no' : ''}" data-haiid="${id}"><h4>${P.t}${A.st ? '' : ' · 이렇게 할까요?'}</h4>${body ? `<div class="hai-row">${body}</div>` : ''}${num}${P.err && !A.st ? `<p class="hai-warn">⚠ ${esc(P.err)}</p>` : ''}${pick}${P.note && !A.st ? `<p class="hai-note">${esc(P.note)}</p>` : ''}${foot}</div>`; }
+    : P.view ? (P.go ? `<div class="hai-btns"><button type="button" class="btn iczno" data-haitab="${P.go}">보러 가기 ›</button></div>` : '')
+    : `${A.err ? `<p class="msg err">${esc(A.err)}</p>` : ''}<div class="hai-btns"><button type="button" class="btn iczno" data-haino="${id}">취소</button>${P.err || P.wait ? '' : `<button type="button" class="btn pri iczno" data-haigo="${id}"${A.st === 'run' ? ' disabled' : ''}>${A.st === 'run' ? '하는 중…' : P.c24 ? '카페24에 반영' : '진행'}</button>`}</div>`;
+  return `<div class="hai-act${A.st === 'done' ? ' done' : A.st === 'no' ? ' no' : ''}" data-haiid="${id}"><h4>${P.t}${A.st || P.view ? '' : ' · 이렇게 할까요?'}</h4>${P.wait ? `<p class="hai-note"><span class="aip-dots"><span></span><span></span><span></span></span> ${esc(P.wait)}</p>` : ''}${body ? `<div class="hai-row">${body}</div>` : ''}${num}${P.err && !A.st ? `<p class="hai-warn">⚠ ${esc(P.err)}</p>` : ''}${pick}${P.note && !A.st ? `<p class="hai-note">${esc(P.note)}</p>` : ''}${foot}</div>`; }
 function haiCardsHtml(acts) { return acts.map(a => { const id = 'h' + (++haiN); haiActs[id] = { a }; return haiCard(id); }).join(''); }
 const haiRedraw = id => document.querySelectorAll(`[data-haiid="${id}"]`).forEach(el => { el.outerHTML = haiCard(id); });
 document.addEventListener('click', async e => { const b = e.target.closest('[data-haigo],[data-haino],[data-haipick],[data-haitab]'); if (!b) return;
@@ -11406,10 +11500,10 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
   const id = b.dataset.haigo || b.dataset.haino || b.dataset.haipick, A = haiActs[id]; if (!A || A.st === 'done' || A.st === 'run') return;
   if (b.dataset.haipick) { A.a = Object.assign({}, A.a, { __pick: b.dataset.k }); A.err = ''; haiRedraw(id); return; }
   if (b.dataset.haino) { A.st = 'no'; haiRedraw(id); return; }
-  const P = haiPlan(A.a); if (P.err || !P.run) return; A.P = P; A.st = 'run'; A.err = ''; haiRedraw(id);
+  const P = haiPlan(A.a); if (P.err || P.wait || !P.run) return; A.P = P; A.st = 'run'; A.err = ''; haiRedraw(id);
   try { A.msg = await P.run(); A.st = 'done'; } catch (er) { A.st = ''; A.err = (er && er.message) || '하지 못했어요'; } haiRedraw(id); });
 function haiWelcome() { haiTurns = [];
-  $('hai-log').innerHTML = `<div class="hai-wel"><p>📌 시킬 일을 말해 주세요. AI가 준비하고, <b>[진행]</b>을 누르면 그때 바뀌어요 🌿</p><div class="hai-chips">${HAI_EX.map(x => `<button type="button" class="iczno" data-haiq="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="hai-sm">재고 더하기 · 빼기 · 폐기 · To Do 할 일 · 메모 · 개선 메모를 할 수 있어요. 사이트 사용법도 물어보세요.</p></div>`; }
+  $('hai-log').innerHTML = `<div class="hai-wel"><p>📌 시킬 일을 말해 주세요. AI가 준비하고, <b>[진행]</b>을 누르면 그때 바뀌어요 🌿</p><div class="hai-chips">${HAI_EX.map(x => `<button type="button" class="iczno" data-haiq="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="hai-sm">재고 더하기 · 빼기 · 폐기 · 재고 보기 · To Do 할 일 · 체크 · 메모 · 카페24 품절 · 판매 재개 · 가격 · 손님 연락 약속 · 손님 메모 · 거래명세서 · 이슈 환불 · 재배송 · 개선 메모를 할 수 있어요. 사이트 사용법도 물어보세요.</p></div>`; }
 function haiAdd(cls, html) { const log = $('hai-log'), d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
 async function haiAsk(text) { text = String(text || '').trim(); if (haiBusy || !text) return; const log = $('hai-log');
   const w = haiWurl(); if (!w || !window.h5Fb) { haiAdd('hai-bot', '<p class="msg err">로그인한 사이트에서 쓸 수 있어요 (중계 서버 연결이 필요해요)</p>'); return; }
