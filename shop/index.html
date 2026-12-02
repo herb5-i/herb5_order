@@ -2440,7 +2440,8 @@ html.dark .hai-bot{background:rgba(255,255,255,.05)}.hai-bot p{margin:0 0 6px}.h
 .hai-in{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.hai-in textarea{flex:1;min-width:0;min-height:46px;max-height:140px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px;font:inherit;font-size:14px;resize:none;box-sizing:border-box}
 .hai-snd{width:46px;height:46px;border-radius:14px;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none;cursor:pointer;padding:0}.hai-snd:disabled{opacity:.5}
 .hai-mic{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;flex:none;cursor:pointer;padding:0}.hai-mic.on{color:#fff;background:#c4506d;border-color:#c4506d}
-.hai-foot{font-size:12px;color:var(--mute);margin-top:6px}
+.hai-foot{font-size:12px;color:var(--mute);margin-top:6px}#hmfb-f{display:none!important}   /* 개선 메모는 AI 비서의 연필로 적어요 */
+.hai.memo .hai-in textarea{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
 #hai-x{display:none}.aip #hai-x{display:grid}.aip>#hai{flex:1 1 auto;min-height:0;height:100%;display:flex;flex-direction:column;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;padding:14px;box-sizing:border-box}.aip .hai-log{flex:1 1 auto;max-height:none;min-height:0}
 .hmfb-b .msg{flex:1 1 160px;min-width:0}#hmfb-list{margin-top:12px}.hmfb-it{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.hmfb-it p{margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
 .hmfb-it small{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:12px}.hmfb-st{border:0;font:inherit;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);cursor:default}.hmfb-st.new{background:#fde8e4;color:#b04a33}.hmfb-st.done{background:var(--line);color:var(--mute)}
@@ -3465,7 +3466,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="hm-w hmnsw hidden" id="hmnsw"></div>
     <div class="hm-w td" id="todo" aria-label="To Do"><div id="td-hd"></div><div class="td-grid" id="td-grid"><div id="td-cal"></div><div class="td-side"><div class="td-nav hidden" id="td-nav"></div><div class="td-tabs" id="td-tabs" role="group" aria-label="To Do 묶음"></div><div class="td-in" id="td-in"><div class="td-in-b" id="tdx-b" role="region" aria-label="할 일 목록"></div></div></div></div></div>
     <div class="hm-w hai" id="hai" role="region" aria-label="AI 비서">
-      <div class="hm-wt hai-hd"><span class="hai-t"><i aria-hidden="true">AI</i>AI 비서</span><span class="hai-sp"></span><button type="button" class="hai-ib iczno" id="hai-memo" title="개선 메모 남기기" aria-label="개선 메모 남기기" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button><button type="button" class="hai-ib iczno" id="hai-new" title="새 대화" aria-label="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="hm-wt hai-hd"><span class="hai-t"><i aria-hidden="true">AI</i>AI 비서</span><span class="hai-sp"></span><button type="button" class="hai-ib iczno" id="hai-memo" title="개선 메모 쓰기" aria-label="개선 메모 쓰기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button><button type="button" class="hai-ib iczno" id="hai-new" title="새 대화" aria-label="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="hai-log" id="hai-log" aria-live="polite"></div>
       <form class="hai-in" id="hai-f" autocomplete="off"><button type="button" class="hai-mic iczno" id="hai-mic" title="말로 하기" aria-label="말로 하기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="hai-q" rows="1" maxlength="1000" placeholder="시킬 일을 적어 주세요" aria-label="AI 비서에게 시키기 · 물어보기"></textarea><button class="hai-snd iczno" id="hai-send" aria-label="보내기" title="보내기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
     </div>
@@ -12146,6 +12147,17 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
   if (b.dataset.haino) { A.st = 'no'; haiRedraw(id); return; }
   const P = haiPlan(A.a); if (P.err || P.wait || !P.run) return; A.P = P; A.st = 'run'; A.err = ''; haiRedraw(id);
   try { A.msg = await P.run(); A.st = 'done'; } catch (er) { A.st = ''; A.err = (er && er.message) || '하지 못했어요'; } haiRedraw(id); });
+// 개선 메모 쓰기 (사용자 요청 2026-12-02): 연필을 누르면 AI 비서 입력 칸이 개선 메모 칸이 되고, 적으면 바로 아래 메모 목록에 남아요 (예전 메모 입력 칸은 없앴어요)
+function haiMemoMode(on) { const h = $('hai'), b = $('hai-memo'); h.classList.toggle('memo', on); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = b.ariaLabel = on ? '개선 메모 그만 쓰기' : '개선 메모 쓰기';
+  $('hmfb').classList.toggle('hidden', !on); $('hai-q').placeholder = on ? '개선 메모를 적어 주세요' : '시킬 일을 적어 주세요';
+  if (on) { try { hmfbLoad(); } catch (e) {} setTimeout(() => $('hai-q').focus({ preventScroll: true }), 50); } }
+async function haiMemoSend(t) { t = String(t || '').trim(); if (!t) { shareToast('개선 메모를 적어 주세요'); return; }
+  const wel = $('hai-log').querySelector('.hai-wel'); if (wel) wel.remove();
+  haiAdd('hai-me', '✏️ ' + esc(t).replace(/\n/g, '<br>')); const b = haiAdd('hai-bot', '<span class="aip-dots"><span></span><span></span><span></span></span>'), m = $('hmfb-msg');
+  m.className = 'msg'; m.textContent = ''; $('hmfb-t').value = t; $('hmfb-f').requestSubmit();
+  for (let i = 0; i < 80 && !/ok|err/.test(m.className); i++) await new Promise(r => setTimeout(r, 100));
+  const ok = /ok/.test(m.className); b.innerHTML = ok ? `<p>✏️ 개선 메모를 남겼어요${(m.textContent.match(/#\d+/) || [''])[0] ? ' · ' + esc(m.textContent.match(/#\d+/)[0]) : ''}. 아래 메모 목록에서 봐요 🙏</p>` : `<p class="msg err">${esc(m.textContent || '남기지 못했어요. 다시 해 주세요')}</p>`;
+  if (!ok) $('hai-q').value = t; }
 function haiWelcome() { haiTurns = []; $('hai-log').innerHTML = ''; }   // 안내 문구 · 예시 칩은 뺐어요 (사용자 요청 2026-12-02)
 function haiAdd(cls, html) { const log = $('hai-log'), d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
 async function haiAsk(text) { text = String(text || '').trim(); if (haiBusy || !text) return; const log = $('hai-log');
@@ -12165,11 +12177,11 @@ async function haiAsk(text) { text = String(text || '').trim(); if (haiBusy || !
   } catch (e) { ans.innerHTML = (out ? haiFmt(haiSplit(out).text) : '') + `<p class="msg err">${esc(e.name === 'AbortError' ? '멈췄어요.' : e.message || '잠깐 연결이 끊겼어요. 다시 말해 주세요.')}</p>`; if (out) haiTurns.push({ role: 'assistant', content: out }); else haiTurns.pop(); }
   finally { haiBusy = false; $('hai-send').disabled = false; log.scrollTop = log.scrollHeight; } }
 (() => { const f = $('hai-f'); if (!f) return; haiWelcome();
-  f.addEventListener('submit', e => { e.preventDefault(); const v = $('hai-q').value; $('hai-q').value = ''; haiAsk(v); });
+  f.addEventListener('submit', e => { e.preventDefault(); const v = $('hai-q').value; $('hai-q').value = ''; if ($('hai').classList.contains('memo')) haiMemoSend(v); else haiAsk(v); });
   $('hai-q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); f.requestSubmit(); } });
   $('hai-log').addEventListener('click', e => { const b = e.target.closest('[data-haiq]'); if (b) haiAsk(b.dataset.haiq); });
   $('hai-new').addEventListener('click', () => { if (haiBusy && haiCtl) haiCtl.abort(); haiWelcome(); });
-  $('hai-memo').addEventListener('click', () => { const m = $('hmfb'), on = m.classList.toggle('hidden') === false; $('hai-memo').setAttribute('aria-expanded', on); $('hai-memo').classList.toggle('on', on); if (on) { m.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); setTimeout(() => $('hmfb-t').focus({ preventScroll: true }), 300); } });
+  $('hai-memo').addEventListener('click', () => haiMemoMode(!$('hai').classList.contains('memo')));
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = $('hai-mic');
   if (!SR) mic.hidden = true; else { let rec = null; mic.addEventListener('click', () => { if (rec) { rec.stop(); return; } rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = true; const base = $('hai-q').value;
     rec.onresult = ev => { $('hai-q').value = (base ? base + ' ' : '') + [...ev.results].map(r => r[0].transcript).join(''); };
