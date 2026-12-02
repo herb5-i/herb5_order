@@ -249,7 +249,8 @@ async function crm(env, q) {
     const cid = mem ? 'm' + await h16('m|' + mem) : 'g' + await h16(crmNorm(rc.address1) + '|' + crmNorm(rc.name || by.name));
     const ph = String(rc.cellphone || rc.phone || '').replace(/\D/g, '');
     const bn = String(by.name || '').trim(), rn = String(rc.name || '').trim();
-    out.push({ i: o.order_id, d: day(t), c: cid, nm: bn || rn, rn: rn && rn !== bn ? rn : '', market_id: o.market_id || '', order_place_id: o.order_place_id || '', order_place_name: o.order_place_name || '', r: crmRegion(rc.address1), l4: ph.length >= 8 && !/^050/.test(ph) ? ph.slice(-4) : '',
+    const ah = rc.address1 ? 'a' + await h16('a|' + crmNorm(rc.address1) + '|' + crmNorm(rc.address2)) : '';   // 주소 번호(해시): 주문자 · 받는 분이 달라도 같은 주소면 한 손님으로 묶어요 (주소는 안 보내요)
+    out.push({ i: o.order_id, d: day(t), c: cid, ah, nm: bn || rn, rn: rn && rn !== bn ? rn : '', market_id: o.market_id || '', order_place_id: o.order_place_id || '', order_place_name: o.order_place_name || '', r: crmRegion(rc.address1), l4: ph.length >= 8 && !/^050/.test(ph) ? ph.slice(-4) : '',
       a: its.reduce((s, i) => s + ((Number(i.product_price) || 0) + (Number(i.option_price) || 0)) * (Number(i.quantity) || 0), 0),
       it: its.map(i => [i.product_name || '', i.option_value || '', Number(i.quantity) || 0]) });
   }

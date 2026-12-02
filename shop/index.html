@@ -1984,7 +1984,7 @@ html.dark .ho-c{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.
 .ho-dt{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mute)}.ho-dt input{height:32px;border:1px solid var(--line);border-radius:10px;padding:0 6px;font:inherit;font-size:13px;color:var(--ink);background:var(--card,#fff);min-width:0}
 .ho-dx{width:26px;height:26px;border-radius:99px;border:1px solid var(--line);background:var(--card,#fff);color:var(--mute);cursor:pointer;padding:0;line-height:1}
 .ho-q{margin-left:auto;display:flex;align-items:center;gap:6px;height:32px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card,#fff);width:230px;max-width:100%;box-sizing:border-box}.ho-q input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:13px;color:var(--ink)}
-.ho-list{display:flex;flex-direction:column;min-height:0;flex:1;margin-top:8px}.ho-list>.hwi{border-top:0;margin-top:0;padding-top:0}.ho-list>.mv{margin-top:0;flex:1 1 auto;min-height:0}.ho-list>.mv>.mv-list{max-height:none;flex:1 1 auto;min-height:96px}.ho-list>.mv>:not(.mv-list){flex:none}
+.ho-list{display:flex;flex-direction:column;min-height:0;flex:1;margin-top:8px}.ho-list>.hwi{border-top:0;margin-top:0;padding-top:0}.ho-list>.mv{margin-top:0;flex:0 1 auto;min-height:0}.ho-list>.mv>.mv-list{max-height:none;flex:0 1 auto;min-height:0}.ho-list>.mv>:not(.mv-list){flex:none}
 .ho-click{cursor:pointer!important}.ho-click:hover{background:rgba(46,125,79,.06)}html.dark .ho-click:hover{background:rgba(255,255,255,.04)}
 .ho-chi{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:99px;font-size:10.5px;font-weight:800;color:#fff;flex:none;vertical-align:middle}
 .ho-full{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);overscroll-behavior:contain}
@@ -6031,6 +6031,14 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-subg
 // ---------- 홈 ----------
 let homeTimer = null;
 const homeOpen = () => $('v-home') && !$('v-home').classList.contains('hidden');
+// 주문 처리 현황 칸: 입금전 · 상품준비중 목록이 짧으면 칸 높이를 줄여서 빈칸이 안 생기게 (사용자 요청 2026-12-02 · 길면 목록 안에서 내려 봐요)
+function hoFit() { const g0 = $('hmg'); if (!g0) return; const gs = getComputedStyle(g0), gap = parseFloat(gs.rowGap) || 0, rh = parseFloat(gs.gridAutoRows) || 84;
+  g0.querySelectorAll('.hmi').forEach(card => { const mv = card.querySelector('.ho-list>.mv'); if (!mv) { if (card.dataset.fit) { card.style.gridRow = ''; delete card.dataset.fit; } return; }
+    card.style.gridRow = ''; const cs = getComputedStyle(card), sp = [cs.gridRowStart, cs.gridRowEnd].find(v => /span/.test(String(v))), span = sp ? parseInt(String(sp).replace(/\D/g, ''), 10) || 0 : 0; if (!span) return;
+    const inner = card.querySelector('.hm-w') || card, pb = parseFloat(getComputedStyle(inner).paddingBottom) || 0, blank = inner.getBoundingClientRect().bottom - pb - mv.getBoundingClientRect().bottom;
+    const cut = Math.floor((blank - 2) / (rh + gap)); if (cut > 0) { card.style.gridRow = 'span ' + Math.max(4, span - cut); card.dataset.fit = '1'; } else delete card.dataset.fit; }); }
+let hoFitT = 0; try { new MutationObserver(() => { cancelAnimationFrame(hoFitT); hoFitT = requestAnimationFrame(hoFit); }).observe(document.getElementById('hmg') || document.body, { childList: true, subtree: true }); } catch (e) {}
+window.addEventListener('resize', () => { cancelAnimationFrame(hoFitT); hoFitT = requestAnimationFrame(hoFit); });
 function homeSoon() { if (!homeOpen()) return; clearTimeout(homeTimer); homeTimer = setTimeout(renderHome, 120); }
 const hhmm = at => { if (!at) return ''; const d = new Date(at); if (isNaN(d)) return ''; const h = d.getHours(); return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); };
 const wonShort = n => { n = Math.round(n || 0); if (Math.abs(n) >= 1e8) return (n / 1e8).toFixed(1).replace(/\.0$/, '') + '억'; if (Math.abs(n) >= 1e4) return Math.round(n / 1e4).toLocaleString('ko-KR') + '만'; return n.toLocaleString('ko-KR'); };
@@ -8503,13 +8511,14 @@ async function crmFetchMonth(ym) {
     const d = await c24Call('/crm?offset=' + off + '&from=' + encodeURIComponent(from.toISOString()) + '&to=' + encodeURIComponent(to.toISOString()));
     all.push(...(d.orders || [])); off = d.next === undefined ? null : d.next;
   }
-  const v = { at: Date.now(), v: 1, o: all }; crmMem.set(ym, v); await crmIdbPut(ym, v); crmCache = null; return v;
+  const v = { at: Date.now(), v: all.some(o => o.ah) ? 2 : 1, o: all }; crmMem.set(ym, v);   // v2 = 주소 번호(ah)가 있는 자료 (같은 주소 손님 묶기) await crmIdbPut(ym, v); crmCache = null; return v;
 }
 async function crmLoad(opt) {
   opt = opt || {}; await crmInit(); if (crmBusy) return;
   const cur = ymOf(new Date()), prev = ymOf(new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1)), months = [];
   for (let d = dOf(crmFirstYm() + '-01'); ymOf(d) <= cur; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) months.push(ymOf(d));
-  const need = months.filter(ym => { const c = crmMem.get(ym); if (!c) return !!opt.all; return opt.force || (ym === cur && Date.now() - c.at > 10 * 60e3) || (ym === prev && c.at < dOf(cur + '-01').getTime() + 864e5 * 2); });
+  const W2 = (crmMem.get(cur) || {}).v === 2;   // 중계 서버가 주소 번호를 주기 시작했으면, 예전 달 자료도 한 번 새로 받아서 같은 주소 손님을 묶어요
+  const need = months.filter(ym => { const c = crmMem.get(ym); if (!c) return !!opt.all; return opt.force || (W2 && c.v !== 2 && (c.o || []).length > 0) || (ym === cur && Date.now() - c.at > 10 * 60e3) || (ym === prev && c.at < dOf(cur + '-01').getTime() + 864e5 * 2); });
   if (!need.length) { crmRender(); return; }
   crmBusy = true; crmStop = false; let done = 0; crmRender();
   try {
@@ -8531,10 +8540,15 @@ function crmData() {
   if (crmCache && crmCache.du === du) return crmCache;
   const alias = mallAliasFn(), today = isoDate(new Date()), seen = new Set(), C = new Map(), D = crmDocGet();
   const claimBy = new Map(); try { issAllRaw().filter(x => x.cat === 'claim').forEach(x => { const m = String(x.key || x.text || '').match(/(\d{8}-\d{7})/) || String(x.text || '').match(/(\d{8}-\d{7})/); if (m) { if (!claimBy.has(m[1])) claimBy.set(m[1], []); claimBy.get(m[1]).push(x); } }); } catch (e) {}
+  // 같은 주소(ah)로 받은 주문은 주문자 · 받는 분 이름이 달라도 한 손님으로 묶어요 (사용자 요청 2026-12-02). 대표 번호 = 메모 · 약속이 있는 번호 > 회원 > 주문 많은 번호
+  const rep = new Map(); { const P = new Map(), cnt = new Map(), f = x => { while (P.get(x) !== x) { P.set(x, P.get(P.get(x))); x = P.get(x); } return x; }, u = (a, b) => { const ra = f(a), rb = f(b); if (ra !== rb) P.set(ra, rb); };
+    crmMem.forEach(v => (v.o || []).forEach(o => { if (!o || !o.c) return; cnt.set(o.c, (cnt.get(o.c) || 0) + 1); if (!P.has(o.c)) P.set(o.c, o.c); if (o.ah) { const k = 'A' + o.ah; if (!P.has(k)) P.set(k, k); u(o.c, k); } }));
+    const sc = x => ((D.notes || {})[x] || (D.follow || {})[x] || (D.tags || {})[x] ? 1e7 : 0) + (x[0] === 'm' ? 1e6 : 0) + (cnt.get(x) || 0), best = new Map();
+    cnt.forEach((n, id) => { const r = f(id), b = best.get(r); if (!b || sc(id) > sc(b)) best.set(r, id); }); cnt.forEach((n, id) => rep.set(id, best.get(f(id)))); }
   [...crmMem.keys()].sort().forEach(ym => (crmMem.get(ym).o || []).forEach(o => {
-    if (!o || !o.c || seen.has(o.i)) return; seen.add(o.i);
-    if (!C.has(o.c)) C.set(o.c, { id: o.c, mem: o.c[0] === 'm', orders: [], ch: {}, r: '', l4: new Set(), amt: 0, items: new Map(), claims: [] });
-    const c = C.get(o.c), ch = mallChOf(o); c.orders.push(o); c.ch[ch] = (c.ch[ch] || 0) + 1; if (o.r) c.r = o.r; if (o.l4) c.l4.add(o.l4); if (o.nm) c.nm = o.nm; if (o.rn) c.rn = o.rn; c.amt += o.a || 0;
+    if (!o || !o.c || seen.has(o.i)) return; seen.add(o.i); const cid = rep.get(o.c) || o.c;
+    if (!C.has(cid)) C.set(cid, { id: cid, ids: new Set(), mem: cid[0] === 'm', orders: [], ch: {}, r: '', l4: new Set(), amt: 0, items: new Map(), claims: [] });
+    const c = C.get(cid); c.ids.add(o.c); const ch = mallChOf(o); c.orders.push(o); c.ch[ch] = (c.ch[ch] || 0) + 1; if (o.r) c.r = o.r; if (o.l4) c.l4.add(o.l4); if (o.nm) c.nm = o.nm; if (o.rn) c.rn = o.rn; c.amt += o.a || 0;
     (o.it || []).forEach(([n, , q]) => { const k = alias(n); c.items.set(k, (c.items.get(k) || 0) + (q || 0)); c.ilast = c.ilast || new Map(); if (!c.ilast.has(k) || c.ilast.get(k) < o.d) c.ilast.set(k, o.d); c.icnt = c.icnt || new Map(); c.icnt.set(k, (c.icnt.get(k) || 0) + 1); });
     (claimBy.get(o.i) || []).forEach(x => c.claims.push(Object.assign({ order: o.i }, x)));
   }));
@@ -8549,9 +8563,10 @@ function crmData() {
     c.chMain = Object.entries(c.ch).sort((a, b) => b[1] - a[1])[0][0];
     c.g = c.ago > 60 ? 'sleep' : c.n >= 3 ? 'vip' : c.n === 1 ? 'new' : 're';
     const qty = c.orders.reduce((s, o) => s + (o.it || []).reduce((t, x) => t + (x[2] || 0), 0), 0);
-    c.autoBiz = !D.nobiz[c.id] && ((c.n >= 6 && c.cyc && c.cyc <= 14) || (c.n >= 3 && qty / c.n >= 8));
-    c.tags = (D.tags[c.id] || []).slice(); if (c.autoBiz && !c.tags.includes('거래처')) c.tags.unshift('거래처');
-    c.note = (D.notes[c.id] || {}).t || ''; c.called = D.called[c.id] || ''; c.calledAt = (D.calledAt || {})[c.id] || null; c.fu = (D.follow || {})[c.id] || null;
+    const ids = [c.id, ...[...c.ids].filter(x => x !== c.id)], pick = m => { for (const x of ids) if (m && m[x]) return m[x]; return null; };   // 묶인 번호들의 메모 · 꼬리표 · 약속도 같이 봐요
+    c.autoBiz = !ids.some(x => D.nobiz[x]) && ((c.n >= 6 && c.cyc && c.cyc <= 14) || (c.n >= 3 && qty / c.n >= 8));
+    c.tags = [...new Set(ids.flatMap(x => D.tags[x] || []))]; if (c.autoBiz && !c.tags.includes('거래처')) c.tags.unshift('거래처');
+    c.note = [...new Set(ids.map(x => (D.notes[x] || {}).t).filter(Boolean))].join('\n'); c.called = pick(D.called) || ''; c.calledAt = pick(D.calledAt || {}); c.fu = pick(D.follow || {});
     c.label = c.nm || ((c.r || '지역 모름') + (c.l4.size ? ' · …' + [...c.l4].slice(-1)[0] : ''));
     c.sub = [c.rn && c.rn !== c.nm ? '받는 분 ' + c.rn : '', c.nm ? c.r : ''].filter(Boolean).join(' · ');
     c.itemsTxt = c.main ? c.main + (c.top.length > 1 ? ' 외 ' + (c.top.length - 1) + '종' : '') : '';
