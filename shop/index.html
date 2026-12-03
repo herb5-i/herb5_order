@@ -2450,6 +2450,8 @@ html.dark .hai-bot{background:rgba(255,255,255,.05)}.hai-bot p{margin:0 0 6px}.h
 .hai-imgs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.hai-imgs:last-child{margin-bottom:0}.hai-me-img{padding:4px!important}.hai-me-img .hai-imgs img{border-radius:12px}
 @media(max-width:440px){.hai-in{gap:6px}.hai-in .hai-mic{width:36px}.hai-in textarea{padding:12px 10px}}.hai-imgs img{width:96px;height:96px;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in}
 .hai.memo .hai-in textarea{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
+/* 바로가기 검색 + AI 비서 합치기 (사용자 요청 2026-12-03 · 2번 칩 두 개): 맨 위 🔍 칸은 숨기고 AI 비서 칸에서 칩으로 골라요 */
+@media(max-width:420px){.hmi .hma>span{font-size:min(12.5px,3.1vw);letter-spacing:-.04em;padding:0}}.pagehead #h5f{display:none!important}#h5f-l{z-index:320}.hai-mode{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.hai-mode button{border:1px solid var(--line2,var(--line));background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;min-height:34px}.hai-mode button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}.hai.memo .hai-mode{display:none}.hai.go .hai-log:empty{display:none}
 #hai-x{display:none}.aip #hai-x{display:grid}.aip>#hai{flex:1 1 auto;min-height:0;height:100%;display:flex;flex-direction:column;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;padding:14px;box-sizing:border-box}.aip .hai-log{flex:1 1 auto;max-height:none;min-height:0}
 .ana-box{display:flex;flex-direction:column;gap:12px}.ana-box .hh{margin:0}.ana-box h3{margin:0;font-size:15px}
 .ana-rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ana-rng{display:flex;align-items:center;gap:8px;min-height:44px;border-radius:14px;border:1.5px solid var(--acc);background:var(--acc2);color:var(--ink);font:inherit;font-weight:800;font-size:15px;padding:0 14px;cursor:pointer;white-space:nowrap}.ana-rng svg{width:18px;height:18px;color:var(--acc);flex:none}.ana-rng small{font-weight:500;color:var(--mute)}@media(max-width:380px){.ana-rng{white-space:normal;flex-wrap:wrap;max-width:100%;font-size:14px;padding:6px 12px;row-gap:0;text-align:left}}
@@ -3841,8 +3843,8 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="hm-w hmnsw hidden" id="hmnsw"></div>
     <div class="hm-w td" id="todo" aria-label="To Do"><div id="td-hd"></div><div class="td-grid" id="td-grid"><div id="td-cal"></div><div class="td-side"><div class="td-nav hidden" id="td-nav"></div><div class="td-tabs" id="td-tabs" role="group" aria-label="To Do 묶음"></div><div class="td-in" id="td-in"><div class="td-in-b" id="tdx-b" role="region" aria-label="할 일 목록"></div></div></div></div></div>
     <div class="hm-w hai" id="hai" role="region" aria-label="AI 비서">
-      <div class="hm-wt hai-hd"><span class="hai-t"><i aria-hidden="true">AI</i>AI 비서</span><span class="hai-sp"></span><button type="button" class="hai-ib hai-mb iczno" id="hai-memo" title="개선 메모 쓰기" aria-label="개선 메모 쓰기" aria-pressed="false">개선 메모</button><button type="button" class="hai-ib iczno" id="hai-new" title="새 대화" aria-label="새 대화"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-      <div class="hai-log" id="hai-log" aria-live="polite"></div>
+      <div class="hm-wt hai-hd"><span class="hai-t"><i aria-hidden="true">AI</i>AI 비서</span><span class="hai-sp"></span><button type="button" class="hai-ib iczno" id="hai-memo" title="개선 메모 쓰기" aria-label="개선 메모 쓰기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M9 9h6M9 13h3"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="hai-mode" id="hai-mode" role="group" aria-label="무엇을 할까요"><button type="button" data-haim="go" aria-pressed="true">📍 바로 가기</button><button type="button" data-haim="ai" aria-pressed="false">🤖 AI 비서</button></div><div class="hai-log" id="hai-log" aria-live="polite"></div>
       <div class="hai-pv hidden" id="hai-pv" aria-label="올릴 사진"></div><form class="hai-in" id="hai-f" autocomplete="off"><input type="file" id="hai-file" accept="image/*" multiple hidden><button type="button" class="hai-mic iczno" id="hai-pic" title="사진 올리기" aria-label="사진 올리기"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button type="button" class="hai-mic iczno" id="hai-mic" title="말로 하기" aria-label="말로 하기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="hai-q" rows="1" maxlength="1000" placeholder="시킬 일을 적어 주세요" aria-label="AI 비서에게 시키기 · 물어보기"></textarea><button class="hai-snd iczno" id="hai-send" aria-label="보내기" title="보내기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
     </div>
     <div class="hm-w hmfb hidden" id="hmfb">
@@ -6385,25 +6387,29 @@ function h5fIdx() {
   return out; }
 function h5fFind(q) { const toks = String(q || '').toLowerCase().split(/\s+/).filter(Boolean); q = toks.join(''); if (!q) return []; const N = s => String(s).toLowerCase().replace(/\s+/g, ''), all = (s, T) => T.every(t => s.includes(t));
   return h5fIdx().map(x => { const a = N(x.t), p = N(x.path); const sc = a === q ? 0 : a.startsWith(q) ? 1 : a.includes(q) ? 2 : all(a, toks) ? 2.5 : p.includes(q) ? 3 : all(p, toks) ? 4 : 9; return Object.assign({ sc }, x); }).filter(x => x.sc < 9).sort((a, b) => a.sc - b.sc || (a.ic === '🌿') - (b.ic === '🌿') || a.path.length - b.path.length).slice(0, 8); }
-function h5fShow() { const l = $('h5f-l'), q = $('h5f-q').value.trim(); if (!l) return; h5fHits = h5fFind(q); h5fSel = Math.min(h5fSel, Math.max(0, h5fHits.length - 1));
-  l.classList.toggle('hidden', !q); $('h5f-q').setAttribute('aria-expanded', !!q); h5fPlace();
+const h5fOnHai = () => { const h = $('hai'); return !!(h && h.classList.contains('go') && !h.classList.contains('memo')); };   // AI 비서 칸이 [바로 가기]면 그 칸에서 찾아요
+const h5fQ = () => h5fOnHai() ? $('hai-q') : $('h5f-q'), h5fA = () => h5fOnHai() ? $('hai-f') : $('h5f');
+function h5fShow() { const l = $('h5f-l'), q = h5fQ().value.trim(); if (!l) return; if (l.parentElement !== document.body) document.body.appendChild(l); h5fHits = h5fFind(q); h5fSel = Math.min(h5fSel, Math.max(0, h5fHits.length - 1));
+  l.classList.toggle('hidden', !q); h5fQ().setAttribute('aria-expanded', !!q); h5fPlace();
   l.innerHTML = h5fHits.length ? h5fHits.map((x, i) => `<button type="button" role="option" aria-selected="${i === h5fSel}" class="${i === h5fSel ? 'on' : ''}" data-h5f="${i}"><span class="ic" aria-hidden="true">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.path)}</small></span></button>`).join('') + '<small class="h5f-k">Enter = 첫 번째로 이동 · ↑↓ 고르기</small>' : '<p class="h5f-no">찾는 칸이 없어요 · 다른 말로 쳐 보세요</p>'; }
-function h5fPlace() { const l = $('h5f-l'), f = $('h5f'); if (!l || !f || l.classList.contains('hidden')) return; const r = f.getBoundingClientRect(), w = Math.min(360, innerWidth - 24);
-  l.style.width = (innerWidth <= 700 ? r.width : w) + 'px'; l.style.top = Math.round(r.bottom + 6) + 'px'; l.style.left = Math.round(innerWidth <= 700 ? r.left : Math.max(12, Math.min(r.right - w, innerWidth - w - 12))) + 'px'; }
+function h5fPlace() { const l = $('h5f-l'), f = h5fA(); if (!l || !f || l.classList.contains('hidden')) return; const r = f.getBoundingClientRect(), w = Math.min(360, innerWidth - 24), full = innerWidth <= 700 || h5fOnHai();
+  l.style.width = (full ? r.width : w) + 'px'; l.style.left = Math.round(full ? r.left : Math.max(12, Math.min(r.right - w, innerWidth - w - 12))) + 'px';
+  l.style.maxHeight = ''; const vh = (window.visualViewport && visualViewport.height) || innerHeight, below = vh - r.bottom - 12, above = r.top - 12, need = Math.min(420, l.scrollHeight), dn = below >= need || below >= above, mh = Math.min(420, (dn ? below : above) - 6);
+  l.style.maxHeight = Math.max(120, mh) + 'px'; l.style.top = Math.round(dn ? r.bottom + 6 : Math.max(8, r.top - 6 - Math.min(need, mh))) + 'px'; }
 window.addEventListener('scroll', h5fPlace, { passive: true }); window.addEventListener('resize', h5fPlace);
-function h5fGo(x) { if (!x) return; const to = x.to; $('h5f-q').value = ''; h5fShow(); $('h5f-q').blur();
+function h5fGo(x) { if (!x) return; const to = x.to, qi = h5fQ(); qi.value = ''; h5fShow(); qi.blur();
   const T = document.querySelector('.tab[data-t="' + to.t + '"]'); if (T) T.click(); if (to.sub) { try { subSet(to.t, to.sub, true); } catch (e) {} }
   if (to.crmp) { try { crmP = to.crmp; crmView = 'list'; crmRender(); } catch (e) {} }
   setTimeout(() => { let el = to.el; if (to.crmp) el = document.querySelector('[data-crmp="' + to.crmp + '"]'); if (to.stk) { el = [...document.querySelectorAll('[data-stkpick],[data-sgrow]')].find(e => (e.dataset.stkpick || e.dataset.sgrow) === to.stk); }
     if (!el || !el.isConnected) el = to.sub ? $('v-' + to.t).querySelector('.subtabs') : $('v-' + to.t);
     if (!el) return; const d = el.closest('details'); if (d) d.open = true; const fc = el.closest('.fold-c.folded'); if (fc) { try { foldSet(fc, false); } catch (e) {} }
     const box = to.stk ? el : (el.closest('.card,details,.upcard') || el); h5Hl(box); }, 380); }
-document.addEventListener('input', e => { if (e.target.id === 'h5f-q') { h5fSel = 0; h5fShow(); } });
-document.addEventListener('keydown', e => { if (e.target.id !== 'h5f-q') return;
+document.addEventListener('input', e => { if (e.target.id === 'h5f-q' || (e.target.id === 'hai-q' && h5fOnHai())) { h5fSel = 0; h5fShow(); } });
+document.addEventListener('keydown', e => { if (e.target.id !== 'h5f-q' && !(e.target.id === 'hai-q' && h5fOnHai())) return; if (e.isComposing) return;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!h5fHits.length) return; h5fSel = (h5fSel + (e.key === 'ArrowDown' ? 1 : -1) + h5fHits.length) % h5fHits.length; h5fShow(); }
-  else if (e.key === 'Enter') { e.preventDefault(); h5fGo(h5fHits[h5fSel]); } else if (e.key === 'Escape') { e.target.value = ''; h5fShow(); } });
+  else if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.stopImmediatePropagation(); if (h5fHits[h5fSel]) h5fGo(h5fHits[h5fSel]); else if (e.target.value.trim()) shareToast(h5fOnHai() ? '찾는 칸이 없어요 · [🤖 AI 비서]로 물어보세요' : '찾는 칸이 없어요 · 다른 말로 쳐 보세요'); } else if (e.key === 'Escape') { if (e.target.value) { e.stopImmediatePropagation(); e.preventDefault(); } e.target.value = ''; h5fShow(); } }, true);
 document.addEventListener('click', e => { if (!e.target.closest) return; const b = e.target.closest('[data-h5f]'); if (b) { h5fGo(h5fHits[+b.dataset.h5f]); return; }
-  if (!e.target.closest('#h5f')) { const l = $('h5f-l'); if (l && !l.classList.contains('hidden')) { l.classList.add('hidden'); } } });
+  if (!e.target.closest('#h5f,#hai-f,#h5f-l')) { const l = $('h5f-l'); if (l && !l.classList.contains('hidden')) { l.classList.add('hidden'); } } });
 // ---------- 탭 안의 작은 메뉴 (정리하기 · 기록·통계) ----------
 const h5RulesOff = () => document.body.classList.contains('is-admin') && !document.body.classList.contains('is-super') ? ['sum', 'wx', 'stock', 'admin'] : [];   // 관리자(서버관리자 아님)는 규칙 관리에서 주문 정리 · 설정 · 백업만 (사용자 요청 2026-12-01)
 function subSet(tab, key, noScroll) {
@@ -15644,8 +15650,10 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
   try { A.msg = await P.run(); A.st = 'done'; } catch (er) { A.st = ''; A.err = (er && er.message) || '하지 못했어요'; } haiRedraw(id); });
 // 개선 메모 쓰기 (사용자 요청 2026-12-02): 연필을 누르면 AI 비서 입력 칸이 개선 메모 칸이 되고, 적으면 바로 아래 메모 목록에 남아요 (예전 메모 입력 칸은 없앴어요)
 // 좁은 휴대폰(400px 이하)은 📷 · 마이크 때문에 칸이 좁아서 안내 글자를 짧게 (한 줄로)
-function haiPh() { const q = $('hai-q'); if (!q) return; const on = $('hai').classList.contains('memo'), sm = innerWidth <= 400; q.placeholder = on ? (sm ? '메모 적기' : '개선 메모 적기') : (sm ? '적어 주세요' : '시킬 일을 적어 주세요'); }
-function haiMemoMode(on) { const h = $('hai'), b = $('hai-memo'); h.classList.toggle('memo', on); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = b.ariaLabel = on ? '개선 메모 그만 쓰기' : '개선 메모 쓰기';
+function haiPh() { const q = $('hai-q'); if (!q) return; const on = $('hai').classList.contains('memo'), go = $('hai').classList.contains('go'), sm = innerWidth <= 400; q.placeholder = on ? (sm ? '메모 적기' : '개선 메모 적기') : go ? (innerWidth <= 480 ? '어디로 갈까요?' : '어디로 갈까요? (예: 송장, 재고, 로즈마리)') : (sm ? '적어 주세요' : '시킬 일을 적어 주세요'); q.setAttribute('aria-label', on ? '개선 메모' : go ? '사이트 안에서 찾아가기' : 'AI 비서에게 시키기 · 물어보기'); }
+// [📍 바로 가기] [🤖 AI 비서] 칩 (사용자 요청 2026-12-03): 마지막에 고른 칩은 이 기기에 기억 (h5_hai_m)
+function haiMode(m, keep) { const h = $('hai'); if (!h) return; m = m === 'ai' ? 'ai' : 'go'; h.classList.toggle('go', m === 'go'); document.querySelectorAll('#hai-mode [data-haim]').forEach(b => b.setAttribute('aria-pressed', b.dataset.haim === m)); if (!keep) try { localStorage.setItem('h5_hai_m', m); } catch (e) {} haiPh(); try { h5fSel = 0; h5fShow(); } catch (e) {} }
+function haiMemoMode(on) { const h = $('hai'), b = $('hai-memo'); h.classList.toggle('memo', on); try { $('h5f-l').classList.add('hidden'); } catch (e) {} b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = b.ariaLabel = on ? '개선 메모 그만 쓰기' : '개선 메모 쓰기';
   $('hmfb').classList.toggle('hidden', !on); haiPh();
   if (on) { try { hmfbLoad(); } catch (e) {} setTimeout(() => $('hai-q').focus({ preventScroll: true }), 50); } }
 async function haiMemoSend(t) { t = String(t || '').trim(); if (!t) { shareToast('개선 메모를 적어 주세요'); return; }
@@ -15690,17 +15698,18 @@ async function haiAsk(text) { text = String(text || '').trim(); const imgs = hai
   } catch (e) { ans.innerHTML = (out ? haiFmt(haiSplit(out).text) : '') + `<p class="msg err">${esc(e.name === 'AbortError' ? '멈췄어요.' : e.message || '잠깐 연결이 끊겼어요. 다시 말해 주세요.')}</p>`; if (out) haiTurns.push({ role: 'assistant', content: out }); else { haiTurns.pop(); if (imgs.length && !haiImgs.length) { haiImgs = imgs; haiPv(); } } }
   finally { haiBusy = false; $('hai-send').disabled = false; log.scrollTop = log.scrollHeight; } }
 (() => { const f = $('hai-f'); if (!f) return; haiWelcome(); haiPh(); addEventListener('resize', haiPh);
-  f.addEventListener('submit', e => { e.preventDefault(); const v = $('hai-q').value; $('hai-q').value = ''; if ($('hai').classList.contains('memo')) haiMemoSend(v); else haiAsk(v); });
+  f.addEventListener('submit', e => { e.preventDefault(); if (h5fOnHai()) { if ($('hai-q').value.trim()) { h5fShow(); if (h5fHits.length) h5fGo(h5fHits[h5fSel] || h5fHits[0]); else shareToast('찾는 칸이 없어요 · [🤖 AI 비서]로 물어보세요'); } return; } const v = $('hai-q').value; $('hai-q').value = ''; if ($('hai').classList.contains('memo')) haiMemoSend(v); else haiAsk(v); });
+  let m0 = 'go'; try { m0 = localStorage.getItem('h5_hai_m') || 'go'; } catch (e) {} haiMode(m0, true);
+  $('hai-mode').addEventListener('click', e => { const b = e.target.closest('[data-haim]'); if (!b) return; haiMode(b.dataset.haim); $('hai-q').focus({ preventScroll: true }); });
   $('hai-q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); f.requestSubmit(); } });
   $('hai-log').addEventListener('click', e => { const im = e.target.closest('[data-haiimg]'); if (im) { const w = window.open(); if (w) { w.document.title = '사진'; w.document.body.style.cssText = 'margin:0;background:#111;display:grid;place-items:center;min-height:100vh'; const x = w.document.createElement('img'); x.src = im.src; x.style.cssText = 'max-width:100%;max-height:100vh'; w.document.body.appendChild(x); } return; }
     const b = e.target.closest('[data-haiq]'); if (b) haiAsk(b.dataset.haiq); });
-  $('hai-pic').addEventListener('click', () => { if (haiImgs.length >= HAI_IMG_MAX) { shareToast(`사진은 한 번에 ${HAI_IMG_MAX}장까지 올릴 수 있어요`); return; } $('hai-file').click(); });
+  $('hai-pic').addEventListener('click', () => { if (h5fOnHai()) haiMode('ai'); if (haiImgs.length >= HAI_IMG_MAX) { shareToast(`사진은 한 번에 ${HAI_IMG_MAX}장까지 올릴 수 있어요`); return; } $('hai-file').click(); });
   $('hai-file').addEventListener('change', e => { haiAddFiles(e.target.files); e.target.value = ''; });
   $('hai').addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
   $('hai').addEventListener('drop', e => { const fs = e.dataTransfer && e.dataTransfer.files; if (fs && fs.length && !$('hai').classList.contains('memo')) { e.preventDefault(); haiAddFiles(fs); } });
   $('hai-pv').addEventListener('click', e => { const b = e.target.closest('[data-haiimgx]'); if (!b) return; haiImgs.splice(+b.dataset.haiimgx, 1); haiPv(); });
   $('hai-q').addEventListener('paste', e => { const fs = [...((e.clipboardData && e.clipboardData.files) || [])]; if (fs.some(f => /^image\//.test(f.type)) && !$('hai').classList.contains('memo')) { e.preventDefault(); haiAddFiles(fs); } });
-  $('hai-new').addEventListener('click', () => { if (haiBusy && haiCtl) haiCtl.abort(); haiWelcome(); });
   $('hai-memo').addEventListener('click', () => haiMemoMode(!$('hai').classList.contains('memo')));
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = $('hai-mic');
   if (!SR) mic.hidden = true; else { let rec = null; mic.addEventListener('click', () => { if (rec) { rec.stop(); return; } rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = true; const base = $('hai-q').value;
