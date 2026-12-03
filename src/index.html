@@ -3419,7 +3419,7 @@ html.dark .bz-sw.on{background:var(--acc)}
 #stkretcard,#stkwstcard{display:none!important}
 #stklist:has(>.sgx){display:block!important}
 .sgx{width:100%;min-width:0}
-.sgx{--sgc:minmax(0,1fr) 76px 128px 56px;--tin:rgba(47,125,85,.13);--cin:#2a7350;--tret:rgba(214,59,59,.11);--cret:#c03434;--twst:rgba(110,118,113,.15);--cwst:#59615c;--tadj:rgba(25,113,194,.11);--cadj:#1b67b3;--rred:#fdeeee;--ramb:#fff5e3}
+.sgx{--sgc:minmax(0,1fr) 76px 136px 56px;--tin:rgba(47,125,85,.13);--cin:#2a7350;--tret:rgba(214,59,59,.11);--cret:#c03434;--twst:rgba(110,118,113,.15);--cwst:#59615c;--tadj:rgba(25,113,194,.11);--cadj:#1b67b3;--rred:#fdeeee;--ramb:#fff5e3}
 html.dark .sgx{--tin:rgba(110,200,150,.16);--cin:#86d3a6;--tret:rgba(240,110,110,.16);--cret:#f29a9a;--twst:rgba(190,198,193,.14);--cwst:#c3cac5;--tadj:rgba(110,170,240,.16);--cadj:#8fc0f2;--rred:rgba(232,72,74,.14);--ramb:rgba(245,159,0,.12)}
 .sgx-bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:2px auto 12px;max-width:1096px}
 .sgx-modes{display:flex;gap:6px}
@@ -3459,12 +3459,17 @@ html.dark .sgx{--tin:rgba(110,200,150,.16);--cin:#86d3a6;--tret:rgba(240,110,110
 html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
 .sgx-ip{display:flex;justify-content:center;min-width:0}
 .sgx-h .sgx-ip{font-size:12px}
-.sgx-pm{display:flex;align-items:center;gap:4px}
+.sgx-pm{display:flex;align-items:center;gap:4px;width:100%;min-width:0}
+.sgx-pm button{flex:none}
 .sgx-pm button{width:30px;height:32px;border-radius:8px;border:0;font:inherit;font-size:18px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 .sgx-pm button.m{background:var(--tret);color:var(--cret)}.sgx-pm button.p{background:var(--tin);color:var(--cin)}
 .sgx-pm button:disabled{opacity:.35;cursor:default}
-.sgx-pm b{min-width:52px;text-align:center;font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
-.sgx-pm b.p,.sgx-pm b.n{color:var(--cadj);font-weight:700}
+.sgx-pm b,.sgx-pm .sgx-aq{min-width:52px;text-align:center;font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+.sgx-pm b.p,.sgx-pm b.n,.sgx-pm .sgx-aq.p,.sgx-pm .sgx-aq.n{color:var(--cadj);font-weight:700}
+.sgx-pm .sgx-aq{flex:1 1 auto;width:0;min-width:0;height:32px;box-sizing:border-box;padding:0 4px;border:1px solid transparent;border-radius:8px;background:transparent;font:inherit;font-size:13px;font-weight:600;text-align:center;color:var(--ink)}
+.sgx-pm .sgx-aq::placeholder{color:var(--mute);opacity:1}
+.sgx-pm .sgx-aq:hover{border-color:var(--line)}.sgx-pm .sgx-aq:focus{outline:none;border-color:var(--cadj);background:var(--card)}
+.sgx-pm .sgx-aq.p,.sgx-pm .sgx-aq.n{background:var(--tadj)}.sgx-pm .sgx-aq.bad{border-color:var(--cret);background:var(--tret);color:var(--cret)}
 .sgx-in{display:flex;align-items:center;width:100%;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:0 8px;box-sizing:border-box}
 .sgx-in input{border:0!important;outline:0;width:100%;min-width:0;text-align:right;background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important;font:inherit;font-size:14px;color:var(--ink);height:100%}
 .sgx-in em{font-style:normal;font-size:12px;color:var(--mute);margin-left:3px;flex:none}
@@ -3500,10 +3505,10 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
   .sgx-dh{margin-bottom:4px}.sgx-ded{margin:2px 0 8px}
 }
 @media(max-width:600px){
-  .sgx{--sgc:minmax(0,1fr) 54px 102px 36px}
+  .sgx{--sgc:minmax(0,1fr) 54px 118px 36px}
   .stkcur:has(.sgx){padding-left:10px;padding-right:10px}
-  .sgx-r{gap:5px;padding:8px 8px}.sgx-pm{gap:3px}.sgx-g{padding:7px 10px}
-  .sgx-pm b{min-width:34px;font-size:12px}
+  .sgx-r{gap:5px;padding:8px 8px}.sgx-pm{gap:2px}.sgx-g{padding:7px 10px}
+  .sgx-pm b{min-width:34px;font-size:12px}.sgx-pm .sgx-aq{font-size:12px;padding:0 2px;letter-spacing:-.2px}
   .sgx-cur{font-size:13px}.sgx-days{font-size:12px}
   .sgx-h .lg{display:none}
   .sgx-mode{padding:5px 10px}.sgx-mode b{font-size:13.5px}
@@ -3512,11 +3517,12 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
   .sgx-bar{gap:8px}
 }
 @media(max-width:430px){
-  .sgx{--sgc:minmax(0,1fr) 58px 100px}
+  .sgx{--sgc:minmax(0,1fr) 56px 116px}
   .sgx-r>.sgx-nm{grid-column:1;grid-row:1/3}.sgx-r>.sgx-cur{grid-column:2;grid-row:1;align-self:end}.sgx-r>.sgx-days{grid-column:2;grid-row:2;align-self:start;text-align:right}.sgx-r>.sgx-ip{grid-column:3;grid-row:1/3}
   .sgx-r{row-gap:0}.sgx-h .sgx-days{font-size:11px}
 }
-@media(max-width:370px){.sgx{--sgc:minmax(0,1fr) 54px 96px}.sgx-r{gap:4px;padding:8px 6px}.sgx-pm b{min-width:30px}.sgx-nmb{font-size:14px}.sgx-mode{padding:5px 8px}.sgx-mode small{font-size:10.5px}}
+@media(max-width:370px){.sgx{--sgc:minmax(0,1fr) 50px 114px}.sgx-r{gap:4px;padding:8px 6px}.sgx-pm b{min-width:30px}.sgx-pm .sgx-aq{font-size:11.5px;letter-spacing:-.3px}.sgx-nmb{font-size:14px}.sgx-mode{padding:5px 8px}.sgx-mode small{font-size:10.5px}}
+@media(max-width:340px){.sgx{--sgc:minmax(0,1fr) 46px 106px}.sgx-r{gap:3px}.sgx-pm button{width:27px}.sgx-pm .sgx-aq{font-size:11px;letter-spacing:-.4px;padding:0 1px}}
 </style>
 </head>
 <body>
@@ -9154,7 +9160,7 @@ function sgPv(x) { const o = sgD[x.key] || {}, u = sgUnit(x), T = ['in', 'ret', 
   const a = sgAfter(x); return T.map(t => `<em class="sgx-tg t-${t}">${SG_T[t]} ${esc(sgSign(u, sgDd(t, o[t].v)))}</em>`).join('') + (a !== null ? `<b class="sgx-to">→ ${esc(stkShow(u, a))}</b>` : ''); }
 function sgRow(x) { const u = sgUnit(x), o = sgD[x.key] || {}, note = stkNote(x.key), sub = [x.today ? '오늘 −' + stkShow(u, x.today) : '', note].filter(Boolean);
   const inp = sgMode ? `<label class="sgx-in t-${sgMode}${o[sgMode] && o[sgMode].v ? ' has' : ''}"><input data-sgq="${esc(x.key)}" inputmode="${stkIsW(u) ? 'text' : 'decimal'}" autocomplete="off" placeholder="${stkIsW(u) ? '0kg' : '0'}" value="${o[sgMode] && o[sgMode].v ? esc(retFmtQ(u, o[sgMode].v)) : ''}" aria-label="${esc(x.key)} ${SG_T[sgMode]} 수량 (예: ${stkIsW(u) ? '2kg · 500g' : '3'})">${stkIsW(u) ? '' : `<em>${esc(u)}</em>`}</label>`
-    : `<span class="sgx-pm"><button type="button" class="m" data-sgpm="${esc(x.key)}" data-d="-1" aria-label="${esc(x.key)} 빼기"${x.cur === null && !(o.adj && o.adj.v > 0) ? ' disabled' : ''}>−</button><b class="${o.adj && o.adj.v ? (o.adj.v > 0 ? 'p' : 'n') : ''}">${o.adj && o.adj.v ? esc(sgSign(u, o.adj.v)) : '0'}</b><button type="button" class="p" data-sgpm="${esc(x.key)}" data-d="1" aria-label="${esc(x.key)} 더하기">+</button></span>`;
+    : `<span class="sgx-pm"><button type="button" class="m" data-sgpm="${esc(x.key)}" data-d="-1" aria-label="${esc(x.key)} 빼기"${x.cur === null && !(o.adj && o.adj.v > 0) ? ' disabled' : ''}>−</button><input class="sgx-aq${o.adj && o.adj.v ? (o.adj.v > 0 ? ' p' : ' n') : ''}" data-sgadj="${esc(x.key)}" inputmode="text" autocomplete="off" placeholder="0" value="${o.adj && o.adj.v ? esc(sgSign(u, o.adj.v)) : ''}" aria-label="${esc(x.key)} 조정 수량 직접 적기 (예: ${stkIsW(u) ? '+500g · −1kg' : '+3 · −2'})" title="직접 적어도 돼요 (예: ${stkIsW(u) ? '+500g · −1kg, 숫자만 = kg' : '+3 · −2'})"><button type="button" class="p" data-sgpm="${esc(x.key)}" data-d="1" aria-label="${esc(x.key)} 더하기">+</button></span>`;
   return `<div class="sgx-r ${sgCls(x)}" data-sgrow="${esc(x.key)}"><span class="sgx-nm"><span class="sgx-nmb" role="button" tabindex="0" data-sgopen="${esc(x.key)}" title="메모 · 이름 바꾸기 · 지우기">${esc(x.key)}</span>${sub.length ? `<small class="sgx-sub">${sub.map(esc).join(' · ')}</small>` : ''}<span class="sgx-pv" data-sgpv="${esc(x.key)}">${sgPv(x)}</span></span>
     <span class="sgx-cur">${x.cur === null ? '미입력' : esc(stkShow(u, x.cur))}</span><span class="sgx-ip">${inp}</span><span class="sgx-days">${sgDaysTxt(x)}</span></div>`; }
 function sgBar() { const why = sgMode === 'ret' || sgMode === 'wst' ? sgWhy[sgMode] : null;
@@ -9188,9 +9194,13 @@ document.addEventListener('input', e => { const t = e.target;
   if (t.dataset && t.dataset.sgq && sgMode) { const key = t.dataset.sgq, x = stkCompute().items.find(i => i.key === key); if (!x) return; const raw = t.value.trim(), q = raw ? retParse(raw, key, sgUnit(x)) : null, v = q && !q.err ? q.v : raw ? NaN : 0; const o = sgD[key] = sgD[key] || {};
     if (!v) delete o[sgMode]; else o[sgMode] = Object.assign({ v }, sgMode === 'ret' || sgMode === 'wst' ? { k: sgWhy[sgMode].k, t: sgWhy[sgMode].t } : { w: (o.in && o.in.w) || '' });
     const over = v > 0 && (sgMode === 'ret' || sgMode === 'wst') && x.cur !== null && v > x.cur; t.parentNode.classList.toggle('bad', (!!raw && isNaN(v)) || over); t.title = q && q.err ? q.err : over ? '지금 재고(' + stkShow(sgUnit(x), x.cur) + ')보다 많아요' : ''; if (!Object.keys(o).length) delete sgD[key]; sgMark(key, sgMode); sgRefresh(key); return; }
+  if (t.dataset && t.dataset.sgadj) { const key = t.dataset.sgadj, x = stkCompute().items.find(i => i.key === key); if (!x) return; const u = sgUnit(x), raw = t.value.trim().replace(/\s+/g, ''), neg = /^[-−–]/.test(raw), body = raw.replace(/^[-−–+]/, ''); const q = body ? retParse(body, key, u) : null, v = !body || /^0+([.,]0*)?\s*(k?g|[가-힣]{1,3})?$/i.test(body) ? 0 : q && !q.err ? (neg ? -q.v : q.v) : NaN; const o = sgD[key] = sgD[key] || {};
+    const over = v < 0 && (x.cur === null || x.cur + v < 0); t.classList.toggle('bad', isNaN(v) || over); t.title = q && q.err ? q.err : isNaN(v) ? (stkIsW(u) ? '예: +500g · −1kg (숫자만 = kg)' : '예: +3 · −2') : over ? (x.cur === null ? '재고를 아직 안 적은 품목은 뺄 수 없어요' : '지금 재고(' + stkShow(u, x.cur) + ')보다 많이 빼요') : '';
+    if (!isNaN(v)) { if (v) o.adj = { v: Math.round(v * 100) / 100 }; else delete o.adj; } t.classList.toggle('p', v > 0); t.classList.toggle('n', v < 0); if (!Object.keys(o).length) delete sgD[key]; sgMark(key, 'adj'); sgRefresh(key); return; }
   if (t.id === 'sgx-whyt') { const m = sgMode; sgWhy[m].t = t.value; Object.entries(sgD).forEach(([k, o]) => { if (o[m] && o[m].k === '기타') { o[m].t = t.value; sgMark(k, m); } }); } });
+document.addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.sgadj) setTimeout(() => { try { e.target.select(); } catch (er) {} }, 0); });
 document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('.sgx') && sgPend) setTimeout(() => { if (!sgTyping() && sgPend) renderStock(); }, 0); });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.sgopen) { e.preventDefault(); stkDrawerOpen(e.target.dataset.sgopen); return; } if (e.key !== 'Enter' || !e.target.dataset || !e.target.dataset.sgq) return; e.preventDefault(); const all = [...document.querySelectorAll('[data-sgq]')], i = all.indexOf(e.target); if (all[i + 1]) all[i + 1].focus(); else e.target.blur(); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.sgopen) { e.preventDefault(); stkDrawerOpen(e.target.dataset.sgopen); return; } if (e.key !== 'Enter' || !e.target.dataset || !(e.target.dataset.sgq || e.target.dataset.sgadj)) return; e.preventDefault(); const all = [...document.querySelectorAll(e.target.dataset.sgq ? '[data-sgq]' : '[data-sgadj]')], i = all.indexOf(e.target); if (all[i + 1]) all[i + 1].focus(); else e.target.blur(); });
 document.addEventListener('change', e => { if (e.target.id === 'sgx-ded') { sgDed = e.target.checked; document.querySelectorAll('[data-sgpv]').forEach(p => { const x = stkCompute().items.find(i => i.key === p.dataset.sgpv); if (x) p.innerHTML = sgPv(x); }); } });
 document.addEventListener('click', async e => { const t = e.target.closest && e.target.closest('.sgx [data-sgmode],.sgx [data-sgwhy],.sgx [data-sgsort],.sgx [data-sgpm],.sgx [data-sgopen],.sgx [data-sgclr],.sgx #sgx-send,.sgx [data-sgcopy],.sgx [data-sgiss]'); if (!t) return; const d = t.dataset;
   if (d.sgmode) { sgMode = sgMode === d.sgmode ? '' : d.sgmode; renderStock(); if (sgMode) setTimeout(() => { const f = document.querySelector('[data-sgq]'); if (f && matchMedia('(min-width:1000px)').matches) f.focus({ preventScroll: true }); }, 30); return; }
@@ -9209,6 +9219,8 @@ async function sgSend(btn) { const L = sgList(), m = $('sgx-msg'); if (!L.length
   const bad = L.find(e => e.etc && !e.why); if (bad) { m.className = 'msg err'; m.textContent = bad.key + ' ' + SG_T[bad.t] + ' 사유를 적어 주세요 (기타)'; return; }
   if (sgDed) { const C = stkCompute().items, ov = [...new Set(L.map(e => e.key))].map(k => { const x = C.find(i => i.key === k); if (!x || x.cur === null) return null; const a = L.filter(e => e.key === k).reduce((s2, e) => s2 + sgDd(e.t, e.v), x.cur); return a < 0 ? x.key + ' (' + stkShow(sgUnit(x), a) + ')' : null; }).filter(Boolean);
     if (ov.length) { m.className = 'msg err'; m.textContent = '재고보다 많이 빼요: ' + ov.join(', ') + ' · 무게는 숫자만 적으면 kg이에요 (예: 500g)'; return; } }
+  { const C = stkCompute().items, ov = L.filter(e => e.t === 'adj' && e.v < 0).map(e => { const x = C.find(i => i.key === e.key); if (!x) return null; if (x.cur === null) return x.key + ' (재고 미입력)'; const a = L.filter(f => f.key === e.key).reduce((s2, f) => s2 + (f.t === 'adj' || sgDed ? sgDd(f.t, f.v) : 0), x.cur); return a < 0 ? x.key + ' (' + stkShow(sgUnit(x), a) + ')' : null; }).filter(Boolean);
+    if (ov.length) { m.className = 'msg err'; m.textContent = '재고보다 많이 빼요: ' + ov.join(', '); return; } }
   try { ktWait(); } catch (er) { m.className = 'msg err'; m.textContent = er.message; return; }
   if (!confirmTap(btn, 'sgsend', L.length + '건 완료 · 한 번 더 누르면 반영돼요' + (sgDed ? ' (재고에도 반영)' : ''))) return;
   btn.disabled = true; btn.textContent = '반영하는 중…'; sgBusy = true; { const a = document.activeElement; if (a && a.closest && a.closest('.sgx')) a.blur(); } try { await sgFlush(); } catch (er) {} const now = new Date().toISOString(), day = isoDate(new Date()), ded = sgDed, by = retWho(), skip = [], retIt = [], wstIt = [], { items } = stkCompute(), rid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
