@@ -1506,7 +1506,6 @@ html.dark .utrash{background:rgba(255,255,255,.03);border-color:rgba(255,255,255
 .sg-tile.st-out .sg-low{background:#c4506d}
 .sg-days{display:block;font-size:11px;color:var(--mute)}
 .sg-days.soon{color:#c9542f;font-weight:700}
-.sg-l{display:contents}.sg-l>.sg-nm{order:-2}.sg-tile>b{order:-1}
 html.dark .sg-tile.st-low{background:rgba(216,97,60,.14)!important}html.dark .sg-tile.st-low b{color:#f3a183}
 /* 홈 알림 · 백업 */
 .hm-alert,.hm-bak{grid-column:1/-1}
@@ -2845,43 +2844,6 @@ html.dark #stklist .sg-group{margin:0 0 14px!important}
 html.dark #stklist .sg-tiles{grid-template-columns:repeat(auto-fill,minmax(min(118px,100%),1fr))!important;gap:8px!important}
 html.dark .sg-tile{min-height:66px!important;padding:10px 12px!important}
 html.dark .sg-tile.st-none b{color:#6f7a73!important}
-/* 휴대폰: 재고 품목을 줄(목록) 모양으로 (사용자 요청 2026-12-03) — 이름 왼쪽 · 숫자 오른쪽 · 부족/품절 배지는 숫자 옆 · PC는 그대로 칸 모양 */
-@media(max-width:760px){
-  html #stklist .sg-gh{margin:0 2px 6px}
-  html #stklist .sg-group>.sg-tiles{display:flex!important;flex-direction:column;gap:0!important;background:var(--card);border:1px solid var(--line);border-radius:var(--r2,14px);overflow:hidden}
-  html #stklist .sg-tile{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;align-content:center;column-gap:10px;row-gap:2px;min-height:48px!important;padding:9px 12px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none}
-  html #stklist .sg-tile:last-child{border-bottom:0!important}
-  html #stklist .sg-tile>*{grid-column:1}
-  html #stklist .sg-l{display:flex;flex-direction:column;gap:2px;min-width:0;grid-row:1}
-  html #stklist .sg-l>.sg-nm{order:0}
-  html #stklist .sg-nm{font-size:14.5px;line-height:1.35}
-  html #stklist .sg-tile b{grid-column:2;grid-row:1;font-size:17px;text-align:right;white-space:nowrap;padding:0}
-  html #stklist .sg-low{position:static;grid-column:3;grid-row:1;box-shadow:none}
-  html #stklist .sg-tile small,html #stklist .sg-tile .sg-note{font-size:11.5px;margin:0}
-  html #stklist .sg-tile.st-out{background:rgba(196,80,109,.07)!important;box-shadow:inset 3px 0 0 #c4506d!important}
-  html #stklist .sg-tile.st-none b{font-size:13.5px}
-  html #stklist .sg-tile.sel{outline:0;background:rgba(76,138,91,.1)!important;box-shadow:inset 3px 0 0 var(--moss,#4c8a5b)!important}
-  html.dark #stklist .sg-tile.sel{background:rgba(143,191,127,.12)!important}
-  #v-stock.editing #stklist .sg-tile{animation:none}
-  html #stklist .sg-tile{grid-template-columns:minmax(0,1fr) auto auto auto}
-  html #stklist .sg-pms{display:flex;grid-column:4;grid-row:1;gap:6px;margin-left:2px}
-  html #stklist .sg-tile:not(:has(.sg-low)) .sg-pms{grid-column:3/span 2}
-  .sg-pm{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:19px;font-weight:700;line-height:1;cursor:pointer;user-select:none;-webkit-user-select:none}
-  .sg-pm.pl{background:rgba(76,138,91,.13);color:#2f6b43}.sg-pm.mi{background:rgba(196,80,109,.11);color:#b0384c}
-  html.dark .sg-pm.pl{background:rgba(143,191,127,.18);color:#a9d99d}html.dark .sg-pm.mi{background:rgba(231,133,156,.16);color:#f3a3b6}
-  #v-stock.editing #stklist .sg-pms{display:none}
-  html #stklist .sg-tile.qk{background:rgba(76,138,91,.06)!important}
-  .sg-qk{padding:10px 12px 12px;border-bottom:1px solid var(--line);background:rgba(76,138,91,.06)}.sg-qk.out{background:rgba(196,80,109,.06)}
-  .sg-qkf{display:grid;grid-template-columns:auto minmax(0,1fr) 68px;gap:8px;align-items:center}
-  .sg-qkf b{font-size:13.5px;color:#2f6b43;white-space:nowrap}.sg-qk.out .sg-qkf b{color:#b0384c}
-  html.dark .sg-qkf b{color:#a9d99d}html.dark .sg-qk.out .sg-qkf b{color:#f3a3b6}
-  .sg-qkf input,.sg-qkf select{min-width:0;height:40px;font-size:16px;box-sizing:border-box}
-  .sg-qkf .btn{grid-row:2;min-height:40px}.sg-qkf [data-qkx]{grid-column:1/3;justify-self:end}.sg-qkf .pri{grid-column:3}
-  .sg-qk.out .sg-qkf .pri{background:#c4506d;border-color:#c4506d}
-  .sg-qk .msg:empty{display:none}.sg-qk .msg{margin:6px 0 0}
-}
-@media(max-width:380px){html #stklist .sg-tile{column-gap:7px;padding:8px 10px!important}html #stklist .sg-tile b{font-size:15.5px}html #stklist .sg-pms{gap:4px;margin-left:0}.sg-pm{width:30px;height:32px;font-size:17px}html #stklist .sg-nm{font-size:14px}}
-@media(min-width:761px){.sg-pms{display:none}}
 
 
 html.dark{background:var(--bg)}
@@ -9703,7 +9665,7 @@ function renderStock() {
   host.innerHTML = items.length ? gs.map(g => `<section class="sg-group" data-g="${esc(g)}"><div class="sg-gh"><span class="sg-grip" title="끌어서 순서 바꾸기">⠿</span><b>${esc(g)}</b><small>${groups.get(g).length}</small></div><div class="sg-tiles">` +
     groups.get(g).sort((a, b) => oidx(a.key) - oidx(b.key) || a.key.localeCompare(b.key, 'ko')).map(x => {
       const st = x.cur === null ? 'none' : x.cur <= 0 ? 'out' : x.low ? 'low' : 'ok';
-      return `<button class="sg-tile st-${st} ${sel === x.key ? 'sel' : ''}" data-stkpick="${esc(x.key)}"><span class="sg-l"><span class="sg-nm">${esc(x.key)}${stkNote(x.key) ? '<i class="sg-memo" title="' + esc(stkNote(x.key)) + '"></i>' : ''}</span>${x.today ? `<small>오늘 −${esc(stkShow(x.unit, x.today))}</small>` : ''}${stkNote(x.key) ? `<small class="sg-note">${esc(stkNote(x.key).split('\n')[0])}</small>` : ''}${x.days !== null ? `<small class="sg-days ${x.days < 3 ? 'soon' : ''}">약 ${x.days < 1 ? '1일 안' : Math.floor(x.days) + '일치'}</small>` : ''}</span><b>${x.cur === null ? '미입력' : esc(stkShow(x.unit, x.cur))}</b>${x.low ? '<em class="sg-low">부족</em>' : x.cur !== null && x.cur <= 0 ? '<em class="sg-low">품절</em>' : ''}<span class="sg-pms"><span class="sg-pm mi" role="button" tabindex="0" data-stkpm="out" aria-label="${esc(x.key)} 빼기">−</span><span class="sg-pm pl" role="button" tabindex="0" data-stkpm="in" aria-label="${esc(x.key)} 더하기">＋</span></span></button>`;
+      return `<button class="sg-tile st-${st} ${sel === x.key ? 'sel' : ''}" data-stkpick="${esc(x.key)}"><span class="sg-nm">${esc(x.key)}${stkNote(x.key) ? '<i class="sg-memo" title="' + esc(stkNote(x.key)) + '"></i>' : ''}</span><b>${x.cur === null ? '미입력' : esc(stkShow(x.unit, x.cur))}</b>${x.today ? `<small>오늘 −${esc(stkShow(x.unit, x.today))}</small>` : ''}${stkNote(x.key) ? `<small class="sg-note">${esc(stkNote(x.key).split('\n')[0])}</small>` : ''}${x.days !== null ? `<small class="sg-days ${x.days < 3 ? 'soon' : ''}">약 ${x.days < 1 ? '1일 안' : Math.floor(x.days) + '일치'}</small>` : ''}${x.low ? '<em class="sg-low">부족</em>' : x.cur !== null && x.cur <= 0 ? '<em class="sg-low">품절</em>' : ''}</button>`;
     }).join('') + '</div></section>').join('') : '<div class="stkempty">정리 탭에서 원본을 올리면 집계에 나온 품목이 여기에 자동으로 생겨요.<br>아직 주문이 없는 품목은 아래 재고 수정에서 이름을 적고 ＋로 넣으면 돼요.</div>';
   $('stksum').textContent = items.length ? items.filter(x => x.rec).length + ' / ' + items.length + '개 품목 입력됨' : '';
   $('stk-names').innerHTML = items.map(x => `<option value="${esc(x.key)}">`).join('');
@@ -9825,25 +9787,6 @@ document.addEventListener('click', e => {
   if (t.dataset.stkday) { stkDay = t.dataset.stkday; renderStkCal(stkCompute().items); }
 });
 document.addEventListener('input', e => { if (e.target.id === 'stk-n') stkCurLine(); });
-// 휴대폰 줄 옆 ＋ − (사용자 요청 2026-12-03): 누르면 그 줄 바로 아래에 수량 칸이 열려요 → [더하기] · [빼기]를 눌러야 바뀌어요 (잘못 눌러도 안 바뀌게) · 저장은 재고 수정의 ＋ − 와 같은 stkChange
-function stkQkClose() { document.querySelectorAll('#stklist .sg-qk').forEach(x => x.remove()); document.querySelectorAll('#stklist .sg-tile.qk').forEach(x => x.classList.remove('qk')); }
-function stkQkOpen(tile, kind) { const key = tile.dataset.stkpick, open = tile.nextElementSibling; const same = open && open.classList.contains('sg-qk') && open.dataset.kind === kind; stkQkClose(); if (same) return;
-  const x = stkCompute().items.find(i => i.key === key), w = x ? stkIsW(x.unit) : true, u = x ? (w ? 'kg' : x.unit) : 'kg', add = kind === 'in';
-  const d = document.createElement('div'); d.className = 'sg-qk ' + (add ? 'in' : 'out'); d.dataset.kind = kind; d.dataset.key = key;
-  d.innerHTML = `<form class="sg-qkf"><b>${add ? '＋ 더하기' : '− 빼기'}</b><input inputmode="decimal" autocomplete="off" placeholder="수량" aria-label="${esc(key)} ${add ? '더할' : '뺄'} 수량"><select aria-label="단위">${$('stk-u').innerHTML}</select><button type="button" class="btn sm" data-qkx>취소</button><button class="btn sm pri">${add ? '더하기' : '빼기'}</button></form><p class="msg" role="status"></p>`;
-  const sel = d.querySelector('select'); if (![...sel.options].some(o => o.value === u)) sel.insertAdjacentHTML('beforeend', `<option>${esc(u)}</option>`); sel.value = u;
-  tile.classList.add('qk'); tile.after(d); d.querySelector('input').focus({ preventScroll: true }); d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-document.addEventListener('click', e => { const pm = e.target.closest && e.target.closest('#stklist [data-stkpm]');
-  if (pm) { e.preventDefault(); e.stopPropagation(); if (!stkEditMode) stkQkOpen(pm.closest('.sg-tile'), pm.dataset.stkpm); return; }
-  if (e.target.closest && e.target.closest('#stklist [data-qkx]')) { stkQkClose(); } }, true);
-document.addEventListener('keydown', e => { const pm = e.target.closest && e.target.closest('#stklist [data-stkpm]'); if (pm && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); stkQkOpen(pm.closest('.sg-tile'), pm.dataset.stkpm); } if (e.key === 'Escape' && e.target.closest && e.target.closest('#stklist .sg-qk')) stkQkClose(); }, true);
-document.addEventListener('submit', async e => { const f = e.target.closest && e.target.closest('#stklist .sg-qkf'); if (!f) return; e.preventDefault();
-  const d = f.parentElement, m = d.querySelector('.msg'), q = f.querySelector('input').value.trim(); if (!q) { m.className = 'msg err'; m.textContent = '수량을 적어 주세요 (예: 2, 500g)'; f.querySelector('input').focus(); return; }
-  const btn = f.querySelector('.pri'); btn.disabled = true;
-  $('stk-n').value = d.dataset.key; $('stk-q').value = q; $('stk-u').value = f.querySelector('select').value; $('stkmsg').textContent = ''; $('stkmsg').className = 'msg';
-  await stkChange(d.dataset.kind); const r = $('stkmsg');
-  if (/ok/.test(r.className)) { shareToast('✓ ' + r.textContent); stkQkClose(); try { renderStock(); } catch (er) {} }
-  else { m.className = 'msg err'; m.textContent = r.textContent || '저장하지 못했어요'; btn.disabled = false; } });
 document.addEventListener('click', async e => {
   const t = e.target.closest('#stk-unitbtn,#su-addbtn,#su-reset,[data-unitdel]'); if (!t) return;
   const m = $('su-msg'), set = async (us, ok) => { try { await stkSaveUnits(us); m.className = 'msg ok'; m.textContent = ok; } catch (err) { m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + (err.message || err.code); } };
