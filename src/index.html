@@ -3601,6 +3601,14 @@ html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root b
 #sumost .so-br{display:inline}#sumost .so-br::before{content:""}
 @media(max-width:480px){#sumost{padding:12px 10px}#sumost .so-br{display:block}#sumost .ho-c span{line-height:1.2;text-align:center}}
 #sumost .hwi-box{max-height:360px}
+
+/* 재고 표: 묶음마다 칸 · 줄 바탕 색 없음 (사용자 요청 2026-12-03 · 남은 일수 글자 색만) */
+.sgx-tbl{background:none!important;border:0!important;border-radius:0!important;overflow:visible!important}
+.sgx-tbl>.sgx-h{background:none;border:0;padding-top:0;padding-bottom:6px}
+.sgx-gb{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.sgx-gb:last-child{margin-bottom:0}
+.sgx-gb>.sgx-r:first-child{border-top:0}
+.sgx-r.red,.sgx-r.amb{background:none!important}
 </style>
 </head>
 <body>
@@ -11815,7 +11823,8 @@ function sgTyping() { const a = document.activeElement; return !!a && !!a.closes
 function sgRender(items, gs, groups, oidx) { const host = $('stklist'); if (sgTyping()) { sgPend = true; return; } sgPend = false; sgSync();
   let rows;
   if (sgSort === 'urg') { const k = x => x.cur === null ? 1e9 : x.cur <= 0 ? -1 : x.days === null ? 1e8 : x.days; rows = items.slice().sort((a, b) => k(a) - k(b) || a.key.localeCompare(b.key, 'ko')).map(sgRow).join(''); }
-  else rows = gs.map(g => `<div class="sgx-g"><b>${esc(g)}</b><small>${groups.get(g).length}품목</small></div>` + groups.get(g).slice().sort((a, b) => oidx(a.key) - oidx(b.key) || a.key.localeCompare(b.key, 'ko')).map(sgRow).join('')).join('');
+  else rows = gs.map(g => `<div class="sgx-gb" role="rowgroup" aria-label="${esc(g)}">` + groups.get(g).slice().sort((a, b) => oidx(a.key) - oidx(b.key) || a.key.localeCompare(b.key, 'ko')).map(sgRow).join('') + '</div>').join('');   // 묶음마다 칸 · 묶음 이름 줄 없음 (사용자 요청 2026-12-03)
+  if (sgSort === 'urg') rows = `<div class="sgx-gb" role="rowgroup">${rows}</div>`;
   host.innerHTML = `<div class="sgx${sgMode ? ' m-' + sgMode : ''}"><div class="sgx-bar">${sgBar()}</div><div class="sgx-grid"><div class="sgx-tbl" role="table" aria-label="재고 표"><div class="sgx-r sgx-h" role="row"><span>품목</span><span class="sgx-cur">재고</span><span class="sgx-ip">${sgMode ? SG_T[sgMode] : '조정'}</span><span class="sgx-days">남은<i class="lg"> 일수</i></span></div>${rows}</div>
     <aside class="sgx-side"><div class="sgx-done${sgList().length ? '' : ' empty'}" id="sgx-done">${sgDoneHtml()}</div><div class="sgx-hist" id="sgx-hist">${sgHistHtml(items)}</div></aside></div></div>`;
   const h = $('stkhint'); if (h && !stkEditMode) h.innerHTML = '품목 이름을 누르면 메모 · 이름 바꾸기 · 지우기 창이 열려요 · ✎ 를 누르면 순서 바꾸기'; }
