@@ -1716,7 +1716,7 @@ html.dark .subtabs{background:rgba(28,36,30,.86);border-color:rgba(255,255,255,.
 .hm-noti{position:relative;white-space:nowrap}.hm-noti svg{flex:none;width:18px;height:18px}.hm-noti span{white-space:nowrap}.hm-noti .ntc{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#d9483b;color:#fff;font:700 12px/20px var(--body);text-align:center}.hm-noti .ntc.hidden{display:none}
 .tabs .tab{position:relative}.tbadge{position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:#d9483b;color:#fff;font:700 10.5px/17px var(--body);text-align:center;pointer-events:none;z-index:2}
 .icz{display:inline-flex;align-items:center;justify-content:center;gap:6px}.icz.hidden{display:none!important}.icz>.icz-h{display:none!important}.icz svg.bic{width:18px;height:18px;flex:none;pointer-events:none}button svg,a.btn svg{pointer-events:none}.btn.icz-o{padding-left:0;padding-right:0;width:38px;min-width:38px}.btn.sm.icz-o{width:34px;min-width:34px}.hm-ghost.icz-o{padding:13px 14px}
-.subtabs:not([data-subfor=hist]):not([data-subfor=market]):not([data-subfor=stock]):not([data-subfor=crm]):not([data-subfor=ana]) [data-subgo] span{display:none}
+.subtabs:not([data-subfor=hist]):not([data-subfor=market]):not([data-subfor=stock]):not([data-subfor=crm]):not([data-subfor=ana]):not([data-subfor=sum]):not([data-subfor=issue]) [data-subgo] span{display:none}.subtabs[data-subfor=run] .mn-anc span,.subtabs[data-subfor=rules] .mn-anc span{display:none}
 .hm-noti{padding:13px 14px!important}.hm-noti .ntc{position:absolute;top:-6px;right:-6px}
 .fold-c{position:relative}.fold-c > .sh{cursor:pointer}.fold-c > .sh:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}.foldt{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer}
 .foldt svg{width:20px;height:20px;transition:transform .2s;transform:rotate(180deg)}.fold-c.folded .foldt svg{transform:none}.fold-c.folded .foldt{color:var(--acc);border-color:var(--acc)}
@@ -3541,6 +3541,11 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
 .mn-sb{height:36px;border:0;border-radius:10px;padding:0 12px;font:inherit;font-size:13px;white-space:nowrap;background:var(--chip,rgba(0,0,0,.05));color:var(--ink);cursor:pointer}
 .mn-sb.on{background:var(--acc,#2f7d55);color:#fff}
 .mn-fx{font-size:12px;color:var(--mute);white-space:nowrap;padding:0 4px}
+.mn-r.cust{grid-template-columns:32px 32px 44px minmax(0,1fr) auto 32px}.mn-del{color:#c92a2a}
+.mn-add{margin:0 0 12px 6px;border-style:dashed}
+.mn-own{margin:2px 6px 6px;padding:8px 10px;border-radius:10px;background:rgba(47,125,85,.07);font-size:13px}
+.mn-bring{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 6px 4px;font-size:13px}.mn-bring span{white-space:nowrap}.mn-bring select{flex:1 1 200px;min-width:0;height:36px;border:1px dashed var(--acc,#2f7d55);border-radius:10px;padding:0 8px;background:var(--card);color:inherit;font:inherit;font-size:14px}
+.subtabs .mn-anc .mn-tic{width:19px;height:19px;flex:none}.mn-ownbar[hidden]{display:none!important}
 .mn-s{grid-template-columns:32px 32px 44px minmax(0,1fr) minmax(96px,150px)}
 .mn-nw{display:flex;flex-direction:column;gap:2px;min-width:0}.mn-nw small{font-size:11.5px;color:#1b67b3}html.dark .mn-nw small{color:#7fb3ec}
 .mn-to{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--mute);min-width:0}
@@ -3562,7 +3567,8 @@ header.top .tabs .tab.emo-ic::before{font-size:19px;line-height:22px}
 .mn-pcs button{flex:none;height:30px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
 .mn-pcs button.on{background:var(--acc,#2f7d55);border-color:var(--acc,#2f7d55);color:#fff}.mn-pe{margin:4px 0 0;padding:14px 8px;text-align:center;font-size:13px;color:var(--mute)}
 @media(max-width:600px){.mn-s{grid-template-columns:32px 32px 44px minmax(0,1fr)}.mn-s .mn-to{grid-column:3/-1;flex-direction:row;align-items:center;gap:8px}.mn-s .mn-to span{white-space:nowrap}.mn-pk{margin-left:0}}
-@media(max-width:460px){.mn-r{grid-template-columns:28px 28px 40px minmax(0,1fr);gap:4px;padding:5px 2px}.mn-r>.mn-sb,.mn-r>.mn-fx{grid-column:4;justify-self:start;height:32px}.mn-r>.mn-fx{display:none}.mn-s{grid-template-columns:28px 28px 40px minmax(0,1fr)}.mn-r .ibtn{width:28px}.mn-ic{width:40px}.mn-sb{padding:0 8px}.mn-t{padding:8px 6px 4px}}
+@media(max-width:560px){.subtabs .mn-anc .mn-tic{width:18px;height:18px}}
+@media(max-width:460px){.mn-r.cust>.mn-del{grid-column:4;grid-row:2;justify-self:end;height:32px}.mn-r.cust>.mn-sb{grid-row:2}.mn-r,.mn-r.cust{grid-template-columns:28px 28px 40px minmax(0,1fr);gap:4px;padding:5px 2px}.mn-r>.mn-sb,.mn-r>.mn-fx{grid-column:4;justify-self:start;height:32px}.mn-r>.mn-fx{display:none}.mn-s{grid-template-columns:28px 28px 40px minmax(0,1fr)}.mn-r .ibtn{width:28px}.mn-ic{width:40px}.mn-sb{padding:0 8px}.mn-t{padding:8px 6px 4px}}
 </style>
 </head>
 <body>
@@ -4013,7 +4019,7 @@ header.top .tabs .tab.emo-ic::before{font-size:19px;line-height:22px}
     </div>
     <div class="card mncard" data-sub="set" id="mncard">
       <div class="hh"><h2>메뉴 꾸미기</h2><span class="msg">순서 · 아이콘 · 이름 · 하위 메뉴 옮기기</span></div>
-      <p class="help">↑ ↓ 로 순서를 바꾸고, 아이콘 칸을 눌러 100가지 중에서 고르고, 이름 칸에 바로 적어요. 메뉴 옆 [하위 N ›]를 누르면 하위 메뉴가 나와요 — ‘있는 곳’을 바꾸면 다른 메뉴로 옮겨져요(화면 · 기능은 그대로). <b>모든 기기에 같이</b> 적용돼요.</p>
+      <p class="help">↑ ↓ 로 순서를 바꾸고, 아이콘 칸을 눌러 2,349가지 중에서 고르고, 이름 칸에 바로 적어요. 메뉴 옆 [하위 N ›]를 누르면 하위 메뉴가 나와요 — ‘있는 곳’을 바꾸면 다른 메뉴로 옮겨져요(화면 · 기능은 그대로). <b>모든 기기에 같이</b> 적용돼요.</p>
       <div id="mnlist"></div>
       <div class="row"><button class="btn sm iczno" type="button" id="mnreset">원래대로</button><span class="msg" id="mnmsg"></span></div>
     </div>
@@ -8159,46 +8165,67 @@ const MN_TABS = ['run', 'sum', 'stock', 'issue', 'crm', 'hist', 'ana', 'market']
 const MN_NAV = ['run', 'stock', 'crm', 'hist', 'ana', 'market'];   // 하위 메뉴가 있는 메뉴 = 하위 메뉴를 옮겨 갈 수 있는 곳
 const mnIcSvg = k => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${MN_IC[k]}"/></svg>`;
 const mnIcUrl = k => 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'><path d='${MN_IC[k]}'/></svg>`) + '")';
-const mnCfg = () => { const m = (typeof rules !== 'undefined' && rules && rules.menu) || {}; return { order: Array.isArray(m.order) ? m.order : [], tabs: m.tabs || {}, subs: m.subs || {}, sord: m.sord || {} }; };
+const mnCfg = () => { const m = (typeof rules !== 'undefined' && rules && rules.menu) || {}; return { order: Array.isArray(m.order) ? m.order : [], tabs: m.tabs || {}, subs: m.subs || {}, sord: m.sord || {}, cust: Array.isArray(m.cust) ? m.cust.filter(k => /^c\d+$/.test(k)) : [] }; };
+const MN_OWN = ['sum', 'issue'];   // 하위 메뉴가 없던 메뉴: 칸을 넣으면 화면 위에 칸 줄이 생기고 맨 앞 칸 = 원래 화면
+const mnIsC = t => /^c\d+$/.test(t);   // 새로 만든 메뉴 (c1, c2 …)
+const mnDest = c => MN_NAV.concat(MN_OWN, (c || mnCfg()).cust);   // 하위 메뉴를 둘 수 있는 메뉴
+const mnAllT = c => MN_TABS.concat((c || mnCfg()).cust);   // 순서를 바꿀 수 있는 메뉴
 let mnBtns = null, mnPT0 = null, mnBusy = false;
 function mnInit() { if (mnBtns) return; mnBtns = [];
   ['run', 'stock', 'crm', 'hist', 'ana', 'market'].forEach(t => { const nav = document.querySelector(`.subtabs[data-subfor="${t}"]`); if (!nav) return;
     nav.querySelectorAll(':scope > [data-subgo]').forEach(b => { b.dataset.mhome = t; const sp = b.querySelector('span'), sv = b.querySelector('svg'); mnBtns.push({ id: t + ':' + b.dataset.subgo, home: t, k: b.dataset.subgo, b, n0: sp ? sp.innerHTML : '', t0: String((sp || b).textContent || '').replace(/\s+/g, ' ').trim(), svg0: sv ? sv.outerHTML : '', ti0: b.getAttribute('title'), al0: b.getAttribute('aria-label') }); }); });
   document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => { const tn = [...b.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim()); b.dataset.n0 = tn ? tn.nodeValue.trim() : String(b.textContent || '').trim(); }); }
-const mnTo = (c, id) => { const s = c.subs[id], h = id.split(':')[0]; return s && MN_NAV.includes(s.to) ? s.to : h; };
+const mnTo = (c, id) => { const s = c.subs[id], h = id.split(':')[0]; return s && mnDest(c).includes(s.to) ? s.to : h; };
 function mnList(T, c) { if (!mnBtns) return []; c = c || mnCfg(); const ids = mnBtns.filter(x => mnTo(c, x.id) === T).map(x => x.id), ord = (c.sord[T] || []).filter(id => ids.includes(id)); ids.forEach(id => { if (!ord.includes(id)) ord.push(id); }); return ord; }
-const mnTabName = (t, c) => { c = c || mnCfg(); const b = document.querySelector(`.navs .tabs .tab[data-t="${t}"]`); return (c.tabs[t] && c.tabs[t].n) || (b && b.dataset.n0) || (mnPT0 && mnPT0[t]) || t; };
+const mnTabName = (t, c) => { c = c || mnCfg(); const b = document.querySelector(`.navs .tabs .tab[data-t="${t}"]`); return (c.tabs[t] && c.tabs[t].n) || (b && b.dataset.n0) || (mnPT0 && mnPT0[t]) || (mnIsC(t) ? '새 메뉴' : t); };
 const mnSubName = (x, c) => { c = c || mnCfg(); return (c.subs[x.id] && c.subs[x.id].n) || x.t0; };
 function mnOwnerOf(t, k) { return mnBtns ? mnTo(mnCfg(), t + ':' + k) : t; }
 function mnPark() { let p = $('mnpark'); if (!p) { p = document.createElement('div'); p.id = 'mnpark'; p.hidden = true; document.body.appendChild(p); } return p; }
-function mnApply() { mnInit(); const c = mnCfg(); if (!mnPT0) mnPT0 = Object.assign({}, PAGE_TITLE);
-  const nav = document.querySelector('.navs .tabs'); if (nav) { const ord = c.order.filter(t => MN_TABS.includes(t)); MN_TABS.forEach(t => { if (!ord.includes(t)) ord.push(t); }); let at = nav.querySelector('.tab[data-t=home]'); ord.forEach(t => { const b = nav.querySelector(`.tab[data-t="${t}"]`); if (b && at) { at.after(b); at = b; } }); }
-  document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => { const t = b.dataset.t, o = c.tabs[t] || {}, n = o.n || b.dataset.n0, tn = [...b.childNodes].find(x => x.nodeType === 3 && x.nodeValue.trim()); if (tn && tn.nodeValue !== n) tn.nodeValue = n; b.setAttribute('aria-label', n); b.title = n; PAGE_TITLE[t] = o.n || mnPT0[t];
-    if (o.ic && MN_IC[o.ic]) b.style.setProperty('--ic', mnIcUrl(o.ic)); else b.style.removeProperty('--ic'); const em = MN_EM[o.ic]; b.classList.toggle('emo-ic', !!em); if (em) b.dataset.emo = em; else delete b.dataset.emo; });
+// 새로 만든 메뉴 버튼: 누르면 안에 든 첫 칸 화면을 열어요 (화면은 그 칸의 원래 메뉴 것 그대로)
+function mnCustSync(c) { const nav = document.querySelector('.navs .tabs'); if (!nav) return;
+  nav.querySelectorAll('.tab.mn-ctab').forEach(b => { if (c.cust.includes(b.dataset.t)) return; if (b.classList.contains('on')) { const h = nav.querySelector('.tab[data-t=home]'); if (h) h.click(); } b.remove(); });
+  c.cust.forEach(k => { if (nav.querySelector(`.tab[data-t="${k}"]`)) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'tab mn-ctab'; b.dataset.t = k; b.dataset.n0 = ''; b.appendChild(document.createTextNode('새 메뉴')); b.addEventListener('click', () => mnCustGo(k)); nav.appendChild(b); }); }
+const mnCanSee = id => { try { return !h5TabOff().includes(id.split(':')[0]); } catch (e) { return true; } };
+function mnCustGo(k) { const c = mnCfg(), x = mnList(k, c).filter(mnCanSee).map(id => mnBtns.find(y => y.id === id)).find(y => y && !y.b.classList.contains('lay-off')); if (x) mnGo(x.home, x.k); }
+// 집계 보기 · 이슈 관리: 칸 줄(처음엔 없음)과 '원래 화면' 칸
+function mnOwnBar(T) { const sec = $('v-' + T); if (!sec) return null; let n = sec.querySelector(`:scope > .subtabs[data-subfor="${T}"]`); if (!n) { n = document.createElement('nav'); n.className = 'subtabs mn-ownbar'; n.dataset.subfor = T; n.setAttribute('role', 'tablist'); n.hidden = true; sec.prepend(n); } return n; }
+const MN_ANC = {};
+function mnAnc(O, c) { let b = MN_ANC[O]; if (!b) { b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.className = 'mn-anc'; b.dataset.mown = O; MN_ANC[O] = b; }
+  const o = c.tabs[O] || {}, nm = mnTabName(O, c), tb = document.querySelector(`.navs .tabs .tab[data-t="${O}"]`);
+  const h = (mnHas(o.ic) ? mnIcHtml(o.ic) : `<i class="mn-tic" style="--ic:${esc(tb ? getComputedStyle(tb).getPropertyValue('--ic').trim() : '')}"></i>`) + `<span>${esc(nm)}</span>`;
+  if (b.innerHTML !== h) b.innerHTML = h; b.title = nm + ' (원래 화면)'; b.setAttribute('aria-label', nm + ' 원래 화면'); return b; }
+function mnApply() { mnInit(); const c = mnCfg(); if (!mnPT0) mnPT0 = Object.assign({}, PAGE_TITLE); mnCustSync(c);
+  const nav = document.querySelector('.navs .tabs'); if (nav) { const all = mnAllT(c), ord = c.order.filter(t => all.includes(t)); all.forEach(t => { if (!ord.includes(t)) ord.push(t); }); let at = nav.querySelector('.tab[data-t=home]'); ord.forEach(t => { const b = nav.querySelector(`.tab[data-t="${t}"]`); if (b && at) { at.after(b); at = b; } }); }
+  document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => { const t = b.dataset.t, o = c.tabs[t] || {}, n = o.n || b.dataset.n0 || mnTabName(t, c), tn = [...b.childNodes].find(x => x.nodeType === 3 && x.nodeValue.trim()); if (tn && tn.nodeValue !== n) tn.nodeValue = n; b.setAttribute('aria-label', n); b.title = n; PAGE_TITLE[t] = o.n || mnPT0[t] || mnTabName(t, c);
+    if (o.ic && MN_IC[o.ic]) b.style.setProperty('--ic', mnIcUrl(o.ic)); else if (mnIsC(t) && !MN_EM[o.ic]) b.style.setProperty('--ic', mnIcUrl('folder')); else b.style.removeProperty('--ic'); const em = MN_EM[o.ic]; b.classList.toggle('emo-ic', !!em); if (em) b.dataset.emo = em; else delete b.dataset.emo; });
   mnBtns.forEach(x => { const o = c.subs[x.id] || {}, sp = x.b.querySelector('span'); if (sp) { if (o.n) sp.textContent = o.n; else if (sp.innerHTML !== x.n0) sp.innerHTML = x.n0; }
     if (o.n) { x.b.title = o.n; x.b.setAttribute('aria-label', o.n); } else { if (x.ti0 == null) x.b.removeAttribute('title'); else x.b.setAttribute('title', x.ti0); if (x.al0 == null) x.b.removeAttribute('aria-label'); else x.b.setAttribute('aria-label', x.al0); }
     const sv = x.b.querySelector('svg, .mn-emo'), want = mnHas(o.ic) ? mnIcHtml(o.ic) : x.svg0; if (sv && want && sv.outerHTML !== want) sv.outerHTML = want; });
-  MN_NAV.forEach(T => { const b = document.querySelector(`.navs .tabs .tab[data-t="${T}"]`); if (b) b.classList.toggle('menu-empty', !mnList(T, c).length); });
-  const cur = MN_NAV.find(t => $('v-' + t) && !$('v-' + t).classList.contains('hidden')); if (cur) mnNav(cur);
+  MN_NAV.concat(c.cust).forEach(T => { const b = document.querySelector(`.navs .tabs .tab[data-t="${T}"]`); if (b) b.classList.toggle('menu-empty', !mnList(T, c).filter(id => !mnIsC(T) || mnCanSee(id)).length); });
+  try { h5TabApply(); } catch (e) {}
+  const cur = MN_NAV.concat(MN_OWN).find(t => $('v-' + t) && !$('v-' + t).classList.contains('hidden')); if (cur) mnNav(cur);
   else { const on = document.querySelector('.navs .tabs .tab.on'); if (on && $('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[on.dataset.t] || ''; } }
 // 보고 있는 화면의 하위 메뉴 줄 = 그 하위 메뉴가 있는 메뉴(옮겨 간 곳)의 목록
-function mnNav(S) { if (!mnBtns || !MN_NAV.includes(S)) return; const sec = $('v-' + S); if (!sec || sec.classList.contains('hidden')) return; const nav = sec.querySelector(`.subtabs[data-subfor="${S}"]`); if (!nav) return;
-  const c = mnCfg(), cur = sec.dataset.cur, O = mnTo(c, S + ':' + cur), ids = mnList(O, c);
-  [...nav.querySelectorAll(':scope > [data-mhome]')].forEach(b => { if (!ids.includes(b.dataset.mhome + ':' + b.dataset.subgo)) mnPark().appendChild(b); });
+function mnNav(S) { const own = MN_OWN.includes(S); if (!mnBtns || !(own || MN_NAV.includes(S))) return; const sec = $('v-' + S); if (!sec || sec.classList.contains('hidden')) return; const nav = own ? mnOwnBar(S) : sec.querySelector(`.subtabs[data-subfor="${S}"]`); if (!nav) return;
+  const c = mnCfg(), cur = own ? '' : sec.dataset.cur, O = own ? S : mnTo(c, S + ':' + cur), ids = mnList(O, c), anc = MN_OWN.includes(O) && ids.length ? mnAnc(O, c) : null;
+  [...nav.querySelectorAll(':scope > [data-mhome], :scope > [data-mown]')].forEach(b => { if (b !== anc && !ids.includes(b.dataset.mhome + ':' + b.dataset.subgo)) mnPark().appendChild(b); });
+  if (anc) { if (nav.firstElementChild !== anc) nav.prepend(anc); anc.classList.toggle('on', own); anc.setAttribute('aria-selected', own); }
   ids.forEach(id => { const x = mnBtns.find(y => y.id === id); if (!x) return; if (nav.lastElementChild !== x.b) nav.appendChild(x.b); const on = x.home === S && x.k === cur; x.b.classList.toggle('on', on); x.b.setAttribute('aria-selected', on); });
+  if (own) nav.hidden = !ids.length;
   document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === O));
   if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[O] || ''; }
 function mnGo(A, k) { const tb = document.querySelector(`.tab[data-t="${A}"]`), sec = $('v-' + A); mnBusy = true; try { if (tb && sec && sec.classList.contains('hidden')) tb.click(); } finally { mnBusy = false; } subSet(A, k); }
-function mnAfterTab(T) { if (mnBusy || !mnBtns || !MN_NAV.includes(T)) return; const sec = $('v-' + T); if (!sec || sec.classList.contains('hidden')) return; const c = mnCfg(), ids = mnList(T, c); if (!ids.length) return;
+function mnAfterTab(T) { if (!mnBusy && mnBtns && MN_OWN.includes(T)) { mnNav(T); return; } if (mnBusy || !mnBtns || !MN_NAV.includes(T)) return; const sec = $('v-' + T); if (!sec || sec.classList.contains('hidden')) return; const c = mnCfg(), ids = mnList(T, c); if (!ids.length) return;
   if (ids.includes(T + ':' + sec.dataset.cur)) { mnNav(T); return; }
   const x = ids.map(id => mnBtns.find(y => y.id === id)).find(y => y && !y.b.classList.contains('lay-off')) || mnBtns.find(y => y.id === ids[0]); if (!x) return;
   if (x.home === T) subSet(T, x.k, true); else mnGo(x.home, x.k); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.subtabs [data-mhome]'); if (!b) return; const nav = b.closest('.subtabs'); if (b.dataset.mhome === nav.dataset.subfor) return; e.stopImmediatePropagation(); e.preventDefault(); mnGo(b.dataset.mhome, b.dataset.subgo); }, true);
 document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => b.addEventListener('click', () => { try { mnAfterTab(b.dataset.t); } catch (e) {} }));
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.subtabs [data-mown]'); if (!b) return; e.stopImmediatePropagation(); e.preventDefault(); const T = b.dataset.mown, tb = document.querySelector(`.navs .tabs .tab[data-t="${T}"]`); mnBusy = true; try { if (tb) tb.click(); } finally { mnBusy = false; } mnNav(T); }, true);   // '원래 화면' 칸
 // 규칙 관리 › 설정 › 메뉴 꾸미기 (편집 칸)
 let mnSel = 'crm', mnPick = '', mnNameT = 0;
-function mnClean(m) { ['tabs', 'subs'].forEach(g => Object.keys(m[g] || {}).forEach(k => { const o = m[g][k]; Object.keys(o).forEach(f => { if (o[f] === '' || o[f] == null) delete o[f]; }); if (!Object.keys(o).length) delete m[g][k]; })); Object.keys(m.sord || {}).forEach(k => { if (!(m.sord[k] || []).length) delete m.sord[k]; }); ['order', 'tabs', 'subs', 'sord'].forEach(g => { if (g === 'order' ? !(m.order || []).length : !Object.keys(m[g] || {}).length) delete m[g]; }); return m; }
-async function mnSave(fn, rerender, okMsg) { const keep = JSON.stringify(rules.menu || {}); const m = JSON.parse(keep); m.order = m.order || []; m.tabs = m.tabs || {}; m.subs = m.subs || {}; m.sord = m.sord || {}; if (fn) fn(m); rules.menu = mnClean(m); mnApply(); if (rerender !== false) mnRender(); const msg = $('mnmsg');
+function mnClean(m) { ['tabs', 'subs'].forEach(g => Object.keys(m[g] || {}).forEach(k => { const o = m[g][k]; Object.keys(o).forEach(f => { if (o[f] === '' || o[f] == null) delete o[f]; }); if (!Object.keys(o).length) delete m[g][k]; })); Object.keys(m.sord || {}).forEach(k => { if (!(m.sord[k] || []).length) delete m.sord[k]; }); ['order', 'tabs', 'subs', 'sord'].forEach(g => { if (g === 'order' ? !(m.order || []).length : !Object.keys(m[g] || {}).length) delete m[g]; }); if (!(m.cust || []).length) delete m.cust; return m; }
+async function mnSave(fn, rerender, okMsg) { const keep = JSON.stringify(rules.menu || {}); const m = JSON.parse(keep); m.order = m.order || []; m.tabs = m.tabs || {}; m.subs = m.subs || {}; m.sord = m.sord || {}; m.cust = m.cust || []; if (fn) fn(m); rules.menu = mnClean(m); mnApply(); if (rerender !== false) mnRender(); const msg = $('mnmsg');
   try { if (typeof rulesDoc !== 'undefined' && rulesDoc) { await rulesDoc.update({ 'rules.menu': clone(rules.menu), updatedAt: new Date().toISOString() }); try { const sv = JSON.parse(rulesSavedJ); sv.menu = clone(rules.menu); rulesSavedJ = JSON.stringify(sv); } catch (e) {} }
     if (msg) { msg.className = 'msg ok'; msg.textContent = (okMsg ? okMsg + ' · ' : '') + (typeof rulesDoc !== 'undefined' && rulesDoc ? '저장했어요 · 모든 기기에 같이 적용돼요' : '이 브라우저에만 저장했어요'); } }
   catch (er) { rules.menu = JSON.parse(keep); mnApply(); mnRender(); if (msg) { msg.className = 'msg err'; msg.textContent = '저장하지 못했어요: ' + (er.message || er); } } }
@@ -8225,32 +8252,39 @@ document.addEventListener('keydown', e => { const i = e.target.closest && e.targ
   else if (e.key === 'ArrowDown') { const f = first(); if (f) { e.preventDefault(); f.focus(); } }
   else if (e.key === 'Escape') { e.preventDefault(); if (i.value) { i.value = ''; mnPkQ = ''; mnPkFilter(pk, ''); } else { mnPick = ''; i.blur(); mnRender(); } } });
 function mnRender() { const box = $('mnlist'); if (!box) return; const a = document.activeElement; if (a && box.contains(a) && a.matches('input')) return; mnInit(); const c = mnCfg();
-  const ord = ['home'].concat(c.order.filter(t => MN_TABS.includes(t))); MN_TABS.forEach(t => { if (!ord.includes(t)) ord.push(t); });
-  if (!MN_NAV.includes(mnSel)) mnSel = 'crm';
-  const tRow = (t, i) => { const b = document.querySelector(`.navs .tabs .tab[data-t="${t}"]`); if (!b) return ''; const o = c.tabs[t] || {}, nm = mnTabName(t, c), fixed = t === 'home', cnt = MN_NAV.includes(t) ? mnList(t, c).length : -1, on = mnSel === t, pk = mnPick === 't:' + t;
+  const all = mnAllT(c), dest = mnDest(c), ord = ['home'].concat(c.order.filter(t => all.includes(t))); all.forEach(t => { if (!ord.includes(t)) ord.push(t); });
+  if (!dest.includes(mnSel)) mnSel = 'crm';
+  const tRow = (t, i) => { const b = document.querySelector(`.navs .tabs .tab[data-t="${t}"]`); if (!b) return ''; const o = c.tabs[t] || {}, nm = mnTabName(t, c), fixed = t === 'home', cust = mnIsC(t), cnt = dest.includes(t) ? mnList(t, c).length : -1, on = mnSel === t, pk = mnPick === 't:' + t;
     const ic = mnHas(o.ic) ? mnIcHtml(o.ic) : `<i class="mn-tic" style="--ic:${esc(getComputedStyle(b).getPropertyValue('--ic').trim())}"></i>`;
-    return `<div class="mn-r${on ? ' on' : ''}${cnt === 0 ? ' empty' : ''}"><button type="button" class="ibtn iczno" data-mn="tu:${t}"${fixed || i <= 1 ? ' disabled' : ''} aria-label="${esc(nm)} 위로">${MN_UP}</button><button type="button" class="ibtn iczno" data-mn="td:${t}"${fixed || i >= ord.length - 1 ? ' disabled' : ''} aria-label="${esc(nm)} 아래로">${MN_DN}</button>`
-      + `<button type="button" class="mn-ic iczno${pk ? ' on' : ''}" data-mn="tp:${t}" aria-expanded="${pk}" aria-label="${esc(nm)} 아이콘 바꾸기" title="아이콘 바꾸기">${ic}</button><input class="mn-in" data-mnn="t|${t}" value="${esc(nm)}" maxlength="12" autocomplete="off" aria-label="${esc(b.dataset.n0)} 메뉴 이름">`
-      + (cnt >= 0 ? `<button type="button" class="mn-sb iczno${on ? ' on' : ''}" data-mn="ts:${t}" aria-pressed="${on}">하위 ${cnt} ›</button>` : fixed ? '<span class="mn-fx">자리 고정</span>' : '<span class="mn-fx"></span>') + `</div>${pk ? mnPicker('t:' + t, o.ic) : ''}`; };
-  const ids = mnList(mnSel, c), opts = cur => MN_NAV.map(t => `<option value="${t}"${t === cur ? ' selected' : ''}>${esc(mnTabName(t, c))}</option>`).join('');
+    return `<div class="mn-r${on ? ' on' : ''}${cnt === 0 && !MN_OWN.includes(t) ? ' empty' : ''}${cust ? ' cust' : ''}"><button type="button" class="ibtn iczno" data-mn="tu:${t}"${fixed || i <= 1 ? ' disabled' : ''} aria-label="${esc(nm)} 위로">${MN_UP}</button><button type="button" class="ibtn iczno" data-mn="td:${t}"${fixed || i >= ord.length - 1 ? ' disabled' : ''} aria-label="${esc(nm)} 아래로">${MN_DN}</button>`
+      + `<button type="button" class="mn-ic iczno${pk ? ' on' : ''}" data-mn="tp:${t}" aria-expanded="${pk}" aria-label="${esc(nm)} 아이콘 바꾸기" title="아이콘 바꾸기">${ic}</button><input class="mn-in" data-mnn="t|${t}" value="${esc(nm)}" maxlength="12" autocomplete="off" aria-label="${esc(b.dataset.n0 || nm)} 메뉴 이름">`
+      + (cnt >= 0 ? `<button type="button" class="mn-sb iczno${on ? ' on' : ''}" data-mn="ts:${t}" aria-pressed="${on}">하위 ${cnt} ›</button>` : fixed ? '<span class="mn-fx">자리 고정</span>' : '<span class="mn-fx"></span>') + (cust ? `<button type="button" class="ibtn iczno mn-del" data-mn="tx:${t}" aria-label="${esc(nm)} 메뉴 지우기" title="메뉴 지우기 (한 번 더 누르기)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>` : '') + `</div>${pk ? mnPicker('t:' + t, o.ic) : ''}`; };
+  const ids = mnList(mnSel, c), opts = cur => dest.map(t => `<option value="${t}"${t === cur ? ' selected' : ''}>${esc(mnTabName(t, c))}</option>`).join('');
   const sRow = (id, j) => { const x = mnBtns.find(y => y.id === id); if (!x) return ''; const o = c.subs[id] || {}, nm = mnSubName(x, c), pk = mnPick === 's:' + id, to = mnTo(c, id);
     return `<div class="mn-r mn-s"><button type="button" class="ibtn iczno" data-mn="su:${id}"${j ? '' : ' disabled'} aria-label="${esc(nm)} 위로">${MN_UP}</button><button type="button" class="ibtn iczno" data-mn="sd:${id}"${j < ids.length - 1 ? '' : ' disabled'} aria-label="${esc(nm)} 아래로">${MN_DN}</button>`
       + `<button type="button" class="mn-ic iczno${pk ? ' on' : ''}" data-mn="sp:${id}" aria-expanded="${pk}" aria-label="${esc(nm)} 아이콘 바꾸기" title="아이콘 바꾸기">${mnHas(o.ic) ? mnIcHtml(o.ic) : x.svg0}</button>`
       + `<span class="mn-nw"><input class="mn-in" data-mnn="s|${id}" value="${esc(nm)}" maxlength="12" autocomplete="off" aria-label="${esc(x.t0)} 하위 메뉴 이름">${x.home !== to ? `<small>원래 ‘${esc(mnTabName(x.home, c))}’에 있던 칸이에요</small>` : ''}</span>`
       + `<label class="mn-to"><span>있는 곳</span><select data-mnto="${id}" aria-label="${esc(nm)} 있는 곳 (옮기기)">${opts(to)}</select></label></div>${pk ? mnPicker('s:' + id, o.ic) : ''}`; };
   box.innerHTML = `<div class="mn-t"><div class="mn-th"><b>메뉴</b><small>PC 왼쪽 · 휴대폰 아래 메뉴 · 홈과 규칙 관리는 자리 고정</small></div>${ord.map(tRow).join('')}</div>`
-    + `<div class="mn-t"><div class="mn-th"><b>하위 메뉴 · ${esc(mnTabName(mnSel, c))}</b><small>‘있는 곳’을 바꾸면 다른 메뉴로 옮겨져요</small></div>${ids.length ? ids.map(sRow).join('') : `<p class="help">하위 메뉴가 없어요 · 다른 메뉴에서 옮겨 올 수 있어요. 비어 있는 동안 이 메뉴는 메뉴 줄에서 숨겨져요.</p>`}</div>`;
+    + `<button type="button" class="btn sm iczno mn-add" id="mnadd">＋ 새 메뉴 만들기</button>`
+    + `<div class="mn-t"><div class="mn-th"><b>하위 메뉴 · ${esc(mnTabName(mnSel, c))}</b><small>‘있는 곳’을 바꾸면 다른 메뉴로 옮겨져요</small></div>`
+    + (MN_OWN.includes(mnSel) && ids.length ? `<p class="mn-own">📌 ‘${esc(mnTabName(mnSel, c))}’ 원래 화면은 칸 줄 맨 앞에 그대로 있어요</p>` : '')
+    + (ids.length ? ids.map(sRow).join('') : `<p class="help">${mnIsC(mnSel) ? '아직 비어 있어요 · 아래 ‘다른 메뉴의 칸 가져오기’로 칸을 넣어 주세요. 비어 있는 동안은 메뉴 줄에 안 보여요.' : MN_OWN.includes(mnSel) ? `지금은 ‘${esc(mnTabName(mnSel, c))}’ 화면 하나뿐이에요 · 아래에서 다른 메뉴의 칸을 가져오면 화면 위에 칸 줄이 생겨요.` : '하위 메뉴가 없어요 · 아래에서 다른 메뉴의 칸을 가져올 수 있어요. 비어 있는 동안 이 메뉴는 메뉴 줄에서 숨겨져요.'}</p>`)
+    + `<label class="mn-bring"><span>＋ 다른 메뉴의 칸 가져오기</span><select data-mnbring="${mnSel}" aria-label="‘${esc(mnTabName(mnSel, c))}’ 메뉴로 가져올 칸"><option value="">칸 고르기…</option>${mnBtns.filter(x => mnTo(c, x.id) !== mnSel).map(x => `<option value="${x.id}">${esc(mnSubName(x, c))} (지금 ${esc(mnTabName(mnTo(c, x.id), c))})</option>`).join('')}</select></label></div>`;
   if (mnPkQ || mnPkG !== 'all') mnPkFilter(box.querySelector('.mn-pk'), mnPkQ); }
-document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#mnlist [data-mn],#mnlist [data-mnic],#mnreset'); if (!t) return;
-  if (t.id === 'mnreset') { if (!confirmTap(t, 'mnreset', '한 번 더 누르면 메뉴 이름 · 아이콘 · 순서 · 옮긴 하위 메뉴를 모두 처음대로 돌려요')) return; mnPick = ''; mnSave(m => { m.order = []; m.tabs = {}; m.subs = {}; m.sord = {}; }, true, '처음대로 돌렸어요'); return; }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#mnlist [data-mn],#mnlist [data-mnic],#mnreset,#mnadd'); if (!t) return;
+  if (t.id === 'mnadd') { const c0 = mnCfg(); let n = 1; while (c0.cust.includes('c' + n)) n++; const k = 'c' + n; mnSel = k; mnPick = ''; mnSave(m => { m.cust = (m.cust || []).concat(k); m.tabs[k] = { n: '새 메뉴 ' + n, ic: 'folder' }; }, true, `‘새 메뉴 ${n}’을 만들었어요 · 아래에서 칸을 가져와 주세요`); return; }
+  if (t.id === 'mnreset') { if (!confirmTap(t, 'mnreset', '한 번 더 누르면 메뉴 이름 · 아이콘 · 순서 · 옮긴 하위 메뉴를 모두 처음대로 돌려요')) return; mnPick = ''; mnSave(m => { m.order = []; m.tabs = {}; m.subs = {}; m.sord = {}; m.cust = []; }, true, '처음대로 돌렸어요'); return; }
   const c = mnCfg();
   if (t.dataset.mnic !== undefined) { const ae = document.activeElement; if (ae && ae.matches && ae.matches('#mnlist [data-mnps]')) ae.blur(); mnPkQ = ''; const [tg, k] = t.dataset.mnic.split('|'), [g, ...rest] = tg.split(':'), id = rest.join(':'); mnPick = ''; mnSave(m => { const G = g === 't' ? m.tabs : m.subs; G[id] = Object.assign({}, G[id], { ic: mnHas(k) ? k : '' }); }); return; }
   const [act, ...rest] = t.dataset.mn.split(':'), id = rest.join(':');
   if (act === 'tp' || act === 'sp') { const k = (act === 'tp' ? 't:' : 's:') + id; mnPick = mnPick === k ? '' : k; mnPkQ = ''; mnPkG = 'all'; mnRender(); if (mnPick && matchMedia('(hover:hover) and (pointer:fine)').matches) { const i = document.querySelector('#mnlist [data-mnps]'); if (i) i.focus({ preventScroll: true }); } return; }
   if (act === 'ts') { mnSel = id; mnPick = ''; mnRender(); return; }
-  if (act === 'tu' || act === 'td') { const ord = c.order.filter(x => MN_TABS.includes(x)); MN_TABS.forEach(x => { if (!ord.includes(x)) ord.push(x); }); const i = ord.indexOf(id), j = i + (act === 'tu' ? -1 : 1); if (i < 0 || j < 0 || j >= ord.length) return; [ord[i], ord[j]] = [ord[j], ord[i]]; mnSave(m => { m.order = ord; }); return; }
+  if (act === 'tx') { const nm = mnTabName(id, c); if (!confirmTap(t, 'mndel' + id, `한 번 더 누르면 ‘${nm}’ 메뉴를 지워요 · 안에 있던 칸은 원래 메뉴로 돌아가요`)) return; if (mnSel === id) mnSel = 'crm'; mnPick = '';
+    mnSave(m => { m.cust = (m.cust || []).filter(k => k !== id); delete m.tabs[id]; delete m.sord[id]; m.order = (m.order || []).filter(k => k !== id); Object.keys(m.subs).forEach(s => { if (m.subs[s].to === id) m.subs[s] = Object.assign({}, m.subs[s], { to: '' }); }); }, true, `‘${nm}’ 메뉴를 지웠어요`); return; }
+  if (act === 'tu' || act === 'td') { const all = mnAllT(c), ord = c.order.filter(x => all.includes(x)); all.forEach(x => { if (!ord.includes(x)) ord.push(x); }); const i = ord.indexOf(id), j = i + (act === 'tu' ? -1 : 1); if (i < 0 || j < 0 || j >= ord.length) return; [ord[i], ord[j]] = [ord[j], ord[i]]; mnSave(m => { m.order = ord; }); return; }
   if (act === 'su' || act === 'sd') { const L = mnList(mnSel, c), i = L.indexOf(id), j = i + (act === 'su' ? -1 : 1); if (i < 0 || j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; mnSave(m => { m.sord[mnSel] = L; }); } });
-document.addEventListener('change', e => { const s = e.target.closest && e.target.closest('#mnlist [data-mnto]'); if (!s) return; const id = s.dataset.mnto, to = s.value, home = id.split(':')[0], x = mnBtns && mnBtns.find(y => y.id === id); if (!MN_NAV.includes(to)) return;
+document.addEventListener('change', e => { const s = e.target.closest && e.target.closest('#mnlist [data-mnto],#mnlist [data-mnbring]'); if (!s) return; const id = s.dataset.mnbring ? s.value : s.dataset.mnto, to = s.dataset.mnbring || s.value, home = id.split(':')[0], x = mnBtns && mnBtns.find(y => y.id === id); if (!id || !x || !mnDest().includes(to)) return;
   mnSave(m => { m.subs[id] = Object.assign({}, m.subs[id], { to: to === home ? '' : to }); Object.keys(m.sord).forEach(k => { m.sord[k] = (m.sord[k] || []).filter(v => v !== id); }); }, true, x ? `‘${mnSubName(x)}’ 칸을 ‘${mnTabName(to)}’ 메뉴로 옮겼어요` : ''); });
 document.addEventListener('input', e => { const inp = e.target.closest && e.target.closest('#mnlist [data-mnn]'); if (!inp) return; const [g, id] = inp.dataset.mnn.split('|'); let v = inp.value.replace(/\s+/g, ' ').trim().slice(0, 12);
   const m = clone(rules.menu || {}); m.tabs = m.tabs || {}; m.subs = m.subs || {}; m.order = m.order || []; m.sord = m.sord || {};
