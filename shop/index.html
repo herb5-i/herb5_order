@@ -2565,7 +2565,9 @@ html.dark .hmfb-st.new{background:rgba(217,72,59,.18);color:#f0a093}
 .hmi[data-s=T]{grid-column:span 2;grid-row:span 4}
 .hmi[data-s=X]{grid-column:1/-1;grid-row:span 6}
 .hmi.hm-auto{grid-row:span var(--hr,3)!important}.hmi[data-s=M]:has(.hw-ost):not(:has(.ho-list)){grid-row:span 3}@media(max-width:420px){.hmi[data-s=S] .hm-today .hm-slots{display:none}}.hmi[data-s=S] .hm-list .hm-empty{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding:4px 0;font-size:12.5px}
-.hw-host{display:block;width:100%;min-width:0}.hmi.hm-auto>.hw-host{height:100%;display:flex;flex-direction:column}.hmi.hm-auto>.hw-host>*{flex:1 0 auto}.hw-host.hm-meas{display:block!important;height:auto!important}.hmi>.hw-host>.hm-w{margin:0!important;width:100%;box-sizing:border-box}.hm-editing .hw-host{pointer-events:none}
+.hw-host{display:block;width:100%;min-width:0}.hmi>.hw-host{height:100%;display:flex;flex-direction:column;min-height:0}.hmi>.hw-host>*{flex:1 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;margin:0!important;box-sizing:border-box}
+.hmi>.hw-host>#hai{display:flex;flex-direction:column}.hmi>.hw-host .hai-log{flex:1 1 auto;min-height:0;max-height:none}.hmi>.hw-host>#hai>*:not(.hai-log){flex:0 0 auto}
+#hmg>#hmfb{grid-column:1/-1;overflow:hidden auto;overscroll-behavior:contain;margin:0;box-sizing:border-box}.hm-editing>#hmfb{display:none!important}.hmfb-pin{display:none!important}.hmi.hm-auto>.hw-host{height:100%;display:flex;flex-direction:column}.hmi.hm-auto>.hw-host>*{flex:1 0 auto}.hw-host.hm-meas{display:block!important;height:auto!important}.hmi>.hw-host>.hm-w{margin:0!important;width:100%;box-sizing:border-box}.hm-editing .hw-host{pointer-events:none}
 .hw-hostw .pagehead,.hw-host>.pagehead{margin:0!important}.hw-hostw .hw-host{flex:1}body.is-home.hm-nohd .pagehead{display:none}#hm-park{display:none!important}
 .hw-hostw .hello{margin:0 0 4px;font-size:13px;color:var(--acc);font-weight:700}
 .hw-dn{display:flex;align-items:center;gap:12px;flex:1;min-height:0}.hw-dn svg{width:82px;height:82px;flex:none}.hw-dn text{font:800 13px var(--body);fill:var(--ink)}
@@ -2599,8 +2601,8 @@ html.dark .hmfb-st.new{background:rgba(217,72,59,.18);color:#f0a093}
 .hw-mline textarea{font-size:17px!important;font-weight:700}
 .hw-ailog .hw-bub{margin-top:2px}
 html.dark .hw-sticky{background:color-mix(in srgb,#c99a2e 22%,var(--card))!important}
-.hmi>.hm-w{height:100%;width:100%;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;margin:0}
-.hmi>.hm-w .hm-list,.hmi>.hm-w .hm-alist{flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.hmi>.hm-w{height:100%;width:100%;box-sizing:border-box;overflow:hidden auto;overscroll-behavior:contain;display:flex;flex-direction:column;margin:0}
+.hmi>.hm-w .hm-list,.hmi>.hm-w .hm-alist{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
 .hmi>.hm-alert.calm{background:linear-gradient(180deg,#fffdf8,#faf7ef)!important}
 .hm-calm{margin:4px 0 0;font-size:13px;color:var(--mute)}
 .hmi[data-s=S] .hm-ring{display:none}
@@ -9908,7 +9910,8 @@ Object.assign(HM_W, {
 });
 const HM_HOSTK = ['hclock', 'tdx', 'hai'];
 // 위젯 목록이 칸보다 길면 반쯤 잘린 줄 없이 들어가는 줄까지만 보여요
-function hwFit() { document.querySelectorAll('#hmg .hmi:not(.hm-auto) .hm-w .hm-list,#hmg .hmi .hm-w .hw-chp').forEach(ul => { const card = ul.closest('.hm-w'), cs = getComputedStyle(card), cb = Math.min(ul.getBoundingClientRect().bottom, card.getBoundingClientRect().bottom - parseFloat(cs.paddingBottom || 0) - parseFloat(cs.borderBottomWidth || 0)) + 1;
+function hwFit() { document.querySelectorAll('#hmg .hmi .hm-w .hm-list,#hmg .hmi .hm-w .hw-chp').forEach(ul => [...ul.children].forEach(li => { li.style.display = ''; })); }
+function hwFitOld() { document.querySelectorAll('#hmg .hmi:not(.hm-auto) .hm-w .hm-list,#hmg .hmi .hm-w .hw-chp').forEach(ul => { const card = ul.closest('.hm-w'), cs = getComputedStyle(card), cb = Math.min(ul.getBoundingClientRect().bottom, card.getBoundingClientRect().bottom - parseFloat(cs.paddingBottom || 0) - parseFloat(cs.borderBottomWidth || 0)) + 1;
   const L = [...ul.children]; L.forEach(li => { li.style.display = ''; }); let cut = false; L.forEach((li, i) => { if (!cut && i > 0 && li.getBoundingClientRect().bottom > cb) cut = true; if (cut) li.style.display = 'none'; }); }); }
 let hwFitT = 0; addEventListener('resize', () => { clearTimeout(hwFitT); hwFitT = setTimeout(hwFit, 150); });
 HM_WAPPS.splice(0, HM_WAPPS.length, 'clock', 'tdo', 'ai', 'ost', 'run', 'sum', 'stock', 'ret', 'sale', 'issue', 'claim', 'crm', 'biz', 'kakao', 'stm', 'hist', 'ana', 'market', 'wx', 'cal', 'memo');
@@ -9927,14 +9930,23 @@ Object.assign(HM_XICON, {
 let hmPark = null, hmPhSlot = null;
 function hmHostInit() { if (hmPark) return; hmPark = document.createElement('div'); hmPark.id = 'hm-park'; hmPark.hidden = true; $('v-home').appendChild(hmPark); const ph = document.querySelector('.pagehead'); if (ph) { hmPhSlot = document.createComment('pagehead'); ph.parentNode.insertBefore(hmPhSlot, ph); } }
 const hmHostEl = k => k === 'hclock' ? document.querySelector('.pagehead') : $(k === 'tdx' ? 'todo' : 'hai');
-function hmHostPark() { hmHostInit(); ['tdx', 'hai'].forEach(k => { const el = hmHostEl(k); if (el && el.closest('#hmg')) hmPark.appendChild(el); }); const ph = hmHostEl('hclock'); if (ph && hmPhSlot && ph.closest('#hmg')) hmPhSlot.parentNode.insertBefore(ph, hmPhSlot.nextSibling); }
+function hmHostPark() { hmHostInit(); hmfbBack(); ['tdx', 'hai'].forEach(k => { const el = hmHostEl(k); if (el && el.closest('#hmg')) hmPark.appendChild(el); }); const ph = hmHostEl('hclock'); if (ph && hmPhSlot && ph.closest('#hmg')) hmPhSlot.parentNode.insertBefore(ph, hmPhSlot.nextSibling); }
 function hmHostPlace() { if (!$('hmg')) return; hmHostInit(); const home = document.body.classList.contains('is-home'), slot = k => document.querySelector('#hmg .hw-host[data-host="' + k + '"]');
   ['tdx', 'hai'].forEach(k => { const el = hmHostEl(k), s = slot(k); if (!el || el.closest('#aip')) return; if (s) { if (el.parentNode !== s) s.appendChild(el); } else if (el.parentNode !== hmPark) hmPark.appendChild(el); });
   const ph = hmHostEl('hclock'), s = slot('hclock'); if (ph) { if (home && s) { if (ph.parentNode !== s) s.appendChild(ph); } else if (ph.closest('#hmg') && hmPhSlot) hmPhSlot.parentNode.insertBefore(ph, hmPhSlot.nextSibling); }
-  document.body.classList.toggle('hm-nohd', home && !s); hmAutoRows(); }
+  document.body.classList.toggle('hm-nohd', home && !s); hmAutoRows(); hmfbPlace(); }
+// 개선 메모 (사용자 요청 2026-12-03 '고정 풀고 누르면 밑에'): AI 비서 위젯 바로 아래 줄에 열어요 · 홈 꾸미기 땐 숨김 · 그 밖엔 원래 자리
+let hmfbSlot = null;
+function hmfbBack() { const f = $('hmfb'); if (!f) return; if (!hmfbSlot) { hmfbSlot = document.createComment('hmfb'); f.parentNode.insertBefore(hmfbSlot, f); } if (f.closest('#hmg')) hmfbSlot.parentNode.insertBefore(f, hmfbSlot.nextSibling); }
+function hmfbPlace() { const f = $('hmfb'), h = $('hai'); if (!f || !h) return; const host = h.closest('#hmg .hw-host'), it = host && host.closest('.hmi');
+  if (it) { if (f.previousElementSibling !== it) it.after(f); } else hmfbBack(); }
+function hmfbFit() { const f = $('hmfb'), g = $('hmg'); if (!f || !g || f.parentNode !== g || f.classList.contains('hidden')) return; const cs = getComputedStyle(g), rh = parseFloat(cs.gridAutoRows) || 84, gap = parseFloat(cs.rowGap) || 14;
+  f.style.gridRow = 'span 1'; const n = Math.min(6, Math.max(2, Math.ceil((f.scrollHeight + gap) / (rh + gap)))); f.style.gridRow = 'span ' + n; }
+addEventListener('resize', () => { try { hmfbFit(); } catch (e) {} });
 // 시계 · To Do · AI 비서 칸은 내용 높이만큼 칸 줄을 써요 (To Do 목록을 열면 같이 커져요)
 let hmAutoRO = null, hmAutoT = 0;
 function hmAutoRows() { const g = $('hmg'); if (!g) return; if (!hmAutoRO && window.ResizeObserver) hmAutoRO = new ResizeObserver(() => { cancelAnimationFrame(hmAutoT); hmAutoT = requestAnimationFrame(hmAutoFit); });
+  g.querySelectorAll('.hm-auto').forEach(i => { i.classList.remove('hm-auto'); i.style.removeProperty('--hr'); }); return;   // 사용자 요청 2026-12-03: 칸은 크기 그대로 · 안에서 내려 보기
   g.querySelectorAll('.hmi .hw-host').forEach(h => { const i = h.closest('.hmi'); i.classList.add('hm-auto'); const c = h.firstElementChild; if (c && hmAutoRO && !c._hmro) { c._hmro = 1; hmAutoRO.observe(c); } }); hmAutoFit(); }
 function hmAutoFit() { const g = $('hmg'); if (!g) return; const cs = getComputedStyle(g), rh = parseFloat(cs.gridAutoRows) || 84, gap = parseFloat(cs.rowGap) || 14;
   g.querySelectorAll('.hmi.hm-auto').forEach(i => { const h = i.querySelector('.hw-host'), c = h && h.firstElementChild; if (!c) return; h.classList.add('hm-meas'); const ch = c.offsetHeight; h.classList.remove('hm-meas'); const w = h.parentElement && h.parentElement.classList.contains('hm-w') ? h.parentElement : null, ws = w ? getComputedStyle(w) : null, hh = ch + (ws ? parseFloat(ws.paddingTop) + parseFloat(ws.paddingBottom) + parseFloat(ws.borderTopWidth) + parseFloat(ws.borderBottomWidth) : 0), n = Math.max(1, Math.ceil((hh + gap) / (rh + gap))); if (i.style.getPropertyValue('--hr') !== String(n)) i.style.setProperty('--hr', n); }); }
@@ -16154,8 +16166,8 @@ function haiPh() { const q = $('hai-q'); if (!q) return; const on = $('hai').cla
 // [📍 바로 가기] [🤖 AI 비서] 칩 (사용자 요청 2026-12-03): 마지막에 고른 칩은 이 기기에 기억 (h5_hai_m)
 function haiMode(m, keep) { const h = $('hai'); if (!h) return; m = m === 'ai' ? 'ai' : 'go'; h.classList.toggle('go', m === 'go'); document.querySelectorAll('#hai-mode [data-haim]').forEach(b => b.setAttribute('aria-pressed', b.dataset.haim === m)); if (!keep) try { localStorage.setItem('h5_hai_m', m); } catch (e) {} haiPh(); try { h5fSel = 0; h5fShow(); } catch (e) {} }
 function haiMemoMode(on) { const h = $('hai'), b = $('hai-memo'); h.classList.toggle('memo', on); try { $('h5f-l').classList.add('hidden'); } catch (e) {} b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = b.ariaLabel = on ? '개선 메모 그만 쓰기' : '개선 메모 쓰기';
-  $('hmfb').classList.toggle('hidden', !on); haiPh();
-  if (on) { try { hmfbLoad(); } catch (e) {} setTimeout(() => $('hai-q').focus({ preventScroll: true }), 50); } }
+  try { hmfbPlace(); } catch (e) {} $('hmfb').classList.toggle('hidden', !on); try { hmfbFit(); } catch (e) {} haiPh();
+  if (on) { try { hmfbLoad(); } catch (e) {} setTimeout(() => $('hai-q').focus({ preventScroll: true }), 50); setTimeout(() => { const f = $('hmfb'); if (f && f.closest('#hmg')) { const r = f.getBoundingClientRect(); if (r.top > innerHeight - 120) f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 150); } }
 async function haiMemoSend(t) { t = String(t || '').trim(); if (!t) { shareToast('개선 메모를 적어 주세요'); return; }
   const wel = $('hai-log').querySelector('.hai-wel'); if (wel) wel.remove();
   haiAdd('hai-me', '✏️ ' + esc(t).replace(/\n/g, '<br>')); const b = haiAdd('hai-bot', '<span class="aip-dots"><span></span><span></span><span></span></span>'), m = $('hmfb-msg');
@@ -16230,7 +16242,7 @@ const FB_STAT = [['memo', '메모됨', '새로 들어와 아직 처리 전'], ['
 let hmfbF = null, hmfbOpenN = new Set();
 function hmfbStat(x, N = hmfbNotes) { const n = N[String(x.no)];
   if (!n || !n.st) return n && n.t ? 'doing' : 'memo'; return n.st === 'hold' ? 'hold' : n.st === 'done' ? 'done' : 'doing'; }   // AI가 적은 처리 내용(fb_notes.json)으로만 정해요
-function hmfbRender() {
+function hmfbRender() { setTimeout(hmfbFit, 0);
   const box = $('hmfb-list'); if (!box) return;
   if (!hmfbOk()) { box.innerHTML = '<p class="hw-foot">로그인한 웹 버전에서 카페24 중계 서버가 연결되면 메모가 모여요</p>'; return; }
   const FARM = hmfbSite === 'farm', SRC = FARM ? hmfbFL : hmfbL, N = FARM ? hmfbFN : hmfbNotes, NW = FARM ? [] : fbnNew();
