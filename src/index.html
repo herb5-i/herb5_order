@@ -1899,7 +1899,7 @@ html.dark .tipbub{background:#eef2ea;color:#1b221d}
 .ho-c{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:8px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card,#fff);color:var(--c);font:inherit;cursor:pointer}
 .ho-c span{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;opacity:.9}.ho-c b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}.ho-c .mva{font-style:normal;margin-left:2px}
 .ho-c.on{background:var(--c);border-color:var(--c);color:#fff}.ho-c:focus-visible{outline:2px solid var(--c);outline-offset:2px}.ho-c:disabled{cursor:default;opacity:.7}
-html.dark .ho-c{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.1);filter:brightness(1.35)}html.dark .ho-c.on{filter:none;color:#fff}
+html.dark .ho-c{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.1);filter:brightness(1.35)}html.dark .ho-c.on{filter:none;color:#fff;background:var(--c);border-color:var(--c)}
 .ho-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}.ho-ttl{font-size:14.5px;margin-right:2px}
 .ho-dt{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mute)}.ho-dt input{height:32px;border:1px solid var(--line);border-radius:10px;padding:0 6px;font:inherit;font-size:13px;color:var(--ink);background:var(--card,#fff);min-width:0}
 .ho-dx{width:26px;height:26px;border-radius:99px;border:1px solid var(--line);background:var(--card,#fff);color:var(--mute);cursor:pointer;padding:0;line-height:1}
@@ -3593,6 +3593,14 @@ html.dark:root body.st-on .subtabs{background:#1c221f!important}
 html.dark:root body.st-on .subtabs [data-subgo].on,html.dark:root body.st-on .subtabs button.on{background:#323c35!important;box-shadow:0 1px 3px rgba(0,0,0,.5)!important}
 @media(max-width:560px){.stgrp{gap:3px;padding:5px;border-radius:17px}.stgrp button{height:42px;font-size:13.5px;gap:5px;border-radius:13px}.stgrp button .mn-tic{width:17px;height:17px}
 html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root body.st-on .subtabs button{height:50px;border-radius:10px}}
+
+/* 집계 보기 위 주문 처리 현황 (사용자 요청 2026-12-03 · 입금전 ~ 배송대기 5칸) */
+#sumost{padding:14px 16px;margin-bottom:12px}#sumost:empty{display:none}
+#sumost .hm-w{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important;min-height:0!important}
+#sumost .ho-g{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#sumost .so-br{display:inline}#sumost .so-br::before{content:""}
+@media(max-width:480px){#sumost{padding:12px 10px}#sumost .so-br{display:block}#sumost .ho-c span{line-height:1.2;text-align:center}}
+#sumost .hwi-box{max-height:360px}
 </style>
 </head>
 <body>
@@ -3811,6 +3819,7 @@ html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root b
   </section>
 
   <section id="v-sum" class="hidden">
+    <div class="card sumost" id="sumost"></div>
     <div id="sumbody"><div class="card sumempty">정리 탭에서 원본 엑셀을 올리면 여기에 집계가 나와요.</div></div>
     <div class="card sumtop">
       <div class="scaltog-w"><button type="button" class="scaltog" id="scaltog" aria-expanded="false" title="달력 펼치기 (다른 날 보기)" aria-label="달력 펼치기 (다른 날 보기)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
@@ -4493,6 +4502,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   if (b.dataset.t === 'hist') { renderHist(); try { if (stkOpen()) renderStock(); } catch (e) {} }
   if (b.dataset.t === 'market') { renderMarket(); if ($('v-market').dataset.cur === 'auc') { try { aucShow(); } catch (e) {} } }
   try { stMark(b.dataset.t); } catch (e) {}
+  try { if (b.dataset.t === 'sum') sumOstRender(); else sumOstClear(); } catch (e) {}
 });
 // ---------- 통계 = 기록·통계 · 분석 · 시장 묶음 (사용자 요청 2026-12-03) ----------
 // 메뉴 줄엔 '통계' 하나만, 화면 위에 묶음 줄 [기록] [분석] [시장] + 아래 원래 하위 메뉴 줄(붙은 단추 모양). 화면 · 기능 · 등급별 탭(hist · ana · market)은 그대로
@@ -8364,7 +8374,20 @@ function hoFit() { const g0 = $('hmg'); if (!g0) return; const gs = getComputedS
     const cut = Math.floor((blank - 2) / (rh + gap)); if (cut > 0) { card.style.gridRow = 'span ' + Math.max(4, span - cut); card.dataset.fit = '1'; } else delete card.dataset.fit; }); }
 let hoFitT = 0; try { new MutationObserver(() => { cancelAnimationFrame(hoFitT); hoFitT = requestAnimationFrame(hoFit); }).observe(document.getElementById('hmg') || document.body, { childList: true, subtree: true }); } catch (e) {}
 window.addEventListener('resize', () => { cancelAnimationFrame(hoFitT); hoFitT = requestAnimationFrame(hoFit); });
-function homeSoon() { if (!homeOpen()) return; clearTimeout(homeTimer); homeTimer = setTimeout(renderHome, 120); }
+// ---------- 집계 보기 위 주문 처리 현황 (사용자 요청 2026-12-03) ----------
+// 홈 위젯(HW.ost)을 그대로 그려서 입금전 ~ 배송대기 5칸만 남겨요 · 홈 위젯은 그대로 · 같은 입력칸 id가 두 군데 생기지 않게 보는 쪽만 그려요
+const SO_K = ['N00', 'N10', 'N22', 'N20', 'N21'], SO_BR = { N10: ['상품', '준비중'], N22: ['배송', '보류중'], N20: ['배송', '준비중'], N21: ['배송', '대기'] };
+let soT = 0;
+function sumOpen() { return $('v-sum') && !$('v-sum').classList.contains('hidden'); }
+function sumOstPlace() { const box = $('sumost'), sec = $('v-sum'); if (!box || !sec) return; const st = sec.querySelector(':scope > .subtabs'); if (st) { if (st.previousElementSibling !== box) sec.insertBefore(box, st); } else if (sec.firstElementChild !== box) sec.prepend(box); }
+function sumOstClear() { const box = $('sumost'); if (box && box._h) { box.innerHTML = ''; box._h = ''; } }
+function sumOstRender() { const box = $('sumost'); if (!box || !sumOpen()) return; sumOstPlace();
+  const a = document.activeElement; if (a && box.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+  const hw = document.querySelector('#hmg .hw-ost'); if (hw) { const it = hw.closest('.hmi'); hw.outerHTML = '<div class="hm-w"></div>'; if (it) it._h = ''; }   // 홈에 돌아가면 다시 그려져요
+  if (!SO_K.includes(hoSt)) { hoSt = 'N20'; mvOpen = ''; }
+  let h = ''; try { h = HW.ost(); } catch (e) { return; } if (box._h === h) return; box._h = h; box.innerHTML = h;
+  box.querySelectorAll('[data-hostc]').forEach(b => { const k = b.dataset.hostc; if (!SO_K.includes(k)) { b.remove(); return; } const sp = b.querySelector('span'), br = SO_BR[k]; if (sp && br && sp.firstChild && sp.firstChild.nodeType === 3) sp.firstChild.replaceWith(document.createTextNode(br[0]), Object.assign(document.createElement('i'), { className: 'so-br' }), document.createTextNode(br[1])); }); }
+function homeSoon() { if (sumOpen()) { clearTimeout(soT); soT = setTimeout(sumOstRender, 120); } if (!homeOpen()) return; clearTimeout(homeTimer); homeTimer = setTimeout(renderHome, 120); }
 const hhmm = at => { if (!at) return ''; const d = new Date(at); if (isNaN(d)) return ''; const h = d.getHours(); return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); };
 const wonShort = n => { n = Math.round(n || 0); if (Math.abs(n) >= 1e8) return (n / 1e8).toFixed(1).replace(/\.0$/, '') + '억'; if (Math.abs(n) >= 1e4) return Math.round(n / 1e4).toLocaleString('ko-KR') + '만'; return n.toLocaleString('ko-KR'); };
 const hq = id => $(id) || document.createElement('div');
@@ -14121,7 +14144,7 @@ iczAll();
 // ---------- 탭 화면 구성 (규칙 관리 → 설정): 탭마다 칸 순서 바꾸기 · 빼기 · 다시 넣기 ----------
 const LAY = {
   run: { n: '정리', sec: 'v-run', items: [['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 확인 · 내려받기', '#out,.ph4'], ['nship', '배송 불가 주문', '#nscard'], ['svc', '남는 재고 서비스 추천', '#svccard'], ['kt', '카톡 주문 넣기', '#ktcard'], ['wxcal', '배송일 고르기', '#wxcal'], ['wxcard', '지역별 기온 · 포장 확인', '#wxcard'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard']] },
-  sum: { n: '집계 보기', sec: 'v-sum', items: [['body', '집계 품목', '#sumbody'], ['top', '달력 · 올린 파일', '.sumtop']] },
+  sum: { n: '집계 보기', sec: 'v-sum', items: [['ost', '주문 처리 현황 (맨 위)', '#sumost'], ['body', '집계 품목', '#sumbody'], ['top', '달력 · 올린 파일', '.sumtop']] },
   stock: { n: '재고 관리', sec: 'v-stock', items: [['cur', '현재 재고 (표 · 입고 · 반송 · 폐기)', '.stkcur'], ['memo', '비고', '#stkmemocard'], ['sale', '판매 관리 (판매 메뉴)', '#salecard'], ['salelog', '판매 처리 기록 (판매 메뉴)', '#salelogcard']] },
   crm: { n: '고객 관리', sec: 'v-crm', items: [['board', '등급 보드 (요약 · 등급 카드 · 기준 고치기)', '#crm-board'], ['list', '손님 목록 · 검색 · 지도', '.crm-search,.crm-bar,.crm-sumrow,#crm-list,#crm-geo'], ['todo', '챙길 손님 (챙길 손님 메뉴)', '#cg-tasks'], ['ai', 'AI 고객상담 (AI 고객상담 메뉴)', '#crm-ai'], ['biz', '거래처 (거래처 메뉴)', '#crm-biz']] },
   market: { n: '시장', sec: 'v-market', items: [['trend', '검색 추이 비교 (검색 추이 메뉴)', '#hmarket'], ['auc', '경매 가격 (경매 가격 메뉴)', '#hauc']] },
@@ -14150,6 +14173,7 @@ function layApply() {
   });
   try { mnApply(); } catch (e) {}
   try { h5TabApply(); } catch (e) {}
+  try { sumOstPlace(); } catch (e) {}
   layRender(); try { mnRender(); } catch (e) {}
 }
 function layRender() {
