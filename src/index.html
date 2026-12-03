@@ -1543,7 +1543,7 @@ html.dark .invset .msg code{background:rgba(255,255,255,.08)}html.dark .inv-warn
 .mr-tbl th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .mr-tbl td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
 .mr-tbl td:first-child{font-weight:600;white-space:normal}
-.tb{font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;color:#fff}
+.tb{font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;color:#fff}.mr-tbl td.mr-rw.r{color:#c03434;font-weight:700}.mr-tbl td.mr-rw.w{color:#59615c;font-weight:700}html.dark .mr-tbl td.mr-rw.r{color:#f29a9a}html.dark .mr-tbl td.mr-rw.w{color:#c3cac5}
 .tb.fast{background:#4c8a5b}.tb.mid{background:#e9a93a}.tb.slow{background:#c4506d}.tb.na{background:#c9c6b8}
 .mr-empty{color:var(--mute);font-size:14px;padding:26px 6px;text-align:center}.mr-empty.sm{padding:14px 6px;font-size:13px}
 html.dark .mrep{background:linear-gradient(180deg,#1f2821,#1a211c)!important}
@@ -12407,7 +12407,7 @@ function mrepCalc(ym) {
   let stk = []; try { stk = stkCompute().items.filter(x => x.rec); } catch (e) {}
   const mStart = ym + '-01', mEnd = ym + '-' + String(nDays).padStart(2, '0'), endT = isCur ? new Date().toISOString() : new Date(Y, M - 1, nDays, 23, 59, 59).toISOString(), startT = new Date(Y, M - 1, 1).toISOString();
   const at = (x, iso, day) => { if (!x.rec.baseAt || iso < x.rec.baseAt) return null; let v = Number(x.rec.base) || 0; (x.rec.adj || []).forEach(j => { if (j.at <= iso) v += Number(j.d) || 0; }); x.batches.forEach(b => { if (b.day <= day) v -= b.q; }); return v; };
-  const turn = stk.map(x => {
+  let turn = stk.map(x => {
     let used = 0; x.batches.forEach(b => { if (b.day >= mStart && b.day <= mEnd) used += b.q; });
     let inn = 0; (x.rec.log || []).forEach(l => { if (l.t === 'in' && l.at >= startT && l.at <= endT) inn += Number(l.d) || 0; });
     const end = at(x, endT, isCur ? today : mEnd), start = at(x, startT, ymShift(ym, 0) + '-00');
@@ -12415,11 +12415,22 @@ function mrepCalc(ym) {
     const rate = avg && avg > 0 ? used / avg : used > 0 && end !== null && end <= 0 ? Infinity : null;
     const cover = end !== null && used > 0 ? Math.max(end, 0) / (used / spanDays) : null;
     return { key: x.key, unit: x.unit, used, inn, end, rate, cover };
-  }).filter(t => t.used || t.inn).sort((a, b) => (b.rate === null ? -1 : b.rate) - (a.rate === null ? -1 : a.rate));
+  });
+  turn = turn.filter(t => t.used || t.inn);
+  // 반송 · 폐기 어림 (사용자 요청 2026-12-03): 남는 양 = 입고량 − 팔린 양 → 실제로 적은 반송 · 폐기 횟수 비율로 나눠요 (품목 → 이 달 가게 전체 → 지금까지 전체)
+  { const cnt = (from, to) => { const M = new Map(), T = { r: 0, w: 0 }, add = (k, f) => { const o = M.get(k) || { r: 0, w: 0 }; o[f]++; M.set(k, o); T[f]++; };
+      (retDoc().sent || []).forEach(h => { if ((!from || h.at >= from) && (!to || h.at <= to)) (h.items || []).forEach(r => { if (retTy(r) === 'ret') add(r.key, 'r'); }); });
+      (wstDoc().sent || []).forEach(h => { if ((!from || h.at >= from) && (!to || h.at <= to)) (h.items || []).forEach(r => add(r.key, 'w')); }); return { M, T }; };
+    const mon = cnt(startT, endT), all = cnt('', ''), share = o => o && o.r + o.w ? o.r / (o.r + o.w) : null;
+    turn.forEach(t => { const left = Math.round((t.inn - t.used) * 100) / 100; if (!(left > 0)) { t.ret = t.wst = null; return; }
+      let sh = share(mon.M.get(t.key)); if (sh === null) sh = share(mon.T); if (sh === null) sh = share(all.T); if (sh === null) sh = 0.5;
+      t.ret = Math.round(left * sh); t.wst = Math.round((left - t.ret) * 100) / 100; }); }
+  turn.sort((a, b) => (b.rate === null ? -1 : b.rate) - (a.rate === null ? -1 : a.rate));
   return { ym, days, orders: orders.size, items: rank, iss, issBy: [...issBy.entries()].sort((a, b) => b[1] - a[1]), turn, isCur, spanDays, busiest: [...byDay.entries()].sort((a, b) => b[1].size - a[1].size)[0] };
 }
 const josa = (w, a, b) => { const c = String(w).trim().slice(-1).charCodeAt(0); return w + (c >= 0xac00 && c <= 0xd7a3 ? ((c - 0xac00) % 28 ? a : b) : a + '(' + b + ')'); };
 const qtyTxt = e => e.q.toLocaleString('ko-KR') + '개' + (e.gAll && e.g ? ' · ' + fmtG(e.g) : '');
+const mrRw = (u, v) => v === null || v === undefined ? '—' : v ? '≈' + esc(stkShow(u, v)) : '0';   // 반송 · 폐기 어림값
 const turnBadge = r => r === null ? ['—', 'na'] : r === Infinity || r >= 4 ? ['빠름', 'fast'] : r >= 1.5 ? ['보통', 'mid'] : ['느림', 'slow'];
 function renderMonthly() {
   const box = $('mrep'); if (!box) return;
@@ -12450,8 +12461,8 @@ function renderMonthly() {
   const imx = R.issBy.length ? R.issBy[0][1] : 1;
   const issues = `<div class="mr-sec"><h3>이슈 ${R.iss.length}건</h3>${R.iss.length ? `<div class="mr-iss">${R.issBy.slice(0, 6).map(([it, n]) => `<button type="button" class="mr-issrow" data-mriss="${esc(it)}"><span class="nm">${esc(it)}</span><span class="bar"><span style="width:${n / imx * 100}%"></span></span><b>${n}건</b></button>`).join('')}</div>
       <ul class="mr-isslist">${R.iss.slice(0, 4).map(x => `<li><span>${esc(fmtDay(x.day).replace(/ \(.\)$/, ''))}</span><b>${esc(x.item)}</b> ${esc((x.text || '사진').split('\n')[0])}</li>`).join('')}</ul>` : '<p class="mr-empty sm">이 달엔 적어 둔 이슈가 없어요 👍</p>'}</div>`;
-  const turn = `<div class="mr-sec mr-wide"><h3>재고 회전</h3><p class="mr-help">회전 = 이 달 주문으로 빠진 양 ÷ 평균 재고. 4회 넘으면 빨리 도는 품목, 1.5회 아래면 재고가 많이 쌓여 있는 품목이에요.</p>${R.turn.length ? `<div class="tblwrap"><table class="mr-tbl"><thead><tr><th>품목</th><th>빠진 양</th><th>들어온 양</th><th>${R.isCur ? '지금' : '월말'} 재고</th><th>회전</th><th>남은 기간</th></tr></thead><tbody>${R.turn.map(t => { const [bl, bc] = turnBadge(t.rate);
-      return `<tr><td>${esc(t.key)}</td><td>${esc(stkShow(t.unit, t.used))}</td><td>${t.inn ? esc(stkShow(t.unit, t.inn)) : '—'}</td><td>${t.end === null ? '—' : esc(stkShow(t.unit, t.end))}</td><td><span class="tb ${bc}">${bl}</span> ${t.rate === null ? '' : t.rate === Infinity ? '다 나감' : t.rate.toFixed(1) + '회'}</td><td>${t.cover === null ? '—' : t.cover < 1 ? '다 나감' : '약 ' + Math.round(t.cover) + '일치'}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="mr-empty sm">재고 관리에 수량을 넣은 품목이 이 달에 움직인 기록이 없어요.</p>'}</div>`;
+  const turn = `<div class="mr-sec mr-wide"><h3>재고 회전</h3><p class="mr-help">회전 = 이 달 팔린 양 ÷ 평균 재고. 4회 넘으면 빨리 도는 품목, 1.5회 아래면 재고가 많이 쌓여 있는 품목이에요.<br>반송 · 폐기 = 입고량 − 팔린 양을 실제로 적은 반송 · 폐기 비율로 나눈 값이에요 (≈ 어림값).</p>${R.turn.length ? `<div class="tblwrap"><table class="mr-tbl"><thead><tr><th>품목</th><th>팔린 양</th><th>입고량</th><th>반송</th><th>폐기</th><th>회전</th><th>남은 기간</th></tr></thead><tbody>${R.turn.map(t => { const [bl, bc] = turnBadge(t.rate);
+      return `<tr><td>${esc(t.key)}</td><td>${esc(stkShow(t.unit, t.used))}</td><td>${t.inn ? esc(stkShow(t.unit, t.inn)) : '—'}</td><td class="mr-rw r">${mrRw(t.unit, t.ret)}</td><td class="mr-rw w">${mrRw(t.unit, t.wst)}</td><td><span class="tb ${bc}">${bl}</span> ${t.rate === null ? '' : t.rate === Infinity ? '다 나감' : t.rate.toFixed(1) + '회'}</td><td>${t.cover === null ? '—' : t.cover < 1 ? '다 나감' : '약 ' + Math.round(t.cover) + '일치'}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="mr-empty sm">재고 관리에 수량을 넣은 품목이 이 달에 움직인 기록이 없어요.</p>'}</div>`;
   box.innerHTML = head + kpi + (lines.length ? `<div class="mr-ins"><b>이번 달 요약</b><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul></div>` : '') + `<div class="mr-grid">${rank}${issues}</div>` + turn;
 }
 document.addEventListener('click', e => {
@@ -12463,7 +12474,7 @@ function tblMonthly() {
   sections.push({ title: '요약', cols: [['항목', 'l'], ['값', 'r']], rows: [{ cells: ['주문', R.orders + '건'] }, { cells: ['나간 품목', R.items.length + '종'] }, { cells: ['이슈', R.iss.length + '건'] }, { cells: ['주문 받은 날', R.days.length + '일'] }] });
   if (R.items.length) sections.push({ title: '많이 나간 품목 TOP 10', cols: [['순위', 'l'], ['품목', 'l'], ['수량', 'r']], rows: R.items.slice(0, 10).map((e, i) => ({ cells: [String(i + 1), e.key, qtyTxt(e)] })) });
   if (R.issBy.length) sections.push({ title: '품목별 이슈', cols: [['품목', 'l'], ['건수', 'r']], rows: R.issBy.slice(0, 8).map(([it, n]) => ({ cells: [it, n + '건'] })) });
-  if (R.turn.length) sections.push({ title: '재고 회전', cols: [['품목', 'l'], ['빠진 양', 'r'], ['회전', 'r'], ['판정', 'l']], rows: R.turn.map(t => ({ cells: [t.key, stkShow(t.unit, t.used), t.rate === null ? '—' : t.rate === Infinity ? '다 나감' : t.rate.toFixed(1) + '회', turnBadge(t.rate)[0]] })) });
+  if (R.turn.length) sections.push({ title: '재고 회전', cols: [['품목', 'l'], ['팔린 양', 'r'], ['반송', 'r'], ['폐기', 'r'], ['회전', 'r'], ['판정', 'l']], rows: R.turn.map(t => ({ cells: [t.key, stkShow(t.unit, t.used), t.ret == null ? '—' : t.ret ? '≈' + stkShow(t.unit, t.ret) : '0', t.wst == null ? '—' : t.wst ? '≈' + stkShow(t.unit, t.wst) : '0', t.rate === null ? '—' : t.rate === Infinity ? '다 나감' : t.rate.toFixed(1) + '회', turnBadge(t.rate)[0]] })) });
   return { title: '허브아이 ' + ymLabel(R.ym) + ' 보고서', sub: (R.isCur ? '진행 중 · ' : '') + shareTime() + ' 기준', sections };
 }
 // ===== 분석 탭 (사용자 요청 2026-12-02): [매출] [쇼핑몰 비교] [상품] [고객] =====
