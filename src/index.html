@@ -3672,7 +3672,7 @@ html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root b
     <div class="hm-w hmnsw hidden" id="hmnsw"></div>
     <div class="hm-w td" id="todo" aria-label="To Do"><div id="td-hd"></div><div class="td-grid" id="td-grid"><div id="td-cal"></div><div class="td-side"><div class="td-nav hidden" id="td-nav"></div><div class="td-tabs" id="td-tabs" role="group" aria-label="To Do 묶음"></div><div class="td-in" id="td-in"><div class="td-in-b" id="tdx-b" role="region" aria-label="할 일 목록"></div></div></div></div></div>
     <div class="hm-w hai" id="hai" role="region" aria-label="AI 비서">
-      <div class="hm-wt hai-hd"><span class="hai-t"><i aria-hidden="true">AI</i>AI 비서</span><span class="hai-sp"></span><button type="button" class="hai-ib iczno" id="hai-memo" title="개선 메모 쓰기" aria-label="개선 메모 쓰기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M9 9h6M9 13h3"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="hm-wt hai-hd"><span class="hai-t" title="AI 비서"><i aria-hidden="true">AI</i></span><span class="hai-sp"></span><button type="button" class="hai-ib iczno" id="hai-memo" title="개선 메모 쓰기" aria-label="개선 메모 쓰기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M9 9h6M9 13h3"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="hai-mode" id="hai-mode" role="group" aria-label="무엇을 할까요"><button type="button" data-haim="go" aria-pressed="true">📍 바로 가기</button><button type="button" data-haim="ai" aria-pressed="false">🤖 AI 비서</button></div><div class="hai-log" id="hai-log" aria-live="polite"></div>
       <div class="hai-pv hidden" id="hai-pv" aria-label="올릴 사진"></div><form class="hai-in" id="hai-f" autocomplete="off"><input type="file" id="hai-file" accept="image/*" multiple hidden><button type="button" class="hai-mic iczno" id="hai-pic" title="사진 올리기" aria-label="사진 올리기"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button type="button" class="hai-mic iczno" id="hai-mic" title="말로 하기" aria-label="말로 하기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="hai-q" rows="1" maxlength="1000" placeholder="시킬 일을 적어 주세요" aria-label="AI 비서에게 시키기 · 물어보기"></textarea><button class="hai-snd iczno" id="hai-send" aria-label="보내기" title="보내기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
     </div>
@@ -16427,18 +16427,20 @@ html.dark .aip-bot .aip-hd{color:#9fd9b6}
   .aif .aif-t{display:none}
   .aif svg{width:24px;height:24px}
 }
-/* 💬 AI 비서 = 화면을 나눠서 나란히 (사용자 요청 2026-12-02): PC는 오른쪽 옆 칸, 휴대폰 · 태블릿은 아래 반쪽 */
-@media(min-width:1000px){
-  .aip{top:0;right:0;bottom:0;width:420px;height:auto;border-radius:0;border-width:0 0 0 1px;box-shadow:-8px 0 30px rgba(0,0,0,.08)}
-  body.aip-side{padding-right:420px}
-}
+/* 💬 AI 비서 = 버튼 위 말풍선 창 (사용자 요청 2026-12-03 '원래처럼 말풍선 모양' · 화면 나누기는 없앴어요) */
+.aif{width:52px;padding:0;justify-content:center}.aif-ai{width:28px;height:28px;border-radius:9px;background:#fff;color:var(--acc);display:grid;place-items:center;font-size:12.5px;font-weight:800;letter-spacing:-.2px}
+.aif.on{background:var(--card);color:var(--ink);border:1px solid var(--line)}.aif.on .aif-ai{background:var(--acc);color:#fff}
+.aip{right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 32px));height:min(620px,calc(100dvh - 110px));overflow:visible}
+.aip::after{content:"";position:absolute;right:18px;bottom:-9px;width:16px;height:16px;background:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg);border-bottom-right-radius:3px;pointer-events:none}   /* 꼬리가 아래 💬 버튼을 가리켜요 */
+.aip>#hai{border-radius:20px;overflow:hidden;position:relative;z-index:1}
+.aip>#hai>.hai-in{margin-top:auto}   /* 입력 칸은 말풍선 맨 아래 */
 @media(max-width:999px){
-  .aip{left:8px;right:8px;bottom:calc(80px + env(safe-area-inset-bottom,0px));top:auto;width:auto;height:min(46dvh,480px);border-radius:20px;box-shadow:0 -8px 30px rgba(0,0,0,.14);z-index:70}   /* 아래 메뉴 바로 위 · 메뉴는 그대로 눌러요 */
-  body.aip-side{padding-bottom:calc(min(46dvh,480px) + 20px)}
+  .aip{left:auto;right:12px;top:auto;bottom:calc(146px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100% - 24px));height:min(520px,calc(100dvh - 180px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));z-index:300}
+  .aip::after{right:20px}
 }
 @media(max-width:360px){@media print{.aif,.aip{display:none!important}}
 </style>
-<button type="button" class="aif" id="aif" hidden aria-label="AI 비서 열기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span class="aif-t">AI 비서</span></button>
+<button type="button" class="aif" id="aif" hidden aria-label="AI 비서 열기" title="AI 비서"><span class="aif-ai" aria-hidden="true">AI</span></button>
 <section class="aip" id="aip" hidden role="dialog" aria-label="AI 비서"></section>
 <script>
 // 💬 버튼 = 홈 AI 비서와 하나 (사용자 요청 2026-12-02 '상담사를 비서에 합쳐줘'): 다른 탭에서는 홈의 AI 비서 칸을 이 작은 창으로 옮겨 와서 같은 대화를 이어 써요
@@ -16450,10 +16452,10 @@ html.dark .aip-bot .aip-hd{color:#9fd9b6}
   const focusQ = d => setTimeout(() => { const q = g('hai-q'); if (q) q.focus({ preventScroll: true }); }, d);
   const OFF = ['home', 'run'];   // 홈 · 정리에서는 💬 버튼을 안 보여요 (집계 보기부터)
   const curTab = () => { const v = [...document.querySelectorAll('section[id^="v-"]')].find(x => !x.classList.contains('hidden') && x.parentElement && x.parentElement.closest('.wrap')); return v ? v.id.slice(2) : 'home'; };
-  let ready = false; const sync = () => { const off = OFF.includes(curTab()); if (off && !pan.hidden) open(false); fab.hidden = !ready || off || !pan.hidden; };
+  let ready = false; const sync = () => { const off = OFF.includes(curTab()); if (off && !pan.hidden) open(false); fab.hidden = !ready || off; };
   function open(on) {
     if (on) { pan.appendChild(hai); pan.hidden = false; } else { slot.parentNode.insertBefore(hai, slot.nextSibling); pan.hidden = true; }
-    document.body.classList.toggle('aip-side', on); if (!on) { pan.style.top = pan.style.bottom = pan.style.height = ''; } fab.hidden = on || !ready || OFF.includes(curTab()); fab.setAttribute('aria-expanded', on);
+    if (!on) { pan.style.top = pan.style.bottom = pan.style.height = ''; } fab.hidden = !ready || OFF.includes(curTab()); fab.classList.toggle('on', on); fab.setAttribute('aria-expanded', on); fab.setAttribute('aria-label', on ? 'AI 비서 닫기' : 'AI 비서 열기');   // 버튼은 그대로 (다시 누르면 닫혀요)
     const l = g('hai-log'); if (l) l.scrollTop = l.scrollHeight; if (on) focusQ(50);
   }
   fab.onclick = () => { if (!pan.hidden) { open(false); return; } if (onHome()) { hai.scrollIntoView({ behavior: 'smooth', block: 'start' }); focusQ(350); return; } open(true); };
@@ -16462,7 +16464,7 @@ html.dark .aip-bot .aip-hd{color:#9fd9b6}
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tab[data-t],[data-go],[data-haitab]')) setTimeout(sync, 0); });   // 홈 · 정리로 가면 창을 닫고 홈 칸으로 돌려놔요
   // 휴대폰 글자판(키보드)이 올라오면 채팅 칸을 글자판 바로 위로 올려서 입력 칸이 가려지지 않게 (사용자 요청 2026-12-02)
   const vv = window.visualViewport, kb = () => { const S = pan.style; if (!vv || pan.hidden) { S.top = S.bottom = S.height = ''; return; }
-    if (matchMedia('(min-width:1000px)').matches) { const hd = innerHeight - vv.height - vv.offsetTop; S.top = S.height = ''; S.bottom = hd > 120 ? hd + 'px' : ''; return; }   // 태블릿 옆 칸: 글자판만큼 아래를 올려요
+    if (matchMedia('(min-width:1000px)').matches) { const hd = innerHeight - vv.height - vv.offsetTop; S.top = S.height = ''; S.bottom = hd > 120 ? hd + 'px' : ''; return; }   // 태블릿: 글자판만큼 아래를 올려요
     const hidden = innerHeight - vv.height - vv.offsetTop, typing = pan.contains(document.activeElement) && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
     if (hidden > 120 || (typing && vv.height < innerHeight * 0.8)) { const H = Math.round(Math.max(200, vv.height * 0.68)); S.height = H + 'px'; S.top = Math.round(vv.offsetTop + vv.height - H - 6) + 'px'; S.bottom = 'auto'; }
     else { S.top = S.bottom = S.height = ''; } const l = g('hai-log'); if (l) l.scrollTop = l.scrollHeight; };
