@@ -978,10 +978,17 @@ async function aiRules(lvl) {
 async function aiChat(env, b, who, cors) {
   if (!env.ANTHROPIC_API_KEY) throw fail(503, 'ai_off', 'AI 상담사 준비 중이에요. 사장님이 AI 사용 키를 넣으면 쓸 수 있어요.');
   const lvl = who.lvl || 'guest';
-  let msgs = (Array.isArray(b && b.messages) ? b.messages : []).slice(-10).filter(m => m && (m.role === 'user' || m.role === 'assistant') && String(m.content || '').trim())
-    .map(m => ({ role: m.role, content: aiMask(String(m.content).slice(0, 4000)) }));
+  const raw = (Array.isArray(b && b.messages) ? b.messages : []).slice(-10);
+  let msgs = raw.filter(m => m && (m.role === 'user' || m.role === 'assistant') && String(m.content || '').trim())
+    .map(m => ({ role: m.role, content: aiMask(String(m.content).slice(0, 4000)), img: m.img }));
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') throw fail(400, 'ai_q', '질문을 적어 주세요');
+  // 사진 (사용자 요청 2026-12-03): 마지막 질문에 붙은 사진만 AI에게 같이 보여줘요 · 3장까지 · 한 장 4MB까지 · 어디에도 저장 안 해요
+  const IMG_T = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+  msgs = msgs.map((m, i) => {
+    const im = i === msgs.length - 1 && m.role === 'user' && Array.isArray(m.img) ? m.img.slice(0, 3).filter(x => x && IMG_T.includes(x.t) && typeof x.d === 'string' && x.d.length > 100 && x.d.length < 5.4e6 && /^[A-Za-z0-9+/=]+$/.test(x.d.slice(0, 200))) : [];
+    return im.length ? { role: 'user', content: [...im.map(x => ({ type: 'image', source: { type: 'base64', media_type: x.t, data: x.d } })), { type: 'text', text: m.content }] } : { role: m.role, content: m.content };
+  });
   // 하루 300번 (가게 전체) — 묻기 전에 먼저 세요
   const c = await aiCount(env), uk = await aiUserKey(who.email);
   if (c.t >= AI_DAY_MAX) throw fail(429, 'ai_day', `오늘 AI 상담사 질문 ${AI_DAY_MAX}번을 다 썼어요 (가게 전체). 내일 0시부터 다시 쓸 수 있어요.`);
