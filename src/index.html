@@ -3523,6 +3523,35 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
 }
 @media(max-width:370px){.sgx{--sgc:minmax(0,1fr) 50px 114px}.sgx-r{gap:4px;padding:8px 6px}.sgx-pm b{min-width:30px}.sgx-pm .sgx-aq{font-size:11.5px;letter-spacing:-.3px}.sgx-nmb{font-size:14px}.sgx-mode{padding:5px 8px}.sgx-mode small{font-size:10.5px}}
 @media(max-width:340px){.sgx{--sgc:minmax(0,1fr) 46px 106px}.sgx-r{gap:3px}.sgx-pm button{width:27px}.sgx-pm .sgx-aq{font-size:11px;letter-spacing:-.4px;padding:0 1px}}
+
+/* 메뉴 꾸미기 (규칙 관리 › 설정 · 사용자 요청 2026-12-03) */
+.navs .tabs .tab.menu-empty{display:none!important}
+#mnlist{display:flex;flex-direction:column;gap:14px;margin:6px 0 10px}
+.mn-t{border:1px solid var(--line);border-radius:14px;padding:10px 10px 6px;background:var(--card)}
+.mn-th{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 2px 6px}.mn-th b{font-size:15px}.mn-th small{font-size:12px;color:var(--mute)}
+.mn-r{display:grid;grid-template-columns:32px 32px 44px minmax(0,1fr) auto;gap:6px;align-items:center;padding:5px 6px;border-radius:12px;min-width:0}
+.mn-r.on{background:rgba(47,125,85,.1)}
+.mn-r.empty .mn-in{color:var(--mute)}
+.mn-r .ibtn{width:32px;height:32px;min-width:0;padding:0;display:grid;place-items:center;border-radius:9px}.mn-r .ibtn svg{width:16px;height:16px}
+.mn-ic{width:44px;height:40px;border:1px dashed var(--line2,#b7c6bc);border-radius:11px;background:var(--card);color:var(--acc,#2f7d55);display:grid;place-items:center;padding:0;cursor:pointer}
+.mn-ic.on{border-style:solid;border-color:var(--acc,#2f7d55)}
+.mn-ic svg{width:22px;height:22px}
+.mn-tic{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.mn-in{min-width:0;width:100%;height:40px;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
+.mn-sb{height:36px;border:0;border-radius:10px;padding:0 12px;font:inherit;font-size:13px;white-space:nowrap;background:var(--chip,rgba(0,0,0,.05));color:var(--ink);cursor:pointer}
+.mn-sb.on{background:var(--acc,#2f7d55);color:#fff}
+.mn-fx{font-size:12px;color:var(--mute);white-space:nowrap;padding:0 4px}
+.mn-s{grid-template-columns:32px 32px 44px minmax(0,1fr) minmax(96px,150px)}
+.mn-nw{display:flex;flex-direction:column;gap:2px;min-width:0}.mn-nw small{font-size:11.5px;color:#1b67b3}html.dark .mn-nw small{color:#7fb3ec}
+.mn-to{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--mute);min-width:0}
+.mn-to select{height:36px;min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;padding:0 6px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+.mn-pk{margin:2px 0 8px 76px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2,rgba(0,0,0,.025))}
+.mn-pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;max-height:236px;overflow-y:auto}
+.mn-pi{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc,#2f7d55);display:grid;place-items:center;padding:0;cursor:pointer}
+.mn-pi svg{width:20px;height:20px}.mn-pi.on{border:2px solid var(--acc,#2f7d55)}
+.mn-pkb{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+@media(max-width:600px){.mn-s{grid-template-columns:32px 32px 44px minmax(0,1fr)}.mn-s .mn-to{grid-column:3/-1;flex-direction:row;align-items:center;gap:8px}.mn-s .mn-to span{white-space:nowrap}.mn-pk{margin-left:0}}
+@media(max-width:460px){.mn-r{grid-template-columns:28px 28px 40px minmax(0,1fr);gap:4px;padding:5px 2px}.mn-r>.mn-sb,.mn-r>.mn-fx{grid-column:4;justify-self:start;height:32px}.mn-r>.mn-fx{display:none}.mn-s{grid-template-columns:28px 28px 40px minmax(0,1fr)}.mn-r .ibtn{width:28px}.mn-ic{width:40px}.mn-sb{padding:0 8px}.mn-t{padding:8px 6px 4px}}
 </style>
 </head>
 <body>
@@ -3971,6 +4000,12 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
       <div id="laylist"></div>
       <div class="row"><button class="btn sm iczno" type="button" id="layreset">처음 순서로</button><span class="msg" id="laymsg"></span></div>
     </div>
+    <div class="card mncard" data-sub="set" id="mncard">
+      <div class="hh"><h2>메뉴 꾸미기</h2><span class="msg">순서 · 아이콘 · 이름 · 하위 메뉴 옮기기</span></div>
+      <p class="help">↑ ↓ 로 순서를 바꾸고, 아이콘 칸을 눌러 100가지 중에서 고르고, 이름 칸에 바로 적어요. 메뉴 옆 [하위 N ›]를 누르면 하위 메뉴가 나와요 — ‘있는 곳’을 바꾸면 다른 메뉴로 옮겨져요(화면 · 기능은 그대로). <b>모든 기기에 같이</b> 적용돼요.</p>
+      <div id="mnlist"></div>
+      <div class="row"><button class="btn sm iczno" type="button" id="mnreset">원래대로</button><span class="msg" id="mnmsg"></span></div>
+    </div>
     <div class="card rbak" data-sub="set">
       <div>
         <b>규칙 전체 백업</b>
@@ -4387,7 +4422,7 @@ const H5_ROLE_TABS = [['run', '정리'], ['sum', '집계 보기'], ['stock', '�
 const h5RoleOff = r => { const R = (rules && rules.roleTabs) || {}; return Array.isArray(R[r]) ? R[r] : r === 'guest' ? H5_GUEST_OFF : []; };
 const h5TabOff = () => { const b = document.body.classList; if (!b.contains('fbmode') || b.contains('is-super')) return []; return h5RoleOff(b.contains('is-admin') ? 'admin' : 'guest'); };   // 지금 로그인한 사람이 못 여는 탭
 function h5TabApply() { const off = h5TabOff(); H5_ROLE_TABS.forEach(([t]) => document.body.classList.toggle('toff-' + t, off.includes(t)));
-  document.querySelectorAll('header.top .navs .tabs').forEach(n => n.style.setProperty('--ntab', [...n.querySelectorAll('.tab')].filter(b => !off.includes(b.dataset.t)).length));
+  document.querySelectorAll('header.top .navs .tabs').forEach(n => n.style.setProperty('--ntab', [...n.querySelectorAll('.tab')].filter(b => !off.includes(b.dataset.t) && !b.classList.contains('menu-empty')).length));
   const cur = document.querySelector('.tab.on'); if (cur && off.includes(cur.dataset.t)) { const h = document.querySelector('.tab[data-t=home]'); if (h) h.click(); } }
 let h5SupLast = null; new MutationObserver(() => { try { h5TabApply(); const sp = document.body.classList.contains('is-super'); if (sp !== h5SupLast) { h5SupLast = sp; if (typeof layRender === 'function') layRender(); } } catch (e) {} }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
@@ -5692,9 +5727,9 @@ function h5fIdx() {
   const out = [], seen = new Set(), boxes = new Set(), add = (t, path, to, ic) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 44 || seen.has(path)) return; if (h5TabOff().includes(to.t)) return; if (to.t === 'rules' && h5RulesOff().includes(to.sub)) return;   /* 게스트는 못 여는 탭은 찾기에도 안 나와요 */
     if (to.el) { const bx = to.el.closest('.card,details,.upcard') || to.el; if (boxes.has(bx) && to.el.tagName !== 'SUMMARY' && !to.el.closest('summary')) return; boxes.add(bx); } seen.add(path); out.push({ t, path, to, ic }); };
   try { Object.entries(LAY).forEach(([t, L]) => { const sec = $(L.sec), tn = h5fTab(t); if (!sec) return; L.items.forEach(([k, n, sel]) => { const el = sec.querySelector(sel.split(',')[0]); if (!el || el.closest('.lay-off')) return; const sb = el.closest('[data-sub]'); add(n.replace(/\s*\(.*\)$/, ''), tn + ' › ' + n.replace(/\s*\(.*\)$/, ''), { t, sub: sb ? sb.dataset.sub : '', el }, '📍'); }); }); } catch (e) {}
-  [...new Set([...document.querySelectorAll('.tab[data-t]')].map(b => b.dataset.t))].forEach(t => { const sec = $('v-' + t); if (!sec || t === 'home') return; const tn = h5fTab(t); if (document.querySelector('.tab[data-t="' + t + '"]').closest('.hidden,.lay-off')) return;
+  [...new Set([...document.querySelectorAll('.tab[data-t]')].map(b => b.dataset.t))].forEach(t => { const sec = $('v-' + t); if (!sec || t === 'home') return; const tn = h5fTab(t); if (document.querySelector('.tab[data-t="' + t + '"]').closest('.hidden,.lay-off,.menu-empty')) return;
     add(tn, tn, { t }, '📂');
-    const subN = {}; document.querySelectorAll('.subtabs[data-subfor="' + t + '"] [data-subgo]').forEach(b => { const n = String(b.getAttribute('aria-label') || b.title || b.textContent || '').replace(/\s+/g, ' ').trim(); subN[b.dataset.subgo] = n; add(n, tn + ' › ' + n, { t, sub: b.dataset.subgo }, '📑'); });
+    const subN = {}; [...document.querySelectorAll('[data-mhome="' + t + '"]')].concat([...document.querySelectorAll('.subtabs[data-subfor="' + t + '"] [data-subgo]:not([data-mhome])')]).forEach(b => { const n = String(b.getAttribute('aria-label') || b.title || b.textContent || '').replace(/\s+/g, ' ').trim(), ow = typeof mnOwnerOf === 'function' ? mnOwnerOf(t, b.dataset.subgo) : t; subN[b.dataset.subgo] = n; add(n, (ow !== t ? h5fTab(ow) : tn) + ' › ' + n, { t, sub: b.dataset.subgo }, '📑'); });
     sec.querySelectorAll('h2, h3, summary b, .sh b').forEach(h => { const hid = h.closest('.lay-off,.hidden,.modal,.sdrawer'); if (hid && hid !== sec) return; const c = h.cloneNode(true); c.querySelectorAll('button,svg,.tip,.info,i,small,.ib').forEach(x => x.remove()); const tx = String(c.textContent || '').replace(/[!ⓘ]+/g, '').replace(/\s+/g, ' ').trim(), sb = h.closest('[data-sub]'), sk = sb ? sb.dataset.sub : '';
       add(tx, tn + (sk && subN[sk] && subN[sk] !== tx ? ' › ' + subN[sk] : '') + ' › ' + tx, { t, sub: sk, el: h }, '📍'); }); });
   try { const ct = [...document.querySelectorAll('.tab[data-t]')].find(b => $('v-' + b.dataset.t) && $('v-' + b.dataset.t).querySelector('#crm-q,[data-crmp]')); if (ct) CRM_P.filter(p => CRM_TABS.includes(p[0])).forEach(p => add(p[1], h5fTab(ct.dataset.t) + ' › ' + p[1], { t: ct.dataset.t, crmp: p[0] }, '👥')); } catch (e) {}
@@ -5739,9 +5774,199 @@ function subSet(tab, key, noScroll) {
   if (tab === 'crm' && key === 'ai') setTimeout(() => { try { csdRender(); } catch (e) {} }, 0);   // AI 고객상담
   if (tab === 'crm' && key === 'biz') setTimeout(() => { try { bzRender(); } catch (e) {} }, 0);   // 거래처
   if (tab === 'ana') setTimeout(() => { try { anaRender(); } catch (e) {} }, 0);
+  try { mnNav(tab); } catch (e) {}   // 메뉴 꾸미기: 옮긴 하위 메뉴 줄 · 위 메뉴 표시
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-subgo]'); if (!b) return; subSet(b.closest('.subtabs').dataset.subfor, b.dataset.subgo); });
-['run', 'hist', 'stock', 'rules', 'market', 'crm', 'ana'].forEach(t => { let k = null; try { k = sessionStorage.getItem('herb5_sub_' + t); } catch (e) {} if (k && !$('v-' + t).querySelector('[data-subgo="' + k + '"]')) k = null; subSet(t, k || $('v-' + t).dataset.cur, true); });
+// ---------- 메뉴 꾸미기 (사용자 요청 2026-12-03): 규칙 관리 › 설정에서 메뉴 · 하위 메뉴의 순서 · 아이콘(100가지) · 이름을 바꾸고, 하위 메뉴를 다른 메뉴로 옮겨요 ----------
+// 공용 rules.menu = { order: [메뉴 순서], tabs: {탭: {n, ic}}, subs: {'원래탭:하위': {n, ic, to}}, sord: {탭: ['원래탭:하위', …]} } · 홈 · 규칙 관리는 자리 고정
+// 옮긴 하위 메뉴는 버튼만 옮겨 가요: 누르면 원래 화면이 그대로 열리고, 위 메뉴는 옮겨 간 메뉴로 표시해요 (화면 · 기능은 그대로) · 하위 메뉴가 다 빠진 메뉴는 숨겨요
+const MN_ICL = [
+  ['home', '집', 'M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z'],
+  ['grid', '네모 네 칸', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+  ['cal', '달력', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
+  ['box', '상자', 'M3 7.5 12 3l9 4.5-9 4.5zM3 7.5V16l9 4.5 9-4.5V7.5M12 12v8.5'],
+  ['flag', '깃발', 'M5 21V4h11l-2 4 2 4H5'],
+  ['people', '사람들', 'M9 11a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8zM3 20a6 6 0 0 1 12 0M17 11a2.6 2.6 0 1 0 0-5.2M15.5 14.2A5 5 0 0 1 21 19'],
+  ['bars', '막대그래프', 'M5 20V12M12 20V6M19 20V3'],
+  ['pie', '원그래프', 'M12 3a9 9 0 1 0 9 9h-9zM15 3.5A9 9 0 0 1 20.5 9H15z'],
+  ['trend', '오름 화살표', 'M4 18 9.5 12l4 3.5L20 7M15 7h5v5'],
+  ['truck', '트럭', 'M2.5 6.5h12.5V16H2.5zM15 9h3.2l3.3 3.6V16H15M6.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+  ['tag', '가격표', 'M3.5 12.2V4.5h8.7l8.3 8.3-7.7 7.7zM8.3 9.9a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z'],
+  ['chat', '말풍선', 'M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 20 12z'],
+  ['leaf', '잎', 'M12 21c-4-2-7-6-7-11a7 7 0 0 1 14 0c0 5-3 9-7 11zM12 21V9'],
+  ['star', '별', 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z'],
+  ['doc', '보고서', 'M6 3h9l4 4v14H5V3zM8.5 16v-3M12 16v-6M15.5 16v-4'],
+  ['bell', '종', 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0'],
+  ['inbox', '받은 편지함', 'M3.5 13.5 6 5.5h12l2.5 8V19h-17zM3.5 13.5H8l1.2 2.2h5.6l1.2-2.2h4.5'],
+  ['store', '가게', 'M4 9.5 5.5 4h13L20 9.5zM5.5 12v8h13v-8'],
+  ['check', '체크', 'M4 4h16v16H4zM8.5 12l2.5 2.5 4.5-5'],
+  ['pen', '연필', 'M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4'],
+  ['flower', '꽃', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 9V4M12 15v5M9 12H4M15 12h5'],
+  ['sun', '해', 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5'],
+  ['won', '원(돈)', 'M4 7l3 10 3-8 2 0 3 8 3-10M3 11h18M3 14h18'],
+  ['upload', '올리기', 'M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v3.5h14V15'],
+  ['download', '내려받기', 'M12 4v12m0 0-4.5-4.5M12 16l4.5-4.5M5 15v3.5h14V15'],
+  ['search', '돋보기', 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20'],
+  ['gear', '톱니바퀴', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1'],
+  ['lock', '자물쇠', 'M5 10.5h14v10H5zM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5'],
+  ['user', '사람', 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0'],
+  ['heart', '하트', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'],
+  ['cart', '장바구니', 'M3 4h2.5l2 11h10l2-8H6.5M9 20h.01M17 20h.01'],
+  ['bag', '쇼핑백', 'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2'],
+  ['gift', '선물', 'M4 10h16v4H4zM5 14v7h14v-7M12 10v11M12 10c-2-4-6-4-6-1.5S10 10 12 10zM12 10c2-4 6-4 6-1.5S14 10 12 10z'],
+  ['card', '카드', 'M3 6h18v12H3zM3 10h18M7 15h4'],
+  ['coin', '동전', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4'],
+  ['receipt', '영수증', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3'],
+  ['clip', '클립보드', 'M8 4h8v3H8zM6 5.5H5V21h14V5.5h-1M9 12h6M9 16h4'],
+  ['list', '목록', 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'],
+  ['table', '표', 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14'],
+  ['folder', '폴더', 'M3 6.5h6l2 2h10V19H3z'],
+  ['file', '파일', 'M6 3h8l5 5v13H6zM14 3v5h5'],
+  ['book', '책', 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7'],
+  ['memo', '메모', 'M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h5'],
+  ['mail', '편지', 'M3 6h18v12H3zM3 6l9 7 9-7'],
+  ['phone', '전화', 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'],
+  ['send', '보내기', 'M21 3 3 10.5l7 3 3 7zM10 13.5 21 3'],
+  ['link', '연결', 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'],
+  ['pin', '위치', 'M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'],
+  ['map', '지도', 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14'],
+  ['globe', '지구', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18'],
+  ['clock', '시계', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2'],
+  ['alarm', '알람', 'M12 6a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 9.5V13l2.5 1.5M4 5l3-2.5M20 5l-3-2.5'],
+  ['hourglass', '모래시계', 'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9'],
+  ['cloud', '구름', 'M7 19h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 19z'],
+  ['rain', '비', 'M7 15h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 15zM8 18l-1 3M12 18l-1 3M16 18l-1 3'],
+  ['snow', '눈', 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9'],
+  ['drop', '물방울', 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z'],
+  ['fire', '불', 'M12 21a6 6 0 0 0 6-6c0-4-3-6-4-9-1 2-2 3-4 4 0-2-1-3-1-3-2 2-3 4.5-3 8a6 6 0 0 0 6 6z'],
+  ['thermo', '온도계', 'M10 13.5V5a2 2 0 0 1 4 0v8.5a4 4 0 1 1-4 0zM12 9v7'],
+  ['sprout', '새싹', 'M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 15c0-4 3-6 7-6 0 4-3 6-7 6z'],
+  ['tree', '나무', 'M12 3 6 11h3l-4 6h14l-4-6h3zM12 17v4'],
+  ['cup', '컵', 'M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2'],
+  ['bowl', '그릇', 'M3 11h18a9 9 0 0 1-18 0zM8 20h8'],
+  ['scissors', '가위', 'M6 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 7.5l12 10M8 16.5l12-10'],
+  ['basket', '바구니', 'M3 10h18l-2 10H5zM7 10l4-6M17 10l-4-6M9 14v3M15 14v3'],
+  ['parcel', '택배', 'M4 7h16v13H4zM4 7l2-3h12l2 3M10 11h4'],
+  ['layers', '겹친 층', 'M12 3 3 7.5l9 4.5 9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5'],
+  ['scale', '저울', 'M12 4v16M5 20h14M5 8h14M5 8l-2.5 6a2.5 2.5 0 0 0 5 0zM19 8l-2.5 6a2.5 2.5 0 0 0 5 0z'],
+  ['percent', '퍼센트', 'M19 5 5 19M7 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM17 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'],
+  ['calc', '계산기', 'M5 3h14v18H5zM8 7h8v3H8zM8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01M16 17.5h.01'],
+  ['chart', '꺾은선', 'M4 4v16h16M7 15l3.5-4 3 2.5L19 8'],
+  ['up', '오름', 'M3 17l6-6 4 4 8-8M15 7h6v6'],
+  ['down', '내림', 'M3 7l6 6 4-4 8 8M15 17h6v-6'],
+  ['target', '과녁', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 11.5a.5.5 0 1 0 0 1'],
+  ['trophy', '트로피', 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8 21h8M9.5 17h5v4'],
+  ['medal', '메달', 'M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12z'],
+  ['crown', '왕관', 'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z'],
+  ['gem', '보석', 'M6 4h12l3 5-9 11L3 9zM3 9h18M9 4l3 16M15 4l-3 16'],
+  ['bolt', '번개', 'M13 2 4 14h7l-1 8 9-12h-7z'],
+  ['sparkle', '반짝', 'M12 3c1 4.5 4.5 8 9 9-4.5 1-8 4.5-9 9-1-4.5-4.5-8-9-9 4.5-1 8-4.5 9-9z'],
+  ['smile', '웃는 얼굴', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8.5 14a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01'],
+  ['thumb', '좋아요', 'M7 10v11H4V10zM7 10l4-7a2 2 0 0 1 2.5 2.5L12.5 10H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 21H7'],
+  ['eye', '눈(보기)', 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],
+  ['camera', '카메라', 'M3 7h4l2-3h6l2 3h4v13H3zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z'],
+  ['image', '사진', 'M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M15.5 7.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'],
+  ['print', '인쇄', 'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z'],
+  ['monitor', '모니터', 'M3 4h18v12H3zM8 20h8M12 16v4'],
+  ['mobile', '휴대폰', 'M7 2.5h10v19H7zM11 18.5h2'],
+  ['wifi', '와이파이', 'M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01'],
+  ['refresh', '새로고침', 'M20 11a8 8 0 0 0-14.5-4.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.5 4.5M20 20v-4.5h-4.5'],
+  ['swap', '바꾸기', 'M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7'],
+  ['plus', '더하기', 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v8M8 12h8'],
+  ['alert', '주의', 'M12 3 2 20h20zM12 10v4M12 17h.01'],
+  ['info', '안내', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5h.01'],
+  ['help', '물음표', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01'],
+  ['key', '열쇠', 'M8 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM11 13l9-9M17 7l2.5 2.5M14.5 9.5 16 11'],
+  ['shield', '방패', 'M12 3 4.5 6v6c0 4.5 3.2 7.7 7.5 9 4.3-1.3 7.5-4.5 7.5-9V6z'],
+  ['bookmark', '책갈피', 'M6 3h12v18l-6-4.5L6 21z'],
+  ['mega', '확성기', 'M3 10v4h3l9 5V5L6 10zM18 9a3 3 0 0 1 0 6M6 14l1.5 5h3l-1.5-5'],
+  ['building', '건물', 'M4 21V5l8-2v18M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2']
+];
+const MN_IC = Object.fromEntries(MN_ICL.map(x => [x[0], x[2]])), MN_ICN = Object.fromEntries(MN_ICL.map(x => [x[0], x[1]]));
+const MN_TABS = ['run', 'sum', 'stock', 'issue', 'crm', 'hist', 'ana', 'market'];   // 순서를 바꿀 수 있는 메뉴
+const MN_NAV = ['run', 'stock', 'crm', 'hist', 'ana', 'market'];   // 하위 메뉴가 있는 메뉴 = 하위 메뉴를 옮겨 갈 수 있는 곳
+const mnIcSvg = k => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${MN_IC[k]}"/></svg>`;
+const mnIcUrl = k => 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'><path d='${MN_IC[k]}'/></svg>`) + '")';
+const mnCfg = () => { const m = (typeof rules !== 'undefined' && rules && rules.menu) || {}; return { order: Array.isArray(m.order) ? m.order : [], tabs: m.tabs || {}, subs: m.subs || {}, sord: m.sord || {} }; };
+let mnBtns = null, mnPT0 = null, mnBusy = false;
+function mnInit() { if (mnBtns) return; mnBtns = [];
+  ['run', 'stock', 'crm', 'hist', 'ana', 'market'].forEach(t => { const nav = document.querySelector(`.subtabs[data-subfor="${t}"]`); if (!nav) return;
+    nav.querySelectorAll(':scope > [data-subgo]').forEach(b => { b.dataset.mhome = t; const sp = b.querySelector('span'), sv = b.querySelector('svg'); mnBtns.push({ id: t + ':' + b.dataset.subgo, home: t, k: b.dataset.subgo, b, n0: sp ? sp.innerHTML : '', t0: String((sp || b).textContent || '').replace(/\s+/g, ' ').trim(), svg0: sv ? sv.outerHTML : '', ti0: b.getAttribute('title'), al0: b.getAttribute('aria-label') }); }); });
+  document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => { const tn = [...b.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim()); b.dataset.n0 = tn ? tn.nodeValue.trim() : String(b.textContent || '').trim(); }); }
+const mnTo = (c, id) => { const s = c.subs[id], h = id.split(':')[0]; return s && MN_NAV.includes(s.to) ? s.to : h; };
+function mnList(T, c) { if (!mnBtns) return []; c = c || mnCfg(); const ids = mnBtns.filter(x => mnTo(c, x.id) === T).map(x => x.id), ord = (c.sord[T] || []).filter(id => ids.includes(id)); ids.forEach(id => { if (!ord.includes(id)) ord.push(id); }); return ord; }
+const mnTabName = (t, c) => { c = c || mnCfg(); const b = document.querySelector(`.navs .tabs .tab[data-t="${t}"]`); return (c.tabs[t] && c.tabs[t].n) || (b && b.dataset.n0) || (mnPT0 && mnPT0[t]) || t; };
+const mnSubName = (x, c) => { c = c || mnCfg(); return (c.subs[x.id] && c.subs[x.id].n) || x.t0; };
+function mnOwnerOf(t, k) { return mnBtns ? mnTo(mnCfg(), t + ':' + k) : t; }
+function mnPark() { let p = $('mnpark'); if (!p) { p = document.createElement('div'); p.id = 'mnpark'; p.hidden = true; document.body.appendChild(p); } return p; }
+function mnApply() { mnInit(); const c = mnCfg(); if (!mnPT0) mnPT0 = Object.assign({}, PAGE_TITLE);
+  const nav = document.querySelector('.navs .tabs'); if (nav) { const ord = c.order.filter(t => MN_TABS.includes(t)); MN_TABS.forEach(t => { if (!ord.includes(t)) ord.push(t); }); let at = nav.querySelector('.tab[data-t=home]'); ord.forEach(t => { const b = nav.querySelector(`.tab[data-t="${t}"]`); if (b && at) { at.after(b); at = b; } }); }
+  document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => { const t = b.dataset.t, o = c.tabs[t] || {}, n = o.n || b.dataset.n0, tn = [...b.childNodes].find(x => x.nodeType === 3 && x.nodeValue.trim()); if (tn && tn.nodeValue !== n) tn.nodeValue = n; b.setAttribute('aria-label', n); b.title = n; PAGE_TITLE[t] = o.n || mnPT0[t];
+    if (o.ic && MN_IC[o.ic]) b.style.setProperty('--ic', mnIcUrl(o.ic)); else b.style.removeProperty('--ic'); });
+  mnBtns.forEach(x => { const o = c.subs[x.id] || {}, sp = x.b.querySelector('span'); if (sp) { if (o.n) sp.textContent = o.n; else if (sp.innerHTML !== x.n0) sp.innerHTML = x.n0; }
+    if (o.n) { x.b.title = o.n; x.b.setAttribute('aria-label', o.n); } else { if (x.ti0 == null) x.b.removeAttribute('title'); else x.b.setAttribute('title', x.ti0); if (x.al0 == null) x.b.removeAttribute('aria-label'); else x.b.setAttribute('aria-label', x.al0); }
+    const sv = x.b.querySelector('svg'), want = o.ic && MN_IC[o.ic] ? mnIcSvg(o.ic) : x.svg0; if (sv && want && sv.outerHTML !== want) sv.outerHTML = want; });
+  MN_NAV.forEach(T => { const b = document.querySelector(`.navs .tabs .tab[data-t="${T}"]`); if (b) b.classList.toggle('menu-empty', !mnList(T, c).length); });
+  const cur = MN_NAV.find(t => $('v-' + t) && !$('v-' + t).classList.contains('hidden')); if (cur) mnNav(cur);
+  else { const on = document.querySelector('.navs .tabs .tab.on'); if (on && $('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[on.dataset.t] || ''; } }
+// 보고 있는 화면의 하위 메뉴 줄 = 그 하위 메뉴가 있는 메뉴(옮겨 간 곳)의 목록
+function mnNav(S) { if (!mnBtns || !MN_NAV.includes(S)) return; const sec = $('v-' + S); if (!sec || sec.classList.contains('hidden')) return; const nav = sec.querySelector(`.subtabs[data-subfor="${S}"]`); if (!nav) return;
+  const c = mnCfg(), cur = sec.dataset.cur, O = mnTo(c, S + ':' + cur), ids = mnList(O, c);
+  [...nav.querySelectorAll(':scope > [data-mhome]')].forEach(b => { if (!ids.includes(b.dataset.mhome + ':' + b.dataset.subgo)) mnPark().appendChild(b); });
+  ids.forEach(id => { const x = mnBtns.find(y => y.id === id); if (!x) return; if (nav.lastElementChild !== x.b) nav.appendChild(x.b); const on = x.home === S && x.k === cur; x.b.classList.toggle('on', on); x.b.setAttribute('aria-selected', on); });
+  document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === O));
+  if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[O] || ''; }
+function mnGo(A, k) { const tb = document.querySelector(`.tab[data-t="${A}"]`), sec = $('v-' + A); mnBusy = true; try { if (tb && sec && sec.classList.contains('hidden')) tb.click(); } finally { mnBusy = false; } subSet(A, k); }
+function mnAfterTab(T) { if (mnBusy || !mnBtns || !MN_NAV.includes(T)) return; const sec = $('v-' + T); if (!sec || sec.classList.contains('hidden')) return; const c = mnCfg(), ids = mnList(T, c); if (!ids.length) return;
+  if (ids.includes(T + ':' + sec.dataset.cur)) { mnNav(T); return; }
+  const x = ids.map(id => mnBtns.find(y => y.id === id)).find(y => y && !y.b.classList.contains('lay-off')) || mnBtns.find(y => y.id === ids[0]); if (!x) return;
+  if (x.home === T) subSet(T, x.k, true); else mnGo(x.home, x.k); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.subtabs [data-mhome]'); if (!b) return; const nav = b.closest('.subtabs'); if (b.dataset.mhome === nav.dataset.subfor) return; e.stopImmediatePropagation(); e.preventDefault(); mnGo(b.dataset.mhome, b.dataset.subgo); }, true);
+document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => b.addEventListener('click', () => { try { mnAfterTab(b.dataset.t); } catch (e) {} }));
+// 규칙 관리 › 설정 › 메뉴 꾸미기 (편집 칸)
+let mnSel = 'crm', mnPick = '', mnNameT = 0;
+function mnClean(m) { ['tabs', 'subs'].forEach(g => Object.keys(m[g] || {}).forEach(k => { const o = m[g][k]; Object.keys(o).forEach(f => { if (o[f] === '' || o[f] == null) delete o[f]; }); if (!Object.keys(o).length) delete m[g][k]; })); Object.keys(m.sord || {}).forEach(k => { if (!(m.sord[k] || []).length) delete m.sord[k]; }); ['order', 'tabs', 'subs', 'sord'].forEach(g => { if (g === 'order' ? !(m.order || []).length : !Object.keys(m[g] || {}).length) delete m[g]; }); return m; }
+async function mnSave(fn, rerender, okMsg) { const keep = JSON.stringify(rules.menu || {}); const m = JSON.parse(keep); m.order = m.order || []; m.tabs = m.tabs || {}; m.subs = m.subs || {}; m.sord = m.sord || {}; if (fn) fn(m); rules.menu = mnClean(m); mnApply(); if (rerender !== false) mnRender(); const msg = $('mnmsg');
+  try { if (typeof rulesDoc !== 'undefined' && rulesDoc) { await rulesDoc.update({ 'rules.menu': clone(rules.menu), updatedAt: new Date().toISOString() }); try { const sv = JSON.parse(rulesSavedJ); sv.menu = clone(rules.menu); rulesSavedJ = JSON.stringify(sv); } catch (e) {} }
+    if (msg) { msg.className = 'msg ok'; msg.textContent = (okMsg ? okMsg + ' · ' : '') + (typeof rulesDoc !== 'undefined' && rulesDoc ? '저장했어요 · 모든 기기에 같이 적용돼요' : '이 브라우저에만 저장했어요'); } }
+  catch (er) { rules.menu = JSON.parse(keep); mnApply(); mnRender(); if (msg) { msg.className = 'msg err'; msg.textContent = '저장하지 못했어요: ' + (er.message || er); } } }
+const MN_UP = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>', MN_DN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+function mnPicker(tg, cur) { return `<div class="mn-pk"><div class="mn-pg" role="group" aria-label="아이콘 고르기 (100가지)">${MN_ICL.map(([k, n]) => `<button type="button" class="mn-pi iczno${k === cur ? ' on' : ''}" data-mnic="${tg}|${k}" title="${n}" aria-label="${n}"${k === cur ? ' aria-pressed="true"' : ''}>${mnIcSvg(k)}</button>`).join('')}</div><div class="mn-pkb"><span class="msg">100가지 · 칸 안에서 내려 보기</span><button type="button" class="btn sm iczno" data-mnic="${tg}|">원래 아이콘</button></div></div>`; }
+function mnRender() { const box = $('mnlist'); if (!box) return; const a = document.activeElement; if (a && box.contains(a) && a.matches('input')) return; mnInit(); const c = mnCfg();
+  const ord = ['home'].concat(c.order.filter(t => MN_TABS.includes(t))); MN_TABS.forEach(t => { if (!ord.includes(t)) ord.push(t); });
+  if (!MN_NAV.includes(mnSel)) mnSel = 'crm';
+  const tRow = (t, i) => { const b = document.querySelector(`.navs .tabs .tab[data-t="${t}"]`); if (!b) return ''; const o = c.tabs[t] || {}, nm = mnTabName(t, c), fixed = t === 'home', cnt = MN_NAV.includes(t) ? mnList(t, c).length : -1, on = mnSel === t, pk = mnPick === 't:' + t;
+    const ic = o.ic && MN_IC[o.ic] ? mnIcSvg(o.ic) : `<i class="mn-tic" style="--ic:${esc(getComputedStyle(b).getPropertyValue('--ic').trim())}"></i>`;
+    return `<div class="mn-r${on ? ' on' : ''}${cnt === 0 ? ' empty' : ''}"><button type="button" class="ibtn iczno" data-mn="tu:${t}"${fixed || i <= 1 ? ' disabled' : ''} aria-label="${esc(nm)} 위로">${MN_UP}</button><button type="button" class="ibtn iczno" data-mn="td:${t}"${fixed || i >= ord.length - 1 ? ' disabled' : ''} aria-label="${esc(nm)} 아래로">${MN_DN}</button>`
+      + `<button type="button" class="mn-ic iczno${pk ? ' on' : ''}" data-mn="tp:${t}" aria-expanded="${pk}" aria-label="${esc(nm)} 아이콘 바꾸기" title="아이콘 바꾸기">${ic}</button><input class="mn-in" data-mnn="t|${t}" value="${esc(nm)}" maxlength="12" autocomplete="off" aria-label="${esc(b.dataset.n0)} 메뉴 이름">`
+      + (cnt >= 0 ? `<button type="button" class="mn-sb iczno${on ? ' on' : ''}" data-mn="ts:${t}" aria-pressed="${on}">하위 ${cnt} ›</button>` : fixed ? '<span class="mn-fx">자리 고정</span>' : '<span class="mn-fx"></span>') + `</div>${pk ? mnPicker('t:' + t, o.ic) : ''}`; };
+  const ids = mnList(mnSel, c), opts = cur => MN_NAV.map(t => `<option value="${t}"${t === cur ? ' selected' : ''}>${esc(mnTabName(t, c))}</option>`).join('');
+  const sRow = (id, j) => { const x = mnBtns.find(y => y.id === id); if (!x) return ''; const o = c.subs[id] || {}, nm = mnSubName(x, c), pk = mnPick === 's:' + id, to = mnTo(c, id);
+    return `<div class="mn-r mn-s"><button type="button" class="ibtn iczno" data-mn="su:${id}"${j ? '' : ' disabled'} aria-label="${esc(nm)} 위로">${MN_UP}</button><button type="button" class="ibtn iczno" data-mn="sd:${id}"${j < ids.length - 1 ? '' : ' disabled'} aria-label="${esc(nm)} 아래로">${MN_DN}</button>`
+      + `<button type="button" class="mn-ic iczno${pk ? ' on' : ''}" data-mn="sp:${id}" aria-expanded="${pk}" aria-label="${esc(nm)} 아이콘 바꾸기" title="아이콘 바꾸기">${o.ic && MN_IC[o.ic] ? mnIcSvg(o.ic) : x.svg0}</button>`
+      + `<span class="mn-nw"><input class="mn-in" data-mnn="s|${id}" value="${esc(nm)}" maxlength="12" autocomplete="off" aria-label="${esc(x.t0)} 하위 메뉴 이름">${x.home !== to ? `<small>원래 ‘${esc(mnTabName(x.home, c))}’에 있던 칸이에요</small>` : ''}</span>`
+      + `<label class="mn-to"><span>있는 곳</span><select data-mnto="${id}" aria-label="${esc(nm)} 있는 곳 (옮기기)">${opts(to)}</select></label></div>${pk ? mnPicker('s:' + id, o.ic) : ''}`; };
+  box.innerHTML = `<div class="mn-t"><div class="mn-th"><b>메뉴</b><small>PC 왼쪽 · 휴대폰 아래 메뉴 · 홈과 규칙 관리는 자리 고정</small></div>${ord.map(tRow).join('')}</div>`
+    + `<div class="mn-t"><div class="mn-th"><b>하위 메뉴 · ${esc(mnTabName(mnSel, c))}</b><small>‘있는 곳’을 바꾸면 다른 메뉴로 옮겨져요</small></div>${ids.length ? ids.map(sRow).join('') : `<p class="help">하위 메뉴가 없어요 · 다른 메뉴에서 옮겨 올 수 있어요. 비어 있는 동안 이 메뉴는 메뉴 줄에서 숨겨져요.</p>`}</div>`; }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#mnlist [data-mn],#mnlist [data-mnic],#mnreset'); if (!t) return;
+  if (t.id === 'mnreset') { if (!confirmTap(t, 'mnreset', '한 번 더 누르면 메뉴 이름 · 아이콘 · 순서 · 옮긴 하위 메뉴를 모두 처음대로 돌려요')) return; mnPick = ''; mnSave(m => { m.order = []; m.tabs = {}; m.subs = {}; m.sord = {}; }, true, '처음대로 돌렸어요'); return; }
+  const c = mnCfg();
+  if (t.dataset.mnic !== undefined) { const [tg, k] = t.dataset.mnic.split('|'), [g, ...rest] = tg.split(':'), id = rest.join(':'); mnPick = ''; mnSave(m => { const G = g === 't' ? m.tabs : m.subs; G[id] = Object.assign({}, G[id], { ic: k && MN_IC[k] ? k : '' }); }); return; }
+  const [act, ...rest] = t.dataset.mn.split(':'), id = rest.join(':');
+  if (act === 'tp' || act === 'sp') { const k = (act === 'tp' ? 't:' : 's:') + id; mnPick = mnPick === k ? '' : k; mnRender(); return; }
+  if (act === 'ts') { mnSel = id; mnPick = ''; mnRender(); return; }
+  if (act === 'tu' || act === 'td') { const ord = c.order.filter(x => MN_TABS.includes(x)); MN_TABS.forEach(x => { if (!ord.includes(x)) ord.push(x); }); const i = ord.indexOf(id), j = i + (act === 'tu' ? -1 : 1); if (i < 0 || j < 0 || j >= ord.length) return; [ord[i], ord[j]] = [ord[j], ord[i]]; mnSave(m => { m.order = ord; }); return; }
+  if (act === 'su' || act === 'sd') { const L = mnList(mnSel, c), i = L.indexOf(id), j = i + (act === 'su' ? -1 : 1); if (i < 0 || j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; mnSave(m => { m.sord[mnSel] = L; }); } });
+document.addEventListener('change', e => { const s = e.target.closest && e.target.closest('#mnlist [data-mnto]'); if (!s) return; const id = s.dataset.mnto, to = s.value, home = id.split(':')[0], x = mnBtns && mnBtns.find(y => y.id === id); if (!MN_NAV.includes(to)) return;
+  mnSave(m => { m.subs[id] = Object.assign({}, m.subs[id], { to: to === home ? '' : to }); Object.keys(m.sord).forEach(k => { m.sord[k] = (m.sord[k] || []).filter(v => v !== id); }); }, true, x ? `‘${mnSubName(x)}’ 칸을 ‘${mnTabName(to)}’ 메뉴로 옮겼어요` : ''); });
+document.addEventListener('input', e => { const inp = e.target.closest && e.target.closest('#mnlist [data-mnn]'); if (!inp) return; const [g, id] = inp.dataset.mnn.split('|'); let v = inp.value.replace(/\s+/g, ' ').trim().slice(0, 12);
+  const m = clone(rules.menu || {}); m.tabs = m.tabs || {}; m.subs = m.subs || {}; m.order = m.order || []; m.sord = m.sord || {};
+  if (g === 't') { const b = document.querySelector(`.navs .tabs .tab[data-t="${id}"]`); if (b && v === b.dataset.n0) v = ''; m.tabs[id] = Object.assign({}, m.tabs[id], { n: v }); }
+  else { const x = mnBtns && mnBtns.find(y => y.id === id); if (x && v === x.t0) v = ''; m.subs[id] = Object.assign({}, m.subs[id], { n: v }); }
+  rules.menu = mnClean(m); mnApply(); clearTimeout(mnNameT); mnNameT = setTimeout(() => mnSave(null, false), 800); });
+document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('#mnlist [data-mnn]')) setTimeout(() => { const a = document.activeElement; if (!(a && a.closest && a.closest('#mnlist') && a.matches('input'))) mnRender(); }, 0); });
+mnInit();
+['run', 'hist', 'stock', 'rules', 'market', 'crm', 'ana'].forEach(t => { let k = null; try { k = sessionStorage.getItem('herb5_sub_' + t); } catch (e) {} if (k && !document.querySelector('[data-mhome="' + t + '"][data-subgo="' + k + '"]') && !$('v-' + t).querySelector('[data-subgo="' + k + '"]')) k = null; subSet(t, k || $('v-' + t).dataset.cur, true); });
 // 배송일 · 날씨에 확인할 게 있으면 작은 점으로 알려줘요
 (() => { const w = $('wneed'), dot = () => { const b = document.querySelector('[data-subfor="run"] [data-subgo="order"]'); if (b && w) b.classList.toggle('alert', !w.classList.contains('hidden')); };
   if (w) { try { new MutationObserver(dot).observe(w, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} dot(); } })();
@@ -11536,12 +11761,13 @@ function layApply() {
     L.items.forEach(([k]) => (els[k] || []).forEach(e => { const m = c.hm.includes(k), p = c.hp.includes(k); e.classList.toggle('lay-off', m && p); e.classList.toggle('lay-offm', m && !p); e.classList.toggle('lay-offp', p && !m); }));
     const offNow = layMob() ? c.hm : c.hp;
     // 하위 메뉴 칸을 모두 숨기면 그 하위 메뉴 아이콘도 숨겨요 (지금 그 메뉴를 보고 있었으면 첫 메뉴로)
-    Object.entries(LAY_SUB[t] || {}).forEach(([sub, ks]) => { const off = ks.every(k => offNow.includes(k)), b = document.querySelector(`.subtabs[data-subfor="${t}"] [data-subgo="${sub}"]`); if (!b) return;
+    Object.entries(LAY_SUB[t] || {}).forEach(([sub, ks]) => { const off = ks.every(k => offNow.includes(k)), b = document.querySelector(`[data-mhome="${t}"][data-subgo="${sub}"]`) || document.querySelector(`.subtabs[data-subfor="${t}"] [data-subgo="${sub}"]`); if (!b) return;
       b.classList.toggle('lay-off', off); if (off && sec.dataset.cur === sub) { const f = document.querySelector(`.subtabs[data-subfor="${t}"] [data-subgo]:not(.lay-off)`); if (f) try { subSet(t, f.dataset.subgo, true); } catch (e) {} } });
     if (t === 'run') { let n = 0; c.order.filter(k => !offNow.includes(k)).forEach(k => { const nums = (els[k] || []).flatMap(e => [...e.querySelectorAll(':scope > .sh .num, :scope > .card > .sh .num')]); if (!nums.length) return; n++; nums.forEach(x => { x.textContent = n; }); }); }
   });
+  try { mnApply(); } catch (e) {}
   try { h5TabApply(); } catch (e) {}
-  layRender();
+  layRender(); try { mnRender(); } catch (e) {}
 }
 function layRender() {
   const box = $('laylist'); if (!box) return;
@@ -13339,7 +13565,7 @@ srcLabel('규칙을 불러오는 중…');
     if (!snap.metadata.fromCache) clearTimeout(timer);
     if (snap.exists && snap.data().rules) {
       if (!dirty) { rules = Object.assign(clone(DEFAULT_RULES), clone(snap.data().rules)); rulesSavedJ = JSON.stringify(rules); renderRules(); try { appIconApply(); } catch (e) {} try { layApply(); } catch (e) {} if (srcRows && first) runProcess(); }
-      else { const L = snap.data().rules.layout, RT = snap.data().rules.roleTabs; if (JSON.stringify(L || {}) !== JSON.stringify(rules.layout || {}) || JSON.stringify(RT || null) !== JSON.stringify(rules.roleTabs || null)) { rules.layout = clone(L || {}); if (RT) rules.roleTabs = clone(RT); else delete rules.roleTabs; try { layApply(); } catch (e) {} } }   // 규칙을 고치는 중이어도 화면 구성은 바로 맞춰요
+      else { const MN = snap.data().rules.menu; if (JSON.stringify(MN || {}) !== JSON.stringify(rules.menu || {})) { rules.menu = clone(MN || {}); try { mnApply(); mnRender(); } catch (e) {} } const L = snap.data().rules.layout, RT = snap.data().rules.roleTabs; if (JSON.stringify(L || {}) !== JSON.stringify(rules.layout || {}) || JSON.stringify(RT || null) !== JSON.stringify(rules.roleTabs || null)) { rules.layout = clone(L || {}); if (RT) rules.roleTabs = clone(RT); else delete rules.roleTabs; try { layApply(); } catch (e) {} } }   // 규칙을 고치는 중이어도 화면 구성은 바로 맞춰요
       const u = snap.data().updatedAt; srcLabel('저장된 규칙 사용 중' + (u ? ' · 마지막 저장 ' + new Date(u).toLocaleString('ko-KR') : ''));
     } else if (!snap.metadata.fromCache) srcLabel('저장된 규칙이 없어 기본 규칙을 보여드려요. 고친 뒤 [규칙 저장]을 누르세요.');
     first = false;
