@@ -3571,7 +3571,17 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
 .sgx-db{display:flex;gap:6px;justify-content:flex-end}.sgx-db .btn.pri{flex:1;max-width:220px}
 .sgx .msg:empty{display:none}
 .sgx-hist{max-height:calc(100vh - 290px);overflow:auto}
-.sgx-hh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.sgx-hh b{font-size:15px}
+.sgx-hh{display:flex;align-items:center;justify-content:space-between;gap:8px}.sgx-hh b{font-size:15px}
+.sgx-ht{display:flex;align-items:center;gap:6px;border:0;background:none;padding:2px 0;font:inherit;color:var(--ink);cursor:pointer;min-width:0}.sgx-ht small{font-size:12px;color:var(--mute);white-space:nowrap}.sgx-ht .ar{font-style:normal;color:var(--mute);font-size:14px;line-height:1;transition:transform .15s}.sgx-ht[aria-expanded="true"] .ar{transform:rotate(180deg)}
+.sgx-hb{margin-top:6px}.sgx-hb[hidden]{display:none}
+.sgx.m-set{--sgc:minmax(0,1fr) 100px 72px 56px}
+.sgx-ci{width:100%;min-width:0;height:34px;box-sizing:border-box;border:1.5px solid var(--line);border-radius:9px;padding:0 6px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:800;text-align:center}
+.sgx-ci::placeholder{font-size:12.5px;font-weight:500;color:var(--mute);opacity:1}
+.sgx-ci:hover{border-color:var(--line2,#c9cfd4)}.sgx-ci:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 2px rgba(47,125,85,.18)}
+.sgx-ci.p,.sgx-ci.n{border-color:var(--cadj);background:var(--tadj)}.sgx-ci.n{border-color:var(--cret);background:var(--tret)}.sgx-ci.bad{border-color:var(--cret);background:var(--tret);color:var(--cret)}
+.sgx-df{display:block;width:100%;text-align:right;font-weight:800;font-size:13.5px;white-space:nowrap}.sgx-df.p{color:var(--cadj)}.sgx-df.n{color:var(--cret)}.sgx-df:empty::before{content:'–';color:var(--mute);font-weight:400}
+.sgx-dl{display:flex;flex-direction:column;gap:2px;margin:0 0 8px;max-height:240px;overflow:auto}
+.sgx-dr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:baseline;font-size:13px;padding:3px 0}.sgx-dr .k{min-width:0;display:flex;flex-direction:column}.sgx-dr .k small{font-size:11.5px;color:var(--mute)}.sgx-dr b{white-space:nowrap}.sgx-dr b.p{color:var(--cadj)}.sgx-dr b.n{color:var(--cret)}
 .sgx-hg{border-top:1px solid var(--line);padding:8px 0 4px}
 .sgx-hgt{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:4px}
 .sgx-cp{width:28px;height:28px;flex:none}.sgx-cp svg{width:15px;height:15px}
@@ -3590,7 +3600,7 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
   .sgx-dh{margin-bottom:4px}.sgx-ded{margin:2px 0 8px}
 }
 @media(max-width:600px){
-  .sgx{--sgc:minmax(0,1fr) 54px 118px 36px}
+  .sgx{--sgc:minmax(0,1fr) 54px 118px 36px}.sgx.m-set{--sgc:minmax(0,1fr) 78px 58px 36px}.sgx-ci{font-size:14px;padding:0 3px}.sgx-df{font-size:12.5px}
   .stkcur:has(.sgx){padding-left:10px;padding-right:10px}
   .sgx-r{gap:5px;padding:8px 8px}.sgx-pm{gap:2px}.sgx-g{padding:7px 10px}
   .sgx-pm b{min-width:34px;font-size:12px}.sgx-pm .sgx-aq{font-size:12px;padding:0 2px;letter-spacing:-.2px}
@@ -3602,12 +3612,12 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
   .sgx-bar{gap:8px}
 }
 @media(max-width:430px){
-  .sgx{--sgc:minmax(0,1fr) 56px 116px}
+  .sgx{--sgc:minmax(0,1fr) 56px 116px}.sgx.m-set{--sgc:minmax(0,1fr) 76px 56px}
   .sgx-r>.sgx-nm{grid-column:1;grid-row:1/3}.sgx-r>.sgx-cur{grid-column:2;grid-row:1;align-self:end}.sgx-r>.sgx-days{grid-column:2;grid-row:2;align-self:start;text-align:right}.sgx-r>.sgx-ip{grid-column:3;grid-row:1/3}
   .sgx-r{row-gap:0}.sgx-h .sgx-days{font-size:11px}
 }
-@media(max-width:370px){.sgx{--sgc:minmax(0,1fr) 50px 114px}.sgx-r{gap:4px;padding:8px 6px}.sgx-pm b{min-width:30px}.sgx-pm .sgx-aq{font-size:11.5px;letter-spacing:-.3px}.sgx-nmb{font-size:14px}.sgx-mode{padding:5px 8px}.sgx-mode small{font-size:10.5px}}
-@media(max-width:340px){.sgx{--sgc:minmax(0,1fr) 46px 106px}.sgx-r{gap:3px}.sgx-pm button{width:27px}.sgx-pm .sgx-aq{font-size:11px;letter-spacing:-.4px;padding:0 1px}}
+@media(max-width:370px){.sgx{--sgc:minmax(0,1fr) 50px 114px}.sgx.m-set{--sgc:minmax(0,1fr) 72px 52px}.sgx-r{gap:4px;padding:8px 6px}.sgx-pm b{min-width:30px}.sgx-pm .sgx-aq{font-size:11.5px;letter-spacing:-.3px}.sgx-nmb{font-size:14px}.sgx-mode{padding:5px 8px}.sgx-mode small{font-size:10.5px}}
+@media(max-width:340px){.sgx{--sgc:minmax(0,1fr) 46px 106px}.sgx.m-set{--sgc:minmax(0,1fr) 68px 50px}.sgx-r{gap:3px}.sgx-pm button{width:27px}.sgx-pm .sgx-aq{font-size:11px;letter-spacing:-.4px;padding:0 1px}}
 
 /* 메뉴 꾸미기 (규칙 관리 › 설정 · 사용자 요청 2026-12-03) */
 .navs .tabs .tab.menu-empty{display:none!important}
@@ -3679,6 +3689,7 @@ html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root b
 
 /* 집계 보기 위 주문 처리 현황 (사용자 요청 2026-12-03 · 입금전 ~ 배송대기 5칸) */
 #sumost{padding:14px 16px;margin-bottom:12px}#sumost:empty{display:none}
+#sumost.so-shut .ho-bar,#sumost.so-shut .ho-list{display:none!important}#sumost .so-hint{margin:8px 2px 0;font-size:12px;color:var(--mute)}
 #sumost .hm-w{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important;min-height:0!important}
 #sumost .ho-g{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 #sumost .so-br{display:inline}#sumost .so-br::before{content:""}
@@ -8917,7 +8928,7 @@ function mnNav(S) { const own = MN_OWN.includes(S); if (!mnBtns || !(own || MN_N
   ids.forEach(id => { const x = mnBtns.find(y => y.id === id); if (!x) return; if (nav.lastElementChild !== x.b) nav.appendChild(x.b); const on = x.home === S && x.k === cur; x.b.classList.toggle('on', on); x.b.setAttribute('aria-selected', on); });
   if (own) nav.hidden = !ids.length;
   document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === O));
-  if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[O] || ''; try { stMark(O); } catch (e) {} }
+  if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[O] || ''; try { stMark(O); } catch (e) {} try { if (O === 'sum') sumOstRender(); } catch (e) {} }
 function mnGo(A, k) { const tb = document.querySelector(`.tab[data-t="${A}"]`), sec = $('v-' + A); mnBusy = true; try { if (tb && sec && sec.classList.contains('hidden')) tb.click(); } finally { mnBusy = false; } subSet(A, k); }
 function mnAfterTab(T) { if (!mnBusy && mnBtns && MN_OWN.includes(T)) { mnNav(T); return; } if (mnBusy || !mnBtns || !MN_NAV.includes(T)) return; const sec = $('v-' + T); if (!sec || sec.classList.contains('hidden')) return; const c = mnCfg(), ids = mnList(T, c); if (!ids.length) return;
   if (ids.includes(T + ':' + sec.dataset.cur)) { mnNav(T); return; }
@@ -9016,16 +9027,22 @@ window.addEventListener('resize', () => { cancelAnimationFrame(hoFitT); hoFitT =
 // ---------- 집계 보기 위 주문 처리 현황 (사용자 요청 2026-12-03) ----------
 // 홈 위젯(HW.ost)을 그대로 그려서 입금전 ~ 배송대기 5칸만 남겨요 · 홈 위젯은 그대로 · 같은 입력칸 id가 두 군데 생기지 않게 보는 쪽만 그려요
 const SO_K = ['N00', 'N10', 'N22', 'N20', 'N21'], SO_BR = { N10: ['상품', '준비중'], N22: ['배송', '보류중'], N20: ['배송', '준비중'], N21: ['배송', '대기'] };
-let soT = 0;
-function sumOpen() { return $('v-sum') && !$('v-sum').classList.contains('hidden'); }
-function sumOstPlace() { const box = $('sumost'), sec = $('v-sum'); if (!box || !sec) return; const st = sec.querySelector(':scope > .subtabs'); if (st) { if (st.previousElementSibling !== box) sec.insertBefore(box, st); } else if (sec.firstElementChild !== box) sec.prepend(box); }
+let soT = 0, soOpen = false;   // 칸을 누르면 목록 열기 · 같은 칸 다시 누르면 접기 (처음엔 접힘, 사용자 요청 2026-12-03)
+// 집계 보기 화면이거나, 집계 보기로 옮겨 온 하위 메뉴(예: 들어온 주문)를 보는 중이면 그 화면 하위 메뉴 줄 바로 위에
+function soHost() { const s = $('v-sum'); if (s && !s.classList.contains('hidden')) return s; if (!document.querySelector('.navs .tabs .tab.on[data-t="sum"]')) return null; return document.querySelector('section[id^="v-"]:not(.hidden)'); }
+function sumOpen() { return !!soHost(); }
+function sumOstPlace() { const box = $('sumost'), sec = soHost() || $('v-sum'); if (!box || !sec) return; const st = sec.querySelector(':scope > .subtabs'); if (st) { if (st.previousElementSibling !== box) sec.insertBefore(box, st); } else if (sec.firstElementChild !== box) sec.prepend(box); }
 function sumOstClear() { const box = $('sumost'); if (box && box._h) { box.innerHTML = ''; box._h = ''; } }
 function sumOstRender() { const box = $('sumost'); if (!box || !sumOpen()) return; sumOstPlace();
   const a = document.activeElement; if (a && box.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
   const hw = document.querySelector('#hmg .hw-ost'); if (hw) { const it = hw.closest('.hmi'); hw.outerHTML = '<div class="hm-w"></div>'; if (it) it._h = ''; }   // 홈에 돌아가면 다시 그려져요
   if (!SO_K.includes(hoSt)) { hoSt = 'N20'; mvOpen = ''; }
-  let h = ''; try { h = HW.ost(); } catch (e) { return; } if (box._h === h) return; box._h = h; box.innerHTML = h;
-  box.querySelectorAll('[data-hostc]').forEach(b => { const k = b.dataset.hostc; if (!SO_K.includes(k)) { b.remove(); return; } const sp = b.querySelector('span'), br = SO_BR[k]; if (sp && br && sp.firstChild && sp.firstChild.nodeType === 3) sp.firstChild.replaceWith(document.createTextNode(br[0]), Object.assign(document.createElement('i'), { className: 'so-br' }), document.createTextNode(br[1])); }); }
+  let h = ''; try { h = HW.ost(); } catch (e) { return; } h += soOpen ? '' : '<p class="so-hint">칸을 누르면 주문이 보여요</p>'; if (box._h === h) return; box._h = h; box.innerHTML = h; box.classList.toggle('so-shut', !soOpen);
+  if (!soOpen) box.querySelectorAll('.ho-c.on').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-selected', 'false'); });
+  const g = box.querySelector('.ho-g'), hint = box.querySelector(':scope > .so-hint'); if (g && hint) g.after(hint);
+  box.querySelectorAll('[data-hostc]').forEach(b => { b.setAttribute('aria-expanded', String(soOpen && b.dataset.hostc === hoSt)); const k = b.dataset.hostc; if (!SO_K.includes(k)) { b.remove(); return; } const sp = b.querySelector('span'), br = SO_BR[k]; if (sp && br && sp.firstChild && sp.firstChild.nodeType === 3) sp.firstChild.replaceWith(document.createTextNode(br[0]), Object.assign(document.createElement('i'), { className: 'so-br' }), document.createTextNode(br[1])); }); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#sumost [data-hostc]'); if (!b) return;
+  if (soOpen && hoSt === b.dataset.hostc) { e.stopImmediatePropagation(); soOpen = false; if (mvOpen) mvOpen = ''; sumOstRender(); return; } soOpen = true; }, true);
 function homeSoon() { if (sumOpen()) { clearTimeout(soT); soT = setTimeout(sumOstRender, 120); } if (!homeOpen()) return; clearTimeout(homeTimer); homeTimer = setTimeout(renderHome, 120); }
 const hhmm = at => { if (!at) return ''; const d = new Date(at); if (isNaN(d)) return ''; const h = d.getHours(); return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); };
 const wonShort = n => { n = Math.round(n || 0); if (Math.abs(n) >= 1e8) return (n / 1e8).toFixed(1).replace(/\.0$/, '') + '억'; if (Math.abs(n) >= 1e4) return Math.round(n / 1e4).toLocaleString('ko-KR') + '만'; return n.toLocaleString('ko-KR'); };
@@ -12426,19 +12443,25 @@ function sgAfter(x) { const o = sgD[x.key] || {}; let c = x.cur === null ? null 
 const sgDaysOf = x => x.cur === null ? null : x.cur <= 0 ? 0 : x.days;
 function sgCls(x) { if (x.cur === null) return 'none'; const d = sgDaysOf(x); if (d === null) return ''; const f = Math.floor(d); return f <= 2 ? 'red' : f <= 5 ? 'amb' : ''; }
 const sgDaysTxt = x => x.cur === null ? '—' : x.cur <= 0 ? '품절' : x.days === null ? '—' : Math.floor(x.days) + '일';
-function sgPv(x) { const o = sgD[x.key] || {}, u = sgUnit(x), T = ['in', 'ret', 'wst', 'adj'].filter(t => o[t] && o[t].v); if (!T.length) return '';
+function sgPv(x) { const o = sgD[x.key] || {}, u = sgUnit(x), T = ['in', 'ret', 'wst', 'adj'].filter(t => o[t] && o[t].v && (t !== 'adj' || sgMode)); if (!T.length) return '';
   const a = sgAfter(x); return T.map(t => `<em class="sgx-tg t-${t}">${SG_T[t]} ${esc(sgSign(u, sgDd(t, o[t].v)))}</em>`).join('') + (a !== null ? `<b class="sgx-to">→ ${esc(stkShow(u, a))}</b>` : ''); }
+// 재고 숫자 직접 고치기 (사용자 요청 2026-12-03): 칸 = 지금 재고 + 조정, 고친 값 − 지금 재고 = 조정(adj)
+const sgAdjV = x => { const o = sgD[x.key]; return (o && o.adj && o.adj.v) || 0; };
+function sgSetVal(x) { const a = sgAdjV(x); if (x.cur === null && !a) return ''; const v = (x.cur || 0) + a; return stkIsW(sgUnit(x)) ? retFmtQ('g', v) : String(Math.round(v * 100) / 100); }
 function sgRow(x) { const u = sgUnit(x), o = sgD[x.key] || {}, note = stkNote(x.key), sub = [x.today ? '오늘 −' + stkShow(u, x.today) : '', note].filter(Boolean);
   const inp = sgMode ? `<label class="sgx-in t-${sgMode}${o[sgMode] && o[sgMode].v ? ' has' : ''}"><input data-sgq="${esc(x.key)}" inputmode="${stkIsW(u) ? 'text' : 'decimal'}" autocomplete="off" placeholder="${stkIsW(u) ? '0kg' : '0'}" value="${o[sgMode] && o[sgMode].v ? esc(retFmtQ(u, o[sgMode].v)) : ''}" aria-label="${esc(x.key)} ${SG_T[sgMode]} 수량 (예: ${stkIsW(u) ? '2kg · 500g' : '3'})">${stkIsW(u) ? '' : `<em>${esc(u)}</em>`}</label>`
-    : `<span class="sgx-pm"><button type="button" class="m" data-sgpm="${esc(x.key)}" data-d="-1" aria-label="${esc(x.key)} 빼기"${x.cur === null && !(o.adj && o.adj.v > 0) ? ' disabled' : ''}>−</button><input class="sgx-aq${o.adj && o.adj.v ? (o.adj.v > 0 ? ' p' : ' n') : ''}" data-sgadj="${esc(x.key)}" inputmode="text" autocomplete="off" placeholder="0" value="${o.adj && o.adj.v ? esc(sgSign(u, o.adj.v)) : ''}" aria-label="${esc(x.key)} 조정 수량 직접 적기 (예: ${stkIsW(u) ? '+500g · −1kg' : '+3 · −2'})" title="직접 적어도 돼요 (예: ${stkIsW(u) ? '+500g · −1kg, 숫자만 = kg' : '+3 · −2'})"><button type="button" class="p" data-sgpm="${esc(x.key)}" data-d="1" aria-label="${esc(x.key)} 더하기">+</button></span>`;
+    : `<span class="sgx-df${sgAdjV(x) > 0 ? ' p' : sgAdjV(x) < 0 ? ' n' : ''}" data-sgdf="${esc(x.key)}">${sgAdjV(x) ? esc(sgSign(u, sgAdjV(x))) : ''}</span>`;
+  const curC = sgMode ? `<span class="sgx-cur">${x.cur === null ? '미입력' : esc(stkShow(u, x.cur))}</span>`
+    : `<span class="sgx-cur"><input class="sgx-ci${sgAdjV(x) > 0 ? ' p' : sgAdjV(x) < 0 ? ' n' : ''}" data-sgset="${esc(x.key)}" inputmode="${stkIsW(u) ? 'text' : 'decimal'}" autocomplete="off" placeholder="미입력" value="${esc(sgSetVal(x))}" aria-label="${esc(x.key)} 재고 고치기 (예: ${stkIsW(u) ? '3.4kg · 500g' : '55'})" title="숫자를 고치면 옆에 늘고 준 만큼 보여요 · [완료]를 눌러야 재고에 들어가요"></span>`;
   return `<div class="sgx-r ${sgCls(x)}" data-sgrow="${esc(x.key)}"><span class="sgx-nm"><span class="sgx-nmb" role="button" tabindex="0" data-sgopen="${esc(x.key)}" title="메모 · 이름 바꾸기 · 지우기">${esc(x.key)}</span>${sub.length ? `<small class="sgx-sub">${sub.map(esc).join(' · ')}</small>` : ''}<span class="sgx-pv" data-sgpv="${esc(x.key)}">${sgPv(x)}</span></span>
-    <span class="sgx-cur">${x.cur === null ? '미입력' : esc(stkShow(u, x.cur))}</span><span class="sgx-ip">${inp}</span><span class="sgx-days">${sgDaysTxt(x)}</span></div>`; }
+    ${curC}<span class="sgx-ip">${inp}</span><span class="sgx-days">${sgDaysTxt(x)}</span></div>`; }
 function sgBar() { const why = sgMode === 'ret' || sgMode === 'wst' ? sgWhy[sgMode] : null;
   return `<div class="sgx-modes" role="group" aria-label="입력 모드">${[['in', '입고', '농장→가게'], ['ret', '반송', '가게→농장'], ['wst', '폐기', '']].map(([k, n, s]) => `<button type="button" class="sgx-mode t-${k}${sgMode === k ? ' on' : ''}" data-sgmode="${k}" aria-pressed="${sgMode === k}"><b>${n}</b>${s ? `<small>${s}</small>` : ''}</button>`).join('')}</div>
     ${why ? `<div class="sgx-why" role="radiogroup" aria-label="사유">${SG_WHY.map(w => `<button type="button" role="radio" aria-checked="${why.k === w}" class="sgx-chip${why.k === w ? ' on' : ''}" data-sgwhy="${w}">${w}</button>`).join('')}${why.k === '기타' ? `<input class="sgx-whyt" id="sgx-whyt" maxlength="40" placeholder="사유 적기" value="${esc(why.t)}" aria-label="기타 사유">` : ''}</div>` : ''}
     <div class="sgx-sort" role="radiogroup" aria-label="정렬">${[['cat', '분류별'], ['urg', '급한 순']].map(([k, n]) => `<button type="button" role="radio" aria-checked="${sgSort === k}" class="${sgSort === k ? 'on' : ''}" data-sgsort="${k}">${n}</button>`).join('')}</div>`; }
 function sgDoneHtml() { const L = sgList(), c = { in: 0, ret: 0, wst: 0, adj: 0 }; L.forEach(e => c[e.t]++);
-  return `<div class="sgx-dh"><b>완료</b>${L.length ? `<span class="sgx-tags">${Object.keys(c).filter(t => c[t]).map(t => `<em class="sgx-tg t-${t}">${SG_T[t]} ${c[t]}</em>`).join('')}</span>` : '<small>표에 수량을 적으면 여기 모여요</small>'}</div>
+  return `<div class="sgx-dh"><b>완료</b>${L.length ? `<span class="sgx-tags">${Object.keys(c).filter(t => c[t]).map(t => `<em class="sgx-tg t-${t}">${SG_T[t]} ${c[t]}</em>`).join('')}</span>` : '<small>재고 숫자를 고치거나 입고 · 반송 · 폐기를 적으면 여기 모여요</small>'}</div>
+    ${L.length ? `<div class="sgx-dl">${(() => { const C = stkCompute().items; return L.map(e => { const x = C.find(i => i.key === e.key), u = x ? sgUnit(x) : '개', dv = sgDd(e.t, e.v); return `<div class="sgx-dr"><em class="sgx-tg t-${e.t}">${SG_T[e.t]}</em><span class="k">${esc(e.key)}${e.t === 'adj' && x ? `<small>${x.cur === null ? '미입력' : esc(stkShow(u, x.cur))} → ${esc(stkShow(u, (x.cur || 0) + e.v))}</small>` : ''}</span><b class="${dv > 0 ? 'p' : 'n'}">${esc(sgSign(u, dv))}</b></div>`; }).join(''); })()}</div>` : ''}
     <label class="sgx-ded"><input type="checkbox" id="sgx-ded"${sgDed ? ' checked' : ''}> 완료할 때 재고에도 반영 <small>(조정은 늘 반영)</small></label>
     <div class="sgx-db"><button type="button" class="btn sm" data-sgclr${L.length ? '' : ' disabled'}>비우기</button><button type="button" class="btn pri" id="sgx-send"${L.length && !sgBusy ? '' : ' disabled'}>${sgBusy ? '반영하는 중…' : L.length ? L.length + '건 완료' : '완료'}</button></div><p class="msg" id="sgx-msg"></p>`; }
 const sgWhen = iso => { const d = new Date(iso); return fmtDay(isoDate(d)) + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
@@ -12447,16 +12470,17 @@ function sgHistGroups(items) { const G = new Map(), add = (at, r) => { if (!G.ha
   (wstDoc().sent || []).forEach(h => (h.items || []).forEach(r => add(h.at, { t: 'wst', key: r.key, v: r.v, unit: r.unit, why: r.why, after: r.after })));
   items.forEach(x => ((x.rec && x.rec.log) || []).forEach(l => { if (l.adj) add(l.at, { t: 'adj', key: x.key, v: l.d, unit: sgUnit(x), after: l.after }); }));
   return [...G.entries()].sort((a, b) => String(b[0]).localeCompare(String(a[0]))).slice(0, 15); }
-function sgHistHtml(items) { const G = sgHistGroups(items); const order = { in: 0, ret: 1, wst: 2, adj: 3 };
-  return `<div class="sgx-hh"><b>완료 기록</b><button type="button" class="linkbtn iczno" data-go2hist="1">지난 기록 →</button></div>` + (G.length ? G.map(([at, rs]) => `<div class="sgx-hg"><div class="sgx-hgt"><span>${esc(sgWhen(at))} · ${rs.length}건</span><button type="button" class="ibtn iczno sgx-cp" data-sgcopy="${esc(at)}" title="카톡에 붙여 넣게 복사" aria-label="복사"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div>`
-    + rs.slice().sort((a, b) => order[a.t] - order[b.t]).map(r => `<div class="sgx-hr"><em class="sgx-tg t-${r.t}">${SG_T[r.t]}</em><span class="sgx-hk">${esc(r.key)}${r.why && r.t !== 'in' ? `<small>${esc(r.why)}</small>` : ''}</span><span class="sgx-hv">${esc(sgSign(r.unit, r.t === 'adj' ? r.v : sgDd(r.t, r.v)))}</span><span class="sgx-ha">${r.after !== undefined && r.after !== null ? '→ ' + esc(stkShow(r.unit, r.after)) : ''}</span>${r.t === 'ret' ? `<button type="button" class="ibtn iczno sgx-iss" data-sgiss="${esc(r.key)}" data-v="${r.v}" data-u="${esc(r.unit || '')}" data-w="${esc(r.why || '')}" title="사진과 함께 오늘 품목 이슈에 등록" aria-label="${esc(r.key)} 반송을 품목 이슈에 등록"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg></button>` : '<i></i>'}</div>`).join('') + '</div>').join('') : '<p class="sgx-none">아직 완료한 기록이 없어요</p>'); }
+const SG_HIST = 'h5_sg_hist', sgHistOn = () => { try { return localStorage.getItem(SG_HIST) === '1'; } catch (e) { return false; } };   // 완료 기록 열기 · 접기 (처음엔 접힘, 이 기기에 기억)
+function sgHistHtml(items) { const G = sgHistGroups(items); const order = { in: 0, ret: 1, wst: 2, adj: 3 }, on = sgHistOn();
+  return `<div class="sgx-hh"><button type="button" class="sgx-ht" data-sghist="1" aria-expanded="${on}" aria-controls="sgx-hb"><b>완료 기록</b>${G.length ? `<small>최근 ${G.length}번</small>` : ''}<i class="ar" aria-hidden="true">▾</i></button><button type="button" class="linkbtn iczno" data-go2hist="1">지난 기록 →</button></div><div class="sgx-hb" id="sgx-hb"${on ? '' : ' hidden'}>` + (G.length ? G.map(([at, rs]) => `<div class="sgx-hg"><div class="sgx-hgt"><span>${esc(sgWhen(at))} · ${rs.length}건</span><button type="button" class="ibtn iczno sgx-cp" data-sgcopy="${esc(at)}" title="카톡에 붙여 넣게 복사" aria-label="복사"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div>`
+    + rs.slice().sort((a, b) => order[a.t] - order[b.t]).map(r => `<div class="sgx-hr"><em class="sgx-tg t-${r.t}">${SG_T[r.t]}</em><span class="sgx-hk">${esc(r.key)}${r.why && r.t !== 'in' ? `<small>${esc(r.why)}</small>` : ''}</span><span class="sgx-hv">${esc(sgSign(r.unit, r.t === 'adj' ? r.v : sgDd(r.t, r.v)))}</span><span class="sgx-ha">${r.after !== undefined && r.after !== null ? '→ ' + esc(stkShow(r.unit, r.after)) : ''}</span>${r.t === 'ret' ? `<button type="button" class="ibtn iczno sgx-iss" data-sgiss="${esc(r.key)}" data-v="${r.v}" data-u="${esc(r.unit || '')}" data-w="${esc(r.why || '')}" title="사진과 함께 오늘 품목 이슈에 등록" aria-label="${esc(r.key)} 반송을 품목 이슈에 등록"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg></button>` : '<i></i>'}</div>`).join('') + '</div>').join('') : '<p class="sgx-none">아직 완료한 기록이 없어요</p>') + '</div>'; }
 function sgTyping() { const a = document.activeElement; return !!a && !!a.closest && !!a.closest('.sgx') && a.tagName === 'INPUT' && a.type !== 'checkbox'; }
 function sgRender(items, gs, groups, oidx) { const host = $('stklist'); if (sgTyping()) { sgPend = true; return; } sgPend = false; sgSync();
   let rows;
   if (sgSort === 'urg') { const k = x => x.cur === null ? 1e9 : x.cur <= 0 ? -1 : x.days === null ? 1e8 : x.days; rows = items.slice().sort((a, b) => k(a) - k(b) || a.key.localeCompare(b.key, 'ko')).map(sgRow).join(''); }
   else rows = gs.map(g => `<div class="sgx-gb" role="rowgroup" aria-label="${esc(g)}">` + groups.get(g).slice().sort((a, b) => oidx(a.key) - oidx(b.key) || a.key.localeCompare(b.key, 'ko')).map(sgRow).join('') + '</div>').join('');   // 묶음마다 칸 · 묶음 이름 줄 없음 (사용자 요청 2026-12-03)
   if (sgSort === 'urg') rows = `<div class="sgx-gb" role="rowgroup">${rows}</div>`;
-  host.innerHTML = `<div class="sgx${sgMode ? ' m-' + sgMode : ''}"><div class="sgx-bar">${sgBar()}</div><div class="sgx-grid"><div class="sgx-tbl" role="table" aria-label="재고 표"><div class="sgx-r sgx-h" role="row"><span>품목</span><span class="sgx-cur">재고</span><span class="sgx-ip">${sgMode ? SG_T[sgMode] : '조정'}</span><span class="sgx-days">남은<i class="lg"> 일수</i></span></div>${rows}</div>
+  host.innerHTML = `<div class="sgx${sgMode ? ' m-' + sgMode : ' m-set'}"><div class="sgx-bar">${sgBar()}</div><div class="sgx-grid"><div class="sgx-tbl" role="table" aria-label="재고 표"><div class="sgx-r sgx-h" role="row"><span>품목</span><span class="sgx-cur">재고</span><span class="sgx-ip">${sgMode ? SG_T[sgMode] : '바뀜'}</span><span class="sgx-days">남은<i class="lg"> 일수</i></span></div>${rows}</div>
     <aside class="sgx-side"><div class="sgx-done${sgList().length ? '' : ' empty'}" id="sgx-done">${sgDoneHtml()}</div><div class="sgx-hist" id="sgx-hist">${sgHistHtml(items)}</div></aside></div></div>`;
   const h = $('stkhint'); if (h && !stkEditMode) h.innerHTML = '품목 이름을 누르면 메모 · 이름 바꾸기 · 지우기 창이 열려요 · ✎ 를 누르면 순서 바꾸기'; }
 function sgRefresh(key) { const x = stkCompute().items.find(i => i.key === key); if (x) { const pv = document.querySelector(`[data-sgpv="${CSS.escape(key)}"]`); if (pv) pv.innerHTML = sgPv(x); const inl = document.querySelector(`[data-sgq="${CSS.escape(key)}"]`); if (inl) inl.parentNode.classList.toggle('has', !!(sgD[key] && sgD[key][sgMode] && sgD[key][sgMode].v)); }
@@ -12465,15 +12489,19 @@ document.addEventListener('input', e => { const t = e.target;
   if (t.dataset && t.dataset.sgq && sgMode) { const key = t.dataset.sgq, x = stkCompute().items.find(i => i.key === key); if (!x) return; const raw = t.value.trim(), q = raw ? retParse(raw, key, sgUnit(x)) : null, v = q && !q.err ? q.v : raw ? NaN : 0; const o = sgD[key] = sgD[key] || {};
     if (!v) delete o[sgMode]; else o[sgMode] = Object.assign({ v }, sgMode === 'ret' || sgMode === 'wst' ? { k: sgWhy[sgMode].k, t: sgWhy[sgMode].t } : { w: (o.in && o.in.w) || '' });
     const over = v > 0 && (sgMode === 'ret' || sgMode === 'wst') && x.cur !== null && v > x.cur; t.parentNode.classList.toggle('bad', (!!raw && isNaN(v)) || over); t.title = q && q.err ? q.err : over ? '지금 재고(' + stkShow(sgUnit(x), x.cur) + ')보다 많아요' : ''; if (!Object.keys(o).length) delete sgD[key]; sgMark(key, sgMode); sgRefresh(key); return; }
-  if (t.dataset && t.dataset.sgadj) { const key = t.dataset.sgadj, x = stkCompute().items.find(i => i.key === key); if (!x) return; const u = sgUnit(x), raw = t.value.trim().replace(/\s+/g, ''), neg = /^[-−–]/.test(raw), body = raw.replace(/^[-−–+]/, ''); const q = body ? retParse(body, key, u) : null, v = !body || /^0+([.,]0*)?\s*(k?g|[가-힣]{1,3})?$/i.test(body) ? 0 : q && !q.err ? (neg ? -q.v : q.v) : NaN; const o = sgD[key] = sgD[key] || {};
-    const over = v < 0 && (x.cur === null || x.cur + v < 0); t.classList.toggle('bad', isNaN(v) || over); t.title = q && q.err ? q.err : isNaN(v) ? (stkIsW(u) ? '예: +500g · −1kg (숫자만 = kg)' : '예: +3 · −2') : over ? (x.cur === null ? '재고를 아직 안 적은 품목은 뺄 수 없어요' : '지금 재고(' + stkShow(u, x.cur) + ')보다 많이 빼요') : '';
-    if (!isNaN(v)) { if (v) o.adj = { v: Math.round(v * 100) / 100 }; else delete o.adj; } t.classList.toggle('p', v > 0); t.classList.toggle('n', v < 0); if (!Object.keys(o).length) delete sgD[key]; sgMark(key, 'adj'); sgRefresh(key); return; }
+  if (t.dataset && t.dataset.sgset) { const key = t.dataset.sgset, x = stkCompute().items.find(i => i.key === key); if (!x) return; const u = sgUnit(x), w = stkIsW(u), raw = t.value.trim(), o = sgD[key] = sgD[key] || {};
+    const q = raw ? stkParseQty(raw.replace(/[개]$/, ''), w ? 'kg' : u) : null, nv = !raw ? null : q && q.w === w ? q.v : NaN;
+    t.classList.toggle('bad', Number.isNaN(nv)); t.title = Number.isNaN(nv) ? (w ? '예: 3.4kg · 500g (숫자만 = kg)' : '숫자로 적어 주세요 (예: 55)') : '';
+    if (!Number.isNaN(nv)) { const v = nv === null ? 0 : Math.round((nv - (x.cur || 0)) * 100) / 100; if (v && !(x.cur === null && nv === 0)) o.adj = { v }; else delete o.adj; }
+    const v = (o.adj && o.adj.v) || 0, df = document.querySelector(`[data-sgdf="${CSS.escape(key)}"]`); if (df) { df.textContent = v ? sgSign(u, v) : ''; df.className = 'sgx-df' + (v > 0 ? ' p' : v < 0 ? ' n' : ''); }
+    t.classList.toggle('p', v > 0); t.classList.toggle('n', v < 0); if (!Object.keys(o).length) delete sgD[key]; sgMark(key, 'adj'); sgRefresh(key); return; }
   if (t.id === 'sgx-whyt') { const m = sgMode; sgWhy[m].t = t.value; Object.entries(sgD).forEach(([k, o]) => { if (o[m] && o[m].k === '기타') { o[m].t = t.value; sgMark(k, m); } }); } });
-document.addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.sgadj) setTimeout(() => { try { e.target.select(); } catch (er) {} }, 0); });
+document.addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.sgset) setTimeout(() => { try { e.target.select(); } catch (er) {} }, 0); });
 document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('.sgx') && sgPend) setTimeout(() => { if (!sgTyping() && sgPend) renderStock(); }, 0); });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.sgopen) { e.preventDefault(); stkDrawerOpen(e.target.dataset.sgopen); return; } if (e.key !== 'Enter' || !e.target.dataset || !(e.target.dataset.sgq || e.target.dataset.sgadj)) return; e.preventDefault(); const all = [...document.querySelectorAll(e.target.dataset.sgq ? '[data-sgq]' : '[data-sgadj]')], i = all.indexOf(e.target); if (all[i + 1]) all[i + 1].focus(); else e.target.blur(); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.sgopen) { e.preventDefault(); stkDrawerOpen(e.target.dataset.sgopen); return; } if (e.key !== 'Enter' || !e.target.dataset || !(e.target.dataset.sgq || e.target.dataset.sgset)) return; e.preventDefault(); const all = [...document.querySelectorAll(e.target.dataset.sgq ? '[data-sgq]' : '[data-sgset]')], i = all.indexOf(e.target); if (all[i + 1]) all[i + 1].focus(); else e.target.blur(); });
 document.addEventListener('change', e => { if (e.target.id === 'sgx-ded') { sgDed = e.target.checked; document.querySelectorAll('[data-sgpv]').forEach(p => { const x = stkCompute().items.find(i => i.key === p.dataset.sgpv); if (x) p.innerHTML = sgPv(x); }); } });
-document.addEventListener('click', async e => { const t = e.target.closest && e.target.closest('.sgx [data-sgmode],.sgx [data-sgwhy],.sgx [data-sgsort],.sgx [data-sgpm],.sgx [data-sgopen],.sgx [data-sgclr],.sgx #sgx-send,.sgx [data-sgcopy],.sgx [data-sgiss]'); if (!t) return; const d = t.dataset;
+document.addEventListener('click', async e => { const t = e.target.closest && e.target.closest('.sgx [data-sgmode],.sgx [data-sgwhy],.sgx [data-sgsort],.sgx [data-sgpm],.sgx [data-sgopen],.sgx [data-sgclr],.sgx #sgx-send,.sgx [data-sgcopy],.sgx [data-sgiss],.sgx [data-sghist]'); if (!t) return; const d = t.dataset;
+  if (d.sghist) { const on = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', on); const hb = $('sgx-hb'); if (hb) hb.hidden = !on; try { localStorage.setItem(SG_HIST, on ? '1' : '0'); } catch (er) {} return; }
   if (d.sgmode) { sgMode = sgMode === d.sgmode ? '' : d.sgmode; renderStock(); if (sgMode) setTimeout(() => { const f = document.querySelector('[data-sgq]'); if (f && matchMedia('(min-width:1000px)').matches) f.focus({ preventScroll: true }); }, 30); return; }
   if (d.sgwhy) { sgWhy[sgMode].k = d.sgwhy; renderStock(); if (d.sgwhy === '기타') setTimeout(() => { const i = $('sgx-whyt'); if (i) i.focus(); }, 30); return; }
   if (d.sgsort) { sgSort = d.sgsort; try { localStorage.setItem(SG_SORT, sgSort); } catch (er) {} renderStock(); return; }
