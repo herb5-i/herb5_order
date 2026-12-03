@@ -3515,6 +3515,20 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
 .sgx-in:focus-within{border-color:var(--acc);box-shadow:0 0 0 2px rgba(47,125,85,.18)}
 .sgx-in.has.t-in{background:var(--tin);border-color:transparent}.sgx-in.has.t-ret{background:var(--tret);border-color:transparent}.sgx-in.has.t-wst{background:var(--twst);border-color:transparent}
 .sgx-in.bad{border-color:var(--bad)}
+/* 기록 고치기 (rc*) */
+.rc-band{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;background:var(--warnbg);border:1px solid var(--warn);color:var(--ink);border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:13px;line-height:1.5}.rc-band b{color:var(--warn)}.rc-band>span{flex:1 1 200px;min-width:0}.rc-band .btn{flex:0 0 auto}
+.rc-chk{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--warn);background:var(--warnbg);color:var(--warn);font:700 11.5px/1.3 inherit;border-radius:99px;padding:2px 7px;margin-left:6px;cursor:pointer;white-space:nowrap;vertical-align:1px}
+.rc-bg{position:fixed;inset:0;z-index:320;background:rgba(15,20,17,.5);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}.rc-bg[hidden]{display:none}
+.rc-sh{background:var(--card);color:var(--ink);border-radius:16px;width:100%;max-width:480px;box-shadow:0 14px 40px rgba(0,0,0,.25);overflow:hidden}
+.rc-h{display:flex;align-items:center;gap:8px;padding:13px 14px 12px 16px;border-bottom:1px solid var(--line)}.rc-h h4{margin:0;font-size:15px;flex:1;min-width:0}.rc-x{border:0;background:none;color:var(--mute);font-size:18px;width:34px;height:34px;border-radius:9px;cursor:pointer;flex:0 0 auto}
+.rc-b{padding:12px 14px 14px;display:grid;gap:9px}.rc-k{margin:6px 0 0;font-size:13.5px}
+.rc-rec{border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:grid;gap:7px;min-width:0}.rc-rec.sus{border-color:var(--warn);background:var(--warnbg)}
+.rc-rr{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}.rc-tag{font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px;background:var(--line);color:var(--ink);white-space:nowrap}.rc-t{font-size:12px;color:var(--mute);min-width:0}.rc-v{margin-left:auto;font-size:15px;white-space:nowrap}.rc-rec.sus .rc-v{color:var(--warn)}
+.rc-why{font-size:12.5px;line-height:1.55;color:var(--ink)}.rc-why b{color:var(--warn)}
+.rc-fix{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.rc-fix .btn{white-space:nowrap}.rc-inp{width:96px;height:32px;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;padding:0 8px;background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+.rc-del{color:var(--bad)}.rc-after{font-size:12.5px;line-height:1.6;background:var(--card);border-radius:9px;padding:7px 9px}.rc-note{margin:0;font-size:12px;color:var(--mute);line-height:1.55}
+.sgx-bigw{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--bad);font-weight:600}.sgx-ci.big{border-color:var(--bad);background:var(--tret);color:var(--bad)}
+@media(max-width:600px){.rc-bg{padding:0;align-items:flex-end}.rc-sh{max-width:none;border-radius:16px 16px 0 0;max-height:92vh;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}}
 .sgx-tg{font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;white-space:nowrap;line-height:1.5}
 .sgx-tg.t-in{background:var(--tin);color:var(--cin)}.sgx-tg.t-ret{background:var(--tret);color:var(--cret)}.sgx-tg.t-wst{background:var(--twst);color:var(--cwst)}.sgx-tg.t-adj{background:var(--tadj);color:var(--cadj)}
 .sgx-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -12131,8 +12145,71 @@ function sgBar() { const why = sgMode === 'ret' || sgMode === 'wst' ? sgWhy[sgMo
 function sgDoneHtml() { const L = sgList(), c = { in: 0, ret: 0, wst: 0, adj: 0 }; L.forEach(e => c[e.t]++);
   return `<div class="sgx-dh"><b>완료</b>${L.length ? `<span class="sgx-tags">${Object.keys(c).filter(t => c[t]).map(t => `<em class="sgx-tg t-${t}">${SG_T[t]} ${c[t]}</em>`).join('')}</span>` : '<small>재고 숫자를 고치거나 입고 · 반송 · 폐기를 적으면 여기 모여요</small>'}</div>
     ${L.length ? `<div class="sgx-dl">${(() => { const C = stkCompute().items; return L.map(e => { const x = C.find(i => i.key === e.key), u = x ? sgUnit(x) : '개', dv = sgDd(e.t, e.v); return `<div class="sgx-dr"><em class="sgx-tg t-${e.t}">${SG_T[e.t]}</em><span class="k">${esc(e.key)}${e.t === 'adj' && x ? `<small>${x.cur === null ? '미입력' : esc(stkShow(u, x.cur))} → ${esc(stkShow(u, (x.cur || 0) + e.v))}</small>` : ''}</span><b class="${dv > 0 ? 'p' : 'n'}">${esc(sgSign(u, dv))}</b></div>`; }).join(''); })()}</div>` : ''}
+    ${(() => { const B = L.length ? sgBigs() : []; return B.length ? `<p class="sgx-bigw">⚠ ${esc(B.join(', '))} — 평소보다 아주 커요. 숫자만 적으면 kg이에요 (500g이면 '500g'으로 적어요)</p>` : ''; })()}
     <label class="sgx-ded"><input type="checkbox" id="sgx-ded"${sgDed ? ' checked' : ''}> 완료할 때 재고에도 반영 <small>(조정은 늘 반영)</small></label>
     <div class="sgx-db"><button type="button" class="btn sm" data-sgclr${L.length ? '' : ' disabled'}>비우기</button><button type="button" class="btn pri" id="sgx-send"${L.length && !sgBusy ? '' : ' disabled'}>${sgBusy ? '반영하는 중…' : L.length ? L.length + '건 완료' : '완료'}</button></div><p class="msg" id="sgx-msg"></p>`; }
+// 잘못 적힌 기록 고치기 (사용자 요청 2026-12-03): 평소보다 아주 큰 입고 · 재고 고침(+) 기록 찾기 → 관리자가 고치기 · 지우기 · 그대로 두기 (코드 rc* 묶음)
+const rcCan = () => { const b = document.body.classList; return !b.contains('fbmode') || b.contains('is-admin') || b.contains('is-super'); };
+const rcMed = a => { if (!a.length) return null; const s = a.slice().sort((p, q) => p - q), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const rcIns = x => ((x.rec && x.rec.log) || []).filter(l => l.t === 'in' && Number(l.d) > 0);
+function rcBig(x, d, skip) { if (!(d > 0)) return null; const w = stkIsW(sgUnit(x)), oth = rcIns(x).filter(o => o !== skip).map(o => Number(o.d)), med = oth.length >= 3 ? rcMed(oth) : null;
+  const big = w ? d >= 50000 : d >= 1000, many = med && d >= med * 10 && (w ? d >= 3000 : d >= 50); return (big && (!med || d >= med * 5)) || many ? { med } : null; }
+function rcSus(x) { const out = []; rcIns(x).forEach(l => { if (l.ok) return; const b = rcBig(x, Number(l.d), l); if (b) out.push({ l, med: b.med }); }); return out; }
+function rcSusAll(from, to) { const R = []; let C = []; try { C = stkCompute().items; } catch (e) {} C.forEach(x => rcSus(x).forEach(s => { if ((!from || s.l.at >= from) && (!to || s.l.at <= to)) R.push(Object.assign({ x }, s)); })); return R; }
+const rcGuess = (x, d) => stkIsW(sgUnit(x)) && d >= 1000 ? Math.round(d / 1000 * 100) / 100 : null;   // 숫자만 적어 kg으로 들어간 것 → g
+function rcPlan(x, l, nd) { const rec = x.rec, od = Number(l.d), diff = nd - od, ai = (rec.adj || []).findIndex(j => j.at === l.at && Number(j.d) === od), aj = ai >= 0 ? rec.adj[ai] : null;
+  const live = !!aj && (!rec.baseAt || aj.at >= rec.baseAt) && x.cur !== null && x.cur + diff >= 0; return { diff, ai, live, cur: x.cur, after: live ? x.cur + diff : x.cur }; }
+function rcWho(x, l) { let by = ''; (retDoc().sent || []).forEach(h => { if (h.at === l.at) (h.items || []).forEach(r => { if (r.key === x.key && Number(r.v) === Number(l.d)) by = r.by || h.by || ''; }); }); return by; }
+let rcCtx = null;
+function rcOpen(key, from, to) { rcCtx = { key: key || '', from: from || '', to: to || '' }; let w = $('rcbox'); if (!w) { w = document.createElement('div'); w.id = 'rcbox'; w.className = 'rc-bg'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', '기록 고치기'); document.body.appendChild(w); } rcRender(); w.hidden = false; document.body.classList.add('rc-on'); setTimeout(() => { const f = w.querySelector('.rc-x'); if (f) f.focus({ preventScroll: true }); }, 30); }
+function rcClose() { const w = $('rcbox'); if (w) w.hidden = true; document.body.classList.remove('rc-on'); rcCtx = null; }
+function rcRender() { const w = $('rcbox'); if (!w || !rcCtx) return; const { key, from, to } = rcCtx, can = rcCan(); let C = []; try { C = stkCompute().items; } catch (e) {}
+  const inR = l => (!from || l.at >= from) && (!to || l.at <= to);
+  const xs = key ? C.filter(x => x.key === key) : [...new Set(rcSusAll(from, to).map(s => s.x.key))].map(k => C.find(x => x.key === k)).filter(Boolean);
+  const mon = from ? (() => { const d = new Date(from); return (d.getMonth() + 1) + '월 '; })() : '';
+  const one = (x, l) => { const u = sgUnit(x), d = Number(l.d), sus = !l.ok && rcBig(x, d, l), by = rcWho(x, l), id = esc(x.key) + '|' + esc(l.at);
+    let body = '';
+    if (sus) { const g = rcGuess(x, d), med = sus.med;
+      body = `<div class="rc-why">⚠ ${med ? esc(x.key) + ' 평소 입고는 ' + esc(stkShow(u, med)) + '쯤이에요. ' : '평소보다 아주 큰 숫자예요. '}${g ? '<b>' + esc(stkShow(u, g)) + '</b>을 숫자만 적어서 kg으로 들어간 것 같아요.' : '숫자가 틀렸을 수 있어요.'}</div>`;
+      if (can) { const p = g ? rcPlan(x, l, g) : null;
+        body += `<div class="rc-fix">${g ? `<button type="button" class="btn pri sm" data-rcfix="${id}" data-v="${g}">${esc(stkShow(u, g))}으로 고치기</button>` : ''}<input class="rc-inp" data-rcinp="${id}" inputmode="${stkIsW(u) ? 'text' : 'decimal'}" autocomplete="off" placeholder="${stkIsW(u) ? '직접: 500g' : '직접: 30'}" aria-label="맞는 수량"><button type="button" class="btn sm" data-rcset="${id}">고치기</button><button type="button" class="btn sm rc-del" data-rcdel="${id}">기록 지우기</button><button type="button" class="btn sm" data-rcok="${id}">그대로 두기</button></div>`
+          + (p ? `<div class="rc-after">고치면 → 입고량 <b>${esc(stkShow(u, d))} → ${esc(stkShow(u, g))}</b>${p.live ? ` · 지금 재고 <b>${esc(stkShow(u, p.cur))} → ${esc(stkShow(u, p.after))}</b>` : ' · 지금 재고는 그대로 (나중에 재고 숫자를 맞춰 놨거나 새로 센 뒤라서요)'}</div>` : '');
+      } else body += '<div class="rc-note">관리자만 고칠 수 있어요</div>'; }
+    const fx = l.fix ? `<div class="rc-note">고친 기록: ${esc(stkShow(u, Number(l.fix.from)))} → ${esc(stkShow(u, d))}${l.fix.by ? ' · ' + esc(l.fix.by) : ''} · ${esc(sgWhen(l.fix.at))}</div>` : '';
+    return `<div class="rc-rec${sus ? ' sus' : ''}"><div class="rc-rr"><span class="rc-tag">${l.adj ? '재고 고침 +' : '입고'}</span><span class="rc-t">${esc(sgWhen(l.at))}${by ? ' · ' + esc(by) : ''}</span><b class="rc-v">${esc(stkShow(u, d))}</b></div>${body}${fx}</div>`; };
+  const blocks = xs.map(x => { const L = rcIns(x).filter(l => inR(l) && (key || (!l.ok && rcBig(x, Number(l.d), l)))).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    return (key ? '' : `<h5 class="rc-k">${esc(x.key)}</h5>`) + (L.length ? L.map(l => one(x, l)).join('') : '<p class="rc-note">이 기간엔 입고 기록이 없어요</p>'); }).join('');
+  const nSus = rcSusAll(from, to).filter(s => !key || s.x.key === key).length;
+  w.innerHTML = `<div class="rc-sh"><div class="rc-h"><h4>${key ? esc(key) + ' · ' + mon + '입고 기록' : '평소보다 아주 큰 기록'}</h4><button type="button" class="rc-x" data-rcx aria-label="닫기">✕</button></div><div class="rc-b">${blocks || '<p class="rc-note">확인할 기록이 없어요 👍</p>'}
+    ${nSus ? `<p class="rc-note">찾는 기준: 같은 품목 평소 입고의 10배 넘음 · 또는 무게 50kg · 개수 1,000개 넘음${can ? ' · 고치기 · 지우기는 한 번 더 눌러야 돼요' : ''}</p>` : ''}</div></div>`; }
+async function rcApply(key, at, nd) { const x = stkCompute().items.find(i => i.key === key); if (!x || !x.rec) throw new Error('품목을 찾지 못했어요'); const l0 = rcIns(x).find(l => l.at === at); if (!l0) throw new Error('기록을 찾지 못했어요');
+  const p = rcPlan(x, l0, nd), rec = JSON.parse(JSON.stringify(x.rec)), now = new Date().toISOString(), by = retWho(), od = Number(l0.d), li = rec.log.findIndex(l => l.at === at && l.t === 'in' && Number(l.d) === od);
+  if (nd === 'ok') { rec.log[li].ok = { at: now, by }; rec.updatedAt = now; await stockWrite(x.id, rec); return p; }
+  if (nd > 0) { rec.log[li] = Object.assign({}, rec.log[li], { d: nd, fix: { at: now, by, from: od } }); if (p.live && rec.log[li].after != null) rec.log[li].after = Math.round((rec.log[li].after + p.diff) * 100) / 100; } else rec.log.splice(li, 1);
+  if (p.live) { if (nd > 0) rec.adj[p.ai] = Object.assign({}, rec.adj[p.ai], { d: nd }); else rec.adj.splice(p.ai, 1); }
+  rec.fixes = (rec.fixes || []).concat([{ at: now, by, rec: at, from: od, to: nd > 0 ? nd : 0, stock: p.live ? 1 : 0 }]).slice(-50); rec.updatedAt = now; await stockWrite(x.id, rec);
+  const d = JSON.parse(JSON.stringify(retDoc())); let ch = false;   // 입고 완료 기록(return0.sent)도 같이
+  (d.sent || []).forEach(h => { if (h.at !== at) return; h.items = (h.items || []).filter(r => { if (r.key !== key || retTy(r) !== 'in' || Number(r.v) !== od) return true; ch = true; if (nd > 0) { r.v = nd; r.fix = { at: now, by, from: od }; return true; } return false; }); });
+  if (ch) { d.sent = d.sent.filter(h => (h.items || []).length); await retSave(d); } return p; }
+document.addEventListener('click', async e => { const t = e.target.closest && e.target.closest('[data-rcopen],[data-rcx],[data-rcfix],[data-rcset],[data-rcdel],[data-rcok],#rcbox'); if (!t) return; const d = t.dataset;
+  if (d.rcopen !== undefined) { rcOpen(d.rcopen, d.rcf, d.rct); return; }
+  if (t.id === 'rcbox') { if (e.target === t) rcClose(); return; }
+  if (d.rcx !== undefined) { rcClose(); return; }
+  const id = d.rcfix || d.rcset || d.rcdel || d.rcok; if (!id || !rcCan()) return; const i = id.indexOf('|'), key = id.slice(0, i), at = id.slice(i + 1), x = stkCompute().items.find(z => z.key === key); if (!x) return; const u = sgUnit(x);
+  let nd;
+  if (d.rcfix) nd = Number(d.v);
+  else if (d.rcset) { const inp = document.querySelector(`[data-rcinp="${CSS.escape(id)}"]`), raw = inp ? inp.value.trim() : ''; const q = raw ? stkParseQty(raw.replace(/[개]$/, ''), stkIsW(u) ? 'kg' : u) : null;
+    if (!q || q.w !== stkIsW(u) || !(q.v > 0)) { shareToast(stkIsW(u) ? '맞는 수량을 적어 주세요 (예: 500g · 1.2kg)' : '맞는 수량을 숫자로 적어 주세요'); if (inp) inp.focus(); return; } nd = q.v; }
+  else if (d.rcdel) nd = 0; else nd = 'ok';
+  const l0 = rcIns(x).find(l => l.at === at); if (!l0) return; const od = Number(l0.d);
+  const msg = nd === 'ok' ? '한 번 더 누르면 이 기록은 맞다고 표시해요 (⚠ 안 보여요)' : nd ? '한 번 더 누르면 ' + key + ' ' + stkShow(u, od) + ' → ' + stkShow(u, nd) + '으로 고쳐요' : '한 번 더 누르면 ' + key + ' ' + stkShow(u, od) + ' 기록을 지워요';
+  if (!confirmTap(t, 'rc' + id + nd, msg)) return;
+  t.disabled = true; try { const p = await rcApply(key, at, nd); shareToast(nd === 'ok' ? '맞다고 표시했어요' : (nd ? '고쳤어요' : '지웠어요') + (p.live ? ' · 지금 재고 ' + stkShow(u, p.after) : ' · 지금 재고는 그대로')); } catch (er) { shareToast('고치지 못했어요: ' + ((er && er.message) || er)); }
+  t.disabled = false; setTimeout(() => { try { rcRender(); } catch (er) {} try { if (typeof renderMonthly === 'function') renderMonthly(); } catch (er) {} try { renderStock(); } catch (er) {} }, 400); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rcCtx) { rcClose(); } if (e.key === 'Enter' && e.target.dataset && e.target.dataset.rcinp) { e.preventDefault(); const b = document.querySelector(`[data-rcset="${CSS.escape(e.target.dataset.rcinp)}"]`); if (b) b.click(); } });
+const rcBand = (n, from, to) => n ? `<div class="rc-band" role="status"><span>⚠ 평소보다 <b>아주 큰 기록 ${n}건</b>이 있어요 — 숫자가 틀렸을 수 있어요</span><button type="button" class="btn sm" data-rcopen="" data-rcf="${esc(from || '')}" data-rct="${esc(to || '')}">확인하기</button></div>` : '';
+// 아주 큰 숫자 적을 때 (재고 표 · 입고): 완료 칸에 ⚠ 줄 + [완료] 알림 문구
+function sgBigs() { const C = stkCompute().items; return sgList().map(e => { const x = C.find(i => i.key === e.key), dv = sgDd(e.t, e.v); return x && dv > 0 && rcBig(x, dv) ? e.key + ' ' + sgSign(sgUnit(x), dv) : null; }).filter(Boolean); }
 const sgWhen = iso => { const d = new Date(iso); return fmtDay(isoDate(d)) + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 function sgHistGroups(items) { const G = new Map(), add = (at, r) => { if (!G.has(at)) G.set(at, []); G.get(at).push(r); };
   (retDoc().sent || []).forEach(h => (h.items || []).forEach(r => add(h.at, { t: retTy(r), key: r.key, v: r.v, unit: r.unit, why: r.why, after: r.after })));
@@ -12141,7 +12218,7 @@ function sgHistGroups(items) { const G = new Map(), add = (at, r) => { if (!G.ha
   return [...G.entries()].sort((a, b) => String(b[0]).localeCompare(String(a[0]))).slice(0, 15); }
 const SG_HIST = 'h5_sg_hist', sgHistOn = () => { try { return localStorage.getItem(SG_HIST) === '1'; } catch (e) { return false; } };   // 완료 기록 열기 · 접기 (처음엔 접힘, 이 기기에 기억)
 function sgHistHtml(items) { const G = sgHistGroups(items); const order = { in: 0, ret: 1, wst: 2, adj: 3 }, on = sgHistOn();
-  return `<div class="sgx-hh"><button type="button" class="sgx-ht" data-sghist="1" aria-expanded="${on}" aria-controls="sgx-hb"><b>완료 기록</b>${G.length ? `<small>최근 ${G.length}번</small>` : ''}<i class="ar" aria-hidden="true">▾</i></button><button type="button" class="linkbtn iczno" data-go2hist="1">지난 기록 →</button></div><div class="sgx-hb" id="sgx-hb"${on ? '' : ' hidden'}>` + (G.length ? G.map(([at, rs]) => `<div class="sgx-hg"><div class="sgx-hgt"><span>${esc(sgWhen(at))} · ${rs.length}건</span><button type="button" class="ibtn iczno sgx-cp" data-sgcopy="${esc(at)}" title="카톡에 붙여 넣게 복사" aria-label="복사"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div>`
+  return `${rcBand(rcSusAll().length)}<div class="sgx-hh"><button type="button" class="sgx-ht" data-sghist="1" aria-expanded="${on}" aria-controls="sgx-hb"><b>완료 기록</b>${G.length ? `<small>최근 ${G.length}번</small>` : ''}<i class="ar" aria-hidden="true">▾</i></button><button type="button" class="linkbtn iczno" data-go2hist="1">지난 기록 →</button></div><div class="sgx-hb" id="sgx-hb"${on ? '' : ' hidden'}>` + (G.length ? G.map(([at, rs]) => `<div class="sgx-hg"><div class="sgx-hgt"><span>${esc(sgWhen(at))} · ${rs.length}건</span><button type="button" class="ibtn iczno sgx-cp" data-sgcopy="${esc(at)}" title="카톡에 붙여 넣게 복사" aria-label="복사"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div>`
     + rs.slice().sort((a, b) => order[a.t] - order[b.t]).map(r => `<div class="sgx-hr"><em class="sgx-tg t-${r.t}">${SG_T[r.t]}</em><span class="sgx-hk">${esc(r.key)}${r.why && r.t !== 'in' ? `<small>${esc(r.why)}</small>` : ''}</span><span class="sgx-hv">${esc(sgSign(r.unit, r.t === 'adj' ? r.v : sgDd(r.t, r.v)))}</span><span class="sgx-ha">${r.after !== undefined && r.after !== null ? '→ ' + esc(stkShow(r.unit, r.after)) : ''}</span>${r.t === 'ret' ? `<button type="button" class="ibtn iczno sgx-iss" data-sgiss="${esc(r.key)}" data-v="${r.v}" data-u="${esc(r.unit || '')}" data-w="${esc(r.why || '')}" title="사진과 함께 오늘 품목 이슈에 등록" aria-label="${esc(r.key)} 반송을 품목 이슈에 등록"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg></button>` : '<i></i>'}</div>`).join('') + '</div>').join('') : '<p class="sgx-none">아직 완료한 기록이 없어요</p>') + '</div>'; }
 function sgTyping() { const a = document.activeElement; return !!a && !!a.closest && !!a.closest('.sgx') && a.tagName === 'INPUT' && a.type !== 'checkbox'; }
 function sgRender(items, gs, groups, oidx) { const host = $('stklist'); if (sgTyping()) { sgPend = true; return; } sgPend = false; sgSync();
@@ -12157,13 +12234,13 @@ function sgRefresh(key) { const x = stkCompute().items.find(i => i.key === key);
 document.addEventListener('input', e => { const t = e.target;
   if (t.dataset && t.dataset.sgq && sgMode) { const key = t.dataset.sgq, x = stkCompute().items.find(i => i.key === key); if (!x) return; const raw = t.value.trim(), q = raw ? retParse(raw, key, sgUnit(x)) : null, v = q && !q.err ? q.v : raw ? NaN : 0; const o = sgD[key] = sgD[key] || {};
     if (!v) delete o[sgMode]; else o[sgMode] = Object.assign({ v }, sgMode === 'ret' || sgMode === 'wst' ? { k: sgWhy[sgMode].k, t: sgWhy[sgMode].t } : { w: (o.in && o.in.w) || '' });
-    const over = v > 0 && (sgMode === 'ret' || sgMode === 'wst') && x.cur !== null && v > x.cur; t.parentNode.classList.toggle('bad', (!!raw && isNaN(v)) || over); t.title = q && q.err ? q.err : over ? '지금 재고(' + stkShow(sgUnit(x), x.cur) + ')보다 많아요' : ''; if (!Object.keys(o).length) delete sgD[key]; sgMark(key, sgMode); sgRefresh(key); return; }
+    const over = v > 0 && (sgMode === 'ret' || sgMode === 'wst') && x.cur !== null && v > x.cur; t.parentNode.classList.toggle('bad', (!!raw && isNaN(v)) || over || (sgMode === 'in' && v > 0 && !!rcBig(x, v))); t.title = q && q.err ? q.err : over ? '지금 재고(' + stkShow(sgUnit(x), x.cur) + ')보다 많아요' : ''; if (!Object.keys(o).length) delete sgD[key]; sgMark(key, sgMode); sgRefresh(key); return; }
   if (t.dataset && t.dataset.sgset) { const key = t.dataset.sgset, x = stkCompute().items.find(i => i.key === key); if (!x) return; const u = sgUnit(x), w = stkIsW(u), raw = t.value.trim(), o = sgD[key] = sgD[key] || {};
     const q = raw ? stkParseQty(raw.replace(/[개]$/, ''), w ? 'kg' : u) : null, nv = !raw ? null : q && q.w === w ? q.v : NaN;
     t.classList.toggle('bad', Number.isNaN(nv)); t.title = Number.isNaN(nv) ? (w ? '예: 3.4kg · 500g (숫자만 = kg)' : '숫자로 적어 주세요 (예: 55)') : '';
     if (!Number.isNaN(nv)) { const v = nv === null ? 0 : Math.round((nv - (x.cur || 0)) * 100) / 100; if (v && !(x.cur === null && nv === 0)) o.adj = { v }; else delete o.adj; }
     const v = (o.adj && o.adj.v) || 0, df = document.querySelector(`[data-sgdf="${CSS.escape(key)}"]`); if (df) { df.textContent = v ? sgSign(u, v) : ''; df.className = 'sgx-df' + (v > 0 ? ' p' : v < 0 ? ' n' : ''); }
-    t.classList.toggle('p', v > 0); t.classList.toggle('n', v < 0); if (!Object.keys(o).length) delete sgD[key]; sgMark(key, 'adj'); sgRefresh(key); return; }
+    t.classList.toggle('p', v > 0); t.classList.toggle('n', v < 0); { const bg = v > 0 && rcBig(x, v); t.classList.toggle('big', !!bg); if (bg) t.title = '평소보다 아주 커요 · 숫자만 적으면 kg이에요 (예: 500g)'; } if (!Object.keys(o).length) delete sgD[key]; sgMark(key, 'adj'); sgRefresh(key); return; }
   if (t.id === 'sgx-whyt') { const m = sgMode; sgWhy[m].t = t.value; Object.entries(sgD).forEach(([k, o]) => { if (o[m] && o[m].k === '기타') { o[m].t = t.value; sgMark(k, m); } }); } });
 document.addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.sgset) setTimeout(() => { try { e.target.select(); } catch (er) {} }, 0); });
 document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('.sgx') && sgPend) setTimeout(() => { if (!sgTyping() && sgPend) renderStock(); }, 0); });
@@ -12190,7 +12267,7 @@ async function sgSend(btn) { const L = sgList(), m = $('sgx-msg'); if (!L.length
   { const C = stkCompute().items, ov = L.filter(e => e.t === 'adj' && e.v < 0).map(e => { const x = C.find(i => i.key === e.key); if (!x) return null; if (x.cur === null) return x.key + ' (재고 미입력)'; const a = L.filter(f => f.key === e.key).reduce((s2, f) => s2 + (f.t === 'adj' || sgDed ? sgDd(f.t, f.v) : 0), x.cur); return a < 0 ? x.key + ' (' + stkShow(sgUnit(x), a) + ')' : null; }).filter(Boolean);
     if (ov.length) { m.className = 'msg err'; m.textContent = '재고보다 많이 빼요: ' + ov.join(', '); return; } }
   try { ktWait(); } catch (er) { m.className = 'msg err'; m.textContent = er.message; return; }
-  if (!confirmTap(btn, 'sgsend', L.length + '건 완료 · 한 번 더 누르면 반영돼요' + (sgDed ? ' (재고에도 반영)' : ''))) return;
+  { const B = sgBigs(); if (!confirmTap(btn, 'sgsend', B.length ? '⚠ ' + B.join(', ') + ' 맞아요? 숫자만 적으면 kg이에요 · 맞으면 한 번 더 눌러요' : L.length + '건 완료 · 한 번 더 누르면 반영돼요' + (sgDed ? ' (재고에도 반영)' : ''))) return; }
   btn.disabled = true; btn.textContent = '반영하는 중…'; sgBusy = true; { const a = document.activeElement; if (a && a.closest && a.closest('.sgx')) a.blur(); } try { await sgFlush(); } catch (er) {} const now = new Date().toISOString(), day = isoDate(new Date()), ded = sgDed, by = retWho(), skip = [], retIt = [], wstIt = [], { items } = stkCompute(), rid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   try {
     const keys = [...new Set(L.map(e => e.key))];
@@ -12714,7 +12791,8 @@ function mrepCalc(ym) {
     const avg = start !== null && end !== null ? (Math.max(start, 0) + Math.max(end, 0)) / 2 : end !== null ? Math.max(end, 0) : null;
     const rate = avg && avg > 0 ? used / avg : used > 0 && end !== null && end <= 0 ? Infinity : null;
     const cover = end !== null && used > 0 ? Math.max(end, 0) / (used / spanDays) : null;
-    return { key: x.key, unit: x.unit, used, inn, end, rate, cover };
+    const sus = rcSus(x).filter(s => s.l.at >= startT && s.l.at <= endT).length;
+    return { key: x.key, unit: x.unit, used, inn, end, rate, cover, sus };
   });
   turn = turn.filter(t => t.used || t.inn);
   // 반송 · 폐기 어림 (사용자 요청 2026-12-03): 남는 양 = 입고량 − 팔린 양 → 실제로 적은 반송 · 폐기 횟수 비율로 나눠요 (품목 → 이 달 가게 전체 → 지금까지 전체)
@@ -12726,7 +12804,7 @@ function mrepCalc(ym) {
       let sh = share(mon.M.get(t.key)); if (sh === null) sh = share(mon.T); if (sh === null) sh = share(all.T); if (sh === null) sh = 0.5;
       t.ret = Math.round(left * sh); t.wst = Math.round((left - t.ret) * 100) / 100; }); }
   turn.sort((a, b) => (b.rate === null ? -1 : b.rate) - (a.rate === null ? -1 : a.rate));
-  return { ym, days, orders: orders.size, items: rank, iss, issBy: [...issBy.entries()].sort((a, b) => b[1] - a[1]), turn, isCur, spanDays, busiest: [...byDay.entries()].sort((a, b) => b[1].size - a[1].size)[0] };
+  return { ym, days, orders: orders.size, items: rank, iss, issBy: [...issBy.entries()].sort((a, b) => b[1] - a[1]), turn, tFrom: startT, tTo: endT, isCur, spanDays, busiest: [...byDay.entries()].sort((a, b) => b[1].size - a[1].size)[0] };
 }
 const josa = (w, a, b) => { const c = String(w).trim().slice(-1).charCodeAt(0); return w + (c >= 0xac00 && c <= 0xd7a3 ? ((c - 0xac00) % 28 ? a : b) : a + '(' + b + ')'); };
 const qtyTxt = e => e.q.toLocaleString('ko-KR') + '개' + (e.gAll && e.g ? ' · ' + fmtG(e.g) : '');
@@ -12761,8 +12839,8 @@ function renderMonthly() {
   const imx = R.issBy.length ? R.issBy[0][1] : 1;
   const issues = `<div class="mr-sec"><h3>이슈 ${R.iss.length}건</h3>${R.iss.length ? `<div class="mr-iss">${R.issBy.slice(0, 6).map(([it, n]) => `<button type="button" class="mr-issrow" data-mriss="${esc(it)}"><span class="nm">${esc(it)}</span><span class="bar"><span style="width:${n / imx * 100}%"></span></span><b>${n}건</b></button>`).join('')}</div>
       <ul class="mr-isslist">${R.iss.slice(0, 4).map(x => `<li><span>${esc(fmtDay(x.day).replace(/ \(.\)$/, ''))}</span><b>${esc(x.item)}</b> ${esc((x.text || '사진').split('\n')[0])}</li>`).join('')}</ul>` : '<p class="mr-empty sm">이 달엔 적어 둔 이슈가 없어요 👍</p>'}</div>`;
-  const turn = `<div class="mr-sec mr-wide"><h3>재고 회전</h3><p class="mr-help">회전 = 이 달 팔린 양 ÷ 평균 재고. 4회 넘으면 빨리 도는 품목, 1.5회 아래면 재고가 많이 쌓여 있는 품목이에요.<br>반송 · 폐기 = 입고량 − 팔린 양을 실제로 적은 반송 · 폐기 비율로 나눈 값이에요 (≈ 어림값).</p>${R.turn.length ? `<div class="tblwrap"><table class="mr-tbl"><thead><tr><th>품목</th><th>팔린 양</th><th>입고량</th><th>반송</th><th>폐기</th><th>회전</th><th>남은 기간</th></tr></thead><tbody>${R.turn.map(t => { const [bl, bc] = turnBadge(t.rate);
-      return `<tr><td>${esc(t.key)}</td><td>${esc(stkShow(t.unit, t.used))}</td><td>${t.inn ? esc(stkShow(t.unit, t.inn)) : '—'}</td><td class="mr-rw r">${mrRw(t.unit, t.ret)}</td><td class="mr-rw w">${mrRw(t.unit, t.wst)}</td><td><span class="tb ${bc}">${bl}</span> ${t.rate === null ? '' : t.rate === Infinity ? '다 나감' : t.rate.toFixed(1) + '회'}</td><td>${t.cover === null ? '—' : t.cover < 1 ? '다 나감' : '약 ' + Math.round(t.cover) + '일치'}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="mr-empty sm">재고 관리에 수량을 넣은 품목이 이 달에 움직인 기록이 없어요.</p>'}</div>`;
+  const turn = `<div class="mr-sec mr-wide"><h3>재고 회전</h3><p class="mr-help">회전 = 이 달 팔린 양 ÷ 평균 재고. 4회 넘으면 빨리 도는 품목, 1.5회 아래면 재고가 많이 쌓여 있는 품목이에요.<br>반송 · 폐기 = 입고량 − 팔린 양을 실제로 적은 반송 · 폐기 비율로 나눈 값이에요 (≈ 어림값).</p>${rcBand(R.turn.reduce((a, t) => a + (t.sus || 0), 0), R.tFrom, R.tTo)}${R.turn.length ? `<div class="tblwrap"><table class="mr-tbl"><thead><tr><th>품목</th><th>팔린 양</th><th>입고량</th><th>반송</th><th>폐기</th><th>회전</th><th>남은 기간</th></tr></thead><tbody>${R.turn.map(t => { const [bl, bc] = turnBadge(t.rate);
+      return `<tr><td>${esc(t.key)}</td><td>${esc(stkShow(t.unit, t.used))}</td><td>${t.inn ? esc(stkShow(t.unit, t.inn)) : '—'}${t.sus ? `<button type="button" class="rc-chk" data-rcopen="${esc(t.key)}" data-rcf="${esc(R.tFrom)}" data-rct="${esc(R.tTo)}">⚠ 확인</button>` : ''}</td><td class="mr-rw r">${mrRw(t.unit, t.ret)}</td><td class="mr-rw w">${mrRw(t.unit, t.wst)}</td><td><span class="tb ${bc}">${bl}</span> ${t.rate === null ? '' : t.rate === Infinity ? '다 나감' : t.rate.toFixed(1) + '회'}</td><td>${t.cover === null ? '—' : t.cover < 1 ? '다 나감' : '약 ' + Math.round(t.cover) + '일치'}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="mr-empty sm">재고 관리에 수량을 넣은 품목이 이 달에 움직인 기록이 없어요.</p>'}</div>`;
   box.innerHTML = head + kpi + (lines.length ? `<div class="mr-ins"><b>이번 달 요약</b><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul></div>` : '') + `<div class="mr-grid">${rank}${issues}</div>` + turn;
 }
 document.addEventListener('click', e => {
