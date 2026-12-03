@@ -2119,7 +2119,7 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .auc-cg button{height:36px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:0}.auc-cg button.sun{color:#d2453a}.auc-cg button:disabled{opacity:.3;cursor:default}.auc-cg button.on{background:var(--acc);color:#fff}
 .auc-cg button:not(:disabled):not(.on):hover{background:var(--acc2)}.auc-pick{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--acc)}
 .auc-res{display:flex;flex-direction:column;gap:12px;min-width:0}.auc-hero{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--soft,var(--bg));display:flex;flex-direction:column;gap:4px}
-.auc-hl{font-size:13px;font-weight:700;color:var(--mute)}.auc-hrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.auc-big{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.5px}.auc-u{font-size:15px;font-weight:700;color:var(--mute)}
+.auc-hl{font-size:13px;font-weight:700;color:var(--mute)}.auc-hn{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.3px}.auc-hrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.auc-big{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.5px}.auc-u{font-size:15px;font-weight:700;color:var(--mute)}
 .auc-ch{font-size:14px;font-weight:800}.auc-ch.up{color:#d2453a}.auc-ch.dn{color:#2f6fd0}.auc-ch small{font-weight:600;color:var(--mute)}html.dark .auc-ch.up{color:#e0675d}html.dark .auc-ch.dn{color:#7fb0f0}
 .auc-sub{margin:2px 0 0;font-size:13.5px;line-height:1.6}.auc-none{margin:4px 0 0;font-size:17px;font-weight:800}
 .auc-tb{border:1px solid var(--line);border-radius:16px;overflow:hidden}.auc-tt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:12px 14px}.auc-tt small{font-size:12px;color:var(--mute)}
@@ -15244,13 +15244,13 @@ function aucResRender() { const el = $('auc-res'); if (!el) return; const D = au
   const mkNm = ((aucMks || []).find(m => m.cd === aucMk) || {}).nm || '서울가락', fTxt = aucF.size ? ' · ' + [...aucF].map(k => k.slice(2) + (k[0] === 'p' ? ' 전체' : '')).join(', ') : '';
   let hero;
   if (aucErr) hero = `<p class="msg err">${esc(aucErr)}</p><button type="button" class="btn sm iczno" data-aucre="1">다시 불러오기</button>`;
-  else if (!D) hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)}</small><p class="hw-foot">경매 가격을 불러오는 중…${rg ? ` <span class="nw" id="auc-prog">${esc(aucProg)}</span>` : ''}</p>`;
+  else if (!D) hero = `<small class="auc-hl">${esc(dl)} · <b class="auc-hn">${esc(aucIt.n)}</b></small><p class="hw-foot">경매 가격을 불러오는 중…${rg ? ` <span class="nw" id="auc-prog">${esc(aucProg)}</span>` : ''}</p>`;
   else { const S = aucSum(D.rows), nD = D.days.filter(x => x.rows.some(aucPass)).length;
-    if (!S) hero = `<small class="auc-hl">${esc(dl)} · ${esc(aucIt.n)} (${esc(aucIt.g || '')}) · ${esc(mkNm)}</small><p class="auc-none">${D.rows.length ? `고른 산지 · 경매 회사에서는 ${rg ? '이 기간에' : '이날'} 거래가 없어요` : `${rg ? '이 기간에는' : '이날은'} ${esc(aucIt.n)} 경매 기록이 없어요`}</p><p class="hw-foot">${D.rows.length ? '[전체 보기]를 누르거나 다른 산지 · 경매 회사를 골라 보세요' : '일요일 · 휴일이거나, 이 시장에서 이 품목이 거래되지 않은 날이에요. 달력에 점이 있는 날을 골라 보세요'}</p>`;
+    if (!S) hero = `<small class="auc-hl">${esc(dl)} · <b class="auc-hn">${esc(aucIt.n)}</b> (${esc(aucIt.g || '')}) · ${esc(mkNm)}</small><p class="auc-none">${D.rows.length ? `고른 산지 · 경매 회사에서는 ${rg ? '이 기간에' : '이날'} 거래가 없어요` : `${rg ? '이 기간에는' : '이날은'} ${esc(aucIt.n)} 경매 기록이 없어요`}</p><p class="hw-foot">${D.rows.length ? '[전체 보기]를 누르거나 다른 산지 · 경매 회사를 골라 보세요' : '일요일 · 휴일이거나, 이 시장에서 이 품목이 거래되지 않은 날이에요. 달력에 점이 있는 날을 골라 보세요'}</p>`;
     else { let chg = null, from = '';
       if (rg) { const ok = D.days.map(x => ({ d: x.d, s: aucSum(x.rows) })).filter(x => x.s && x.s.unit === S.unit); if (ok.length > 1) { chg = ok[ok.length - 1].s.avg - ok[0].s.avg; from = `${ok[0].d.slice(5).replace('-', '/')} → ${ok[ok.length - 1].d.slice(5).replace('-', '/')}`; } }
       else { const PS = D.pv ? aucSum(D.pv.rows) : null; if (PS && PS.unit === S.unit) { chg = S.avg - PS.avg; from = D.pv.d.slice(5).replace('-', '/') + '보다'; } }
-      hero = `<small class="auc-hl">${esc(dl)}${rg ? ` (경매 ${nD}일)` : ''} · ${esc(aucIt.n)} (${esc(aucIt.g || '')}) · ${esc(mkNm)}${esc(fTxt)}</small>
+      hero = `<small class="auc-hl">${esc(dl)}${rg ? ` (경매 ${nD}일)` : ''} · <b class="auc-hn">${esc(aucIt.n)}</b> (${esc(aucIt.g || '')}) · ${esc(mkNm)}${esc(fTxt)}</small>
         <div class="auc-hrow"><b class="auc-big">${aucNum(S.avg)}원</b><span class="auc-u">${esc(S.unit)} ${rg ? '기간 평균' : '평균'}</span>${chg !== null ? `<span class="auc-ch ${chg > 0 ? 'up' : chg < 0 ? 'dn' : ''}">${chg > 0 ? '▲ ' : chg < 0 ? '▼ ' : ''}${aucNum(Math.abs(chg))}원 ${chg > 0 ? '올랐어요' : chg < 0 ? '내렸어요' : '같아요'} <small>(${esc(from)})</small></span>` : ''}</div>
         <p class="auc-sub">최저 <span class="nw">${aucNum(S.lo)}원</span> · 최고 <span class="nw">${aucNum(S.hi)}원</span> · 산지 <span class="nw">${S.n}곳</span>에서 <span class="nw">${aucNum(S.q)}상자</span> 팔렸어요</p>`; } }
   let tbl = ''; let R = D ? D.rows.filter(aucPass) : [];
