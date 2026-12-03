@@ -2368,7 +2368,7 @@ html.dark .hai-bot{background:rgba(255,255,255,.05)}.hai-bot p{margin:0 0 6px}.h
 @media(max-width:440px){.hai-in{gap:6px}.hai-in .hai-mic{width:36px}.hai-in textarea{padding:12px 10px}}.hai-imgs img{width:96px;height:96px;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in}
 .hai.memo .hai-in textarea{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
 /* 바로가기 검색 + AI 비서 합치기 (사용자 요청 2026-12-03 · 2번 칩 두 개): 맨 위 🔍 칸은 숨기고 AI 비서 칸에서 칩으로 골라요 */
-@media(max-width:420px){.hmi .hma>span{font-size:min(12.5px,3.1vw);letter-spacing:-.04em;padding:0}}.pagehead #h5f{display:none!important}#h5f-l{z-index:320}.hai-mode{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.hai-mode button{border:1px solid var(--line2,var(--line));background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;min-height:34px}.hai-mode button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}.hai.memo .hai-mode{display:none}.hai.go .hai-log:empty{display:none}
+@media(max-width:420px){.hmi .hma>span{font-size:min(12.5px,3.1vw);letter-spacing:-.04em;padding:0}}.pagehead #h5f{display:none!important}#h5f-l{z-index:320}#h5f-l.hidden{display:none!important}.hai-mode{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.hai-mode button{border:1px solid var(--line2,var(--line));background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;min-height:34px}.hai-mode button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}.hai.memo .hai-mode{display:none}.hai.go .hai-log:empty{display:none}
 #hai-x{display:none}.aip #hai-x{display:grid}.aip>#hai{flex:1 1 auto;min-height:0;height:100%;display:flex;flex-direction:column;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;padding:14px;box-sizing:border-box}.aip .hai-log{flex:1 1 auto;max-height:none;min-height:0}
 .ana-box{display:flex;flex-direction:column;gap:12px}.ana-box .hh{margin:0}.ana-box h3{margin:0;font-size:15px}
 .ana-rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ana-rng{display:flex;align-items:center;gap:8px;min-height:44px;border-radius:14px;border:1.5px solid var(--acc);background:var(--acc2);color:var(--ink);font:inherit;font-weight:800;font-size:15px;padding:0 14px;cursor:pointer;white-space:nowrap}.ana-rng svg{width:18px;height:18px;color:var(--acc);flex:none}.ana-rng small{font-weight:500;color:var(--mute)}@media(max-width:380px){.ana-rng{white-space:normal;flex-wrap:wrap;max-width:100%;font-size:14px;padding:6px 12px;row-gap:0;text-align:left}}
@@ -3543,7 +3543,7 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
 .mn-sb{height:36px;border:0;border-radius:10px;padding:0 12px;font:inherit;font-size:13px;white-space:nowrap;background:var(--chip,rgba(0,0,0,.05));color:var(--ink);cursor:pointer}
 .mn-sb.on{background:var(--acc,#2f7d55);color:#fff}
 .mn-fx{font-size:12px;color:var(--mute);white-space:nowrap;padding:0 4px}
-.mn-r.cust{grid-template-columns:32px 32px 44px minmax(0,1fr) auto 32px}.mn-del{color:#c92a2a}
+.mn-r.cust{grid-template-columns:32px 32px 44px minmax(0,1fr) auto 32px}.mn-r.mn-kid>.ibtn{visibility:hidden}.mn-r.mn-kid{margin-left:18px;border-left:2px solid var(--line2)}.mn-del{color:#c92a2a}
 .mn-add{margin:0 0 12px 6px;border-style:dashed}
 .mn-own{margin:2px 6px 6px;padding:8px 10px;border-radius:10px;background:rgba(47,125,85,.07);font-size:13px}
 .mn-bring{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 6px 4px;font-size:13px}.mn-bring span{white-space:nowrap}.mn-bring select{flex:1 1 200px;min-width:0;height:36px;border:1px dashed var(--acc,#2f7d55);border-radius:10px;padding:0 8px;background:var(--card);color:inherit;font:inherit;font-size:14px}
@@ -3571,6 +3571,28 @@ header.top .tabs .tab.emo-ic::before{font-size:19px;line-height:22px}
 @media(max-width:600px){.mn-s{grid-template-columns:32px 32px 44px minmax(0,1fr)}.mn-s .mn-to{grid-column:3/-1;flex-direction:row;align-items:center;gap:8px}.mn-s .mn-to span{white-space:nowrap}.mn-pk{margin-left:0}}
 @media(max-width:560px){.subtabs .mn-anc .mn-tic{width:18px;height:18px}}
 @media(max-width:460px){.mn-r.cust>.mn-del{grid-column:4;grid-row:2;justify-self:end;height:32px}.mn-r.cust>.mn-sb{grid-row:2}.mn-r,.mn-r.cust{grid-template-columns:28px 28px 40px minmax(0,1fr);gap:4px;padding:5px 2px}.mn-r>.mn-sb,.mn-r>.mn-fx{grid-column:4;justify-self:start;height:32px}.mn-r>.mn-fx{display:none}.mn-s{grid-template-columns:28px 28px 40px minmax(0,1fr)}.mn-r .ibtn{width:28px}.mn-ic{width:40px}.mn-sb{padding:0 8px}.mn-t{padding:8px 6px 4px}}
+
+/* 통계 = 기록·통계 · 분석 · 시장을 한 메뉴로 (사용자 요청 2026-12-03 · 위 줄 = 묶음, 아래 줄 = 붙은 단추) */
+.navs .tab[data-t=stat]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4.5' height='9' rx='1.5'/%3E%3Crect x='9.75' y='7' width='4.5' height='14' rx='1.5'/%3E%3Crect x='16.5' y='3' width='4.5' height='18' rx='1.5'/%3E%3C/svg%3E")}
+header.top .tabs .tab[data-t=stat]::before{color:var(--sky)}
+.navs .tabs .tab.st-kid,.navs .tabs .tab.st-none{display:none!important}
+.stgrp{display:flex;gap:6px;padding:6px;margin:0 0 10px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.stgrp[hidden]{display:none!important}
+.stgrp button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border:0;border-radius:15px;background:none;font:600 14.5px var(--body);color:var(--mute);cursor:pointer;white-space:nowrap}
+.stgrp button span{overflow:hidden;text-overflow:ellipsis}
+.stgrp button .mn-tic{width:19px;height:19px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.stgrp button .mn-emo{font-size:17px;line-height:1}
+.stgrp button:hover{color:var(--ink);background:rgba(60,70,40,.04)}
+.stgrp button.on{background:var(--acc);color:#fff}
+.stgrp button[hidden]{display:none}
+html:root body.st-on .subtabs{background:#eceef1!important;border:0!important;box-shadow:none!important;padding:4px;gap:4px;border-radius:14px;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root body.st-on .subtabs button{height:42px;border-radius:10px;font-weight:500}
+html:root body.st-on .subtabs [data-subgo].on,html:root body.st-on .subtabs button.on{background:var(--card)!important;color:var(--ink)!important;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+html:root body.st-on .subtabs button.on svg,html:root body.st-on .subtabs button.on .mn-tic{color:var(--acc)}
+html.dark:root body.st-on .subtabs{background:#1c221f!important}
+html.dark:root body.st-on .subtabs [data-subgo].on,html.dark:root body.st-on .subtabs button.on{background:#323c35!important;box-shadow:0 1px 3px rgba(0,0,0,.5)!important}
+@media(max-width:560px){.stgrp{gap:3px;padding:5px;border-radius:17px}.stgrp button{height:42px;font-size:13.5px;gap:5px;border-radius:13px}.stgrp button .mn-tic{width:17px;height:17px}
+html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root body.st-on .subtabs button{height:50px;border-radius:10px}}
 </style>
 </head>
 <body>
@@ -3599,9 +3621,10 @@ header.top .tabs .tab.emo-ic::before{font-size:19px;line-height:22px}
         <button class="tab" data-t="stock" aria-label="재고 관리" title="재고 관리">재고 관리</button>
         <button class="tab" data-t="issue" aria-label="이슈 관리" title="이슈 관리">이슈 관리</button>
         <button class="tab" data-t="crm" aria-label="고객 관리" title="고객 관리">고객 관리</button>
-        <button class="tab" data-t="hist" aria-label="기록·통계" title="기록·통계">기록·통계</button>
-        <button class="tab" data-t="ana" aria-label="분석" title="분석">분석</button>
-        <button class="tab" data-t="market" aria-label="시장" title="시장">시장</button>
+        <button class="tab" data-t="stat" aria-label="통계" title="통계">통계</button>
+        <button class="tab st-kid" data-t="hist" aria-label="기록" title="기록">기록</button>
+        <button class="tab st-kid" data-t="ana" aria-label="분석" title="분석">분석</button>
+        <button class="tab st-kid" data-t="market" aria-label="시장" title="시장">시장</button>
       </nav>
       <button class="tab admin" data-t="rules" aria-label="규칙 관리" title="비밀번호가 필요해요"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>규칙 관리</span></button>
     </div>
@@ -4419,7 +4442,7 @@ const fmt = v => v instanceof Date ? ymd(v) : (v ?? '');
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 
 // tabs
-const PAGE_TITLE = { ana: '분석', crm: '고객 관리', issue: '이슈 관리', home: '홈', run: '정리', sum: '집계 보기', stock: '재고 관리', hist: '기록·통계', market: '시장', rules: '규칙 관리' };
+const PAGE_TITLE = { ana: '분석', crm: '고객 관리', issue: '이슈 관리', home: '홈', run: '정리', sum: '집계 보기', stock: '재고 관리', hist: '기록·통계', market: '시장', rules: '규칙 관리', stat: '통계' };
 const helloTxt = () => { const d = new Date(), W = ['일', '월', '화', '수', '목', '금', '토']; return '허브아이 · ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + W[d.getDay()] + '요일'; };
 function tabbarTick() {
   const d = new Date(), W = ['일', '월', '화', '수', '목', '금', '토'], h = d.getHours();
@@ -4437,14 +4460,15 @@ function homeHead() {
 setInterval(homeHead, 5000);
 document.body.classList.add('is-home'); homeHead();
 const H5_GUEST_OFF = ['crm', 'hist', 'ana', 'market', 'rules'];   // 게스트 기본값 (서버관리자가 규칙 관리 › 등급별 탭에서 바꿀 수 있어요)
-const H5_ROLE_TABS = [['run', '정리'], ['sum', '집계 보기'], ['stock', '재고 관리'], ['issue', '이슈 관리'], ['crm', '고객 관리'], ['hist', '기록·통계'], ['ana', '분석'], ['market', '시장'], ['rules', '규칙 관리']];
+const H5_ROLE_TABS = [['run', '정리'], ['sum', '집계 보기'], ['stock', '재고 관리'], ['issue', '이슈 관리'], ['crm', '고객 관리'], ['hist', '통계 › 기록'], ['ana', '통계 › 분석'], ['market', '통계 › 시장'], ['rules', '규칙 관리']];
 const h5RoleOff = r => { const R = (rules && rules.roleTabs) || {}; return Array.isArray(R[r]) ? R[r] : r === 'guest' ? H5_GUEST_OFF : []; };
 const h5TabOff = () => { const b = document.body.classList; if (!b.contains('fbmode') || b.contains('is-super')) return []; return h5RoleOff(b.contains('is-admin') ? 'admin' : 'guest'); };   // 지금 로그인한 사람이 못 여는 탭
-function h5TabApply() { const off = h5TabOff(); H5_ROLE_TABS.forEach(([t]) => document.body.classList.toggle('toff-' + t, off.includes(t)));
-  document.querySelectorAll('header.top .navs .tabs').forEach(n => n.style.setProperty('--ntab', [...n.querySelectorAll('.tab')].filter(b => !off.includes(b.dataset.t) && !b.classList.contains('menu-empty')).length));
-  const cur = document.querySelector('.tab.on'); if (cur && off.includes(cur.dataset.t)) { const h = document.querySelector('.tab[data-t=home]'); if (h) h.click(); } }
+function h5TabApply() { const off = h5TabOff(); H5_ROLE_TABS.forEach(([t]) => document.body.classList.toggle('toff-' + t, off.includes(t))); try { stSync(); } catch (e) {}
+  document.querySelectorAll('header.top .navs .tabs').forEach(n => n.style.setProperty('--ntab', [...n.querySelectorAll('.tab')].filter(b => !off.includes(b.dataset.t) && !b.classList.contains('menu-empty') && !b.classList.contains('st-kid') && !b.classList.contains('st-none')).length));
+  const cur = document.querySelector('.tab.on:not([data-t=stat])'); if (cur && off.includes(cur.dataset.t)) { const h = document.querySelector('.tab[data-t=home]'); if (h) h.click(); } }
 let h5SupLast = null; new MutationObserver(() => { try { h5TabApply(); const sp = document.body.classList.contains('is-super'); if (sp !== h5SupLast) { h5SupLast = sp; if (typeof layRender === 'function') layRender(); } } catch (e) {} }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  if (b.dataset.t === 'stat') { stGo(); return; }
   if (h5TabOff().includes(b.dataset.t)) { const h = document.querySelector('.tab[data-t=home]'); if (h && h !== b) h.click(); return; }
   if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[b.dataset.t] || '';
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
@@ -4468,7 +4492,30 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   if (b.dataset.t === 'sum') { if (sumPastAt) sumGoHome(); else renderSum(); }
   if (b.dataset.t === 'hist') { renderHist(); try { if (stkOpen()) renderStock(); } catch (e) {} }
   if (b.dataset.t === 'market') { renderMarket(); if ($('v-market').dataset.cur === 'auc') { try { aucShow(); } catch (e) {} } }
+  try { stMark(b.dataset.t); } catch (e) {}
 });
+// ---------- 통계 = 기록·통계 · 분석 · 시장 묶음 (사용자 요청 2026-12-03) ----------
+// 메뉴 줄엔 '통계' 하나만, 화면 위에 묶음 줄 [기록] [분석] [시장] + 아래 원래 하위 메뉴 줄(붙은 단추 모양). 화면 · 기능 · 등급별 탭(hist · ana · market)은 그대로
+const ST_K = ['hist', 'ana', 'market'], ST_G0 = { hist: '기록', ana: '분석', market: '시장' };
+const stVis = () => { const off = h5TabOff(); return ST_K.filter(t => { const b = document.querySelector(`.navs .tabs .tab[data-t="${t}"]`); return b && !off.includes(t) && !b.classList.contains('menu-empty'); }); };
+function stBar() { let g = $('stgrp'); if (!g) { g = document.createElement('nav'); g.id = 'stgrp'; g.className = 'stgrp'; g.setAttribute('aria-label', '통계 묶음'); g.hidden = true;
+  g.innerHTML = ST_K.map(t => `<button type="button" data-stg="${t}" aria-pressed="false"><i class="mn-tic"></i><span></span></button>`).join(''); document.body.appendChild(g); } return g; }
+function stSync() { const v = stVis(), sb = document.querySelector('.navs .tabs .tab[data-t=stat]'); if (sb) sb.classList.toggle('st-none', !v.length);
+  const g = stBar(), c = typeof mnCfg === 'function' ? mnCfg() : { tabs: {} };
+  ST_K.forEach(t => { const b = g.querySelector(`[data-stg="${t}"]`), tb = document.querySelector(`.navs .tabs .tab[data-t="${t}"]`), o = c.tabs[t] || {}, nm = o.n || ST_G0[t]; b.hidden = !v.includes(t);
+    const ic = (typeof mnHas === 'function' && mnHas(o.ic)) ? mnIcHtml(o.ic) : `<i class="mn-tic" style="--ic:${esc(tb ? getComputedStyle(tb).getPropertyValue('--ic').trim() : '')}"></i>`;
+    const h = ic + `<span>${esc(nm)}</span>`; if (b.innerHTML !== h) b.innerHTML = h; b.title = nm; });
+  g.dataset.n = v.length; }
+function stMark(O) { const on = ST_K.includes(O), g = stBar(); document.body.classList.toggle('st-on', on);
+  const sb = document.querySelector('.navs .tabs .tab[data-t=stat]'); if (sb) sb.classList.toggle('on', on);
+  if (!on) { g.hidden = true; return; } try { localStorage.setItem('h5_st_g', O); } catch (e) {}
+  const sec = ['hist', 'ana', 'market', 'run', 'stock', 'crm', 'sum', 'issue'].map(t => $('v-' + t)).find(x => x && !x.classList.contains('hidden'));
+  if (sec) { const st = sec.querySelector(':scope > .subtabs:not([hidden])'); if (st) { if (st.previousElementSibling !== g) sec.insertBefore(g, st); } else if (sec.firstElementChild !== g) sec.prepend(g); }
+  g.hidden = +(g.dataset.n || 0) < 2; g.querySelectorAll('[data-stg]').forEach(b => { const x = b.dataset.stg === O; b.classList.toggle('on', x); b.setAttribute('aria-pressed', x); });
+  if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE.stat || '통계'; }
+function stGo() { const v = stVis(); if (!v.length) return; let t = ''; try { t = localStorage.getItem('h5_st_g') || ''; } catch (e) {} if (!v.includes(t)) t = v[0];
+  const b = document.querySelector(`.navs .tabs .tab[data-t="${t}"]`); if (b) b.click(); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#stgrp [data-stg]'); if (!b) return; const tb = document.querySelector(`.navs .tabs .tab[data-t="${b.dataset.stg}"]`); if (tb) tb.click(); });
 
 // ---------- 규칙 편집기 ----------
 const TABLES = {
@@ -5741,7 +5788,7 @@ instShow();
 
 // ---------- 🔍 바로가기 검색 (홈 맨 위): 한 단어만 쳐도 맞는 탭 · 칸 · 재고 품목으로 가서 주황 형광펜 ----------
 let h5fSel = 0, h5fHits = [];
-function h5fTab(t) { const b = document.querySelector('.tab[data-t="' + t + '"]'); return b ? String(b.getAttribute('aria-label') || b.title || b.textContent || t).replace(/\s+/g, ' ').trim() : t; }
+function h5fTab(t) { if (typeof ST_K !== 'undefined' && ST_K.includes(t)) { const c = mnCfg(), o = c.tabs[t] || {}; return (PAGE_TITLE.stat || '통계') + ' › ' + (o.n || ST_G0[t]); } const b = document.querySelector('.tab[data-t="' + t + '"]'); return b ? String(b.getAttribute('aria-label') || b.title || b.textContent || t).replace(/\s+/g, ' ').trim() : t; }
 function h5fIdx() {
   const out = [], seen = new Set(), boxes = new Set(), add = (t, path, to, ic) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 44 || seen.has(path)) return; if (h5TabOff().includes(to.t)) return; if (to.t === 'rules' && h5RulesOff().includes(to.sub)) return;   /* 게스트는 못 여는 탭은 찾기에도 안 나와요 */
     if (to.el) { const bx = to.el.closest('.card,details,.upcard') || to.el; if (boxes.has(bx) && to.el.tagName !== 'SUMMARY' && !to.el.closest('summary')) return; boxes.add(bx); } seen.add(path); out.push({ t, path, to, ic }); };
@@ -8167,7 +8214,7 @@ const mnHas = k => !!(k && (MN_IC[k] || MN_EM[k]));
 const mnIcHtml = k => MN_EM[k] ? `<span class="mn-emo" aria-hidden="true">${MN_EM[k]}</span>` : mnIcSvg(k);
 const MN_PG = [['all', '전체'], ['s', '선 아이콘']].concat(Object.entries(MN_EMG).map(([g, n]) => [g, ({ 0: '😀', 1: '👋', 3: '🐻', 4: '🍎', 5: '🚗', 6: '⚽', 7: '💡', 8: '💟', 9: '🏁' })[g] + ' ' + n]));
 let mnPkG = 'all';
-const MN_TABS = ['run', 'sum', 'stock', 'issue', 'crm', 'hist', 'ana', 'market'];   // 순서를 바꿀 수 있는 메뉴
+const MN_TABS = ['run', 'sum', 'stock', 'issue', 'crm', 'stat', 'hist', 'ana', 'market'];   // 순서를 바꿀 수 있는 메뉴
 const MN_NAV = ['run', 'stock', 'crm', 'hist', 'ana', 'market'];   // 하위 메뉴가 있는 메뉴 = 하위 메뉴를 옮겨 갈 수 있는 곳
 const mnIcSvg = k => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${MN_IC[k]}"/></svg>`;
 const mnIcUrl = k => 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'><path d='${MN_IC[k]}'/></svg>`) + '")';
@@ -8176,6 +8223,8 @@ const MN_OWN = ['sum', 'issue'];   // 하위 메뉴가 없던 메뉴: 칸을 넣
 const mnIsC = t => /^c\d+$/.test(t);   // 새로 만든 메뉴 (c1, c2 …)
 const mnDest = c => MN_NAV.concat(MN_OWN, (c || mnCfg()).cust);   // 하위 메뉴를 둘 수 있는 메뉴
 const mnAllT = c => MN_TABS.concat((c || mnCfg()).cust);   // 순서를 바꿀 수 있는 메뉴
+// 메뉴 순서 (통계 묶음 안의 기록·통계 · 분석 · 시장은 '통계' 바로 뒤 · 예전에 저장한 순서엔 통계가 없으면 그 셋 자리에)
+function mnOrd(c) { const all = mnAllT(c), ord = c.order.filter(t => all.includes(t)); if (!ord.includes('stat')) { const i = ord.findIndex(t => ST_K.includes(t)); if (i >= 0) ord.splice(i, 0, 'stat'); } all.forEach(t => { if (!ord.includes(t)) ord.push(t); }); const o = ord.filter(t => !ST_K.includes(t)); o.splice(o.indexOf('stat') + 1, 0, ...ST_K); return o; }
 let mnBtns = null, mnPT0 = null, mnBusy = false;
 function mnInit() { if (mnBtns) return; mnBtns = [];
   ['run', 'stock', 'crm', 'hist', 'ana', 'market'].forEach(t => { const nav = document.querySelector(`.subtabs[data-subfor="${t}"]`); if (!nav) return;
@@ -8201,7 +8250,7 @@ function mnAnc(O, c) { let b = MN_ANC[O]; if (!b) { b = document.createElement('
   const h = (mnHas(o.ic) ? mnIcHtml(o.ic) : `<i class="mn-tic" style="--ic:${esc(tb ? getComputedStyle(tb).getPropertyValue('--ic').trim() : '')}"></i>`) + `<span>${esc(nm)}</span>`;
   if (b.innerHTML !== h) b.innerHTML = h; b.title = nm + ' (원래 화면)'; b.setAttribute('aria-label', nm + ' 원래 화면'); return b; }
 function mnApply() { mnInit(); const c = mnCfg(); if (!mnPT0) mnPT0 = Object.assign({}, PAGE_TITLE); mnCustSync(c);
-  const nav = document.querySelector('.navs .tabs'); if (nav) { const all = mnAllT(c), ord = c.order.filter(t => all.includes(t)); all.forEach(t => { if (!ord.includes(t)) ord.push(t); }); let at = nav.querySelector('.tab[data-t=home]'); ord.forEach(t => { const b = nav.querySelector(`.tab[data-t="${t}"]`); if (b && at) { at.after(b); at = b; } }); }
+  const nav = document.querySelector('.navs .tabs'); if (nav) { const ord = mnOrd(c); let at = nav.querySelector('.tab[data-t=home]'); ord.forEach(t => { const b = nav.querySelector(`.tab[data-t="${t}"]`); if (b && at) { at.after(b); at = b; } }); }
   document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => { const t = b.dataset.t, o = c.tabs[t] || {}, n = o.n || b.dataset.n0 || mnTabName(t, c), tn = [...b.childNodes].find(x => x.nodeType === 3 && x.nodeValue.trim()); if (tn && tn.nodeValue !== n) tn.nodeValue = n; b.setAttribute('aria-label', n); b.title = n; PAGE_TITLE[t] = o.n || mnPT0[t] || mnTabName(t, c);
     if (o.ic && MN_IC[o.ic]) b.style.setProperty('--ic', mnIcUrl(o.ic)); else if (mnIsC(t) && !MN_EM[o.ic]) b.style.setProperty('--ic', mnIcUrl('folder')); else b.style.removeProperty('--ic'); const em = MN_EM[o.ic]; b.classList.toggle('emo-ic', !!em); if (em) b.dataset.emo = em; else delete b.dataset.emo; });
   mnBtns.forEach(x => { const o = c.subs[x.id] || {}, sp = x.b.querySelector('span'); if (sp) { if (o.n) sp.textContent = o.n; else if (sp.innerHTML !== x.n0) sp.innerHTML = x.n0; }
@@ -8210,7 +8259,7 @@ function mnApply() { mnInit(); const c = mnCfg(); if (!mnPT0) mnPT0 = Object.ass
   MN_NAV.concat(c.cust).forEach(T => { const b = document.querySelector(`.navs .tabs .tab[data-t="${T}"]`); if (b) b.classList.toggle('menu-empty', !mnList(T, c).filter(id => !mnIsC(T) || mnCanSee(id)).length); });
   try { h5TabApply(); } catch (e) {}
   const cur = MN_NAV.concat(MN_OWN).find(t => $('v-' + t) && !$('v-' + t).classList.contains('hidden')); if (cur) mnNav(cur);
-  else { const on = document.querySelector('.navs .tabs .tab.on'); if (on && $('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[on.dataset.t] || ''; } }
+  else { const on = document.querySelector('.navs .tabs .tab.on:not([data-t=stat])'); if (on && $('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[on.dataset.t] || ''; } }
 // 보고 있는 화면의 하위 메뉴 줄 = 그 하위 메뉴가 있는 메뉴(옮겨 간 곳)의 목록
 function mnNav(S) { const own = MN_OWN.includes(S); if (!mnBtns || !(own || MN_NAV.includes(S))) return; const sec = $('v-' + S); if (!sec || sec.classList.contains('hidden')) return; const nav = own ? mnOwnBar(S) : sec.querySelector(`.subtabs[data-subfor="${S}"]`); if (!nav) return;
   const c = mnCfg(), cur = own ? '' : sec.dataset.cur, O = own ? S : mnTo(c, S + ':' + cur), ids = mnList(O, c), anc = MN_OWN.includes(O) && ids.length ? mnAnc(O, c) : null;
@@ -8219,7 +8268,7 @@ function mnNav(S) { const own = MN_OWN.includes(S); if (!mnBtns || !(own || MN_N
   ids.forEach(id => { const x = mnBtns.find(y => y.id === id); if (!x) return; if (nav.lastElementChild !== x.b) nav.appendChild(x.b); const on = x.home === S && x.k === cur; x.b.classList.toggle('on', on); x.b.setAttribute('aria-selected', on); });
   if (own) nav.hidden = !ids.length;
   document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === O));
-  if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[O] || ''; }
+  if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[O] || ''; try { stMark(O); } catch (e) {} }
 function mnGo(A, k) { const tb = document.querySelector(`.tab[data-t="${A}"]`), sec = $('v-' + A); mnBusy = true; try { if (tb && sec && sec.classList.contains('hidden')) tb.click(); } finally { mnBusy = false; } subSet(A, k); }
 function mnAfterTab(T) { if (!mnBusy && mnBtns && MN_OWN.includes(T)) { mnNav(T); return; } if (mnBusy || !mnBtns || !MN_NAV.includes(T)) return; const sec = $('v-' + T); if (!sec || sec.classList.contains('hidden')) return; const c = mnCfg(), ids = mnList(T, c); if (!ids.length) return;
   if (ids.includes(T + ':' + sec.dataset.cur)) { mnNav(T); return; }
@@ -8258,13 +8307,14 @@ document.addEventListener('keydown', e => { const i = e.target.closest && e.targ
   else if (e.key === 'ArrowDown') { const f = first(); if (f) { e.preventDefault(); f.focus(); } }
   else if (e.key === 'Escape') { e.preventDefault(); if (i.value) { i.value = ''; mnPkQ = ''; mnPkFilter(pk, ''); } else { mnPick = ''; i.blur(); mnRender(); } } });
 function mnRender() { const box = $('mnlist'); if (!box) return; const a = document.activeElement; if (a && box.contains(a) && a.matches('input')) return; mnInit(); const c = mnCfg();
-  const all = mnAllT(c), dest = mnDest(c), ord = ['home'].concat(c.order.filter(t => all.includes(t))); all.forEach(t => { if (!ord.includes(t)) ord.push(t); });
+  const dest = mnDest(c), ord = ['home'].concat(mnOrd(c)), last = ord.filter(t => !ST_K.includes(t)).length - 1;
   if (!dest.includes(mnSel)) mnSel = 'crm';
   const tRow = (t, i) => { const b = document.querySelector(`.navs .tabs .tab[data-t="${t}"]`); if (!b) return ''; const o = c.tabs[t] || {}, nm = mnTabName(t, c), fixed = t === 'home', cust = mnIsC(t), cnt = dest.includes(t) ? mnList(t, c).length : -1, on = mnSel === t, pk = mnPick === 't:' + t;
     const ic = mnHas(o.ic) ? mnIcHtml(o.ic) : `<i class="mn-tic" style="--ic:${esc(getComputedStyle(b).getPropertyValue('--ic').trim())}"></i>`;
-    return `<div class="mn-r${on ? ' on' : ''}${cnt === 0 && !MN_OWN.includes(t) ? ' empty' : ''}${cust ? ' cust' : ''}"><button type="button" class="ibtn iczno" data-mn="tu:${t}"${fixed || i <= 1 ? ' disabled' : ''} aria-label="${esc(nm)} 위로">${MN_UP}</button><button type="button" class="ibtn iczno" data-mn="td:${t}"${fixed || i >= ord.length - 1 ? ' disabled' : ''} aria-label="${esc(nm)} 아래로">${MN_DN}</button>`
+    const kid = ST_K.includes(t), vi = ord.slice(0, i + 1).filter(x => !ST_K.includes(x)).length - 1;
+    return `<div class="mn-r${on ? ' on' : ''}${cnt === 0 && !MN_OWN.includes(t) ? ' empty' : ''}${cust ? ' cust' : ''}${kid ? ' mn-kid' : ''}"><button type="button" class="ibtn iczno" data-mn="tu:${t}"${fixed || kid || vi <= 1 ? ' disabled' : ''} aria-label="${esc(nm)} 위로">${MN_UP}</button><button type="button" class="ibtn iczno" data-mn="td:${t}"${fixed || kid || vi >= last ? ' disabled' : ''} aria-label="${esc(nm)} 아래로">${MN_DN}</button>`
       + `<button type="button" class="mn-ic iczno${pk ? ' on' : ''}" data-mn="tp:${t}" aria-expanded="${pk}" aria-label="${esc(nm)} 아이콘 바꾸기" title="아이콘 바꾸기">${ic}</button><input class="mn-in" data-mnn="t|${t}" value="${esc(nm)}" maxlength="12" autocomplete="off" aria-label="${esc(b.dataset.n0 || nm)} 메뉴 이름">`
-      + (cnt >= 0 ? `<button type="button" class="mn-sb iczno${on ? ' on' : ''}" data-mn="ts:${t}" aria-pressed="${on}">하위 ${cnt} ›</button>` : fixed ? '<span class="mn-fx">자리 고정</span>' : '<span class="mn-fx"></span>') + (cust ? `<button type="button" class="ibtn iczno mn-del" data-mn="tx:${t}" aria-label="${esc(nm)} 메뉴 지우기" title="메뉴 지우기 (한 번 더 누르기)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>` : '') + `</div>${pk ? mnPicker('t:' + t, o.ic) : ''}`; };
+      + (cnt >= 0 ? `<button type="button" class="mn-sb iczno${on ? ' on' : ''}" data-mn="ts:${t}" aria-pressed="${on}">하위 ${cnt} ›</button>` : fixed ? '<span class="mn-fx">자리 고정</span>' : t === 'stat' ? '<span class="mn-fx">아래 3개 묶음</span>' : '<span class="mn-fx"></span>') + (cust ? `<button type="button" class="ibtn iczno mn-del" data-mn="tx:${t}" aria-label="${esc(nm)} 메뉴 지우기" title="메뉴 지우기 (한 번 더 누르기)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>` : '') + `</div>${pk ? mnPicker('t:' + t, o.ic) : ''}`; };
   const ids = mnList(mnSel, c), opts = cur => dest.map(t => `<option value="${t}"${t === cur ? ' selected' : ''}>${esc(mnTabName(t, c))}</option>`).join('');
   const sRow = (id, j) => { const x = mnBtns.find(y => y.id === id); if (!x) return ''; const o = c.subs[id] || {}, nm = mnSubName(x, c), pk = mnPick === 's:' + id, to = mnTo(c, id);
     return `<div class="mn-r mn-s"><button type="button" class="ibtn iczno" data-mn="su:${id}"${j ? '' : ' disabled'} aria-label="${esc(nm)} 위로">${MN_UP}</button><button type="button" class="ibtn iczno" data-mn="sd:${id}"${j < ids.length - 1 ? '' : ' disabled'} aria-label="${esc(nm)} 아래로">${MN_DN}</button>`
@@ -8288,7 +8338,7 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
   if (act === 'ts') { mnSel = id; mnPick = ''; mnRender(); return; }
   if (act === 'tx') { const nm = mnTabName(id, c); if (!confirmTap(t, 'mndel' + id, `한 번 더 누르면 ‘${nm}’ 메뉴를 지워요 · 안에 있던 칸은 원래 메뉴로 돌아가요`)) return; if (mnSel === id) mnSel = 'crm'; mnPick = '';
     mnSave(m => { m.cust = (m.cust || []).filter(k => k !== id); delete m.tabs[id]; delete m.sord[id]; m.order = (m.order || []).filter(k => k !== id); Object.keys(m.subs).forEach(s => { if (m.subs[s].to === id) m.subs[s] = Object.assign({}, m.subs[s], { to: '' }); }); }, true, `‘${nm}’ 메뉴를 지웠어요`); return; }
-  if (act === 'tu' || act === 'td') { const all = mnAllT(c), ord = c.order.filter(x => all.includes(x)); all.forEach(x => { if (!ord.includes(x)) ord.push(x); }); const i = ord.indexOf(id), j = i + (act === 'tu' ? -1 : 1); if (i < 0 || j < 0 || j >= ord.length) return; [ord[i], ord[j]] = [ord[j], ord[i]]; mnSave(m => { m.order = ord; }); return; }
+  if (act === 'tu' || act === 'td') { if (ST_K.includes(id)) return; const ord = mnOrd(c).filter(x => !ST_K.includes(x)); const i = ord.indexOf(id), j = i + (act === 'tu' ? -1 : 1); if (i < 0 || j < 0 || j >= ord.length) return; [ord[i], ord[j]] = [ord[j], ord[i]]; mnSave(m => { m.order = ord; }); return; }
   if (act === 'su' || act === 'sd') { const L = mnList(mnSel, c), i = L.indexOf(id), j = i + (act === 'su' ? -1 : 1); if (i < 0 || j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; mnSave(m => { m.sord[mnSel] = L; }); } });
 document.addEventListener('change', e => { const s = e.target.closest && e.target.closest('#mnlist [data-mnto],#mnlist [data-mnbring]'); if (!s) return; const id = s.dataset.mnbring ? s.value : s.dataset.mnto, to = s.dataset.mnbring || s.value, home = id.split(':')[0], x = mnBtns && mnBtns.find(y => y.id === id); if (!id || !x || !mnDest().includes(to)) return;
   mnSave(m => { m.subs[id] = Object.assign({}, m.subs[id], { to: to === home ? '' : to }); Object.keys(m.sord).forEach(k => { m.sord[k] = (m.sord[k] || []).filter(v => v !== id); }); }, true, x ? `‘${mnSubName(x)}’ 칸을 ‘${mnTabName(to)}’ 메뉴로 옮겼어요` : ''); });
