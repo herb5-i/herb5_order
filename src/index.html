@@ -2761,6 +2761,23 @@ html.dark #stklist .sg-group{margin:0 0 14px!important}
 html.dark #stklist .sg-tiles{grid-template-columns:repeat(auto-fill,minmax(min(118px,100%),1fr))!important;gap:8px!important}
 html.dark .sg-tile{min-height:66px!important;padding:10px 12px!important}
 html.dark .sg-tile.st-none b{color:#6f7a73!important}
+/* 휴대폰: 재고 품목을 줄(목록) 모양으로 (사용자 요청 2026-12-03) — 이름 왼쪽 · 숫자 오른쪽 · 부족/품절 배지는 숫자 옆 · PC는 그대로 칸 모양 */
+@media(max-width:760px){
+  html #stklist .sg-gh{margin:0 2px 6px}
+  html #stklist .sg-tiles{display:flex!important;flex-direction:column;gap:0!important;background:var(--card);border:1px solid var(--line);border-radius:var(--r2,14px);overflow:hidden}
+  html #stklist .sg-tile{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;align-content:center;column-gap:10px;row-gap:2px;min-height:48px!important;padding:9px 12px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none}
+  html #stklist .sg-tile:last-child{border-bottom:0!important}
+  html #stklist .sg-tile>*{grid-column:1}
+  html #stklist .sg-nm{font-size:14.5px;line-height:1.35}
+  html #stklist .sg-tile b{grid-column:2;grid-row:1/span 3;font-size:17px;text-align:right;white-space:nowrap;padding:0}
+  html #stklist .sg-low{position:static;grid-column:3;grid-row:1/span 3;box-shadow:none}
+  html #stklist .sg-tile small,html #stklist .sg-tile .sg-note{font-size:11.5px;margin:0}
+  html #stklist .sg-tile.st-out{background:rgba(196,80,109,.07)!important;box-shadow:inset 3px 0 0 #c4506d!important}
+  html #stklist .sg-tile.st-none b{font-size:13.5px}
+  html #stklist .sg-tile.sel{outline:0;background:rgba(76,138,91,.1)!important;box-shadow:inset 3px 0 0 var(--moss,#4c8a5b)!important}
+  html.dark #stklist .sg-tile.sel{background:rgba(143,191,127,.12)!important}
+  #v-stock.editing #stklist .sg-tile{animation:none}
+}
 
 
 html.dark{background:var(--bg)}
