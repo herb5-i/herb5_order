@@ -14823,7 +14823,18 @@ function tdRender() { const box = $('td-hd'); if (!box) return; const S = tdStat
   const tb = $('td-tabs'); if (tb) { const T = [['f', '매일', C.f[0] + '/' + C.f[1], lateN], ['a', '사이트', S.isT ? C.a[0] + '/' + C.a[1] : '-', 0], ['m', '메모', String(S.m.length), 0]];
     const h = T.map(([k, l, c, bl]) => `<button type="button" class="td-tab${tdTab === k ? ' on' : ''}${k === 'i' ? ' iss' : ''}${bl ? ' td-bl' : ''} iczno" data-tdtab="${k}" aria-pressed="${tdTab === k}"><span>${l}</span><b${k === 'i' && openI ? ' class="r"' : ''}>${c}</b></button>`).join('');
     if (tb._h !== h) { tb.innerHTML = h; tb._h = h; } }
-  tdList(S); }
+  tdList(S); tdFitRows(); }
+// 홈 To Do 위젯: 칸을 안 눌렀으면(목록 닫힘) 내용만큼만 높이, 칸을 누르면 고른 크기로 (사용자 요청 2026-12-04 — 안 눌렀는데 계속 넓어져 있어요)
+let tdFitRO = null;
+function tdFitRows() { const td = $('todo'), it = td && td.closest('#hmg>.hmi'); if (!td) return;
+  if (!tdFitRO && window.ResizeObserver) { tdFitRO = new ResizeObserver(() => requestAnimationFrame(tdFitRows)); const gr = $('td-grid'); if (gr) tdFitRO.observe(gr); tdFitRO.observe(td); }
+  if (!it) return; const shut = !tdTab && !tdEdit, g = $('hmg');
+  if (!shut || !g) { if (it.style.gridRow) it.style.removeProperty('grid-row'); return; }
+  const prev = it.style.gridRow; it.style.removeProperty('grid-row'); const m = /span\s+(\d+)/.exec((getComputedStyle(it).gridRowStart + ' ' + getComputedStyle(it).gridRowEnd)), max = m ? +m[1] : 0;
+  const cs = getComputedStyle(g), rh = parseFloat(cs.gridAutoRows) || 84, gap = parseFloat(cs.rowGap) || 14, gr = $('td-grid'), ts = getComputedStyle(td);
+  const need = (gr ? gr.getBoundingClientRect().bottom : td.getBoundingClientRect().bottom) - td.getBoundingClientRect().top + td.scrollTop + parseFloat(ts.paddingBottom) + parseFloat(ts.borderBottomWidth) - 8;   /* 아래 여백이 몇 px 줄어도 한 칸 덜 쓰게 */
+  const n = Math.max(1, Math.ceil((need + gap) / (rh + gap))), v = max && n < max ? 'span ' + n : '';
+  if (v) it.style.gridRow = v; else if (prev && !v) it.style.removeProperty('grid-row'); }
 function tdRenderAll() { try { tdRender(); } catch (e) {} try { ntRender(); } catch (e) {} }
 function tdList(S) { const b = $('tdx-b'); if (!b) return; if (b.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   let h = ''; const ed = tdEdit && tdCanEdit(); $('td-in').classList.toggle('hidden', !tdTab);
