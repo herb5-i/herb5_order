@@ -1239,7 +1239,59 @@ html.dark .iss-cats{background:rgba(255,255,255,.04);border-color:rgba(255,255,2
 .iss-search input{flex:1;min-width:0;height:100%;border:0!important;outline:0!important;background:none!important;box-shadow:none!important;font:500 16px var(--body)!important;color:var(--ink);padding:0!important}
 .iss-search input::-webkit-search-cancel-button{display:none}
 .iss-x{flex:none;width:36px;height:36px;border:0;border-radius:12px;background:#f1ece2;color:#8b7e70;font-size:14px;cursor:pointer}
-.iss-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.iss-row{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+/* 이슈 관리 하위 탭 · 달력 왼쪽 · 카드 다 펼치기 · 처리 칸 붙이기 (사용자 요청 2026-12-04) */
+.iss-tabs{display:flex;gap:6px;padding:6px;margin:0 0 14px;border-radius:20px;background:rgba(255,253,248,.88);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 24px -16px rgba(40,60,30,.45),0 0 0 1px rgba(60,70,40,.05)}
+.iss-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border:0;border-radius:15px;background:none;font:600 14.5px var(--body);color:var(--mute);cursor:pointer;min-width:0;white-space:nowrap}
+.iss-tabs button svg{width:19px;height:19px;flex:none}
+.iss-tabs button span{display:inline-flex;align-items:center}
+.iss-tabs button i{font-style:normal;font-size:12px;margin-left:4px;opacity:.85}
+.iss-tabs button:hover{color:var(--ink);background:rgba(60,70,40,.04)}
+.iss-tabs button.on{color:#fff;background:linear-gradient(180deg,#72b07a 0%,#4c8a5b 55%,#3c7550 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 16px -8px rgba(40,100,60,.65)}
+html.dark .iss-tabs{background:var(--card);border-color:var(--line);box-shadow:var(--sh)}
+html.dark .iss-tabs button.on{background:var(--acc);box-shadow:none}
+.iss-side{display:grid;gap:12px;align-content:start}
+.iss-side .iss-calcard{padding:14px}
+.iss-side .iss-calcard .hd{min-height:40px}
+.iss-monb{display:block;width:100%;margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;border-radius:11px;padding:8px;cursor:pointer}
+.iss-monb.on{border-color:var(--acc,#3c7550);color:var(--acc,#3c7550);background:rgba(76,138,91,.1)}
+.iss-dockh{margin:0;color:var(--mute);font-size:14px;text-align:center;padding:22px 12px!important}
+.iss-dock:has(#issModal:not(.hidden)) .iss-dockh{display:none}
+.modal.iss-dk{position:static;inset:auto;display:block;padding:0!important;background:none!important;z-index:auto;backdrop-filter:none;-webkit-backdrop-filter:none}
+.modal.iss-dk.hidden{display:none}
+.modal.iss-dk .iss-mbox{max-width:none!important;width:auto;max-height:none;overflow:visible;margin:0;box-shadow:var(--sh,0 6px 18px -12px rgba(40,60,30,.4));border:2px solid var(--acc,#3c7550);animation:none;padding:18px!important}
+.modal.iss-dk .iss-cord{display:none}
+.iss-pf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.iss-pf button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;border-radius:99px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.iss-pf button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.iss-pf small{opacity:.7;margin-left:3px}
+.iss-card{display:grid;gap:8px;padding:14px 16px;border:1px solid #f1e3d6;border-radius:16px;background:linear-gradient(160deg,#fffaf5,#fbefe5);cursor:pointer;transition:box-shadow .12s,border-color .12s}
+.iss-card:hover{box-shadow:0 8px 16px -10px rgba(190,95,55,.45)}
+.iss-card.sel{border-color:var(--acc,#3c7550);box-shadow:0 0 0 2px var(--acc,#3c7550) inset}
+.iss-card:focus-visible{outline:2px solid var(--acc,#3c7550);outline-offset:2px}
+.iss-chd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.iss-chd b{font-size:15.5px}
+.iss-chd .iss-ct{margin-right:0}
+.iss-cwho{margin-left:auto;color:var(--mute);font-size:12.5px;white-space:nowrap}
+.iss-ctx{margin:0;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.iss-ctx small{display:block;color:var(--mute);font-size:12px}
+.iss-kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:13.5px;background:rgba(255,255,255,.7);border-radius:12px;padding:9px 12px}
+.iss-kv dt{color:var(--mute);white-space:nowrap}
+.iss-kv dd{margin:0;overflow-wrap:anywhere}
+.iss-kv a{color:inherit}
+.iss-kvw{color:var(--mute)}
+.iss-nth{font-style:normal;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;background:rgba(76,138,91,.14);color:#3c7550;white-space:nowrap}
+.iss-cph{display:flex;gap:6px;flex-wrap:wrap}
+.iss-cph .iss-ph{width:64px;height:64px}
+.iss-cft{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.iss-cft .iss-cdl{margin-left:auto}
+html.dark .iss-card{background:linear-gradient(160deg,#2a231e,#241e19);border-color:rgba(255,255,255,.06)}
+html.dark .iss-card.sel{border-color:var(--acc)}
+html.dark .iss-kv{background:rgba(0,0,0,.22)}
+html.dark .iss-nth{color:#7fd09a;background:rgba(108,192,139,.16)}
+@media(max-width:860px){.iss-dock{display:none}.iss-items>.modal.iss-dk,.iss-daycard>.modal.iss-dk{margin:-2px 0 4px}}
+@media(max-width:620px){.iss-tabs{gap:3px;padding:5px;border-radius:17px}.iss-tabs button{flex-direction:column;gap:1px;height:52px;font-size:13px;border-radius:13px}}
+@media(max-width:380px){.iss-cwho{margin-left:0;width:100%}.iss-cph .iss-ph{width:54px;height:54px}}
 .iss-calcard .hd{min-height:54px}
 .iss-c{font-size:10.5px;font-weight:700;min-height:14px;color:#c0663f}
 .hd.iss-has:not(.on){background:#fbeee4}
@@ -4149,7 +4201,7 @@ html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root b
   </section>
 
   <section id="v-issue" class="hidden">
-    <div class="iss-cats" role="tablist"><button type="button" role="tab" data-isscat="item" class="on">품목 이슈<i id="iss-itn"></i></button><button type="button" role="tab" data-isscat="claim"><span class="lf">취소 · 반품 · 교환</span><span class="ls">취소·반품</span><i id="iss-cln"></i></button><button type="button" role="tab" data-isscat="parcel"><span class="lf">택배 사고</span><span class="ls">택배사고</span><i id="iss-pcn"></i></button></div>
+    <nav class="iss-tabs" role="tablist"><button type="button" role="tab" data-isstop="item" class="on"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1"/></svg><span>품목 이슈<i id="iss-itn"></i></span></button><button type="button" role="tab" data-isstop="prod"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>상품 이슈<i id="iss-prn"></i></span></button></nav>
     <div class="iss-sync hidden" id="iss-sync"><span id="iss-syncmsg"></span><button class="btn sm" type="button" id="iss-syncbtn">카페24에서 지금 가져오기</button></div>
     <div class="iss-search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -4159,9 +4211,10 @@ html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root b
     <datalist id="iss-names"></datalist>
     <div class="card iss-res hidden" id="iss-res"></div>
     <div class="iss-row">
-      <div class="card iss-calcard"><div id="isscal"></div></div>
+      <div class="iss-side"><div class="card iss-calcard"><div id="isscal"></div><button type="button" class="iss-monb" id="iss-monb">이번 달 전체 보기</button></div><div class="iss-dock" id="iss-dock"><p class="card iss-dockh">오른쪽 목록에서 이슈를 누르면<br>여기에 처리 칸이 떠요</p></div></div>
       <div class="card iss-daycard">
         <div class="iss-dh"><div><h2 id="iss-dt"></h2></div><button class="iss-add" id="iss-addbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>이슈 적기</button></div>
+        <div class="iss-pf hidden" id="iss-pf"></div>
         <div class="iss-items" id="iss-items"></div>
       </div>
     </div>
@@ -5602,7 +5655,10 @@ function issAllRaw() { // [{ day, id, item, text, at, cat? }]
   Object.entries(stock).forEach(([id, v]) => { if (!v || v.kind !== 'issues' || !v.days) return; Object.entries(v.days).forEach(([day, arr]) => (arr || []).forEach(x => out.push(Object.assign({ day }, x)))); });
   return out.sort((a, b) => b.day.localeCompare(a.day) || String(b.at || '').localeCompare(String(a.at || '')));
 }
-let issCat = 'item';   // 'item' 품목 이슈 · 'claim' 취소·반품·교환
+let issCat = 'item';   // 'item' 품목 이슈 · 'claim' 취소·반품·교환 · 'parcel' 택배 사고
+let issPF = 'all', issSel = '', issMon = false;   // 상품 이슈 칩 · 고른 카드 · 이번 달 전체 보기 (사용자 요청 2026-12-04)
+const issTop = () => issCat === 'claim' || issCat === 'parcel' ? 'prod' : 'item';   // 하위 탭: 품목 이슈 · 상품 이슈(취소·반품·교환 + 택배 사고)
+const issPool = () => issAllRaw().filter(x => { const c = x.cat || 'item'; if (issTop() === 'item') return c === 'item' || (issCat === 'review' && c === 'review'); return (c === 'claim' || c === 'parcel') && (issPF === 'all' || issPF === c); });
 const issItems = () => issAllRaw().filter(x => !x.cat || x.cat === 'item');
 const issAll = () => issAllRaw().filter(x => (x.cat || 'item') === issCat);
 const issOfDay = day => issAll().filter(x => x.day === day);
@@ -5622,9 +5678,10 @@ function renderIssue() {
   if (!$('isscal')) return;
   const today = isoDate(new Date()); if (!issDay) issDay = today;
   if (!issMonth) { const d = dOf(issDay); issMonth = new Date(d.getFullYear(), d.getMonth(), 1); }
-  const all = issAll(), byDay = new Map(); all.forEach(x => { if (!byDay.has(x.day)) byDay.set(x.day, new Set()); byDay.get(x.day).add(issCat !== 'item' && issCat !== 'parcel' ? x.id : x.item); });
-  document.querySelectorAll('[data-isscat]').forEach(b => b.classList.toggle('on', b.dataset.isscat === issCat)); $('v-issue').dataset.cat = issCat; try { issSyncLine(); } catch (e) {}
-  const PC = issCat === 'parcel'; $('iss-q').placeholder = PC ? '송장번호 · 메모 검색' : '품목 검색 · 그 품목의 이슈를 한번에 봐요'; $('iss-addbtn').lastChild.textContent = PC ? '' : '이슈 적기'; $('iss-addbtn').classList.toggle('iss-addi', PC); $('iss-addbtn').setAttribute('aria-label', PC ? '택배 사고 적기' : '이슈 적기'); $('iss-addbtn').title = PC ? '택배 사고 적기' : '';
+  issDockPark();
+  const all = issPool(), byDay = new Map(); all.forEach(x => { if (!byDay.has(x.day)) byDay.set(x.day, new Set()); byDay.get(x.day).add(issCardKey(x)); });
+  document.querySelectorAll('[data-isstop]').forEach(b => { const on = b.dataset.isstop === issTop(); b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); $('v-issue').dataset.cat = issCat; $('v-issue').dataset.top = issTop(); try { issSyncLine(); } catch (e) {}
+  const PC = issTop() === 'prod'; $('iss-q').placeholder = PC ? '상품 · 주문번호 · 송장번호 검색' : '품목 검색 · 그 품목의 이슈를 한번에 봐요'; $('iss-addbtn').lastChild.textContent = PC ? '' : '이슈 적기'; $('iss-addbtn').classList.toggle('iss-addi', PC); $('iss-addbtn').setAttribute('aria-label', PC ? '택배 사고 적기' : '이슈 적기'); $('iss-addbtn').title = PC ? '택배 사고 적기' : '';
   $('iss-names').innerHTML = issNames().map(n => `<option value="${esc(n)}">`).join('');
   // 달력
   const y = issMonth.getFullYear(), mo = issMonth.getMonth(), first = new Date(y, mo, 1), n = new Date(y, mo + 1, 0).getDate();
@@ -5633,22 +5690,81 @@ function renderIssue() {
   for (let i = 0; i < first.getDay(); i++) g += '<div></div>';
   for (let d = 1; d <= n; d++) {
     const dt = new Date(y, mo, d), iso = isoDate(dt), c = byDay.has(iso) ? byDay.get(iso).size : 0;
-    g += `<button class="hd ${c ? 'has iss-has' : ''} ${iso === issDay ? 'on' : ''} ${iso === today ? 'today' : ''} ${dt.getDay() === 0 ? 'sun' : dt.getDay() === 6 ? 'sat' : ''}" data-issday="${iso}"><span class="n">${d}</span><span class="iss-c">${c ? c + (issCat !== 'item' ? '건' : '품목') : ''}</span></button>`;
+    g += `<button class="hd ${c ? 'has iss-has' : ''} ${!issMon && iso === issDay ? 'on' : ''} ${iso === today ? 'today' : ''} ${dt.getDay() === 0 ? 'sun' : dt.getDay() === 6 ? 'sat' : ''}" data-issday="${iso}"><span class="n">${d}</span><span class="iss-c">${c ? c + (issCat !== 'item' ? '건' : '품목') : ''}</span></button>`;
   }
   $('isscal').innerHTML = g + '</div>';
-  // 날짜 위 '오늘 · 고른 날' 글자는 빼요 (사용자 요청 2026-11-27)
-  $('iss-dt').textContent = fmtDay(issDay);
-  const day = issOfDay(issDay), items = new Map(); day.forEach(x => { if (!items.has(x.item)) items.set(x.item, []); items.get(x.item).push(x); });
-  $('iss-items').innerHTML = items.size ? [...items.entries()].sort((a, b) => a[0].localeCompare(b[0], 'ko')).map(([it, arr]) =>
-    (issCat === 'parcel' ? `<div class="iss-cw"><button class="iss-cdl" type="button" data-issimg="${esc(it)}" title="사진과 메모를 이미지로 저장" aria-label="이미지로 저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>이미지 저장</span></button>` : '') + `<button class="iss-chip ${issCat !== 'item' ? 'iss-cl' : ''}" type="button" data-issitem="${esc(it)}">${issCat === 'review' ? revStars(arr) : ''}${issCat === 'parcel' ? `<i class="iss-ct iss-ct-p">택배 사고</i>` : ''}${issCat === 'claim' ? [...new Set(arr.map(x => x.ctype || '메모'))].map(t => `<i class="iss-ct iss-ct-${({ 취소: 'c', 반품: 'r', 교환: 'e' })[t] || 'm'}">${esc(t)}</i>`).join('') : ''}<b>${esc(it)}${arr.some(x => x.ph && x.ph.length) ? ' <i class="iss-cam" title="사진 있음"></i>' : ''}</b>${issCat === 'claim' ? arr.map(x => `<span class="iss-who">${esc(claimWho(x) || '이름 모름')}</span>${claimPosLine(x) ? `<span class="iss-pos">${esc(claimPosLine(x))}</span>` : ''}<span class="iss-cl-t">${esc(x.text || '').replace(/\n/g, '<br>')}</span>`).join('<i class="iss-cl-sep"></i>') : `<span>${esc((arr[0].text || '사진').split('\n')[0])}</span>`}${issCat === 'claim' || issCat === 'parcel' ? ipBadge(issDay, issCat, it) : ''}${arr.length > 1 ? `<em>${arr.length}</em>` : ''}</button>` + (issCat === 'parcel' ? '</div>' : '')).join('')
-    : (issCat === 'review' ? '<p class="iss-empty">이 날 들어온 상품 후기가 없어요.<br>카페24 후기 게시판에 글이 올라오면 자동으로 여기에 기록돼요.</p>' : issCat === 'parcel' ? '<p class="iss-empty">이 날 적어 둔 택배 사고가 없어요.<br><b>사고 적기</b>를 눌러 사진 · 메모를 남겨 보세요. 송장 사진을 올리면 송장번호를 자동으로 찾아 적어 줘요.<br>사고 접수할 때 <b>이미지로 저장</b>해서 택배사에 올리면 돼요.</p>' : issCat === 'claim' ? '<p class="iss-empty">이 날 들어온 취소·반품·교환이 없어요.<br>카페24에서 신청이 들어오면 자동으로 여기에 기록돼요.</p>' : '<p class="iss-empty">이 날은 적어 둔 이슈가 없어요.<br><b>이슈 적기</b>를 눌러 품목과 내용을 남겨 보세요.</p>');
+  $('iss-monb').classList.toggle('on', issMon); $('iss-monb').textContent = issMon ? '날짜 하나만 보기' : '이번 달 전체 보기';
+  const ym = isoDate(issMonth).slice(0, 7), inView = x => issMon ? x.day.slice(0, 7) === ym : x.day === issDay;
+  $('iss-dt').textContent = issMon ? (issMonth.getMonth() + 1) + '월 전체' : fmtDay(issDay);
+  { const base = issAllRaw().filter(x => (x.cat === 'claim' || x.cat === 'parcel') && inView(x)), pf = $('iss-pf'); pf.classList.toggle('hidden', !PC);
+    if (PC) pf.innerHTML = [['all', '전체', base.length], ['claim', '취소 · 반품 · 교환', base.filter(x => x.cat === 'claim').length], ['parcel', '택배 사고', new Set(base.filter(x => x.cat === 'parcel').map(x => x.day + x.item)).size]].map(([k, t, n]) => `<button type="button" data-isspf="${k}" class="${issPF === k ? 'on' : ''}">${t}<small>${n}</small></button>`).join(''); }
+  const G = new Map(); all.filter(inView).forEach(x => { const k = issCardKey(x); if (!G.has(k)) G.set(k, []); G.get(k).push(x); });
+  const cards = [...G.entries()].sort((a, b) => b[1][0].day.localeCompare(a[1][0].day) || (PC ? String(b[1][0].at || '').localeCompare(String(a[1][0].at || '')) : a[1][0].item.localeCompare(b[1][0].item, 'ko')));
+  if (issSel && !G.has(issSel)) issSel = '';
+  $('iss-items').innerHTML = cards.length ? cards.map(([k, arr]) => issCardHtml(k, arr)).join('')
+    : (issCat === 'review' ? '<p class="iss-empty">이 날 들어온 상품 후기가 없어요.<br>카페24 후기 게시판에 글이 올라오면 자동으로 여기에 기록돼요.</p>' : PC ? `<p class="iss-empty">${issMon ? '이 달' : '이 날'}은 ${issPF === 'parcel' ? '택배 사고가' : issPF === 'claim' ? '취소·반품·교환이' : '상품 이슈가'} 없어요.<br>취소·반품·교환은 카페24에서 신청이 들어오면 자동으로 기록돼요. 택배 사고는 오른쪽 위 <b>＋</b>로 적어요.</p>` : `<p class="iss-empty">${issMon ? '이 달' : '이 날'}은 적어 둔 이슈가 없어요.<br><b>이슈 적기</b>를 눌러 품목과 내용을 남겨 보세요.</p>`);
+  photoFill($('iss-items'));
+  issDockPlace();
   renderIssueSearch();
+}
+// ---------- 이슈 카드: 눌러서 열지 않아도 내용 · 사진 · 주문 정보 · 처리가 다 보여요 (사용자 요청 2026-12-04) ----------
+const issCardKey = x => (x.cat === 'claim' ? 'c:' + x.id : (x.cat || 'item') + ':' + x.day + ':' + x.item);
+const issWhoMem = new Map(); let issWhoT = null, issCrmAsk = false, issNthC = null;
+function issWho(oid) {   // 받는 분 · 전화 · 주소: 화면에만 보여 주고 저장 안 해요 (관리자만 · worker /who)
+  if (!oid) return null; if (issWhoMem.has(oid)) return issWhoMem.get(oid);
+  if (!document.body.classList.contains('is-admin')) return { no: 1 }; if (!(typeof c24Cfg === 'function' && c24Cfg().worker && window.h5Fb)) return { off: 1 };
+  issWhoMem.set(oid, { busy: 1 });
+  c24Call('/who?order_id=' + encodeURIComponent(oid)).then(d => issWhoMem.set(oid, d || {})).catch(e => issWhoMem.set(oid, { err: e.code === 'not_found' ? '중계 서버 코드를 최신으로 바꿔 주세요' : (e.message || '불러오지 못했어요') }))
+    .finally(() => { clearTimeout(issWhoT); issWhoT = setTimeout(() => { try { if (issOpen()) renderIssue(); } catch (e) {} }, 200); });
+  return { busy: 1 };
+}
+function issNth(oid) {   // 이 손님의 몇 번째 주문인지 (고객 관리에 받아 둔 3년치 주문으로 세요)
+  try { if (!oid) return 0; if (!crmReady) { if (!issCrmAsk) { issCrmAsk = true; crmInit().then(() => { if (crmMem.size && issOpen()) renderIssue(); }); } return 0; }
+    if (!crmMem.size) return 0; const D = crmData(); if (!issNthC || issNthC.d !== D) { const m = new Map(); (D.list || []).forEach(c => (c.orders || []).forEach((o, i) => m.set(String(o.i), i + 1))); issNthC = { d: D, m }; }
+    return issNthC.m.get(String(oid)) || 0; } catch (e) { return 0; } }
+function issCardHtml(k, arr) {
+  const x = arr[0], cat = x.cat || 'item', it = x.item, mon = issMon ? esc(fmtDay(x.day)) + ' · ' : '', tm = v => [v.by, hhmm(v.at)].filter(Boolean).map(esc).join(' · ');
+  const tag = cat === 'claim' ? `<i class="iss-ct iss-ct-${({ 취소: 'c', 반품: 'r', 교환: 'e' })[x.ctype] || 'm'}">${esc(x.ctype || '메모')}</i>` : cat === 'parcel' ? '<i class="iss-ct iss-ct-p">택배 사고</i>' : '';
+  const notes = arr.slice().sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))).filter(v => (v.text || '').trim());
+  const nt = notes.map((v, i) => `<p class="iss-ctx">${esc(v.text).replace(/\n/g, '<br>')}${notes.length > 1 && i ? `<small>${tm(v)}</small>` : ''}</p>`).join('');
+  let kv = '';
+  if (cat !== 'item') {
+    const ord = cat === 'parcel' ? (arr.find(v => v.ord) || {}).ord || issOrdMem.get(issTrackNo(it)) || null : null, oid = cat === 'claim' ? claimOid(x) : ord ? String(ord.order_id || '') : '';
+    const cm = oid ? claimOrdMem.get(oid) : null; if (oid && !cm) setTimeout(() => claimOrdLoad(oid), 0);
+    const o = (cm && cm.o) || ord || null, w = issWho(oid), n = issNth(oid), wait = '<span class="iss-kvw">불러오는 중…</span>';
+    const pv = v => w && w.busy ? wait : w && w.no ? '<span class="iss-kvw">관리자만 볼 수 있어요</span>' : w && w.err ? `<span class="iss-kvw">${esc(w.err)}</span>` : w && w.off ? '' : esc(v || '-');
+    const its = o ? (o.items || []).filter(i => cat === 'claim' ? (!x.oic || i.order_item_code === x.oic) : i.hit) : [], trk = cat === 'parcel' ? it : (x.trk || (its.find(i => i.tracking_no) || {}).tracking_no || '');
+    const shipCo = (its.find(i => i.shipping_company_name) || {}).shipping_company_name || '';
+    const pos = cat === 'claim' ? claimBatch(oid, it) : null;
+    const nm = (w && w.receiver) || (cat === 'claim' ? claimWho(x) : '') || (o && o.payer) || '';
+    const rows = [];
+    if (oid) rows.push(['주문번호', `<span class="nw">${esc(oid)}</span>`]);
+    else if (cat === 'parcel') rows.push(['주문번호', '<span class="iss-kvw">눌러서 [카페24에서 찾기]로 주문을 찾아요</span>']);
+    if (oid) { rows.push(['이름', (nm ? esc(nm) : w && w.busy ? wait : '-') + (n ? ` <em class="iss-nth">${n === 1 ? '첫 주문' : n + '번째 주문'}</em>` : '')]);
+      if (!(w && w.off)) { rows.push(['번호', w && w.phone ? `<a class="nw" href="tel:${esc(String(w.phone).replace(/[^0-9+]/g, ''))}">${esc(w.phone)}</a>` : pv('')]); rows.push(['주소', w && w.address ? esc(w.address) : pv('')]); }
+      rows.push(['결제', o && o.payment != null ? `<span class="nw">${issWon(o.payment)}</span>${(o.payment_method_name || []).length ? ' · ' + esc(o.payment_method_name.join(', ')) : ''}${o.order_place_name ? ' · ' + esc(o.order_place_name) : ''}` : cm && cm.err ? `<span class="iss-kvw">${esc(cm.err)}</span>` : cm && cm.busy || (!cm && typeof c24Cfg === 'function' && c24Cfg().worker && window.h5Fb) ? wait : '-']); }
+    if (trk) rows.push(['송장번호', (shipCo ? esc(shipCo) + ' ' : '') + `<span class="nw">${esc(wbFmt(trk))}</span>`]);
+    if (pos) rows.push(['몇 번째', esc(pos)]);
+    kv = rows.length ? `<dl class="iss-kv">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : '';
+  }
+  const ph = arr.flatMap(v => v.ph || []), bd = cat !== 'item' ? ipBadge(x.day, cat, it) : '';
+  const img = cat === 'parcel' ? `<button class="iss-cdl" type="button" data-issimg="${esc(it)}" data-issimgday="${x.day}" title="사진과 메모를 이미지로 저장" aria-label="이미지로 저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>이미지 저장</span></button>` : '';
+  return `<div class="iss-card${issSel === k ? ' sel' : ''}" role="button" tabindex="0" data-isscard="${esc(k)}" data-iccat="${cat}" data-icitem="${esc(it)}" data-icday="${x.day}"><div class="iss-chd">${tag}<b>${esc(it)}</b><span class="iss-cwho">${mon}${tm(notes[0] || x)}</span></div>${nt}${kv}${ph.length ? `<div class="iss-cph">${photoThumbs(ph)}</div>` : ''}${bd || img ? `<div class="iss-cft">${bd}${img}</div>` : ''}</div>`;
+}
+// 처리 칸(예전 이슈 창): PC는 달력 아래, 휴대폰은 누른 카드 바로 아래에 붙여요. 이슈 탭이 아닐 때(재고 반송 · To Do 등에서 열면)는 예전처럼 가운데 창
+function issDockPark() { const m = $('issModal'), d = $('iss-dock'); if (m && d && m.classList.contains('iss-dk') && m.parentElement !== d) d.appendChild(m); }
+function issDockPlace() {
+  const m = $('issModal'); if (!m) return;
+  if (!issOpen()) { if (m.classList.contains('iss-dk')) { m.classList.remove('iss-dk'); document.body.appendChild(m); } return; }
+  m.classList.add('iss-dk'); const mob = innerWidth < 860, c = issSel ? document.querySelector(`.iss-card[data-isscard="${CSS.escape(issSel)}"]`) : null;
+  if (mob && c) c.after(m); else if (mob && !m.classList.contains('hidden')) $('iss-pf').before(m); else if (m.parentElement !== $('iss-dock')) $('iss-dock').appendChild(m);
+  document.querySelectorAll('.iss-card').forEach(e => e.classList.toggle('sel', !m.classList.contains('hidden') && e.dataset.isscard === issSel));
 }
 function renderIssueSearch() {
   const q = issNorm($('iss-q').value), box = $('iss-res');
   $('iss-x').classList.toggle('hidden', !q);
   if (!q) { box.classList.add('hidden'); box.innerHTML = ''; return; }
-  const pool = issCat === 'review' ? issAllRaw().filter(x => x.cat === 'review' || !x.cat || x.cat === 'item') : issAll();   // 후기 칸에서는 품목 이슈도 같이 나란히
+  const pool = issCat === 'review' ? issAllRaw().filter(x => x.cat === 'review' || !x.cat || x.cat === 'item') : issPool();   // 후기 칸에서는 품목 이슈도 같이 나란히
   const hit = pool.filter(x => issNorm(x.item).includes(q) || issNorm(x.text).includes(q));
   const groups = new Map(); hit.forEach(x => { if (!groups.has(x.item)) groups.set(x.item, []); groups.get(x.item).push(x); });
   box.classList.remove('hidden');
@@ -5665,8 +5781,8 @@ function issOpenModal(item) {
   $('iss-item').value = item || ''; $('iss-item').classList.toggle('hidden', !!item);
   $('iss-text').value = ''; $('iss-msg').textContent = ''; $('iss-save').textContent = '저장'; issPend = []; renderPend();
   renderIssList();
-  $('issModal').classList.remove('hidden');
-  setTimeout(() => (item ? $('iss-text') : $('iss-item')).focus(), 50);
+  $('issModal').classList.remove('hidden'); if (!item) issSel = ''; issDockPlace();
+  setTimeout(() => { const f = item ? $('iss-text') : $('iss-item'); if ($('issModal').classList.contains('iss-dk') && innerWidth >= 860) f.focus({ preventScroll: true }); else f.focus(); if ($('issModal').classList.contains('iss-dk')) $('issModal').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 50);
 }
 function renderIssList() {
   const arr = issModalItem ? issOfDay(issDay).filter(x => x.item === issModalItem).reverse() : [];
@@ -5783,23 +5899,28 @@ async function issParcelImg(it0, btn) {   // 택배 사고: 사진 + 메모를 �
   } catch (er) { m.className = 'msg err'; m.textContent = '이미지를 만들지 못했어요: ' + (er.message || er); if (btn) btn.classList.add('err'); }
   finally { if (btn) { btn.classList.remove('busy'); setTimeout(() => { btn.title = '사진과 메모를 이미지로 저장'; btn.classList.remove('err'); }, 3000); } }
 }
-const issClose = () => { $('issModal').classList.add('hidden'); issEditId = null; };
+const issClose = () => { $('issModal').classList.add('hidden'); issEditId = null; issSel = ''; document.querySelectorAll('.iss-card.sel').forEach(e => e.classList.remove('sel')); };
 document.addEventListener('click', async e => {
   const t = e.target;
   const nav = t.closest('[data-issnav]'); if (nav) { issMonth = new Date(issMonth.getFullYear(), issMonth.getMonth() + Number(nav.dataset.issnav), 1); return renderIssue(); }
-  const dd = t.closest('[data-issday]'); if (dd) { issDay = dd.dataset.issday; renderIssue(); if (innerWidth < 860) $('iss-items').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-  const ch = t.closest('[data-issitem]'); if (ch) return issOpenModal(ch.dataset.issitem);
-  if (t.closest('#iss-addbtn')) return issOpenModal(null);
+  const dd = t.closest('[data-issday]'); if (dd) { issDay = dd.dataset.issday; issMon = false; renderIssue(); if (innerWidth < 860) $('iss-items').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  const tp = t.closest('[data-isstop]'); if (tp) { const k = tp.dataset.isstop; if (k === issTop()) return; if (!$('issModal').classList.contains('hidden')) issClose(); issCat = k === 'prod' ? 'claim' : 'item'; renderIssue(); if (k === 'prod') claimSync(); return; }
+  const pf = t.closest('[data-isspf]'); if (pf) { issPF = pf.dataset.isspf; renderIssue(); return; }
+  if (t.closest('#iss-monb')) { issMon = !issMon; if (!$('issModal').classList.contains('hidden')) issClose(); renderIssue(); return; }
+  const pim = t.closest('[data-issimg]'); if (pim) { if (pim.dataset.issimgday) { issCat = 'parcel'; issDay = pim.dataset.issimgday; } return issParcelImg(pim.dataset.issimg, pim); }
+  const cd = t.closest('[data-isscard]'); if (cd && !t.closest('[data-phview],a,button')) { const k = cd.dataset.isscard; if (issSel === k && !$('issModal').classList.contains('hidden')) { issClose(); issDockPlace(); return; }
+    issCat = cd.dataset.iccat; issDay = cd.dataset.icday; issSel = k; issOpenModal(cd.dataset.icitem); return; }
+  if (t.closest('#iss-addbtn')) { if (issTop() === 'prod') issCat = 'parcel'; return issOpenModal(null); }
   if (t.closest('#iss-pimg')) return issParcelImg();
-  const pim = t.closest('[data-issimg]'); if (pim) return issParcelImg(pim.dataset.issimg, pim);
-  if (t.closest('#iss-close') || t.id === 'issModal') return issClose();
+  if (t.closest('#iss-close') || (t.id === 'issModal' && !t.classList.contains('iss-dk'))) { issClose(); issDockPlace(); return; }
   if (t.closest('#iss-x')) { $('iss-q').value = ''; renderIssueSearch(); $('iss-q').focus(); return; }
   const j = t.closest('[data-issjump]'); if (j) { if (!issOpen()) document.querySelector('.tab[data-t=issue]').click(); if (j.dataset.issjumpcat) issCat = j.dataset.issjumpcat; issDay = j.dataset.issjump; const d = dOf(issDay); issMonth = new Date(d.getFullYear(), d.getMonth(), 1); renderIssue(); issOpenModal(j.dataset.issjumpitem); return; }
   const ed = t.closest('[data-issedit]'); if (ed) { const x = issOfDay(issDay).find(v => v.id === ed.dataset.issedit); if (!x) return; issEditId = x.id; $('iss-text').value = x.text; $('iss-save').textContent = '고친 내용 저장'; if (issCat === 'parcel') { $('iss-item').value = x.item; $('iss-item').classList.remove('hidden'); } renderIssList(); $('iss-text').focus(); return; }
   const del = t.closest('[data-issdel]'); if (del) { if (!confirmTap(del, del.dataset.issdel, '한 번 더 누르면 이 메모를 지워요')) return;
     try { const gone = issOfDay(issDay).find(v => v.id === del.dataset.issdel); await issWrite(issDay, arr => { const i = arr.findIndex(v => v.id === del.dataset.issdel); if (i >= 0) arr.splice(i, 1); }); ((gone && gone.ph) || []).forEach(photoDel); renderIssList(); if (!issOfDay(issDay).some(x => x.item === issModalItem)) issClose(); } catch (er) { $('iss-msg').className = 'msg err'; $('iss-msg').textContent = '지우지 못했어요: ' + (er.message || er.code); } return; }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('issModal') && !$('issModal').classList.contains('hidden')) issClose(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('issModal') && !$('issModal').classList.contains('hidden')) { issClose(); issDockPlace(); return; } if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('iss-card')) { e.preventDefault(); e.target.click(); } });
+addEventListener('resize', () => { try { if (issOpen() && $('issModal').classList.contains('iss-dk')) issDockPlace(); } catch (e) {} });
 document.addEventListener('input', e => { if (e.target.id === 'iss-q') renderIssueSearch(); });
 document.addEventListener('submit', async e => {
   if (e.target.id !== 'iss-form') return; e.preventDefault();
@@ -14041,9 +14162,9 @@ function claimPosLine(x) {
 const claimPos = x => { const m = String(x.text || '').match(/송장 (\d+)개 중 (\d+)번째/); return m ? m[1] + '개 중 ' + m[2] + '번째' : ''; };
 function claimMk(c) { return MALL_CH.find(x => x[0] === mallChOf(c))[1]; }
 function issSyncLine() {
-  const box = $('iss-sync'); if (!box) return; const on = issCat !== 'item' && issCat !== 'parcel'; box.classList.toggle('hidden', !on);
+  const box = $('iss-sync'); if (!box) return; const on = issTop() === 'prod'; box.classList.toggle('hidden', !on);
   const dd = issDay || isoDate(new Date()), cnt = c => issAllRaw().filter(x => x.cat === c && x.day === dd).length;   // 고른 날(처음엔 오늘) 것만 세요
-  const b1 = $('iss-itn'); if (b1) b1.textContent = cnt('item') + issAllRaw().filter(x => !x.cat && x.day === dd).length ? ' ' + (cnt('item') + issAllRaw().filter(x => !x.cat && x.day === dd).length) : ''; const b = $('iss-cln'); if (b) b.textContent = cnt('claim') ? ' ' + cnt('claim') : ''; const b3 = $('iss-pcn'); if (b3) b3.textContent = cnt('parcel') ? ' ' + cnt('parcel') : ''; const b2 = $('iss-rvn'); if (b2) b2.textContent = cnt('review') ? ' ' + cnt('review') : '';
+  const b1 = $('iss-itn'); if (b1) b1.textContent = cnt('item') + issAllRaw().filter(x => !x.cat && x.day === dd).length ? ' ' + (cnt('item') + issAllRaw().filter(x => !x.cat && x.day === dd).length) : ''; { const b2 = $('iss-prn'), n2 = cnt('claim') + new Set(issAllRaw().filter(x => x.cat === 'parcel' && x.day === dd).map(x => x.item)).size; if (b2) b2.textContent = n2 ? ' ' + n2 : ''; } const b = $('iss-cln'); if (b) b.textContent = cnt('claim') ? ' ' + cnt('claim') : ''; const b3 = $('iss-pcn'); if (b3) b3.textContent = cnt('parcel') ? ' ' + cnt('parcel') : ''; const b2 = $('iss-rvn'); if (b2) b2.textContent = cnt('review') ? ' ' + cnt('review') : '';
   try { renderIssCmp(); } catch (e) {}
   if (!on) return; if (issCat === 'review') return revSyncLine(); const L = claimLast();
   const ok = document.body.classList.contains('fbmode') && typeof c24Cfg === 'function' && c24Cfg().worker;
@@ -14077,7 +14198,7 @@ async function claimSync(force) {
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-isscat]'); if (c) { issCat = c.dataset.isscat; renderIssue(); if (issCat === 'claim') claimSync(); return; }
-  if (e.target.closest('#iss-syncbtn') && issCat === 'claim') claimSync(true);
+  if (e.target.closest('#iss-syncbtn') && issTop() === 'prod') claimSync(true);
   const t = e.target.closest('.tab[data-t=issue]'); if (t) setTimeout(() => claimSync(), 300);
 });
 window.addEventListener('h5ready', () => setTimeout(() => claimSync(), 4000));
