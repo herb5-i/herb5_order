@@ -1289,7 +1289,16 @@ html.dark .iss-card{background:linear-gradient(160deg,#2a231e,#241e19);border-co
 html.dark .iss-card.sel{border-color:var(--acc)}
 html.dark .iss-kv{background:rgba(0,0,0,.22)}
 html.dark .iss-nth{color:#7fd09a;background:rgba(108,192,139,.16)}
-@media(max-width:860px){.iss-dock{display:none}.iss-items>.modal.iss-dk,.iss-daycard>.modal.iss-dk{margin:-2px 0 4px}}
+@media(max-width:860px){.iss-dock{display:none}
+.iss-card:not(.iss-full) .iss-kv .kx,.iss-card:not(.iss-full):not([data-iccat=item]) .iss-ctx,.iss-card:not(.iss-full) .iss-cph,.iss-card:not(.iss-full) .iss-cdl{display:none}
+.iss-card[data-iccat=item]:not(.iss-full) .iss-ctx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.iss-card[data-iccat=item]:not(.iss-full) .iss-ctx~.iss-ctx{display:none}
+.iss-card:not(.iss-full){padding:12px 14px;gap:6px}}
+.iss-det{margin:0 0 12px}
+.iss-det .iss-card{cursor:default}
+.iss-det .iss-chd b,.iss-det .iss-cwho{display:none}
+.iss-det .iss-card:hover{box-shadow:none}
+#issModal.iss-m .iss-cord{display:none}
 @media(max-width:620px){.iss-tabs{gap:3px;padding:5px;border-radius:17px}.iss-tabs button{flex-direction:column;gap:1px;height:52px;font-size:13px;border-radius:13px}}
 @media(max-width:380px){.iss-cwho{margin-left:0;width:100%}.iss-cph .iss-ph{width:54px;height:54px}}
 .iss-calcard .hd{min-height:54px}
@@ -4222,7 +4231,7 @@ html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root b
   <div class="modal hidden" id="issModal" role="dialog" aria-modal="true" aria-labelledby="iss-mt">
     <div class="mbox iss-mbox">
       <div class="iss-mh"><div><p class="iss-dk" id="iss-md"></p><h2 id="iss-mt">이슈</h2></div><div class="iss-mhb"><button class="btn sm iss-pimg hidden" id="iss-pimg" type="button" title="사진과 메모를 한 장의 이미지로 저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>이미지로 저장</span></button><button class="iss-close" id="iss-close" type="button" aria-label="닫기">✕</button></div></div>
-      <div class="iss-list" id="iss-list"></div>
+      <div class="iss-det hidden" id="iss-det"></div><div class="iss-list" id="iss-list"></div>
       <div class="iss-ord hidden" id="iss-ord"></div>
       <div class="iss-proc hidden" id="iss-proc"></div>
       <form class="iss-form" id="iss-form" autocomplete="off">
@@ -5722,7 +5731,7 @@ function issNth(oid) {   // 이 손님의 몇 번째 주문인지 (고객 관리
   try { if (!oid) return 0; if (!crmReady) { if (!issCrmAsk) { issCrmAsk = true; crmInit().then(() => { if (crmMem.size && issOpen()) renderIssue(); }); } return 0; }
     if (!crmMem.size) return 0; const D = crmData(); if (!issNthC || issNthC.d !== D) { const m = new Map(); (D.list || []).forEach(c => (c.orders || []).forEach((o, i) => m.set(String(o.i), i + 1))); issNthC = { d: D, m }; }
     return issNthC.m.get(String(oid)) || 0; } catch (e) { return 0; } }
-function issCardHtml(k, arr) {
+function issCardHtml(k, arr, full) {   // full = 휴대폰 팝업 위쪽 자세히 (내용 · 사진은 아래 메모 목록에 있어서 빼요)
   const x = arr[0], cat = x.cat || 'item', it = x.item, mon = issMon ? esc(fmtDay(x.day)) + ' · ' : '', tm = v => [v.by, hhmm(v.at)].filter(Boolean).map(esc).join(' · ');
   const tag = cat === 'claim' ? `<i class="iss-ct iss-ct-${({ 취소: 'c', 반품: 'r', 교환: 'e' })[x.ctype] || 'm'}">${esc(x.ctype || '메모')}</i>` : cat === 'parcel' ? '<i class="iss-ct iss-ct-p">택배 사고</i>' : '';
   const notes = arr.slice().sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))).filter(v => (v.text || '').trim());
@@ -5745,19 +5754,23 @@ function issCardHtml(k, arr) {
       rows.push(['결제', o && o.payment != null ? `<span class="nw">${issWon(o.payment)}</span>${(o.payment_method_name || []).length ? ' · ' + esc(o.payment_method_name.join(', ')) : ''}${o.order_place_name ? ' · ' + esc(o.order_place_name) : ''}` : cm && cm.err ? `<span class="iss-kvw">${esc(cm.err)}</span>` : cm && cm.busy || (!cm && typeof c24Cfg === 'function' && c24Cfg().worker && window.h5Fb) ? wait : '-']); }
     if (trk) rows.push(['송장번호', (shipCo ? esc(shipCo) + ' ' : '') + `<span class="nw">${esc(wbFmt(trk))}</span>`]);
     if (pos) rows.push(['몇 번째', esc(pos)]);
-    kv = rows.length ? `<dl class="iss-kv">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : '';
+    const KEEP = ['이름', '번호', '송장번호'];   // 휴대폰 목록엔 이 세 줄만 (사용자 요청 2026-12-04)
+    kv = rows.length ? `<dl class="iss-kv">${rows.map(([a, b]) => { const c = KEEP.includes(a) ? '' : ' class="kx"'; return `<dt${c}>${a}</dt><dd${c}>${b}</dd>`; }).join('')}</dl>` : '';
   }
   const ph = arr.flatMap(v => v.ph || []), bd = cat !== 'item' ? ipBadge(x.day, cat, it) : '';
   const img = cat === 'parcel' ? `<button class="iss-cdl" type="button" data-issimg="${esc(it)}" data-issimgday="${x.day}" title="사진과 메모를 이미지로 저장" aria-label="이미지로 저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>이미지 저장</span></button>` : '';
+  if (full) return `<div class="iss-card iss-full"><div class="iss-chd">${tag}<b>${esc(it)}</b><span class="iss-cwho">${esc(fmtDay(x.day))}</span></div>${kv}${bd ? `<div class="iss-cft">${bd}</div>` : ''}</div>`;
   return `<div class="iss-card${issSel === k ? ' sel' : ''}" role="button" tabindex="0" data-isscard="${esc(k)}" data-iccat="${cat}" data-icitem="${esc(it)}" data-icday="${x.day}"><div class="iss-chd">${tag}<b>${esc(it)}</b><span class="iss-cwho">${mon}${tm(notes[0] || x)}</span></div>${nt}${kv}${ph.length ? `<div class="iss-cph">${photoThumbs(ph)}</div>` : ''}${bd || img ? `<div class="iss-cft">${bd}${img}</div>` : ''}</div>`;
 }
 // 처리 칸(예전 이슈 창): PC는 달력 아래, 휴대폰은 누른 카드 바로 아래에 붙여요. 이슈 탭이 아닐 때(재고 반송 · To Do 등에서 열면)는 예전처럼 가운데 창
 function issDockPark() { const m = $('issModal'), d = $('iss-dock'); if (m && d && m.classList.contains('iss-dk') && m.parentElement !== d) d.appendChild(m); }
 function issDockPlace() {
   const m = $('issModal'); if (!m) return;
-  if (!issOpen()) { if (m.classList.contains('iss-dk')) { m.classList.remove('iss-dk'); document.body.appendChild(m); } return; }
-  m.classList.add('iss-dk'); const mob = innerWidth < 860, c = issSel ? document.querySelector(`.iss-card[data-isscard="${CSS.escape(issSel)}"]`) : null;
-  if (mob && c) c.after(m); else if (mob && !m.classList.contains('hidden')) $('iss-pf').before(m); else if (m.parentElement !== $('iss-dock')) $('iss-dock').appendChild(m);
+  const mob = innerWidth < 860, det = $('iss-det');
+  { const arr = mob && issOpen() && issSel && !m.classList.contains('hidden') ? issPool().filter(x => issCardKey(x) === issSel) : [];   // 휴대폰: 짧은 카드를 누르면 가운데 창에 자세히 + 처리 (사용자 요청 2026-12-04)
+    if (det) { det.innerHTML = arr.length ? issCardHtml(issSel, arr, true) : ''; det.classList.toggle('hidden', !arr.length); } m.classList.toggle('iss-m', !!arr.length); }
+  if (!issOpen() || mob) { if (m.classList.contains('iss-dk')) { m.classList.remove('iss-dk'); document.body.appendChild(m); } if (!mob) return; }
+  else { m.classList.add('iss-dk'); if (m.parentElement !== $('iss-dock')) $('iss-dock').appendChild(m); }
   document.querySelectorAll('.iss-card').forEach(e => e.classList.toggle('sel', !m.classList.contains('hidden') && e.dataset.isscard === issSel));
 }
 function renderIssueSearch() {
@@ -5782,7 +5795,8 @@ function issOpenModal(item) {
   $('iss-text').value = ''; $('iss-msg').textContent = ''; $('iss-save').textContent = '저장'; issPend = []; renderPend();
   renderIssList();
   $('issModal').classList.remove('hidden'); if (!item) issSel = ''; issDockPlace();
-  setTimeout(() => { const f = item ? $('iss-text') : $('iss-item'); if ($('issModal').classList.contains('iss-dk') && innerWidth >= 860) f.focus({ preventScroll: true }); else f.focus(); if ($('issModal').classList.contains('iss-dk')) $('issModal').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 50);
+  setTimeout(() => { if ($('issModal').classList.contains('iss-m')) { $('issModal').querySelector('.iss-mbox').scrollTop = 0; return; }   // 휴대폰 자세히 창: 위부터 보여 주고 글자판은 안 띄워요
+    const f = item ? $('iss-text') : $('iss-item'); if ($('issModal').classList.contains('iss-dk') && innerWidth >= 860) f.focus({ preventScroll: true }); else f.focus(); if ($('issModal').classList.contains('iss-dk')) $('issModal').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 50);
 }
 function renderIssList() {
   const arr = issModalItem ? issOfDay(issDay).filter(x => x.item === issModalItem).reverse() : [];
