@@ -12989,18 +12989,26 @@ function stkWkRows(only) { const t0 = stkWk0(), R = [], inWk = at => at && Date.
     try { (fmDoc().list || []).forEach(f => { if (f.s && !f.undo && inWk(f.at)) f.items.forEach(r => R.push({ at: f.at, t: 'farm', key: r.key, v: r.v, unit: r.unit, why: '🌾 ' + f.to })); }); } catch (e) {}
     poJobs().forEach(j => inWk(j.at) && j.items.forEach(r => R.push({ at: j.at, t: 'po', key: r.key, v: r.v, unit: r.unit, why: j.st === 'done' ? '입고 대기로 넘김' : j.st === 'cancel' ? '취소함' : poDueTxt(j.due) + ' 입고 대기로' }))); }
   return R.filter(r => !only || r.t === only).sort((a, b) => String(a.at).localeCompare(String(b.at))); }
-function tblStkPo() { const L = poList(), rows = L.map(({ x, v }) => ({ cells: [x.key, poCur(x) === null ? '미입력' : stkShow(sgUnit(x), poCur(x)), stkShow(sgUnit(x), v), stkShow(sgUnit(x), poSum(x))] }));
-  poJobs().filter(j => j.st === 'wait').forEach(j => j.items.forEach(r => rows.push({ cells: [r.key + ' (' + poDueTxt(j.due) + ' 입고 예정)', '', stkShow(r.unit, r.v), ''] })));
-  if (!rows.length) rows.push({ cells: ['적은 발주가 없어요', '', '', ''] });
-  return { title: '허브아이 발주', sub: shareTime() + ' 기준', sections: [{ cols: [['품목', 'l'], ['재고', 'r'], ['발주량', 'r'], ['합계', 'r']], rows }] }; }
+function tblStkPo() {   // 발주 복사: 품목 · 발주량만, 재고 표 순서 · 분류별로 나눠서 (사용자 요청 2026-12-04 — 괄호 '입고 예정' · 재고 · 합계 칸 뺌)
+  const C = stkCompute().items, L = stkLayout(), lo = new Map((L.order || []).map((k, i) => [k, i])), lg = L.grp || {}, order = stkGroupOrder();
+  const M = new Map(), add = (x, unit, v) => { if (!x || !(v > 0)) return; const k = x.key + '\u0001' + unit, o = M.get(k); if (o) o.v += v; else M.set(k, { x, unit, v }); };
+  poList().forEach(({ x, v }) => add(x, sgUnit(x), v));
+  poJobs().filter(j => j.st === 'wait').forEach(j => j.items.forEach(r => add(C.find(i => i.key === r.key) || { key: r.key, group: '' }, r.unit, r.v)));
+  const groups = new Map(); [...M.values()].forEach(o => { const g = lg[o.x.key] || o.x.group || '기타'; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(o); });
+  const gidx = g => { const i = (L.gorder || []).indexOf(g); if (i >= 0) return i; const j = order.indexOf(g); return 1000 + (j < 0 ? 999 : j); };
+  const ci = new Map(C.map((x, i) => [x.key, i])), oi = k => lo.has(k) ? lo.get(k) : 1e6 + (ci.has(k) ? ci.get(k) : 1e5);
+  const rows = [];
+  [...groups.keys()].sort((a, b) => gidx(a) - gidx(b)).forEach(g => { rows.push({ group: g, cells: [g, ''] }); groups.get(g).sort((a, b) => oi(a.x.key) - oi(b.x.key)).forEach(o => rows.push({ g, cells: [o.x.key, stkShow(o.unit, o.v)] })); });
+  if (!rows.length) rows.push({ cells: ['적은 발주가 없어요', ''] });
+  return { title: '허브아이 발주', sub: shareTime() + ' 기준', sections: [{ cols: [['품목', 'l'], ['발주량', 'r']], rows }] }; }
 function tblStkWk(only) { const R = stkWkRows(only), rows = R.map(r => ({ cells: [stkAtTxt(r.at), SG_T[r.t] || r.t, r.key, sgSign(r.unit, r.t === 'adj' || r.t === 'po' || r.t === 'in' ? r.v : -r.v), r.why || ''] }));
   if (!rows.length) rows.push({ cells: ['', '', only ? '이번 주 반송이 없어요' : '이번 주 기록이 없어요', '', ''] });
   return { title: only ? '허브아이 이번 주 반송' : '허브아이 이번 주 재고 기록', sub: stkWkTxt(), sections: [{ cols: [['날짜', 'l'], ['구분', 'l'], ['품목', 'l'], ['수량', 'r'], ['사유 · 메모', 'l']], rows }] }; }
 SHARE_TBL.stkpo = tblStkPo; SHARE_TBL.stkwret = () => tblStkWk('ret'); SHARE_TBL.stkwall = () => tblStkWk('');
 function stkShdOpen(via) { shdVia = via; $('shd-t').textContent = via ? '보내기 · 공유' : '복사하기';
   const ic = via ? '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-6 16-3-7-7-1Z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
-  const nRet = stkWkRows('ret').length, nAll = stkWkRows('').length, nPo = poList().length;
-  const O = [['stock', '재고만', '지금 재고 표'], ['stkpo', '발주만', nPo ? '발주 ' + nPo + '품목 · 재고 · 발주량 · 합계' : '적은 발주가 없어요'], ['stkwret', '이번 주 반송만', stkWkTxt() + ' · ' + nRet + '건'], ['stkwall', '이번 주 전체 기록', '입고 · 반송 · 폐기 · 조정 · 발주 · ' + nAll + '건']];
+  const nRet = stkWkRows('ret').length, nAll = stkWkRows('').length, nPo = (() => { try { return tblStkPo().sections[0].rows.filter(r => r.g !== undefined).length; } catch (e) { return poList().length; } })();
+  const O = [['stock', '재고만', '지금 재고 표'], ['stkpo', '발주만', nPo ? '발주 ' + nPo + '품목 · 분류별 품목 · 발주량' : '적은 발주가 없어요'], ['stkwret', '이번 주 반송만', stkWkTxt() + ' · ' + nRet + '건'], ['stkwall', '이번 주 전체 기록', '입고 · 반송 · 폐기 · 조정 · 발주 · ' + nAll + '건']];
   $('shd-b').innerHTML = `<p class="help">무엇을 ${via ? '보낼까요? (카톡 · 메일)' : '복사할까요? 표 이미지로 복사해요 (카톡 · 메일에 붙여넣기)'}</p>` + O.map(([k, n, d]) => `<button type="button" class="shd-o iczno" data-shdgo="${k}">${ic}<span><b>${esc(n)}</b><small>${esc(d)}</small></span></button>`).join('');
   $('shdrawer').classList.add('on'); $('shdrawer').setAttribute('aria-hidden', 'false'); $('shdback').classList.remove('hidden'); }
 document.addEventListener('click', e => { const p = e.target.closest('[data-stkpick]'); if (p) stkShdOpen(!!p.dataset.sharevia); });
