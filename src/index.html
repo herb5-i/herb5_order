@@ -2520,7 +2520,9 @@ html.dark .hmfb-st.new{background:rgba(217,72,59,.18);color:#f0a093}
 .hw-mline textarea{font-size:17px!important;font-weight:700}
 .hw-ailog .hw-bub{margin-top:2px}
 html.dark .hw-sticky{background:color-mix(in srgb,#c99a2e 22%,var(--card))!important}
-.hmi>.hm-w.hm-ns,.hmi>.hw-host>.hm-ns{overflow:hidden!important}
+#hmg #hai>.hai-log:empty{display:none}
+#hmg #hai>.hai-hd{margin-bottom:6px!important}#hmg #hai>.hai-mode{margin-top:6px!important}#hmg #hai>.hai-f{margin-top:6px!important}
+#hmg>.hmi.td-fit>.hw-host>#todo{display:flex;flex-direction:column;justify-content:space-around}#hmg>.hmi.td-fit>.hw-host>#todo>*{flex:none}
 .hmi>.hm-w{height:100%;width:100%;box-sizing:border-box;overflow:hidden auto;display:flex;flex-direction:column;margin:0}
 .hmi>.hm-w .hm-list,.hmi>.hm-w .hm-alist{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
 .hmi>.hm-alert.calm{background:linear-gradient(180deg,#fffdf8,#faf7ef)!important}
@@ -9317,12 +9319,16 @@ addEventListener('resize', () => { try { hmfbFit(); } catch (e) {} });
 // 시계 · To Do · AI 비서 칸은 내용 높이만큼 칸 줄을 써요 (To Do 목록을 열면 같이 커져요)
 let hmAutoRO = null, hmAutoT = 0;
 // 홈 위젯이 몇 px만 넘쳐도 손가락 스크롤이 위젯에 걸려 화면이 안 내려가요 (사용자 요청 2026-12-04 '스크롤이 멈춰')
-// → 위젯 칸 자체는 30px 넘게 넘칠 때만 안에서 내려 보기, 아니면 그냥 잘라요 (안쪽 목록은 그대로 내려 보기)
+// → 조금(한 칸의 70% · 60px 이하) 넘치는 위젯은 자르지 않고 한 칸 더 키워요(data-grow) · 많이 넘치면 그대로 안에서 내려 보기
 let hmScrT = 0, hmScrMO = null;
 function hmScrFix() { const g = $('hmg'); if (!g) return;
   if (!hmScrMO && window.MutationObserver) { hmScrMO = new MutationObserver(() => { cancelAnimationFrame(hmScrT); hmScrT = requestAnimationFrame(hmScrRun); }); hmScrMO.observe(g, { childList: true, subtree: true, characterData: true }); addEventListener('resize', () => { cancelAnimationFrame(hmScrT); hmScrT = requestAnimationFrame(hmScrRun); }); }
   hmScrRun(); }
-function hmScrRun() { const g = $('hmg'); if (!g) return; g.querySelectorAll('.hmi>.hm-w,.hmi>.hw-host>*').forEach(e => { const ns = e.scrollHeight - e.clientHeight <= 30; if (e.classList.contains('hm-ns') !== ns) e.classList.toggle('hm-ns', ns); }); }
+function hmScrRun() { const g = $('hmg'); if (!g) return; const rh = parseFloat(getComputedStyle(g).gridAutoRows) || 84, gap = parseFloat(getComputedStyle(g).rowGap) || 14;
+  g.querySelectorAll(':scope>.hmi').forEach(it => { if (it.querySelector('#todo')) return; const c = it.querySelector(':scope>.hm-w,:scope>.hw-host>*'); if (!c) return;
+    const was = it.dataset.grow; if (was) it.style.removeProperty('grid-row'); const ov = c.scrollHeight - c.clientHeight;   // 고른 크기에서 얼마나 넘치나
+    if (ov > 0 && ov <= Math.min(60, rh * .7)) { const m = /span\s+(\d+)/.exec(getComputedStyle(it).gridRowStart + ' ' + getComputedStyle(it).gridRowEnd), base = m ? +m[1] : 1; it.style.gridRow = 'span ' + (base + Math.ceil(ov / (rh + gap))); it.dataset.grow = '1'; }
+    else if (was) delete it.dataset.grow; }); }
 function hmAutoRows() { const g = $('hmg'); if (!g) return; if (!hmAutoRO && window.ResizeObserver) hmAutoRO = new ResizeObserver(() => { cancelAnimationFrame(hmAutoT); hmAutoT = requestAnimationFrame(hmAutoFit); });
   g.querySelectorAll('.hm-auto').forEach(i => { i.classList.remove('hm-auto'); i.style.removeProperty('--hr'); }); return;   // 사용자 요청 2026-12-03: 칸은 크기 그대로 · 안에서 내려 보기
   g.querySelectorAll('.hmi .hw-host').forEach(h => { const i = h.closest('.hmi'); i.classList.add('hm-auto'); const c = h.firstElementChild; if (c && hmAutoRO && !c._hmro) { c._hmro = 1; hmAutoRO.observe(c); } }); hmAutoFit(); }
@@ -14837,12 +14843,12 @@ let tdFitRO = null;
 function tdFitRows() { const td = $('todo'), it = td && td.closest('#hmg>.hmi'); if (!td) return;
   if (!tdFitRO && window.ResizeObserver) { tdFitRO = new ResizeObserver(() => requestAnimationFrame(tdFitRows)); const gr = $('td-grid'); if (gr) tdFitRO.observe(gr); tdFitRO.observe(td); }
   if (!it) return; const shut = !tdTab && !tdEdit, g = $('hmg');
-  if (!shut || !g) { if (it.style.gridRow) it.style.removeProperty('grid-row'); return; }
-  const prev = it.style.gridRow; it.style.removeProperty('grid-row'); const m = /span\s+(\d+)/.exec((getComputedStyle(it).gridRowStart + ' ' + getComputedStyle(it).gridRowEnd)), max = m ? +m[1] : 0;
+  if (!shut || !g) { if (it.style.gridRow) it.style.removeProperty('grid-row'); it.classList.remove('td-fit'); return; }
+  const prev = it.style.gridRow; it.style.removeProperty('grid-row'); it.classList.remove('td-fit'); const m = /span\s+(\d+)/.exec((getComputedStyle(it).gridRowStart + ' ' + getComputedStyle(it).gridRowEnd)), max = m ? +m[1] : 0;
   const cs = getComputedStyle(g), rh = parseFloat(cs.gridAutoRows) || 84, gap = parseFloat(cs.rowGap) || 14, gr = $('td-grid'), ts = getComputedStyle(td);
-  const need = (gr ? gr.getBoundingClientRect().bottom : td.getBoundingClientRect().bottom) - td.getBoundingClientRect().top + td.scrollTop + parseFloat(ts.paddingBottom) + parseFloat(ts.borderBottomWidth) - 8;   /* 아래 여백이 몇 px 줄어도 한 칸 덜 쓰게 */
+  const need = (gr ? gr.getBoundingClientRect().bottom : td.getBoundingClientRect().bottom) - td.getBoundingClientRect().top + td.scrollTop + parseFloat(ts.paddingBottom) + parseFloat(ts.borderBottomWidth);
   const n = Math.max(1, Math.ceil((need + gap) / (rh + gap))), v = max && n < max ? 'span ' + n : '';
-  if (v) it.style.gridRow = v; else if (prev && !v) it.style.removeProperty('grid-row'); }
+  if (v) it.style.gridRow = v; else if (prev && !v) it.style.removeProperty('grid-row'); it.classList.toggle('td-fit', !!v); }
 function tdRenderAll() { try { tdRender(); } catch (e) {} try { ntRender(); } catch (e) {} }
 function tdList(S) { const b = $('tdx-b'); if (!b) return; if (b.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   let h = ''; const ed = tdEdit && tdCanEdit(); $('td-in').classList.toggle('hidden', !tdTab);
