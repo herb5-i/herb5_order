@@ -3755,7 +3755,7 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
 .sgx-hc{margin-top:4px}.sgx-hc .calhead{margin-bottom:6px}.sgx-hc .calhead b{font-size:14px}
 .sgx-hcg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
 .sgx-hcg .wd{font-size:11px;color:var(--mute);padding:2px 0}.sgx-hcg .wd.sun{color:#d14b4b}.sgx-hcg .wd.sat{color:#3b72c4}
-.sgx-hd{border:0;background:none;color:var(--ink);font:inherit;border-radius:8px;padding:3px 0 2px;min-height:38px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:default}
+.sgx-hd{border:0;background:none;color:var(--ink);font:inherit;border-radius:8px;padding:0;min-height:30px;justify-content:center;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:default}
 .sgx-hd:disabled{opacity:1}
 .sgx-hd .n{font-size:12.5px;line-height:1.3}.sgx-hd .c{font-size:10px;line-height:1.2;color:var(--cin);font-weight:700;min-height:12px;white-space:nowrap}
 .sgx-hd.has{cursor:pointer;background:var(--tin)}.sgx-hd.has:hover{outline:1px solid var(--cin)}
@@ -12665,7 +12665,7 @@ function sgHistHtml(items) { const B = sgHcByDay(items), on = sgHistOn(), days =
   let g = `<div class="sgx-hc"><div class="calhead"><button type="button" class="calnav" data-sghcm="-1" aria-label="이전 달">‹</button><b>${y}년 ${mo}월</b><button type="button" class="calnav" data-sghcm="1" aria-label="다음 달">›</button></div><div class="sgx-hcg">` + WDK.map((w, i) => `<div class="wd ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</div>`).join('');
   for (let i = 0; i < first.getDay(); i++) g += '<div></div>';
   for (let d = 1; d <= n; d++) { const iso = sgHcM + '-' + String(d).padStart(2, '0'), c = B.has(iso) ? B.get(iso).length : 0, wd = new Date(y, mo - 1, d).getDay();
-    g += `<button type="button" class="sgx-hd${c ? ' has' : ''}${iso === sgHcSel ? ' on' : ''}${iso === today ? ' today' : ''}${wd === 0 ? ' sun' : wd === 6 ? ' sat' : ''}"${c ? ` data-sghcd="${iso}" aria-label="${esc(fmtDay(iso))} ${c}건"` : ' disabled'}><span class="n">${d}</span><span class="c">${c ? c + '건' : ''}</span></button>`; }
+    g += `<button type="button" class="sgx-hd${c ? ' has' : ''}${iso === sgHcSel ? ' on' : ''}${iso === today ? ' today' : ''}${wd === 0 ? ' sun' : wd === 6 ? ' sat' : ''}"${c ? ` data-sghcd="${iso}" aria-label="${esc(fmtDay(iso))} ${c}건"` : ' disabled'}><span class="n">${d}</span></button>`; }
   g += '</div></div>';
   const rs = sgHcSel && sgHcSel.startsWith(sgHcM) ? sgHcRows(B.get(sgHcSel) || []) : [];
   if (rs.length) { const cnt = {}; rs.forEach(r => { cnt[r.t] = (cnt[r.t] || 0) + 1; }); let pt = '';
