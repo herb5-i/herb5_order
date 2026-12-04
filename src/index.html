@@ -1299,7 +1299,8 @@ html.dark .iss-nth{color:#7fd09a;background:rgba(108,192,139,.16)}
 .iss-det .iss-chd b,.iss-det .iss-cwho{display:none}
 .iss-det .iss-card:hover{box-shadow:none}
 #issModal.iss-m .iss-cord{display:none}
-@media(max-width:620px){.iss-tabs{gap:3px;padding:5px;border-radius:17px}.iss-tabs button{flex-direction:column;gap:1px;height:52px;font-size:13px;border-radius:13px}}
+@media(max-width:620px){.iss-pf{gap:4px}.iss-pf button{font-size:12.5px;padding:5px 8px}.iss-pf small{margin-left:2px}
+.iss-tabs{gap:3px;padding:5px;border-radius:17px}.iss-tabs button{flex-direction:column;gap:1px;height:52px;font-size:13px;border-radius:13px}}
 @media(max-width:380px){.iss-cwho{margin-left:0;width:100%}.iss-cph .iss-ph{width:54px;height:54px}}
 .iss-calcard .hd{min-height:54px}
 .iss-c{font-size:10.5px;font-weight:700;min-height:14px;color:#c0663f}
@@ -5667,7 +5668,8 @@ function issAllRaw() { // [{ day, id, item, text, at, cat? }]
 let issCat = 'item';   // 'item' 품목 이슈 · 'claim' 취소·반품·교환 · 'parcel' 택배 사고
 let issPF = 'all', issSel = '', issMon = false;   // 상품 이슈 칩 · 고른 카드 · 이번 달 전체 보기 (사용자 요청 2026-12-04)
 const issTop = () => issCat === 'claim' || issCat === 'parcel' ? 'prod' : 'item';   // 하위 탭: 품목 이슈 · 상품 이슈(취소·반품·교환 + 택배 사고)
-const issPool = () => issAllRaw().filter(x => { const c = x.cat || 'item'; if (issTop() === 'item') return c === 'item' || (issCat === 'review' && c === 'review'); return (c === 'claim' || c === 'parcel') && (issPF === 'all' || issPF === c); });
+const issPool = () => issAllRaw().filter(x => { const c = x.cat || 'item'; if (issTop() === 'item') return c === 'item' || (issCat === 'review' && c === 'review'); return (c === 'claim' || c === 'parcel') && issPFok(x); });
+const issPFok = x => issPF === 'all' || (issPF === 'parcel' ? x.cat === 'parcel' : x.cat === 'claim' && x.ctype === issPF);   // 칩: 전체 · 취소 · 반품 · 교환 · 택배 사고 (사용자 요청 2026-12-04 따로)
 const issItems = () => issAllRaw().filter(x => !x.cat || x.cat === 'item');
 const issAll = () => issAllRaw().filter(x => (x.cat || 'item') === issCat);
 const issOfDay = day => issAll().filter(x => x.day === day);
@@ -5706,12 +5708,12 @@ function renderIssue() {
   const ym = isoDate(issMonth).slice(0, 7), inView = x => issMon ? x.day.slice(0, 7) === ym : x.day === issDay;
   $('iss-dt').textContent = issMon ? (issMonth.getMonth() + 1) + '월 전체' : fmtDay(issDay);
   { const base = issAllRaw().filter(x => (x.cat === 'claim' || x.cat === 'parcel') && inView(x)), pf = $('iss-pf'); pf.classList.toggle('hidden', !PC);
-    if (PC) pf.innerHTML = [['all', '전체', base.length], ['claim', '취소 · 반품 · 교환', base.filter(x => x.cat === 'claim').length], ['parcel', '택배 사고', new Set(base.filter(x => x.cat === 'parcel').map(x => x.day + x.item)).size]].map(([k, t, n]) => `<button type="button" data-isspf="${k}" class="${issPF === k ? 'on' : ''}">${t}<small>${n}</small></button>`).join(''); }
+    if (PC) pf.innerHTML = [['all', '전체', base.filter(x => x.cat === 'claim').length + new Set(base.filter(x => x.cat === 'parcel').map(x => x.day + x.item)).size], ['취소', '취소', base.filter(x => x.cat === 'claim' && x.ctype === '취소').length], ['반품', '반품', base.filter(x => x.cat === 'claim' && x.ctype === '반품').length], ['교환', '교환', base.filter(x => x.cat === 'claim' && x.ctype === '교환').length], ['parcel', '택배 사고', new Set(base.filter(x => x.cat === 'parcel').map(x => x.day + x.item)).size]].map(([k, t, n]) => `<button type="button" data-isspf="${k}" class="${issPF === k ? 'on' : ''}">${t}<small>${n}</small></button>`).join(''); }
   const G = new Map(); all.filter(inView).forEach(x => { const k = issCardKey(x); if (!G.has(k)) G.set(k, []); G.get(k).push(x); });
   const cards = [...G.entries()].sort((a, b) => b[1][0].day.localeCompare(a[1][0].day) || (PC ? String(b[1][0].at || '').localeCompare(String(a[1][0].at || '')) : a[1][0].item.localeCompare(b[1][0].item, 'ko')));
   if (issSel && !G.has(issSel)) issSel = '';
   $('iss-items').innerHTML = cards.length ? cards.map(([k, arr]) => issCardHtml(k, arr)).join('')
-    : (issCat === 'review' ? '<p class="iss-empty">이 날 들어온 상품 후기가 없어요.<br>카페24 후기 게시판에 글이 올라오면 자동으로 여기에 기록돼요.</p>' : PC ? `<p class="iss-empty">${issMon ? '이 달' : '이 날'}은 ${issPF === 'parcel' ? '택배 사고가' : issPF === 'claim' ? '취소·반품·교환이' : '상품 이슈가'} 없어요.<br>취소·반품·교환은 카페24에서 신청이 들어오면 자동으로 기록돼요. 택배 사고는 오른쪽 위 <b>＋</b>로 적어요.</p>` : `<p class="iss-empty">${issMon ? '이 달' : '이 날'}은 적어 둔 이슈가 없어요.<br><b>이슈 적기</b>를 눌러 품목과 내용을 남겨 보세요.</p>`);
+    : (issCat === 'review' ? '<p class="iss-empty">이 날 들어온 상품 후기가 없어요.<br>카페24 후기 게시판에 글이 올라오면 자동으로 여기에 기록돼요.</p>' : PC ? `<p class="iss-empty">${issMon ? '이 달' : '이 날'}은 ${issPF === 'parcel' ? '택배 사고가' : issPF === 'all' ? '상품 이슈가' : issPF + '가'} 없어요.<br>취소·반품·교환은 카페24에서 신청이 들어오면 자동으로 기록돼요. 택배 사고는 오른쪽 위 <b>＋</b>로 적어요.</p>` : `<p class="iss-empty">${issMon ? '이 달' : '이 날'}은 적어 둔 이슈가 없어요.<br><b>이슈 적기</b>를 눌러 품목과 내용을 남겨 보세요.</p>`);
   photoFill($('iss-items'));
   issDockPlace();
   renderIssueSearch();
