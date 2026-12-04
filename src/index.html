@@ -1290,13 +1290,60 @@ html.dark .iss-card.sel{border-color:var(--acc)}
 html.dark .iss-kv{background:rgba(0,0,0,.22)}
 html.dark .iss-nth{color:#7fd09a;background:rgba(108,192,139,.16)}
 @media(max-width:860px){.iss-dock{display:none}
-.iss-card:not(.iss-full) .iss-kv .kx,.iss-card:not(.iss-full):not([data-iccat=item]) .iss-ctx,.iss-card:not(.iss-full) .iss-cph,.iss-card:not(.iss-full) .iss-cdl{display:none}
-.iss-card[data-iccat=item]:not(.iss-full) .iss-ctx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.iss-card[data-iccat=item]:not(.iss-full) .iss-ctx~.iss-ctx{display:none}
-.iss-card:not(.iss-full){padding:12px 14px;gap:6px}}
+.ic2:not(.iss-full):not([data-iccat=item]) .ic-why,.ic2:not(.iss-full) .ic-two,.ic2:not(.iss-full) .iss-cph,.ic2:not(.iss-full) .iss-cdl,.ic2:not(.iss-full) .ic-pad{display:none}
+.ic2:not(.iss-full) .ic-ml{display:flex}
+.ic2[data-iccat=item]:not(.iss-full) .ic-why .iss-ctx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ic2[data-iccat=item]:not(.iss-full) .ic-why .iss-ctx~.iss-ctx{display:none}
+.ic2[data-iccat=item]:not(.iss-full) .ic-why{margin-bottom:12px}
+.ic-two{grid-template-columns:minmax(0,1fr)}.ic-two>div+div{border-left:0;border-top:1px solid var(--line)}}
 .iss-det{margin:0 0 12px}
+.iss-card.ic2{display:block;padding:0;background:var(--card);overflow:hidden;border-color:#efe3d6}
+.ic-top{display:flex;gap:12px;align-items:flex-start;padding:13px 16px 11px;background:linear-gradient(160deg,#fffaf5,#fbefe5);border-bottom:1px solid #f1e3d6}
+.ic-tl{flex:1;display:grid;gap:4px;min-width:0}
+.ic-t1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ic-t1 b{font-size:16.5px;letter-spacing:-.01em}
+.ic-t1 .iss-ct{margin-right:0}
+.ic-qty{font-size:12.5px;font-weight:700;background:#fff;border:1px solid #eadfce;border-radius:8px;padding:0 7px}
+.ic-t2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.ic-ch{font-size:11.5px;font-weight:700;border-radius:6px;padding:0 6px;white-space:nowrap;color:#fff}
+.ic-ch.np{background:#0CA678}.ic-ch.ss{background:#1971C2}.ic-ch.cp{background:#E03131}.ic-ch.sf{background:#F59F00}
+.ic-st{font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;flex:none}
+.ic-st.wait{background:#fff1e6;color:#c2622f}.ic-st.done{background:#e8f3ea;color:#3c7550}
+.ic-why{margin:12px 16px 0;padding:9px 12px;border-radius:12px;background:#f6f4ef;border-left:4px solid var(--ick,#b59a52)}
+.ic-why small{display:block;color:var(--mute);font-size:12px;font-weight:600}
+.ic-why .iss-ctx+.iss-ctx{margin-top:4px}
+.k-c{--ick:#8a8f87}.k-r{--ick:#d9663f}.k-e{--ick:#2f86c4}.k-p{--ick:#c98a3a}.k-i{--ick:#5c9a6c}
+.ic2.k-i .ic-why{margin-bottom:14px}
+.ic-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:12px 16px 14px;border:1px solid #efe7dc;border-radius:14px;overflow:hidden}
+.ic-two.one{grid-template-columns:minmax(0,1fr)}
+.ic-two>div{padding:10px 12px;display:grid;gap:5px;align-content:start}
+.ic-two>div+div{border-left:1px solid #efe7dc}
+.ic-two h4{margin:0;font-size:12px;color:var(--mute);font-weight:700}
+.ic-who{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ic-who b{font-size:15.5px}
+.ic-ln{display:flex;gap:7px;align-items:flex-start;font-size:13.5px}
+.ic-ln svg{width:15px;height:15px;flex:none;margin-top:3px;color:var(--mute)}
+.ic-ln a{color:inherit;font-weight:600}
+.ic-amt{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.ic-oid{display:flex;align-items:center;gap:6px;font-size:13px}
+.ic-cp{border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:7px;width:26px;height:24px;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.ic-cp svg{width:14px;height:14px}
+.ic-ml{display:none;flex-wrap:wrap;gap:4px 12px;padding:10px 16px 12px;font-size:13.5px}
+.ic-ml>span{display:inline-flex;gap:5px;align-items:center}
+.ic-ml svg{width:15px;height:15px;color:var(--mute);flex:none}
+.ic-pad{padding:0 16px 14px}
+.ic-pad.iss-cft{display:flex}
+.iss-card.ic2.sel{box-shadow:0 0 0 2px var(--acc,#3c7550)}
+html.dark .iss-card.ic2{background:var(--card);border-color:rgba(255,255,255,.07)}
+html.dark .ic-top{background:linear-gradient(160deg,#2a231e,#241e19);border-color:rgba(255,255,255,.06)}
+html.dark .ic-qty{background:#1b1714;border-color:rgba(255,255,255,.1)}
+html.dark .ic-why{background:#232a25}
+html.dark .ic-two,html.dark .ic-two>div+div{border-color:rgba(255,255,255,.08)}
+html.dark .ic-st.wait{background:#3a2a1f;color:#f0a070}html.dark .ic-st.done{background:#1f3527;color:#6cc08b}
+html.dark .ic-ch.np{background:#0b8f68}html.dark .ic-ch.ss{background:#3D8FE0}html.dark .ic-ch.cp{background:#E8484A}html.dark .ic-ch.sf{background:#C98A00}
+@media(max-width:560px){.ic-two{grid-template-columns:minmax(0,1fr)}.ic-two>div+div{border-left:0;border-top:1px solid #efe7dc}html.dark .ic-two>div+div{border-color:rgba(255,255,255,.08)}}
 .iss-det .iss-card{cursor:default}
-.iss-det .iss-chd b,.iss-det .iss-cwho{display:none}
+.iss-det .ic-top{padding-top:10px}
 .iss-det .iss-card:hover{box-shadow:none}
 #issModal.iss-m .iss-cord{display:none}
 @media(max-width:620px){.iss-pf{gap:4px}.iss-pf button{font-size:12.5px;padding:5px 8px}.iss-pf small{margin-left:2px}
@@ -5733,37 +5780,50 @@ function issNth(oid) {   // 이 손님의 몇 번째 주문인지 (고객 관리
   try { if (!oid) return 0; if (!crmReady) { if (!issCrmAsk) { issCrmAsk = true; crmInit().then(() => { if (crmMem.size && issOpen()) renderIssue(); }); } return 0; }
     if (!crmMem.size) return 0; const D = crmData(); if (!issNthC || issNthC.d !== D) { const m = new Map(); (D.list || []).forEach(c => (c.orders || []).forEach((o, i) => m.set(String(o.i), i + 1))); issNthC = { d: D, m }; }
     return issNthC.m.get(String(oid)) || 0; } catch (e) { return 0; } }
-function issCardHtml(k, arr, full) {   // full = 휴대폰 팝업 위쪽 자세히 (내용 · 사진은 아래 메모 목록에 있어서 빼요)
+const ISS_IC = { tel: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  box: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+  user: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>' };
+const issChCls = n => { n = String(n || ''); return /쿠팡/.test(n) ? 'cp' : /스마트|스토어팜/.test(n) ? 'ss' : /네이버/.test(n) ? 'np' : 'sf'; };
+function issClaimParse(t) {   // '취소 신청 · 네이버페이 · 주문 …' / '옵션 … · 10개' / '사유: (구매자 주문취소 : …)' 나누기
+  const L = String(t || '').split('\n'), h = (L[0] || '').split(' · '), out = { st: '', ch: '', qty: '', why: '', rest: [] };
+  if (/주문 \d{8}-/.test(L[0] || '')) { out.st = h[0] || ''; out.ch = h.find((v, i) => i && !/^주문 /.test(v)) || ''; L.shift(); }
+  L.forEach(l => { if (/^사유\s*:/.test(l)) { let r = l.replace(/^사유\s*:\s*/, '').trim().replace(/^\((.*)\)$/, '$1').trim(); r = r.replace(/^[^:()]{1,20}:\s*/, ''); out.why = r; }
+    else if (!out.qty && /(\d+)개\s*$/.test(l) && l.length < 60) out.qty = l.replace(/^옵션\s*/, ''); else if (l.trim()) out.rest.push(l); });
+  return out; }
+function issCardHtml(k, arr, full) {   // 상품 이슈 카드: 무슨 일 → 사유 → 손님 | 주문 → 처리 (사용자 요청 2026-12-04) · full = 휴대폰 팝업 위쪽 자세히
   const x = arr[0], cat = x.cat || 'item', it = x.item, mon = issMon ? esc(fmtDay(x.day)) + ' · ' : '', tm = v => [v.by, hhmm(v.at)].filter(Boolean).map(esc).join(' · ');
-  const tag = cat === 'claim' ? `<i class="iss-ct iss-ct-${({ 취소: 'c', 반품: 'r', 교환: 'e' })[x.ctype] || 'm'}">${esc(x.ctype || '메모')}</i>` : cat === 'parcel' ? '<i class="iss-ct iss-ct-p">택배 사고</i>' : '';
+  const kk = cat === 'claim' ? ({ 취소: 'c', 반품: 'r', 교환: 'e' })[x.ctype] || 'm' : cat === 'parcel' ? 'p' : 'i';
+  const tag = cat === 'claim' ? `<i class="iss-ct iss-ct-${kk}">${esc(x.ctype || '메모')}</i>` : cat === 'parcel' ? '<i class="iss-ct iss-ct-p">택배 사고</i>' : '';
   const notes = arr.slice().sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))).filter(v => (v.text || '').trim());
-  const nt = notes.map((v, i) => `<p class="iss-ctx">${esc(v.text).replace(/\n/g, '<br>')}${notes.length > 1 && i ? `<small>${tm(v)}</small>` : ''}</p>`).join('');
-  let kv = '';
-  if (cat !== 'item') {
-    const ord = cat === 'parcel' ? (arr.find(v => v.ord) || {}).ord || issOrdMem.get(issTrackNo(it)) || null : null, oid = cat === 'claim' ? claimOid(x) : ord ? String(ord.order_id || '') : '';
-    const cm = oid ? claimOrdMem.get(oid) : null; if (oid && !cm) setTimeout(() => claimOrdLoad(oid), 0);
-    const o = (cm && cm.o) || ord || null, w = issWho(oid), n = issNth(oid), wait = '<span class="iss-kvw">불러오는 중…</span>';
-    const pv = v => w && w.busy ? wait : w && w.no ? '<span class="iss-kvw">관리자만 볼 수 있어요</span>' : w && w.err ? `<span class="iss-kvw">${esc(w.err)}</span>` : w && w.off ? '' : esc(v || '-');
-    const its = o ? (o.items || []).filter(i => cat === 'claim' ? (!x.oic || i.order_item_code === x.oic) : i.hit) : [], trk = cat === 'parcel' ? it : (x.trk || (its.find(i => i.tracking_no) || {}).tracking_no || '');
-    const shipCo = (its.find(i => i.shipping_company_name) || {}).shipping_company_name || '';
-    const pos = cat === 'claim' ? claimBatch(oid, it) : null;
-    const nm = (w && w.receiver) || (cat === 'claim' ? claimWho(x) : '') || (o && o.payer) || '';
-    const rows = [];
-    if (oid) rows.push(['주문번호', `<span class="nw">${esc(oid)}</span>`]);
-    else if (cat === 'parcel') rows.push(['주문번호', '<span class="iss-kvw">눌러서 [카페24에서 찾기]로 주문을 찾아요</span>']);
-    if (oid) { rows.push(['이름', (nm ? esc(nm) : w && w.busy ? wait : '-') + (n ? ` <em class="iss-nth">${n === 1 ? '첫 주문' : n + '번째 주문'}</em>` : '')]);
-      if (!(w && w.off)) { rows.push(['번호', w && w.phone ? `<a class="nw" href="tel:${esc(String(w.phone).replace(/[^0-9+]/g, ''))}">${esc(w.phone)}</a>` : pv('')]); rows.push(['주소', w && w.address ? esc(w.address) : pv('')]); }
-      rows.push(['결제', o && o.payment != null ? `<span class="nw">${issWon(o.payment)}</span>${(o.payment_method_name || []).length ? ' · ' + esc(o.payment_method_name.join(', ')) : ''}${o.order_place_name ? ' · ' + esc(o.order_place_name) : ''}` : cm && cm.err ? `<span class="iss-kvw">${esc(cm.err)}</span>` : cm && cm.busy || (!cm && typeof c24Cfg === 'function' && c24Cfg().worker && window.h5Fb) ? wait : '-']); }
-    if (trk) rows.push(['송장번호', (shipCo ? esc(shipCo) + ' ' : '') + `<span class="nw">${esc(wbFmt(trk))}</span>`]);
-    if (pos) rows.push(['몇 번째', esc(pos)]);
-    const KEEP = ['이름', '번호', '송장번호'];   // 휴대폰 목록엔 이 세 줄만 (사용자 요청 2026-12-04)
-    kv = rows.length ? `<dl class="iss-kv">${rows.map(([a, b]) => { const c = KEEP.includes(a) ? '' : ' class="kx"'; return `<dt${c}>${a}</dt><dd${c}>${b}</dd>`; }).join('')}</dl>` : '';
+  const ph = arr.flatMap(v => v.ph || []), phH = ph.length && !full ? `<div class="iss-cph">${photoThumbs(ph)}</div>` : '';
+  const img = cat === 'parcel' && !full ? `<button class="iss-cdl" type="button" data-issimg="${esc(it)}" data-issimgday="${x.day}" title="사진과 메모를 이미지로 저장" aria-label="이미지로 저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>이미지 저장</span></button>` : '';
+  const open = full ? `<div class="iss-card ic2 k-${kk} iss-full">` : `<div class="iss-card ic2 k-${kk}${issSel === k ? ' sel' : ''}" role="button" tabindex="0" data-isscard="${esc(k)}" data-iccat="${cat}" data-icitem="${esc(it)}" data-icday="${x.day}">`;
+  if (cat === 'item') {   // 품목 이슈: 머리 줄 + 메모 상자
+    const nt = notes.map((v, i) => `<p class="iss-ctx">${esc(v.text).replace(/\n/g, '<br>')}${notes.length > 1 && i ? `<small>${tm(v)}</small>` : ''}</p>`).join('');
+    return open + `<div class="ic-top"><div class="ic-tl"><div class="ic-t1"><b>${esc(it)}</b></div><div class="ic-t2"><span class="nw">${mon}${tm(notes[0] || x)}</span></div></div></div>${nt ? `<div class="ic-why">${nt}</div>` : ''}${phH ? `<div class="ic-pad">${phH}</div>` : ''}</div>`;
   }
-  const ph = arr.flatMap(v => v.ph || []), bd = cat !== 'item' ? ipBadge(x.day, cat, it) : '';
-  const img = cat === 'parcel' ? `<button class="iss-cdl" type="button" data-issimg="${esc(it)}" data-issimgday="${x.day}" title="사진과 메모를 이미지로 저장" aria-label="이미지로 저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>이미지 저장</span></button>` : '';
-  if (full) return `<div class="iss-card iss-full"><div class="iss-chd">${tag}<b>${esc(it)}</b><span class="iss-cwho">${esc(fmtDay(x.day))}</span></div>${kv}${bd ? `<div class="iss-cft">${bd}</div>` : ''}</div>`;
-  return `<div class="iss-card${issSel === k ? ' sel' : ''}" role="button" tabindex="0" data-isscard="${esc(k)}" data-iccat="${cat}" data-icitem="${esc(it)}" data-icday="${x.day}"><div class="iss-chd">${tag}<b>${esc(it)}</b><span class="iss-cwho">${mon}${tm(notes[0] || x)}</span></div>${nt}${kv}${ph.length ? `<div class="iss-cph">${photoThumbs(ph)}</div>` : ''}${bd || img ? `<div class="iss-cft">${bd}${img}</div>` : ''}</div>`;
+  const ord = cat === 'parcel' ? (arr.find(v => v.ord) || {}).ord || issOrdMem.get(issTrackNo(it)) || null : null, oid = cat === 'claim' ? claimOid(x) : ord ? String(ord.order_id || '') : '';
+  const cm = oid ? claimOrdMem.get(oid) : null; if (oid && !cm) setTimeout(() => claimOrdLoad(oid), 0);
+  const on = typeof c24Cfg === 'function' && c24Cfg().worker && window.h5Fb, o = (cm && cm.o) || ord || null, w = issWho(oid), n = issNth(oid), wait = '<span class="iss-kvw">불러오는 중…</span>';
+  const pv = v => w && w.busy ? wait : w && w.no ? '<span class="iss-kvw">관리자만 볼 수 있어요</span>' : w && w.err ? `<span class="iss-kvw">${esc(w.err)}</span>` : esc(v || '-');
+  const its = o ? (o.items || []).filter(i => cat === 'claim' ? (!x.oic || i.order_item_code === x.oic) : i.hit) : [], trk = cat === 'parcel' ? it : (x.trk || (its.find(i => i.tracking_no) || {}).tracking_no || '');
+  const shipCo = (its.find(i => i.shipping_company_name) || {}).shipping_company_name || '', pos = cat === 'claim' ? claimBatch(oid, it) : null;
+  const nm = (w && w.receiver) || (cat === 'claim' ? claimWho(x) : '') || (o && o.payer) || '';
+  const P = cat === 'claim' ? issClaimParse(x.text) : { st: '', ch: '', qty: '', why: '', rest: [] }, chN = P.ch || (o && o.order_place_name) || '';
+  const why = cat === 'claim' ? [P.why, ...P.rest].filter(Boolean) : notes.map(v => v.text);
+  const ps = ipMap()[ipK(x.day, cat, it)], pill = ps && ps.m ? `<span class="ic-st done">${ps.m === '환불' ? '💳 환불함' : '🚚 재배송' + (ps.re ? ' ' + esc(ps.re) : '')}</span>` : '<span class="ic-st wait">처리 전</span>';
+  const head = `<div class="ic-top"><div class="ic-tl"><div class="ic-t1">${tag}<b${cat === 'parcel' ? ' class="nw"' : ''}>${esc(it)}</b>${P.qty ? `<span class="ic-qty">${esc(P.qty)}</span>` : ''}</div><div class="ic-t2">${chN ? `<span class="ic-ch ${issChCls(chN)}">${esc(chN)}</span>` : ''}${P.st ? `<span class="nw">${esc(P.st)}</span>` : ''}<span class="nw">${mon}${tm(x)}</span></div></div>${pill}</div>`;
+  const whyH = why.length ? `<div class="ic-why"><small>${cat === 'parcel' ? '메모' : '사유'}</small>${why.map(t => `<p class="iss-ctx">${esc(t).replace(/\n/g, '<br>')}</p>`).join('')}</div>` : '';
+  const tel = w && w.phone ? `<a class="nw" href="tel:${esc(String(w.phone).replace(/[^0-9+]/g, ''))}">${esc(w.phone)}</a>` : pv('');
+  const cust = !oid ? '' : `<div><h4>손님</h4><div class="ic-who"><b>${nm ? esc(nm) : w && w.busy ? wait : '-'}</b>${n ? `<em class="iss-nth">${n === 1 ? '첫 주문' : n + '번째 주문'}</em>` : ''}</div>${w && w.off ? '' : `<div class="ic-ln">${ISS_IC.tel}<span>${tel}</span></div><div class="ic-ln">${ISS_IC.pin}<span>${w && w.address ? esc(w.address) : pv('')}</span></div>`}</div>`;
+  const pay = o && o.payment != null ? `<div><span class="ic-amt">${issWon(o.payment)}</span> <span class="iss-kvw">${esc((o.payment_method_name || []).join(', '))}</span></div>` : cm && cm.err ? `<div class="iss-kvw">${esc(cm.err)}</div>` : (cm && cm.busy) || (!cm && on) ? `<div>${wait}</div>` : '';
+  const ordH = `<div><h4>주문</h4>${pay}${oid ? `<div class="ic-oid"><span class="nw">${esc(oid)}</span><button type="button" class="ic-cp" data-isscopy="${esc(oid)}" title="주문번호 복사" aria-label="주문번호 복사">${ISS_IC.copy}</button></div>` : cat === 'parcel' ? '<div class="iss-kvw">눌러서 [카페24에서 찾기]로 주문을 찾아요</div>' : ''}${trk ? `<div class="ic-ln">${ISS_IC.box}<span>${shipCo ? esc(shipCo) + ' ' : ''}<span class="nw">${esc(wbFmt(trk))}</span></span></div>` : ''}${pos ? `<div class="iss-kvw">${esc(pos)}</div>` : ''}</div>`;
+  const mini = full ? '' : `<div class="ic-ml">${nm ? `<span>${ISS_IC.user}<b>${esc(nm)}</b></span>` : ''}${oid && w && (w.phone || w.busy) ? `<span>${ISS_IC.tel}${w.phone ? `<span class="nw">${esc(w.phone)}</span>` : wait}</span>` : ''}${trk ? `<span>${ISS_IC.box}<span class="nw">${esc(wbFmt(trk))}</span></span>` : ''}</div>`;
+  return open + head + whyH + `<div class="ic-two${cust ? '' : ' one'}">${cust}${ordH}</div>` + mini + (phH || img ? `<div class="ic-pad iss-cft">${phH}${img}</div>` : '') + '</div>';
 }
+document.addEventListener('click', e => { const c = e.target.closest('[data-isscopy]'); if (!c) return; const v = c.dataset.isscopy; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => shareToast('주문번호를 복사했어요')).catch(() => shareToast(v)); });
 // 처리 칸(예전 이슈 창): PC는 달력 아래, 휴대폰은 누른 카드 바로 아래에 붙여요. 이슈 탭이 아닐 때(재고 반송 · To Do 등에서 열면)는 예전처럼 가운데 창
 function issDockPark() { const m = $('issModal'), d = $('iss-dock'); if (m && d && m.classList.contains('iss-dk') && m.parentElement !== d) d.appendChild(m); }
 function issDockPlace() {
