@@ -1255,9 +1255,7 @@ html.dark .iss-tabs button.on{background:var(--acc);box-shadow:none}
 .iss-side .iss-calcard .hd{min-height:40px}
 .iss-monb{display:block;width:100%;margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;border-radius:11px;padding:8px;cursor:pointer}
 .iss-monb.on{border-color:var(--acc,#3c7550);color:var(--acc,#3c7550);background:rgba(76,138,91,.1)}
-.iss-dockh{margin:0;color:var(--mute);font-size:14px;text-align:center;padding:22px 12px!important}
-.iss-dock:has(#issModal:not(.hidden)) .iss-dockh{display:none}
-.modal.iss-dk{position:static;inset:auto;display:block;padding:0!important;background:none!important;z-index:auto;backdrop-filter:none;-webkit-backdrop-filter:none}
+.modal.iss-dk{position:static;inset:auto;display:block;place-items:normal;padding:0!important;background:none!important;z-index:auto;backdrop-filter:none;-webkit-backdrop-filter:none}
 .modal.iss-dk.hidden{display:none}
 .modal.iss-dk .iss-mbox{max-width:none!important;width:auto;max-height:none;overflow:visible;margin:0;box-shadow:var(--sh,0 6px 18px -12px rgba(40,60,30,.4));border:2px solid var(--acc,#3c7550);animation:none;padding:18px!important}
 .modal.iss-dk .iss-cord{display:none}
@@ -1423,6 +1421,20 @@ html.dark .iss-tl li::before{box-shadow:0 0 0 3px #1d241e}html.dark .iss-tl butt
 html.dark .iss-rgh small{background:rgba(208,122,82,.16)}
 html.dark .iss-empty{border-color:rgba(255,255,255,.1)}
 @media(max-width:860px){.iss-row{grid-template-columns:minmax(0,1fr)}}
+/* 카드를 누르면 카드 칸이 좁아지고 바로 옆에 처리 창 (사용자 요청 2026-12-04) · 휴대폰은 오른쪽 옆 창 */
+.iss-pane{display:none;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border-radius:20px}
+.iss-row:has(#issModal.iss-dk:not(.hidden)){grid-template-columns:300px minmax(0,1fr) minmax(0,1fr)}
+.iss-row:has(#issModal.iss-dk:not(.hidden)) .iss-pane{display:block}
+.iss-row:has(#issModal.iss-dk:not(.hidden)) .ic2 .ic-why .iss-ctx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.iss-row:has(#issModal.iss-dk:not(.hidden)) .ic2 .iss-cph .iss-ph{width:44px;height:44px}
+.iss-row:has(#issModal.iss-dk:not(.hidden)) .ic2 .ic-two{grid-template-columns:minmax(0,1fr)}
+.iss-row:has(#issModal.iss-dk:not(.hidden)) .ic2 .ic-two>div+div{border-left:0;border-top:1px solid var(--line)}
+@media(max-width:1180px){.iss-row:has(#issModal.iss-dk:not(.hidden)){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.iss-row:has(#issModal.iss-dk:not(.hidden)) .iss-side{grid-column:1/-1;grid-template-columns:minmax(0,460px)}}
+@media(max-width:860px){.iss-pane{display:none!important}
+#issModal.iss-sd{display:block;padding:0!important}#issModal.iss-sd.hidden{display:none}
+#issModal.iss-sd .iss-mbox{position:fixed;top:0;right:0;bottom:0;width:min(88vw,480px);max-width:none!important;height:100%;max-height:none;margin:0;border-radius:20px 0 0 20px!important;overflow:auto;overscroll-behavior:contain;animation:issSdIn .26s ease both;padding-top:calc(18px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;box-shadow:-10px 0 30px rgba(0,0,0,.2)}}
+@keyframes issSdIn{from{transform:translateX(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#issModal.iss-sd .iss-mbox{animation:none}}
 @media(max-width:560px){.iss-d{width:78px}.iss-mbox{padding:18px!important}.modal:has(.iss-mbox){align-items:end;padding:10px}}
 #issModal{z-index:150}
 .iss-search input::-webkit-calendar-picker-indicator{display:none!important;opacity:0}
@@ -4314,12 +4326,13 @@ html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root b
     <datalist id="iss-names"></datalist>
     <div class="card iss-res hidden" id="iss-res"></div>
     <div class="iss-row">
-      <div class="iss-side"><div class="card iss-calcard"><div id="isscal"></div><button type="button" class="iss-monb" id="iss-monb">이번 달 전체 보기</button></div><div class="iss-dock" id="iss-dock"><p class="card iss-dockh">오른쪽 목록에서 이슈를 누르면<br>여기에 처리 칸이 떠요</p></div></div>
+      <div class="iss-side"><div class="card iss-calcard"><div id="isscal"></div><button type="button" class="iss-monb" id="iss-monb">이번 달 전체 보기</button></div></div>
       <div class="card iss-daycard">
         <div class="iss-dh"><div><h2 id="iss-dt"></h2></div><button class="iss-add" id="iss-addbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>이슈 적기</button></div>
         <div class="iss-pf hidden" id="iss-pf"></div>
         <div class="iss-items" id="iss-items"></div>
       </div>
+      <div class="iss-dock iss-pane" id="iss-dock"></div>
     </div>
   </section>
   <div class="modal hidden" id="issModal" role="dialog" aria-modal="true" aria-labelledby="iss-mt">
@@ -5872,13 +5885,14 @@ function issCardHtml(k, arr, full) {   // 상품 이슈 카드: 무슨 일 → �
   return open + head + whyH + (cat === 'claim' && !full ? rwLines(x.day, cat, it) : '') + `<div class="ic-two${cust ? '' : ' one'}">${cust}${ordH}</div>` + mini + (phH || img ? `<div class="ic-pad iss-cft">${phH}${img}</div>` : '') + '</div>';
 }
 document.addEventListener('click', e => { const c = e.target.closest('[data-isscopy]'); if (!c) return; const v = c.dataset.isscopy; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => shareToast('주문번호를 복사했어요')).catch(() => shareToast(v)); });
-// 처리 칸(예전 이슈 창): PC는 달력 아래, 휴대폰은 누른 카드 바로 아래에 붙여요. 이슈 탭이 아닐 때(재고 반송 · To Do 등에서 열면)는 예전처럼 가운데 창
+// 처리 칸(예전 이슈 창): PC는 카드 칸 바로 오른쪽(#iss-dock = .iss-pane, 카드 칸이 좁아져요), 휴대폰은 오른쪽 옆 창(.iss-sd). 이슈 탭이 아닐 때(재고 반송 · To Do 등에서 열면)는 예전처럼 가운데 창
 function issDockPark() { const m = $('issModal'), d = $('iss-dock'); if (m && d && m.classList.contains('iss-dk') && m.parentElement !== d) d.appendChild(m); }
 function issDockPlace() {
   const m = $('issModal'); if (!m) return;
   const mob = innerWidth < 860, det = $('iss-det');
   { const arr = mob && issOpen() && issSel && !m.classList.contains('hidden') ? issPool().filter(x => issCardKey(x) === issSel) : [];   // 휴대폰: 짧은 카드를 누르면 가운데 창에 자세히 + 처리 (사용자 요청 2026-12-04)
     if (det) { det.innerHTML = arr.length ? issCardHtml(issSel, arr, true) : ''; det.classList.toggle('hidden', !arr.length); } m.classList.toggle('iss-m', !!arr.length); }
+  m.classList.toggle('iss-sd', mob && issOpen());   // 휴대폰 = 오른쪽 옆 창
   if (!issOpen() || mob) { if (m.classList.contains('iss-dk')) { m.classList.remove('iss-dk'); document.body.appendChild(m); } if (!mob) return; }
   else { m.classList.add('iss-dk'); if (m.parentElement !== $('iss-dock')) $('iss-dock').appendChild(m); }
   document.querySelectorAll('.iss-card').forEach(e => e.classList.toggle('sel', !m.classList.contains('hidden') && e.dataset.isscard === issSel));
