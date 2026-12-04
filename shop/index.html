@@ -3443,6 +3443,16 @@ html.dark .mkt{--mkb:#7fa8de;--mkr:#e8798a;--mkg:#6fd09c;--mkrb:rgba(232,121,138
 .bz-wrap{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:14px;align-items:start}
 .bz-side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;position:sticky;top:10px;min-width:0}
 .bz-top{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.bz-flt{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}.bz-flt button{border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);font:inherit;font-size:12.5px;border-radius:999px;padding:5px 8px;cursor:pointer;white-space:nowrap;line-height:1.3}.bz-flt button small{opacity:.65;margin-left:3px;font-size:11.5px}.bz-flt button i{font-style:normal}@media(max-width:350px){.bz-flt button i{display:none}}.bz-flt button.on{background:var(--ink);color:var(--card,#fff);border-color:var(--ink)}
+.bz-nl{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;min-width:0}.bz-nl b{min-width:0;max-width:100%}
+.bz-own{flex:none;font-style:normal;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;white-space:nowrap;line-height:1.5}.bz-own.hi{background:#e6f3ec;color:#2f7d55}.bz-own.h5{background:#f6ecdc;color:#8a5a12}html.dark .bz-own.hi{background:#1f3a2c;color:#6fcf97}html.dark .bz-own.h5{background:#3a2f1d;color:#e3b56a}
+.bz-owns{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 4px!important}
+.bz-ownp{margin:2px 0 10px}.bz-ownp .lb{display:block;font-size:13px;color:var(--mute);margin-bottom:5px}.bz-own2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bz-own2 button{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--card,#fff);color:var(--ink);font:inherit;border-radius:12px;padding:9px 10px;cursor:pointer;text-align:left;min-width:0}.bz-own2 button i{font-style:normal;font-size:17px;line-height:1}.bz-own2 button b{font-size:14.5px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bz-own2 .ck{margin-left:auto;flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);display:grid;place-items:center}.bz-own2 button.on .ck::after{content:'';width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.bz-own2 button.on.hi{border-color:#2f7d55;background:#e6f3ec}.bz-own2 button.on.hi .ck{background:#2f7d55;border-color:#2f7d55}.bz-own2 button.on.h5{border-color:#8a5a12;background:#f6ecdc}.bz-own2 button.on.h5 .ck{background:#8a5a12;border-color:#8a5a12}
+html.dark .bz-own2 button.on.hi{background:#1f3a2c;border-color:#5cc08b}html.dark .bz-own2 button.on.hi .ck{background:#5cc08b;border-color:#5cc08b}html.dark .bz-own2 button.on.h5{background:#3a2f1d;border-color:#c99a52}html.dark .bz-own2 button.on.h5 .ck{background:#c99a52;border-color:#c99a52}
+.bz-ownm{color:var(--bad,#d33a2c);font-size:13px;margin:5px 0 0}
 .bz-q{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 10px;height:38px;background:var(--bg,transparent);color:var(--mute)}
 .bz-q svg{width:16px;height:16px;flex:none}
 .bz-q input{border:0!important;outline:0;box-shadow:none!important;border-radius:0!important;background:transparent!important;flex:1;min-width:0;font:inherit;color:var(--ink);padding:0;height:100%}
@@ -16990,7 +17000,7 @@ function ktLists() {
 }
 function ktRenderBiz(sel) {
   const s0 = sel ?? $('ktbiz').value;
-  $('ktbiz').innerHTML = ktBiz.length ? ktBiz.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('') : '<option value="">업체를 먼저 등록해 주세요 (+)</option>';
+  $('ktbiz').innerHTML = ktBiz.length ? bzOpts('hi') : '<option value="">업체를 먼저 등록해 주세요 (+)</option>';
   if (ktBiz.some(b => b.id === s0)) $('ktbiz').value = s0;
   const b = ktCurBiz(); $('ktbized').disabled = !b;
   $('ktinfo').textContent = b ? ['받는 분 ' + (b.rcv || b.name), b.phone, [b.zip && '(' + b.zip + ')', b.addr].filter(Boolean).join(' ')].filter(Boolean).join(' · ') + (b.memo ? '\n메모: ' + b.memo.split('\n').slice(-3).join(' / ') : '') : '';
@@ -17067,7 +17077,8 @@ function fmParse() { const tx = ($('fm-tx') || {}).value || '', L = tx.split('\n
   return { to: L[0] || '', items }; }
 function fmQty(it) { const C = stkCompute().items, x = it.key && C.find(c => c.key === it.key); if (!x) return { x: null, err: '품목을 골라 주세요' }; if (!String(it.raw || '').trim()) return { x, err: '수량을 적어 주세요' };
   const q = retParse(String(it.raw).trim(), x.key, sgUnit(x)); if (!q || q.err || !(q.v > 0)) return { x, err: (q && q.err) || '수량을 숫자로 적어 주세요' }; return { x, v: q.v }; }
-const fmBizOf = to => { const n = fmNz(to); if (!n) return null; return ktBiz.find(b => fmNz(b.name) === n) || ktBiz.find(b => fmNz(b.name).includes(n) || n.includes(fmNz(b.name))) || null; };
+const fmBizOf = to => { const n = fmNz(to); if (!n) return null; const H = ktBiz.filter(b => bzOwn(b).includes('h5')), eq = L => L.find(b => fmNz(b.name) === n), part = L => L.find(b => fmNz(b.name).includes(n) || n.includes(fmNz(b.name)));   // 허브다섯메 거래처에서 먼저 찾아요
+  return eq(H) || eq(ktBiz) || part(H) || part(ktBiz) || null; };
 const fmCurBiz = P => fmBiz ? ktBiz.find(b => b.id === fmBiz) || null : fmBizOf(P.to);
 const fmToday = () => isoDate(new Date());
 function fmItemHtml(it, C) { const r = fmQty(it), x = r.x, u = x ? sgUnit(x) : '개', w = stkIsW(u), after = x && r.v ? (x.cur || 0) - r.v : null;
@@ -17081,7 +17092,7 @@ function fmRender() { const res = $('fm-res'); if (!res) return; fmLogRender(); 
   if (!P.to) { res.innerHTML = '<div class="fm-sh"><div><h2>확인하고 반영</h2><p>카톡 글을 붙여 넣으면 여기에 나와요</p></div></div><p class="fm-none">위 칸에 카톡 글을 붙여 넣어 주세요</p><p class="msg" id="fm-msg"></p>'; return; }
   res.innerHTML = `<div class="fm-sh"><div><h2>확인하고 반영</h2><p>잘못 읽었으면 고쳐요</p></div></div>
     <div class="fm-who"><span class="e" aria-hidden="true">📦</span><div class="w"><b>${esc(b ? b.name : P.to)}</b>${b ? '<small><span class="fm-ok">✓ 거래처에 있어요</span> · 주소 · 전화는 거래처 정보 그대로</small>' : '<small><span class="fm-bad">⚠ 거래처에 없어요</span> · 엑셀에 넣으려면 거래처를 고르거나 고객 관리 › 거래처에서 추가해요</small>'}</div>
-      <select id="fm-biz" aria-label="받는 곳 (거래처)"><option value="">${b ? '다른 거래처 고르기' : '거래처 고르기'}</option>${ktBiz.map(z => `<option value="${esc(z.id)}"${b && z.id === b.id ? ' selected' : ''}>${esc(z.name)}</option>`).join('')}</select></div>
+      <select id="fm-biz" aria-label="받는 곳 (거래처)"><option value="">${b ? '다른 거래처 고르기' : '거래처 고르기'}</option>${bzOpts('h5', b && b.id)}</select></div>
     ${P.items.length ? P.items.map(it => fmItemHtml(it, C)).join('') : '<p class="fm-none">둘째 줄부터 품목 · 수량을 적어 주세요 (예: 혼합 10)</p>'}
     ${P.items.length ? `<div class="fm-row"><span class="lb">배송일</span><input type="date" id="fm-day" value="${esc(fmDay)}" aria-label="배송일"></div>
     <div class="fm-chk"><label class="${fmCk.s ? 'on' : ''}"><input type="checkbox" data-fmck="s"${fmCk.s ? ' checked' : ''}><span><b>재고에서 빼기</b><small>[반영]을 누르면 재고에서 저절로 빠져요 · 재고 기록엔 '농장 택배 · ${esc(b ? b.name : P.to)}'</small></span></label>
@@ -17208,7 +17219,13 @@ ktFromStock(); ktRender(); setTimeout(ktMigrate, 4000);
 // 사고 · 메모: { id, biz, no(카톡 주문번호), k: 're'(재배송) | 'rf'(환불) | 'memo', t, at, by, st: 'open' | 'done', doneAt, reNo(만든 재배송 주문번호) }
 // 알림: { id, biz, t, rep: 'once' | 'weekly' | 'monthly', date, wd: [0~6], md, time, on, ok: '확인한 날' } → 그날 종 알림에 떠요
 const BZ_DOC = 'bizcare', BZ_K = { re: ['🚚', '재배송'], rf: ['💳', '환불'], memo: ['📝', '메모'] }, BZ_REP = { once: '한 번', weekly: '매주', monthly: '매월' };
-let bzSel = null, bzQ = '', bzForm = null;
+let bzSel = null, bzQ = '', bzForm = null, bzFlt = 'all';
+// 거래처 나누기 (사용자 요청 2026-12-04): 허브아이(hi) · 허브다섯메(h5) — b.own 배열, 없으면 허브아이 + 농장 택배에 쓴 적 있으면 허브다섯메도
+const BZ_OWN = { hi: ['🌿', '허브아이'], h5: ['🌾', '허브다섯메'] };
+function bzOwn(b) { if (b && Array.isArray(b.own) && b.own.length) return b.own; const o = ['hi']; try { if (b && (fmDoc().list || []).some(r => r.bizId === b.id || r.to === b.name)) o.push('h5'); } catch (e) {} return o; }
+const bzOwnTags = b => bzOwn(b).map(k => `<em class="bz-own ${k}">${BZ_OWN[k][0]} ${BZ_OWN[k][1]}</em>`).join('');
+// 고르기 칸: 그쪽 거래처 먼저, 나머지는 '다른 거래처 보기' 묶음
+const bzOpts = (k, sel) => { const o = b => `<option value="${esc(b.id)}"${b.id === sel ? ' selected' : ''}>${esc(b.name)}</option>`, a = ktBiz.filter(b => bzOwn(b).includes(k)), r = ktBiz.filter(b => !bzOwn(b).includes(k)); return a.map(o).join('') + (r.length ? `<optgroup label="다른 거래처 보기">${r.map(o).join('')}</optgroup>` : ''); };
 const bzOn = () => { const v = $('v-crm'); return !!v && !v.classList.contains('hidden') && v.dataset.cur === 'biz'; };
 const bzTyping = () => { const a = document.activeElement; return !!a && !!a.closest && !!a.closest('#crm-biz') && /INPUT|TEXTAREA|SELECT/.test(a.tagName); };
 const bzDoc = () => { const d = stock[BZ_DOC] || {}; return { iss: d.iss || [], al: d.al || [] }; };
@@ -17234,18 +17251,20 @@ function bzRender() { const box = $('crm-biz'); if (!box) return; bzBadge();
   const adm = document.body.classList.contains('is-admin') || !document.body.classList.contains('fbmode'), today = isoDate(new Date()), now = new Date(), D = bzDoc();
   const list = ktBiz.map(b => { const O = bzOrd(b.id), I = D.iss.filter(x => x.biz === b.id && x.st !== 'done' && x.k !== 'memo'), A = D.al.filter(a => a.biz === b.id && bzDue(a, today, now));
     return { b, O, last: O[0] && O[0].day, open: I.length, due: A.length, al: D.al.filter(a => a.biz === b.id && a.on !== false).length, m: bzQ ? Math.min(...[b.name, b.rcv, b.addr].map(v => { const r = h5Match(v || '', bzQ); return r < 0 ? 9 : r; })) : 0 }; })
-    .filter(x => !bzQ || x.m < 9).sort((a, b) => (bzQ ? a.m - b.m : 0) || (b.open + b.due) - (a.open + a.due) || String(b.last || '').localeCompare(String(a.last || '')) || a.b.name.localeCompare(b.b.name, 'ko'));
+    .filter(x => (!bzQ || x.m < 9) && (bzFlt === 'all' || bzOwn(x.b).includes(bzFlt))).sort((a, b) => (bzQ ? a.m - b.m : 0) || (b.open + b.due) - (a.open + a.due) || String(b.last || '').localeCompare(String(a.last || '')) || a.b.name.localeCompare(b.b.name, 'ko'));
   if (bzSel && !ktBiz.some(b => b.id === bzSel)) bzSel = null;
   const side = `<div class="bz-side"><div class="bz-top"><label class="bz-q">${'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'}<input id="bz-q" type="search" placeholder="거래처 찾기" autocomplete="off" value="${esc(bzQ)}" aria-label="거래처 찾기"></label><button class="btn pri sm iczno bz-add" type="button" data-bz="addbiz">${bzSvg('plus')}<span>거래처</span></button></div>
+    <div class="bz-flt" role="group" aria-label="거래처 나누기">${[['all', '전체'], ['hi', '<i aria-hidden="true">' + BZ_OWN.hi[0] + ' </i>' + BZ_OWN.hi[1]], ['h5', '<i aria-hidden="true">' + BZ_OWN.h5[0] + ' </i>' + BZ_OWN.h5[1]]].map(([k, t]) => `<button type="button" data-bzflt="${k}" class="${bzFlt === k ? 'on' : ''}" aria-pressed="${bzFlt === k}">${t}<small>${k === 'all' ? ktBiz.length : ktBiz.filter(b => bzOwn(b).includes(k)).length}</small></button>`).join('')}</div>
     <div class="bz-list" id="bz-list">${bzListHtml(list)}</div></div>`;
   const main = `<div class="bz-main">${bzForm && bzForm.t === 'biz' && !bzForm.id ? bzBack() + bzBizForm(null) : bzSel ? bzDetail(ktBiz.find(b => b.id === bzSel), adm, today, now) : `<div class="bz-empty">${ktBiz.length ? '왼쪽에서 거래처를 골라 주세요' : '아직 거래처가 없어요. [＋ 거래처]로 넣어 주세요.<br><small>정리 탭 카톡 주문에 넣은 업체도 여기 같이 나와요.</small>'}</div>`}</div>`;
   box.classList.toggle('open', !!(bzSel || (bzForm && bzForm.t === 'biz')));
   box.innerHTML = `<div class="bz-wrap">${side}${main}</div>`; }
-function bzListHtml(list) { if (!list.length) return `<p class="bz-none">${bzQ ? '찾는 거래처가 없어요' : '거래처가 없어요'}</p>`;
-  return list.map(x => `<button type="button" class="bz-row${x.b.id === bzSel ? ' on' : ''}" data-bzsel="${esc(x.b.id)}"><span class="bz-rl"><b>${h5Hilite(x.b.name, bzQ)}</b><small>${esc([x.b.rcv && x.b.rcv !== x.b.name ? x.b.rcv : '', crmRegionTxt(x.b.addr)].filter(Boolean).join(' · ') || '주소 없음')}</small></span><span class="bz-rr">${x.open ? `<em class="bz-bad">사고 ${x.open}</em>` : ''}${x.due ? `<em class="bz-due">${bzSvg('bell')}${x.due}</em>` : x.al ? `<i class="bz-alc" title="알림 ${x.al}개">${bzSvg('bell')}</i>` : ''}<small>${x.last ? '최근 ' + bzDay(x.last) : '주문 없음'}</small></span></button>`).join(''); }
+function bzListHtml(list) { if (!list.length) return `<p class="bz-none">${bzQ ? '찾는 거래처가 없어요' : bzFlt !== 'all' && ktBiz.length ? BZ_OWN[bzFlt][1] + ' 거래처가 없어요' : '거래처가 없어요'}</p>`;
+  return list.map(x => `<button type="button" class="bz-row${x.b.id === bzSel ? ' on' : ''}" data-bzsel="${esc(x.b.id)}"><span class="bz-rl"><span class="bz-nl"><b>${h5Hilite(x.b.name, bzQ)}</b>${bzOwnTags(x.b)}</span><small>${esc([x.b.rcv && x.b.rcv !== x.b.name ? x.b.rcv : '', crmRegionTxt(x.b.addr)].filter(Boolean).join(' · ') || '주소 없음')}</small></span><span class="bz-rr">${x.open ? `<em class="bz-bad">사고 ${x.open}</em>` : ''}${x.due ? `<em class="bz-due">${bzSvg('bell')}${x.due}</em>` : x.al ? `<i class="bz-alc" title="알림 ${x.al}개">${bzSvg('bell')}</i>` : ''}<small>${x.last ? '최근 ' + bzDay(x.last) : '주문 없음'}</small></span></button>`).join(''); }
 const crmRegionTxt = a => { const p = String(a || '').trim().split(/\s+/); return p.slice(0, 2).join(' '); };
 function bzBizForm(b) { const v = b || {}; return `<form class="bz-card bz-form" data-bzform="biz"><div class="bz-fh"><b>${b ? '거래처 고치기' : '새 거래처'}</b></div>
   <label>업체명<input name="name" required maxlength="40" value="${esc(v.name || '')}" placeholder="예: 라온 식당"></label>
+  <div class="bz-ownp"><span class="lb">어느 쪽 거래처예요?</span><div class="bz-own2">${(() => { const on = b ? bzOwn(b) : [bzFlt === 'h5' ? 'h5' : 'hi']; return Object.entries(BZ_OWN).map(([k, [e, n]]) => `<button type="button" class="${k}${on.includes(k) ? ' on' : ''}" data-bzown="${k}" aria-pressed="${on.includes(k)}"><i aria-hidden="true">${e}</i><b>${n}</b><span class="ck" aria-hidden="true"></span></button>`).join(''); })()}</div><p class="bz-ownm" hidden>하나는 골라 주세요</p></div>
   <div class="bz-2"><label>받는 분<input name="rcv" maxlength="30" value="${esc(v.rcv || '')}" placeholder="비우면 업체명"></label><label>전화<input name="phone" inputmode="tel" maxlength="20" value="${esc(v.phone || '')}" placeholder="010-0000-0000"></label></div>
   <div class="bz-2 zip"><label>우편번호<input name="zip" inputmode="numeric" maxlength="6" value="${esc(v.zip || '')}"></label><label>주소<input name="addr" maxlength="120" value="${esc(v.addr || '')}" placeholder="받는 주소"></label></div>
   <label>업체 메모<textarea name="memo" rows="3" maxlength="600" placeholder="예: 월요일 오전 배송만 받아요 · 뒷문으로">${esc(v.memo || '')}</textarea></label>
@@ -17254,7 +17273,7 @@ function bzDetail(b, adm, today, now) { if (!b) return ''; const O = bzOrd(b.id)
   const f = bzForm && bzForm.biz === b.id ? bzForm : null;
   if (f && f.t === 'biz') return bzBack() + bzBizForm(b);
   const cnt = new Map(); O.forEach(o => o.items.forEach(it => cnt.set(it.p, (cnt.get(it.p) || 0) + 1))); const top = [...cnt.entries()].sort((x, y) => y[1] - x[1]).slice(0, 3).map(x => x[0]);
-  const head = `${bzBack()}<div class="bz-card bz-head"><div class="bz-ht"><div><h3>${esc(b.name)}</h3><p>${[b.rcv && b.rcv !== b.name ? '받는 분 ' + esc(b.rcv) : '', b.phone ? '<span class="nw">' + esc(b.phone) + '</span>' : ''].filter(Boolean).join(' · ')}</p><p>${esc([b.zip && '(' + b.zip + ')', b.addr].filter(Boolean).join(' ') || '주소 없음')}</p></div><div class="bz-hb"><button class="ibtn iczno" type="button" data-bz="edbiz" title="거래처 고치기" aria-label="거래처 고치기">${bzSvg('ed')}</button>${adm ? `<button class="ibtn ibtn-bad iczno" type="button" data-bz="delbiz" title="거래처 지우기" aria-label="거래처 지우기">${bzSvg('del')}</button>` : ''}</div></div>
+  const head = `${bzBack()}<div class="bz-card bz-head"><div class="bz-ht"><div><h3>${esc(b.name)}</h3><p class="bz-owns">${bzOwnTags(b)}</p><p>${[b.rcv && b.rcv !== b.name ? '받는 분 ' + esc(b.rcv) : '', b.phone ? '<span class="nw">' + esc(b.phone) + '</span>' : ''].filter(Boolean).join(' · ')}</p><p>${esc([b.zip && '(' + b.zip + ')', b.addr].filter(Boolean).join(' ') || '주소 없음')}</p></div><div class="bz-hb"><button class="ibtn iczno" type="button" data-bz="edbiz" title="거래처 고치기" aria-label="거래처 고치기">${bzSvg('ed')}</button>${adm ? `<button class="ibtn ibtn-bad iczno" type="button" data-bz="delbiz" title="거래처 지우기" aria-label="거래처 지우기">${bzSvg('del')}</button>` : ''}</div></div>
     <div class="bz-stat"><span>주문 <b>${O.length}번</b></span><span>최근 <b>${O[0] ? bzDay(O[0].day) : '없음'}</b></span>${top.length ? `<span>자주 사는 <b>${esc(top.join(', '))}</b></span>` : ''}</div>${b.memo ? `<p class="bz-memo">${esc(b.memo)}</p>` : ''}</div>`;
   const alForm = f && f.t === 'al' ? bzAlForm(f) : '';
   const al = `<div class="bz-card"><div class="bz-ch"><b>${bzSvg('bell')}알림</b><button type="button" class="btn sm iczno" data-bz="addal">${bzSvg('plus')}<span>알림</span></button></div>${alForm}
@@ -17280,10 +17299,13 @@ function bzIssForm(f, O) { const k = f.k || 're', o = O.find(x => x.id === f.oid
 // 칠 때 검색 칸은 그대로 두고 목록만 바꿔요 (한글 조합이 끊기지 않게)
 document.addEventListener('input', e => { if (e.target.id !== 'bz-q') return; bzQ = e.target.value; const html = (() => { const today = isoDate(new Date()), now = new Date(), D = bzDoc();
   const list = ktBiz.map(b => { const O = bzOrd(b.id); return { b, last: O[0] && O[0].day, open: D.iss.filter(x => x.biz === b.id && x.st !== 'done' && x.k !== 'memo').length, due: D.al.filter(a => a.biz === b.id && bzDue(a, today, now)).length, al: D.al.filter(a => a.biz === b.id && a.on !== false).length, m: bzQ ? Math.min(...[b.name, b.rcv, b.addr].map(v => { const r = h5Match(v || '', bzQ); return r < 0 ? 9 : r; })) : 0 }; })
-    .filter(x => !bzQ || x.m < 9).sort((a, b) => (bzQ ? a.m - b.m : 0) || (b.open + b.due) - (a.open + a.due) || String(b.last || '').localeCompare(String(a.last || '')) || a.b.name.localeCompare(b.b.name, 'ko')); return bzListHtml(list); })(); $('bz-list').innerHTML = html; });
+    .filter(x => (!bzQ || x.m < 9) && (bzFlt === 'all' || bzOwn(x.b).includes(bzFlt))).sort((a, b) => (bzQ ? a.m - b.m : 0) || (b.open + b.due) - (a.open + a.due) || String(b.last || '').localeCompare(String(a.last || '')) || a.b.name.localeCompare(b.b.name, 'ko')); return bzListHtml(list); })(); $('bz-list').innerHTML = html; });
 document.addEventListener('keydown', e => { if (e.target.id !== 'bz-q') return; const rows = [...document.querySelectorAll('#bz-list .bz-row')]; if (!rows.length) return; let i = rows.findIndex(r => r.classList.contains('kb'));
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); rows.forEach(r => r.classList.remove('kb')); i = e.key === 'ArrowDown' ? Math.min(rows.length - 1, i + 1) : Math.max(0, i - 1); rows[i].classList.add('kb'); rows[i].scrollIntoView({ block: 'nearest' }); }
   else if (e.key === 'Enter') { e.preventDefault(); (rows[i] || rows[0]).click(); } else if (e.key === 'Escape') { e.target.value = ''; bzQ = ''; e.target.dispatchEvent(new Event('input', { bubbles: true })); } });
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#crm-biz [data-bzflt],#crm-biz [data-bzown]'); if (!t) return;
+  if (t.dataset.bzflt) { bzFlt = t.dataset.bzflt; bzRender(); return; }
+  t.classList.toggle('on'); t.setAttribute('aria-pressed', t.classList.contains('on')); const f = t.closest('form'), q = f && f.querySelector('.bz-ownm'); if (q) q.hidden = !!f.querySelector('[data-bzown].on'); });
 document.addEventListener('click', async e => { const t = e.target.closest && e.target.closest('#crm-biz [data-bz],#crm-biz [data-bzsel],#crm-biz [data-bzrep],#crm-biz [data-bzwd],#crm-biz [data-bzk],#crm-biz [data-bzalok],#crm-biz [data-bzalsw],#crm-biz [data-bzaled],#crm-biz [data-bzaldel],#crm-biz [data-bzdone],#crm-biz [data-bzisdel],#crm-biz [data-bzoiss]'); if (!t) return;
   const d = t.dataset, err = m => shareToast('저장하지 못했어요: ' + ((m && m.message) || m)), top = () => { const c = $('crm-biz'); if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: 'start' }); };
   const keepForm = () => { const f = document.querySelector('#crm-biz [data-bzform]'); if (!f) return; const v = {}; new FormData(f).forEach((x, k) => { v[k] = x; }); return v; };
@@ -17310,9 +17332,9 @@ document.addEventListener('click', async e => { const t = e.target.closest && e.
 document.addEventListener('submit', async e => { const f = e.target.closest && e.target.closest('#crm-biz [data-bzform]'); if (!f) return; e.preventDefault();
   const m = $('bz-fmsg'), v = {}; new FormData(f).forEach((x, k) => { v[k] = String(x).trim(); }); const bad = t => { m.className = 'msg err'; m.textContent = t; };
   try {
-    if (f.dataset.bzform === 'biz') { if (!v.name) return bad('업체명을 적어 주세요'); const id = bzForm && bzForm.id;
+    if (f.dataset.bzform === 'biz') { if (!v.name) return bad('업체명을 적어 주세요'); const id = bzForm && bzForm.id, own = [...f.querySelectorAll('[data-bzown].on')].map(x => x.dataset.bzown); if (!own.length) { const q = f.querySelector('.bz-ownm'); if (q) q.hidden = false; return bad('허브아이 · 허브다섯메 중 하나는 골라 주세요'); }
       if (ktBiz.some(b => b.name === v.name && b.id !== id)) return bad('같은 이름의 거래처가 이미 있어요');
-      let nid = id; await ktWriteBiz(L => { const o = id && L.find(x => x.id === id); const val = { name: v.name, rcv: v.rcv, phone: v.phone, zip: v.zip, addr: v.addr, memo: v.memo };
+      let nid = id; await ktWriteBiz(L => { const o = id && L.find(x => x.id === id); const val = { name: v.name, rcv: v.rcv, phone: v.phone, zip: v.zip, addr: v.addr, memo: v.memo, own };
         if (o) Object.assign(o, val); else { nid = 'b' + Date.now(); L.push(Object.assign({ id: nid }, val)); } });
       bzSel = nid; bzForm = null; ktRenderBiz(); bzRender(); shareToast(id ? '거래처를 고쳤어요' : v.name + '을(를) 넣었어요'); return; }
     if (f.dataset.bzform === 'al') { if (!v.t) return bad('알림 내용을 적어 주세요'); const rep = bzForm.rep || 'weekly', a = { t: v.t, rep, time: v.time || '' };
