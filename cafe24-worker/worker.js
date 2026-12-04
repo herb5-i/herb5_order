@@ -878,7 +878,29 @@ async function aucRoute(env, url) { const q = url.searchParams, p = url.pathname
   if (p === '/auc/markets') { const { list } = await aucAll(env, '/katCode/wholesaleMarkets', {}, 7 * 86400, 2); return { list: list.map(m => ({ cd: m.whsl_mrkt_cd, nm: m.whsl_mrkt_nm })) }; }
   if (p === '/auc/day') return aucDay(env, q);
   if (p === '/auc/range') return aucRange(env, q);
+  if (p === '/auc/dh') return aucDh(q);
   throw fail(404, 'not_found', '찾지 못한 경로예요'); }
+// 동화청과 홈페이지 일일 경매가 (사용자 요청 2026-12-04): 공공데이터에는 '기타 양채류'로만 와서 애플민트 같은 품종이 빠져요.
+// 동화청과 사이트(가락시장)는 등급 칸에 품종(애플민 · 세이지 · 챠이브 …)을 적어 줘서, 그 표를 읽어 와요. 손님 정보 없음 · 인증키 없음.
+const DH_URL = 'http://www.donghwafp.com/web/contents/circulation/DailyMP_Vegetable.aspx';
+const dhTxt = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const dhNum = v => Number(String(v || '').replace(/[^\d.-]/g, '')) || 0;
+async function aucDh(q) { const day = aucYmd(q.get('date')); if (!day) throw fail(400, 'date', '날짜를 확인해 주세요 (예: 2026-12-03)');
+  const code = String(q.get('code') || '26800').replace(/\D/g, '') || '26800';
+  const ckey = new Request('https://auc-cache.local/dh?d=' + day + '&c=' + code), ttl = day < aucKst() ? 30 * 86400 : 600;
+  try { const hit = await caches.default.match(ckey); if (hit) return await hit.json(); } catch (e) {}
+  const H = { 'User-Agent': 'Mozilla/5.0', Accept: 'text/html' };
+  const r1 = await fetch(DH_URL, { headers: H }); if (!r1.ok) throw fail(502, 'dh', '동화청과 사이트를 열지 못했어요 (' + r1.status + ')');
+  const p1 = await r1.text(), hid = n => { const m = p1.match(new RegExp('id="' + n + '" value="([^"]*)"')); return m ? m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>') : ''; };
+  const f = new URLSearchParams({ __EVENTTARGET: 'ctl00$CPH_Content$ctlSearch', __EVENTARGUMENT: '', __VIEWSTATE: hid('__VIEWSTATE'), __VIEWSTATEGENERATOR: hid('__VIEWSTATEGENERATOR'), __EVENTVALIDATION: hid('__EVENTVALIDATION'), 'ctl00$CPH_Content$txtSearchDate': day, 'ctl00$CPH_Content$ctlgoodCode': code });
+  const r2 = await fetch(DH_URL, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/x-www-form-urlencoded', Referer: DH_URL }, H), body: f.toString() });
+  if (!r2.ok) throw fail(502, 'dh', '동화청과 사이트 응답이 이상해요 (' + r2.status + ')');
+  const p2 = await r2.text(), a = p2.indexOf('<tbody'), b = p2.indexOf('</tbody>', a), rows = [];
+  if (a >= 0) (p2.slice(a, b).match(/<tr[\s\S]*?<\/tr>/g) || []).forEach(tr => { const td = tr.match(/<td[^>]*>[\s\S]*?<\/td>/g) || [], c = td.map(dhTxt);   // 전일대비: <span class="up|down"> 으로 오르내림
+    const sg = td[6] && /class="(down|dn)/.test(td[6]) ? -1 : 1; if (c.length >= 6 && c[0]) rows.push({ n: c[0], g: c[1], kg: dhNum(c[2]), lo: dhNum(c[3]), hi: dhNum(c[4]), avg: dhNum(c[5]), dd: c[6] ? sg * Math.abs(dhNum(c[6])) : null }); });
+  const out = { date: day, code, rows, src: '동화청과' };
+  try { await caches.default.put(ckey, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=' + (rows.length ? ttl : 600) } })); } catch (e) {}
+  return out; }
 const aucNz = s => String(s || '').replace(/\s/g, '').toLowerCase();
 async function aucGoods(env, q) {   // 품목 이름으로 찾기 (일주일 동안 기억)
   const { list, total } = await aucAll(env, '/katCode/goods', {}, 7 * 86400, 20), qq = aucNz(q), AL = { 바질: '바실', 자스민: '쟈스민', 재스민: '쟈스민', 페퍼민트: '페파민트', 페퍼: '페파', 루꼴라: '로케트', 루콜라: '로케트', 라벤더: '라벤다' }, q2 = Object.keys(AL).reduce((t, k) => t.replace(k, AL[k]), qq);

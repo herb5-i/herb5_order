@@ -2122,6 +2122,7 @@ body *:hover::-webkit-scrollbar-track,body *:hover::-webkit-scrollbar-corner{bac
 .auc-hl{font-size:13px;font-weight:700;color:var(--mute)}.auc-hn{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.3px}.auc-hrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.auc-big{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.5px}.auc-u{font-size:15px;font-weight:700;color:var(--mute)}
 .auc-ch{font-size:14px;font-weight:800}.auc-ch.up{color:#d2453a}.auc-ch.dn{color:#2f6fd0}.auc-ch small{font-weight:600;color:var(--mute)}html.dark .auc-ch.up{color:#e0675d}html.dark .auc-ch.dn{color:#7fb0f0}
 .auc-sub{margin:2px 0 0;font-size:13.5px;line-height:1.6}.auc-none{margin:4px 0 0;font-size:17px;font-weight:800}
+.auc-dh{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 12px}.auc-dh .auc-tt b{font-size:14.5px}.auc-dhr{display:grid;grid-template-columns:minmax(0,1.3fr) .7fr .9fr .9fr 1fr .9fr;gap:6px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);font-size:13.5px;font-variant-numeric:tabular-nums}.auc-dhr .n{text-align:right;white-space:nowrap}.auc-dhr.auc-th{font-size:12px;color:var(--mute);background:var(--th,var(--soft))}.auc-dhr .nm{font-weight:700;min-width:0}.auc-dhr .nm small{display:block;font-weight:500;font-size:11.5px;color:var(--mute)}.auc-dhr .up{color:#d2453a}.auc-dhr .dn{color:#2f6fd0}html.dark .auc-dhr .up{color:#e0675d}html.dark .auc-dhr .dn{color:#7fb0f0}.auc-dhf{margin:0;padding:8px 14px 11px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}@media(max-width:520px){.auc-dhr{grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px}.auc-dhr .w{display:none}}.auc-dhr .u2{display:none}@media(max-width:400px){.auc-dhr{grid-template-columns:minmax(0,1fr) auto auto;padding:9px 12px}.auc-dhr .u,.auc-dhr .cat{display:none}.auc-dhr .u2{display:inline}}
 .auc-tb{border:1px solid var(--line);border-radius:16px;overflow:hidden}.auc-tt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:12px 14px}.auc-tt small{font-size:12px;color:var(--mute)}
 .auc-r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr) minmax(0,.5fr) minmax(0,.5fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr);gap:8px;padding:9px 14px;border-top:1px solid var(--line);font-size:13.5px;align-items:center}
 .auc-r .n{text-align:right;font-variant-numeric:tabular-nums}.auc-r .o{min-width:0}.auc-r .w{font-size:12px;color:var(--mute)}.auc-r .w.odd{color:#c96f00}.auc-r.auc-th{background:var(--soft,var(--bg));font-size:12px;font-weight:700;color:var(--mute)}.auc-r.auc-th .n{text-align:right}
@@ -15110,6 +15111,21 @@ const AUC_SIDO = [['서울특별시', '서울'], ['부산광역시', '부산'], 
 const aucOrg = o => { let t = String(o || '').trim(); AUC_SIDO.forEach(([a, b]) => { if (t.startsWith(a)) t = b + t.slice(a.length); }); return t.replace(/^(\S+)\s+\1\s+/, '$1 ').replace(/\s+/g, ' '); };
 const aucCorpNm = c => String(c || '').replace(/㈜|\(주\)|주식회사/g, '').trim();
 const aucNum = n => Math.round(Number(n) || 0).toLocaleString('ko-KR');
+// ---- 동화청과 홈페이지 값 (사용자 요청 2026-12-04): 공공데이터는 '기타 양채류'로만 와서 애플민트 · 세이지 같은 품종이 빠져요 → worker /auc/dh가 동화청과 표를 읽어 와요 (서울가락만) ----
+let aucDhMem = new Map(), aucDhN = 0;
+const aucDhNz = t => String(t || '').replace(/\s/g, '').replace(/챠/g, '차').replace(/쟈/g, '자').replace(/바질/g, '바실').toLowerCase();
+const aucDhDay = () => aucEnd || aucDay;
+const aucDhOn = () => aucMk === '110001' && (![...aucF].some(k => k[0] === 'c') || aucF.has('c:동화청과'));
+function aucDhHits() { if (!aucDhOn()) return null; const v = aucDhMem.get(aucDhDay()); if (!v || !v.rows) return v ? [] : null; const n = aucDhNz(aucIt.n); if (n.length < 2) return [];
+  return v.rows.filter(r => { if (!/기타/.test(r.n)) return false; const g = aucDhNz(r.g); return g.length >= 2 && (n.startsWith(g) || g.startsWith(n)); }); }
+function aucDhLoad() { const d = aucDhDay(); if (!d || !aucDhOn() || aucDhMem.has(d)) return; const n = ++aucDhN; aucDhMem.set(d, { rows: null });
+  c24Call('/auc/dh?date=' + encodeURIComponent(d)).then(r => { aucDhMem.set(d, { rows: r.rows || [] }); }, () => { aucDhMem.set(d, { rows: [], err: 1 }); if (aucDhMem.size > 40) aucDhMem.clear(); })
+    .then(() => { if (n === aucDhN && d === aucDhDay()) aucResRender(); }); }
+function aucDhHtml() { aucDhLoad(); const H = aucDhHits(); if (!H || !H.length) return ''; const d = aucDhDay(), rg = aucEnd && aucEnd !== aucDay;
+  return `<div class="auc-dh"><div class="auc-tt"><b>🏷 동화청과 홈페이지 값 · 품종까지</b><small>${esc(aucMD(d))}${rg ? ' (끝 날)' : ''} · 서울가락 · 원</small></div>
+    <div class="auc-dhr auc-th"><span>품종</span><span class="n u">단위</span><span class="n w">최저</span><span class="n w">최고</span><span class="n">평균</span><span class="n">전날보다</span></div>
+    ${H.map(r => `<div class="auc-dhr"><span class="nm">${esc(r.g)}<small><span class="cat">${esc(r.n)}</span><span class="u2">${esc(String(r.kg))}kg</span></small></span><span class="n u">${esc(String(r.kg))}kg</span><span class="n w">${aucNum(r.lo)}</span><span class="n w">${aucNum(r.hi)}</span><b class="n">${aucNum(r.avg)}</b><span class="n ${r.dd > 0 ? 'up' : r.dd < 0 ? 'dn' : ''}">${r.dd === null ? '-' : (r.dd > 0 ? '▲ ' : r.dd < 0 ? '▼ ' : '') + aucNum(Math.abs(r.dd))}</span></div>`).join('')}
+    <p class="auc-dhf">공공데이터에는 '기타 양채류'로만 와서 품종이 안 보여요. 동화청과 홈페이지 표(등급 칸 = 품종)를 그대로 읽어 왔어요.</p></div>`; }
 const aucKg = u => { const m = String(u || '').match(/^([\d.]+)\s*(kg|g)$/i); return m ? Number(m[1]) * (m[2].toLowerCase() === 'g' ? .001 : 1) : 0; };
 const aucErrTxt = e => e && e.code === 'not_found' ? '새 worker.js를 Cloudflare에 배포해야 경매 가격을 볼 수 있어요' : e && e.code === 'nokey' ? 'Cloudflare에 공공데이터 인증키(DATA_GO_KR_KEY)가 없어요' : String((e && e.message) || e || '불러오지 못했어요');
 // ---- 찾기 (한글 낱자 · 초성 · 띄어쓰기 무시 · 다른 표기) — 다른 검색 칸에도 쓸 수 있어요: h5Match(이름, 찾는 말) ----
@@ -15186,7 +15202,7 @@ async function aucLoad() { const it = aucIt, tk = ++aucBusy, a = aucDay, b = auc
       await Promise.all([0, 1, 2, 3].map(run)); if (tk !== aucBusy) return; const D = days.map((d, k) => ({ d, rows: out[k] || [] }));
       aucData = { rows: D.flatMap(x => x.rows.map(r => Object.assign({ d: x.d }, r))), days: D, rg: 1 }; } }
   catch (e) { if (tk !== aucBusy) return; aucErr = aucErrTxt(e); }
-  aucResRender(); aucFltRender(); }
+  aucResRender(); aucFltRender(); aucDhLoad(); }
 // ---- 달력 점: 이번 달에 고른 품목 경매가 있었던 날 (기기에 기억한 날은 바로, 아니면 3개씩 물어봐요) ----
 function aucDotsLoad() { const it = aucIt, key = [aucMk, it.l + it.m + it.s, aucMon].join(':'); if (aucDots && aucDots.key === key) return;
   const n = ++aucDotsN, [y, mo] = aucMon.split('-').map(Number), min = isoDate(new Date(Date.now() - 3 * 366 * 864e5)), days = aucDaysIn(aucMon + '-01', aucMon + '-' + String(new Date(y, mo, 0).getDate()).padStart(2, '0')).filter(d => d >= min);
@@ -15246,7 +15262,8 @@ function aucResRender() { const el = $('auc-res'); if (!el) return; const D = au
   if (aucErr) hero = `<p class="msg err">${esc(aucErr)}</p><button type="button" class="btn sm iczno" data-aucre="1">다시 불러오기</button>`;
   else if (!D) hero = `<small class="auc-hl">${esc(dl)} · <b class="auc-hn">${esc(aucIt.n)}</b></small><p class="hw-foot">경매 가격을 불러오는 중…${rg ? ` <span class="nw" id="auc-prog">${esc(aucProg)}</span>` : ''}</p>`;
   else { const S = aucSum(D.rows), nD = D.days.filter(x => x.rows.some(aucPass)).length;
-    if (!S) hero = `<small class="auc-hl">${esc(dl)} · <b class="auc-hn">${esc(aucIt.n)}</b> (${esc(aucIt.g || '')}) · ${esc(mkNm)}</small><p class="auc-none">${D.rows.length ? `고른 산지 · 경매 회사에서는 ${rg ? '이 기간에' : '이날'} 거래가 없어요` : `${rg ? '이 기간에는' : '이날은'} ${esc(aucIt.n)} 경매 기록이 없어요`}</p><p class="hw-foot">${D.rows.length ? '[전체 보기]를 누르거나 다른 산지 · 경매 회사를 골라 보세요' : '일요일 · 휴일이거나, 이 시장에서 이 품목이 거래되지 않은 날이에요. 달력에 점이 있는 날을 골라 보세요'}</p>`;
+    if (!S && !D.rows.length && (aucDhHits() || []).length) hero = `<small class="auc-hl">${esc(dl)} · <b class="auc-hn">${esc(aucIt.n)}</b> (${esc(aucIt.g || '')}) · ${esc(mkNm)}</small><p class="auc-none">공공데이터엔 없지만 동화청과 홈페이지에 있어요 👇</p><p class="hw-foot">공공데이터에는 품종 이름이 안 남아요</p>`;
+    else if (!S) hero = `<small class="auc-hl">${esc(dl)} · <b class="auc-hn">${esc(aucIt.n)}</b> (${esc(aucIt.g || '')}) · ${esc(mkNm)}</small><p class="auc-none">${D.rows.length ? `고른 산지 · 경매 회사에서는 ${rg ? '이 기간에' : '이날'} 거래가 없어요` : `${rg ? '이 기간에는' : '이날은'} ${esc(aucIt.n)} 경매 기록이 없어요`}</p><p class="hw-foot">${D.rows.length ? '[전체 보기]를 누르거나 다른 산지 · 경매 회사를 골라 보세요' : '일요일 · 휴일이거나, 이 시장에서 이 품목이 거래되지 않은 날이에요. 달력에 점이 있는 날을 골라 보세요'}</p>`;
     else { let chg = null, from = '';
       if (rg) { const ok = D.days.map(x => ({ d: x.d, s: aucSum(x.rows) })).filter(x => x.s && x.s.unit === S.unit); if (ok.length > 1) { chg = ok[ok.length - 1].s.avg - ok[0].s.avg; from = `${ok[0].d.slice(5).replace('-', '/')} → ${ok[ok.length - 1].d.slice(5).replace('-', '/')}`; } }
       else { const PS = D.pv ? aucSum(D.pv.rows) : null; if (PS && PS.unit === S.unit) { chg = S.avg - PS.avg; from = D.pv.d.slice(5).replace('-', '/') + '보다'; } }
@@ -15260,7 +15277,7 @@ function aucResRender() { const el = $('auc-res'); if (!el) return; const D = au
     tbl = `<div class="auc-tb"><div class="auc-tt"><b>어디서 얼마에 팔렸나요?</b><small>${esc(dl)}${rg ? ' 합계' : ''} · 경매 회사 · 산지별 · 원</small></div>
       <div class="auc-r auc-th"><span>산지</span><span class="w">단위</span><span class="w">등급</span><span class="n">상자</span><span class="n w">최저</span><span class="n w">최고</span><span class="n">평균</span></div>
       ${Object.keys(by).sort((a, b) => a.localeCompare(b, 'ko')).map(c => `<div class="auc-cp">${esc(c)}</div>` + by[c].slice().sort((a, b) => per(b) - per(a)).map(r => `<div class="auc-r"><span class="o">${esc(r.o || '산지 모름')}</span><span class="w${aucKg(r.u) && aucKg(r.u) !== 1 ? ' odd' : ''}">${esc(r.u || '-')}</span><span class="w">${esc(r.g || '-')}</span><span class="n">${aucNum(r.q)}</span><span class="n w">${aucNum(r.lo)}</span><span class="n w">${aucNum(r.hi)}</span><b class="n">${aucNum(r.a)}</b></div>`).join('')).join('')}</div>`; }
-  el.innerHTML = `<div class="auc-hero">${hero}</div>${D && D.rows.some(aucPass) ? aucCmpHtml() : ''}${tbl}`; aucLineDraw(); }
+  el.innerHTML = `<div class="auc-hero">${hero}</div>${D ? aucDhHtml() : ''}${D && D.rows.some(aucPass) ? aucCmpHtml() : ''}${tbl}`; aucLineDraw(); }
 // ---- 2개 이상 고르면: 기간 통계 표 + A 꺾은선(날마다 평균) + B 가로 막대(기간 평균) ----
 const aucSerKeys = () => { const cs = [...aucF].filter(k => k[0] === 'c'), ps = [...aucF].filter(k => k[0] !== 'c'); let by = aucBy;
   if (!(by === 'c' ? cs.length > 1 : by === 'o' ? ps.length > 1 : 0)) by = ps.length > 1 ? 'o' : cs.length > 1 ? 'c' : ''; return { by, cs, ps, both: cs.length > 1 && ps.length > 1 }; };
