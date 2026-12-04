@@ -2046,6 +2046,10 @@ html.dark .mv{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1
 .slx-ab{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 12.5px var(--body,inherit);cursor:pointer;white-space:nowrap}
 .slx-ab.red{border-color:#d9a9a2;color:#c0392b}.slx-ab.grn{border-color:#9fcfb3;color:#2e7d4f}html.dark .slx-ab.red{border-color:#6a3530;color:#ff7a6b}html.dark .slx-ab.grn{border-color:#3f9a6c;color:#7fc79a}
 .slx-ab:disabled{opacity:.5;cursor:default}
+.sale-chip.sale-hoff{margin-left:auto;display:inline-flex;align-items:center;gap:6px}.sale-hoff .ck{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--line2,#c9cdc9);flex:none;display:grid;place-items:center}.sale-hoff small{font-size:11.5px;opacity:.85;font-weight:600}
+.sale-chip.sale-hoff.on{background:#fdeceb;border-color:#d9a9a2;color:#c0392b}.sale-hoff.on .ck{background:#c0392b;border-color:#c0392b}.sale-hoff.on .ck::after{content:'';width:7px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+html.dark .sale-chip.sale-hoff.on{background:#3a2220;border-color:#6a3530;color:#ff7a6b}html.dark .sale-hoff.on .ck{background:#ff7a6b;border-color:#ff7a6b}
+@media(max-width:600px){.sale-chip.sale-hoff{margin-left:0}}
 @container (max-width:560px){
 .slx-r{grid-template-columns:minmax(0,1fr) 76px 66px 56px}
 .slx-w,.slx-w2,.slx-pa,.slx-pa1{display:none!important}
@@ -16902,6 +16906,7 @@ function incShow() { incRender(); if (!incD && !incBusy && c24Cfg().worker && wi
 // 상품 목록은 이 기기에 잠깐 저장(h5_sale)하고, 바꾼 기록은 공용 저장소 stock/salelog 에 남겨요 (상품 정보만, 손님 정보 없음).
 // stock/salesnap 은 지난번 카페24 상태라서, 카페24에서 직접 바꾼 것도 "카페24에서 바뀜"으로 기록할 수 있어요.
 const SALE_LOG = 'salelog', SALE_SNAP = 'salesnap';
+let saleHoff = (() => { try { return localStorage.getItem('h5_sale_hoff') === '1'; } catch (e) { return false; } })();   // 품절 옵션 줄 숨기기 (사용자 요청 2026-12-04 · 이 기기만, 화면에서만)
 let saleL = null, saleCats = null, saleAt = 0, saleF = 'all', saleCat = '전체', saleQ = '', saleBusy = false, saleErr = '', saleCatErr = '', saleEd = null, saleCfDo = null, saleBusyNo = null, saleOk = '';
 try { const c = JSON.parse(localStorage.getItem('h5_sale') || 'null'); if (c && Array.isArray(c.list)) { saleL = c.list; saleCats = c.cats || null; saleAt = c.at || 0; } } catch (e) {}
 const saleWon = n => (Number(n) || 0).toLocaleString('ko-KR') + '원';
@@ -16944,12 +16949,13 @@ function saleRow(p) {   // 판매 표 (사용자 요청 2026-12-04): 재고 표�
   const qtx = v => v && v.inv && v.qty != null ? `${Number(v.qty).toLocaleString('ko-KR')}개` : '—', lo = v => v && v.inv && v.qty != null && v.qty <= 10;
   if (!showV) { const v0 = p.v[0];
     return `<div class="slx-p${off ? ' off' : ''}"><div class="slx-r slx-top">${name}<div class="slx-w"></div>${price}<div class="slx-v slx-q${lo(v0) ? ' lo' : ''}">${qtx(v0)}</div><div class="slx-pa slx-pa1">${acts}</div><div class="slx-fill1"></div></div><div class="slx-r slx-o slx-m1${off ? ' off' : ''}"><div class="slx-n"><span>기본</span></div>${price}<div class="slx-v slx-q${lo(v0) ? ' lo' : ''}">${qtx(v0)}</div><div class="slx-b"></div></div></div>`; }
-  const rows = p.v.map(v => { const o = saleVOff(v), zero = v.selling && v.inv && v.qty != null && v.qty <= 0;
+  const rows = p.v.filter(v => !(saleHoff && saleVOff(v))).map(v => { const o = saleVOff(v), zero = v.selling && v.inv && v.qty != null && v.qty <= 0;
     const btn = !adm ? '' : zero ? `<button type="button" class="slx-ab red" data-saleed="${p.no}"${dis}>수량</button>` : `<button type="button" class="slx-ab ${v.selling ? 'red' : 'grn'}" data-salev="${p.no}|${esc(v.code)}" aria-label="${esc(p.name + ' ' + v.name + (v.selling ? ' 품절' : ' 판매 재개'))}"${dis}>${v.selling ? '품절' : '재개'}</button>`;
     const add = v.add ? (v.add > 0 ? '+' : '') + saleWon(v.add) : '';
     return `<div class="slx-r slx-o${o ? ' off' : ''}"><div class="slx-n"><span>${esc(v.name || '기본')}</span>${add ? `<small class="slx-sub">${add}</small>` : ''}</div><div class="slx-w slx-add">${add}</div><div class="slx-v">${saleWon((Number(p.price) || 0) + (Number(v.add) || 0))}</div><div class="slx-v slx-q${lo(v) ? ' lo' : ''}">${qtx(v)}</div><div class="slx-st slx-w2 ${o ? 'off' : 'on'}">${!v.selling ? '품절' : zero ? '수량 0' : '판매 중'}</div><div class="slx-b">${btn}</div></div>`; }).join('');
   return `<div class="slx-p${off ? ' off' : ''}"><div class="slx-r slx-top">${name}<div class="slx-w"></div>${price}<div class="slx-pa">${acts}</div><div class="slx-fill"></div></div>${rows}</div>`;
 }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-salehoff]'); if (!t) return; saleHoff = !saleHoff; try { localStorage.setItem('h5_sale_hoff', saleHoff ? '1' : '0'); } catch (er) {} renderSale(); });
 const SLX_HD = '<div class="slx-r slx-hd"><div>상품 · 옵션</div><div class="slx-w">추가금</div><div class="slx-v">판매가</div><div class="slx-v">수량</div><div class="slx-st slx-w2">상태</div><div></div></div>';
 function renderSale() {
   if (!$('salecard')) return; const msg = $('salemsg'), list = $('sale-list');
@@ -16966,7 +16972,9 @@ function renderSale() {
   if (saleCat !== '전체' && !names.includes(saleCat)) saleCat = '전체';
   const inCat = found.filter(p => saleCat === '전체' || catOf(p) === saleCat), shown = inCat.filter(p => p.display);
   const F = [['all', '전체', shown.length], ['on', '판매 중', shown.filter(p => saleStat(p) !== 'off').length], ['off', '품절', shown.filter(p => saleStat(p) !== 'on').length], ['hid', '숨김', inCat.filter(p => !p.display).length]];
-  $('sale-f').innerHTML = F.map(([k, t, n]) => `<button type="button" class="sale-chip${k === 'hid' ? ' hid' : ''}${saleF === k ? ' on' : ''}" data-salef="${k}" aria-pressed="${saleF === k}">${t} <b>${n}</b></button>`).join('');
+  const hoN = saleHoff ? inCat.filter(vis).reduce((a, p) => a + ((p.opt || p.v.some(v => v.inv)) ? p.v.filter(saleVOff).length : 0), 0) : 0;
+  $('sale-f').innerHTML = F.map(([k, t, n]) => `<button type="button" class="sale-chip${k === 'hid' ? ' hid' : ''}${saleF === k ? ' on' : ''}" data-salef="${k}" aria-pressed="${saleF === k}">${t} <b>${n}</b></button>`).join('')
+    + `<button type="button" class="sale-chip sale-hoff${saleHoff ? ' on' : ''}" data-salehoff="1" aria-pressed="${saleHoff}"><i class="ck" aria-hidden="true"></i>품절 옵션 숨기기${saleHoff && hoN ? ` <small>${hoN}줄 숨김</small>` : ''}</button>`;
   $('sale-cats').classList.toggle('hidden', names.length < 2);
   $('sale-cats').innerHTML = names.length < 2 ? '' : ['전체'].concat(names).map(c => { const n = found.filter(p => vis(p) && (c === '전체' || catOf(p) === c)).length; return `<button type="button" role="tab" class="sale-cat${saleCat === c ? ' on' : ''}" aria-selected="${saleCat === c}" data-salecat="${esc(c)}">${esc(c)} <span>${n}</span></button>`; }).join('');
   $('sale-hidtip').classList.toggle('hidden', saleF !== 'hid');
