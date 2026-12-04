@@ -2484,7 +2484,7 @@ html.dark .hmfb-st.new{background:rgba(217,72,59,.18);color:#f0a093}
 .hmi[data-s=T]{grid-column:span 2;grid-row:span 4}
 .hmi[data-s=X]{grid-column:1/-1;grid-row:span 6}
 .hmi.hm-auto{grid-row:span var(--hr,3)!important}.hmi[data-s=M]:has(.hw-ost):not(:has(.ho-list)){grid-row:span 3}@media(max-width:420px){.hmi[data-s=S] .hm-today .hm-slots{display:none}}.hmi[data-s=S] .hm-list .hm-empty{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding:4px 0;font-size:12.5px}
-.hw-host{display:block;width:100%;min-width:0}.hmi>.hw-host{height:100%;display:flex;flex-direction:column;min-height:0}.hmi>.hw-host>*{flex:1 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;margin:0!important;box-sizing:border-box}
+.hw-host{display:block;width:100%;min-width:0}.hmi>.hw-host{height:100%;display:flex;flex-direction:column;min-height:0}.hmi>.hw-host>*{flex:1 1 auto;min-height:0;overflow:hidden auto;margin:0!important;box-sizing:border-box}
 .hmi>.hw-host>#hai{display:flex;flex-direction:column}.hmi>.hw-host .hai-log{flex:1 1 auto;min-height:0;max-height:none}.hmi>.hw-host>#hai>*:not(.hai-log){flex:0 0 auto}
 .hmi[data-s=T] .hm-wt{flex-wrap:wrap;row-gap:4px}.hmi[data-s=T] .hm-wt>.hm-lb{min-width:0}#hai>#hmfb{margin:12px 0 0!important;padding:12px 0 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;width:auto!important}#hai>#hmfb>.hm-wt{margin-bottom:6px}.hmi>.hw-host>#hai>#hmfb{flex:1 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain}.hai.memo .hai-log:empty{display:none}#hmg>.hmi:has(#hai.memo){grid-row:span 5!important}.hmi>.hw-host>#hai.memo .hai-log,.aip>#hai.memo .hai-log{flex:0 1 auto;max-height:40%}.aip>#hai>#hmfb{flex:1 1 auto;min-height:0;overflow:hidden auto}.hmfb-pin{display:none!important}.hmi.hm-auto>.hw-host{height:100%;display:flex;flex-direction:column}.hmi.hm-auto>.hw-host>*{flex:1 0 auto}.hw-host.hm-meas{display:block!important;height:auto!important}.hmi>.hw-host>.hm-w{margin:0!important;width:100%;box-sizing:border-box}.hm-editing .hw-host{pointer-events:none}
 .hw-hostw .pagehead,.hw-host>.pagehead{margin:0!important}.hw-hostw .hw-host{flex:1}body.is-home.hm-nohd .pagehead{display:none}#hm-park{display:none!important}
@@ -2520,7 +2520,8 @@ html.dark .hmfb-st.new{background:rgba(217,72,59,.18);color:#f0a093}
 .hw-mline textarea{font-size:17px!important;font-weight:700}
 .hw-ailog .hw-bub{margin-top:2px}
 html.dark .hw-sticky{background:color-mix(in srgb,#c99a2e 22%,var(--card))!important}
-.hmi>.hm-w{height:100%;width:100%;box-sizing:border-box;overflow:hidden auto;overscroll-behavior:contain;display:flex;flex-direction:column;margin:0}
+.hmi>.hm-w.hm-ns,.hmi>.hw-host>.hm-ns{overflow:hidden!important}
+.hmi>.hm-w{height:100%;width:100%;box-sizing:border-box;overflow:hidden auto;display:flex;flex-direction:column;margin:0}
 .hmi>.hm-w .hm-list,.hmi>.hm-w .hm-alist{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
 .hmi>.hm-alert.calm{background:linear-gradient(180deg,#fffdf8,#faf7ef)!important}
 .hm-calm{margin:4px 0 0;font-size:13px;color:var(--mute)}
@@ -9305,7 +9306,7 @@ function hmHostPark() { hmHostInit(); hmfbBack(); ['tdx', 'hai'].forEach(k => { 
 function hmHostPlace() { if (!$('hmg')) return; hmHostInit(); const home = document.body.classList.contains('is-home'), slot = k => document.querySelector('#hmg .hw-host[data-host="' + k + '"]');
   ['tdx', 'hai'].forEach(k => { const el = hmHostEl(k), s = slot(k); if (!el || el.closest('#aip')) return; if (s) { if (el.parentNode !== s) s.appendChild(el); } else if (el.parentNode !== hmPark) hmPark.appendChild(el); });
   const ph = hmHostEl('hclock'), s = slot('hclock'); if (ph) { if (home && s) { if (ph.parentNode !== s) s.appendChild(ph); } else if (ph.closest('#hmg') && hmPhSlot) hmPhSlot.parentNode.insertBefore(ph, hmPhSlot.nextSibling); }
-  document.body.classList.toggle('hm-nohd', home && !s); hmAutoRows(); hmfbPlace(); }
+  document.body.classList.toggle('hm-nohd', home && !s); hmAutoRows(); hmfbPlace(); hmScrFix(); }
 // 개선 메모 (사용자 요청 2026-12-03 '고정 풀고 누르면 밑에'): AI 비서 위젯 바로 아래 줄에 열어요 · 홈 꾸미기 땐 숨김 · 그 밖엔 원래 자리
 let hmfbSlot = null;
 function hmfbBack() { const f = $('hmfb'); if (!f || f.closest('#hai')) return; if (!hmfbSlot) { hmfbSlot = document.createComment('hmfb'); f.parentNode.insertBefore(hmfbSlot, f); } if (f.closest('#hmg')) hmfbSlot.parentNode.insertBefore(f, hmfbSlot.nextSibling); }
@@ -9315,6 +9316,13 @@ function hmfbFit() { const f = $('hmfb'), g = $('hmg'); if (!f || !g || f.parent
 addEventListener('resize', () => { try { hmfbFit(); } catch (e) {} });
 // 시계 · To Do · AI 비서 칸은 내용 높이만큼 칸 줄을 써요 (To Do 목록을 열면 같이 커져요)
 let hmAutoRO = null, hmAutoT = 0;
+// 홈 위젯이 몇 px만 넘쳐도 손가락 스크롤이 위젯에 걸려 화면이 안 내려가요 (사용자 요청 2026-12-04 '스크롤이 멈춰')
+// → 위젯 칸 자체는 30px 넘게 넘칠 때만 안에서 내려 보기, 아니면 그냥 잘라요 (안쪽 목록은 그대로 내려 보기)
+let hmScrT = 0, hmScrMO = null;
+function hmScrFix() { const g = $('hmg'); if (!g) return;
+  if (!hmScrMO && window.MutationObserver) { hmScrMO = new MutationObserver(() => { cancelAnimationFrame(hmScrT); hmScrT = requestAnimationFrame(hmScrRun); }); hmScrMO.observe(g, { childList: true, subtree: true, characterData: true }); addEventListener('resize', () => { cancelAnimationFrame(hmScrT); hmScrT = requestAnimationFrame(hmScrRun); }); }
+  hmScrRun(); }
+function hmScrRun() { const g = $('hmg'); if (!g) return; g.querySelectorAll('.hmi>.hm-w,.hmi>.hw-host>*').forEach(e => { const ns = e.scrollHeight - e.clientHeight <= 30; if (e.classList.contains('hm-ns') !== ns) e.classList.toggle('hm-ns', ns); }); }
 function hmAutoRows() { const g = $('hmg'); if (!g) return; if (!hmAutoRO && window.ResizeObserver) hmAutoRO = new ResizeObserver(() => { cancelAnimationFrame(hmAutoT); hmAutoT = requestAnimationFrame(hmAutoFit); });
   g.querySelectorAll('.hm-auto').forEach(i => { i.classList.remove('hm-auto'); i.style.removeProperty('--hr'); }); return;   // 사용자 요청 2026-12-03: 칸은 크기 그대로 · 안에서 내려 보기
   g.querySelectorAll('.hmi .hw-host').forEach(h => { const i = h.closest('.hmi'); i.classList.add('hm-auto'); const c = h.firstElementChild; if (c && hmAutoRO && !c._hmro) { c._hmro = 1; hmAutoRO.observe(c); } }); hmAutoFit(); }
