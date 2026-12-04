@@ -2023,6 +2023,43 @@ html.dark .mv{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1
 .sale-ob{height:32px;padding:0 10px;border-radius:8px;border:1px solid #d9a9a2;background:var(--card);color:#c0392b;font:700 12.5px var(--body,inherit);cursor:pointer}
 .sale-o.off .sale-ob{border-color:#2e7d4f;color:#2e7d4f}html.dark .sale-o.off .sale-ob{color:#7fc79a;border-color:#3f9a6c}
 .sale-ob:disabled,.sale-pa .btn:disabled{opacity:.5;cursor:default}
+/* 판매 표 (2026-12-04): 재고 표처럼 칸 맞춤 · 좁은 칸(휴대폰)은 컨테이너 폭으로 바꿔요 */
+#sale-list{container-type:inline-size}
+.slx{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.slx-r{display:grid;grid-template-columns:minmax(0,1fr) 88px 100px 80px 70px 72px;font-size:14px}
+.slx-r>div{padding:8px 10px;border-top:1px solid var(--line);display:flex;align-items:center;white-space:nowrap;min-width:0}
+.slx-hd>div{background:#f6f7f5;font-size:12.5px;color:var(--mute);font-weight:600;padding-block:6px;border-top:0}html.dark .slx-hd>div{background:#252b2e}
+.slx-v,.slx-w{justify-content:flex-end;font-variant-numeric:tabular-nums}.slx-st{justify-content:center;font-weight:600}.slx-b{justify-content:flex-end}
+.slx-top>div{background:#fbfcfa}html.dark .slx-top>div{background:#22282b}
+.slx-n{gap:9px;white-space:normal!important}
+.slx-n img,.slx-noimg{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:none;background:var(--soft,var(--bg))}
+.slx-ni{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0}.slx-ni b{font-size:14.5px;overflow-wrap:anywhere}.slx-ni small{flex-basis:100%;color:var(--mute);font-size:12px}
+.slx-v b{font-weight:800}.slx-v s{color:var(--mute);font-size:12px;margin-left:5px}
+.slx-o .slx-n{padding-left:57px}
+.slx-sub{display:none;color:var(--mute);font-size:12px}
+.slx-add{color:var(--mute)}
+.slx-q.lo{color:#c0392b;font-weight:700}html.dark .slx-q.lo{color:#ff7a6b}
+.slx-st.on{color:#2e7d4f}.slx-st.off{color:#c0392b}html.dark .slx-st.on{color:#7fc79a}html.dark .slx-st.off{color:#ff7a6b}
+.slx-o.off>div{background:#fdeceb}html.dark .slx-o.off>div{background:#3a2220}
+.slx-pa{grid-column:span 3;justify-content:flex-end;gap:6px}.slx-pa1{grid-column:span 2}
+.slx-pa2,.slx-fill,.slx-fill1,.slx-m1{display:none!important}
+.slx-ab{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 12.5px var(--body,inherit);cursor:pointer;white-space:nowrap}
+.slx-ab.red{border-color:#d9a9a2;color:#c0392b}.slx-ab.grn{border-color:#9fcfb3;color:#2e7d4f}html.dark .slx-ab.red{border-color:#6a3530;color:#ff7a6b}html.dark .slx-ab.grn{border-color:#3f9a6c;color:#7fc79a}
+.slx-ab:disabled{opacity:.5;cursor:default}
+@container (max-width:560px){
+.slx-r{grid-template-columns:minmax(0,1fr) 76px 66px 56px}
+.slx-w,.slx-w2,.slx-pa,.slx-pa1{display:none!important}
+.slx-pa2{display:flex!important;gap:5px;margin-top:5px;flex-basis:100%}
+.slx-top>.slx-n{grid-column:1/-1}.slx-top>div:not(.slx-n){display:none!important}.slx-m1{display:grid!important}
+.slx-o .slx-n{padding-left:12px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+.slx-sub{display:block}
+.slx-r>div{padding:7px 8px}.slx-r>.slx-v:nth-child(3){padding-right:10px}
+.slx-v s{display:none}
+.slx-ab{padding:0 8px}
+.slx-n img,.slx-noimg{width:30px;height:30px}
+}
+@container (max-width:300px){.slx-r{grid-template-columns:minmax(0,1fr) 58px 50px 42px;font-size:13px}.slx-hd>div{font-size:11.5px}.slx-r>div{padding:6px 5px}.slx-r>.slx-v:nth-child(3){padding-right:7px}.slx-o .slx-n{padding-left:8px}.slx-ab{padding:0 6px;font-size:12px}.slx-sub{font-size:11.5px}}
+
 .sale-log{display:flex;flex-direction:column;gap:6px}
 .sale-li{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13.5px;padding:8px 12px;border-radius:10px;background:var(--soft,var(--bg))}
 .sale-li .w{color:var(--mute);white-space:nowrap}.sale-li .k{font-weight:700;white-space:nowrap}.sale-li .k.off{color:#c0392b}.sale-li .k.on{color:#2e7d4f}.sale-li .k.hide{color:#6b5a8e}
@@ -16898,14 +16935,22 @@ async function saleLoad(fresh) {
   finally { saleBusy = false; renderSale(); }
 }
 function saleShow() { renderSale(); if (!saleBusy && (!saleL || Date.now() - saleAt > 10 * 60e3)) saleLoad(false); }
-function saleRow(p) {
+function saleRow(p) {   // 판매 표 (사용자 요청 2026-12-04): 재고 표처럼 칸 맞춘 줄 — 상품 줄 아래 옵션 줄
   const st = saleStat(p), off = st === 'off', adm = saleAdm(), dis = saleBusyNo === p.no ? ' disabled' : '';
   const showV = p.opt || p.v.some(v => v.inv);
-  const chips = showV ? p.v.map(v => { const o = saleVOff(v), zero = v.selling && v.inv && v.qty != null && v.qty <= 0;
-    const btn = !adm ? '' : zero ? `<button type="button" class="sale-ob" data-saleed="${p.no}"${dis}>수량</button>` : `<button type="button" class="sale-ob" data-salev="${p.no}|${esc(v.code)}" aria-label="${esc(p.name + ' ' + v.name + (v.selling ? ' 품절' : ' 판매 재개'))}"${dis}>${v.selling ? '품절' : '재개'}</button>`;
-    return `<div class="sale-o${o ? ' off' : ''}"><span class="n">${esc(v.name)}</span>${v.add ? `<span class="a">${v.add > 0 ? '+' : ''}${saleWon(v.add)}</span>` : ''}${v.inv && v.qty != null && v.qty > 0 ? `<span class="q${v.qty <= 10 ? ' lo' : ''}">${v.qty}개</span>` : ''}<span class="t">${!v.selling ? '품절' : zero ? '수량 0' : '판매 중'}</span>${btn}</div>`; }).join('') : '';
-  return `<div class="sale-p${off ? ' off' : ''}"><div class="sale-ph">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<div class="sale-pi"><div class="sale-pn"><b>${esc(p.name)}</b><span class="sale-b ${st}">${off ? '품절' : st === 'part' ? '일부 품절' : '판매 중'}</span>${!p.display ? '<span class="sale-b hid">숨김</span>' : ''}</div><div class="sale-pp"><b>${saleWon(p.price)}</b>${p.retail > p.price ? `<s>${saleWon(p.retail)}</s>` : ''}<span>${esc(p.code)}</span></div></div>${adm ? `<div class="sale-pa"><button class="btn sm" type="button" data-saleed="${p.no}"${dis}>수정</button><button class="btn sm${off ? '' : ' sale-red'}" type="button" data-salep="${p.no}"${dis}>${off ? '판매 재개' : '전체 품절'}</button></div>` : ''}</div>${chips ? `<div class="sale-os">${chips}</div>` : ''}</div>`;
+  const acts = adm ? `<button type="button" class="slx-ab" data-saleed="${p.no}"${dis}>수정</button><button type="button" class="slx-ab ${off ? 'grn' : 'red'}" data-salep="${p.no}"${dis}>${off ? '판매 재개' : '전체 품절'}</button>` : '';
+  const name = `<div class="slx-n">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<i class="slx-noimg" aria-hidden="true"></i>'}<span class="slx-ni"><b>${esc(p.name)}</b><span class="sale-b ${st}">${off ? '품절' : st === 'part' ? '일부 품절' : '판매 중'}</span>${!p.display ? '<span class="sale-b hid">숨김</span>' : ''}<small>${esc(p.code)}</small>${acts ? `<span class="slx-pa2">${acts}</span>` : ''}</span></div>`;
+  const price = `<div class="slx-v"><b>${saleWon(p.price)}</b>${p.retail > p.price ? `<s>${saleWon(p.retail)}</s>` : ''}</div>`;
+  const qtx = v => v && v.inv && v.qty != null ? `${Number(v.qty).toLocaleString('ko-KR')}개` : '—', lo = v => v && v.inv && v.qty != null && v.qty <= 10;
+  if (!showV) { const v0 = p.v[0];
+    return `<div class="slx-p${off ? ' off' : ''}"><div class="slx-r slx-top">${name}<div class="slx-w"></div>${price}<div class="slx-v slx-q${lo(v0) ? ' lo' : ''}">${qtx(v0)}</div><div class="slx-pa slx-pa1">${acts}</div><div class="slx-fill1"></div></div><div class="slx-r slx-o slx-m1${off ? ' off' : ''}"><div class="slx-n"><span>기본</span></div>${price}<div class="slx-v slx-q${lo(v0) ? ' lo' : ''}">${qtx(v0)}</div><div class="slx-b"></div></div></div>`; }
+  const rows = p.v.map(v => { const o = saleVOff(v), zero = v.selling && v.inv && v.qty != null && v.qty <= 0;
+    const btn = !adm ? '' : zero ? `<button type="button" class="slx-ab red" data-saleed="${p.no}"${dis}>수량</button>` : `<button type="button" class="slx-ab ${v.selling ? 'red' : 'grn'}" data-salev="${p.no}|${esc(v.code)}" aria-label="${esc(p.name + ' ' + v.name + (v.selling ? ' 품절' : ' 판매 재개'))}"${dis}>${v.selling ? '품절' : '재개'}</button>`;
+    const add = v.add ? (v.add > 0 ? '+' : '') + saleWon(v.add) : '';
+    return `<div class="slx-r slx-o${o ? ' off' : ''}"><div class="slx-n"><span>${esc(v.name || '기본')}</span>${add ? `<small class="slx-sub">${add}</small>` : ''}</div><div class="slx-w slx-add">${add}</div><div class="slx-v">${saleWon((Number(p.price) || 0) + (Number(v.add) || 0))}</div><div class="slx-v slx-q${lo(v) ? ' lo' : ''}">${qtx(v)}</div><div class="slx-st slx-w2 ${o ? 'off' : 'on'}">${!v.selling ? '품절' : zero ? '수량 0' : '판매 중'}</div><div class="slx-b">${btn}</div></div>`; }).join('');
+  return `<div class="slx-p${off ? ' off' : ''}"><div class="slx-r slx-top">${name}<div class="slx-w"></div>${price}<div class="slx-pa">${acts}</div><div class="slx-fill"></div></div>${rows}</div>`;
 }
+const SLX_HD = '<div class="slx-r slx-hd"><div>상품 · 옵션</div><div class="slx-w">추가금</div><div class="slx-v">판매가</div><div class="slx-v">수량</div><div class="slx-st slx-w2">상태</div><div></div></div>';
 function renderSale() {
   if (!$('salecard')) return; const msg = $('salemsg'), list = $('sale-list');
   if (!c24Cfg().worker || !window.h5Fb) { msg.textContent = ''; $('sale-f').innerHTML = ''; $('sale-cats').innerHTML = ''; list.innerHTML = '<div class="sumempty">카페24에 연결된 웹 사이트에서 로그인하면 쓸 수 있어요.</div>'; renderSaleLog(); return; }
@@ -16929,7 +16974,7 @@ function renderSale() {
   let groups = names.length < 2 ? [{ c: '', r: rows }] : (saleCat === '전체' ? names : [saleCat]).map(c => ({ c, r: rows.filter(p => catOf(p) === c) }));
   groups = groups.filter(g => g.r.length);
   list.innerHTML = groups.length ? groups.map(g => { const src = inCat.filter(p => vis(p) && (!g.c || catOf(p) === g.c)), off = src.filter(p => saleStat(p) === 'off').length, part = src.filter(p => saleStat(p) === 'part').length;
-    return `<section class="sale-g">${g.c ? `<div class="sale-gh"><h3>${esc(g.c)}</h3><span>${src.length}개 상품${off ? ' · 품절 ' + off : ''}${part ? ' · 일부 품절 ' + part : ''}</span></div>` : ''}${g.r.map(saleRow).join('')}</section>`; }).join('')
+    return `<section class="sale-g">${g.c ? `<div class="sale-gh"><h3>${esc(g.c)}</h3><span>${src.length}개 상품${off ? ' · 품절 ' + off : ''}${part ? ' · 일부 품절 ' + part : ''}</span></div>` : ''}<div class="slx">${SLX_HD}${g.r.map(saleRow).join('')}</div></section>`; }).join('')
     : `<div class="sumempty">${saleF === 'hid' ? '숨겨 둔 상품이 없어요' : '맞는 상품이 없어요'}</div>`;
   renderSaleLog();
 }
