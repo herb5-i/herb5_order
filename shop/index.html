@@ -1780,7 +1780,7 @@ html.dark .mall .mkpi .mkc{background:rgba(255,255,255,.04)}html.dark .mall .mba
 .subtabs .sdot{display:none;position:absolute;top:9px;right:12px;width:8px;height:8px;border-radius:50%;background:#e2603f;box-shadow:0 0 0 2px #fffdf8}
 .subtabs button.alert .sdot{display:block}
 section[data-cur] > [data-sub]{animation:subIn .28s ease both}
-#v-run[data-cur="order"] > [data-sub]:not([data-sub="order"]),#v-run[data-cur="inc"] > [data-sub]:not([data-sub="inc"]),#v-run[data-cur="wx"] > [data-sub]:not([data-sub="wx"]),#v-run[data-cur="inv"] > [data-sub]:not([data-sub="inv"]),#v-run[data-cur="ship"] > [data-sub]:not([data-sub="ship"]),
+#v-run[data-cur="order"] > [data-sub]:not([data-sub="order"]),#v-run[data-cur="inc"] > [data-sub]:not([data-sub="inc"]),#v-run[data-cur="wx"] > [data-sub]:not([data-sub="wx"]),#v-run[data-cur="inv"] > [data-sub]:not([data-sub="inv"]),#v-run[data-cur="ship"] > [data-sub]:not([data-sub="ship"]),#v-run[data-cur="farm"] > [data-sub]:not([data-sub="farm"]),
 #v-hist[data-cur="report"] > [data-sub]:not([data-sub="report"]),#v-hist[data-cur="days"] > [data-sub]:not([data-sub="days"]),#v-hist[data-cur="sales"] > [data-sub]:not([data-sub="sales"]),#v-hist[data-cur="mall"] > [data-sub]:not([data-sub="mall"]),#v-stock[data-cur="cur"] > [data-sub]:not([data-sub="cur"]),#v-stock[data-cur="sale"] > [data-sub]:not([data-sub="sale"]),#v-stock[data-cur="chg"] > [data-sub]:not([data-sub="chg"]),#v-stock[data-cur="ret"] > [data-sub]:not([data-sub="ret"]),#v-rules[data-cur="order"] [data-sub]:not([data-sub="order"]),#v-rules[data-cur="sum"] [data-sub]:not([data-sub="sum"]),#v-rules[data-cur="wx"] [data-sub]:not([data-sub="wx"]),#v-rules[data-cur="stock"] [data-sub]:not([data-sub="stock"]),#v-rules[data-cur="set"] [data-sub]:not([data-sub="set"]){display:none!important}
 body.is-guest #v-hist .subtabs{display:none!important}
 @keyframes subIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -3544,6 +3544,49 @@ html.dark .bz-sw.on{background:var(--acc)}
 }
 @media(max-width:400px){.bz-2{grid-template-columns:minmax(0,1fr)}.bz-2.zip{grid-template-columns:90px minmax(0,1fr)}.bz-seg button{font-size:12.5px}}
 
+/* 농장 택배 (정리 › 농장 택배 · 2026-12-05) */
+#farmcard{--fm:#8a5a14;--fmbg:#fbf3e4}html.dark #farmcard{--fm:#e0b36a;--fmbg:#2e2616}
+.fm-wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start;max-width:1100px;margin:0 auto}
+@media(max-width:999px){.fm-wrap{grid-template-columns:minmax(0,1fr)}}
+.fm-main,.fm-side{min-width:0}.fm-c{margin-bottom:12px!important}.fm-side{position:sticky;top:12px}
+@media(max-width:999px){.fm-side{position:static}}
+.fm-sh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}.fm-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--fm);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+html.dark .fm-n{color:#1d1a14}
+.fm-sh h2{margin:0;font-size:16.5px}.fm-sh p{margin:2px 0 0;color:var(--mute);font-size:12.5px;line-height:1.45}
+#fm-tx{width:100%;min-height:96px;box-sizing:border-box;border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.55;background:rgba(120,120,120,.06);color:var(--ink);resize:vertical}
+#fm-tx:focus{outline:none;border-style:solid;border-color:var(--fm)}
+.fm-hint{font-size:12px;color:var(--mute);margin:6px 2px 0;line-height:1.5}
+.fm-who{display:flex;align-items:center;gap:8px 10px;background:var(--fmbg);border-radius:12px;padding:10px 12px;margin-bottom:10px;flex-wrap:wrap}
+.fm-who>.e{font-size:20px;flex:none}.fm-who .w{flex:1 1 150px;min-width:0}.fm-who b{font-size:16px}.fm-who small{display:block;color:var(--mute);font-size:12px;line-height:1.45}
+.fm-who select{flex:0 1 190px;min-width:0;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:0 6px}
+.fm-ok{color:var(--acc);font-weight:700}.fm-bad{color:var(--bad);font-weight:700}
+.fm-it{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.fm-src{font-size:11.5px;color:var(--mute);margin-bottom:5px}.fm-src em{font-style:normal;background:rgba(120,120,120,.1);border-radius:6px;padding:0 6px;color:var(--ink)}
+.fm-r1{display:flex;align-items:center;gap:8px}
+.fm-r1 select{flex:1 1 auto;min-width:0;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:0 6px}
+.fm-r1 input{flex:none;width:84px;height:38px;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-align:right;padding:0 8px}
+.fm-r1 input.bad{border-color:var(--bad);color:var(--bad)}.fm-r1 .u{flex:none;font-size:13px;color:var(--mute);min-width:16px}
+.fm-stk{margin-top:7px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline}.fm-stk b{font-size:14.5px}.fm-stk .d{color:var(--bad);font-weight:800}.fm-stk .w{color:var(--bad);font-size:12px;font-weight:700}.fm-stk .m{color:var(--mute);font-size:12px}
+.fm-row{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:14px;flex-wrap:wrap}.fm-row .lb{color:var(--mute);font-size:13px}
+.fm-row input{height:34px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 8px}
+.fm-chk{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.fm-chk label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.fm-chk label.on{border-color:var(--acc);background:rgba(47,125,85,.08)}
+.fm-chk input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:1px 0 0}
+.fm-chk span{min-width:0}.fm-chk b{display:block;font-size:14.5px}.fm-chk small{display:block;color:var(--mute);font-size:12px;line-height:1.45}
+#fm-go{width:100%;padding:12px;font-size:15px;border-radius:12px}
+.fm-note{font-size:12px;color:var(--mute);margin:8px 2px 0;line-height:1.5}
+.fm-tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.fm-tot div{background:var(--fmbg);border-radius:12px;padding:9px 11px}.fm-tot b{display:block;font-size:19px;color:var(--fm)}.fm-tot small{color:var(--mute);font-size:12px}
+.fm-lg{max-height:420px;overflow:auto}
+.fm-lr{display:grid;grid-template-columns:42px minmax(0,1fr) 32px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.fm-lr:first-child{border-top:0}.fm-lr .dt{color:var(--mute);font-size:12px}.fm-lr b{display:block}.fm-lr small{display:block;color:var(--mute);font-size:12px;line-height:1.45}
+.fm-lr.undo{opacity:.5}.fm-lr.undo b{text-decoration:line-through}
+.fm-tg{font-size:10.5px;font-weight:700;border-radius:6px;padding:0 5px;margin-right:3px;white-space:nowrap;display:inline-block}.fm-tg.s{background:rgba(47,125,85,.12);color:var(--acc)}.fm-tg.x{background:var(--fmbg);color:var(--fm)}.fm-tg.n{background:rgba(120,120,120,.12);color:var(--mute)}
+.fm-dl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.fm-dl input{height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;padding:0 8px}
+.fm-dl .btn{white-space:nowrap}
+.fm-none{color:var(--mute);font-size:13px;padding:12px 0;text-align:center;margin:0}
+@media(max-width:400px){.fm-r1 input{width:70px}.fm-who select{flex-basis:100%}}
 /* 재고 표 (2026-12-03) — 입고 초록 · 반송 빨강 · 폐기 회색 · 조정 파랑 (연한 바탕 + 같은 계열 글씨) */
 #stkretcard,#stkwstcard{display:none!important}
 #stklist:has(>.sgx){display:block!important}
@@ -3652,6 +3695,8 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
 .sgx.m-po{--sgc:minmax(0,1fr) 92px 76px 104px 84px}
 .sgx-mode.on.t-po{background:var(--pobg);border-color:var(--po);color:var(--po)}
 .sgx-tg.t-po{background:var(--pobg);color:var(--po)}
+.fm-lr b,.fm-who .w b{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sgx-tg.t-farm{background:#f3ecdf;color:#7a5a1e}html.dark .sgx-tg.t-farm{background:#3a3020;color:#e3c48a}
 .po-band{flex-basis:100%;order:5;margin:0;font-size:12.5px;line-height:1.5;color:var(--po);background:var(--pobg);border-radius:10px;padding:7px 11px}
 .m-po .sgx-r>*{grid-column:auto!important;grid-row:auto!important;align-self:center!important}.po-cur2{display:none;font-size:11.5px;color:var(--mute);font-weight:600}
 .po-c{display:flex;justify-content:center;min-width:0}.sgx-h .po-c,.sgx-h .po-sum{font-size:12px}
@@ -3995,7 +4040,16 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
   </section>
 
   <section id="v-run" class="hidden" data-cur="order">
-    <nav class="subtabs" data-subfor="run" role="tablist"><button type="button" role="tab" data-subgo="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>주문 정리</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="inc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5 6 5.5A1.5 1.5 0 0 1 7.4 4.5h9.2A1.5 1.5 0 0 1 18 5.5l2.5 8V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 13.5H8l1.2 2.2h5.6l1.2-2.2h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>들어온 주문</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="ship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5A1.5 1.5 0 0 1 4 5h9.5A1.5 1.5 0 0 1 15 6.5V16H2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 9h3.2l3.3 3.6V16H15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2" fill="currentColor"/><circle cx="17.5" cy="17.5" r="2" fill="currentColor"/></svg><span>배송</span><i class="sdot"></i></button></nav>
+    <nav class="subtabs" data-subfor="run" role="tablist"><button type="button" role="tab" data-subgo="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>주문 정리</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="farm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 11C12 7 9.5 4.5 5 4.5c0 4.5 2.5 7 7 6.5ZM12 13c0-3.6 2.4-6 6.5-6 0 4-2.4 6.3-6.5 6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>농장 택배</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="inc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5 6 5.5A1.5 1.5 0 0 1 7.4 4.5h9.2A1.5 1.5 0 0 1 18 5.5l2.5 8V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 13.5H8l1.2 2.2h5.6l1.2-2.2h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>들어온 주문</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="ship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5A1.5 1.5 0 0 1 4 5h9.5A1.5 1.5 0 0 1 15 6.5V16H2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 9h3.2l3.3 3.6V16H15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2" fill="currentColor"/><circle cx="17.5" cy="17.5" r="2" fill="currentColor"/></svg><span>배송</span><i class="sdot"></i></button></nav>
+    <div class="fm-wrap" data-sub="farm" id="farmcard">
+      <div class="fm-main">
+        <section class="card fm-c"><div class="fm-sh"><span class="fm-n">1</span><div><h2>카톡 글 붙여 넣기</h2><p>농장 카톡방 글을 그대로 붙여 넣으면 받는 곳 · 품목 · 수량을 저절로 읽어요</p></div></div>
+          <textarea id="fm-tx" rows="4" placeholder="예)&#10;우미대가&#10;혼합 10" aria-label="농장 카톡 글"></textarea>
+          <p class="fm-hint">첫 줄 = 받는 곳 · 그다음 줄 = 품목 수량 (여러 줄 가능) · 수량은 <b>우리 재고 단위 그대로</b> (무게는 숫자만 = kg, 500g처럼 g도 돼요)</p></section>
+        <section class="card fm-c" id="fm-res"></section>
+      </div>
+      <aside class="fm-side"><section class="card fm-c" id="fm-log"></section></aside>
+    </div>
     <div class="card incc" data-sub="inc" id="inccard">
       <div class="hh"><h2>지금까지 들어온 주문</h2><span class="sp"></span><button class="ibtn iczno" type="button" id="inc-go" title="지금 다시 확인" aria-label="지금 다시 확인"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9"/><path d="M19.5 4v5h-5"/></svg></button></div>
       <p class="help">카페24에서 지금 배송준비중인 주문을 모아 봐요. 보기만 하는 칸이라 엑셀 · 송장 · 재고는 안 바뀌어요.</p>
@@ -6584,6 +6638,7 @@ function subSet(tab, key, noScroll) {
   if (tab === 'hist' && key === 'days') setTimeout(() => { try { if (stkOpen()) renderStock(); } catch (e) {} }, 0);
   if (tab === 'stock' && key === 'sale') setTimeout(() => { try { saleShow(); } catch (e) {} }, 0);
   if (tab === 'run' && key === 'inc') setTimeout(() => { try { incShow(); } catch (e) {} }, 0);
+  if (tab === 'run' && key === 'farm') setTimeout(() => { try { fmRender(); } catch (e) {} }, 0);
   if (tab === 'market' && key === 'auc') setTimeout(() => { try { aucShow(); } catch (e) {} }, 0);
   if (tab === 'crm' && key === 'ai') setTimeout(() => { try { csdRender(); } catch (e) {} }, 0);   // AI 고객상담
   if (tab === 'crm' && key === 'biz') setTimeout(() => { try { bzRender(); } catch (e) {} }, 0);   // 거래처
@@ -11493,7 +11548,7 @@ function stockInit(db) {
     try { db.collection('stock').onSnapshot(qs => {
       const next = {}, list = qs.docs || (qs.forEach ? (() => { const a = []; qs.forEach(x => a.push(x)); return a; })() : []);
       list.forEach(d => { const v = d.data(); if (v && v.name) next[d.id] = v; });
-      stock = next; try { ktFromStock(true); } catch (e) {} try { if (bzOn() && !bzTyping()) bzRender(); bzBadge(); } catch (e) {} if (stkOpen()) renderStock(); homeSoon(); try { c24SyncCheck(); } catch (e) {} try { poRunSoon(); } catch (e) {} if (issOpen()) renderIssue(); if ($('hsales') && !$('v-hist').classList.contains('hidden')) renderSales();
+      stock = next; try { ktFromStock(true); } catch (e) {} try { if (bzOn() && !bzTyping()) bzRender(); bzBadge(); } catch (e) {} if (stkOpen()) renderStock(); homeSoon(); try { c24SyncCheck(); } catch (e) {} try { poRunSoon(); } catch (e) {} try { if ($('v-run') && $('v-run').dataset.cur === 'farm' && !$('v-run').classList.contains('hidden')) fmRender(); } catch (e) {} if (issOpen()) renderIssue(); if ($('hsales') && !$('v-hist').classList.contains('hidden')) renderSales();
       try { if (saleOpen()) renderSaleLog(); renderSaleHist(); } catch (e) {}
     }, () => {}); } catch (e) {}
   } else { try { stock = JSON.parse(localStorage.getItem('herb5_stock') || '{}') || {}; } catch (e) { stock = {}; } }
@@ -12785,7 +12840,7 @@ document.addEventListener('change', async e => {
 });
 // ---------- 재고 표 (사용자 요청 2026-12-03) — 칸 대신 한 줄 표 · 표 안에서 입고 · 반송 · 폐기 · 조정 ----------
 // 적는 중인 값은 이 기기에만 (localStorage h5_sg_draft) → [완료] 때 예전 저장 방식 그대로: 입고 · 반송 = return0.sent, 폐기 = waste0.sent, 재고 반영 = 품목 adj · log, 조정 = 품목 adj · log(adj: 1)
-const SG_DRAFT = 'h5_sg_draft', SG_SORT = 'h5_sg_sort', SG_T = { po: '발주', in: '입고', ret: '반송', wst: '폐기', adj: '조정' }, SG_WHY = ['잎 시듦', '벌레', '주문 취소', '기타'];
+const SG_DRAFT = 'h5_sg_draft', SG_SORT = 'h5_sg_sort', SG_T = { po: '발주', in: '입고', ret: '반송', wst: '폐기', adj: '조정', farm: '농장' }, SG_WHY = ['잎 시듦', '벌레', '주문 취소', '기타'];
 let sgMode = '', sgDed = true, sgPend = false, sgWhy = { ret: { k: '잎 시듦', t: '' }, wst: { k: '잎 시듦', t: '' } };
 let sgSort = (() => { try { return localStorage.getItem(SG_SORT) || 'cat'; } catch (e) { return 'cat'; } })();
 let sgD = {}, sgDirty = new Set(), sgFT = null, sgBusy = false;
@@ -12955,10 +13010,11 @@ function sgHistGroups(items) { const G = new Map(), add = (at, r) => { if (!G.ha
   (retDoc().sent || []).forEach(h => (h.items || []).forEach(r => add(h.at, { t: retTy(r), key: r.key, v: r.v, unit: r.unit, why: r.why, after: r.after })));
   (wstDoc().sent || []).forEach(h => (h.items || []).forEach(r => add(h.at, { t: 'wst', key: r.key, v: r.v, unit: r.unit, why: r.why, after: r.after })));
   items.forEach(x => ((x.rec && x.rec.log) || []).forEach(l => { if (l.adj) add(l.at, { t: 'adj', key: x.key, v: l.d, unit: sgUnit(x), after: l.after }); }));
+  try { (fmDoc().list || []).forEach(f => { if (f.s && !f.undo) f.items.forEach(r => add(f.at, { t: 'farm', key: r.key, v: r.v, unit: r.unit, why: '🌾 ' + f.to })); }); } catch (e) {}
   poJobs().forEach(j => j.items.forEach(r => add(j.at, { t: 'po', key: r.key, v: r.v, unit: r.unit, why: j.st === 'done' ? '입고 대기로 넘김' : j.st === 'cancel' ? '취소함' : poDueTxt(j.due) + ' 입고 대기로', st: j.st })));
   return [...G.entries()].sort((a, b) => String(b[0]).localeCompare(String(a[0]))).slice(0, 15); }
 const SG_HIST = 'h5_sg_hist', sgHistOn = () => { try { return localStorage.getItem(SG_HIST) === '1'; } catch (e) { return false; } };   // 완료 기록 열기 · 접기 (처음엔 접힘, 이 기기에 기억)
-function sgHistHtml(items) { const G = sgHistGroups(items); const order = { po: -1, in: 0, ret: 1, wst: 2, adj: 3 }, on = sgHistOn();
+function sgHistHtml(items) { const G = sgHistGroups(items); const order = { po: -1, in: 0, ret: 1, wst: 2, farm: 2.5, adj: 3 }, on = sgHistOn();
   return `${rcBand(rcSusAll().length)}<div class="sgx-hh"><button type="button" class="sgx-ht" data-sghist="1" aria-expanded="${on}" aria-controls="sgx-hb"><b>완료 기록</b>${G.length ? `<small>최근 ${G.length}번</small>` : ''}<i class="ar" aria-hidden="true">▾</i></button><button type="button" class="linkbtn iczno" data-go2hist="1">지난 기록 →</button></div><div class="sgx-hb" id="sgx-hb"${on ? '' : ' hidden'}>` + (G.length ? G.map(([at, rs]) => `<div class="sgx-hg"><div class="sgx-hgt"><span>${esc(sgWhen(at))} · ${rs.length}건</span><button type="button" class="ibtn iczno sgx-cp" data-sgcopy="${esc(at)}" title="카톡에 붙여 넣게 복사" aria-label="복사"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div>`
     + rs.slice().sort((a, b) => order[a.t] - order[b.t]).map(r => `<div class="sgx-hr"><em class="sgx-tg t-${r.t}">${SG_T[r.t]}</em><span class="sgx-hk">${esc(r.key)}${r.why && r.t !== 'in' ? `<small>${esc(r.why)}</small>` : ''}</span><span class="sgx-hv${r.t === 'po' ? ' po' + (r.st === 'cancel' ? ' cx' : '') : ''}">${esc(sgSign(r.unit, r.t === 'adj' || r.t === 'po' ? r.v : sgDd(r.t, r.v)))}</span><span class="sgx-ha">${r.after !== undefined && r.after !== null ? '→ ' + esc(stkShow(r.unit, r.after)) : ''}</span>${r.t === 'ret' ? `<button type="button" class="ibtn iczno sgx-iss" data-sgiss="${esc(r.key)}" data-v="${r.v}" data-u="${esc(r.unit || '')}" data-w="${esc(r.why || '')}" title="사진과 함께 오늘 품목 이슈에 등록" aria-label="${esc(r.key)} 반송을 품목 이슈에 등록"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg></button>` : '<i></i>'}</div>`).join('') + '</div>').join('') : '<p class="sgx-none">아직 완료한 기록이 없어요</p>') + '</div>'; }
 function sgTyping() { const a = document.activeElement; return !!a && !!a.closest && !!a.closest('.sgx') && a.tagName === 'INPUT' && a.type !== 'checkbox'; }
@@ -13295,6 +13351,7 @@ function tblStock() {
     xs.forEach(x => rows.push({ g, cells: [x.key, stkShow(x.unit, x.cur)] }));
   });
   if (!rows.length) rows.push({ cells: ['아직 넣은 재고가 없어요', ''] });
+  { let FM = new Map(); try { FM = fmMemoMap(); } catch (e) {} if (FM.size) { rows.forEach(r => r.cells.push(r.group ? '' : (FM.get(r.cells[0]) || ''))); return { title: '허브아이 현재 재고', sub: shareTime() + ' 기준', sections: [{ cols: [['품목', 'l'], ['현재 재고', 'r'], ['비고', 'l']], rows }] }; } }   // 오늘 농장 택배를 비고 칸에 (사용자 요청 2026-12-05)
   return { title: '허브아이 현재 재고', sub: shareTime() + ' 기준', sections: [{ cols: [['품목', 'l'], ['현재 재고', 'r']], rows }] };
 }
 function tblStockDay() {
@@ -13509,6 +13566,7 @@ function stkWkRows(only) { const t0 = stkWk0(), R = [], inWk = at => at && Date.
   (retDoc().sent || []).forEach(h => inWk(h.at) && (h.items || []).forEach(r => R.push({ at: h.at, t: retTy(r), key: r.key, v: r.v, unit: r.unit, why: r.why })));
   if (!only) { (wstDoc().sent || []).forEach(h => inWk(h.at) && (h.items || []).forEach(r => R.push({ at: h.at, t: 'wst', key: r.key, v: r.v, unit: r.unit, why: r.why })));
     stkCompute().items.forEach(x => ((x.rec && x.rec.log) || []).forEach(l => { if (l.adj && inWk(l.at)) R.push({ at: l.at, t: 'adj', key: x.key, v: l.d, unit: sgUnit(x) }); }));
+    try { (fmDoc().list || []).forEach(f => { if (f.s && !f.undo && inWk(f.at)) f.items.forEach(r => R.push({ at: f.at, t: 'farm', key: r.key, v: r.v, unit: r.unit, why: '🌾 ' + f.to })); }); } catch (e) {}
     poJobs().forEach(j => inWk(j.at) && j.items.forEach(r => R.push({ at: j.at, t: 'po', key: r.key, v: r.v, unit: r.unit, why: j.st === 'done' ? '입고 대기로 넘김' : j.st === 'cancel' ? '취소함' : poDueTxt(j.due) + ' 입고 대기로' }))); }
   return R.filter(r => !only || r.t === only).sort((a, b) => String(a.at).localeCompare(String(b.at))); }
 function tblStkPo() { const L = poList(), rows = L.map(({ x, v }) => ({ cells: [x.key, poCur(x) === null ? '미입력' : stkShow(sgUnit(x), poCur(x)), stkShow(sgUnit(x), v), stkShow(sgUnit(x), poSum(x))] }));
@@ -15360,7 +15418,7 @@ new MutationObserver(ms => { if (iczQ) return; iczQ = true; requestAnimationFram
 iczAll();
 // ---------- 탭 화면 구성 (규칙 관리 → 설정): 탭마다 칸 순서 바꾸기 · 빼기 · 다시 넣기 ----------
 const LAY = {
-  run: { n: '정리', sec: 'v-run', items: [['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 확인 · 내려받기', '#out,.ph4'], ['nship', '배송 불가 주문', '#nscard'], ['svc', '남는 재고 서비스 추천', '#svccard'], ['kt', '카톡 주문 넣기', '#ktcard'], ['wxcal', '배송일 고르기', '#wxcal'], ['wxcard', '지역별 기온 · 포장 확인', '#wxcard'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard']] },
+  run: { n: '정리', sec: 'v-run', items: [['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 확인 · 내려받기', '#out,.ph4'], ['nship', '배송 불가 주문', '#nscard'], ['svc', '남는 재고 서비스 추천', '#svccard'], ['kt', '카톡 주문 넣기', '#ktcard'], ['wxcal', '배송일 고르기', '#wxcal'], ['wxcard', '지역별 기온 · 포장 확인', '#wxcard'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard'], ['farm', '농장 택배 (농장 택배 메뉴)', '#farmcard']] },
   sum: { n: '집계 보기', sec: 'v-sum', items: [['ost', '주문 처리 현황 (맨 위)', '#sumost'], ['body', '집계 품목', '#sumbody'], ['top', '달력 · 올린 파일', '.sumtop']] },
   stock: { n: '재고 관리', sec: 'v-stock', items: [['cur', '현재 재고 (표 · 입고 · 반송 · 폐기)', '.stkcur'], ['memo', '비고', '#stkmemocard'], ['sale', '판매 관리 (판매 메뉴)', '#salecard'], ['salelog', '판매 처리 기록 (판매 메뉴)', '#salelogcard']] },
   crm: { n: '고객 관리', sec: 'v-crm', items: [['board', '등급 보드 (요약 · 등급 카드 · 기준 고치기)', '#crm-board'], ['list', '손님 목록 · 검색 · 지도', '.crm-search,.crm-bar,.crm-sumrow,#crm-list,#crm-geo'], ['todo', '챙길 손님 (챙길 손님 메뉴)', '#cg-tasks'], ['ai', 'AI 고객상담 (AI 고객상담 메뉴)', '#crm-ai'], ['biz', '거래처 (거래처 메뉴)', '#crm-biz']] },
@@ -15368,7 +15426,7 @@ const LAY = {
   ana: { n: '분석', sec: 'v-ana', items: [['sales', '매출 (매출 메뉴)', '#ana-sales'], ['mall', '쇼핑몰 비교 (쇼핑몰 비교 메뉴)', '#ana-mall,#hmall'], ['prod', '상품 (상품 메뉴)', '#ana-prod'], ['cust', '고객 (고객 메뉴)', '#ana-cust'], ['edit', '수정 (수정 메뉴)', '#ana-edit']] },
   hist: { n: '기록 · 통계', sec: 'v-hist', items: [['report', '월간 보고서 (월간 보고서 메뉴)', '#mrep'], ['days', '날짜별 기록 달력', '.histrow'], ['dayd', '그날 집계 · 재고 변동', '#hdrow'], ['stat', '통계', '#hstat'], ['c24x', '카페24 전체 주문 엑셀로 받기', '#c24x'], ['salehist', '판매 변경 (품절 · 판매 재개)', '#salehist']] },
 };
-const LAY_SUB = { run: { inc: ['inc'] }, stock: { sale: ['sale', 'salelog'] }, crm: { grade: ['board', 'list'], todo: ['todo'], ai: ['ai'], biz: ['biz'] }, market: { market: ['trend'], auc: ['auc'] }, ana: { sales: ['sales'], mall: ['mall'], prod: ['prod'], cust: ['cust'], edit: ['edit'] }, hist: { report: ['report'], days: ['days', 'dayd', 'stat', 'c24x', 'salehist'] } };   // 칸 → 하위 메뉴 아이콘 (탭 · 하위 메뉴를 새로 만들면 여기와 LAY에도 꼭 넣어요 · 사용자 요청 2026-12-02)   // 칸 → 하위 메뉴 아이콘
+const LAY_SUB = { run: { inc: ['inc'], farm: ['farm'] }, stock: { sale: ['sale', 'salelog'] }, crm: { grade: ['board', 'list'], todo: ['todo'], ai: ['ai'], biz: ['biz'] }, market: { market: ['trend'], auc: ['auc'] }, ana: { sales: ['sales'], mall: ['mall'], prod: ['prod'], cust: ['cust'], edit: ['edit'] }, hist: { report: ['report'], days: ['days', 'dayd', 'stat', 'c24x', 'salehist'] } };   // 칸 → 하위 메뉴 아이콘 (탭 · 하위 메뉴를 새로 만들면 여기와 LAY에도 꼭 넣어요 · 사용자 요청 2026-12-02)   // 칸 → 하위 메뉴 아이콘
 const layCfg = t => { const c = (rules.layout && rules.layout[t]) || {}, ks = LAY[t].items.map(i => i[0]); const order = (c.order || []).filter(k => ks.includes(k)); ks.forEach(k => { if (!order.includes(k)) order.push(k); }); const f = a => (a || []).filter(k => ks.includes(k)), hide = f(c.hide), fM = f((c.forceM || []).concat(c.force || [])), fP = f((c.forceP || []).concat(c.force || [])); const own = layMobOwn(t); return { order, hide, fM, fP, hm: [...new Set((own ? f(own) : hide.concat(f(c.hideM))).concat(fM))], hp: [...new Set(hide.concat(f(c.hideP), fP))], hmShared: [...new Set(hide.concat(f(c.hideM)))], hpOwn: [...new Set(hide.concat(f(c.hideP)))] }; };   // fM · fP: 서버관리자가 '모든 기기(휴대폰)' · '모든 기기(PC)'에서 끈 칸 — 아이디 · 기기 상관없이 늘 숨겨요   // hm: 휴대폰(이 기기 설정이 있으면 그것) · hp: PC(공용)
 // 휴대폰 숨기기는 기기마다 따로 (이 기기에만 저장), PC 숨기기는 공용 저장소로 모든 기기에 같이 (사용자 요청 2026-11-27)
 const LAY_MOB_KEY = 'h5_lay_mob';
@@ -16995,6 +17053,103 @@ $('ktgo').onclick = async () => { const m = $('ktmsg'), b = ktCurBiz(); m.classN
   ktReset(); ktRenderList(); ktSyncSheet();
   m.className = 'msg ok'; m.textContent = eid ? '고친 내용을 저장했어요' : b.name + ' 주문을 ' + (days.length > 1 ? days.length + '개 날짜로 ' : '') + '저장했어요 · 배송일에 주문을 불러오면 엑셀에 자동으로 들어가요'; };
 function ktNo(L, day) { const pre = 'KT' + day.slice(2).replace(/-/g, '') + '-'; return pre + pad2(L.filter(o => String(o.no).startsWith(pre)).reduce((mx, o) => Math.max(mx, Number(String(o.no).slice(pre.length)) || 0), 0) + 1); }
+// ---------- 농장 택배 (사용자 요청 2026-12-05): 농장 카톡 글 붙여 넣기 → 받는 곳 · 품목 · 수량 읽기 → [반영] = 재고에서 빼기 · 엑셀 주문정리에 넣기(카톡 주문처럼) · 따로 엑셀 내려받기 ----------
+// 기록은 공용 stock/farm0 {list: [{id, at, by, day, to, bizId, items: [{key, v, unit, src}], s, x, ktId, undo}]} (최근 300) · 받는 곳은 거래처(stock/kakaobiz) 이름만
+const FM_ID = 'farm0', FM_CK = 'h5_fm_ck';
+const fmDoc = () => { const r = stock[FM_ID]; return r && r.kind === 'farmship' ? r : { kind: 'farmship', name: '__farmship', list: [] }; };
+let fmEd = {}, fmBiz = '', fmDay = '', fmDlDay = '', fmBusy = false, fmCk = (() => { try { return Object.assign({ s: true, x: true }, JSON.parse(localStorage.getItem(FM_CK) || '{}')); } catch (e) { return { s: true, x: true }; } })();
+const fmNz = s => String(s || '').replace(/\s+/g, '').toLowerCase();
+function fmFindKey(q, C) { q = String(q || '').trim(); if (!q) return null; const nq = fmNz(q); let x = C.find(i => fmNz(i.key) === nq); if (x) return x.key;
+  const H = C.map(i => ({ k: i.key, m: h5Match(i.key, q) })).filter(h => h.m >= 0).sort((a, b) => a.m - b.m || a.k.length - b.k.length); return H.length ? H[0].k : null; }
+function fmParse() { const tx = ($('fm-tx') || {}).value || '', L = tx.split('\n').map(s => s.trim()).filter(Boolean), C = stkCompute().items, items = [];
+  L.slice(1).forEach((l, i) => { const m = /^(.*?)[\s:×x*]*([\d.,]+\s*(?:kg|g|개|팩|봉|박스|ea)?)\s*$/i.exec(l); const nm = m ? m[1].trim() : l, raw = m ? m[2].replace(/,/g, '').replace(/\s*(개|팩|봉|박스|ea)$/i, '').trim() : '';
+    const e = fmEd[i] || {}, key = e.key !== undefined ? e.key : fmFindKey(nm, C); items.push({ i, src: l, nm, key, found: e.key === undefined && !!key, raw: e.raw !== undefined ? e.raw : raw }); });
+  return { to: L[0] || '', items }; }
+function fmQty(it) { const C = stkCompute().items, x = it.key && C.find(c => c.key === it.key); if (!x) return { x: null, err: '품목을 골라 주세요' }; if (!String(it.raw || '').trim()) return { x, err: '수량을 적어 주세요' };
+  const q = retParse(String(it.raw).trim(), x.key, sgUnit(x)); if (!q || q.err || !(q.v > 0)) return { x, err: (q && q.err) || '수량을 숫자로 적어 주세요' }; return { x, v: q.v }; }
+const fmBizOf = to => { const n = fmNz(to); if (!n) return null; return ktBiz.find(b => fmNz(b.name) === n) || ktBiz.find(b => fmNz(b.name).includes(n) || n.includes(fmNz(b.name))) || null; };
+const fmCurBiz = P => fmBiz ? ktBiz.find(b => b.id === fmBiz) || null : fmBizOf(P.to);
+const fmToday = () => isoDate(new Date());
+function fmItemHtml(it, C) { const r = fmQty(it), x = r.x, u = x ? sgUnit(x) : '개', w = stkIsW(u), after = x && r.v ? (x.cur || 0) - r.v : null;
+  return `<div class="fm-it" data-fmi="${it.i}"><div class="fm-src">카톡 글 <em>${esc(it.src)}</em> ${it.key ? (it.found ? '<span class="fm-ok">✓ 찾았어요</span>' : '') : '<span class="fm-bad">⚠ 재고 품목을 골라 주세요</span>'}</div>
+    <div class="fm-r1"><select data-fmkey="${it.i}" aria-label="재고 품목"><option value="">품목 고르기</option>${C.map(c => `<option value="${esc(c.key)}"${c.key === it.key ? ' selected' : ''}>${esc(c.key)}</option>`).join('')}</select><input data-fmq="${it.i}" value="${esc(it.raw)}" inputmode="${w ? 'text' : 'decimal'}" autocomplete="off" placeholder="${w ? '1kg' : '0'}" aria-label="수량" class="${it.raw && r.err && x ? 'bad' : ''}"><span class="u">${w ? '' : esc(u)}</span></div>
+    <div class="fm-stk" data-fmstk="${it.i}">${fmStkHtml(r, x)}</div></div>`; }
+function fmStkHtml(r, x) { if (!x) return ''; const u = sgUnit(x); if (r.err) return `<span class="w">${esc(r.err)}</span>`;
+  const after = (x.cur || 0) - r.v; return `재고 <b>${x.cur === null ? '미입력' : esc(stkShow(u, x.cur))}</b> → <b>${esc(stkShow(u, after))}</b> <span class="d">−${esc(stkShow(u, r.v))}</span>${!fmCk.s ? ' <span class="m">(재고에서 빼기 안 함)</span>' : x.cur === null ? ' <span class="w">재고를 먼저 넣어 주세요</span>' : after < 0 ? ' <span class="w">재고보다 많아요</span>' : ''}`; }
+function fmRender() { const res = $('fm-res'); if (!res) return; fmLogRender(); const a = document.activeElement; if (a && res.contains(a) && (a.tagName === 'INPUT' || a.tagName === 'SELECT')) return;
+  const P = fmParse(), C = stkCompute().items.filter(x => x.rec), b = fmCurBiz(P); if (!fmDay) fmDay = fmToday();
+  if (!P.to) { res.innerHTML = '<div class="fm-sh"><span class="fm-n">2</span><div><h2>확인하고 반영</h2><p>카톡 글을 붙여 넣으면 여기에 나와요</p></div></div><p class="fm-none">위 칸에 카톡 글을 붙여 넣어 주세요</p><p class="msg" id="fm-msg"></p>'; return; }
+  res.innerHTML = `<div class="fm-sh"><span class="fm-n">2</span><div><h2>확인하고 반영</h2><p>잘못 읽었으면 고쳐요</p></div></div>
+    <div class="fm-who"><span class="e" aria-hidden="true">📦</span><div class="w"><b>${esc(b ? b.name : P.to)}</b>${b ? '<small><span class="fm-ok">✓ 거래처에 있어요</span> · 주소 · 전화는 거래처 정보 그대로</small>' : '<small><span class="fm-bad">⚠ 거래처에 없어요</span> · 엑셀에 넣으려면 거래처를 고르거나 고객 관리 › 거래처에서 추가해요</small>'}</div>
+      <select id="fm-biz" aria-label="받는 곳 (거래처)"><option value="">${b ? '다른 거래처 고르기' : '거래처 고르기'}</option>${ktBiz.map(z => `<option value="${esc(z.id)}"${b && z.id === b.id ? ' selected' : ''}>${esc(z.name)}</option>`).join('')}</select></div>
+    ${P.items.length ? P.items.map(it => fmItemHtml(it, C)).join('') : '<p class="fm-none">둘째 줄부터 품목 · 수량을 적어 주세요 (예: 혼합 10)</p>'}
+    ${P.items.length ? `<div class="fm-row"><span class="lb">배송일</span><input type="date" id="fm-day" value="${esc(fmDay)}" aria-label="배송일"></div>
+    <div class="fm-chk"><label class="${fmCk.s ? 'on' : ''}"><input type="checkbox" data-fmck="s"${fmCk.s ? ' checked' : ''}><span><b>재고에서 빼기</b><small>[반영]을 누르면 재고에서 저절로 빠져요 · 재고 기록엔 '농장 택배 · ${esc(b ? b.name : P.to)}'</small></span></label>
+      <label class="${fmCk.x ? 'on' : ''}"><input type="checkbox" data-fmck="x"${fmCk.x ? ' checked' : ''}><span><b>엑셀 주문정리에 넣기</b><small>배송일 엑셀 주문정리 맨 위에 들어가요 (카톡 주문처럼 · 집계엔 안 들어가요) · 안 고르면 오른쪽 [농장 택배 엑셀]로 따로 내려받아요</small></span></label></div>
+    <button type="button" class="btn pri" id="fm-go">반영</button><p class="fm-note">두 칸 다 안 고르면 기록만 남아요</p>` : ''}<p class="msg" id="fm-msg"></p>`; }
+function fmLogRender() { const el = $('fm-log'); if (!el) return; const L = (fmDoc().list || []).slice().reverse(), ym = fmToday().slice(0, 7), M = L.filter(r => !r.undo && String(r.day || '').startsWith(ym)); if (!fmDlDay) fmDlDay = fmToday();
+  const C = stkCompute().items, uOf = it => it.unit || ((C.find(c => c.key === it.key) || {}).unit) || '개';
+  el.innerHTML = `<div class="fm-sh"><span class="fm-n">3</span><div><h2>농장 택배 기록</h2><p>농장과 정산할 때 보세요 · 잘못 넣었으면 되돌리기</p></div></div>
+    <div class="fm-tot"><div><b>${M.length}건</b><small>이번 달 농장 택배</small></div><div><b>${new Set(M.map(r => r.to)).size}곳</b><small>이번 달 받는 곳</small></div></div>
+    <div class="fm-lg">${L.length ? L.slice(0, 40).map(r => { const [, mm, dd] = String(r.day || '').split('-'); return `<div class="fm-lr${r.undo ? ' undo' : ''}"><span class="dt">${+mm}/${+dd}</span><span><b>${esc(r.to)}</b><small>${esc(r.items.map(it => it.key + ' ' + stkShow(uOf(it), it.v)).join(', '))}</small><small>${r.undo ? '<span class="fm-tg n">되돌림</span>' : (r.s ? '<span class="fm-tg s">재고 −</span>' : '<span class="fm-tg n">재고 그대로</span>') + (r.x ? '<span class="fm-tg s">엑셀 넣음</span>' : '<span class="fm-tg x">엑셀 따로</span>')}</small></span>${r.undo ? '<i></i>' : `<button type="button" class="ibtn iczno" data-fmundo="${esc(r.id)}" title="되돌리기" aria-label="${esc(r.to)} 되돌리기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>`}</div>`; }).join('') : '<p class="fm-none">아직 없어요</p>'}</div>
+    <div class="fm-dl"><input type="date" id="fm-dlday" value="${esc(fmDlDay)}" aria-label="내려받을 날"><button type="button" class="btn pri" id="fm-xl">농장 택배 엑셀</button></div>
+    <p class="fm-note">고른 날(배송일) 농장 택배만 <b>우리 엑셀 주문정리 모양 그대로</b> 한 파일로 따로 내려받아요 · [엑셀에 넣기]를 안 고른 것도 들어가요</p><p class="msg" id="fm-lmsg"></p>`; }
+function fmRefreshItem(i) { const P = fmParse(), it = P.items.find(t => t.i === i); if (!it) return; const r = fmQty(it), st = document.querySelector(`[data-fmstk="${i}"]`); if (st) st.innerHTML = fmStkHtml(r, r.x); const q = document.querySelector(`[data-fmq="${i}"]`); if (q) q.classList.toggle('bad', !!(it.raw && r.err && r.x)); }
+async function fmWrite(fn) { const d = JSON.parse(JSON.stringify(fmDoc())); d.list = d.list || []; fn(d.list); d.list = d.list.slice(-300); d.updatedAt = new Date().toISOString(); await stockWrite(FM_ID, d); }
+async function fmStock(x, dv, why, now) { let rec = x.rec ? JSON.parse(JSON.stringify(x.rec)) : null; if (!rec) return false; const after = (x.cur || 0) + dv;
+  rec.adj = (rec.adj || []).concat([{ at: now, d: dv, farm: 1 }]); rec.log = (rec.log || []).concat([{ at: now, t: dv < 0 ? 'out' : 'farmback', d: dv, why, farm: 1, after }]).slice(-300); rec.updatedAt = now; await stockWrite(x.id, rec); return true; }
+async function fmGo(btn) { const m = $('fm-msg'), P = fmParse(), b = fmCurBiz(P), to = b ? b.name : P.to, ck = Object.assign({}, fmCk), day = ($('fm-day') || {}).value || fmToday(); if (fmBusy) return;
+  const R = P.items.map(it => Object.assign({ it }, fmQty(it))), bad = R.find(r => r.err); m.className = 'msg';
+  if (!to) { m.className = 'msg err'; m.textContent = '받는 곳을 적어 주세요 (카톡 글 첫 줄)'; return; }
+  if (!R.length) { m.className = 'msg err'; m.textContent = '품목 · 수량을 적어 주세요'; return; }
+  if (bad) { m.className = 'msg err'; m.textContent = (bad.it.key || bad.it.nm) + ': ' + bad.err; return; }
+  const keys = R.map(r => r.x.key); if (new Set(keys).size !== keys.length) { m.className = 'msg err'; m.textContent = '같은 품목이 두 줄이에요 · 한 줄로 합쳐 주세요'; return; }
+  if (ck.s) { const no = R.find(r => r.x.cur === null || !r.x.rec); if (no) { m.className = 'msg err'; m.textContent = no.x.key + ' 재고를 먼저 넣어 주세요 (또는 [재고에서 빼기]를 꺼요)'; return; } const ov = R.filter(r => r.v > r.x.cur); if (ov.length) { m.className = 'msg err'; m.textContent = '재고보다 많아요: ' + ov.map(r => r.x.key + ' (재고 ' + stkShow(sgUnit(r.x), r.x.cur) + ')').join(', '); return; } }
+  if (ck.x && !b) { m.className = 'msg err'; m.textContent = '엑셀에 넣으려면 거래처를 골라 주세요 (주소가 필요해요) · 또는 [엑셀 주문정리에 넣기]를 꺼요'; return; }
+  try { ktWait(); } catch (er) { m.className = 'msg err'; m.textContent = er.message; return; }
+  if (!confirmTap(btn, 'fmgo', [ck.s ? '재고에서 빼고' : '', ck.x ? '엑셀에 넣어요' : '', !ck.s && !ck.x ? '기록만 남겨요' : ''].filter(Boolean).join(' · ') + ' · 한 번 더 누르면 반영해요')) return;
+  fmBusy = true; btn.disabled = true; const now = new Date().toISOString(), by = retWho(), id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); let ktId = '';
+  try { const why = '농장 택배 · ' + to;
+    if (ck.s) { const C = stkCompute().items; for (const r of R) { const x = C.find(c => c.key === r.x.key); await fmStock(x, -r.v, why, now); } }
+    if (ck.x) { ktId = 'k' + Date.now() + 'f'; const items = R.map(r => { const u = sgUnit(r.x); return stkIsW(u) ? { p: r.x.key, op: stkShow(u, r.v), q: 1 } : { p: r.x.key, op: '', q: Math.max(1, Math.round(r.v)) }; });
+      await ktWriteOrd(L => { L.push({ id: ktId, no: ktNo(L, day), st: 'saved', at: now, day, bizId: b.id, biz: b.name, rcv: b.rcv || '', phone: b.phone || '', zip: b.zip || '', addr: b.addr, note: '농장 택배', items, split: true, farm: 1 }); }); try { ktRenderList(); ktSyncSheet(); } catch (er) {} }
+    await fmWrite(L => L.push({ id, at: now, by, day, to, bizId: b ? b.id : '', items: R.map(r => ({ key: r.x.key, v: r.v, unit: sgUnit(r.x), src: r.it.src })), s: ck.s ? 1 : 0, x: ck.x ? 1 : 0, ktId }));
+    $('fm-tx').value = ''; fmEd = {}; fmBiz = ''; fmBusy = false; fmRender(); shareToast('반영했어요' + (ck.s ? ' · 재고에서 뺐어요' : '') + (ck.x ? ' · ' + day.slice(5).replace('-', '/') + ' 엑셀에 들어가요' : ' · 엑셀은 따로 내려받아요'));
+  } catch (er) { fmBusy = false; btn.disabled = false; m.className = 'msg err'; m.textContent = '반영하지 못했어요: ' + ((er && er.message) || er); } }
+async function fmUndo(fid) { const r = (fmDoc().list || []).find(z => z.id === fid); if (!r || r.undo) return; const now = new Date().toISOString(), m = $('fm-lmsg');
+  try { if (r.s) { const C = stkCompute().items; for (const it of r.items) { const x = C.find(c => c.key === it.key); if (x) await fmStock(x, it.v, '농장 택배 되돌림 · ' + r.to, now); } }
+    if (r.x && r.ktId) { const o = ktList.find(k => k.id === r.ktId); if (o && o.st !== 'done') { await ktWriteOrd(L => { const i = L.findIndex(k => k.id === r.ktId); if (i >= 0) L.splice(i, 1); }); try { ktRenderList(); ktSyncSheet(); } catch (er) {} } }
+    await fmWrite(L => { const z = L.find(q => q.id === fid); if (z) Object.assign(z, { undo: 1, undoAt: now, undoBy: retWho() }); }); fmRender(); shareToast('되돌렸어요' + (r.s ? ' · 재고를 다시 더했어요' : '') + (r.x ? ' · 엑셀에서도 뺐어요' : '')); }
+  catch (er) { if (m) { m.className = 'msg err'; m.textContent = '되돌리지 못했어요: ' + ((er && er.message) || er); } } }
+function fmSheetRows(H, list) { const fixed = new Map((rules.fixedValues || []).filter(f => String(f.col || '').trim()).map(f => [String(f.col).trim(), f.value])), out = [];
+  list.forEach((r, n) => { const b = ktBiz.find(z => z.id === r.bizId) || ktBiz.find(z => z.name === r.to) || {}, [y, mo, d] = String(r.day).split('-').map(Number), ph = b.phone || null, o = { no: 'FM' + String(r.day).slice(2).replace(/-/g, '') + '-' + pad2(n + 1), day: r.day, addr: b.addr || '' }, w = b.addr ? ktWx(o) : { t: null, p: null };
+    r.items.forEach((it, k) => { const u = it.unit || '개', wt = stkIsW(u), v = { '발주일': new Date(y, mo - 1, d), '주문번호': o.no, '주문상품명': it.key, '옵션': wt ? stkShow(u, it.v) : null, '수량': wt ? 1 : Math.max(1, Math.round(it.v)), '수령인': '*'.repeat(k) + (b.rcv || r.to), '우편번호': b.zip || null, '주소': b.addr || null,
+      '수령지전화': null, '전화번호': ph && !/^01/.test(ph.replace(/\D/g, '')) ? ph : null, '핸드폰': ph && /^01/.test(ph.replace(/\D/g, '')) ? ph : null, '비고': '농장 택배', '주문자': r.to, '예보기온(최저/최고)': w.t };
+      v[(rules.weather && rules.weather.col) || '포장방법'] = w.p; out.push(H.map(h => fixed.has(h) ? fixed.get(h) : (h in v ? v[h] : null))); }); });
+  return out; }
+async function fmXl() { const m = $('fm-lmsg'), day = ($('fm-dlday') || {}).value || fmToday(), list = (fmDoc().list || []).filter(r => !r.undo && r.day === day); m.className = 'msg';
+  if (!list.length) { m.className = 'msg err'; m.textContent = day.slice(5).replace('-', '/') + ' 배송일 농장 택배가 없어요'; return; }
+  try { let H = result && result.sheet1 && result.sheet1[0]; if (!H) { const r0 = CORE.process([HIST_HEAD, ['FM0', day, '-', '', 1, '', '', '']], rules, wxCtx()); H = r0.sheet1[0]; }
+    const wxHeads = new Set(['예보기온(최저/최고)', (rules.weather && rules.weather.col) || '포장방법']), keep = H.map((h, c) => wxHeads.has(String(h)) ? -1 : c).filter(c => c >= 0);
+    const aoa = [H].concat(fmSheetRows(H, list)).map(r => keep.map(c => r[c])); const ws = XLSX.utils.aoa_to_sheet(aoa, { cellDates: true, dateNF: 'yyyy-mm-dd' }); ws['!cols'] = keep.map(() => ({ wch: 14 }));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, '주문정리'); const nm = '농장택배_' + day + '.xlsx';
+    await saveFile(nm, new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); m.className = 'msg ok'; m.textContent = nm + ' 로 내려받았어요 · ' + list.length + '건'; }
+  catch (e) { if (e && e.code === 'declined') { m.textContent = '내려받기를 취소했어요'; return; } m.className = 'msg err'; m.textContent = '내려받지 못했어요: ' + ((e && (e.message || e.code)) || e); } }
+// 재고 복사 이미지 비고: 오늘(배송일) 농장 택배
+function fmMemoMap(day) { const M = new Map(); (fmDoc().list || []).filter(r => !r.undo && r.day === (day || fmToday())).forEach(r => r.items.forEach(it => { M.set(it.key, (M.has(it.key) ? M.get(it.key) + ', ' : '') + '🌾 ' + r.to + ' ' + stkShow(it.unit || '개', it.v)); })); return M; }
+document.addEventListener('input', e => { const t = e.target; if (!t.closest || !t.closest('#farmcard')) return;
+  if (t.id === 'fm-tx') { fmEd = {}; fmBiz = ''; const res = $('fm-res'); if (res) res.dataset.fmt = '1'; clearTimeout(fmRender._t); fmRender._t = setTimeout(fmRender, 150); return; }
+  if (t.dataset.fmq !== undefined) { const i = +t.dataset.fmq; fmEd[i] = Object.assign(fmEd[i] || {}, { raw: t.value }); fmRefreshItem(i); } });
+document.addEventListener('change', e => { const t = e.target; if (!t.closest || !t.closest('#farmcard')) return;
+  if (t.dataset.fmkey !== undefined) { const i = +t.dataset.fmkey; fmEd[i] = Object.assign(fmEd[i] || {}, { key: t.value || null }); t.blur(); fmRender(); return; }
+  if (t.id === 'fm-biz') { fmBiz = t.value; t.blur(); fmRender(); return; }
+  if (t.id === 'fm-day') { fmDay = t.value || fmToday(); return; }
+  if (t.id === 'fm-dlday') { fmDlDay = t.value || fmToday(); return; }
+  if (t.dataset.fmck) { fmCk[t.dataset.fmck] = t.checked; try { localStorage.setItem(FM_CK, JSON.stringify(fmCk)); } catch (er) {} t.blur(); fmRender(); } });
+document.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.fmq !== undefined) setTimeout(() => { const a = document.activeElement; if (!(a && a.closest && a.closest('#fm-res') && a.tagName === 'INPUT')) fmRender(); }, 0); });
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#fm-go,#fm-xl,[data-fmundo]'); if (!t) return;
+  if (t.id === 'fm-go') return fmGo(t); if (t.id === 'fm-xl') return fmXl();
+  if (t.dataset.fmundo) { if (!confirmTap(t, 'fmundo' + t.dataset.fmundo, '한 번 더 누르면 되돌려요 (재고 다시 더하기 · 엑셀에서 빼기)')) return; fmUndo(t.dataset.fmundo); } });
 $('ktlist').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const k = Object.keys(b.dataset).find(x => /^kt(out|in|inday|ed|rm)$/.test(x)); if (!k) return; const id = b.dataset[k];
   if (k === 'kted') { const o = ktList.find(x => x.id === id); if (!o) return; ktEditId = id; ktItems = o.items.map(it => Object.assign({}, it)); if (ktBiz.some(x => x.id === o.bizId)) $('ktbiz').value = o.bizId; ktRenderBiz(); ktDays = [o.day]; $('ktchips').dataset.touched = '1'; $('ktnote').value = o.note || ''; $('ktsplit').checked = o.split !== false; ktRenderItems(); ktRenderDays();
     $('ktgo').title = '고친 내용 저장'; $('ktgo').setAttribute('aria-label', '고친 내용 저장'); $('ktcancel').classList.remove('hidden'); $('ktmsg').className = 'msg'; $('ktmsg').textContent = o.no + ' 고치는 중 · 저장 아이콘을 누르면 바뀌어요'; $('ktitems').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
