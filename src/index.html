@@ -8935,7 +8935,10 @@ function mnAnc(O, c) { let b = MN_ANC[O]; if (!b) { b = document.createElement('
   const o = c.tabs[O] || {}, nm = mnTabName(O, c), tb = document.querySelector(`.navs .tabs .tab[data-t="${O}"]`);
   const h = (mnHas(o.ic) ? mnIcHtml(o.ic) : `<i class="mn-tic" style="--ic:${esc(tb ? getComputedStyle(tb).getPropertyValue('--ic').trim() : '')}"></i>`) + `<span>${esc(nm)}</span>`;
   if (b.innerHTML !== h) b.innerHTML = h; b.title = nm + ' (원래 화면)'; b.setAttribute('aria-label', nm + ' 원래 화면'); return b; }
-function mnApply() { mnInit(); const c = mnCfg(); if (!mnPT0) mnPT0 = Object.assign({}, PAGE_TITLE); mnCustSync(c);
+let mnMvSig = null;
+function mnApply() { mnInit(); const c = mnCfg(); if (!mnPT0) mnPT0 = Object.assign({}, PAGE_TITLE);
+  { const sig = mnBtns.filter(x => mnTo(c, x.id) !== x.home).map(x => x.id).join(); if (mnMvSig !== null && sig !== mnMvSig) { mnMvSig = sig; try { layApply(); return; } catch (e) {} } mnMvSig = sig; }   // 옮긴 하위 메뉴가 바뀌면 숨기기 설정을 다시 (layApply가 mnApply를 다시 불러요)
+  mnCustSync(c);
   const nav = document.querySelector('.navs .tabs'); if (nav) { const ord = mnOrd(c); let at = nav.querySelector('.tab[data-t=home]'); ord.forEach(t => { const b = nav.querySelector(`.tab[data-t="${t}"]`); if (b && at) { at.after(b); at = b; } }); }
   document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => { const t = b.dataset.t, o = c.tabs[t] || {}, n = o.n || b.dataset.n0 || mnTabName(t, c), tn = [...b.childNodes].find(x => x.nodeType === 3 && x.nodeValue.trim()); if (tn && tn.nodeValue !== n) tn.nodeValue = n; b.setAttribute('aria-label', n); b.title = n; PAGE_TITLE[t] = o.n || mnPT0[t] || mnTabName(t, c);
     if (o.ic && MN_IC[o.ic]) b.style.setProperty('--ic', mnIcUrl(o.ic)); else if (mnIsC(t) && !MN_EM[o.ic]) b.style.setProperty('--ic', mnIcUrl('folder')); else b.style.removeProperty('--ic'); const em = MN_EM[o.ic]; b.classList.toggle('emo-ic', !!em); if (em) b.dataset.emo = em; else delete b.dataset.emo; });
@@ -15526,7 +15529,11 @@ function layMobSet(t, arr) { try { const o = JSON.parse(localStorage.getItem(LAY
 const layMob = () => { try { return matchMedia('(max-width:999px)').matches; } catch (e) { return false; } };   // 아래쪽 메뉴가 나오는 화면 = 휴대폰
 try { matchMedia('(max-width:999px)').addEventListener('change', () => layApply()); } catch (e) {}
 function layApply() {
-  Object.entries(LAY).forEach(([t, L]) => { const sec = $(L.sec); if (!sec) return; const c = layCfg(t), els = {};
+  try { mnInit(); } catch (e) {}
+  Object.entries(LAY).forEach(([t, L]) => { const sec = $(L.sec); if (!sec) return; const c0 = layCfg(t), els = {};
+    // 다른 메뉴로 옮긴 하위 메뉴(예: 정리 › 들어온 주문 → 집계 보기)는 원래 메뉴의 숨기기(📱 · 🖥)를 따르지 않아요 — 서버관리자 '모든 기기 끄기'만 따라요 (사용자 요청 2026-12-05: 화면을 줄이면 옮긴 메뉴가 없어졌어요)
+    const mvK = new Set(), mvS = new Set(); Object.entries(LAY_SUB[t] || {}).forEach(([sub, ks]) => { let o = t; try { o = mnOwnerOf(t, sub); } catch (e) {} if (o !== t) { mvS.add(sub); ks.forEach(k => mvK.add(k)); } });
+    const c = mvK.size ? Object.assign({}, c0, { hm: c0.hm.filter(k => !mvK.has(k) || c0.fM.includes(k)), hp: c0.hp.filter(k => !mvK.has(k) || c0.fP.includes(k)) }) : c0;
     L.items.forEach(([k, , sel]) => { els[k] = [...sec.querySelectorAll(sel)].filter(e => e.parentNode === sec); });
     let mark = sec._layMark; if (!mark) { const first = L.items.map(i => els[i[0]][0]).filter(Boolean).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1)[0]; if (!first) return; mark = document.createComment('lay'); sec.insertBefore(mark, first); sec._layMark = mark; }
     let at = mark; c.order.forEach(k => (els[k] || []).forEach(e => { at.parentNode.insertBefore(e, at.nextSibling); at = e; }));
