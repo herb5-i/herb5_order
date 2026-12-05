@@ -3976,6 +3976,95 @@ html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root b
 .sgx-gb:last-child{margin-bottom:0}
 .sgx-gb>.sgx-r:first-child{border-top:0}
 .sgx-r.red,.sgx-r.amb{background:none!important}
+
+/* 주문 집계 = 칸 맞춘 표 + 🏪 가게 판매 (사용자 요청 2026-12-05 · 품목마다 진한 테두리 · 이름은 맨 위 한 줄) */
+.sxw{container-type:inline-size}
+.sx{--sxb:#7a8580;--shop:#7048e8;--shopbg:#f3f0ff;--sxw:96px;--sxp:62px;--sxs:92px;--sxn:72px;--sxl:96px}
+html.dark .sx,html.dark .sx-sb,html.dark .sx-ex{--sxb:#6b7570;--shop:#9d85ff;--shopbg:#2a2447}
+.sx-sb,.sx-ex{--shop:#7048e8;--shopbg:#f3f0ff}
+.sx-r{display:grid;grid-template-columns:minmax(0,1fr) var(--sxw) var(--sxp);align-items:center;font-size:14.5px}
+.sx.lv .sx-r{grid-template-columns:minmax(0,1fr) var(--sxw) var(--sxp) var(--sxs) var(--sxn) var(--sxl)}
+.sx-r>div{padding:0 10px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:0}
+.sx-r>div:first-child{text-align:left;white-space:normal}
+.sx-hd{font-size:13px;color:var(--mute);padding:0 0 6px}
+.sx-hd .sx-w,.sx-hd .sx-p{text-align:center}.sx-hd .sx-p{color:var(--shop);font-weight:700}
+.sx-gb{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.sx-gb:last-child{margin-bottom:0}
+.sx-gb>.sx-r{min-height:50px;border-top:1px solid var(--line)}
+.sx-gb>.sx-r:first-child{border-top:0}
+.sx-gh{background:var(--acc2,#f3f7f1);min-height:44px!important}
+html.dark .sx-gh{background:rgba(143,191,127,.08)}
+.sx-gh .sx-nm b{font-size:15.5px;color:var(--acc)}
+.sx-nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;word-break:keep-all;overflow-wrap:break-word}
+.sx-nm small{font-size:12.5px;color:var(--mute);white-space:nowrap}.sx-nm small.sx-ms{display:none;flex-basis:100%;font-size:12px}
+.sx-it .sx-nm b{font-weight:700}.sx-it.op .sx-nm{padding-left:22px}.sx-it.op .sx-nm b{font-weight:600}
+.sx-it.star{background:#fff8e1}html.dark .sx-it.star{background:rgba(255,193,7,.08)}
+.sx-it.onlynew .sx-nm b{color:var(--mute)}
+.sx-it.hit{background:var(--shopbg)}
+.sx-w{display:flex;justify-content:center}
+.sx-w b{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:34px;padding:0 6px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:16px;font-weight:800}
+.sx-w b.z{color:var(--mute);font-weight:500}
+.sx-it.hit .sx-w b{border:2px solid var(--shop)}
+.sx-p{display:flex;justify-content:center;align-items:center}
+.sx-ps{color:var(--shop);font-weight:800}
+.sx-z{color:var(--mute)}
+.sx-add{border:1.5px dashed var(--shop);color:var(--shop);background:none;border-radius:8px;font:inherit;font-size:13px;font-weight:700;min-width:34px;height:28px;padding:0 6px;cursor:pointer;line-height:1;margin:0}
+.sx-add.has{border-style:solid;background:var(--shopbg)}
+.sx-add.open{border-style:solid;background:var(--shop);color:#fff}
+.sx-s small.sx-sd{display:block;font-size:11.5px;color:var(--shop);font-weight:600}
+.sx-n.on{color:#d9480f;font-weight:700}html.dark .sx-n.on{color:#ffa94d}
+.sx-n:not(.on){color:var(--mute)}
+.sx-lf.bad{color:#c0392b;font-weight:800}html.dark .sx-lf.bad{color:#ff7a6b}
+.sx-lf.zero{color:#b7791f;font-weight:700}html.dark .sx-lf.zero{color:#f0b94a}
+.sx .sm{display:none}
+.sx-ex{background:var(--shopbg);border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.sx-ex .tt{font-weight:700;color:var(--shop);font-size:14px;flex-basis:100%}
+.sx-qty{display:flex;align-items:center;gap:6px}
+.sx-qty button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;cursor:pointer;padding:0;margin:0}
+.sx-qty output{min-width:30px;text-align:center;font-size:18px;font-weight:800}
+.sx-how{display:flex;gap:6px;flex-wrap:wrap}
+.sx-how label{display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:6px 12px;cursor:pointer;font-size:13.5px;margin:0}
+.sx-how label.on{border-color:var(--shop);color:var(--shop);font-weight:700}
+.sx-how input{accent-color:var(--shop);margin:0;width:16px;height:16px}
+.sx-btns{display:flex;gap:6px;margin-left:auto}
+.sx-btns .btn{margin:0;white-space:nowrap}
+.sx-ex .sx-btns .btn.pri{background:var(--shop)!important;border-color:var(--shop)!important;color:#fff!important;box-shadow:none!important}
+.sx-ex .sx-btns .btn.pri.danger{background:#c0392b!important;border-color:#c0392b!important}
+.sx-sb{background:var(--card);border:1.5px solid var(--shop);border-radius:12px;padding:0 14px;margin:0 0 12px}
+html.dark .sx-sb{--shop:#9d85ff;--shopbg:#2a2447}
+.sx-sb.none{border-style:dashed;border-color:var(--line);color:var(--mute);font-size:13.5px;padding:10px 14px}
+.sx-sb.none b{color:var(--shop)}
+.sx-sb summary{list-style:none;cursor:pointer;padding:10px 0;font-size:14px;display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap}
+.sx-sb summary::-webkit-details-marker{display:none}
+.sx-sb summary>b{color:var(--shop)}
+.sx-sb summary .ls{color:var(--mute);font-size:13px}
+.sx-sb summary .ar{margin-left:auto;color:var(--mute);font-size:12.5px;white-space:nowrap}
+.sx-sb summary .ar::after{content:" ▾"}.sx-sb[open] summary .ar::after{content:" ▴"}
+.sx-log{list-style:none;margin:0;padding:0}
+.sx-log li{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.sx-log time{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums;flex:none}
+.sx-log .t{flex:1;min-width:0}.sx-log .t small{display:block;color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+.sx-log .tg{font-size:11.5px;border-radius:999px;padding:1px 8px;white-space:nowrap;background:var(--shopbg);color:var(--shop);flex:none}
+.sx-log .tg.st{background:var(--line);color:var(--mute)}
+.sx-log .ibtn{flex:none;width:32px;height:32px}
+.sx-mon{font-size:12.5px;color:var(--mute);margin:4px 0 10px}
+@container (max-width:640px){
+ .sx{--sxw:56px;--sxp:44px;--sxs:0px;--sxn:36px;--sxl:62px}
+ .sx-r{font-size:13.5px}.sx-r>div{padding:0 5px}.sx-r>div:first-child{padding-left:11px}
+ .sx.lv .sx-r>.sx-s{overflow:hidden;padding:0!important;visibility:hidden}
+ .sx-nm small.sx-ms{display:block}
+ .sx.lv .sx-gh .sx-nm small,.sx-hd{font-size:12px}
+ .sx-it.op .sx-nm{padding-left:16px}
+ .sx-w b{min-width:44px;height:32px;font-size:15px}
+ .sx-add{min-width:30px;padding:0 4px}
+ .sx .lg{display:none}.sx .sm{display:inline}
+ .sx-btns{margin-left:0;width:100%}.sx-btns .btn{flex:1}
+}
+@container (max-width:340px){
+ .sx{--sxw:46px;--sxp:38px;--sxn:30px;--sxl:54px}
+ .sx-r{font-size:12.5px}.sx-r>div{padding:0 3px}
+ .sx-w b{min-width:38px}
+}
 </style>
 </head>
 <body>
@@ -11021,7 +11110,8 @@ function renderSum() {
   const tm = iso => new Date(iso).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
   $('sslot').innerHTML = sumSel ? [['am', '오전'], ['pm', '오후'], ['all', '하루 전체']].map(([k, l]) => {
     const has = k === 'all' || b[k], n = has ? uplOrders(sumSel, k) : 0;
-    return `<button data-sslot="${k}" class="${sumSlot === k ? 'on' : ''}" ${has ? '' : 'disabled'}><b>${l}</b><span>${has ? n + '건' + (k !== 'all' ? ' · ' + tm(b[k].at) : '') : '업로드 없음'}</span></button>`;
+    const sp = has && sumSel && shopIn(sumSel, k) ? shopDay(sumSel).filter(x => x.re).reduce((a, x) => a + x.q, 0) : 0;
+    return `<button data-sslot="${k}" class="${sumSlot === k ? 'on' : ''}" ${has ? '' : 'disabled'}><b>${l}</b><span>${has ? n + '건' + (k !== 'all' ? ' · ' + tm(b[k].at) : '') + (sp ? ' · 가게 +' + sp : '') : '업로드 없음'}</span></button>`;
   }).join('') : '';
   $('sumshare').innerHTML = sumSel ? shareBtns('sum') : '';
   const del = $('sdel'); del.classList.toggle('hidden', !sumSel); delete del.dataset.sure; del.classList.remove('danger'); del.innerHTML = IC.trash; del.title = sumSel ? fmtDay(sumSel) + ' 기록 지우기' : '';
@@ -11030,7 +11120,7 @@ function renderSum() {
   let live = null; if (res && sumSel === isoDate(new Date()) && ostOn()) { incEnsure(); sumLiveTick(); try { live = sumLiveCalc(sumSel, sumSlot); } catch (e) { live = null; } }
   const liveErr = res && !live && sumSel === isoDate(new Date()) && ostOn() ? `<div class="sumlive"><span>${incErr ? '⚠ 새 주문을 못 불러왔어요: ' + esc(incErr) : '카페24 배송준비중 주문을 불러오는 중…'}</span>${sumReBtn()}</div>` : '';
   const pastBar = past ? (() => { const l = sumPastLeft(); return `<div class="sumpastbar" role="status"><span class="ic" aria-hidden="true">⚠️</span><div><b>지금 ${esc(fmtDay(sumSel))} 기록을 보고 있어요</b><span>오늘 작업할 양이 아니에요 · <b id="sumpastleft">${sumPastTxt(l)}</b> 뒤 저절로 오늘로 돌아가요</span></div></div>`; })() : '';
-  body.innerHTML = res ? pastBar + liveErr + sumCards(res.sheet3, live).html : '<div class="card sumempty">' + (sumSel ? '이 날 기록을 지금 규칙으로 정리하지 못했어요.' : '정리 탭에서 원본 엑셀을 올리면 날짜별로 저장돼요.<br>달력에서 날짜를 누르면 그날 집계가 나와요.') + '</div>';
+  body.innerHTML = res ? pastBar + liveErr + sumTable(res.sheet3, live, { day: sumSel, slot: sumSlot, can: sumSel === isoDate(new Date()) && !past }) : '<div class="card sumempty">' + (sumSel ? '이 날 기록을 지금 규칙으로 정리하지 못했어요.' : '정리 탭에서 원본 엑셀을 올리면 날짜별로 저장돼요.<br>달력에서 날짜를 누르면 그날 집계가 나와요.') + '</div>';
 }
 let ufPick = new Set();
 function renderUFiles() {
@@ -11190,6 +11280,12 @@ function sumCards(sheet3, live) {
 // ---------- 집계 보기 (오늘): 작업할 양 → 재고 → 새 주문(카페24 배송준비중 중 아직 정리 안 함) → 남은 재고 ----------
 // 재고 = 지금 재고 + 이 날 정리분으로 이미 빠진 양 (정리 전 재고), 남은 재고 = 재고 − 작업할 양 − 새 주문.
 // 로즈마리 · 타임 · 애플민트처럼 여러 옵션이 재고 하나를 같이 쓰면 재고 · 남은 재고는 그 재고의 첫 줄에만 한 번 적어요.
+// 주문 줄(상품명 · 옵션 · 수량) → 재고 품목과 양 [[key, 양]] (집계 보기 · 가게 판매가 같이 써요)
+function sumKeyFn() { const today = isoDate(new Date()); let comp = { items: [] }; try { comp = stkCompute(); } catch (e) {}
+  const byKey = new Map(comp.items.map(x => [x.key, x])), claim = stkClaimer([...byKey.keys()]), alias = stkAliasFn();
+  const keyOf = (n, o, q) => { const out = []; stkRowUse({ p: n, op: o, q, n: '' }, today).forEach(([n2, o2, q2]) => { const u = { key: stkK(stkBase(n2, o2)), n: n2, o: o2, g: gramOf(o2), q: q2 }, to = alias(u) || claim(u), x = to ? byKey.get(to) : null;
+    if (x && x.rec) out.push([x.key, x.urule ? stkUnitAmt(x.urule, u) : stkIsW(x.unit) ? (u.g === null ? 0 : u.g * u.q) : u.q]); else out.push([null, 0]); }); return out; };
+  return { byKey, keyOf }; }
 function sumLiveCalc(day, slot) {
   if (!incD) return null;
   const done = new Set(); Object.keys(upl).filter(d => d >= isoDate(new Date(Date.now() - 7 * 864e5)) || d === day).forEach(d => ['am', 'pm'].forEach(sl => ((upl[d][sl] && upl[d][sl].rows) || []).forEach(x => { if (x.o) done.add(String(x.o)); })));
@@ -11197,10 +11293,7 @@ function sumLiveCalc(day, slot) {
   const rows = [HIST_HEAD], today = isoDate(new Date()); let nOrd = 0;
   (incD.orders || []).forEach(o => { if (done.has(String(o.order_id))) return; nOrd++; (o.items || []).forEach(i => rows.push([o.order_id, today, i.product_name || '', i.option_value || '', Number(i.quantity) || 0, '', '', i.additional_option_value || ''])); });
   let sh3 = []; try { sh3 = rows.length > 1 ? CORE.process(rows, rules, { regions: {}, places: {} }).sheet3.slice(1) : []; } catch (e) { sh3 = []; }
-  let comp = { items: [] }; try { comp = stkCompute(); } catch (e) {}
-  const byKey = new Map(comp.items.map(x => [x.key, x])), claim = stkClaimer([...byKey.keys()]), alias = stkAliasFn();
-  const keyOf = (n, o, q) => { const out = []; stkRowUse({ p: n, op: o, q, n: '' }, today).forEach(([n2, o2, q2]) => { const u = { key: stkK(stkBase(n2, o2)), n: n2, o: o2, g: gramOf(o2), q: q2 }, to = alias(u) || claim(u), x = to ? byKey.get(to) : null;
-    if (x && x.rec) out.push([x.key, x.urule ? stkUnitAmt(x.urule, u) : stkIsW(x.unit) ? (u.g === null ? 0 : u.g * u.q) : u.q]); else out.push([null, 0]); }); return out; };
+  const { byKey, keyOf } = sumKeyFn();
   const ded = new Map(); byKey.forEach(x => { let v = 0; x.batches.forEach(b => { if (b.day === day && (slot === 'all' || b.slot === slot)) v += b.q; }); ded.set(x.key, v); });
   const newQ = new Map(); sh3.forEach(([n, o, q]) => { const k = String(n ?? '').trim() + '\u0001' + String(o ?? '').trim(); newQ.set(k, (newQ.get(k) || 0) + (Number(q) || 0)); });
   return { byKey, keyOf, ded, newQ, nOrd, at: incD.at };
@@ -11231,6 +11324,103 @@ function sumCardsLive(groups, L) {
   }).join('') + '</div>';
   return { html, total: all };
 }
+// ---------- 주문 집계 = 칸 맞춘 표 + 🏪 가게 판매 (사용자 요청 2026-12-05) ----------
+// 품목마다 진한 테두리 칸 · 옵션이 여러 개면 품목 이름은 맨 위 한 줄에만(재고 · 남은 재고도 그 줄) · 가게 칸 ＋ → 그 줄 아래 펼침(수량 · 방법) → 적기
+// 가게 판매 기록 = 공용 stock/shop0 {kind:'shopsale', list: [{id, at, by, day, n, o, q, re, ks: [[재고 품목, 양]], undo}]} · 재고는 적는 순간 빠져요(log t 'out' · shop:1, 되돌림 'shopback')
+// re(만들어 둔 걸 팔았어요) = 작업할 양에 더해요 · 재고에서 덜어 판 건 재고만 · 그날 가장 마지막 시간 칸(오후가 있으면 오후)과 하루 전체에 보여요
+const SHOP_ID = 'shop0';
+const shopDoc = () => { const r = stock[SHOP_ID]; return r && r.kind === 'shopsale' ? r : { kind: 'shopsale', name: '__shopsale', list: [] }; };
+const shopDay = d => (shopDoc().list || []).filter(x => x.day === d && !x.undo);
+const shopSlotOf = d => ((upl[d] || {}).pm ? 'pm' : 'am');
+const shopIn = (d, sl) => sl === 'all' || sl === shopSlotOf(d);
+const shopRk = (n, o) => String(n ?? '').trim() + '\u0001' + String(o ?? '').trim();
+let shopOpen = '', shopQn = 1, shopHow = 're', shopBusy = false;
+function sumTable(sheet3, L, sh) {
+  const groups = new Map(), rk = i => shopRk(i.name, i.opt);
+  sheet3.slice(1).forEach(row => { const [nm, opt, qty] = row, name = String(nm || ''), g = groupOf(name); if (!groups.has(g)) groups.set(g, []); groups.get(g).push({ name, opt: opt || '', qty: Number(qty) || 0, star: name.startsWith('★') }); });
+  const seen = new Set(); groups.forEach(items => items.forEach(i => seen.add(rk(i))));
+  const addOnly = (k, f) => { if (seen.has(k)) return; seen.add(k); const [n, o] = k.split('\u0001'), g = groupOf(n); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(Object.assign({ name: n, opt: o, qty: 0, star: n.startsWith('★') }, f)); };
+  if (L) L.newQ.forEach((q, k) => addOnly(k, { onlyNew: true }));
+  const sales = sh.day ? shopDay(sh.day) : [], show = sh.day && shopIn(sh.day, sh.slot), shQ = new Map();
+  if (show) sales.forEach(x => { if (x.re) { const k = shopRk(x.n, x.o); shQ.set(k, (shQ.get(k) || 0) + x.q); addOnly(k, { onlyShop: true }); } });
+  const soldK = new Map(); if (show) sales.forEach(x => (x.ks || []).forEach(([k, a]) => { if (k) soldK.set(k, (soldK.get(k) || 0) + a); }));
+  const work = new Map(), nw = new Map();
+  groups.forEach(items => items.forEach(i => { i.sh = shQ.get(rk(i)) || 0; i.nw = L ? (L.newQ.get(rk(i)) || 0) : 0; if (!L) return;
+    const W = i.qty ? L.keyOf(i.name, i.opt, i.qty) : [], N = i.nw ? L.keyOf(i.name, i.opt, i.nw) : [], ks = new Set(W.concat(N).map(a => a[0]));
+    i.key = ks.size === 1 && !ks.has(null) ? [...ks][0] : (ks.size ? null : (L.keyOf(i.name, i.opt, 1)[0] || [null])[0]);
+    W.forEach(([k, a]) => { if (k) work.set(k, (work.get(k) || 0) + a); }); N.forEach(([k, a]) => { if (k) nw.set(k, (nw.get(k) || 0) + a); }); }));
+  // 재고 · 남은 재고 (가게 판매는 재고에서 이미 빠져 있어요 → 다시 만들 양은 남은 재고에서 또 빼지 않아요)
+  const stk = k => { const x = k && L && L.byKey.get(k); if (!x) return null; const st = (x.cur || 0) + (L.ded.get(x.key) || 0), left = st - (work.get(x.key) || 0) - (nw.get(x.key) || 0), r = v => stkIsW(x.unit) ? Math.round(v) : Math.round(v * 100) / 100, sd = soldK.get(x.key) || 0;
+    return `<div class="sx-s">${esc(stkShow(x.unit, r(st)))}${sd ? `<small class="sx-sd">가게 −${esc(stkShow(x.unit, r(sd)))}</small>` : ''}</div><div class="sx-n"></div><div class="sx-lf${left < 0 ? ' bad' : left === 0 ? ' zero' : ''}">${left < 0 ? esc(stkShow(x.unit, r(-left))) + ' 부족' : esc(stkShow(x.unit, r(left)))}</div>`; };
+  const blank = '<div class="sx-s"></div><div class="sx-n"></div><div class="sx-lf"></div>';
+  const stTx = k => { const x = k && L && L.byKey.get(k); if (!x) return ''; const st = (x.cur || 0) + (L.ded.get(x.key) || 0), r = v => stkIsW(x.unit) ? Math.round(v) : Math.round(v * 100) / 100; return `<small class="sx-ms">재고 ${esc(stkShow(x.unit, r(st)))}</small>`; };
+  const nwC = i => `<div class="sx-n${i.nw ? ' on' : ''}">${i.nw ? '+' + i.nw : '–'}</div>`;
+  const LB = (a, b) => `<span class="lg">${a}</span><span class="sm">${b}</span>`;
+  let all = 0;
+  const hd = `<div class="sx-r sx-hd" aria-hidden="true"><div>품목</div><div class="sx-w">${LB('작업할 양', '작업')}</div><div class="sx-p">가게</div>${L ? `<div class="sx-s">재고</div><div class="sx-n">${LB('새 주문', '새')}</div><div class="sx-lf">${LB('남은 재고', '남음')}</div>` : ''}</div>`;
+  const shown = new Set();
+  const body = [...groups.entries()].map(([g, items]) => {
+    const one = items.length === 1, tot = items.reduce((a, b) => a + b.qty + b.sh, 0); all += tot;
+    const grams = items.every(i => gramOf(i.opt) !== null) ? items.reduce((a, i) => a + gramOf(i.opt) * (i.qty + i.sh), 0) : null;
+    const keys = L ? new Set(items.map(i => i.key)) : new Set(), oneKey = L && !one && keys.size === 1 && !keys.has(null) && !keys.has(undefined) ? [...keys][0] : null;
+    let head = '';
+    if (!one) { const sc = oneKey ? (stk(oneKey) || blank) : (L ? blank : ''); if (oneKey) shown.add(oneKey);
+      head = `<div class="sx-r sx-gh"><div class="sx-nm"><b>${esc(g)}</b><small>${tot}개${grams ? ' · ' + fmtG(grams) : ''}</small>${oneKey ? stTx(oneKey) : ''}</div><div class="sx-w"></div><div class="sx-p"></div>${sc}</div>`; }
+    const pre = g + ' ';
+    const rows = items.map(i => { const k = rk(i), full = (i.name + (i.opt ? ' ' + i.opt : '')).trim(), lbl = one ? full : (i.name !== g ? (i.name.startsWith(pre) ? i.name.slice(pre.length) : i.name) + (i.opt ? ' ' + i.opt : '') : (i.opt || i.name)), w = i.qty + i.sh, open = sh.can && shopOpen === k;
+      let sc = '', ms = ''; if (L) { if (i.key && !shown.has(i.key)) { shown.add(i.key); sc = stk(i.key) || blank; ms = stTx(i.key); sc = sc.replace('<div class="sx-n"></div>', nwC(i)); } else sc = '<div class="sx-s"></div>' + nwC(i) + '<div class="sx-lf"></div>'; }
+      const sp = sh.can ? `<button type="button" class="sx-add iczno${i.sh ? ' has' : ''}${open ? ' open' : ''}" data-shopadd="${esc(k)}" aria-expanded="${open}" aria-label="${esc(full)} 가게 판매 적기${i.sh ? ' (지금 +' + i.sh + ')' : ''}">${i.sh ? '+' + i.sh : '＋'}</button>` : (i.sh ? `<b class="sx-ps">+${i.sh}</b>` : '<span class="sx-z">–</span>');
+      return `<div class="sx-r sx-it${one ? '' : ' op'}${i.star ? ' star' : ''}${i.sh ? ' hit' : ''}${i.onlyNew ? ' onlynew' : ''}"><div class="sx-nm"><b>${esc(lbl)}</b>${ms}</div><div class="sx-w"><b class="${w ? '' : 'z'}">${w}</b></div><div class="sx-p">${sp}</div>${sc}</div>` + (open ? shopExHtml(i.name, i.opt, full) : ''); }).join('');
+    return `<div class="sx-gb">${head}${rows}</div>`; }).join('');
+  const liveBar = L ? `<div class="sumlive"><span>카페24 배송준비중 · 아직 정리 안 한 주문 <b>${L.nOrd}건</b> · ${new Date(L.at).toTimeString().slice(0, 5)}</span>${sumReBtn()}</div>` : '';
+  return liveBar + shopBarHtml(sh, sales) + `<div class="sxw"><div class="sx${L ? ' lv' : ''}${sh.can ? ' can' : ''}">${hd}${body}</div></div>`;
+}
+function shopExHtml(n, o, full) {
+  return `<div class="sx-ex" role="group" aria-label="${esc(full)} 가게 판매"><span class="tt">🏪 ${esc(full)} · 가게에서 판 수량</span>
+    <div class="sx-qty"><button type="button" class="iczno" data-shopq="-1" aria-label="하나 빼기">−</button><output id="shop-qn">${shopQn}</output><button type="button" class="iczno" data-shopq="1" aria-label="하나 더하기">＋</button></div>
+    <div class="sx-how"><label class="${shopHow === 're' ? 'on' : ''}"><input type="radio" name="shophow" value="re"${shopHow === 're' ? ' checked' : ''}><span>만들어 둔 걸 팔았어요 → 다시 만들기</span></label><label class="${shopHow === 'st' ? 'on' : ''}"><input type="radio" name="shophow" value="st"${shopHow === 'st' ? ' checked' : ''}><span>재고에서 덜어 팔았어요</span></label></div>
+    <div class="sx-btns"><button type="button" class="btn" data-shopx="1">닫기</button><button type="button" class="btn pri" data-shopgo="1">적기</button></div></div>`;
+}
+function shopBarHtml(sh, sales) {
+  if (!sh.day || (!sh.can && !sales.length)) return '';
+  if (!sales.length) return '<div class="sx-sb none">🏪 가게에서 팔았으면 그 줄의 <b>＋</b>를 눌러요</div>';
+  const nm = x => (x.n + (x.o ? ' ' + x.o : '')).trim(), tm = at => { const d = new Date(at); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  const last = sales.slice(-2).map(x => nm(x) + ' ' + x.q).join(' · ') + (sales.length > 2 ? ' …' : '');
+  const C = (() => { try { return stkCompute().items; } catch (e) { return []; } })(), uOf = k => { const x = C.find(c => c.key === k); return x ? x.unit || 'g' : '개'; };
+  const M = new Map(), ym = sh.day.slice(0, 7); (shopDoc().list || []).filter(x => !x.undo && String(x.day).startsWith(ym)).forEach(x => M.set(x.n, (M.get(x.n) || 0) + x.q));
+  return `<details class="sx-sb"${shopLogOpen ? ' open' : ''}><summary>🏪 <b>오늘 가게 판매 ${sales.length}건</b><span class="ls">${esc(last)}</span><span class="ar">기록 보기</span></summary>
+    <ul class="sx-lfog">${sales.slice().reverse().map(x => `<li><time>${tm(x.at)}</time><span class="t"><b>${esc(nm(x))}</b> × ${x.q}<small>${esc([x.by || '', (x.ks || []).filter(a => a[0]).length ? '재고 ' + x.ks.filter(a => a[0]).map(([k, a]) => k + ' −' + stkShow(uOf(k), a)).join(', ') : '재고 품목 없음'].filter(Boolean).join(' · '))}</small></span><span class="tg${x.re ? '' : ' st'}">${x.re ? '다시 만들기' : '재고만'}</span>${sh.can ? `<button type="button" class="ibtn iczno" data-shopundo="${esc(x.id)}" title="되돌리기" aria-label="${esc(nm(x))} 가게 판매 되돌리기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>` : ''}</li>`).join('')}</ul>
+    <p class="sx-mon">이번 달 가게 판매 · ${esc([...M.entries()].map(([n, v]) => n + ' ' + v + '개').join(' · '))}</p></details>`;
+}
+let shopLogOpen = false;
+async function shopWrite(fn) { const d = JSON.parse(JSON.stringify(shopDoc())); d.list = d.list || []; fn(d.list); d.list = d.list.slice(-500); d.updatedAt = new Date().toISOString(); await stockWrite(SHOP_ID, d); }
+async function shopStock(x, dv, why, now) { const rec = x.rec ? JSON.parse(JSON.stringify(x.rec)) : null; if (!rec) return false; const after = (x.cur || 0) + dv;
+  rec.adj = (rec.adj || []).concat([{ at: now, d: dv, shop: 1 }]); rec.log = (rec.log || []).concat([{ at: now, t: dv < 0 ? 'out' : 'shopback', d: dv, why, shop: 1, after, by: retWho() }]).slice(-300); rec.updatedAt = now; await stockWrite(x.id, rec); return true; }
+async function shopGo(btn) { if (shopBusy || !shopOpen) return; const [n, o] = shopOpen.split('\u0001'), q = shopQn, re = shopHow === 're', full = (n + (o ? ' ' + o : '')).trim();
+  const { byKey, keyOf } = sumKeyFn(), ks = keyOf(n, o, q).filter(a => a[0] && a[1] > 0), T = new Map(); ks.forEach(([k, a]) => T.set(k, (T.get(k) || 0) + a));
+  const over = [...T.entries()].map(([k, a]) => [byKey.get(k), a]).find(([x, a]) => x && x.cur !== null && a > x.cur + 1e-9);
+  if (over) { shareToast('재고보다 많아요 · ' + over[0].key + ' 재고 ' + stkShow(sgUnit(over[0]), over[0].cur)); return; }
+  if (!confirmTap(btn, 'shop', full + ' × ' + q + (re ? ' · 다시 만들 양에 넣고 재고에서 빼요' : ' · 재고에서만 빼요') + ' · 한 번 더 누르세요')) return;
+  shopBusy = true; btn.disabled = true; const now = new Date().toISOString(), id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), why = '가게 판매 · ' + full + ' × ' + q;
+  try { for (const [k, a] of T) { const x = stkCompute().items.find(c => c.key === k); if (x) await shopStock(x, -a, why, now); }
+    await shopWrite(L2 => L2.push({ id, at: now, by: retWho(), day: isoDate(new Date()), n, o, q, re: re ? 1 : 0, ks: [...T.entries()] }));
+    shopOpen = ''; shopQn = 1; shopHow = 're'; shopBusy = false; renderSum(); shareToast(full + ' × ' + q + ' 적었어요' + (re ? ' · 작업할 양 +' + q : '') + (T.size ? ' · 재고에서 뺐어요' : ' · 재고 품목이 없어 재고는 그대로예요'));
+  } catch (er) { shopBusy = false; btn.disabled = false; shareToast('적지 못했어요: ' + ((er && er.message) || er)); } }
+async function shopUndo(btn, id) { const x = (shopDoc().list || []).find(z => z.id === id); if (!x || x.undo || shopBusy) return;
+  if (!confirmTap(btn, 'shopu' + id, '한 번 더 누르면 되돌려요 (재고가 다시 늘어나요)')) return;
+  shopBusy = true; const now = new Date().toISOString(), full = (x.n + (x.o ? ' ' + x.o : '')).trim();
+  try { const C = stkCompute().items; for (const [k, a] of (x.ks || [])) { const it = C.find(c => c.key === k); if (it && a) await shopStock(it, a, '가게 판매 되돌림 · ' + full, now); }
+    await shopWrite(L2 => { const z = L2.find(q => q.id === id); if (z) Object.assign(z, { undo: 1, undoAt: now, undoBy: retWho() }); }); shopBusy = false; renderSum(); shareToast('되돌렸어요 · 재고를 다시 더했어요');
+  } catch (er) { shopBusy = false; shareToast('되돌리지 못했어요: ' + ((er && er.message) || er)); } }
+document.addEventListener('click', e => { if (!e.target.closest) return;
+  const a = e.target.closest('[data-shopadd]'); if (a) { const k = a.dataset.shopadd; shopOpen = shopOpen === k ? '' : k; shopQn = 1; shopHow = 're'; renderSum(); if (shopOpen) setTimeout(() => { const ex = document.querySelector('.sx-ex'); if (ex && ex.scrollIntoView) ex.scrollIntoView({ block: 'nearest' }); }, 0); return; }
+  const qb = e.target.closest('[data-shopq]'); if (qb) { shopQn = Math.min(999, Math.max(1, shopQn + Number(qb.dataset.shopq))); const o = $('shop-qn'); if (o) o.textContent = shopQn; return; }
+  if (e.target.closest('[data-shopx]')) { shopOpen = ''; renderSum(); return; }
+  const g = e.target.closest('[data-shopgo]'); if (g) { shopGo(g); return; }
+  const u = e.target.closest('[data-shopundo]'); if (u) { shopUndo(u, u.dataset.shopundo); return; } });
+document.addEventListener('change', e => { if (e.target.name !== 'shophow') return; shopHow = e.target.value; document.querySelectorAll('.sx-how label').forEach(l => l.classList.toggle('on', l.querySelector('input').checked)); });
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('sx-sb')) shopLogOpen = e.target.open; }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && shopOpen && document.querySelector('.sx-ex')) { shopOpen = ''; renderSum(); } });
 // 새로고침 버튼: 받는 동안 빙글빙글 → 다 받으면 5:00 타이머 (0:00이 되면 저절로 다시 받기 · 타이머 중에도 누르면 바로 새로고침)
 const SUM_RE_MS = 300e3;
 const sumReLeft = () => incD ? Math.max(0, Math.ceil((incD.at + SUM_RE_MS - Date.now()) / 1000)) : 0;
@@ -11392,7 +11582,7 @@ function stockInit(db) {
     try { db.collection('stock').onSnapshot(qs => {
       const next = {}, list = qs.docs || (qs.forEach ? (() => { const a = []; qs.forEach(x => a.push(x)); return a; })() : []);
       list.forEach(d => { const v = d.data(); if (v && v.name) next[d.id] = v; });
-      stock = next; try { ktFromStock(true); } catch (e) {} try { if (bzOn() && !bzTyping()) bzRender(); bzBadge(); } catch (e) {} if (stkOpen()) renderStock(); homeSoon(); try { c24SyncCheck(); } catch (e) {} try { poRunSoon(); } catch (e) {} try { if ($('v-run') && $('v-run').dataset.cur === 'farm' && !$('v-run').classList.contains('hidden')) fmRender(); } catch (e) {} if (issOpen()) renderIssue(); if ($('hsales') && !$('v-hist').classList.contains('hidden')) renderSales();
+      stock = next; try { ktFromStock(true); } catch (e) {} try { if (bzOn() && !bzTyping()) bzRender(); bzBadge(); } catch (e) {} if (stkOpen()) renderStock(); homeSoon(); try { c24SyncCheck(); } catch (e) {} try { poRunSoon(); } catch (e) {} try { if ($('v-run') && $('v-run').dataset.cur === 'farm' && !$('v-run').classList.contains('hidden')) fmRender(); } catch (e) {} if (issOpen()) renderIssue(); if ($('hsales') && !$('v-hist').classList.contains('hidden')) renderSales(); try { if ($('v-sum') && !$('v-sum').classList.contains('hidden') && !shopBusy) renderSum(); } catch (e) {}
       try { if (saleOpen()) renderSaleLog(); renderSaleHist(); } catch (e) {}
     }, () => {}); } catch (e) {}
   } else { try { stock = JSON.parse(localStorage.getItem('herb5_stock') || '{}') || {}; } catch (e) { stock = {}; } }
