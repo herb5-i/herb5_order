@@ -11755,6 +11755,8 @@ const fmtG = g => g >= 1000 ? (Math.round(g / 100) / 10).toLocaleString() + 'kg'
 let sumSel = null, sumMonth = null, sumSlot = null;
 // 📅 다른 날 헷갈리지 않게: 달력은 평소 접어 두고(아이콘 버튼으로 펼치기), 다른 날을 보면 주황 테두리 + 안내 띠, 2분 뒤 · 탭을 다시 열면 오늘로
 let sumCalOpen = false, sumPastAt = 0, sumPastTm = null; const SUM_PAST_MS = 120e3;
+// 지금 일하는 날 = 오늘 정리한 게 있으면 오늘, 없으면(주말 등) 가장 최근 정리한 날 → 재고 · 새 주문 · 오프라인 판매 ＋가 나와요 (사용자 요청 2026-12-05)
+const sumIsCur = () => !!sumSel && sumSel === sumHome();
 const sumHome = () => { const t = isoDate(new Date()); if (upl[t]) return t; const k = Object.keys(upl).sort(); return k[k.length - 1] || null; };
 function sumGoHome() { const h = sumHome(); sumSel = h; sumSlot = null; sumCalOpen = false; sumPastAt = 0; if (h) { const d = dOf(h); sumMonth = new Date(d.getFullYear(), d.getMonth(), 1); } clearInterval(sumPastTm); sumPastTm = null; renderSum(); }
 function sumPastLeft() { return Math.max(0, SUM_PAST_MS - (Date.now() - sumPastAt)); }
@@ -11785,11 +11787,11 @@ function renderSum() {
   const del = $('sdel'); del.classList.toggle('hidden', !sumSel); delete del.dataset.sure; del.classList.remove('danger'); del.innerHTML = IC.trash; del.title = sumSel ? fmtDay(sumSel) + ' 기록 지우기' : '';
   renderUFiles(); renderTrash();
   const res = sumSel ? uplResult(sumSel, sumSlot) : null;
-  let live = null; if (res && sumSel === isoDate(new Date()) && ostOn()) { incEnsure(); sumLiveTick(); try { live = sumLiveCalc(sumSel, sumSlot); } catch (e) { live = null; } }
-  const liveErr = res && !live && sumSel === isoDate(new Date()) && ostOn() ? `<div class="sumlive"><span>${incErr ? '⚠ 새 주문을 못 불러왔어요: ' + esc(incErr) : '카페24 배송준비중 주문을 불러오는 중…'}</span>${sumReBtn()}</div>` : '';
+  let live = null; if (res && sumIsCur() && ostOn()) { incEnsure(); sumLiveTick(); try { live = sumLiveCalc(sumSel, sumSlot); } catch (e) { live = null; } }
+  const liveErr = res && !live && sumIsCur() && ostOn() ? `<div class="sumlive"><span>${incErr ? '⚠ 새 주문을 못 불러왔어요: ' + esc(incErr) : '카페24 배송준비중 주문을 불러오는 중…'}</span>${sumReBtn()}</div>` : '';
   const pastBar = past ? (() => { const l = sumPastLeft(); return `<div class="sumpastbar" role="status"><span class="ic" aria-hidden="true">⚠️</span><div><b>지금 ${esc(fmtDay(sumSel))} 기록을 보고 있어요</b><span>오늘 작업할 양이 아니에요 · <b id="sumpastleft">${sumPastTxt(l)}</b> 뒤 저절로 오늘로 돌아가요</span></div></div>`; })() : '';
   sumCalPark();
-  body.innerHTML = res ? pastBar + liveErr + sumTable(res.sheet3, live, { day: sumSel, slot: sumSlot, can: sumSel === isoDate(new Date()) && !past }) : '<div class="card sumempty">' + (sumSel ? '이 날 기록을 지금 규칙으로 정리하지 못했어요.' : '정리 탭에서 원본 엑셀을 올리면 날짜별로 저장돼요.<br>달력에서 날짜를 누르면 그날 집계가 나와요.') + '</div>';
+  body.innerHTML = res ? pastBar + liveErr + sumTable(res.sheet3, live, { day: sumSel, slot: sumSlot, can: sumIsCur() && !past }) : '<div class="card sumempty">' + (sumSel ? '이 날 기록을 지금 규칙으로 정리하지 못했어요.' : '정리 탭에서 원본 엑셀을 올리면 날짜별로 저장돼요.<br>달력에서 날짜를 누르면 그날 집계가 나와요.') + '</div>';
   sumCalPlace();
 }
 // 작은 달력 버튼 · 펼친 달력 = 오프라인 판매 줄 맨 앞 · 그 바로 아래 (표가 없으면 오전 · 오후 줄에 그대로)
@@ -12058,7 +12060,7 @@ function shopBarHtml(sh, sales) {
   if (!sh.day) return '';
   // 맨 앞 작은 달력 버튼(#scaltog)과 펼친 달력(#scal)은 renderSum이 이 자리로 옮겨 와요 (사용자 요청 2026-12-05)
   const W = h => '<div class="sx-sbw"><span class="sx-calslot"></span>' + h + '</div><div class="sx-calbox"></div>';
-  const isT = sh.day === isoDate(new Date()), dl = isT ? '오늘' : (() => { const d = dOf(sh.day); return (d.getMonth() + 1) + '/' + d.getDate(); })();
+  const isT = sh.can || sh.day === isoDate(new Date()), dl = isT ? '오늘' : (() => { const d = dOf(sh.day); return (d.getMonth() + 1) + '/' + d.getDate(); })();
   if (!sales.length) return W(sh.can ? '<div class="sx-sb none">🏪 오프라인(가게)에서 팔았으면 그 줄의 <b>＋</b>를 눌러요</div>' : '<div class="sx-sb none">🏪 ' + dl + ' 오프라인 판매는 없어요</div>');
   const nm = x => (x.n + (x.o ? ' ' + x.o : '')).trim(), tm = at => { const d = new Date(at); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
   const last = sales.slice(-2).map(x => nm(x) + ' ' + x.q).join(' · ') + (sales.length > 2 ? ' …' : '');
@@ -12079,7 +12081,7 @@ async function shopGo(btn) { if (shopBusy || !shopOpen) return; const [n, o] = s
   if (!confirmTap(btn, 'shop', full + ' × ' + q + (re ? ' · 다시 만들 양에 넣고 재고에서 빼요' : ' · 재고에서만 빼요') + ' · 한 번 더 누르세요')) return;
   shopBusy = true; btn.disabled = true; const now = new Date().toISOString(), id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), why = '오프라인 판매 · ' + full + ' × ' + q;
   try { for (const [k, a] of T) { const x = stkCompute().items.find(c => c.key === k); if (x) await shopStock(x, -a, why, now); }
-    await shopWrite(L2 => L2.push({ id, at: now, by: retWho(), day: isoDate(new Date()), n, o, q, re: re ? 1 : 0, ks: [...T.entries()] }));
+    await shopWrite(L2 => L2.push({ id, at: now, by: retWho(), day: sumSel || isoDate(new Date()), n, o, q, re: re ? 1 : 0, ks: [...T.entries()] }));
     shopOpen = ''; shopQn = 1; shopHow = 're'; shopBusy = false; renderSum(); shareToast(full + ' × ' + q + ' 적었어요' + (re ? ' · 작업할 양 +' + q : '') + (T.size ? ' · 재고에서 뺐어요' : ' · 재고 품목이 없어 재고는 그대로예요'));
   } catch (er) { shopBusy = false; btn.disabled = false; shareToast('적지 못했어요: ' + ((er && er.message) || er)); } }
 async function shopUndo(btn, id) { const x = (shopDoc().list || []).find(z => z.id === id); if (!x || x.undo || shopBusy) return;
@@ -12105,7 +12107,7 @@ function sumReBtn() { const busy = incBusy || !incD, t = sumReTxt();
   return `<button type="button" class="sumre iczno${busy ? ' spin' : ''}" data-sumre="1" title="${busy ? '받는 중…' : t + ' 뒤 자동 새로고침 · 누르면 지금 새로고침'}" aria-label="${busy ? '카페24에서 받는 중' : '지금 새로고침 (' + t + ' 뒤 자동)'}" aria-busy="${busy}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>${busy ? '' : `<b>${t}</b>`}</button>`; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sumre]'); if (!b) return; if (incBusy) return; incErr = ''; b.classList.add('spin'); const t = b.querySelector('b'); if (t) t.remove(); incLoad(); });
 let sumLiveT = null;
-function sumLiveTick() { if (sumLiveT) return; sumLiveT = setInterval(() => { const b = $('sumbody'); if (!b || !b.offsetParent || document.hidden || sumSel !== isoDate(new Date()) || !ostOn()) return;
+function sumLiveTick() { if (sumLiveT) return; sumLiveT = setInterval(() => { const b = $('sumbody'); if (!b || !b.offsetParent || document.hidden || !sumIsCur() || !ostOn()) return;
     const btn = b.querySelector('[data-sumre]'); if (!btn || incBusy) return;
     if (incD && sumReLeft() <= 0) { incErr = ''; btn.classList.add('spin'); const t = btn.querySelector('b'); if (t) t.remove(); incLoad(); return; }
     const t = btn.querySelector('b'); if (t) { t.textContent = sumReTxt(); btn.title = sumReTxt() + ' 뒤 자동 새로고침 · 누르면 지금 새로고침'; } }, 1000); }
