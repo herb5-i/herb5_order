@@ -2079,7 +2079,10 @@ html.dark .mv{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1
 .mv-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.mv-t{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}.mv-t b{font-size:13.5px}.mv-t .sp{flex:1}.mv-t small{font-size:11.5px;color:var(--mute)}
 .mv-pay{font-size:11.5px;color:#8a5a12;background:#fdf3e2;border-radius:6px;padding:1px 6px}html.dark .mv-pay{color:#f0c987;background:#3a2f1c}
 .mv-i{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}.mv-warn{margin:0;font-size:12px;color:#a05a00;line-height:1.6}html.dark .mv-warn{color:#f0b46a}
-.ho-chs{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 8px;flex:none}.ho-chs::-webkit-scrollbar{display:none}
+.ho-chs{display:flex;flex-wrap:nowrap;gap:4px;padding:0 0 8px;flex:none;overflow-x:auto;scrollbar-width:none;container-type:inline-size}.ho-chs::-webkit-scrollbar{display:none}.ho-chp .cs{display:none}
+@container (max-width:400px){.ho-chs .ho-chp{padding:4px 6px;gap:3px;font-size:12px;flex:1 1 auto;justify-content:center}.ho-chs .ho-chp em{font-size:11px}.ho-chp .cl{display:none}.ho-chp .cs{display:inline}}
+@container (max-width:300px){.ho-chs .ho-chp i{display:none}.ho-chs .ho-chp[style]{border-color:var(--d)}}
+@container (max-width:260px){.ho-chs .ho-chp{padding:3px 4px;gap:2px;font-size:11.5px}.ho-chs .ho-chp em{font-size:10.5px}}   /* 아주 좁으면 점 대신 테두리 색 */
 .ho-chp{flex:none;display:flex;align-items:center;gap:5px;border:1.5px solid var(--line,#e3e7e1);background:var(--card,#fff);color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;line-height:1.3;white-space:nowrap;cursor:pointer;min-height:0;margin:0}
 .ho-chp i{width:8px;height:8px;border-radius:50%;background:var(--d)}.ho-chp em{font-style:normal;color:var(--mute);font-size:11.5px;margin-left:1px}
 .ho-chp.on{border-color:var(--d,currentColor);background:color-mix(in srgb,var(--d,#3d473b) 13%,var(--card,#fff));font-weight:700}.ho-chp.on em{color:inherit}
@@ -9230,14 +9233,14 @@ function hoFilt0(L) { return (L || []).filter(o => hoDayIn(o.order_date || o.pay
 function hoFilt(L) { return hoFilt0(L).filter(hoChOk); }
 // 쇼핑몰별로 보기 (사용자 요청 2026-12-05): 칩 [전체] [자사몰(= 자사몰 + 네이버페이)] [스마트스토어] [쿠팡] [기타] · 고른 칩은 다른 칸으로 가도 그대로
 let hoCh = 'all';
-const HO_CHG = [['self', '자사몰'], ['smart', '스마트스토어'], ['coupang', '쿠팡'], ['etc', '기타']];
+const HO_CHG = [['self', '자사몰', '자사몰'], ['smart', '스마트스토어', '스마트'], ['coupang', '쿠팡', '쿠팡'], ['etc', '기타', '기타']];
 const hoGOf = o => { const c = mallChOf(o || {}); return c === 'npay' ? 'self' : c; };
 const hoChOk = o => hoCh === 'all' || hoGOf(o) === hoCh;
 const hoChName = () => (HO_CHG.find(x => x[0] === hoCh) || ['', ''])[1];
 function hoChips(L) { L = L || []; if (!L.length && hoCh === 'all') return ''; const cnt = {}; L.forEach(o => { const g = hoGOf(o); cnt[g] = (cnt[g] || 0) + 1; });
   const col = g => (MALL_CH.find(m => m[0] === g) || [])[2] || '#9a9a92';
-  const b = (g, n, c) => `<button type="button" class="ho-chp${hoCh === g ? ' on' : ''}" data-hoch="${g}" aria-pressed="${hoCh === g}"${g === 'all' ? '' : ` style="--d:${col(g)}"`}${g === 'self' ? ' title="자사몰 + 네이버페이"' : ''}>${g === 'all' ? '' : '<i aria-hidden="true"></i>'}${n}<em>${c}</em></button>`;
-  return `<div class="ho-chs" role="group" aria-label="쇼핑몰">${b('all', '전체', L.length)}${HO_CHG.filter(([g]) => cnt[g] || hoCh === g).map(([g, n]) => b(g, n, cnt[g] || 0)).join('')}</div>`; }
+  const b = (g, n, c, sn) => `<button type="button" class="ho-chp${hoCh === g ? ' on' : ''}" data-hoch="${g}" aria-pressed="${hoCh === g}" aria-label="${n} ${c}건"${g === 'all' ? '' : ` style="--d:${col(g)}"`}${g === 'self' ? ' title="자사몰 + 네이버페이"' : ''}>${g === 'all' ? '' : '<i aria-hidden="true"></i>'}${sn && sn !== n ? `<span class="cl">${n}</span><span class="cs">${sn}</span>` : n}<em>${c}</em></button>`;
+  return `<div class="ho-chs" role="group" aria-label="쇼핑몰">${b('all', '전체', L.length)}${HO_CHG.filter(([g]) => cnt[g] || hoCh === g).map(([g, n, sn]) => b(g, n, cnt[g] || 0, sn)).join('')}</div>`; }
 const hoChEmpty = () => `<p class="hwi-empty">${esc(hoChName())} 주문이 없어요</p>`;
 function hoCntLoad(force) { if (!ostOn()) return; const t = isoDate(new Date()), [a, b] = hoRange(), k = hoNoDate() ? t + '~' + t : (a || '') + '~' + (b || t);
   if (hoCntBusy || (!force && hoCnt && hoCntK === k && Date.now() - hoCnt.t < 600e3)) return; hoCntBusy = true;
