@@ -51,6 +51,7 @@ export default {
       if (url.pathname === '/reship' && req.method === 'POST') { needAdmin(who); return json(await reship(env, await req.json(), who), cors); }   // 이슈 재배송: 송장 등록을 해 보고, 메모로도 남겨요 (관리자만)
       if (url.pathname === '/omemo' && req.method === 'POST') return json(await oMemoAdd(env, await req.json(), who), cors);   // 주문 메모 남기기 (카페24 관리자 메모)
       if (url.pathname === '/omemo') return json(await oMemoList(env, url.searchParams.get('order_id')), cors);
+      if (url.pathname === '/oship' && req.method === 'POST') { needAdmin(who); return json(await oShip(env, await req.json()), cors); }   // 배송대기 → 배송중 · 배송중 → 배송완료 (관리자)
       if (url.pathname === '/ostmove' && req.method === 'POST') { needAdmin(who); return json(await ostMove(env, await req.json()), cors); }   // 입금전 · 상품준비중 → 배송준비중 (관리자만)
       if (url.pathname === '/ostorders') return json(await ostOrders(env, url.searchParams.get('code')), cors);   // 그 상태(배송준비중)인 주문 전부 (화면에만 보여 주고 저장 안 해요)
       if (url.pathname === '/ostids') return json(await ostIds(env, url.searchParams.get('code')), cors);   // 상태별 주문 번호 · 결제 시각만 (이름 · 연락처 없음)
@@ -792,6 +793,52 @@ async function ostMove(env, b) {
   }
   ostMem = null; await env.TOKENS.delete('ost').catch(() => {});
   return { ok: true, from, res, done: ids.filter(i => res[i].ok).length };
+}
+
+// 배송대기(N21) → 배송중(N30) · 배송중(N30) → 배송완료(N40) (사용자 요청 2026-12-05)
+// 카페24 배송(shipments) 상태 바꾸기: 여러 건 PUT /admin/shipments → 안 되면 한 건씩 PUT /admin/orders/{주문}/shipments/{배송번호}
+// 바꾼 뒤 주문을 다시 읽어서 정말 바뀌었는지 확인해요
+async function oShip(env, b) {
+  const from = String(b && b.from || ''), TO = { N21: 'shipping', N30: 'shipped' }[from];
+  if (!TO) throw fail(400, 'ship', '배송대기 · 배송중 주문만 넘길 수 있어요');
+  const ids = [...new Set((Array.isArray(b.ids) ? b.ids : []).map(String).filter(i => /^\d{8}-\d{7}$/.test(i)))].slice(0, 100);
+  if (!ids.length) throw fail(400, 'ship', '넘길 주문을 골라 주세요');
+  const token = await accessToken(env), day = ms => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10), now = Date.now();
+  const look = async () => { const M = {};
+    for (let i = 0; i < ids.length; i += 50) {
+      const d = await c24get(env, token, '/admin/orders', { order_id: ids.slice(i, i + 50).join(','), start_date: day(now - 365 * 864e5), end_date: day(now), date_type: 'order_date', embed: 'items', limit: 100 }, '주문(Order) 읽기');
+      (d.orders || []).forEach(o => { if (o.canceled === 'T') return; M[o.order_id] = (o.items || []).filter(x => !/^C|^R|^E/.test(x.order_status || '')).map(x => ({ c: x.order_item_code, s: x.order_status || '', sc: x.shipping_code || '', t: x.tracking_no || '' })); }); }
+    return M; };
+  const W = async (path, body) => { for (let i = 0; i < 4; i++) {
+    const r = await fetch(base(env) + path, { method: 'PUT', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'X-Cafe24-Api-Version': API_VERSION }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 429 && i < 3) { await new Promise(res => setTimeout(res, 1200 * (i + 1))); continue; }
+    if (r.status === 401 || r.status === 403) throw fail(403, 'scope_order', '카페24 앱에 [주문 쓰기] 권한이 없어요. 개발자센터 → 앱 → 권한에서 주문(쓰기)을 추가하고, 사이트에서 [카페24 연결]을 다시 눌러 주세요 (' + ((d.error && d.error.message) || r.status) + ')');
+    return { ok: r.ok, d, st: r.status }; } };
+  const msgOf = r => (r.d && r.d.error && (r.d.error.message || r.d.error.code)) || ('오류 ' + r.st);
+  const done = L => L.length > 0 && L.every(x => TO === 'shipping' ? /^N[3-5]/.test(x.s) : /^N[45]/.test(x.s));
+  const res = {}; ids.forEach(i => { res[i] = { ok: false, msg: '지금 ' + (from === 'N21' ? '배송대기' : '배송중') + '인 주문이 아니에요' }; });
+  let M = await look();
+  const reqs = [], owner = {};
+  ids.forEach(id => { const L = (M[id] || []).filter(x => x.s === from);
+    if (!L.length) { if (done(M[id] || [])) res[id] = { ok: true }; return; }
+    if (from === 'N21' && !L.some(x => x.t)) { res[id] = { ok: false, msg: '송장번호가 없어서 배송중으로 넘길 수 없어요' }; return; }
+    const scs = [...new Set(L.map(x => x.sc).filter(Boolean))];
+    if (!scs.length) { res[id] = { ok: false, msg: '카페24 배송 번호가 없어요 (송장을 먼저 넣어 주세요)' }; return; }
+    scs.forEach(sc => { reqs.push({ shipping_code: sc, status: TO }); owner[sc] = id; }); });
+  const errs = {};
+  for (let i = 0; i < reqs.length; i += 100) {
+    const chunk = reqs.slice(i, i + 100), r = await W('/admin/shipments', { shop_no: 1, requests: chunk });
+    if (r.ok) continue;
+    for (const q of chunk) {   // 묶음이 안 되면 한 건씩 (어느 주문이 문제인지 알려 줘요)
+      let one = await W('/admin/orders/' + owner[q.shipping_code] + '/shipments/' + q.shipping_code, { shop_no: 1, request: { status: TO } });
+      if (!one.ok) one = await W('/admin/shipments', { shop_no: 1, requests: [q] });
+      if (!one.ok) errs[owner[q.shipping_code]] = msgOf(one);
+      await new Promise(res2 => setTimeout(res2, 80)); } }
+  if (reqs.length) { await new Promise(r2 => setTimeout(r2, 500)); M = await look(); }
+  new Set(Object.values(owner)).forEach(id => { res[id] = done(M[id] || []) ? { ok: true } : { ok: false, msg: errs[id] || '카페24에서 아직 ' + (TO === 'shipping' ? '배송중' : '배송완료') + '으로 바뀌지 않았어요' }; });
+  ostMem = null; await env.TOKENS.delete('ost').catch(() => {});
+  return { ok: true, from, to: TO, res, done: ids.filter(i => res[i].ok).length };
 }
 
 async function saleSave(env, b) {

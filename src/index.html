@@ -2079,6 +2079,12 @@ html.dark .mv{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1
 .mv-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.mv-t{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}.mv-t b{font-size:13.5px}.mv-t .sp{flex:1}.mv-t small{font-size:11.5px;color:var(--mute)}
 .mv-pay{font-size:11.5px;color:#8a5a12;background:#fdf3e2;border-radius:6px;padding:1px 6px}html.dark .mv-pay{color:#f0c987;background:#3a2f1c}
 .mv-i{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}.mv-warn{margin:0;font-size:12px;color:#a05a00;line-height:1.6}html.dark .mv-warn{color:#f0b46a}
+.ho-chs{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 8px;flex:none}.ho-chs::-webkit-scrollbar{display:none}
+.ho-chp{flex:none;display:flex;align-items:center;gap:5px;border:1.5px solid var(--line,#e3e7e1);background:var(--card,#fff);color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;line-height:1.3;white-space:nowrap;cursor:pointer;min-height:0;margin:0}
+.ho-chp i{width:8px;height:8px;border-radius:50%;background:var(--d)}.ho-chp em{font-style:normal;color:var(--mute);font-size:11.5px;margin-left:1px}
+.ho-chp.on{border-color:var(--d,currentColor);background:color-mix(in srgb,var(--d,#3d473b) 13%,var(--card,#fff));font-weight:700}.ho-chp.on em{color:inherit}
+.ship-mv .mv-t b{overflow-wrap:anywhere}.sh-r{padding:0;align-items:stretch;cursor:default}.sh-ck{display:flex;align-items:flex-start;padding:11px 2px 10px 12px;cursor:pointer;flex:none}.sh-r .mv-b{padding:10px 12px 10px 6px;cursor:pointer}.sh-r.off{opacity:.62}.sh-r.off .sh-ck{cursor:default}
+.ho-trk.no{color:#c0392b}html.dark .ho-trk.no{color:#ef6b5b}.sh-note{flex:1;min-width:160px;font-size:12px;color:var(--mute);line-height:1.5}
 .mv-act{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}.mv-act .msg{flex:1;min-width:160px}
 .ost-hb{display:flex;align-items:center;gap:6px;flex-shrink:0}.ost-mk{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--acc);background:var(--acc2,#eef6f1);color:var(--acc);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}.ost-mk i{font-style:normal;font-size:13px}.ost-mk:hover{filter:brightness(.97)}.ost-mk.on{background:var(--acc);color:#fff}.ost-mk:disabled{opacity:.5;cursor:default}.ost-c.ng{cursor:default}.ost-c.ng:hover{filter:none}.hwi-new{font-size:10.5px;font-weight:800;color:#fff;background:#e67e22;border-radius:99px;padding:1px 7px;white-space:nowrap}
 @media(max-width:380px){.ost-mk{padding:0 9px;font-size:12px}}
@@ -9141,7 +9147,7 @@ const mvAmt = o => { const a = Number(o.payment_amount); if (a > 0) return a; re
 function mvBox() {
   const k = mvOpen, D = mvD[k], isPay = k === 'N00', admin = bakCanSee();
   setTimeout(() => { const b = document.querySelector('.mv-list'); if (b) b.scrollTop = mvTop; }, 0);
-  const head = n => `<div class="mv-h"><b>${MV_N[k]} 주문</b><span class="sp"></span>${D && D.orders.length ? `<label class="mv-all"><input type="checkbox" data-mvall="1"${D.orders.every(o => mvSel.has(String(o.order_id))) ? ' checked' : ''}>모두 고르기</label>` : ''}</div>`;
+  const head = n => `<div class="mv-h"><b>${MV_N[k]} 주문</b><span class="sp"></span>${D && D.orders.length ? `<label class="mv-all"><input type="checkbox" data-mvall="1"${hoFilt(D.orders).length && hoFilt(D.orders).every(o => mvSel.has(String(o.order_id))) ? ' checked' : ''}>모두 고르기</label>` : ''}</div>`;
   if (!D) return `<div class="mv">${head('')}<p class="hwi-empty">${mvErr ? '⚠ ' + esc(mvErr) : '카페24에서 불러오는 중…'}</p></div>`;
   const L = hoFilt(D.orders), picked = L.filter(o => mvSel.has(String(o.order_id))).length;
   const rows = L.map(o => { const id = String(o.order_id), ch = mallChOf(o), C = MALL_CH.find(m => m[0] === ch) || MALL_CH[MALL_CH.length - 1], t = new Date(o.order_date || o.payment_date || ''), td = isNaN(t) ? '' : (isoDate(t) === isoDate(new Date()) ? '' : (t.getMonth() + 1) + '/' + t.getDate() + ' ') + t.toTimeString().slice(0, 5);
@@ -9154,19 +9160,19 @@ function mvBox() {
     ${L.length ? `<div class="mv-act">${admin ? '' : '<small class="msg">배송준비중으로 넘기기는 관리자 계정만 할 수 있어요</small>'}` : ''}${L.length ? `<button class="btn pri" type="button" data-mvgo="1"${!picked || !admin || mvBusy ? ' disabled' : ''}>${mvLbl(isPay, picked)}</button></div>` : ''}</div>`;
 }
 const mvLbl = (isPay, n) => mvBusy ? '넘기는 중…' : !n ? '주문을 골라 주세요' : (isPay ? '입금확인하고 배송준비중으로' : '배송준비중으로 넘기기') + ` (${n}건)`;
-function mvSync(box) { const D = mvD[mvOpen]; if (!D || !box) return; const L = D.orders, n = L.filter(o => mvSel.has(String(o.order_id))).length;
+function mvSync(box) { const D = mvD[mvOpen]; if (!D || !box) return; const L = hoFilt(D.orders), n = L.filter(o => mvSel.has(String(o.order_id))).length;
   box.querySelectorAll('[data-mvck]').forEach(c => { c.checked = mvSel.has(c.dataset.mvck); c.closest('.mv-r').classList.toggle('on', c.checked); });
   const a = box.querySelector('[data-mvall]'); if (a) a.checked = L.length > 0 && n === L.length; 
   const g = box.querySelector('[data-mvgo]'); if (g) { g.textContent = mvLbl(mvOpen === 'N00', n); g.disabled = !n || !bakCanSee() || mvBusy; } }
 document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('mv-list')) mvTop = e.target.scrollTop; }, true);
 document.addEventListener('change', e => { const t = e.target; if (!t.closest) return; const box = t.closest('.mv'); if (!box) return;
   if (t.dataset.mvck) { if (t.checked) mvSel.add(t.dataset.mvck); else mvSel.delete(t.dataset.mvck); mvSync(box); }
-  else if (t.dataset.mvall) { const L = (mvD[mvOpen] || {}).orders || []; L.forEach(o => { if (t.checked) mvSel.add(String(o.order_id)); else mvSel.delete(String(o.order_id)); }); mvSync(box); } });
+  else if (t.dataset.mvall) { const L = hoFilt((mvD[mvOpen] || {}).orders); L.forEach(o => { if (t.checked) mvSel.add(String(o.order_id)); else mvSel.delete(String(o.order_id)); }); mvSync(box); } });
 document.addEventListener('click', e => { if (!e.target.closest) return; let b;
   if ((b = e.target.closest('[data-ostmv]'))) { if (typeof hmEditing !== 'undefined' && hmEditing) return; const k = b.dataset.ostmv; mvErr = ''; mvTop = 0; mvSel = new Set();
     if (mvOpen === k) { mvOpen = ''; homeSoon(); return; } mvOpen = k; mvLoad(k); return; }
   if (e.target.closest('[data-mvx]')) { mvOpen = ''; mvErr = ''; homeSoon(); return; }
-  if (e.target.closest('[data-mvgo]')) { const k = mvOpen, D = mvD[k]; if (!D || mvBusy || !bakCanSee()) return; const P = D.orders.filter(o => mvSel.has(String(o.order_id))); if (!P.length) return;
+  if (e.target.closest('[data-mvgo]')) { const k = mvOpen, D = mvD[k]; if (!D || mvBusy || !bakCanSee()) return; const P = hoFilt(D.orders).filter(o => mvSel.has(String(o.order_id))); if (!P.length) return;
     if (P.length > 40) { shareToast('한 번에 40건까지 넘길 수 있어요'); return; }
     const isPay = k === 'N00', who = o => (o.buyer && o.buyer.name) || (o.receiver && o.receiver.name) || '이름 없음';
     saleAsk(P.length + '건을 배송준비중으로 넘길까요?', P.slice(0, 12).map(o => '· ' + who(o) + ' · ' + MALL_CH.concat([[0, '']]).find(m => m[0] === mallChOf(o))[1] + (isPay ? ' · ' + mvAmt(o).toLocaleString('ko-KR') + '원' : '')).concat(P.length > 12 ? ['· 그 밖에 ' + (P.length - 12) + '건'] : [], [isPay ? '입금확인을 한 뒤 배송준비중으로 바뀌어요. 카페24에 바로 반영돼요.' : '카페24에 바로 반영돼요.']), '넘기기', false, () => mvGo(k, P.map(o => String(o.order_id))));
@@ -9220,7 +9226,19 @@ function hoDayIn(iso) { if (hoNoDate()) return true; const [a, b] = hoRange(), d
 const hoNorm = t => String(t || '').toLowerCase().replace(/\s+/g, '');
 function hoHit(...parts) { const q = hoNorm(hoQ); return !q || hoNorm(parts.flat().join(' ')).includes(q); }
 const hoOrdTxt = o => [o.order_id, o.buyer && o.buyer.name, o.receiver && o.receiver.name, (o.items || []).map(i => i.product_name + ' ' + (i.option_value || ''))];
-function hoFilt(L) { return (L || []).filter(o => hoDayIn(o.order_date || o.payment_date) && hoHit(hoOrdTxt(o))); }
+function hoFilt0(L) { return (L || []).filter(o => hoDayIn(o.order_date || o.payment_date) && hoHit(hoOrdTxt(o))); }
+function hoFilt(L) { return hoFilt0(L).filter(hoChOk); }
+// 쇼핑몰별로 보기 (사용자 요청 2026-12-05): 칩 [전체] [자사몰(= 자사몰 + 네이버페이)] [스마트스토어] [쿠팡] [기타] · 고른 칩은 다른 칸으로 가도 그대로
+let hoCh = 'all';
+const HO_CHG = [['self', '자사몰'], ['smart', '스마트스토어'], ['coupang', '쿠팡'], ['etc', '기타']];
+const hoGOf = o => { const c = mallChOf(o || {}); return c === 'npay' ? 'self' : c; };
+const hoChOk = o => hoCh === 'all' || hoGOf(o) === hoCh;
+const hoChName = () => (HO_CHG.find(x => x[0] === hoCh) || ['', ''])[1];
+function hoChips(L) { L = L || []; if (!L.length && hoCh === 'all') return ''; const cnt = {}; L.forEach(o => { const g = hoGOf(o); cnt[g] = (cnt[g] || 0) + 1; });
+  const col = g => (MALL_CH.find(m => m[0] === g) || [])[2] || '#9a9a92';
+  const b = (g, n, c) => `<button type="button" class="ho-chp${hoCh === g ? ' on' : ''}" data-hoch="${g}" aria-pressed="${hoCh === g}"${g === 'all' ? '' : ` style="--d:${col(g)}"`}${g === 'self' ? ' title="자사몰 + 네이버페이"' : ''}>${g === 'all' ? '' : '<i aria-hidden="true"></i>'}${n}<em>${c}</em></button>`;
+  return `<div class="ho-chs" role="group" aria-label="쇼핑몰">${b('all', '전체', L.length)}${HO_CHG.filter(([g]) => cnt[g] || hoCh === g).map(([g, n]) => b(g, n, cnt[g] || 0)).join('')}</div>`; }
+const hoChEmpty = () => `<p class="hwi-empty">${esc(hoChName())} 주문이 없어요</p>`;
 function hoCntLoad(force) { if (!ostOn()) return; const t = isoDate(new Date()), [a, b] = hoRange(), k = hoNoDate() ? t + '~' + t : (a || '') + '~' + (b || t);
   if (hoCntBusy || (!force && hoCnt && hoCntK === k && Date.now() - hoCnt.t < 600e3)) return; hoCntBusy = true;
   const [f, to] = k.split('~'); c24Call('/ocount?from=' + f + '&to=' + to).then(d => { hoCnt = { t: Date.now(), c: d.counts || {} }; hoCntK = k; }).catch(e => { hoCnt = { t: Date.now(), c: {}, err: e && e.code === 'not_found' ? 'new' : 1 }; hoCntK = k; }).finally(() => { hoCntBusy = false; homeSoon(); }); }
@@ -9237,7 +9255,7 @@ function hoLoad(code, force) { const t = isoDate(new Date()), [a, b] = hoRange()
     .catch(e => { hoL[key] = { at: Date.now(), err: e && (e.code === 'not_found' || /404/.test(e.message || '')) ? '새 worker.js를 Cloudflare에 붙여 넣어 배포하면 보여요' : (e && e.message) || '불러오지 못했어요' }; }).finally(() => homeSoon());
   return hoL[key]; }
 const hoBlur = () => { const a = document.activeElement; if (a && a.closest && a.closest('.hw-ost') && a.blur) a.blur(); };   // 위젯 안 입력칸에 커서가 있으면 홈이 다시 그려지지 않아요
-function hoPick(k) { hoBlur(); hoSt = k; hoQ = ''; if (k === 'N00' || k === 'N10') { mvOpen = k; mvErr = ''; mvTop = 0; mvSel = new Set(); mvLoad(k); } else mvOpen = ''; if (k === 'CL') { try { claimSync(); } catch (e) {} } homeSoon(); }
+function hoPick(k) { hoBlur(); hoSt = k; hoQ = ''; shSel = new Set(); shErr = ''; if (k === 'N00' || k === 'N10') { mvOpen = k; mvErr = ''; mvTop = 0; mvSel = new Set(); mvLoad(k); } else mvOpen = ''; if (k === 'CL') { try { claimSync(); } catch (e) {} } homeSoon(); }
 const hoTm = iso => { const t = new Date(iso || ''); if (isNaN(t)) return ''; return (isoDate(t) === isoDate(new Date()) ? '' : (t.getMonth() + 1) + '/' + t.getDate() + ' ') + t.toTimeString().slice(0, 5); };
 const hoDt = iso => { const t = new Date(iso || ''); return isNaN(t) ? '' : isoDate(t) + ' ' + t.toTimeString().slice(0, 8); };
 const hoChB = o => { const ch = mallChOf(o), C = MALL_CH.find(m => m[0] === ch) || MALL_CH[MALL_CH.length - 1]; return `<span class="inc-ch" style="background:${C[2]}">${esc(C[1])}</span>`; };
@@ -9249,25 +9267,74 @@ function hoSimple(L) {   // 배송보류중: 주문 · 품목 두 칸 (주문을
   const itm = [...M.entries()].map(([k, q]) => `<div class="hwi-r hwi-i"><span class="nm"><b>${esc(k)}</b></span><b class="lf">${q}</b></div>`).join('');
   return `<div class="hwi-cols"><div class="hwi-col o"><small class="hwi-ch">주문 ${L.length}건</small><div class="hwi-box">${ord}</div></div><div class="hwi-col i"><small class="hwi-ch">품목</small><div class="hwi-box">${itm}</div></div></div>`; }
 function hoCompact(L, k) {   // 배송대기 · 배송중 · 전체 주문 조회: 짧게 (누르면 상세 팝업)
+  if (SH_TO[k] && bakCanSee()) return shBox(L, k);
   return `<div class="hwi-box ho-cbox">${L.map(o => { const r = o.receiver || {}, it = o.items || [], i0 = it[0] || {}, S = hoStOf(o, k), sh = hoShip(o, k), trk = i0.tracking_no || '';
     return `<div class="hwi-r ho-click" data-hopop="${esc(o.order_id)}" data-hopk="${esc(k)}" title="눌러서 상세 보기"><span class="hwi-h"><b>${esc(r.name || (o.buyer && o.buyer.name) || '이름 없음')}</b>${hoChB(o)}${k === 'ALL' ? `<span class="ho-sb" style="--c:${S.c}">${esc(S.n)}</span>` : ''}<span class="sp"></span><small>${hoTm(o.order_date)}</small></span>${sh ? `<span class="ho-trk">🚚 ${trk ? esc((i0.shipping_company_name || '') + ' ' + trk) : '송장 전'}</span>` : ''}${it.map(i => `<span class="hwi-l"><span class="p">${esc(i.product_name)}</span><span class="o">${esc(incOpt(i.option_value || ''))}</span><span class="q">${Number(i.quantity) || 0}</span></span>`).join('')}</div>`; }).join('')}</div>`; }
+// ---------- 배송대기 → 배송중 · 배송중 → 배송완료 (사용자 요청 2026-12-05 · 관리자 · 두 번 눌러 카페24에 반영, worker /oship) ----------
+let shSel = new Set(), shBusy = false, shErr = '', shL = [], shK = '';
+const SH_TO = { N21: '배송중', N30: '배송완료' }, SH_RO = { N21: '배송중으로', N30: '배송완료로' };
+const shOk = (o, k) => k !== 'N21' || (o.items || []).some(i => i.tracking_no);
+const shLbl = (k, n) => shBusy ? '넘기는 중…' : !n ? '주문을 골라 주세요' : SH_RO[k] + ' 넘기기 (' + n + '건)';
+const shPicked = () => shL.filter(o => shSel.has(String(o.order_id)));
+const shWarn = k => shPicked().some(o => /smart|coupang/.test(mallChOf(o))) ? '⚠ 스마트스토어 · 쿠팡 주문은 카페24 상태만 바뀌어요. 마켓 쪽 상태는 마켓이 정해요.' : k === 'N30' ? '손님이 받은 주문만 골라 주세요.' : '송장이 들어간 주문만 넘길 수 있어요.';
+function shBox(L, k) {
+  shL = L; shK = k; const ids = new Set(L.map(o => String(o.order_id))); [...shSel].forEach(i => { if (!ids.has(i)) shSel.delete(i); });
+  const can = L.filter(o => shOk(o, k)), pick = shSel.size;
+  setTimeout(() => { const b = document.querySelector('.sh-list'); if (b) b.scrollTop = shTop; }, 0);
+  const rows = L.map(o => { const id = String(o.order_id), ok = shOk(o, k), on = shSel.has(id), r = o.receiver || {}, it = o.items || [], i0 = it.find(i => i.tracking_no) || it[0] || {}, trk = i0.tracking_no || '';
+    return `<div class="mv-r sh-r${on ? ' on' : ''}${ok ? '' : ' off'}"><label class="sh-ck"><input type="checkbox" data-shck="${esc(id)}"${on ? ' checked' : ''}${ok ? '' : ' disabled'} aria-label="${esc(r.name || '주문')} 고르기"></label><span class="mv-b ho-click" data-hopop="${esc(id)}" data-hopk="${k}" title="눌러서 상세 보기"><span class="mv-t"><b>${esc(r.name || (o.buyer && o.buyer.name) || '이름 없음')}</b>${hoChB(o)}<span class="sp"></span><small>${hoTm(o.order_date)}</small></span><span class="ho-trk${trk ? '' : ' no'}">🚚 ${trk ? esc((i0.shipping_company_name || '') + ' ' + trk) : '송장 전 · 송장을 넣어야 배송중으로 넘길 수 있어요'}</span><span class="mv-i">${it.map(i => esc(i.product_name + (i.option_value ? ' ' + incOpt(i.option_value) : '')) + ' × ' + (Number(i.quantity) || 0)).join(' · ')}</span></span></div>`; }).join('');
+  return `<div class="mv ship-mv" data-shk="${k}"><div class="mv-h"><b>${L.length}건</b><small class="mv-sub"><span data-shn>${pick}</span>건 고름</small><span class="sp"></span>${can.length ? `<label class="mv-all"><input type="checkbox" data-shall="1"${pick && pick === can.length ? ' checked' : ''}>모두 고르기</label>` : ''}</div>
+    <div class="mv-list sh-list" tabindex="0" aria-label="${hoName(k)} 주문 목록">${rows}</div>
+    ${shErr ? `<p class="mv-warn">⚠ ${esc(shErr)}</p>` : ''}
+    <div class="mv-act"><small class="sh-note" data-shw>${esc(shWarn(k))}</small><button class="btn pri" type="button" data-shgo="${k}"${!pick || shBusy ? ' disabled' : ''}>${shLbl(k, pick)}</button></div></div>`; }
+let shTop = 0;
+function shSync(box) { if (!box) return; const k = shK, can = shL.filter(o => shOk(o, k)), n = shPicked().length;
+  box.querySelectorAll('[data-shck]').forEach(c => { c.checked = shSel.has(c.dataset.shck); c.closest('.sh-r').classList.toggle('on', c.checked); });
+  const a = box.querySelector('[data-shall]'); if (a) a.checked = n > 0 && n === can.length;
+  const nn = box.querySelector('[data-shn]'); if (nn) nn.textContent = n;
+  const w = box.querySelector('[data-shw]'); if (w) w.textContent = shWarn(k);
+  const g = box.querySelector('[data-shgo]'); if (g) { g.textContent = shLbl(k, n); g.disabled = !n || shBusy; delete g.dataset.sure; g.classList.remove('danger'); } }
+document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('sh-list')) shTop = e.target.scrollTop; }, true);
+document.addEventListener('change', e => { const t = e.target; if (!t.closest) return; const box = t.closest('.ship-mv'); if (!box) return;
+  if (t.dataset.shck) { if (t.checked) shSel.add(t.dataset.shck); else shSel.delete(t.dataset.shck); shSync(box); }
+  else if (t.dataset.shall) { shL.filter(o => shOk(o, shK)).forEach(o => { if (t.checked) shSel.add(String(o.order_id)); else shSel.delete(String(o.order_id)); }); shSync(box); } });
+document.addEventListener('click', e => { if (!e.target.closest) return; let b;
+  if ((b = e.target.closest('[data-hoch]'))) { if (typeof hmEditing !== 'undefined' && hmEditing) return; hoBlur(); hoCh = b.dataset.hoch; shSel = new Set(); shErr = ''; shTop = 0; homeSoon(); return; }
+  if ((b = e.target.closest('[data-shgo]'))) { const k = b.dataset.shgo, P = shPicked().filter(o => shOk(o, k)); if (!P.length || shBusy || !bakCanSee()) return;
+    if (P.length > 100) { shareToast('한 번에 100건까지 넘길 수 있어요'); return; }
+    if (!confirmTap(b, 'sh' + k, P.length + '건을 ' + SH_RO[k] + ' 넘길까요? 한 번 더 누르면 카페24에 반영돼요')) return;
+    shRun(k, P.map(o => String(o.order_id))); } });
+async function shRun(k, ids) {
+  shBusy = true; shErr = ''; homeSoon(); let d = null;
+  try { d = await c24Call('/oship', { method: 'POST', body: JSON.stringify({ from: k, ids }) }); }
+  catch (e) { shErr = e && e.code === 'not_found' ? '새 worker.js를 Cloudflare에 배포해야 넘길 수 있어요' : ((e && e.message) || String(e)); }
+  shBusy = false;
+  if (d) { const bad = ids.filter(i => !(d.res && d.res[i] && d.res[i].ok)), n = ids.length - bad.length;
+    if (n) { try { await saleLog([{ at: new Date().toISOString(), who: saleMe(), no: 0, pn: '주문 상태', on: '', k: 'mv', t: hoName(k) + ' ' + n + '건 → ' + SH_TO[k], src: 'site' }]); } catch (e) {} }
+    ids.forEach(i => shSel.delete(i));
+    if (bad.length) { bad.forEach(i => shSel.add(i)); shErr = bad.length + '건은 넘기지 못했어요: ' + ((d.res && d.res[bad[0]] && d.res[bad[0]].msg) || '카페24가 바꾸지 않았어요'); }
+    shareToast(n ? '✓ ' + n + '건을 ' + SH_RO[k] + ' 넘겼어요' : '넘기지 못했어요');
+    Object.keys(hoL).forEach(kk => { if (/^(N21|N30|N40|ALL)\|/.test(kk)) delete hoL[kk]; });
+    ostErr = ''; try { ostLoad(true); } catch (e) {} try { hoCntLoad(true); } catch (e) {} }
+  homeSoon(); }
 function hoClaimCards(L) {
   return `<div class="ho-cls">${L.map(x => { const lines = String(x.text || '').split('\n'), pos = (() => { try { return claimPosLine(x); } catch (e) { return ''; } })(), who = (() => { try { return claimWho(x); } catch (e) { return ''; } })();
     return `<button type="button" class="ho-cl" data-hocl="${esc(x.id)}" data-hoday="${esc(x.day)}"><span class="t"><span class="ho-ct ${({ '취소': 'c', '반품': 'r', '교환': 'e' })[x.ctype] || 'c'}">${esc(x.ctype || '클레임')}</span><b>${esc(x.item || '')}</b><span class="sp"></span><small>${esc(fmtDay(x.day))}</small></span>${who ? `<b class="who">${esc(who)}</b>` : ''}${pos ? `<b class="pos">${esc(pos)}</b>` : ''}<span class="tx">${esc(lines.join(' · '))}</span></button>`; }).join('')}</div>`; }
 function hoListHtml() {
   if (!ostOn()) return '';
   const k = hoSt; let body = '';
-  if (k === 'N00' || k === 'N10') body = mvOpen === k ? mvBox() : '';
+  if (k === 'N00' || k === 'N10') body = mvOpen === k ? (mvD[k] ? hoChips(hoFilt0(mvD[k].orders)) : '') + mvBox() : '';
   else if (k === 'N20') body = hwIncBox(true);
   else if (k === 'CL') { const L = hoClaims().filter(x => hoHit(x.item, x.text, x.oid, (() => { try { return claimWho(x); } catch (e) { return ''; } })())); body = L.length ? hoClaimCards(L) : `<p class="hwi-empty">${hoNoDate() ? '오늘' : '이 기간에'} 취소 · 반품 · 교환이 없어요</p>`; }
   else { const E = hoLoad(k); if (E.busy && !E.orders) body = '<p class="hwi-empty">카페24에서 불러오는 중…</p>'; else if (E.err) body = `<p class="hwi-empty">⚠ ${esc(E.err)}</p>`;
-    else { let L = hoFilt(E.orders), note = '';
+    else { let L = hoFilt0(E.orders), note = '';
       if (k === 'ALL' && hoNoDate() && hoQ.trim().length >= 2) {   // 날짜를 안 골라도 최근 3개월에서 주문번호 · 주문자 · 받는 분으로 찾아요
         const S = hoL[hoSrchKey()], ids = new Set(L.map(o => String(o.order_id)));
         if (S && S.orders) S.orders.forEach(o => { if (!ids.has(String(o.order_id))) { ids.add(String(o.order_id)); L.push(o); } });
         L.sort((a, b) => String(b.order_date).localeCompare(String(a.order_date)));
         note = !S || S.busy ? '<p class="ho-note2">🔍 최근 3개월 주문에서 찾는 중…</p>' : S.err ? `<p class="ho-note2">⚠ ${esc(S.err)}</p>` : `<p class="ho-note2">🔍 최근 3개월에서 주문번호 · 이름으로 찾았어요${S.more ? ' (많아서 일부만)' : ''} · 품목 이름은 날짜를 고르면 찾아요</p>`; }
-      body = note + (!L.length && note.includes('찾는 중') ? '' : !L.length ? `<p class="hwi-empty">${hoQ ? '찾는 주문이 없어요' : '이 기간에 ' + hoName(k) + ' 주문이 없어요'}</p>` : k === 'N22' ? hoSimple(L) : hoCompact(L, k) + (E.more ? '<p class="msg">최근 1,000건까지만 보여요 · 날짜를 좁혀 보세요</p>' : '')); } }
+      const L0 = L; L = L0.filter(hoChOk);
+      body = hoChips(L0) + note + (!L.length && note.includes('찾는 중') ? '' : L0.length && !L.length ? hoChEmpty() : !L.length ? `<p class="hwi-empty">${hoQ ? '찾는 주문이 없어요' : '이 기간에 ' + hoName(k) + ' 주문이 없어요'}</p>` : k === 'N22' ? hoSimple(L) : hoCompact(L, k) + (E.more ? '<p class="msg">최근 1,000건까지만 보여요 · 날짜를 좁혀 보세요</p>' : '')); } }
   return body; }
 function hoBarHtml() { const [a, b] = [hoD1, hoD2];
   return `<div class="ho-bar"><b class="ho-ttl">${esc(hoName(hoSt))}</b><span class="ho-dt"><span aria-hidden="true">📅</span><input type="date" id="ho-d1" value="${esc(a)}" aria-label="주문일 시작" max="${isoDate(new Date())}"><span>~</span><input type="date" id="ho-d2" value="${esc(b)}" aria-label="주문일 끝" max="${isoDate(new Date())}">${a || b ? '<button type="button" class="ho-dx" data-hodx="1" title="날짜 지우기" aria-label="날짜 지우기">×</button>' : ''}</span><span class="ho-q"><span aria-hidden="true">🔍</span><input id="ho-q" type="search" value="${esc(hoQ)}" placeholder="주문번호 · 품목 · 받는 분" aria-label="주문 찾기"></span></div>`; }
@@ -9373,11 +9440,12 @@ function hwIncBox(inHo) {
   incEnsure();
   let R = null; if (incD) { try { R = incCalc(); } catch (e) { R = null; } }
   const OD = new Map(((incD && incD.orders) || []).map(o => [String(o.order_id), o]));
-  const ords = R ? R.ords.filter(o => { const x = OD.get(String(o.id)) || {}; return hoDayIn(x.order_date || o.at) && hoHit(o.id, o.who, x.receiver && x.receiver.name, o.lines.map(l => l.p + ' ' + (l.op || ''))); }) : [];
-  const n = ords.length, fil = !hoNoDate() || !!hoQ;
+  const ords0 = R ? R.ords.filter(o => { const x = OD.get(String(o.id)) || {}; return hoDayIn(x.order_date || o.at) && hoHit(o.id, o.who, x.receiver && x.receiver.name, o.lines.map(l => l.p + ' ' + (l.op || ''))); }) : [];
+  const ords = inHo ? ords0.filter(o => hoChOk(OD.get(String(o.id)) || {})) : ords0, chips = inHo && R ? hoChips(ords0.map(o => OD.get(String(o.id)) || {})) : '';
+  const n = ords.length, fil = !hoNoDate() || !!hoQ || (inHo && hoCh !== 'all');
   let body = '', ordB = '', itmB = '';
   if (!R) body = `<p class="hwi-empty">${incErr ? '⚠ ' + esc(incErr) : '카페24에서 확인하는 중…'}</p>`;
-  else if (!n) body = `<p class="hwi-empty">${fil ? (hoQ ? '찾는 주문이 없어요' : '이 기간에 배송준비중 주문이 없어요') : '지금 배송준비중인 주문이 없어요'}</p>`;
+  else if (!n) body = inHo && ords0.length ? hoChEmpty() : `<p class="hwi-empty">${fil ? (hoQ ? '찾는 주문이 없어요' : '이 기간에 배송준비중 주문이 없어요') : '지금 배송준비중인 주문이 없어요'}</p>`;
   else {
     ordB = ords.map(o => { const t = o.at ? new Date(o.at) : null, td = t && !isNaN(t) ? (isoDate(t) === isoDate(new Date()) ? '' : (t.getMonth() + 1) + '/' + t.getDate() + ' ') + t.toTimeString().slice(0, 5) : '';
       return `<div class="hwi-r ho-click${o.short ? ' bad' : ''}" data-hopop="${esc(String(o.id))}" data-hopk="N20" title="눌러서 상세 보기"><span class="hwi-h"><b>${esc(o.who || '이름 없음')}</b><span class="inc-ch" style="background:${o.col}">${esc(o.ch)}</span>${incNew.has(o.id) && Date.now() - incNewAt < 1800e3 ? '<span class="hwi-new">방금 수집</span>' : ''}<span class="sp"></span><small>${td}</small></span>${o.lines.map(l => `<span class="hwi-l${l.short ? ' bad' : ''}"><span class="p">${esc(l.p)}</span><span class="o">${esc(incOpt(l.op))}</span><span class="q">${l.q}</span></span>`).join('')}</div>`; }).join('');
@@ -9387,7 +9455,7 @@ function hwIncBox(inHo) {
   }
   setTimeout(() => document.querySelectorAll('.hwi-box').forEach(b => { b.scrollTop = incHmTop[b.dataset.k] || 0; }), 0);
   const seg = (k, t) => `<button type="button" role="tab" data-inchv="${k}" class="${incHmV === k ? 'on' : ''}" aria-selected="${incHmV === k}">${t}</button>`;
-  return `<div class="hwi" data-v="${incHmV}"><div class="hwi-t">${inHo ? `<small class="hwi-ch">주문 ${n}건</small>` : '<b>들어온 주문</b>'}<span class="sp"></span>${body ? '' : `<span class="hwi-seg" role="tablist" aria-label="보기">${seg('o', '주문')}${seg('i', '품목')}</span>`}</div>
+  return chips + `<div class="hwi" data-v="${incHmV}"><div class="hwi-t">${inHo ? `<small class="hwi-ch">주문 ${n}건</small>` : '<b>들어온 주문</b>'}<span class="sp"></span>${body ? '' : `<span class="hwi-seg" role="tablist" aria-label="보기">${seg('o', '주문')}${seg('i', '품목')}</span>`}</div>
     ${body ? `<div class="hwi-box" data-k="o">${body}</div>` : `<div class="hwi-cols"><div class="hwi-col o"><small class="hwi-ch">주문</small><div class="hwi-box" data-k="o" tabindex="0" aria-label="들어온 주문 목록">${ordB}</div></div><div class="hwi-col i"><small class="hwi-ch">품목</small><div class="hwi-box" data-k="i" tabindex="0" aria-label="품목 (집계 순서)">${itmB}</div></div></div>`}
 </div>`;
 }
