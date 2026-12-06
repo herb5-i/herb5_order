@@ -10621,7 +10621,7 @@ function hmHostPark() { hmHostInit(); hmfbBack(); ['tdx', 'hai'].forEach(k => { 
 function hmHostPlace() { if (!$('hmg')) return; hmHostInit(); const home = document.body.classList.contains('is-home'), slot = k => document.querySelector('#hmg .hw-host[data-host="' + k + '"]');
   ['tdx', 'hai'].forEach(k => { const el = hmHostEl(k), s = slot(k); if (!el || el.closest('#aip')) return; if (s) { if (el.parentNode !== s) s.appendChild(el); } else if (el.parentNode !== hmPark) hmPark.appendChild(el); });
   const ph = hmHostEl('hclock'), s = slot('hclock'); if (ph) { if (home && s) { if (ph.parentNode !== s) s.appendChild(ph); } else if (ph.closest('#hmg') && hmPhSlot) hmPhSlot.parentNode.insertBefore(ph, hmPhSlot.nextSibling); }
-  document.body.classList.toggle('hm-nohd', home && !s); hmAutoRows(); hmfbPlace(); hmScrFix(); }
+  document.body.classList.toggle('hm-nohd', home && !s); hmAutoRows(); hmfbPlace(); try { haiFitRows(); } catch (e) {} hmScrFix(); }
 // 개선 메모 (사용자 요청 2026-12-03 '고정 풀고 누르면 밑에'): AI 비서 위젯 바로 아래 줄에 열어요 · 홈 꾸미기 땐 숨김 · 그 밖엔 원래 자리
 let hmfbSlot = null;
 function hmfbBack() { const f = $('hmfb'); if (!f || f.closest('#hai')) return; if (!hmfbSlot) { hmfbSlot = document.createComment('hmfb'); f.parentNode.insertBefore(hmfbSlot, f); } if (f.closest('#hmg')) hmfbSlot.parentNode.insertBefore(f, hmfbSlot.nextSibling); }
@@ -10638,7 +10638,7 @@ function hmScrFix() { const g = $('hmg'); if (!g) return;
   if (!hmScrMO && window.MutationObserver) { hmScrMO = new MutationObserver(() => { cancelAnimationFrame(hmScrT); hmScrT = requestAnimationFrame(hmScrRun); }); hmScrMO.observe(g, { childList: true, subtree: true, characterData: true }); addEventListener('resize', () => { cancelAnimationFrame(hmScrT); hmScrT = requestAnimationFrame(hmScrRun); }); }
   hmScrRun(); }
 function hmScrRun() { const g = $('hmg'); if (!g) return; const rh = parseFloat(getComputedStyle(g).gridAutoRows) || 84, gap = parseFloat(getComputedStyle(g).rowGap) || 14;
-  g.querySelectorAll(':scope>.hmi').forEach(it => { if (it.querySelector('#todo')) return; const c = it.querySelector(':scope>.hm-w,:scope>.hw-host>*'); if (!c) return;
+  g.querySelectorAll(':scope>.hmi').forEach(it => { if (it.querySelector('#todo') || it.classList.contains('hai-fit')) return; const c = it.querySelector(':scope>.hm-w,:scope>.hw-host>*'); if (!c) return;
     const was = it.dataset.grow; if (was) it.style.removeProperty('grid-row'); const ov = c.scrollHeight - c.clientHeight;   // 고른 크기에서 얼마나 넘치나
     if (ov > 0 && ov <= Math.min(60, rh * .7)) { const m = /span\s+(\d+)/.exec(getComputedStyle(it).gridRowStart + ' ' + getComputedStyle(it).gridRowEnd), base = m ? +m[1] : 1; it.style.gridRow = 'span ' + (base + Math.ceil(ov / (rh + gap))); it.dataset.grow = '1'; }
     else if (was) delete it.dataset.grow; }); }
@@ -11158,7 +11158,7 @@ function hmBar() {
     ? '<span class="hmb-tip">끌어서 옮기고, 아이콘을 다른 아이콘 위에 놓으면 폴더가 돼요</span><span class="hmb-btns"><button class="btn sm" type="button" id="hm-add">＋ 추가</button><button class="btn sm" type="button" id="hm-reset">기본으로</button><button class="btn sm pri" type="button" id="hm-done">완료</button></span>'
     : '<button class="hmb-edit" type="button" id="hm-edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>홈 꾸미기</button>';
 }
-function hmSetEdit(on) { hmEditing = !!on; hmBar(); if (!on) { const f = $('hmFold'); if (f && !f.classList.contains('hidden')) hmFoldRender(); } }
+function hmSetEdit(on) { hmEditing = !!on; hmBar(); try { haiFitRows(); } catch (e) {} if (!on) { const f = $('hmFold'); if (f && !f.classList.contains('hidden')) hmFoldRender(); } }
 function hmFind(id) { return hmL.items.findIndex(x => x.id === id); }
 function hmHasApp(a) { return hmL.items.some(x => (x.t === 'app' && x.a === a) || (x.t === 'folder' && x.apps.includes(a))); }
 function hmHasW(w) { return hmL.items.some(x => x.t === 'w' && x.w === w); }
@@ -16418,6 +16418,19 @@ function tdFitRows() { const td = $('todo'), it = td && td.closest('#hmg>.hmi');
   const need = (gr ? gr.getBoundingClientRect().bottom : td.getBoundingClientRect().bottom) - td.getBoundingClientRect().top + td.scrollTop + parseFloat(ts.paddingBottom) + parseFloat(ts.borderBottomWidth);
   const n = Math.max(1, Math.ceil((need + gap) / (rh + gap))), v = max && n < max ? 'span ' + n : '';
   if (v) it.style.gridRow = v; else if (prev && !v) it.style.removeProperty('grid-row'); it.classList.toggle('td-fit', !!v); }
+// 홈 AI 비서 위젯: 대화 · 사진 · 개선 메모가 없으면 내용만큼만 높이 (사용자 요청 2026-12-06 'PC에도 계속 펼쳐져 있어')
+let haiFitRO = null, haiFitT = 0;
+function haiFitRows() { const h = $('hai'), it = h && h.closest('#hmg>.hmi'); if (!h) return;
+  if (!haiFitRO && window.ResizeObserver) { const go = () => { cancelAnimationFrame(haiFitT); haiFitT = requestAnimationFrame(haiFitRows); }; haiFitRO = new ResizeObserver(go); haiFitRO.observe(h); const l = $('hai-log'); if (l && window.MutationObserver) new MutationObserver(go).observe(l, { childList: true }); addEventListener('resize', go); }
+  if (!it) return; const g = $('hmg'), pv = $('hai-pv'), log = $('hai-log');
+  const shut = !h.classList.contains('memo') && !(log && log.children.length) && !(pv && pv.children.length) && !(typeof hmEditing !== 'undefined' && hmEditing);
+  if (!shut || !g) { if (it.classList.contains('hai-fit')) { it.style.removeProperty('grid-row'); it.classList.remove('hai-fit'); } return; }
+  it.style.removeProperty('grid-row'); const m = /span\s+(\d+)/.exec(getComputedStyle(it).gridRowStart + ' ' + getComputedStyle(it).gridRowEnd), max = m ? +m[1] : 0;
+  const cs = getComputedStyle(g), rh = parseFloat(cs.gridAutoRows) || 84, gap = parseFloat(cs.rowGap) || 14, w = it.querySelector(':scope>.hm-w,:scope>.hw-host') || it;
+  let bot = 0; [...h.children].forEach(c => { if (c.offsetParent) bot = Math.max(bot, c.getBoundingClientRect().bottom); });
+  const ws = getComputedStyle(h), need = bot - it.getBoundingClientRect().top + parseFloat(ws.paddingBottom) + parseFloat(ws.borderBottomWidth) + 2;
+  const n = Math.max(1, Math.ceil((need - 8 + gap) / (rh + gap))), v = max && n < max ? 'span ' + n : '';
+  if (v) { it.style.gridRow = v; it.classList.add('hai-fit'); } else { it.classList.remove('hai-fit'); } try { haiPh(); } catch (e) {} }
 function tdRenderAll() { try { tdRender(); } catch (e) {} try { ntRender(); } catch (e) {} }
 function tdList(S) { const b = $('tdx-b'); if (!b) return; if (b.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   let h = ''; const ed = tdEdit && tdCanEdit(); $('td-in').classList.toggle('hidden', !tdTab);
@@ -17142,11 +17155,11 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
   try { A.msg = await P.run(); A.st = 'done'; } catch (er) { A.st = ''; A.err = (er && er.message) || '하지 못했어요'; } haiRedraw(id); });
 // 개선 메모 쓰기 (사용자 요청 2026-12-02): 연필을 누르면 AI 비서 입력 칸이 개선 메모 칸이 되고, 적으면 바로 아래 메모 목록에 남아요 (예전 메모 입력 칸은 없앴어요)
 // 좁은 휴대폰(400px 이하)은 📷 · 마이크 때문에 칸이 좁아서 안내 글자를 짧게 (한 줄로)
-function haiPh() { const q = $('hai-q'); if (!q) return; const on = $('hai').classList.contains('memo'), go = $('hai').classList.contains('go'), sm = innerWidth <= 400; q.placeholder = on ? (sm ? '메모 적기' : '개선 메모 적기') : go ? (innerWidth <= 480 ? '어디로 갈까요?' : '어디로 갈까요? (예: 송장, 재고, 로즈마리)') : (sm ? '적어 주세요' : '시킬 일을 적어 주세요'); q.setAttribute('aria-label', on ? '개선 메모' : go ? '사이트 안에서 찾아가기' : 'AI 비서에게 시키기 · 물어보기'); }
+function haiPh() { const q = $('hai-q'); if (!q) return; const on = $('hai').classList.contains('memo'), go = $('hai').classList.contains('go'), wq = q.clientWidth || innerWidth, sm = innerWidth <= 400 || wq < 200; q.placeholder = on ? (sm ? '메모 적기' : '개선 메모 적기') : go ? (wq < 150 ? '어디로?' : innerWidth <= 480 || wq < 330 ? '어디로 갈까요?' : '어디로 갈까요? (예: 송장, 재고, 로즈마리)') : (sm ? '적어 주세요' : '시킬 일을 적어 주세요'); q.setAttribute('aria-label', on ? '개선 메모' : go ? '사이트 안에서 찾아가기' : 'AI 비서에게 시키기 · 물어보기'); }
 // [📍 바로 가기] [🤖 AI 비서] 칩 (사용자 요청 2026-12-03): 마지막에 고른 칩은 이 기기에 기억 (h5_hai_m)
 function haiMode(m, keep) { const h = $('hai'); if (!h) return; m = m === 'ai' ? 'ai' : 'go'; h.classList.toggle('go', m === 'go'); document.querySelectorAll('#hai-mode [data-haim]').forEach(b => b.setAttribute('aria-pressed', b.dataset.haim === m)); if (!keep) try { localStorage.setItem('h5_hai_m', m); } catch (e) {} haiPh(); try { h5fSel = 0; h5fShow(); } catch (e) {} }
 function haiMemoMode(on) { const h = $('hai'), b = $('hai-memo'); h.classList.toggle('memo', on); try { $('h5f-l').classList.add('hidden'); } catch (e) {} b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = b.ariaLabel = on ? '개선 메모 그만 쓰기' : '개선 메모 쓰기';
-  try { hmfbPlace(); } catch (e) {} $('hmfb').classList.toggle('hidden', !on); try { hmfbFit(); } catch (e) {} haiPh();
+  try { hmfbPlace(); } catch (e) {} $('hmfb').classList.toggle('hidden', !on); try { hmfbFit(); } catch (e) {} haiPh(); try { haiFitRows(); } catch (e) {}
   if (on) { try { hmfbLoad(); } catch (e) {} setTimeout(() => $('hai-q').focus({ preventScroll: true }), 50); setTimeout(() => { const f = $('hmfb'); if (f && f.closest('#hmg')) { const r = f.getBoundingClientRect(); if (r.top > innerHeight - 120) f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 150); } }
 async function haiMemoSend(t) { t = String(t || '').trim(); if (!t) { shareToast('개선 메모를 적어 주세요'); return; }
   const wel = $('hai-log').querySelector('.hai-wel'); if (wel) wel.remove();
@@ -17189,7 +17202,7 @@ async function haiAsk(text) { text = String(text || '').trim(); const imgs = hai
     haiTurns.push({ role: 'assistant', content: out }); const S = haiSplit(out); ans.innerHTML = haiFmt(S.text) + haiCardsHtml(S.acts);
   } catch (e) { ans.innerHTML = (out ? haiFmt(haiSplit(out).text) : '') + `<p class="msg err">${esc(e.name === 'AbortError' ? '멈췄어요.' : e.message || '잠깐 연결이 끊겼어요. 다시 말해 주세요.')}</p>`; if (out) haiTurns.push({ role: 'assistant', content: out }); else { haiTurns.pop(); if (imgs.length && !haiImgs.length) { haiImgs = imgs; haiPv(); } } }
   finally { haiBusy = false; $('hai-send').disabled = false; log.scrollTop = log.scrollHeight; } }
-(() => { const f = $('hai-f'); if (!f) return; haiWelcome(); haiPh(); addEventListener('resize', haiPh);
+(() => { const f = $('hai-f'); if (!f) return; haiWelcome(); haiPh(); addEventListener('resize', haiPh); setTimeout(haiFitRows, 0);
   f.addEventListener('submit', e => { e.preventDefault(); if (h5fOnHai()) { if ($('hai-q').value.trim()) { h5fShow(); if (h5fHits.length) h5fGo(h5fHits[h5fSel] || h5fHits[0]); else shareToast('찾는 칸이 없어요 · [🤖 AI 비서]로 물어보세요'); } return; } const v = $('hai-q').value; $('hai-q').value = ''; if ($('hai').classList.contains('memo')) haiMemoSend(v); else haiAsk(v); });
   let m0 = 'go'; try { m0 = localStorage.getItem('h5_hai_m') || 'go'; } catch (e) {} haiMode(m0, true);
   $('hai-mode').addEventListener('click', e => { const b = e.target.closest('[data-haim]'); if (!b) return; haiMode(b.dataset.haim); $('hai-q').focus({ preventScroll: true }); });
