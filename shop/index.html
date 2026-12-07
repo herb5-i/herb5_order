@@ -16175,6 +16175,15 @@ function slRank(full, unitCol) {   // 줄마다 순서 번호 (같은 주문 · 
   L.sort((a, b) => gp(a.g) - gp(b.g) || (a.g === SL_MIX ? (b.gram - a.gram) || (b.k - a.k) : ((b.k > 1) - (a.k > 1)) || (b.k - a.k)) || (b.msz - a.msz) || (a.st - b.st) || (b.tq - a.tq) || (a.first - b.first));
   const pos = new Map(L.map((x, i) => [x.u, i])); return full.map((r, i) => i && rowU[i] !== undefined ? pos.get(rowU[i]) : -1);
 }
+// 엑셀 주문정리 공통: 포장 방법 표시([아이스팩] · [-4도])를 비고에 붙이기 · 칸 너비 (주문 엑셀 · 농장 택배 엑셀이 같이 써요)
+function xlBandRows(full) { const pc = full[0].indexOf((rules.weather && rules.weather.col) || '포장방법'), nc = full[0].indexOf('비고'), tc = full[0].indexOf('예보기온(최저/최고)'), BM = bandMarks();
+  const loOf = r => { const m = String(tc >= 0 ? r[tc] ?? '' : '').match(/^\s*(-?\d+(?:\.\d+)?)/); return m ? '[' + Number(m[1]) + '도]' : ''; };
+  if (!(pc >= 0 && nc >= 0 && BM.size)) return full;
+  return full.map((r, i) => { if (!i) return r; const mk = [...new Set(String(r[pc] || '').split(/\s*\/\s*|\s*·\s*|,\s*/).map(l => BM.get(l.trim())).filter(Boolean))].map(x => x === '@T' ? loOf(r) : x).filter(Boolean).join(' '); if (!mk) return r; const c = r.slice(), nt = String(c[nc] ?? '').trim(); c[nc] = nt ? nt + '\n' + mk : mk; if (r.__kt) c.__kt = 1; return c; }); }
+function xlCols(aoa) { return aoa[0].map((h, c) => {
+  let w = String(h).length * 2;
+  for (let r = 1; r < Math.min(aoa.length, 300); r++) { const v = fmt(aoa[r][c]); w = Math.max(w, [...String(v)].reduce((s, ch) => s + (ch.charCodeAt(0) > 255 ? 2 : 1), 0)); }
+  return { wch: Math.min(Math.max(w + 2, 8), 60) }; }); }
 function buildXlsx() {
   const wb = XLSX.utils.book_new();
   const colorMap0 = new Map(result.colors.map(c => [c[0] + ',' + c[1], c[2]]));
@@ -16182,9 +16191,8 @@ function buildXlsx() {
   const wxHeads = new Set(['예보기온(최저/최고)', (rules.weather && rules.weather.col) || '포장방법']);
   SHEETS.forEach(([name, key], si) => {
     let full = result[key], ord = null;
-    if (si === 0) { const nBase = full.length; full = full.concat(ktSheetRows(full[0], true).map(r => { r.__kt = 1; return r; })); full = svcApplyRows(full); full = nsFilter(full, 0); full = qkFilter(full, 0); const pc = full[0].indexOf((rules.weather && rules.weather.col) || '포장방법'), nc = full[0].indexOf('비고'), tc = full[0].indexOf('예보기온(최저/최고)'), BM = bandMarks();
-      const loOf = r => { const m = String(tc >= 0 ? r[tc] ?? '' : '').match(/^\s*(-?\d+(?:\.\d+)?)/); return m ? '[' + Number(m[1]) + '도]' : ''; };
-      if (pc >= 0 && nc >= 0 && BM.size) full = full.map((r, i) => { if (!i) return r; const mk = [...new Set(String(r[pc] || '').split(/\s*\/\s*|\s*·\s*|,\s*/).map(l => BM.get(l.trim())).filter(Boolean))].map(x => x === '@T' ? loOf(r) : x).filter(Boolean).join(' '); if (!mk) return r; const c = r.slice(), nt = String(c[nc] ?? '').trim(); c[nc] = nt ? nt + '\n' + mk : mk; return c; });
+    if (si === 0) { const nBase = full.length; full = full.concat(ktSheetRows(full[0], true).map(r => { r.__kt = 1; return r; })); full = svcApplyRows(full); full = nsFilter(full, 0); full = qkFilter(full, 0); const pc = full[0].indexOf((rules.weather && rules.weather.col) || '포장방법');
+      full = xlBandRows(full);
       // 포장 방법끼리 묶어 정렬: 규칙의 날씨 기준 순서(배송X → 두껍게 → 얇게 → 아이스팩 …), 기준 없는 줄은 맨 뒤. 같은 묶음 안에서는 원래 순서 그대로
       // 카톡 주문은 맨 위로, 그다음 포장 방법끼리
       // 📦 송장 순서가 켜져 있으면 포장 방법과 상관없이 전체를 품목끼리 (slRank)
@@ -16203,11 +16211,7 @@ function buildXlsx() {
       if (cell.t === 'd' || cell.v instanceof Date) cell.z = 'yyyy-mm-dd';
       if (si === 0 && !drop.size) { const c = colorMap0.get((ord ? ord[R] : R) + ',' + C); if (c) cell.s = { fill: { patternType: 'solid', fgColor: { rgb: c.toUpperCase() } } }; }
     }
-    ws['!cols'] = aoa[0].map((h, c) => {
-      let w = String(h).length * 2;
-      for (let r = 1; r < Math.min(aoa.length, 300); r++) { const v = fmt(aoa[r][c]); w = Math.max(w, [...String(v)].reduce((s, ch) => s + (ch.charCodeAt(0) > 255 ? 2 : 1), 0)); }
-      return { wch: Math.min(Math.max(w + 2, 8), 60) };
-    });
+    ws['!cols'] = xlCols(aoa);
     XLSX.utils.book_append_sheet(wb, ws, name);
   });
   { const Q = qkSheet(); if (Q.length) { const A = [['수령인', '주문번호', '쇼핑몰', '품목', '비고']].concat(Q.map(g => [g.who, g.o, g.mall, g.items.join(', '), g.note])); const ws = XLSX.utils.aoa_to_sheet(A); ws['!cols'] = [{ wch: 12 }, { wch: 20 }, { wch: 12 }, { wch: 60 }, { wch: 40 }]; XLSX.utils.book_append_sheet(wb, ws, '퀵 · 직접'); } }
@@ -18352,18 +18356,28 @@ async function fmEdSave(btn) { const P = fmEdPlan(); fmEdSum(); if (P.err) retur
   catch (er) { btn.disabled = false; const el = $('fm-edsum'); if (el) { el.className = 'fm-edsum err'; el.textContent = '고치지 못했어요: ' + ((er && er.message) || er); } } }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && fmEdit && $('fm-ed')) { fmEdit = null; fmLogRender(true); } });
 function fmSheetRows(H, list) { const fixed = new Map((rules.fixedValues || []).filter(f => String(f.col || '').trim()).map(f => [String(f.col).trim(), f.value])), out = [];
-  list.forEach((r, n) => { const b = ktBiz.find(z => z.id === r.bizId) || ktBiz.find(z => z.name === r.to) || {}, [y, mo, d] = String(r.day).split('-').map(Number), ph = b.phone || null, o = { no: 'FM' + String(r.day).slice(2).replace(/-/g, '') + '-' + pad2(n + 1), day: r.day, addr: b.addr || '' }, w = b.addr ? ktWx(o) : { t: null, p: null };
+  list.forEach((r, n) => { const b = ktBiz.find(z => z.id === r.bizId) || ktBiz.find(z => z.name === r.to) || {}, [y, mo, d] = String(r.day).split('-').map(Number), ph = b.phone || null, o = { no: ((r.ktId && ktList.find(z => z.id === r.ktId)) || {}).no || 'FM' + String(r.day).slice(2).replace(/-/g, '') + '-' + pad2(n + 1), day: r.day, addr: b.addr || '' }, w = b.addr ? ktWx(o) : { t: null, p: null };
     r.items.forEach((it, k) => { const u = it.unit || '개', wt = stkIsW(u), v = { '발주일': new Date(y, mo - 1, d), '주문번호': o.no, '주문상품명': it.xp !== undefined ? (it.xp || it.key) : it.key, '옵션': it.xp !== undefined ? (it.xo || null) : wt ? stkShow(u, it.v) : null, '수량': it.xp !== undefined ? (it.xq || 1) : wt ? 1 : Math.max(1, Math.round(it.v)), '수령인': '*'.repeat(k) + (b.rcv || r.to), '우편번호': b.zip || null, '주소': b.addr || null,
       '수령지전화': null, '전화번호': ph && !/^01/.test(ph.replace(/\D/g, '')) ? ph : null, '핸드폰': ph && /^01/.test(ph.replace(/\D/g, '')) ? ph : null, '비고': '농장 택배', '주문자': r.to, '예보기온(최저/최고)': w.t };
       v[(rules.weather && rules.weather.col) || '포장방법'] = w.p; out.push(H.map(h => fixed.has(h) ? fixed.get(h) : (h in v ? v[h] : null))); }); });
   return out; }
+// 농장 택배 엑셀 = 주문 엑셀과 같은 모양: 주문정리 · 수령인별 · 집계 3장, 포장 표시는 비고에, 예보 · 포장 칸 빼기, 칸 너비 저절로
+function fmXlSheets(H, list) { const wxHeads = new Set(['예보기온(최저/최고)', (rules.weather && rules.weather.col) || '포장방법']), rows = fmSheetRows(H, list);
+  const full = xlBandRows([H].concat(rows)), keep = H.map((h, c) => wxHeads.has(String(h)) ? -1 : c).filter(c => c >= 0), s1 = full.map(r => keep.map(c => r[c]));
+  const s2 = [['수령인', '주문상품명', '옵션', '수량']], s3 = [['주문상품명', '옵션', '수량']], ix = h => H.indexOf(h), g = new Map(), ord = (((rules.summary || {}).order) || []).map(x => String(x).trim());
+  rows.forEach(r => { const nm = r[ix('주문상품명')], op = r[ix('옵션')] ?? null, q = Number(r[ix('수량')]) || 0; s2.push([String(r[ix('수령인')] ?? '').replace(/^\*+/, '') || null, nm, op, q]);
+    const k = nm + '\u0001' + (op ?? ''); if (!g.has(k)) g.set(k, { nm, op, q: 0, i: g.size }); g.get(k).q += q; });
+  const first = new Map(); [...g.values()].forEach(e => { if (!first.has(e.nm)) first.set(e.nm, e.i); });
+  const rk = n => { const i = ord.indexOf(String(n).trim()); return i < 0 ? 1e9 : i; };
+  [...g.values()].sort((a, b) => rk(a.nm) - rk(b.nm) || first.get(a.nm) - first.get(b.nm) || a.i - b.i).forEach(e => s3.push([e.nm, e.op, e.q]));
+  return [['주문정리', s1], ['수령인별', s2], ['집계', s3]]; }
 async function fmXl() { const m = $('fm-lmsg'), day = ($('fm-dlday') || {}).value || fmToday(), list = (fmDoc().list || []).filter(r => !r.undo && r.day === day); m.className = 'msg';
   if (!list.length) { m.className = 'msg err'; m.textContent = day.slice(5).replace('-', '/') + ' 배송일 농장 택배가 없어요'; return; }
   try { let H = result && result.sheet1 && result.sheet1[0]; if (!H) { const r0 = CORE.process([HIST_HEAD, ['FM0', day, '-', '', 1, '', '', '']], rules, wxCtx()); H = r0.sheet1[0]; }
-    const wxHeads = new Set(['예보기온(최저/최고)', (rules.weather && rules.weather.col) || '포장방법']), keep = H.map((h, c) => wxHeads.has(String(h)) ? -1 : c).filter(c => c >= 0);
-    const aoa = [H].concat(fmSheetRows(H, list)).map(r => keep.map(c => r[c])); const ws = XLSX.utils.aoa_to_sheet(aoa, { cellDates: true, dateNF: 'yyyy-mm-dd' }); ws['!cols'] = keep.map(() => ({ wch: 14 }));
-    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, '주문정리'); const nm = '농장택배_' + day + '.xlsx';
-    await saveFile(nm, new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); m.className = 'msg ok'; m.textContent = nm + ' 로 내려받았어요 · ' + list.length + '건'; }
+    const wb = XLSX.utils.book_new(); fmXlSheets(H, list).forEach(([name, aoa]) => { const ws = XLSX.utils.aoa_to_sheet(aoa, { cellDates: true, dateNF: 'yyyy-mm-dd' }), rg = XLSX.utils.decode_range(ws['!ref']);
+      for (let R = rg.s.r; R <= rg.e.r; R++) for (let C = rg.s.c; C <= rg.e.c; C++) { const cell = ws[XLSX.utils.encode_cell({ r: R, c: C })]; if (cell && (cell.t === 'd' || cell.v instanceof Date)) cell.z = 'yyyy-mm-dd'; }
+      ws['!cols'] = xlCols(aoa); XLSX.utils.book_append_sheet(wb, ws, name); }); const nm = '농장택배_' + day + '.xlsx';
+    await saveFile(nm, new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); m.className = 'msg ok'; m.textContent = nm + ' 로 내려받았어요 · ' + list.length + '건'; }
   catch (e) { if (e && e.code === 'declined') { m.textContent = '내려받기를 취소했어요'; return; } m.className = 'msg err'; m.textContent = '내려받지 못했어요: ' + ((e && (e.message || e.code)) || e); } }
 // 재고 복사 이미지 비고: 오늘(배송일) 농장 택배
 function fmMemoMap(day) { const M = new Map(); (fmDoc().list || []).filter(r => !r.undo && r.day === (day || fmToday())).forEach(r => r.items.forEach(it => { M.set(it.key, (M.has(it.key) ? M.get(it.key) + ', ' : '') + '🌾 ' + r.to + ' ' + stkShow(it.unit || '개', it.v)); })); return M; }
