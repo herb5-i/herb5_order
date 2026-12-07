@@ -2504,6 +2504,9 @@ html.dark .td-dr input,html.dark .td-tm input{color-scheme:dark}
 .td-tab span{font-size:13px;font-weight:700;color:var(--mute)}.td-tab b{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}.td-tab b.r{color:#c0392b}
 .td-tab.on{border-color:var(--acc);background:var(--acc2)}.td-tab.on span{color:var(--acc)}.td-tab.iss.on{border-color:#c0392b;background:rgba(192,57,43,.07)}.td-tab.iss.on span{color:#c0392b}
 .td-bl{animation:tdbl 1.2s ease-in-out infinite}@keyframes tdbl{0%,100%{box-shadow:0 0 0 0 rgba(210,69,58,0)}50%{box-shadow:0 0 0 4px rgba(210,69,58,.45);border-color:#d2453a}}
+.sx-orph{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;background:#fff4e5;border:1px solid #f59f00;color:#7a4b00;border-radius:12px;padding:8px 10px;margin:0 0 8px;font-size:13.5px}
+html.dark .sx-orph{background:#2b2110;color:#ffd58a;border-color:#a06a00}
+.sx-orph .btn{white-space:nowrap}
 .rsv{border:5px solid #e03131;border-radius:18px;background:#fff4ec;padding:14px 16px;margin:0 0 12px;animation:rsvbl 1s steps(1) infinite;color:var(--ink)}
 @keyframes rsvbl{50%{border-color:#f76707;box-shadow:0 0 0 5px rgba(224,49,49,.25)}}
 .rsv.ok{border-color:#2f9e44;background:#ebfbee;animation:none}
@@ -12109,9 +12112,10 @@ function sumCardsLive(groups, L) {
 }
 // ---------- 주문 집계 = 칸 맞춘 표 + 🏪 가게 판매 (사용자 요청 2026-12-05) ----------
 // 품목마다 진한 테두리 칸 · 옵션이 여러 개면 품목 이름은 맨 위 한 줄에만(재고 · 남은 재고도 그 줄) · 가게 칸 ＋ → 그 줄 아래 펼침(수량 · 방법) → 적기
-// 가게 판매 기록 = 공용 stock/shop0 {kind:'shopsale', list: [{id, at, by, day, n, o, q, re, ks: [[재고 품목, 양]], undo}]} · 재고는 적는 순간 빠져요(log t 'out' · shop:1, 되돌림 'shopback')
+// 가게 판매 기록 = 공용 stock/shop0 {kind:'shopsale', list: [{id, at, by, day, n, o, q, re, ks: [{k: 재고 품목, a: 양}] (예전 [[품목, 양]]도 읽어요), undo}]} · 재고는 적는 순간 빠져요(log t 'out' · shop:1, 되돌림 'shopback')
 // re(만들어 둔 걸 팔았어요) = 작업할 양에 더해요 · 재고에서 덜어 판 건 재고만 · 그날 가장 마지막 시간 칸(오후가 있으면 오후)과 하루 전체에 보여요
 const SHOP_ID = 'shop0';
+const shopKs = x => (x.ks || []).map(e => Array.isArray(e) ? e : [e && e.k, e && e.a]);
 const shopDoc = () => { const r = stock[SHOP_ID]; return r && r.kind === 'shopsale' ? r : { kind: 'shopsale', name: '__shopsale', list: [] }; };
 const shopDay = d => (shopDoc().list || []).filter(x => x.day === d && !x.undo);
 const shopSlotOf = d => ((upl[d] || {}).pm ? 'pm' : 'am');
@@ -12126,7 +12130,7 @@ function sumTable(sheet3, L, sh) {
   if (L) L.newQ.forEach((q, k) => addOnly(k, { onlyNew: true }));
   const sales = sh.day ? shopDay(sh.day) : [], show = sh.day && shopIn(sh.day, sh.slot), shQ = new Map();
   if (show) sales.forEach(x => { if (x.re) { const k = shopRk(x.n, x.o); shQ.set(k, (shQ.get(k) || 0) + x.q); addOnly(k, { onlyShop: true }); } });
-  const soldK = new Map(); if (show) sales.forEach(x => (x.ks || []).forEach(([k, a]) => { if (k) soldK.set(k, (soldK.get(k) || 0) + a); }));
+  const soldK = new Map(); if (show) sales.forEach(x => shopKs(x).forEach(([k, a]) => { if (k) soldK.set(k, (soldK.get(k) || 0) + a); }));
   const work = new Map(), nw = new Map();
   groups.forEach(items => items.forEach(i => { i.sh = shQ.get(rk(i)) || 0; i.nw = L ? (L.newQ.get(rk(i)) || 0) : 0; if (!L) return;
     const W = i.qty ? L.keyOf(i.name, i.opt, i.qty) : [], N = i.nw ? L.keyOf(i.name, i.opt, i.nw) : [], ks = new Set(W.concat(N).map(a => a[0]));
@@ -12164,7 +12168,18 @@ function shopExHtml(n, o, full) {
     <div class="sx-how"><label class="${shopHow === 're' ? 'on' : ''}"><input type="radio" name="shophow" value="re"${shopHow === 're' ? ' checked' : ''}><span>만들어 둔 걸 팔았어요 → 다시 만들기</span></label><label class="${shopHow === 'st' ? 'on' : ''}"><input type="radio" name="shophow" value="st"${shopHow === 'st' ? ' checked' : ''}><span>재고에서 덜어 팔았어요</span></label></div>
     <div class="sx-btns"><button type="button" class="btn" data-shopx="1">닫기</button><button type="button" class="btn pri" data-shopgo="1">적기</button></div></div>`;
 }
-function shopBarHtml(sh, sales) {
+// 기록은 못 남기고 재고만 빠진 오프라인 판매 (2026-12-07 '목록 속 목록' 오류 때) → [재고 다시 더하기]
+function shopOrph() { const A = new Set((shopDoc().list || []).map(x => x.at)), O = []; let C = []; try { C = stkCompute().items; } catch (e) {}
+  C.forEach(x => { const L = (x.rec && x.rec.log) || [], fx = new Set(L.filter(l => l.t === 'shopback' && l.of).map(l => l.of)); L.forEach(l => { if (l.shop && l.t === 'out' && l.at && !A.has(l.at) && !fx.has(l.at)) O.push({ x, at: l.at, d: l.d, why: l.why || '' }); }); });
+  return O; }
+function shopOrphHtml() { const O = shopOrph(); if (!O.length) return ''; const C = new Map(); O.forEach(o => C.set(o.x.key, (C.get(o.x.key) || 0) + o.d));
+  return `<div class="sx-orph" role="alert"><span>⚠ 오류로 <b>기록 없이 재고만 빠진</b> 오프라인 판매 ${O.length}건 · ${esc([...C].map(([k, d]) => k + ' ' + stkShow(sgUnit(O.find(o => o.x.key === k).x), d)).join(', '))}</span><button type="button" class="btn sm" data-shoporph>재고 다시 더하기</button></div>`; }
+async function shopOrphFix(btn) { const O = shopOrph(); if (!O.length) return; if (!confirmTap(btn, 'shoporph', '한 번 더 누르면 빠진 재고 ' + O.length + '건을 다시 더해요')) return; btn.disabled = true; const now = new Date().toISOString();
+  try { for (const o of O) { const x = stkCompute().items.find(c => c.key === o.x.key); if (x) await shopStock(x, -o.d, '오프라인 판매 오류 되돌림', now, o.at); } shareToast('빠진 재고를 다시 더했어요 · ' + O.length + '건'); }
+  catch (er) { shareToast('되돌리지 못했어요: ' + ((er && er.message) || er)); } try { renderSum(); } catch (e) {} }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-shoporph]'); if (b) shopOrphFix(b); });
+function shopBarHtml(sh, sales) { return (sh.can ? shopOrphHtml() : '') + shopBarHtml0(sh, sales); }
+function shopBarHtml0(sh, sales) {
   if (!sh.day) return '';
   // 맨 앞 작은 달력 버튼(#scaltog)과 펼친 달력(#scal)은 renderSum이 이 자리로 옮겨 와요 (사용자 요청 2026-12-05)
   const W = h => '<div class="sx-sbw"><span class="sx-calslot"></span>' + h + '</div><div class="sx-calbox"></div>';
@@ -12175,13 +12190,13 @@ function shopBarHtml(sh, sales) {
   const C = (() => { try { return stkCompute().items; } catch (e) { return []; } })(), uOf = k => { const x = C.find(c => c.key === k); return x ? x.unit || 'g' : '개'; };
   const M = new Map(), ym = sh.day.slice(0, 7); (shopDoc().list || []).filter(x => !x.undo && String(x.day).startsWith(ym)).forEach(x => M.set(x.n, (M.get(x.n) || 0) + x.q));
   return W(`<details class="sx-sb"${shopLogOpen ? ' open' : ''}><summary>🏪 <b>${dl} 오프라인 판매 ${sales.length}건</b><span class="ls">${esc(last)}</span><span class="ar">기록 보기</span></summary>
-    <ul class="sx-log">${sales.slice().reverse().map(x => `<li><time>${tm(x.at)}</time><span class="t"><b>${esc(nm(x))}</b> × ${x.q}<small>${esc([x.by || '', (x.ks || []).filter(a => a[0]).length ? '재고 ' + x.ks.filter(a => a[0]).map(([k, a]) => k + ' −' + stkShow(uOf(k), a)).join(', ') : '재고 품목 없음'].filter(Boolean).join(' · '))}</small></span><span class="tg${x.re ? '' : ' st'}">${x.re ? '다시 만들기' : '재고만'}</span>${sh.can ? `<button type="button" class="ibtn iczno" data-shopundo="${esc(x.id)}" title="되돌리기" aria-label="${esc(nm(x))} 오프라인 판매 되돌리기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>` : ''}</li>`).join('')}</ul>
+    <ul class="sx-log">${sales.slice().reverse().map(x => `<li><time>${tm(x.at)}</time><span class="t"><b>${esc(nm(x))}</b> × ${x.q}<small>${esc([x.by || '', shopKs(x).filter(a => a[0]).length ? '재고 ' + shopKs(x).filter(a => a[0]).map(([k, a]) => k + ' −' + stkShow(uOf(k), a)).join(', ') : '재고 품목 없음'].filter(Boolean).join(' · '))}</small></span><span class="tg${x.re ? '' : ' st'}">${x.re ? '다시 만들기' : '재고만'}</span>${sh.can ? `<button type="button" class="ibtn iczno" data-shopundo="${esc(x.id)}" title="되돌리기" aria-label="${esc(nm(x))} 오프라인 판매 되돌리기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>` : ''}</li>`).join('')}</ul>
     <p class="sx-mon">이번 달 오프라인 판매 · ${esc([...M.entries()].map(([n, v]) => n + ' ' + v + '개').join(' · '))}</p></details>`);
 }
 let shopLogOpen = false;
 async function shopWrite(fn) { const d = JSON.parse(JSON.stringify(shopDoc())); d.list = d.list || []; fn(d.list); d.list = d.list.slice(-500); d.updatedAt = new Date().toISOString(); await stockWrite(SHOP_ID, d); }
-async function shopStock(x, dv, why, now) { const rec = x.rec ? JSON.parse(JSON.stringify(x.rec)) : null; if (!rec) return false; const after = (x.cur || 0) + dv;
-  rec.adj = (rec.adj || []).concat([{ at: now, d: dv, shop: 1 }]); rec.log = (rec.log || []).concat([{ at: now, t: dv < 0 ? 'out' : 'shopback', d: dv, why, shop: 1, after, by: retWho() }]).slice(-300); rec.updatedAt = now; await stockWrite(x.id, rec); return true; }
+async function shopStock(x, dv, why, now, of) { const rec = x.rec ? JSON.parse(JSON.stringify(x.rec)) : null; if (!rec) return false; const after = (x.cur || 0) + dv;
+  rec.adj = (rec.adj || []).concat([{ at: now, d: dv, shop: 1 }]); rec.log = (rec.log || []).concat([Object.assign({ at: now, t: dv < 0 ? 'out' : 'shopback', d: dv, why, shop: 1, after, by: retWho() }, of ? { of } : {})]).slice(-300); rec.updatedAt = now; await stockWrite(x.id, rec); return true; }
 async function shopGo(btn) { if (shopBusy || !shopOpen) return; const [n, o] = shopOpen.split('\u0001'), q = shopQn, re = shopHow === 're', full = (n + (o ? ' ' + o : '')).trim();
   const { byKey, keyOf } = sumKeyFn(), ks = keyOf(n, o, q).filter(a => a[0] && a[1] > 0), T = new Map(); ks.forEach(([k, a]) => T.set(k, (T.get(k) || 0) + a));
   const over = [...T.entries()].map(([k, a]) => [byKey.get(k), a]).find(([x, a]) => x && x.cur !== null && a > x.cur + 1e-9);
@@ -12194,14 +12209,14 @@ async function shopRec(n, o, q, re) { if (shopBusy) throw new Error('다른 판�
   const over = [...T.entries()].map(([k, a]) => [byKey.get(k), a]).find(([x, a]) => x && x.cur !== null && a > x.cur + 1e-9);
   if (over) throw new Error('재고보다 많아요 · ' + over[0].key + ' 재고 ' + stkShow(sgUnit(over[0]), over[0].cur));
   shopBusy = true; const now = new Date().toISOString(), id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), why = '오프라인 판매 · ' + full + ' × ' + q;
-  try { for (const [k, a] of T) { const x = stkCompute().items.find(c => c.key === k); if (x) await shopStock(x, -a, why, now); }
-    await shopWrite(L2 => L2.push({ id, at: now, by: retWho(), day: sumSel || isoDate(new Date()), n, o, q, re: re ? 1 : 0, ks: [...T.entries()] }));
+  try { await shopWrite(L2 => L2.push({ id, at: now, by: retWho(), day: sumSel || isoDate(new Date()), n, o, q, re: re ? 1 : 0, ks: [...T.entries()].map(([k, a]) => ({ k, a })) }));   // 목록 속 목록은 공용 저장소가 못 받아요 → {k, a} · 기록 먼저, 재고는 그 다음 (2026-12-07 기록 실패인데 재고만 빠진 일)
+    for (const [k, a] of T) { const x = stkCompute().items.find(c => c.key === k); if (x) await shopStock(x, -a, why, now); }
     shopBusy = false; try { renderSum(); } catch (e) {} return full + ' × ' + q + ' 적었어요' + (re ? ' · 작업할 양 +' + q : '') + (T.size ? ' · 재고에서 뺐어요' : ' · 재고 품목이 없어 재고는 그대로예요');
   } catch (er) { shopBusy = false; throw er; } }
 async function shopUndo(btn, id) { const x = (shopDoc().list || []).find(z => z.id === id); if (!x || x.undo || shopBusy) return;
   if (!confirmTap(btn, 'shopu' + id, '한 번 더 누르면 되돌려요 (재고가 다시 늘어나요)')) return;
   shopBusy = true; const now = new Date().toISOString(), full = (x.n + (x.o ? ' ' + x.o : '')).trim();
-  try { const C = stkCompute().items; for (const [k, a] of (x.ks || [])) { const it = C.find(c => c.key === k); if (it && a) await shopStock(it, a, '오프라인 판매 되돌림 · ' + full, now); }
+  try { const C = stkCompute().items; for (const [k, a] of shopKs(x)) { const it = C.find(c => c.key === k); if (it && a) await shopStock(it, a, '오프라인 판매 되돌림 · ' + full, now); }
     await shopWrite(L2 => { const z = L2.find(q => q.id === id); if (z) Object.assign(z, { undo: 1, undoAt: now, undoBy: retWho() }); }); shopBusy = false; renderSum(); shareToast('되돌렸어요 · 재고를 다시 더했어요');
   } catch (er) { shopBusy = false; shareToast('되돌리지 못했어요: ' + ((er && er.message) || er)); } }
 document.addEventListener('click', e => { if (!e.target.closest) return;
