@@ -2504,6 +2504,56 @@ html.dark .td-dr input,html.dark .td-tm input{color-scheme:dark}
 .td-tab span{font-size:13px;font-weight:700;color:var(--mute)}.td-tab b{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}.td-tab b.r{color:#c0392b}
 .td-tab.on{border-color:var(--acc);background:var(--acc2)}.td-tab.on span{color:var(--acc)}.td-tab.iss.on{border-color:#c0392b;background:rgba(192,57,43,.07)}.td-tab.iss.on span{color:#c0392b}
 .td-bl{animation:tdbl 1.2s ease-in-out infinite}@keyframes tdbl{0%,100%{box-shadow:0 0 0 0 rgba(210,69,58,0)}50%{box-shadow:0 0 0 4px rgba(210,69,58,.45);border-color:#d2453a}}
+.rsv{border:5px solid #e03131;border-radius:18px;background:#fff4ec;padding:14px 16px;margin:0 0 12px;animation:rsvbl 1s steps(1) infinite;color:var(--ink)}
+@keyframes rsvbl{50%{border-color:#f76707;box-shadow:0 0 0 5px rgba(224,49,49,.25)}}
+.rsv.ok{border-color:#2f9e44;background:#ebfbee;animation:none}
+.rsv-shk{animation:rsvbl 1s steps(1) infinite,rsvsk .12s linear 6}
+.rsv.ok.rsv-shk{animation:none}
+@keyframes rsvsk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.rsv,.rsv-shk{animation:none}}
+.rsv-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rsv-wn{width:56px;height:56px;flex:none}
+.rsv.ok .rsv-wn{display:none}
+.rsv-dt{flex:1 1 220px}
+.rsv-dt b{display:block;font-size:clamp(32px,6.5vw,56px);font-weight:900;line-height:1.05;letter-spacing:-.03em;color:#e03131}
+.rsv.ok .rsv-dt b{color:#2f9e44}
+.rsv-dt small{display:block;font-size:15px;font-weight:700;margin-top:4px}
+.rsv-n{text-align:right;white-space:nowrap;margin-left:auto}
+.rsv-n b{display:block;font-size:20px;font-weight:800;color:#e03131}
+.rsv.ok .rsv-n b{color:#2f9e44}
+.rsv-n small{font-size:13px;color:var(--mute)}
+.rsv-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px;margin-top:12px}
+.rsv-i{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-left:5px solid #e03131;border-radius:12px;min-width:0}
+.rsv-i.done{border-left-color:#2f9e44;opacity:.6}
+.rsv-go{flex:1;min-width:0;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;background:none;border:0;padding:9px 6px 9px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.rsv-ic{font-size:20px;text-align:center}
+.rsv-t1{display:flex;align-items:baseline;gap:8px}
+.rsv-t1 b{flex:1;min-width:0;font-size:15px}
+.rsv-tx small{display:block;font-size:13px;color:var(--mute)}
+.rsv-nms{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.rsv-nms span{font-size:14px;font-weight:700;background:#fff4ec;border:1px solid rgba(224,49,49,.35);border-radius:8px;padding:1px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rsv-i.done .rsv-nms span{background:#ebfbee;border-color:var(--line)}
+.rsv-go em{font-style:normal;font-weight:800;color:#e03131;white-space:nowrap;font-size:14px}
+.rsv-i.done .rsv-go em{color:#2f9e44}
+.rsv-ck{flex:none;width:44px;border:0;border-left:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.rsv-ck::before{content:'';width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);box-sizing:border-box}
+.rsv-ck.on::before{background:#2f9e44 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;border-color:#2f9e44}
+@media (max-width:560px){.rsv{border-width:4px;padding:10px;border-radius:14px}.rsv-hd{gap:8px}.rsv-wn{width:40px;height:40px}.rsv-dt{flex:1 1 0}.rsv-dt small{font-size:14px}.rsv-n{width:100%;text-align:left;display:flex;align-items:baseline;gap:8px}.rsv-n b{font-size:18px}.rsv-go{grid-template-columns:22px minmax(0,1fr);gap:6px;padding:8px 4px 8px 8px}.rsv-ic{font-size:17px}.rsv-ck{width:40px}}
+.rsv-ft{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}
+.rsv-ft:empty{display:none}
+.rsv-ft b{color:var(--ink)}
+.rsv-vb{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);white-space:nowrap}
+.rsv-vb button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:2px 12px;cursor:pointer}
+.rsv-vb button.on{background:#e03131;border-color:#e03131;color:#fff}
+html.dark .rsv{background:#2a1a12;border-color:#ff6b6b}
+html.dark .rsv.ok{background:#14261a;border-color:#51cf66}
+html.dark .rsv-dt b,html.dark .rsv-n b,html.dark .rsv-go em{color:#ff8787}
+html.dark .rsv.ok .rsv-dt b,html.dark .rsv.ok .rsv-n b,html.dark .rsv-i.done .rsv-go em{color:#69db7c}
+html.dark .rsv-nms span{background:#2a1a12;border-color:rgba(255,107,107,.4)}
+html.dark .rsv-i.done .rsv-nms span{background:#14261a}
+@keyframes rsvbld{50%{border-color:#ffa94d;box-shadow:0 0 0 5px rgba(255,107,107,.25)}}
+html.dark .rsv:not(.ok){animation-name:rsvbld}
+html.dark .rsv.rsv-shk:not(.ok){animation-name:rsvbld,rsvsk}
 .td-blr{animation:tdblr 1.2s ease-in-out infinite}@keyframes tdblr{50%{background:rgba(210,69,58,.12)}}
 @media (prefers-reduced-motion:reduce){.td-bl,.td-blr{animation:none;border-color:#d2453a}}
 .td .td-in{margin-top:0}.td .td-in-b{max-height:none;height:300px}.td .td-in.tded .td-in-b{height:auto;max-height:none}
@@ -4388,6 +4438,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
   </div>
 
   <section id="v-home">
+    <div class="rsv hidden" id="rsv" role="alert" aria-label="오늘 예약한 일"></div>
     <div class="hm-w hm-bak hidden" id="hm-bak"></div>
     <div class="hm-w hmnsw hidden" id="hmnsw"></div>
     <div class="hm-w td" id="todo" aria-label="To Do"><div id="td-hd"></div><div class="td-grid" id="td-grid"><div id="td-cal"></div><div class="td-side"><div class="td-nav hidden" id="td-nav"></div><div class="td-tabs" id="td-tabs" role="group" aria-label="To Do 묶음"></div><div class="td-in" id="td-in"><div class="td-in-b" id="tdx-b" role="region" aria-label="할 일 목록"></div></div></div></div></div>
@@ -16319,12 +16370,13 @@ function ntItems() {
   try { const miss = (ktList || []).filter(o => o.st === 'saved' && o.day < today); if (miss.length) L.push({ k: 'kt', n: miss.length, cls: 'bad', t: '안 보낸 카톡 주문 ' + miss.length + '건', d: '배송일이 지났어요 · 정리 → 주문 정리 ③에서 확인', go: 'run' }); } catch (e) {}
   try { const U = upl[today] || {}, S = ldSeen(); ['am', 'pm'].forEach(sl => { const u = U[sl]; if (!u || !u.ldAt || S.includes(today + '|' + sl + '|' + u.ldAt)) return; let n = 0; try { n = uplOrders(today, sl); } catch (e) {}
     L.unshift({ k: 'load', n: 1, cls: '', t: (sl === 'am' ? '오전' : '오후') + ' 주문을 불러왔어요' + (n ? ' · ' + n + '건' : ''), d: [hhmm(u.ldAt), u.ldBy, u.ldVia].filter(Boolean).join(' · ') + ' · 눌러서 정리 화면 보기', go: 'run', key: today + '|' + sl + '|' + u.ldAt }); }); } catch (e) {}
+  try { rsvItems(today).filter(v => !v.done).forEach(v => L.push({ k: 'rsv', n: 1, cls: 'bad', t: '오늘 ' + v.t + (v.nm ? ' ' + v.n : ''), d: (v.nm ? v.nm.slice(0, 5).join(' · ') + (v.nm.length > 5 ? ' 외 ' + (v.nm.length - 5) : '') : v.sub || '') + ' · 눌러서 보기', v })); } catch (e) {}
   try { tdNt().forEach(x => L.push(x)); } catch (e) {}
   try { bzNt(today, now).forEach(x => L.push(x)); } catch (e) {}
   try { if (document.body.classList.contains('is-admin') && hmfbL) { const N = fbmNew(); if (N.length) L.push({ k: 'fb', n: N.length, cls: '', t: '새 개선 메모 ' + N.length + '건', d: N.slice(0, 5).map(n => '#' + n).join(' · ') + ' · 눌러서 확인해요', go: 'home' }); } } catch (e) {}
   return L;
 }
-function ntRender() {
+function ntRender() { try { rsvRender(); } catch (e) {}
   const L = ntItems(), n = L.reduce((t, x) => t + x.n, 0); ntLast = L;
   const c = $('hm-notic'); if (c) { c.textContent = n > 99 ? '99+' : n; c.classList.toggle('hidden', !n); }
   const tab = document.querySelector('.tab[data-t="home"]'); if (tab) { let b = tab.querySelector('.tbadge'); if (n) { if (!b) { b = document.createElement('span'); b.className = 'tbadge'; tab.appendChild(b); } b.textContent = n > 99 ? '99+' : n; } else if (b) b.remove(); }
@@ -16343,6 +16395,7 @@ document.addEventListener('click', async e => {
   const g = e.target.closest('[data-ntgo]'); if (g) { const x = ntLast[+g.dataset.ntgo]; if (!x) return; ntShow(false);
     if (x.k === 'nsw') { const t = document.querySelector('.tab[data-t="home"]'); if (t) t.click(); setTimeout(() => $('hmnsw').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); return; }
     if (x.k === 'fbnote') { aiTabGo(); if (!$('hai').classList.contains('memo')) haiMemoMode(true); setTimeout(() => { const N = fbnNew(); if (N.length) { const x = (hmfbL || []).find(m => m.no === N[0]); if (x) hmfbF = hmfbStat(x); } hmfbRender(); $('hmfb').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(fbnMarkSeen, 4000); }, 80); return; }
+    if (x.k === 'rsv') { rsvGo(x.v); return; }
     if (x.k === 'load') ldMark([x.key]);
     if (x.k === 'bz') { const t = document.querySelector('.tab[data-t="crm"]'); if (t) t.click(); bzSel = x.biz || null; bzForm = null; subSet('crm', 'biz', true); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (x.k === 'todo') { const t = document.querySelector('.tab[data-t="home"]'); if (t && !t.classList.contains('on')) t.click(); setTimeout(() => { tdOpen(x.tab || 'f'); const c = $('todo'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
@@ -16397,8 +16450,9 @@ function tdAuto() { const L = [], now = new Date(), today = isoDate(now), U = up
   try { const items = stkCompute().items, rec = items.filter(x => x.rec), tod = rec.filter(x => x.rec.baseDay === today || (x.rec.adj || []).some(j => String(j.at).slice(0, 10) === today));
     if (items.length) L.push({ id: 'stock', t: '재고 입력', go: 'stock', show: true, auto: tod.length >= items.length, bd: tod.length + '/' + items.length, sub: tod.length >= items.length ? '오늘 다 입력했어요' : '오늘 ' + items.length + '개 중 ' + tod.length + '개 입력했어요' }); } catch (e) {}
   try { const { out } = hwStk(); L.push({ id: 'soldout', t: '품절 품목 확인', go: 'stock', show: out.length > 0, bd: out.length + '개', red: 1, sub: out.slice(0, 3).map(x => x.key).join(' · ') + (out.length > 3 ? ' 외' : '') }); } catch (e) {}
-  try { const H = ((typeof dsHolds !== 'undefined' && dsHolds && dsHolds.holds) || []).filter(h => h.day <= ((dsHolds && dsHolds.today) || today));
-    L.push({ id: 'hold', t: '날짜 지정 주문 보내기', go: 'hold', show: H.length > 0, bd: H.length + '건', red: 1, sub: '오늘 보낼 날로 적힌 주문이에요' }); } catch (e) {}
+  // 오늘 예약한 택배 · 일 (사용자 요청 2026-12-07 · rsvItems): 이름 · 업체명만 보여요
+  let R = []; try { R = rsvItems(today); } catch (e) {} const rv = id => R.find(v => v.id === id), rsub = v => v ? v.nm.slice(0, 6).join(' · ') + (v.nm.length > 6 ? ' 외 ' + (v.nm.length - 6) : '') : '';
+  [['hold', 'hold'], ['rkt', 'run'], ['rfm', 'farm'], ['rpo', 'stock'], ['rbz', 'biz']].forEach(([id, go]) => { const v = rv(id); L.push({ id, t: TD_AUTO_NAME[id], go, rsv: id, show: !!v, bd: v ? v.n : '', red: 1, auto: !!(v && v.ad), sub: rsub(v) }); });
   try { const F = Object.values(crmDocGet().follow || {}).filter(f => f && f.d && f.d <= today); L.push({ id: 'call', t: '손님 연락 약속', go: 'crm', show: F.length > 0, bd: F.length + '명', red: 1, sub: '오늘 연락하기로 한 손님이에요' }); } catch (e) {}
   try { const m = (typeof invLast !== 'undefined' && invLast) ? (invLast.missing || []).length : 0; L.push({ id: 'inv', t: '송장 등록', go: 'inv', show: m > 0, bd: m + '건', red: 1, sub: '송장이 없는 주문이 있어요' }); } catch (e) {}
   try { let cold = null, cd = ''; for (const k of [0, 1]) { const d = isoDate(new Date(Date.now() + k * 864e5)), r = hcCold(d); if (r) { cold = r; cd = k ? '내일' : '오늘'; break; } }
@@ -16407,8 +16461,8 @@ function tdAuto() { const L = [], now = new Date(), today = isoDate(now), U = up
     L.push({ id: 'backup', t: '백업', go: 'backup', show: bakCanSee() && (age === null || age >= 7 || age === 0), auto: age === 0, sub: age === 0 ? '오늘 했어요' : age === null ? '아직 안 했어요' : age + '일 전에 했어요' }); } catch (e) {}
   try { const N = fbnNew(); L.push({ id: 'memo', t: '개선 메모 처리 내용 확인', go: 'memo', show: N.length > 0, bd: N.length + '건', sub: '새로 올라온 처리 내용이 있어요' }); } catch (e) {}
   return L; }
-const TD_AUTO_NAME = { am: '오전 주문 불러오기', pm: '오후 주문 불러오기', stock: '재고 입력', soldout: '품절 품목 확인', hold: '날짜 지정 주문 보내기', call: '손님 연락 약속', inv: '송장 등록', cold: '보냉 · 보온 포장', backup: '백업', memo: '개선 메모 처리 내용 확인' };
-const TD_GO = { run: '정리', stock: '재고', hold: '정리', crm: '고객', inv: '정리', wx: '날씨', backup: '홈', memo: '홈' };
+const TD_AUTO_NAME = { am: '오전 주문 불러오기', pm: '오후 주문 불러오기', stock: '재고 입력', soldout: '품절 품목 확인', hold: '날짜 지정 택배', rkt: '카톡 주문 택배', rfm: '농장 택배', rpo: '발주 입고', rbz: '거래처 알림', call: '손님 연락 약속', inv: '송장 등록', cold: '보냉 · 보온 포장', backup: '백업', memo: '개선 메모 처리 내용 확인' };
+const TD_GO = { farm: '농장', biz: '거래처', run: '정리', stock: '재고', hold: '정리', crm: '고객', inv: '정리', wx: '날씨', backup: '홈', memo: '홈' };
 // 할 일이 그날 나오는지 (날짜 지정 · 매일 · 매주 · 매월)
 function tdOn(v, iso) { const d = dOf(iso), dom = d.getDate(), last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
   if (v.rep === 'date') return Array.isArray(v.ds) && v.ds.length ? v.ds.includes(iso) : iso >= v.date && iso <= (v.end || v.date); if (v.rep === 'weekly') return (v.wk || []).includes(d.getDay()); if (v.rep === 'monthly') return Math.min(Number(v.md) || 1, last) === dom; return true; }
@@ -16498,6 +16552,8 @@ function tdGo(go) { const tab = t => { const b = document.querySelector('.tab[da
   if (go === 'run') { tab('run'); subSet('run', 'order', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (go === 'hold') { tab('run'); subSet('run', 'order', true); setTimeout(() => { try { dsOpen(); } catch (e) {} }, 120); }
   else if (go === 'inv') { tab('run'); subSet('run', 'inv'); }
+  else if (go === 'farm') { tab('run'); subSet('run', 'farm', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else if (go === 'biz') { tab('crm'); bzForm = null; subSet('crm', 'biz', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (go === 'wx') { tab('run'); subSet('run', 'wx'); }
   else if (go === 'claim') { tab('issue'); setTimeout(() => { const c = document.querySelector('[data-isscat="claim"]'); if (c) c.click(); }, 60); }
   else if (go === 'backup') { tab('home'); setTimeout(() => { const b = $('hm-bakgo'); if (b) h5Hl(b); }, 80); }
@@ -16622,6 +16678,74 @@ function tdNt() { const L = []; let S; tdSel = tdSel || ''; try { const keep = t
   if (new Date().getHours() >= 18 && rest.length) L.push({ k: 'todo', n: 1, cls: '', t: 'To Do ' + rest.length + '개가 남았어요', d: rest.slice(0, 3).map(v => v.t).join(' · ') + (rest.length > 3 ? ' 외' : ''), go: 'home', tab: rest[0].key[0] === 'f' ? 'f' : 'a' });
   return L; }
 function tdOpen(tab) { tdTab = tab || 'f'; tdSel = ''; tdMon = ''; tdRender(); }
+// ---------- 오늘 예약 알림 (사용자 요청 2026-12-07): 날짜로 예약해 둔 일을 그날 홈 맨 위 큰 경고 칸(#rsv) · To Do [사이트] · 종 알림 · 휴대폰 진동으로 ----------
+// 날짜 지정 택배(카페24 배송보류 holds · 풀린 기록 log) · 카톡 주문 택배 · 농장 택배 · 발주 입고 · 거래처 알림 · 손님 연락 약속 · To Do에 날짜로 적은 할 일
+const RSV_VIB = 'h5_rsv_vib', RSV_BZ = 'h5_rsv_bz';
+let rsvHoldAt = 0, rsvSig = '', rsvLast = [], rsvBzWait = false;
+const rsvUniq = a => a.filter((v, i) => v && a.indexOf(v) === i);
+function rsvItems(today) { today = today || isoDate(new Date()); const L = [], tdx = (() => { try { return tdDoc(); } catch (e) { return { dmap: {}, fixed: [] }; } })(), dm = (tdx.dmap || {})[today] || {}, man = id => !!dm['a:' + id];
+  // 📦 날짜 지정 택배: 아직 안 풀린 보류(보낼 날 ≤ 오늘) + 오늘 풀린 것. 손님 이름은 이 기기에 있을 때만 (없으면 주문번호 끝 4자리)
+  try { const H = (dsHolds && dsHolds.holds) || [], G = (dsHolds && dsHolds.log) || [], nm = new Map((dsList || []).map(x => [x.o, x.who]));
+    const pend = H.filter(h => h.day <= today), rel = G.filter(h => h.day === today && !pend.some(p => p.o === h.o)), all = pend.concat(rel);
+    if (all.length) L.push({ id: 'hold', ic: '📦', t: '날짜 지정 택배', nm: rsvUniq(all.map(h => nm.get(h.o) || ('주문 …' + String(h.o).slice(-4)))), n: all.length + '건', go: 'hold', done: man('hold'), late: pend.length }); } catch (e) {}
+  // 💬 카톡 주문 택배 (농장 택배로 만든 건 빼요)
+  try { const K = (ktList || []).filter(o => o.day === today && !o.farm); if (K.length) L.push({ id: 'rkt', ic: '💬', t: '카톡 주문 택배', nm: rsvUniq(K.map(o => o.biz || (ktBiz.find(b => b.id === o.bizId) || {}).name || '거래처')), n: rsvUniq(K.map(o => o.bizId || o.biz)).length + '곳', go: 'run', ad: K.every(o => o.st === 'done'), done: man('rkt') || K.every(o => o.st === 'done') }); } catch (e) {}
+  // 🌾 농장 택배
+  try { const F = (fmDoc().list || []).filter(x => !x.undo && x.day === today); if (F.length) L.push({ id: 'rfm', ic: '🌾', t: '농장 택배', nm: rsvUniq(F.map(x => x.to || '받는 곳')), n: rsvUniq(F.map(x => x.to)).length + '곳', go: 'farm', done: man('rfm') }); } catch (e) {}
+  // 🚚 발주 입고 (오늘 아침 입고 대기로 넘어가는 것)
+  try { const J = poJobs().filter(j => j.due === today && j.st !== 'cancel'); if (J.length) { const K = rsvUniq([].concat(...J.map(j => j.items.map(r => r.key))));
+    L.push({ id: 'rpo', ic: '🚚', t: '발주 입고', nm: K, n: K.length + '품목', go: 'stock', ad: J.every(j => j.st === 'done'), done: man('rpo') || J.every(j => j.st === 'done') }); } } catch (e) {}
+  // 🏪 거래처 알림 (오늘 울리는 것 · 시간이 아직이어도)
+  try { const D = bzDoc(), A = D.al.filter(a => a.on !== false && (bzDue(a, today, null) || a.ok === today)); if (A.length) { const nmB = id => (ktBiz.find(b => b.id === id) || {}).name || '거래처';
+    L.push({ id: 'rbz', ic: '🏪', t: '거래처 알림', nm: A.map(a => nmB(a.biz) + (a.time ? ' ' + a.time : '') + (a.t ? ' · ' + a.t : '')), n: A.length + '건', go: 'biz', biz: A.length === 1 ? A[0].biz : null, ad: A.every(a => a.ok === today), done: man('rbz') || A.every(a => a.ok === today) }); } } catch (e) {}
+  // 📞 손님 연락 약속
+  try { const FO = crmDocGet().follow || {}, ids = Object.keys(FO).filter(id => FO[id] && FO[id].d && FO[id].d <= today); if (ids.length) { let C = []; try { if (crmReady) C = crmData().list || []; } catch (e) {}
+    const nmC = id => { const c = C.find(c => c.id === id || (c.ids && c.ids.has && c.ids.has(id))); return c ? c.label : '손님'; };
+    L.push({ id: 'call', ic: '📞', t: '손님 연락 약속', nm: ids.map(id => nmC(id) + (FO[id].t ? ' · ' + FO[id].t : '')), n: ids.length + '명', go: 'crm', done: man('call') }); } } catch (e) {}
+  // 📝 To Do에 날짜로 적은 할 일 (매일 · 매주 · 매월은 빼요)
+  try { (tdx.fixed || []).filter(v => v.rep === 'date' && tdOn(v, today)).forEach(v => L.push({ id: 'f:' + v.id, key: 'f:' + v.id, ic: '📝', t: v.t, nm: null, sub: (v.time ? v.time + ' 알림 · ' : '') + 'To Do 할 일', n: v.time || '오늘', go: 'todo', done: !!dm['f:' + v.id] })); } catch (e) {}
+  return L; }
+const rsvDays = ['일', '월', '화', '수', '목', '금', '토'];
+const rsvDate = iso => { const d = dOf(iso); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + rsvDays[d.getDay()] + ')'; };
+function rsvTomorrow() { const t = isoDate(new Date(Date.now() + 864e5)), L = [];
+  try { const n = ((dsHolds && dsHolds.holds) || []).filter(h => h.day === t).length; if (n) L.push('날짜 지정 택배 ' + n + '건'); } catch (e) {}
+  try { const K = (ktList || []).filter(o => o.day === t && !o.farm); if (K.length) L.push('카톡 주문 ' + rsvUniq(K.map(o => o.bizId || o.biz)).length + '곳'); } catch (e) {}
+  try { const F = (fmDoc().list || []).filter(x => !x.undo && x.day === t); if (F.length) L.push('농장 택배 ' + F.length + '곳'); } catch (e) {}
+  try { const J = poJobs().filter(j => j.due === t && j.st === 'wait'); if (J.length) L.push('발주 입고 ' + rsvUniq([].concat(...J.map(j => j.items.map(r => r.key)))).length + '품목'); } catch (e) {}
+  try { const n = (tdDoc().fixed || []).filter(v => v.rep === 'date' && tdOn(v, t)).length; if (n) L.push('할 일 ' + n + '개'); } catch (e) {}
+  return { t, L }; }
+const rsvVibOn = () => { try { return localStorage.getItem(RSV_VIB) !== '0'; } catch (e) { return true; } };
+function rsvRender() { const box = $('rsv'); if (!box) return; const today = isoDate(new Date()), L = rsvItems(today), left = L.filter(v => !v.done).length;
+  if (!L.length) { box.classList.add('hidden'); box.innerHTML = ''; rsvSig = ''; return; }
+  const T = rsvTomorrow(), vib = 'vibrate' in navigator, sig = today + '|' + left + '|' + L.map(v => v.id + (v.done ? 1 : 0)).join(',') + '|' + rsvVibOn();
+  box.classList.remove('hidden'); box.classList.toggle('ok', !left);
+  if (sig === rsvSig) return; rsvSig = sig;
+  const chips = v => v.nm ? `<span class="rsv-nms">${v.nm.slice(0, 8).map(n => `<span>${esc(n)}</span>`).join('')}${v.nm.length > 8 ? `<span>외 ${v.nm.length - 8}</span>` : ''}</span>` : `<small>${esc(v.sub || '')}</small>`;
+  box.innerHTML = `<div class="rsv-hd"><svg class="rsv-wn" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 61 57H3Z" fill="#ffd43b" stroke="#e03131" stroke-width="4" stroke-linejoin="round"/><rect x="29" y="22" width="6" height="20" rx="3" fill="#1d2a20"/><circle cx="32" cy="49" r="3.5" fill="#1d2a20"/></svg>
+    <div class="rsv-dt"><b>${esc(rsvDate(today))}</b><small>${left ? '오늘 예약해 둔 일이 있어요 · 놓치지 마세요!' : '오늘 예약한 일을 다 했어요 👍'}</small></div>
+    <div class="rsv-n"><b>${left ? '남은 일 ' + left + '건' : '다 했어요'}</b><small>모두 ${L.length}건</small></div></div>
+    <div class="rsv-l">${L.map((v, i) => `<div class="rsv-i${v.done ? ' done' : ''}"><button type="button" class="rsv-go" data-rsvgo="${i}"><span class="rsv-ic" aria-hidden="true">${v.ic}</span><span class="rsv-tx"><span class="rsv-t1"><b>${esc(v.t)}</b><em>${v.done ? '✓ 했어요' : esc(v.n) + ' ›'}</em></span>${chips(v)}</span></button><button type="button" class="rsv-ck iczno${v.done ? ' on' : ''}" data-rsvck="${esc(v.key || 'a:' + v.id)}" aria-pressed="${v.done}" title="${v.done ? '체크 풀기' : '했어요'}" aria-label="${v.done ? '체크 풀기' : '했어요'}: ${esc(v.t)}"></button></div>`).join('')}</div>
+    <div class="rsv-ft">${vib ? `<span class="rsv-vb">📳 휴대폰 진동 <button type="button" class="${rsvVibOn() ? 'on' : ''}" id="rsv-vib" aria-pressed="${rsvVibOn()}">${rsvVibOn() ? '켜짐' : '꺼짐'}</button></span>` : ''}${T.L.length ? `<span class="rsv-tm">내일 ${esc(tdMDs(T.t))} (${rsvDays[dOf(T.t).getDay()]}) 예약: <b>${esc(T.L.join(' · '))}</b></span>` : ''}</div>`;
+  rsvLast = L; rsvBuzz(today, left); }
+// 휴대폰 진동: 남은 일이 있으면 하루 한 번 (남은 일이 늘면 한 번 더). 휴대폰은 화면을 한 번 누른 뒤에만 울려요 · 아이폰은 진동을 막아 둬서 반짝임 · 흔들림만
+function rsvBuzz(today, left) { if (!left) return; let s = ''; try { s = localStorage.getItem(RSV_BZ) || ''; } catch (e) {} const [d, n] = s.split('|');
+  if (d === today && Number(n) >= left) return; if (!homeOpen()) return;
+  const go = () => { rsvBzWait = false; try { localStorage.setItem(RSV_BZ, today + '|' + left); } catch (e) {} const b = $('rsv'); if (b) { b.classList.remove('rsv-shk'); void b.offsetWidth; b.classList.add('rsv-shk'); }
+    if (rsvVibOn()) try { navigator.vibrate && navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) {} };
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) { if (!rsvBzWait) { rsvBzWait = true; document.addEventListener('pointerdown', () => setTimeout(go, 50), { once: true, capture: true }); } return; }
+  go(); }
+function rsvGo(v) { if (!v) return; if (v.go === 'todo') { tdOpen('f'); const c = $('todo'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  tdGo(v.go); if (v.go === 'biz') { bzSel = v.biz || null; try { bzRender(); } catch (e) {} } }
+// 날짜 지정 보류 목록은 카페24 연결된 기기에서 10분마다 새로 받아요
+async function rsvHolds() { if (!ostOn() || Date.now() - rsvHoldAt < 10 * 60e3) return; rsvHoldAt = Date.now(); try { await dsLoadHolds(); } catch (e) {} rsvSig = ''; tdRenderAll(); }
+setInterval(() => { try { rsvHolds(); rsvSig = ''; rsvRender(); } catch (e) {} }, 60e3);
+setTimeout(() => { try { rsvHolds(); } catch (e) {} }, 4000);
+document.addEventListener('click', e => { let b;
+  if ((b = e.target.closest('[data-rsvgo]'))) { rsvGo(rsvLast[+b.dataset.rsvgo]); return; }
+  if ((b = e.target.closest('[data-rsvck]'))) { const k = b.dataset.rsvck, day = tdToday(); rsvSig = ''; tdSave(x => { const m = x.dmap[day] = x.dmap[day] || {}; if (m[k]) delete m[k]; else m[k] = { w: saleMe(), at: tdNowHM() }; }); return; }
+  if ((b = e.target.closest('#rsv-vib'))) { const on = !rsvVibOn(); try { localStorage.setItem(RSV_VIB, on ? '1' : '0'); } catch (er) {} rsvSig = ''; rsvRender();
+    if (on) { try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (er) {} } shareToast(on ? '이 휴대폰에서 진동이 울려요' : '이 휴대폰에서는 진동이 안 울려요'); return; }
+});
 // 날이 바뀌면(자정) 오늘로 돌아와요
 setInterval(() => { try { if (tdSel && tdSel < tdToday() && !$('tddlg')) { /* 다른 날을 보고 있으면 그대로 둬요 */ } tdRender(); } catch (e) {} }, 60e3);
 // ---------- 거래명세서 (고객 관리 📄 아이콘) ----------
