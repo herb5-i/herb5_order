@@ -16730,7 +16730,7 @@ function rsvRender() { const box = $('rsv'); if (!box) return; const today = iso
 // 휴대폰 진동: 남은 일이 있으면 하루 한 번 (남은 일이 늘면 한 번 더). 휴대폰은 화면을 한 번 누른 뒤에만 울려요 · 아이폰은 진동을 막아 둬서 반짝임 · 흔들림만
 function rsvBuzz(today, left) { if (!left) return; let s = ''; try { s = localStorage.getItem(RSV_BZ) || ''; } catch (e) {} const [d, n] = s.split('|');
   if (d === today && Number(n) >= left) return; if (!homeOpen()) return;
-  const go = () => { rsvBzWait = false; try { localStorage.setItem(RSV_BZ, today + '|' + left); } catch (e) {} const b = $('rsv'); if (b) { b.classList.remove('rsv-shk'); void b.offsetWidth; b.classList.add('rsv-shk'); }
+  const go = () => { rsvBzWait = false; if (!homeOpen()) return; const L2 = rsvItems(today).filter(v => !v.done).length; if (!L2) return; try { localStorage.setItem(RSV_BZ, today + '|' + left); } catch (e) {} const b = $('rsv'); if (b) { b.classList.remove('rsv-shk'); void b.offsetWidth; b.classList.add('rsv-shk'); }
     if (rsvVibOn()) try { navigator.vibrate && navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) {} };
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) { if (!rsvBzWait) { rsvBzWait = true; document.addEventListener('pointerdown', () => setTimeout(go, 50), { once: true, capture: true }); } return; }
   go(); }
