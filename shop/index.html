@@ -3212,14 +3212,27 @@ header.top .tabs .tab[data-t=ai]::before{color:var(--acc)}
 #ai-pg .hai-log{flex:1 1 auto;max-height:none;min-height:0}
 #ai-pg>#hai>.hai-in{margin-top:auto}
 #ai-pg>#hai.memo{height:auto;min-height:0}
-.hai-fl{display:flex;flex-direction:column;margin:8px 0 2px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-.hai-fr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid var(--line)}
-.hai-fr:first-child{border-top:0}.hai-fi{font-size:16px;line-height:1}
-.hai-fm b{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.hai-fm small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}
-.hai-fr>.btn{white-space:nowrap;flex:none}
-.hai-ft{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--acc2);color:var(--acc);white-space:nowrap;vertical-align:1px}
-html.dark .hai-ft{background:rgba(63,154,108,.2);color:#9fd9b6}
-@media(max-width:380px){.hai-fr{grid-template-columns:minmax(0,1fr) auto;padding:8px}.hai-fi{display:none}}
+.hai-fl{display:flex;flex-direction:column;gap:10px;margin:8px 0 2px}
+/* 찾기 결과 = 이슈 카드 모양 (사용자 요청 2026-12-07): 연한 머리 칸(배지 · 이름 · 칩 · 상태 / 쇼핑몰 · 둘째 줄) + 아이콘 줄 + 상세보기 */
+.hai-fc{--h:#2f8f5b;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);cursor:pointer;text-align:left}
+.hai-fc:hover,.hai-fc:focus-visible{border-color:color-mix(in srgb,var(--h) 55%,var(--line));outline:0}
+.hai-fc.k-iss{--h:#d9632f}.hai-fc.k-ord{--h:#3f6fb5}.hai-fc.k-biz{--h:#8a6440}.hai-fc.k-sale{--h:#b0662b}.hai-fc.k-stk{--h:#4a8a5c}
+html.dark .hai-fc.k-ord{--h:#6f9be0}html.dark .hai-fc.k-biz{--h:#c39a6e}html.dark .hai-fc.k-sale{--h:#d99556}html.dark .hai-fc.k-crm,html.dark .hai-fc{--h:#4cc07f}html.dark .hai-fc.k-iss{--h:#ec8150}
+.hai-fh{padding:10px 12px 8px;background:linear-gradient(180deg,color-mix(in srgb,var(--h) 12%,var(--card)),color-mix(in srgb,var(--h) 4%,var(--card)));border-bottom:1px solid var(--line)}
+.hai-f1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:8px}.hai-fnw{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0;padding-top:1px}.hai-f1>.hai-fb{margin-top:2px}
+.hai-act.hai-fd{border:0!important;padding:0!important;background:none!important;box-shadow:none!important}.hai-act.hai-fd>h4{margin:0 2px 6px;font-size:13px;color:var(--mute)}
+.hai-fb{font-size:12px;font-weight:800;color:#fff;background:var(--h);border-radius:7px;padding:2px 7px;white-space:nowrap}
+html.dark .hai-fb{color:#111}
+.hai-fn{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere}
+.hai-fq{font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.hai-fs{font-size:12.5px;font-weight:800;color:var(--h);background:color-mix(in srgb,var(--h) 12%,transparent);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.hai-f2{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-top:5px;font-size:12.5px;color:var(--mute)}
+.hai-fbd{display:flex;align-items:flex-end;gap:6px 10px;padding:8px 12px 10px;flex-wrap:wrap}
+.hai-fl2{flex:1 1 160px;display:flex;flex-wrap:wrap;gap:3px 14px;font-size:14px;min-width:0}
+.hai-fl2>span{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow-wrap:anywhere}
+.hai-fl2 svg{width:16px;height:16px;flex:none;color:var(--mute)}
+.hai-fd2{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--acc);background:var(--acc2);border-radius:8px;padding:4px 9px;white-space:nowrap}
+html.dark .hai-fd2{background:rgba(63,154,108,.2);color:#9fd9b6}
 
 body.toff-rules .tab[data-t=rules],body.toff-rules #v-rules{display:none!important}   /* 등급별로 못 보는 탭 (규칙 관리 › 등급별 탭, 서버관리자가 정해요 · 사용자 요청 2026-12-02) */
 .crm-sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px!important}.crm-sync .sp{flex:1}
@@ -17186,41 +17199,48 @@ const haiTabOpen = (t, sub) => { const b = document.querySelector('.tab[data-t="
 function haiFind(k, a) { const T0 = '🔎 찾기', q = String(a['말'] || a['이름'] || a['내용'] || a['손님'] || a['품목'] || a['업체'] || a['주문번호'] || '').trim().slice(0, 40), qn = haiNz(q);
   let w = HAI_FT[String(a['대상'] || '').replace(/\s+/g, '')] || HAI_FT[k.replace(/찾기$/, '')] || ''; if (!w && haiOidOk(haiOid(q)) && /^\d{8}-\d{5,}$/.test(q.replace(/\s/g, ''))) w = 'ord';
   const lim = 8, out = [], why = [], hl = n => h5Hilite(n, q), md = d => d ? tdMDs(String(d).slice(0, 10)) : '';
-  const add = (ic, n, sub, open, tag) => out.push({ ic, n, sub, open, tag });
+  const add = o => out.push(o);   // 카드 = { k 종류색, bd 배지, nm 이름(html), qc 칩, st 상태, ch [색, 쇼핑몰], r2 둘째 줄, ln [[아이콘, html]], open } (사용자 요청 2026-12-07 '이슈 카드 느낌으로')
+  const adm = haiAdm() && !haiGuest(), ICN = { cal: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' };
   const iss = (w === 'iss' || !w) && !haiTabNo('issue'), ISK = { item: '품목 이슈', claim: '취소 · 반품 · 교환', parcel: '택배 사고' };
   if (!qn && w !== 'iss') return { t: T0, err: '무엇을 찾을지 알려 주세요 (예: 김민지 찾아줘, 20261205-0000123 주문 찾아줘)' };
   // 손님
   if (w === 'crm' || !w) { if (haiTabNo('crm') || haiGuest()) { if (w) return { t: '👤 손님 찾기', rows: [['찾는 손님', esc(q)]], err: '이 등급은 고객 관리를 볼 수 없어서 손님을 찾을 수 없어요' }; }
     else if (!crmReady) { if (w) return { t: '👤 손님 찾기', wait: '손님 목록을 불러오는 중이에요…', load: 'crm' }; why.push('손님 목록은 아직 안 불러왔어요'); }
     else crmData().list.map(c => ({ c, m: h5Match(c.nm || c.label, q) })).filter(z => z.m >= 0).sort((x, y) => x.m - y.m || y.c.orders.length - x.c.orders.length).slice(0, lim).forEach(({ c }) => { const L = c.orders[c.orders.length - 1] || {};
-      add('👤', hl(c.nm || c.label) + (c.gr ? ` <span class="hai-ft">${esc(c.gr)}</span>` : ''), [c.r || '지역 모름', '주문 ' + c.orders.length + '번', L.d ? '최근 ' + md(L.d) + (c.main ? ' · ' + c.main : '') : ''].filter(Boolean).join(' · '), () => { haiTabOpen('crm', 'grade'); crmOpenD(c.id); }); }); }
+      add({ k: 'crm', bd: c.gr || '손님', nm: hl(c.nm || c.label), qc: '주문 ' + c.orders.length + '번', st: c.cyc ? c.cyc + '일마다' : '', r2: L.d ? '최근 ' + md(L.d) + (c.main ? ' · ' + c.main : '') : '', ln: [[ISS_IC.pin, esc(c.r || '지역 모름')], ...(c.note ? [[ISS_IC.copy, esc(String(c.note).slice(0, 30))]] : [])], open: () => { haiTabOpen('crm', 'grade'); crmOpenD(c.id); } }); }); }
   // 거래처
   if ((w === 'biz' || !w) && qn) { if (haiTabNo('crm') || haiGuest()) { if (w) return { t: '🏪 거래처 찾기', rows: [['찾는 곳', esc(q)]], err: '이 등급은 고객 관리를 볼 수 없어서 거래처를 찾을 수 없어요' }; }
     else { const KL = hwKtL(); ((stock[KT_BIZ] && stock[KT_BIZ].list) || ktBiz || []).map(b => ({ b, m: h5Match(b.name, q) })).filter(z => z.m >= 0).sort((x, y) => x.m - y.m).slice(0, lim).forEach(({ b }) => { const O = KL.filter(o => o.bizId === b.id), last = O.reduce((m, o) => o.day > m ? o.day : m, '');
-      add('🏪', hl(b.name), [(typeof bzOwn === 'function' ? bzOwn(b) : []).map(o => o === 'h5' ? '🌾 허브다섯메' : '🌿 허브아이').join(' '), O.length ? '카톡 주문 ' + O.length + '번' : '카톡 주문 없음', last ? '마지막 ' + md(last) : ''].filter(Boolean).join(' · '), () => { haiTabOpen('crm'); bzSel = b.id; bzForm = null; subSet('crm', 'biz', true); try { bzRender(); } catch (e) {} }); }); } }
+      const op = (() => { try { return (bzDoc().iss || []).filter(v => v.biz === b.id && v.k !== 'memo' && v.st !== 'done').length; } catch (e) { return 0; } })();
+      add({ k: 'biz', bd: (typeof bzOwn === 'function' ? bzOwn(b) : ['hi']).map(o => o === 'h5' ? '🌾 허브다섯메' : '🌿 허브아이').join(' · '), nm: hl(b.name), qc: O.length ? '카톡 주문 ' + O.length + '번' : '', st: op ? '처리할 일 ' + op + '건' : '', r2: last ? '마지막 주문 ' + md(last) : '카톡 주문 기록 없음', ln: b.rcv ? [[ISS_IC.user, '<b>' + esc(b.rcv) + '</b>']] : [], open: () => { haiTabOpen('crm'); bzSel = b.id; bzForm = null; subSet('crm', 'biz', true); try { bzRender(); } catch (e) {} } }); }); } }
   // 재고 품목
   if ((w === 'stk' || !w) && qn) { if (haiTabNo('stock')) { if (w) return { t: '🌿 재고 찾기', err: '이 등급은 재고 관리를 볼 수 없어요' }; }
     else stkCompute().items.map(i => ({ i, m: h5Match(i.key, q) })).filter(z => z.m >= 0).sort((x, y) => x.m - y.m || x.i.key.length - y.i.key.length).slice(0, lim).forEach(({ i }) =>
-      add('🌿', hl(i.key), i.cur === null ? '재고 수량 안 넣음' : '재고 ' + stkShow(i.unit, i.cur) + (i.cur <= 0 ? ' · 품절' : i.low ? ' · 모자람' : ''), () => h5fGo({ to: { t: 'stock', sub: 'cur', stk: i.key } }))); }
+      add({ k: 'stk', bd: '재고', nm: hl(i.key), qc: i.cur === null ? '' : stkShow(i.unit, i.cur), st: i.cur === null ? '수량 안 넣음' : i.cur <= 0 ? '품절' : i.low ? '모자람' : '', r2: i.cur === null ? '재고 수량을 아직 안 넣었어요' : '', ln: [], open: () => h5fGo({ to: { t: 'stock', sub: 'cur', stk: i.key } }) })); }
   // 카페24 상품
   if ((w === 'sale' || !w) && qn) { if (haiTabNo('stock')) { if (w) return { t: '🏷 상품 찾기', err: '이 등급은 재고 관리(판매)를 볼 수 없어요' }; }
     else if (!saleL || !saleL.length) { if (w) return { t: '🏷 상품 찾기', wait: '카페24 상품 목록을 불러오는 중이에요…', load: 'sale' }; }
     else saleL.map(p => ({ p, m: h5Match(p.name, q) })).filter(z => z.m >= 0).sort((x, y) => x.m - y.m).slice(0, lim).forEach(({ p }) => { const st = saleStat(p);
-      add('🏷', hl(p.name), [haiWon(p.price), st === 'on' ? '판매중' : st === 'off' ? '품절' : '일부 품절', p.v.length ? '옵션 ' + p.v.length + '개' : ''].filter(Boolean).join(' · '), () => { if (haiAdm()) saleEdOpen(p.no); else { haiTabOpen('stock', 'sale'); } }); }); }
+      add({ k: 'sale', bd: '상품', nm: hl(p.name), qc: haiWon(p.price), st: st === 'on' ? '판매중' : st === 'off' ? '품절' : '일부 품절', r2: p.v.length ? '옵션 ' + p.v.length + '개' + (p.v.some(saleVOff) ? ' · 품절 옵션 ' + p.v.filter(saleVOff).length + '개' : '') : '옵션 없음', ln: [], open: () => { if (haiAdm()) saleEdOpen(p.no); else { haiTabOpen('stock', 'sale'); } } }); }); }
   // 이슈 (품목 이슈 · 취소 · 반품 · 교환 · 택배 사고)
   if (iss) { const d1 = haiDay(a['부터']), d2 = haiDay(a['까지']), kq = String(a['구분'] || '') + ' ' + q, cat = /택배|파손|사고/.test(kq) ? 'parcel' : /취소|반품|교환|클레임/.test(kq) ? 'claim' : /품목\s*이슈/.test(kq) ? 'item' : '', ct = (kq.match(/취소|반품|교환/) || [])[0] || '';
     const rest = q.replace(/택배\s*사고|택배|파손|사고|취소|반품|교환|클레임|품목\s*이슈|이슈|이번\s*주|이번\s*달|오늘|어제/g, '').trim();
     if (w === 'iss' && !rest && !cat && !d1) return { t: '⚠️ 이슈 찾기', err: '어떤 이슈를 찾을지 알려 주세요 (예: 이번 주 택배 사고, 바질 반품, 주문번호)' };
     if (rest || cat || d1) issAllRaw().filter(x => (!cat || (x.cat || 'item') === cat) && (!ct || String(x.text || x.item || '').includes(ct)) && (!d1 || x.day >= d1) && (!d2 || x.day <= d2)
       && (!rest || h5Match(String(x.item || ''), rest) >= 0 || haiNz(x.text).includes(haiNz(rest)) || (x.cat === 'claim' && claimOid(x) === haiOid(rest)))).slice(0, lim).forEach(x => {
-      add('⚠️', `${esc(ISK[x.cat || 'item'])} · ${rest ? hl(String(x.item || '').slice(0, 40)) : esc(String(x.item || '').slice(0, 40))}`, md(x.day) + ' · ' + String(x.text || '').replace(/\s+/g, ' ').slice(0, 50), () => { haiTabOpen('issue'); issCat = x.cat || 'item'; issDay = x.day; const d = dOf(x.day); issMonth = new Date(d.getFullYear(), d.getMonth(), 1); try { renderIssue(); } catch (e) {} issOpenModal(x.item); }); }); }
+      const c2 = x.cat || 'item', pr = (() => { try { return ipMap()[ipK(x.day, c2, x.item)]; } catch (e) { return null; } })(), cp = c2 === 'claim' ? issClaimParse(x.text) : null, oid = c2 === 'claim' ? claimOid(x) : '';
+      add({ k: 'iss', bd: c2 === 'claim' ? (x.ctype || '클레임') : c2 === 'parcel' ? '택배 사고' : '품목 이슈', nm: c2 === 'parcel' ? (x.ord && (x.ord.items || [])[0] && x.ord.items[0].product_name ? esc(String(x.ord.items[0].product_name).slice(0, 40)) : '송장 <span class="nw">' + esc(wbFmt(x.item)) + '</span>') : rest ? hl(String(x.item || '').slice(0, 40)) : esc(String(x.item || '').slice(0, 40)), qc: cp && cp.qty ? cp.qty : '', st: pr && pr.m ? (pr.m === '환불' ? '💳 환불함' : '🚚 재배송') : c2 === 'item' ? '' : '처리 전',
+        ch: cp && cp.ch ? [issChCls(cp.ch), cp.ch] : null, r2: [cp && cp.st, md(x.day) + (x.at && String(x.at).length > 12 ? ' ' + hhmm(x.at) : '')].filter(Boolean).join(' · '),
+        ln: [...(oid ? [[ISS_IC.copy, `<span class="nw">${esc(oid)}</span>`]] : []), ...(c2 === 'parcel' && x.ord ? [[ISS_IC.box, `<span class="nw">${esc(wbFmt(x.item))}</span>`]] : []), ...(cp && cp.why ? [[ISS_IC.pin, esc(cp.why.slice(0, 40))]] : c2 !== 'claim' && x.text ? [[ISS_IC.pin, esc(String(x.text).replace(/\s+/g, ' ').slice(0, 40))]] : [])], open: () => { haiTabOpen('issue'); issCat = x.cat || 'item'; issDay = x.day; const d = dOf(x.day); issMonth = new Date(d.getFullYear(), d.getMonth(), 1); try { renderIssue(); } catch (e) {} issOpenModal(x.item); } }); }); }
   // 주문 (카페24 · 주문번호나 주문한 분 · 받는 분 이름 그대로)
   if (w === 'ord') { const T = '🧾 주문 찾기', oq = haiOidOk(haiOid(q)) && /^[\d\s-]+$/.test(q) ? haiOid(q) : q;
     if (oq.length < 2) return { t: T, err: '주문번호나 주문한 분 이름을 알려 주세요' };
     const m = haiOrdC.get(oq); if (!m || m.busy) return { t: T, rows: [['찾는 주문', esc(oq)]], wait: '카페24에서 주문을 찾는 중이에요…', load: 'ord:' + oq };
     if (m.err) return { t: T, rows: [['찾는 주문', esc(oq)]], err: m.err };
     m.orders.slice(0, lim).forEach(o => { const it = o.items || [], s0 = (it[0] || {}).order_status || '', nm = (o.buyer && o.buyer.name) || (o.receiver && o.receiver.name) || '';
-      add('🧾', esc(o.order_id) + (nm && !haiGuest() ? ' · ' + hl(nm) : ''), [md(o.order_date), (() => { try { const c = mallChOf(o); return (MALL_CH.find(x => x[0] === c) || [])[1] || ''; } catch (e) { return ''; } })(), it.length ? String(it[0].product_name || '').slice(0, 24) + (it.length > 1 ? ' 외 ' + (it.length - 1) : '') : '', o.payment_amount ? haiWon(o.payment_amount) : '', HO_STN[s0] || (s0[0] === 'C' ? '취소' : s0[0] === 'R' ? '반품' : s0[0] === 'E' ? '교환' : '')].filter(Boolean).join(' · '), () => { hoPop = { o, k: 'ALL' }; hoPopRender(); }); });
+      const chn = (() => { try { const c = mallChOf(o); return (MALL_CH.find(x => x[0] === c) || [])[1] || ''; } catch (e) { return ''; } })(), rc = o.receiver || {}, ph = adm ? rc.cellphone || rc.phone || rc.virtual_phone_no || '' : '', tk = (it.find(i => i.tracking_no) || {}).tracking_no || '';
+      add({ k: 'ord', bd: '주문', nm: esc(it.length ? String(it[0].product_name || '').slice(0, 30) + (it.length > 1 ? ' 외 ' + (it.length - 1) : '') : o.order_id), qc: o.payment_amount ? haiWon(o.payment_amount) : '', st: HO_STN[s0] || (s0[0] === 'C' ? '취소' : s0[0] === 'R' ? '반품' : s0[0] === 'E' ? '교환' : ''), ch: chn ? [issChCls(chn), chn] : null, r2: o.order_id + ' · ' + md(o.order_date),
+        ln: [...(nm && !haiGuest() ? [[ISS_IC.user, '<b>' + hl(nm) + '</b>']] : []), ...(ph ? [[ISS_IC.tel, `<span class="nw">${esc(ph)}</span>`]] : []), [ISS_IC.box, tk ? `<span class="nw">${esc(wbFmt(tk))}</span>` : '송장 아직 없음']], open: () => { hoPop = { o, k: 'ALL' }; hoPopRender(); } }); });
     if (!out.length) return { t: T, rows: [['찾는 주문', esc(oq)]], err: '카페24에서 찾지 못했어요. 주문번호(예: 20261205-0000123)나 주문한 분 · 받는 분 이름을 똑같이 적어 주세요 (최근 3개월)' }; }
   const TT = { crm: '👤 손님 찾기', biz: '🏪 거래처 찾기', stk: '🌿 재고 찾기', sale: '🏷 상품 찾기', iss: '⚠️ 이슈 찾기', ord: '🧾 주문 찾기' }[w] || T0;
   if (!out.length) return { t: TT, rows: [['찾는 말', esc(q || '-')]], err: (w === 'crm' ? '손님 목록에서 찾지 못했어요. 받는 분 이름이 다르거나 3년보다 오래된 주문일 수 있어요. 주문번호로도 찾아 보세요' : w === 'iss' ? '맞는 이슈가 없어요' : '찾지 못했어요') + (why.length ? ' (' + why.join(' · ') + ')' : ''), view: 1 };
@@ -17360,12 +17380,13 @@ function haiCard(id) { const A = haiActs[id], P = A.P && (A.st === 'done' || A.s
   const foot = A.st === 'done' ? `<div class="hai-done">✅ ${esc(A.msg || '했어요')}${P.go ? ` <button type="button" class="linkbtn iczno" data-haitab="${P.go}">보러 가기 ›</button>` : ''}</div>` : A.st === 'no' ? '<div class="hai-no">취소했어요 · 아무것도 안 바뀌었어요</div>'
     : P.view ? (P.go ? `<div class="hai-btns"><button type="button" class="btn iczno" data-haitab="${P.go}">보러 가기 ›</button></div>` : '')
     : `${A.err ? `<p class="msg err">${esc(A.err)}</p>` : ''}<div class="hai-btns"><button type="button" class="btn iczno" data-haino="${id}">취소</button>${P.sugg ? `<button type="button" class="btn pri iczno" data-haisugg="${id}">개선 메모로 남기기</button>` : ''}${P.err || P.wait ? (P.go && !P.sugg ? `<button type="button" class="btn iczno" data-haitab="${P.go}">보러 가기 ›</button>` : '') : `<button type="button" class="btn pri iczno" data-haigo="${id}"${A.st === 'run' ? ' disabled' : ''}>${A.st === 'run' ? '하는 중…' : P.c24 ? '카페24에 반영' : P.btn || '진행'}</button>`}</div>`;
-  const fl = P.find ? `<div class="hai-fl">${P.find.map((r, i) => `<div class="hai-fr"><span class="hai-fi" aria-hidden="true">${r.ic}</span><div class="hai-fm"><b>${r.n}</b>${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</div><button type="button" class="btn sm iczno" data-haidet="${id}" data-i="${i}">상세보기</button></div>`).join('')}</div>` : '';
+  const fl = P.find ? `<div class="hai-fl">${P.find.map((r, i) => `<div class="hai-fc k-${r.k}" role="button" tabindex="0" data-haidet="${id}" data-i="${i}"><div class="hai-fh"><div class="hai-f1"><span class="hai-fb">${esc(r.bd)}</span><span class="hai-fnw"><b class="hai-fn">${r.nm}</b>${r.qc ? `<span class="hai-fq">${esc(r.qc)}</span>` : ''}</span>${r.st ? `<span class="hai-fs">${esc(r.st)}</span>` : ''}</div>${r.ch || r.r2 ? `<div class="hai-f2">${r.ch ? `<span class="ic-ch ${r.ch[0]}">${esc(r.ch[1])}</span>` : ''}${r.r2 ? `<span>${esc(r.r2)}</span>` : ''}</div>` : ''}</div><div class="hai-fbd"><div class="hai-fl2">${(r.ln || []).map(([ic, h]) => `<span>${ic}${h}</span>`).join('')}</div><span class="hai-fd2">상세보기 ›</span></div></div>`).join('')}</div>` : '';
   return `<div class="hai-act${A.st === 'done' ? ' done' : A.st === 'no' ? ' no' : ''}${P.find ? ' hai-fd' : ''}" data-haiid="${id}"><h4>${P.t}${A.st || P.view || P.err || P.wait || /\?$/.test(P.t) ? '' : ' · 이렇게 할까요?'}</h4>${P.wait ? `<p class="hai-note"><span class="aip-dots"><span></span><span></span><span></span></span> ${esc(P.wait)}</p>` : ''}${body ? `<div class="hai-row">${body}</div>` : ''}${fl}${num}${P.err && !A.st ? `<p class="hai-warn">⚠ ${esc(P.err)}</p>${P.sugg ? '<p class="hai-note">✏️ 개선 메모에 남겨 드릴까요? 남기면 사이트를 고칠 때 같이 봐요</p>' : ''}` : ''}${pick}${P.note && !A.st ? `<p class="hai-note">${esc(P.note)}</p>` : ''}${foot}</div>`; }
 function haiCardsHtml(acts) { return acts.map(a => { const id = 'h' + (++haiN); haiActs[id] = { a }; return haiCard(id); }).join(''); }
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('hai-fc')) { e.preventDefault(); e.target.click(); } });
 const haiRedraw = id => document.querySelectorAll(`[data-haiid="${id}"]`).forEach(el => { el.outerHTML = haiCard(id); });
 document.addEventListener('click', async e => { const b = e.target.closest('[data-haigo],[data-haino],[data-haipick],[data-haitab],[data-haisugg],[data-haidet]'); if (!b) return;
-  if (b.dataset.haidet) { const A = haiActs[b.dataset.haidet], P = A && haiPlan(A.a), r = P && P.find && P.find[+b.dataset.i]; if (!r) { shareToast('다시 찾아 주세요'); return; } const pan = $('aip'); if (pan && !pan.hidden && $('aif')) $('aif').click(); try { r.open(); } catch (er) { shareToast('열지 못했어요'); } return; }
+  if (b.dataset.haidet && b.dataset.i != null) { const A = haiActs[b.dataset.haidet], P = A && haiPlan(A.a), r = P && P.find && P.find[+b.dataset.i]; if (!r) { shareToast('다시 찾아 주세요'); return; } const pan = $('aip'); if (pan && !pan.hidden && $('aif')) $('aif').click(); try { r.open(); } catch (er) { shareToast('열지 못했어요'); } return; }
   if (b.dataset.haisugg) { const A = haiActs[b.dataset.haisugg]; if (!A || A.st) return; const P = haiPlan(A.a); A.a = { '종류': '개선메모제안', '내용': '(AI 비서에게 부탁했는데 없는 기능) ' + (P.sugg || A.a['내용'] || '') }; A.err = ''; haiRedraw(b.dataset.haisugg); return; }
   if (b.dataset.haitab) { const t = document.querySelector('.tab[data-t="' + b.dataset.haitab + '"]'); if (t && getComputedStyle(t).display !== 'none') t.click(); else shareToast('이 등급에서는 그 탭이 안 보여요'); return; }
   const id = b.dataset.haigo || b.dataset.haino || b.dataset.haipick, A = haiActs[id]; if (!A || A.st === 'done' || A.st === 'run') return;
