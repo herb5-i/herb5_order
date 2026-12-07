@@ -16715,15 +16715,15 @@ function rsvTomorrow() { const t = isoDate(new Date(Date.now() + 864e5)), L = []
   try { const n = (tdDoc().fixed || []).filter(v => v.rep === 'date' && tdOn(v, t)).length; if (n) L.push('할 일 ' + n + '개'); } catch (e) {}
   return { t, L }; }
 const rsvVibOn = () => { try { return localStorage.getItem(RSV_VIB) !== '0'; } catch (e) { return true; } };
-function rsvRender() { const box = $('rsv'); if (!box) return; const today = isoDate(new Date()), L = rsvItems(today), left = L.filter(v => !v.done).length;
+function rsvRender() { const box = $('rsv'); if (!box) return; const today = isoDate(new Date()), L = rsvItems(today).filter(v => !v.done), left = L.length;   // 한 일은 저절로 빠지고, 다 하면 칸이 사라져요 (사용자 요청 2026-12-07)
   if (!L.length) { box.classList.add('hidden'); box.innerHTML = ''; rsvSig = ''; return; }
   const T = rsvTomorrow(), vib = 'vibrate' in navigator, sig = today + '|' + left + '|' + L.map(v => v.id + (v.done ? 1 : 0)).join(',') + '|' + rsvVibOn();
-  box.classList.remove('hidden'); box.classList.toggle('ok', !left);
+  box.classList.remove('hidden');
   if (sig === rsvSig) return; rsvSig = sig;
   const chips = v => v.nm ? `<span class="rsv-nms">${v.nm.slice(0, 8).map(n => `<span>${esc(n)}</span>`).join('')}${v.nm.length > 8 ? `<span>외 ${v.nm.length - 8}</span>` : ''}</span>` : `<small>${esc(v.sub || '')}</small>`;
   box.innerHTML = `<div class="rsv-hd"><svg class="rsv-wn" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 61 57H3Z" fill="#ffd43b" stroke="#e03131" stroke-width="4" stroke-linejoin="round"/><rect x="29" y="22" width="6" height="20" rx="3" fill="#1d2a20"/><circle cx="32" cy="49" r="3.5" fill="#1d2a20"/></svg>
-    <div class="rsv-dt"><b>${esc(rsvDate(today))}</b><small>${left ? '오늘 예약해 둔 일이 있어요 · 놓치지 마세요!' : '오늘 예약한 일을 다 했어요 👍'}</small></div>
-    <div class="rsv-n"><b>${left ? '남은 일 ' + left + '건' : '다 했어요'}</b><small>모두 ${L.length}건</small></div></div>
+    <div class="rsv-dt"><b>${esc(rsvDate(today))}</b><small>오늘 예약해 둔 일이 있어요 · 놓치지 마세요!</small></div>
+    <div class="rsv-n"><b>남은 일 ${left}건</b></div></div>
     <div class="rsv-l">${L.map((v, i) => `<div class="rsv-i${v.done ? ' done' : ''}"><button type="button" class="rsv-go" data-rsvgo="${i}"><span class="rsv-ic" aria-hidden="true">${v.ic}</span><span class="rsv-tx"><span class="rsv-t1"><b>${esc(v.t)}</b><em>${v.done ? '✓ 했어요' : esc(v.n) + ' ›'}</em></span>${chips(v)}</span></button><button type="button" class="rsv-ck iczno${v.done ? ' on' : ''}" data-rsvck="${esc(v.key || 'a:' + v.id)}" aria-pressed="${v.done}" title="${v.done ? '체크 풀기' : '했어요'}" aria-label="${v.done ? '체크 풀기' : '했어요'}: ${esc(v.t)}"></button></div>`).join('')}</div>
     <div class="rsv-ft">${vib ? `<span class="rsv-vb">📳 휴대폰 진동 <button type="button" class="${rsvVibOn() ? 'on' : ''}" id="rsv-vib" aria-pressed="${rsvVibOn()}">${rsvVibOn() ? '켜짐' : '꺼짐'}</button></span>` : ''}${T.L.length ? `<span class="rsv-tm">내일 ${esc(tdMDs(T.t))} (${rsvDays[dOf(T.t).getDay()]}) 예약: <b>${esc(T.L.join(' · '))}</b></span>` : ''}</div>`;
   rsvLast = L; rsvBuzz(today, left); }
