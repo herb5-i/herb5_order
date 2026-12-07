@@ -3119,6 +3119,25 @@ body.toff-crm .tab[data-t=crm],body.toff-crm #v-crm{display:none!important}
 body.toff-hist .tab[data-t=hist],body.toff-hist #v-hist{display:none!important}
 body.toff-ana .tab[data-t=ana],body.toff-ana #v-ana{display:none!important}
 body.toff-market .tab[data-t=market],body.toff-market #v-market{display:none!important}
+body.toff-ai .tab[data-t=ai],body.toff-ai #v-ai{display:none!important}
+.navs .tab[data-t=ai]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M5 2.5h14A3 3 0 0 1 22 5.5v9a3 3 0 0 1-3 3h-6.6L7 21.6v-4.1H5a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM12 5.6l1.25 3.2 3.2 1.25-3.2 1.25L12 14.5l-1.25-3.2-3.2-1.25 3.2-1.25z'/%3E%3C/svg%3E")}
+header.top .tabs .tab[data-t=ai]::before{color:var(--acc)}
+/* AI 비서 탭 화면 (사용자 요청 2026-12-07): 홈 위젯이던 #hai 칸을 화면 가득 · 대화는 안에서 내려 보기 · 입력 칸은 맨 아래 */
+#v-ai .ai-pg{max-width:920px;margin:0 auto}
+#ai-pg>#hai{display:flex;flex-direction:column;height:calc(100dvh - var(--aitop,150px));min-height:440px;box-sizing:border-box;margin:0}
+#ai-pg>#hai>*:not(.hai-log){flex:0 0 auto}
+#ai-pg .hai-log{flex:1 1 auto;max-height:none;min-height:0}
+#ai-pg>#hai>.hai-in{margin-top:auto}
+#ai-pg>#hai.memo{height:auto;min-height:0}
+.hai-fl{display:flex;flex-direction:column;margin:8px 0 2px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.hai-fr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid var(--line)}
+.hai-fr:first-child{border-top:0}.hai-fi{font-size:16px;line-height:1}
+.hai-fm b{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.hai-fm small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}
+.hai-fr>.btn{white-space:nowrap;flex:none}
+.hai-ft{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--acc2);color:var(--acc);white-space:nowrap;vertical-align:1px}
+html.dark .hai-ft{background:rgba(63,154,108,.2);color:#9fd9b6}
+@media(max-width:380px){.hai-fr{grid-template-columns:minmax(0,1fr) auto;padding:8px}.hai-fi{display:none}}
+
 body.toff-rules .tab[data-t=rules],body.toff-rules #v-rules{display:none!important}   /* 등급별로 못 보는 탭 (규칙 관리 › 등급별 탭, 서버관리자가 정해요 · 사용자 요청 2026-12-02) */
 .crm-sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px!important}.crm-sync .sp{flex:1}
 /* 고객 관리 › 등급 보드 (사용자 요청 2026-12-01) */
@@ -4109,6 +4128,7 @@ html.dark .sx-sb{--shop:#9d85ff;--shopbg:#2a2447}
       <button class="themebtn" id="themebtn" type="button" title="화면 밝기: 누를 때마다 자동 → 다크 → 라이트"></button>
       <nav class="tabs" aria-label="화면">
         <button class="tab on" data-t="home" aria-label="홈" title="홈">홈</button>
+        <button class="tab" data-t="ai" aria-label="AI 비서" title="AI 비서">AI 비서</button>
         <button class="tab" data-t="run" aria-label="정리" title="정리">정리</button>
         <button class="tab" data-t="sum" aria-label="집계 보기" title="집계 보기">집계 보기</button>
         <button class="tab" data-t="stock" aria-label="재고 관리" title="재고 관리">재고 관리</button>
@@ -4154,6 +4174,8 @@ html.dark .sx-sb{--shop:#9d85ff;--shopbg:#2a2447}
     <div class="modal hidden" id="hmFold" role="dialog" aria-modal="true" aria-label="폴더"><div class="mbox hmfbox"><div class="hmf-h"><input id="hmf-name" maxlength="20" aria-label="폴더 이름"><button class="ibtn" type="button" id="hmf-close" aria-label="닫기">✕</button></div><div class="hmf-grid" id="hmf-grid"></div><div class="hmf-act" id="hmf-act"></div></div></div>
     <div class="modal hidden" id="hmAdd" role="dialog" aria-modal="true" aria-label="홈에 추가"><div class="mbox hmabox"><div class="hmf-h"><b>홈에 추가</b><button class="ibtn" type="button" id="hma-close" aria-label="닫기">✕</button></div><div id="hma-body"></div></div></div>
   </section>
+
+  <section id="v-ai" class="hidden"><div class="ai-pg" id="ai-pg"></div></section>
 
   <section id="v-run" class="hidden" data-cur="order">
     <nav class="subtabs" data-subfor="run" role="tablist"><button type="button" role="tab" data-subgo="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>주문 정리</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="farm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 11C12 7 9.5 4.5 5 4.5c0 4.5 2.5 7 7 6.5ZM12 13c0-3.6 2.4-6 6.5-6 0 4-2.4 6.3-6.5 6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>농장 택배</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="inc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5 6 5.5A1.5 1.5 0 0 1 7.4 4.5h9.2A1.5 1.5 0 0 1 18 5.5l2.5 8V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 13.5H8l1.2 2.2h5.6l1.2-2.2h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>들어온 주문</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="ship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5A1.5 1.5 0 0 1 4 5h9.5A1.5 1.5 0 0 1 15 6.5V16H2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 9h3.2l3.3 3.6V16H15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2" fill="currentColor"/><circle cx="17.5" cy="17.5" r="2" fill="currentColor"/></svg><span>배송</span><i class="sdot"></i></button></nav>
@@ -4950,7 +4972,7 @@ const fmt = v => v instanceof Date ? ymd(v) : (v ?? '');
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 
 // tabs
-const PAGE_TITLE = { ana: '분석', crm: '고객 관리', issue: '이슈 관리', home: '홈', run: '정리', sum: '집계 보기', stock: '재고 관리', hist: '기록·통계', market: '시장', rules: '규칙 관리', stat: '통계' };
+const PAGE_TITLE = { ai: 'AI 비서', ana: '분석', crm: '고객 관리', issue: '이슈 관리', home: '홈', run: '정리', sum: '집계 보기', stock: '재고 관리', hist: '기록·통계', market: '시장', rules: '규칙 관리', stat: '통계' };
 const helloTxt = () => { const d = new Date(), W = ['일', '월', '화', '수', '목', '금', '토']; return '허브아이 · ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + W[d.getDay()] + '요일'; };
 function tabbarTick() {
   const d = new Date(), W = ['일', '월', '화', '수', '목', '금', '토'], h = d.getHours();
@@ -4968,7 +4990,7 @@ function homeHead() {
 setInterval(homeHead, 5000);
 document.body.classList.add('is-home'); homeHead();
 const H5_GUEST_OFF = ['crm', 'hist', 'ana', 'market', 'rules'];   // 게스트 기본값 (서버관리자가 규칙 관리 › 등급별 탭에서 바꿀 수 있어요)
-const H5_ROLE_TABS = [['run', '정리'], ['sum', '집계 보기'], ['stock', '재고 관리'], ['issue', '이슈 관리'], ['crm', '고객 관리'], ['hist', '통계 › 기록'], ['ana', '통계 › 분석'], ['market', '통계 › 시장'], ['rules', '규칙 관리']];
+const H5_ROLE_TABS = [['ai', 'AI 비서'], ['run', '정리'], ['sum', '집계 보기'], ['stock', '재고 관리'], ['issue', '이슈 관리'], ['crm', '고객 관리'], ['hist', '통계 › 기록'], ['ana', '통계 › 분석'], ['market', '통계 › 시장'], ['rules', '규칙 관리']];
 const h5RoleOff = r => { const R = (rules && rules.roleTabs) || {}; return Array.isArray(R[r]) ? R[r] : r === 'guest' ? H5_GUEST_OFF : []; };
 const h5TabOff = () => { const b = document.body.classList; if (!b.contains('fbmode') || b.contains('is-super')) return []; return h5RoleOff(b.contains('is-admin') ? 'admin' : 'guest'); };   // 지금 로그인한 사람이 못 여는 탭
 function h5TabApply() { const off = h5TabOff(); H5_ROLE_TABS.forEach(([t]) => document.body.classList.toggle('toff-' + t, off.includes(t))); try { stSync(); } catch (e) {}
@@ -4983,6 +5005,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.body.classList.toggle('is-home', b.dataset.t === 'home'); try { hmHostPlace(); } catch (e) {}
   try { window.scrollTo(0, 0); } catch (e) {}
   $('v-home').classList.toggle('hidden', b.dataset.t !== 'home');
+  $('v-ai').classList.toggle('hidden', b.dataset.t !== 'ai'); try { hmHostPlace(); if (b.dataset.t === 'ai') aiTabIn(); } catch (e) {}
   tabbarTick(); if (b.dataset.t === 'home') { homeHead(); renderHome(); } else if ($('hello')) $('hello').textContent = helloTxt();
   $('v-run').classList.toggle('hidden', b.dataset.t !== 'run');
   $('v-rules').classList.toggle('hidden', b.dataset.t !== 'rules');
@@ -8907,7 +8930,7 @@ const mnHas = k => !!(k && (MN_IC[k] || MN_EM[k]));
 const mnIcHtml = k => MN_EM[k] ? `<span class="mn-emo" aria-hidden="true">${MN_EM[k]}</span>` : mnIcSvg(k);
 const MN_PG = [['all', '전체'], ['s', '선 아이콘']].concat(Object.entries(MN_EMG).map(([g, n]) => [g, ({ 0: '😀', 1: '👋', 3: '🐻', 4: '🍎', 5: '🚗', 6: '⚽', 7: '💡', 8: '💟', 9: '🏁' })[g] + ' ' + n]));
 let mnPkG = 'all';
-const MN_TABS = ['run', 'sum', 'stock', 'issue', 'crm', 'stat', 'hist', 'ana', 'market'];   // 순서를 바꿀 수 있는 메뉴
+const MN_TABS = ['ai', 'run', 'sum', 'stock', 'issue', 'crm', 'stat', 'hist', 'ana', 'market'];   // 순서를 바꿀 수 있는 메뉴
 const MN_NAV = ['run', 'stock', 'crm', 'hist', 'ana', 'market'];   // 하위 메뉴가 있는 메뉴 = 하위 메뉴를 옮겨 갈 수 있는 곳
 const mnIcSvg = k => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${MN_IC[k]}"/></svg>`;
 const mnIcUrl = k => 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'><path d='${MN_IC[k]}'/></svg>`) + '")';
@@ -8917,7 +8940,8 @@ const mnIsC = t => /^c\d+$/.test(t);   // 새로 만든 메뉴 (c1, c2 …)
 const mnDest = c => MN_NAV.concat(MN_OWN, (c || mnCfg()).cust);   // 하위 메뉴를 둘 수 있는 메뉴
 const mnAllT = c => MN_TABS.concat((c || mnCfg()).cust);   // 순서를 바꿀 수 있는 메뉴
 // 메뉴 순서 (통계 묶음 안의 기록·통계 · 분석 · 시장은 '통계' 바로 뒤 · 예전에 저장한 순서엔 통계가 없으면 그 셋 자리에)
-function mnOrd(c) { const all = mnAllT(c), ord = c.order.filter(t => all.includes(t)); if (!ord.includes('stat')) { const i = ord.findIndex(t => ST_K.includes(t)); if (i >= 0) ord.splice(i, 0, 'stat'); } all.forEach(t => { if (!ord.includes(t)) ord.push(t); }); const o = ord.filter(t => !ST_K.includes(t)); o.splice(o.indexOf('stat') + 1, 0, ...ST_K); return o; }
+function mnOrd(c) { const all = mnAllT(c), ord = c.order.filter(t => all.includes(t)); if (!ord.includes('ai')) ord.unshift('ai');   // AI 비서 탭(2026-12-07 새로)은 홈 바로 뒤
+  if (!ord.includes('stat')) { const i = ord.findIndex(t => ST_K.includes(t)); if (i >= 0) ord.splice(i, 0, 'stat'); } all.forEach(t => { if (!ord.includes(t)) ord.push(t); }); const o = ord.filter(t => !ST_K.includes(t)); o.splice(o.indexOf('stat') + 1, 0, ...ST_K); return o; }
 let mnBtns = null, mnPT0 = null, mnBusy = false;
 function mnInit() { if (mnBtns) return; mnBtns = [];
   ['run', 'stock', 'crm', 'hist', 'ana', 'market'].forEach(t => { const nav = document.querySelector(`.subtabs[data-subfor="${t}"]`); if (!nav) return;
@@ -9903,7 +9927,6 @@ Object.assign(HM_W, {
   tdtoday: { app: 'tdo', n: '오늘 할 일 목록', d: '매일 · 사이트 할 일 (한 것은 아래로)', s: ['M', 'T', 'L'], def: 'M' },
   tdbar: { app: 'tdo', n: 'To Do 한 줄', d: '진행 막대 · 칸마다 숫자', s: ['M', 'W'], def: 'W' },
   tdlate: { app: 'tdo', n: '시간 지난 할 일', d: '알림 시간이 지났는데 안 한 일', s: ['M', 'T'], def: 'M' },
-  hai: { app: 'ai', n: 'AI 비서', d: '예전 맨 위 칸 (바로 가기 · AI 비서 · 사진 · 개선 메모)', s: ['M', 'W', 'L'], def: 'W', host: 1 },
   aibtn: { app: 'ai', n: 'AI 한 칸', d: '누르면 AI 비서로 묻기', s: ['S'], def: 'S' },
   aichips: { app: 'ai', n: '자주 시키는 일', d: '누르면 AI 비서 칸에 들어가요', s: ['M', 'L'], def: 'M' },
   ailog: { app: 'ai', n: '최근 AI 대화', d: '이 기기에서 나눈 대화 마지막 4줄', s: ['M', 'L', 'T'], def: 'L' },
@@ -9988,7 +10011,7 @@ function hmHostInit() { if (hmPark) return; hmPark = document.createElement('div
 const hmHostEl = k => k === 'hclock' ? document.querySelector('.pagehead') : $(k === 'tdx' ? 'todo' : 'hai');
 function hmHostPark() { hmHostInit(); hmfbBack(); ['tdx', 'hai'].forEach(k => { const el = hmHostEl(k); if (el && el.closest('#hmg')) hmPark.appendChild(el); }); const ph = hmHostEl('hclock'); if (ph && hmPhSlot && ph.closest('#hmg')) hmPhSlot.parentNode.insertBefore(ph, hmPhSlot.nextSibling); }
 function hmHostPlace() { if (!$('hmg')) return; hmHostInit(); const home = document.body.classList.contains('is-home'), slot = k => document.querySelector('#hmg .hw-host[data-host="' + k + '"]');
-  ['tdx', 'hai'].forEach(k => { const el = hmHostEl(k), s = slot(k); if (!el || el.closest('#aip')) return; if (s) { if (el.parentNode !== s) s.appendChild(el); } else if (el.parentNode !== hmPark) hmPark.appendChild(el); });
+  ['tdx', 'hai'].forEach(k => { const el = hmHostEl(k), s = k === 'hai' ? ($('v-ai') && !$('v-ai').classList.contains('hidden') ? $('ai-pg') : null) : slot(k); if (!el || el.closest('#aip')) return; if (s) { if (el.parentNode !== s) s.appendChild(el); } else if (el.parentNode !== hmPark) hmPark.appendChild(el); });
   const ph = hmHostEl('hclock'), s = slot('hclock'); if (ph) { if (home && s) { if (ph.parentNode !== s) s.appendChild(ph); } else if (ph.closest('#hmg') && hmPhSlot) hmPhSlot.parentNode.insertBefore(ph, hmPhSlot.nextSibling); }
   document.body.classList.toggle('hm-nohd', home && !s); hmAutoRows(); hmfbPlace(); try { haiFitRows(); } catch (e) {} hmScrFix(); }
 // 개선 메모 (사용자 요청 2026-12-03 '고정 풀고 누르면 밑에'): AI 비서 위젯 바로 아래 줄에 열어요 · 홈 꾸미기 땐 숨김 · 그 밖엔 원래 자리
@@ -10021,7 +10044,7 @@ document.addEventListener('click', e => { const t = e.target;
   let b;
   if ((b = t.closest('[data-hwnt]'))) { const x = (typeof ntLast !== 'undefined' ? ntLast : [])[+b.dataset.hwnt]; if (x && x.go && x.go !== 'home') hmOpenApp(x.go); else { const n = $('hm-notib'); if (n) n.click(); } return; }
   if ((b = t.closest('[data-hwtodo]'))) { const td = $('todo'); if (td && td.closest('#hmg')) h5Hl(td); return; }
-  if ((b = t.closest('[data-hwai]'))) { const v = b.dataset.hwai, h = $('hai'); if (!h) return; const onH = h.closest('#hmg'); if (onH) h5Hl(h); else { const f = $('aif'); if (f && !f.hidden) f.click(); }
+  if ((b = t.closest('[data-hwai]'))) { const v = b.dataset.hwai, h = $('hai'); if (!h) return; aiTabGo();
     if (v === 'memo') { if (!h.classList.contains('memo')) $('hai-memo').click(); } else if (v === 'pic') { haiMode('ai'); const fi = $('hai-file'); if (fi) fi.click(); } else { haiMode('ai'); if (v !== 'ai') $('hai-q').value = v; }
     setTimeout(() => { const q = $('hai-q'); if (q) q.focus({ preventScroll: true }); }, 300); return; }
   if ((b = t.closest('[data-hwsg]'))) { hmOpenApp('stock'); setTimeout(() => { try { if (sgMode !== b.dataset.hwsg) { const m = document.querySelector('.sgx [data-sgmode="' + b.dataset.hwsg + '"]'); if (m) m.click(); } } catch (er) {} }, 200); return; }
@@ -10486,7 +10509,7 @@ function hwMap(regs) {   // 홈 위젯용 작은 날씨 지도 (권역마다 최
 }
 function hmWidget(x) { const f = HW[x.w]; try { return f ? f(x) : ''; } catch (e) { return `<div class="hm-w">${hwHead(esc(HM_W[x.w] ? HM_W[x.w].n : '위젯'))}${hwEmpty('지금은 보여 줄 수 없어요')}</div>`; } }
 const hmDefault = () => ({ v: 1, items: [
-  { id: 'w-hclock', t: 'w', w: 'hclock', s: 'W' }, { id: 'w-tdx', t: 'w', w: 'tdx', s: 'X' }, { id: 'w-hai', t: 'w', w: 'hai', s: 'W' },
+  { id: 'w-hclock', t: 'w', w: 'hclock', s: 'W' }, { id: 'w-tdx', t: 'w', w: 'tdx', s: 'X' },
   { id: 'w-ost', t: 'w', w: 'ost', s: 'W' }, { id: 'w-today', t: 'w', w: 'today', s: 'W' }, { id: 'w-alert', t: 'w', w: 'alert', s: 'W' },
   { id: 'a-c24', t: 'app', a: 'c24' }, { id: 'a-inv', t: 'app', a: 'inv' }, { id: 'a-sum', t: 'app', a: 'sum' }, { id: 'a-stock', t: 'app', a: 'stock' },
   { id: 'a-issue', t: 'app', a: 'issue' }, { id: 'a-claim', t: 'app', a: 'claim' }, { id: 'a-wx', t: 'app', a: 'wx' },
@@ -10496,9 +10519,9 @@ let hmL = null, hmBuilt = false, hmEditing = false;
 function hmLoad() {
   if (hmL) return hmL;
   try { const v = JSON.parse(localStorage.getItem(HM_KEY) || 'null'); if (v && Array.isArray(v.items)) {
-    v.items = v.items.filter(x => x && x.id && (x.t === 'w' ? HM_W[x.w] : x.t === 'app' ? HM_APPS[x.a] : x.t === 'folder' && Array.isArray(x.apps)));
+    v.items = v.items.filter(x => x && x.id && !(x.t === 'w' && x.w === 'hai') && (x.t === 'w' ? HM_W[x.w] : x.t === 'app' ? HM_APPS[x.a] : x.t === 'folder' && Array.isArray(x.apps)));
     v.items.forEach(x => { if (x.t === 'folder') x.apps = x.apps.filter(a => HM_APPS[a]); if (x.t === 'w' && !HM_W[x.w].s.includes(x.s)) x.s = HM_W[x.w].def; });
-    try { if (!localStorage.getItem('h5_host_add')) { [['hai', 'W'], ['tdx', 'X'], ['hclock', 'W']].forEach(([w, z]) => { if (!v.items.some(x => x.t === 'w' && x.w === w)) v.items.unshift({ id: 'w-' + w, t: 'w', w, s: z }); }); localStorage.setItem('h5_host_add', '1'); localStorage.setItem(HM_KEY, JSON.stringify(v)); } } catch (e) {}   // 고정 풀기 (2026-12-03): 예전 맨 위 칸 셋을 위젯으로 맨 앞에
+    try { if (!localStorage.getItem('h5_host_add')) { [['tdx', 'X'], ['hclock', 'W']].forEach(([w, z]) => { if (!v.items.some(x => x.t === 'w' && x.w === w)) v.items.unshift({ id: 'w-' + w, t: 'w', w, s: z }); }); localStorage.setItem('h5_host_add', '1'); localStorage.setItem(HM_KEY, JSON.stringify(v)); } } catch (e) {}   // 고정 풀기 (2026-12-03): 예전 맨 위 칸 셋을 위젯으로 맨 앞에
     try { if (!localStorage.getItem('h5_ost_add')) { if (!v.items.some(x => x.t === 'w' && x.w === 'ost')) v.items.unshift({ id: 'w-ost', t: 'w', w: 'ost', s: 'W' }); localStorage.setItem('h5_ost_add', '1'); localStorage.setItem(HM_KEY, JSON.stringify(v)); } } catch (e) {}
     hmL = v; return hmL; } } catch (e) {}
   hmL = hmDefault(); return hmL;
@@ -15536,6 +15559,7 @@ new MutationObserver(ms => { if (iczQ) return; iczQ = true; requestAnimationFram
 iczAll();
 // ---------- 탭 화면 구성 (규칙 관리 → 설정): 탭마다 칸 순서 바꾸기 · 빼기 · 다시 넣기 ----------
 const LAY = {
+  ai: { n: 'AI 비서', sec: 'v-ai', items: [['chat', 'AI 비서 (대화 · 바로 가기 · 찾기)', '#ai-pg']] },
   run: { n: '정리', sec: 'v-run', items: [['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 확인 · 내려받기', '#out,.ph4'], ['nship', '배송 불가 주문', '#nscard'], ['svc', '남는 재고 서비스 추천', '#svccard'], ['kt', '카톡 주문 넣기', '#ktcard'], ['wxcal', '배송일 고르기', '#wxcal'], ['wxcard', '지역별 기온 · 포장 확인', '#wxcard'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard'], ['farm', '농장 택배 (농장 택배 메뉴)', '#farmcard']] },
   sum: { n: '집계 보기', sec: 'v-sum', items: [['ost', '주문 처리 현황 (맨 위)', '#sumost'], ['slot', '오전 · 오후 · 하루 전체 · 달력', '#sumslot'], ['body', '집계 품목', '#sumbody'], ['top', '올린 파일', '.sumtop']] },
   stock: { n: '재고 관리', sec: 'v-stock', items: [['cur', '현재 재고 (표 · 입고 · 반송 · 폐기)', '.stkcur'], ['memo', '비고', '#stkmemocard'], ['sale', '판매 관리 (판매 메뉴)', '#salecard'], ['salelog', '판매 처리 기록 (판매 메뉴)', '#salelogcard']] },
@@ -15674,11 +15698,11 @@ document.addEventListener('click', async e => {
   if (e.target.closest('#nt-perm')) { try { await Notification.requestPermission(); } catch (er) {} ntRender(); return; }
   const g = e.target.closest('[data-ntgo]'); if (g) { const x = ntLast[+g.dataset.ntgo]; if (!x) return; ntShow(false);
     if (x.k === 'nsw') { const t = document.querySelector('.tab[data-t="home"]'); if (t) t.click(); setTimeout(() => $('hmnsw').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); return; }
-    if (x.k === 'fbnote') { const t = document.querySelector('.tab[data-t="home"]'); if (t) t.click(); setTimeout(() => { const N = fbnNew(); if (N.length) { const x = (hmfbL || []).find(m => m.no === N[0]); if (x) hmfbF = hmfbStat(x); } hmfbRender(); $('hmfb').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(fbnMarkSeen, 4000); }, 80); return; }
+    if (x.k === 'fbnote') { aiTabGo(); if (!$('hai').classList.contains('memo')) haiMemoMode(true); setTimeout(() => { const N = fbnNew(); if (N.length) { const x = (hmfbL || []).find(m => m.no === N[0]); if (x) hmfbF = hmfbStat(x); } hmfbRender(); $('hmfb').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(fbnMarkSeen, 4000); }, 80); return; }
     if (x.k === 'load') ldMark([x.key]);
     if (x.k === 'bz') { const t = document.querySelector('.tab[data-t="crm"]'); if (t) t.click(); bzSel = x.biz || null; bzForm = null; subSet('crm', 'biz', true); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (x.k === 'todo') { const t = document.querySelector('.tab[data-t="home"]'); if (t && !t.classList.contains('on')) t.click(); setTimeout(() => { tdOpen(x.tab || 'f'); const c = $('todo'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
-    if (x.go === 'home') { const t = document.querySelector('.tab[data-t="home"]'); if (t && !t.classList.contains('on')) t.click(); setTimeout(() => { if (x.k === 'fb') { hmfbF = 'memo'; hmfbRender(); } const h = $('hmfb'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => { fbmMarkSeen(); }, 1500); }, 80); return; }
+    if (x.go === 'home') { if (x.k === 'fb') { aiTabGo(); if (!$('hai').classList.contains('memo')) haiMemoMode(true); } else { const t = document.querySelector('.tab[data-t="home"]'); if (t && !t.classList.contains('on')) t.click(); } setTimeout(() => { if (x.k === 'fb') { hmfbF = 'memo'; hmfbRender(); } const h = $('hmfb'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => { fbmMarkSeen(); }, 1500); }, 80); return; }
     const t = document.querySelector('.tab[data-t="' + x.go + '"]'); if (t) t.click(); if (x.go === 'run') subSet('run', 'order', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 });
 // 주문 불러오기 알림: 이 기기에서 알림 창을 닫거나 누르면 봤어요로 쳐요
@@ -16521,7 +16545,57 @@ function haiStkQ(a, x, T, zero) { const u = sgUnit(x), q = haiQ(a, u === 'g' ? '
   if (!q || !(q.v > 0 || (zero && q.v === 0))) return { e: { t: T, rows: [['품목', esc(x.key)]], err: '양을 숫자로 알려 주세요 (예: 3kg, 500g, 5개)' } };
   if (stkIsW(u) !== q.w) return { e: { t: T, rows: [['품목', esc(x.key)]], err: x.key + ' 품목은 ' + (stkIsW(u) ? 'kg · g 무게로' : u + '(개수)로') + ' 세는 품목이에요. 단위를 바꿔 말해 주세요' } }; return { q, u }; }
 async function haiC24(path, body) { if (!haiWurl()) throw new Error('카페24 연결(Worker 주소)이 없어요 · 규칙 관리 › 쇼핑몰에서 연결해 주세요'); return c24Call(path, { method: 'POST', body: JSON.stringify(body) }); }
+// ── 찾기 (사용자 요청 2026-12-07 '누구 찾아줘 하면 찾아주고 상세보기 버튼'): 찾은 줄마다 [상세보기] = 사이트에 있던 자세히 보기를 그대로 열어요 (보기만 · 아무것도 안 바뀌어요)
+const haiOrdC = new Map();   // 주문 찾기 결과 (화면에만 · 2분)
+function haiOrdLoad(q) { const m = haiOrdC.get(q); if (m && (m.busy || Date.now() - m.at < 120e3)) return m.busy || Promise.resolve(); const pr = c24Call('/olist?code=ALL&q=' + encodeURIComponent(q)).then(d => { haiOrdC.set(q, { at: Date.now(), orders: d.orders || [] }); })
+  .catch(e => { haiOrdC.set(q, { at: Date.now(), err: (e && e.message) || '주문을 불러오지 못했어요' }); }); haiOrdC.set(q, { busy: pr, at: Date.now() }); return pr; }
+const HAI_FT = { '손님': 'crm', '고객': 'crm', '주문': 'ord', '거래처': 'biz', '업체': 'biz', '이슈': 'iss', '취소': 'iss', '반품': 'iss', '교환': 'iss', '택배사고': 'iss', '상품': 'sale', '판매': 'sale', '재고': 'stk', '품목': 'stk' };
+const haiTabNo = t => h5TabOff().includes(t) || document.body.classList.contains('toff-' + t);
+const haiTabOpen = (t, sub) => { const b = document.querySelector('.tab[data-t="' + t + '"]'); if (b && !b.classList.contains('on')) b.click(); if (sub) { try { subSet(t, sub, true); } catch (e) {} } };
+function haiFind(k, a) { const T0 = '🔎 찾기', q = String(a['말'] || a['이름'] || a['내용'] || a['손님'] || a['품목'] || a['업체'] || a['주문번호'] || '').trim().slice(0, 40), qn = haiNz(q);
+  let w = HAI_FT[String(a['대상'] || '').replace(/\s+/g, '')] || HAI_FT[k.replace(/찾기$/, '')] || ''; if (!w && haiOidOk(haiOid(q)) && /^\d{8}-\d{5,}$/.test(q.replace(/\s/g, ''))) w = 'ord';
+  const lim = 8, out = [], why = [], hl = n => h5Hilite(n, q), md = d => d ? tdMDs(String(d).slice(0, 10)) : '';
+  const add = (ic, n, sub, open, tag) => out.push({ ic, n, sub, open, tag });
+  const iss = (w === 'iss' || !w) && !haiTabNo('issue'), ISK = { item: '품목 이슈', claim: '취소 · 반품 · 교환', parcel: '택배 사고' };
+  if (!qn && w !== 'iss') return { t: T0, err: '무엇을 찾을지 알려 주세요 (예: 김민지 찾아줘, 20261205-0000123 주문 찾아줘)' };
+  // 손님
+  if (w === 'crm' || !w) { if (haiTabNo('crm') || haiGuest()) { if (w) return { t: '👤 손님 찾기', rows: [['찾는 손님', esc(q)]], err: '이 등급은 고객 관리를 볼 수 없어서 손님을 찾을 수 없어요' }; }
+    else if (!crmReady) { if (w) return { t: '👤 손님 찾기', wait: '손님 목록을 불러오는 중이에요…', load: 'crm' }; why.push('손님 목록은 아직 안 불러왔어요'); }
+    else crmData().list.map(c => ({ c, m: h5Match(c.nm || c.label, q) })).filter(z => z.m >= 0).sort((x, y) => x.m - y.m || y.c.orders.length - x.c.orders.length).slice(0, lim).forEach(({ c }) => { const L = c.orders[c.orders.length - 1] || {};
+      add('👤', hl(c.nm || c.label) + (c.gr ? ` <span class="hai-ft">${esc(c.gr)}</span>` : ''), [c.r || '지역 모름', '주문 ' + c.orders.length + '번', L.d ? '최근 ' + md(L.d) + (c.main ? ' · ' + c.main : '') : ''].filter(Boolean).join(' · '), () => { haiTabOpen('crm', 'grade'); crmOpenD(c.id); }); }); }
+  // 거래처
+  if ((w === 'biz' || !w) && qn) { if (haiTabNo('crm') || haiGuest()) { if (w) return { t: '🏪 거래처 찾기', rows: [['찾는 곳', esc(q)]], err: '이 등급은 고객 관리를 볼 수 없어서 거래처를 찾을 수 없어요' }; }
+    else { const KL = hwKtL(); ((stock[KT_BIZ] && stock[KT_BIZ].list) || ktBiz || []).map(b => ({ b, m: h5Match(b.name, q) })).filter(z => z.m >= 0).sort((x, y) => x.m - y.m).slice(0, lim).forEach(({ b }) => { const O = KL.filter(o => o.bizId === b.id), last = O.reduce((m, o) => o.day > m ? o.day : m, '');
+      add('🏪', hl(b.name), [(typeof bzOwn === 'function' ? bzOwn(b) : []).map(o => o === 'h5' ? '🌾 허브다섯메' : '🌿 허브아이').join(' '), O.length ? '카톡 주문 ' + O.length + '번' : '카톡 주문 없음', last ? '마지막 ' + md(last) : ''].filter(Boolean).join(' · '), () => { haiTabOpen('crm'); bzSel = b.id; bzForm = null; subSet('crm', 'biz', true); try { bzRender(); } catch (e) {} }); }); } }
+  // 재고 품목
+  if ((w === 'stk' || !w) && qn) { if (haiTabNo('stock')) { if (w) return { t: '🌿 재고 찾기', err: '이 등급은 재고 관리를 볼 수 없어요' }; }
+    else stkCompute().items.map(i => ({ i, m: h5Match(i.key, q) })).filter(z => z.m >= 0).sort((x, y) => x.m - y.m || x.i.key.length - y.i.key.length).slice(0, lim).forEach(({ i }) =>
+      add('🌿', hl(i.key), i.cur === null ? '재고 수량 안 넣음' : '재고 ' + stkShow(i.unit, i.cur) + (i.cur <= 0 ? ' · 품절' : i.low ? ' · 모자람' : ''), () => h5fGo({ to: { t: 'stock', sub: 'cur', stk: i.key } }))); }
+  // 카페24 상품
+  if ((w === 'sale' || !w) && qn) { if (haiTabNo('stock')) { if (w) return { t: '🏷 상품 찾기', err: '이 등급은 재고 관리(판매)를 볼 수 없어요' }; }
+    else if (!saleL || !saleL.length) { if (w) return { t: '🏷 상품 찾기', wait: '카페24 상품 목록을 불러오는 중이에요…', load: 'sale' }; }
+    else saleL.map(p => ({ p, m: h5Match(p.name, q) })).filter(z => z.m >= 0).sort((x, y) => x.m - y.m).slice(0, lim).forEach(({ p }) => { const st = saleStat(p);
+      add('🏷', hl(p.name), [haiWon(p.price), st === 'on' ? '판매중' : st === 'off' ? '품절' : '일부 품절', p.v.length ? '옵션 ' + p.v.length + '개' : ''].filter(Boolean).join(' · '), () => { if (haiAdm()) saleEdOpen(p.no); else { haiTabOpen('stock', 'sale'); } }); }); }
+  // 이슈 (품목 이슈 · 취소 · 반품 · 교환 · 택배 사고)
+  if (iss) { const d1 = haiDay(a['부터']), d2 = haiDay(a['까지']), kq = String(a['구분'] || '') + ' ' + q, cat = /택배|파손|사고/.test(kq) ? 'parcel' : /취소|반품|교환|클레임/.test(kq) ? 'claim' : /품목\s*이슈/.test(kq) ? 'item' : '', ct = (kq.match(/취소|반품|교환/) || [])[0] || '';
+    const rest = q.replace(/택배\s*사고|택배|파손|사고|취소|반품|교환|클레임|품목\s*이슈|이슈|이번\s*주|이번\s*달|오늘|어제/g, '').trim();
+    if (w === 'iss' && !rest && !cat && !d1) return { t: '⚠️ 이슈 찾기', err: '어떤 이슈를 찾을지 알려 주세요 (예: 이번 주 택배 사고, 바질 반품, 주문번호)' };
+    if (rest || cat || d1) issAllRaw().filter(x => (!cat || (x.cat || 'item') === cat) && (!ct || String(x.text || x.item || '').includes(ct)) && (!d1 || x.day >= d1) && (!d2 || x.day <= d2)
+      && (!rest || h5Match(String(x.item || ''), rest) >= 0 || haiNz(x.text).includes(haiNz(rest)) || (x.cat === 'claim' && claimOid(x) === haiOid(rest)))).slice(0, lim).forEach(x => {
+      add('⚠️', `${esc(ISK[x.cat || 'item'])} · ${rest ? hl(String(x.item || '').slice(0, 40)) : esc(String(x.item || '').slice(0, 40))}`, md(x.day) + ' · ' + String(x.text || '').replace(/\s+/g, ' ').slice(0, 50), () => { haiTabOpen('issue'); issCat = x.cat || 'item'; issDay = x.day; const d = dOf(x.day); issMonth = new Date(d.getFullYear(), d.getMonth(), 1); try { renderIssue(); } catch (e) {} issOpenModal(x.item); }); }); }
+  // 주문 (카페24 · 주문번호나 주문한 분 · 받는 분 이름 그대로)
+  if (w === 'ord') { const T = '🧾 주문 찾기', oq = haiOidOk(haiOid(q)) && /^[\d\s-]+$/.test(q) ? haiOid(q) : q;
+    if (oq.length < 2) return { t: T, err: '주문번호나 주문한 분 이름을 알려 주세요' };
+    const m = haiOrdC.get(oq); if (!m || m.busy) return { t: T, rows: [['찾는 주문', esc(oq)]], wait: '카페24에서 주문을 찾는 중이에요…', load: 'ord:' + oq };
+    if (m.err) return { t: T, rows: [['찾는 주문', esc(oq)]], err: m.err };
+    m.orders.slice(0, lim).forEach(o => { const it = o.items || [], s0 = (it[0] || {}).order_status || '', nm = (o.buyer && o.buyer.name) || (o.receiver && o.receiver.name) || '';
+      add('🧾', esc(o.order_id) + (nm && !haiGuest() ? ' · ' + hl(nm) : ''), [md(o.order_date), (() => { try { const c = mallChOf(o); return (MALL_CH.find(x => x[0] === c) || [])[1] || ''; } catch (e) { return ''; } })(), it.length ? String(it[0].product_name || '').slice(0, 24) + (it.length > 1 ? ' 외 ' + (it.length - 1) : '') : '', o.payment_amount ? haiWon(o.payment_amount) : '', HO_STN[s0] || (s0[0] === 'C' ? '취소' : s0[0] === 'R' ? '반품' : s0[0] === 'E' ? '교환' : '')].filter(Boolean).join(' · '), () => { hoPop = { o, k: 'ALL' }; hoPopRender(); }); });
+    if (!out.length) return { t: T, rows: [['찾는 주문', esc(oq)]], err: '카페24에서 찾지 못했어요. 주문번호(예: 20261205-0000123)나 주문한 분 · 받는 분 이름을 똑같이 적어 주세요 (최근 3개월)' }; }
+  const TT = { crm: '👤 손님 찾기', biz: '🏪 거래처 찾기', stk: '🌿 재고 찾기', sale: '🏷 상품 찾기', iss: '⚠️ 이슈 찾기', ord: '🧾 주문 찾기' }[w] || T0;
+  if (!out.length) return { t: TT, rows: [['찾는 말', esc(q || '-')]], err: (w === 'crm' ? '손님 목록에서 찾지 못했어요. 받는 분 이름이 다르거나 3년보다 오래된 주문일 수 있어요. 주문번호로도 찾아 보세요' : w === 'iss' ? '맞는 이슈가 없어요' : '찾지 못했어요') + (why.length ? ' (' + why.join(' · ') + ')' : ''), view: 1 };
+  return { t: TT + ' · ' + out.length + (out.length >= lim ? '개 넘게' : '개'), find: out, view: 1, note: why.join(' · ') }; }
 function haiPlan3(k, a) {
+  if (/찾기$/.test(k)) { const r = haiFind(k, a); if (r && r.err) r.view = 1; return r; }   // 찾기는 보기만 → [취소] · [진행] 없음
   // 아무 화면이나 열기 (파일 올리기 · 내려받기 · 인쇄 · 이미지 저장처럼 사람이 직접 해야 하는 일도 그 화면까지 데려가요)
   if (k === '열기') { const T = '🧭 화면 열기', q = String(a['곳'] || a['내용'] || '').trim(); if (!q) return { t: T, err: '어느 화면을 열지 알려 주세요' };
     const H = h5fFind(q), pi = a.__pick != null ? +a.__pick : (H.length === 1 || (H.length && H[0].sc <= 1 && !(H[1] && H[1].sc <= H[0].sc)) ? 0 : -1), x = H[pi];
@@ -16650,14 +16724,17 @@ function haiCard(id) { const A = haiActs[id], P = A.P && (A.st === 'done' || A.s
   const pl = P.pickL || (P.pick ? P.pick.map(k => [k, k]) : null), pick = pl && !A.st ? `<div class="hai-pick">${pl.map(([k, l]) => `<button type="button" class="iczno" data-haipick="${id}" data-k="${esc(String(k))}">${esc(l)}</button>`).join('')}</div>` : '';
   if (P.load && !A.loading && !A.st) { A.loading = 1; const fin = () => { A.loading = 0; A.loaded = 1; haiRedraw(id); };   // 카페24 상품 · 손님 목록이 아직 없으면 불러와서 다시 그려요
     if (P.load === 'sale') { if (A.loaded) A.loading = 0; else Promise.resolve(saleBusy ? new Promise(r => setTimeout(r, 2500)) : saleLoad(false)).catch(() => {}).then(() => { if (!saleL || !saleL.length) saleErr = saleErr || '카페24 연결을 확인해 주세요'; fin(); }); }
-    else if (P.load === 'crm') crmInit().catch(() => {}).then(fin); }
+    else if (P.load === 'crm') crmInit().catch(() => {}).then(fin);
+    else if (String(P.load).startsWith('ord:')) haiOrdLoad(P.load.slice(4)).then(fin); }
   const foot = A.st === 'done' ? `<div class="hai-done">✅ ${esc(A.msg || '했어요')}${P.go ? ` <button type="button" class="linkbtn iczno" data-haitab="${P.go}">보러 가기 ›</button>` : ''}</div>` : A.st === 'no' ? '<div class="hai-no">취소했어요 · 아무것도 안 바뀌었어요</div>'
     : P.view ? (P.go ? `<div class="hai-btns"><button type="button" class="btn iczno" data-haitab="${P.go}">보러 가기 ›</button></div>` : '')
     : `${A.err ? `<p class="msg err">${esc(A.err)}</p>` : ''}<div class="hai-btns"><button type="button" class="btn iczno" data-haino="${id}">취소</button>${P.sugg ? `<button type="button" class="btn pri iczno" data-haisugg="${id}">개선 메모로 남기기</button>` : ''}${P.err || P.wait ? (P.go && !P.sugg ? `<button type="button" class="btn iczno" data-haitab="${P.go}">보러 가기 ›</button>` : '') : `<button type="button" class="btn pri iczno" data-haigo="${id}"${A.st === 'run' ? ' disabled' : ''}>${A.st === 'run' ? '하는 중…' : P.c24 ? '카페24에 반영' : P.btn || '진행'}</button>`}</div>`;
-  return `<div class="hai-act${A.st === 'done' ? ' done' : A.st === 'no' ? ' no' : ''}" data-haiid="${id}"><h4>${P.t}${A.st || P.view || P.err || P.wait || /\?$/.test(P.t) ? '' : ' · 이렇게 할까요?'}</h4>${P.wait ? `<p class="hai-note"><span class="aip-dots"><span></span><span></span><span></span></span> ${esc(P.wait)}</p>` : ''}${body ? `<div class="hai-row">${body}</div>` : ''}${num}${P.err && !A.st ? `<p class="hai-warn">⚠ ${esc(P.err)}</p>${P.sugg ? '<p class="hai-note">✏️ 개선 메모에 남겨 드릴까요? 남기면 사이트를 고칠 때 같이 봐요</p>' : ''}` : ''}${pick}${P.note && !A.st ? `<p class="hai-note">${esc(P.note)}</p>` : ''}${foot}</div>`; }
+  const fl = P.find ? `<div class="hai-fl">${P.find.map((r, i) => `<div class="hai-fr"><span class="hai-fi" aria-hidden="true">${r.ic}</span><div class="hai-fm"><b>${r.n}</b>${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</div><button type="button" class="btn sm iczno" data-haidet="${id}" data-i="${i}">상세보기</button></div>`).join('')}</div>` : '';
+  return `<div class="hai-act${A.st === 'done' ? ' done' : A.st === 'no' ? ' no' : ''}${P.find ? ' hai-fd' : ''}" data-haiid="${id}"><h4>${P.t}${A.st || P.view || P.err || P.wait || /\?$/.test(P.t) ? '' : ' · 이렇게 할까요?'}</h4>${P.wait ? `<p class="hai-note"><span class="aip-dots"><span></span><span></span><span></span></span> ${esc(P.wait)}</p>` : ''}${body ? `<div class="hai-row">${body}</div>` : ''}${fl}${num}${P.err && !A.st ? `<p class="hai-warn">⚠ ${esc(P.err)}</p>${P.sugg ? '<p class="hai-note">✏️ 개선 메모에 남겨 드릴까요? 남기면 사이트를 고칠 때 같이 봐요</p>' : ''}` : ''}${pick}${P.note && !A.st ? `<p class="hai-note">${esc(P.note)}</p>` : ''}${foot}</div>`; }
 function haiCardsHtml(acts) { return acts.map(a => { const id = 'h' + (++haiN); haiActs[id] = { a }; return haiCard(id); }).join(''); }
 const haiRedraw = id => document.querySelectorAll(`[data-haiid="${id}"]`).forEach(el => { el.outerHTML = haiCard(id); });
-document.addEventListener('click', async e => { const b = e.target.closest('[data-haigo],[data-haino],[data-haipick],[data-haitab],[data-haisugg]'); if (!b) return;
+document.addEventListener('click', async e => { const b = e.target.closest('[data-haigo],[data-haino],[data-haipick],[data-haitab],[data-haisugg],[data-haidet]'); if (!b) return;
+  if (b.dataset.haidet) { const A = haiActs[b.dataset.haidet], P = A && haiPlan(A.a), r = P && P.find && P.find[+b.dataset.i]; if (!r) { shareToast('다시 찾아 주세요'); return; } const pan = $('aip'); if (pan && !pan.hidden && $('aif')) $('aif').click(); try { r.open(); } catch (er) { shareToast('열지 못했어요'); } return; }
   if (b.dataset.haisugg) { const A = haiActs[b.dataset.haisugg]; if (!A || A.st) return; const P = haiPlan(A.a); A.a = { '종류': '개선메모제안', '내용': '(AI 비서에게 부탁했는데 없는 기능) ' + (P.sugg || A.a['내용'] || '') }; A.err = ''; haiRedraw(b.dataset.haisugg); return; }
   if (b.dataset.haitab) { const t = document.querySelector('.tab[data-t="' + b.dataset.haitab + '"]'); if (t && getComputedStyle(t).display !== 'none') t.click(); else shareToast('이 등급에서는 그 탭이 안 보여요'); return; }
   const id = b.dataset.haigo || b.dataset.haino || b.dataset.haipick, A = haiActs[id]; if (!A || A.st === 'done' || A.st === 'run') return;
@@ -16669,6 +16746,12 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
 // 좁은 휴대폰(400px 이하)은 📷 · 마이크 때문에 칸이 좁아서 안내 글자를 짧게 (한 줄로)
 function haiPh() { const q = $('hai-q'); if (!q) return; const on = $('hai').classList.contains('memo'), go = $('hai').classList.contains('go'), wq = q.clientWidth || innerWidth, sm = innerWidth <= 400 || wq < 200; q.placeholder = on ? (sm ? '메모 적기' : '개선 메모 적기') : go ? (wq < 150 ? '어디로?' : innerWidth <= 480 || wq < 330 ? '어디로 갈까요?' : '어디로 갈까요? (예: 송장, 재고, 로즈마리)') : (sm ? '적어 주세요' : '시킬 일을 적어 주세요'); q.setAttribute('aria-label', on ? '개선 메모' : go ? '사이트 안에서 찾아가기' : 'AI 비서에게 시키기 · 물어보기'); }
 // [📍 바로 가기] [🤖 AI 비서] 칩 (사용자 요청 2026-12-03): 마지막에 고른 칩은 이 기기에 기억 (h5_hai_m)
+// AI 비서 = 따로 탭 (사용자 요청 2026-12-07 '홈화면에 칸을 빼고 옆에 다른 탭들처럼'): #hai 칸을 #ai-pg로 옮겨 와요 (hmHostPlace) · 💬 버튼 창은 그대로 같은 칸을 빌려 써요
+function aiTabGo() { const t = document.querySelector('.tab[data-t="ai"]'); if (t && !t.classList.contains('on')) t.click(); else if (t) aiTabIn(); }
+function aiTabIn() { aiFit(); try { haiPh(); } catch (e) {} const l = $('hai-log'); if (l) l.scrollTop = l.scrollHeight; }
+function aiFit() { const pg = $('ai-pg'), v = $('v-ai'); if (!pg || !v || v.classList.contains('hidden')) return; const top = pg.getBoundingClientRect().top + scrollY, nb = document.querySelector('header.top .navs .tabs');   // 화면 남은 높이만큼 (휴대폰 아래 메뉴 빼고)
+  const nr = nb && getComputedStyle(nb).position === 'fixed' ? nb.getBoundingClientRect() : null, bot = nr && nr.top > innerHeight / 2 ? innerHeight - nr.top : 0; pg.style.setProperty('--aitop', Math.round(top + bot + 16) + 'px'); }
+addEventListener('resize', () => { try { aiFit(); } catch (e) {} });
 function haiMode(m, keep) { const h = $('hai'); if (!h) return; m = m === 'ai' ? 'ai' : 'go'; h.classList.toggle('go', m === 'go'); document.querySelectorAll('#hai-mode [data-haim]').forEach(b => b.setAttribute('aria-pressed', b.dataset.haim === m)); if (!keep) try { localStorage.setItem('h5_hai_m', m); } catch (e) {} haiPh(); try { h5fSel = 0; h5fShow(); } catch (e) {} }
 function haiMemoMode(on) { const h = $('hai'), b = $('hai-memo'); h.classList.toggle('memo', on); try { $('h5f-l').classList.add('hidden'); } catch (e) {} b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = b.ariaLabel = on ? '개선 메모 그만 쓰기' : '개선 메모 쓰기';
   try { hmfbPlace(); } catch (e) {} $('hmfb').classList.toggle('hidden', !on); try { hmfbFit(); } catch (e) {} haiPh(); try { haiFitRows(); } catch (e) {}
@@ -18117,7 +18200,7 @@ html.dark .aip-bot .aip-hd{color:#9fd9b6}
   const slot = document.createComment('hai-slot'); g('v-home').appendChild(slot);   // 홈 자리는 위젯(hmHostPlace)이 정해요
   const mob = () => matchMedia('(max-width:999px)').matches, onHome = () => { const h = g('v-home'); return h && !h.classList.contains('hidden'); };
   const focusQ = d => setTimeout(() => { const q = g('hai-q'); if (q) q.focus({ preventScroll: true }); }, d);
-  const OFF = ['home', 'run'];   // 홈 · 정리에서는 💬 버튼을 안 보여요 (집계 보기부터)
+  const OFF = ['home', 'run', 'ai'];   // 홈 · 정리에서는 💬 버튼을 안 보여요 (집계 보기부터)
   const curTab = () => { const v = [...document.querySelectorAll('section[id^="v-"]')].find(x => !x.classList.contains('hidden') && x.parentElement && x.parentElement.closest('.wrap')); return v ? v.id.slice(2) : 'home'; };
   let ready = false; const sync = () => { const off = OFF.includes(curTab()); if (off && !pan.hidden) open(false); fab.hidden = !ready || off; };
   function open(on) {
