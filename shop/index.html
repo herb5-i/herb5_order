@@ -16452,8 +16452,10 @@ function tdAuto() { const L = [], now = new Date(), today = isoDate(now), U = up
   try { const { out } = hwStk(); L.push({ id: 'soldout', t: '품절 품목 확인', go: 'stock', show: out.length > 0, bd: out.length + '개', red: 1, sub: out.slice(0, 3).map(x => x.key).join(' · ') + (out.length > 3 ? ' 외' : '') }); } catch (e) {}
   // 오늘 예약한 택배 · 일 (사용자 요청 2026-12-07 · rsvItems): 이름 · 업체명만 보여요
   let R = []; try { R = rsvItems(today); } catch (e) {} const rv = id => R.find(v => v.id === id), rsub = v => v ? v.nm.slice(0, 6).join(' · ') + (v.nm.length > 6 ? ' 외 ' + (v.nm.length - 6) : '') : '';
-  [['hold', 'hold'], ['rkt', 'run'], ['rfm', 'farm'], ['rpo', 'stock'], ['rbz', 'biz']].forEach(([id, go]) => { const v = rv(id); L.push({ id, t: TD_AUTO_NAME[id], go, rsv: id, show: !!v, bd: v ? v.n : '', red: 1, auto: !!(v && v.ad), sub: rsub(v) }); });
-  try { const F = Object.values(crmDocGet().follow || {}).filter(f => f && f.d && f.d <= today); L.push({ id: 'call', t: '손님 연락 약속', go: 'crm', show: F.length > 0, bd: F.length + '명', red: 1, sub: '오늘 연락하기로 한 손님이에요' }); } catch (e) {}
+  const TD = R.filter(v => v.id.startsWith('f:')), RS = [];   // 예약한 일은 [사이트] 맨 위에 (사용자 요청 2026-12-07)
+  [['hold', 'hold'], ['rkt', 'run'], ['rfm', 'farm'], ['rpo', 'stock'], ['rbz', 'biz'], ['call', 'crm']].forEach(([id, go]) => { const v = rv(id); RS.push({ id, t: TD_AUTO_NAME[id], go, rsv: id, show: !!v, bd: v ? v.n : '', red: 1, auto: !!(v && v.ad), sub: rsub(v) }); });
+  RS.push({ id: 'rtd', t: TD_AUTO_NAME.rtd, go: 'todo', rsv: 'rtd', show: TD.length > 0, bd: TD.length + '개', red: 1, auto: TD.length > 0 && TD.every(v => v.done), sub: TD.map(v => v.t).slice(0, 6).join(' · ') });
+  L.unshift(...RS);
   try { const m = (typeof invLast !== 'undefined' && invLast) ? (invLast.missing || []).length : 0; L.push({ id: 'inv', t: '송장 등록', go: 'inv', show: m > 0, bd: m + '건', red: 1, sub: '송장이 없는 주문이 있어요' }); } catch (e) {}
   try { let cold = null, cd = ''; for (const k of [0, 1]) { const d = isoDate(new Date(Date.now() + k * 864e5)), r = hcCold(d); if (r) { cold = r; cd = k ? '내일' : '오늘'; break; } }
     L.push({ id: 'cold', t: '보냉 · 보온 포장', go: 'wx', show: !!cold, sub: cold ? cd + ' 아침 ' + (cold.r || '') + ' ' + cold.t + '도' : '' }); } catch (e) {}
@@ -16461,8 +16463,8 @@ function tdAuto() { const L = [], now = new Date(), today = isoDate(now), U = up
     L.push({ id: 'backup', t: '백업', go: 'backup', show: bakCanSee() && (age === null || age >= 7 || age === 0), auto: age === 0, sub: age === 0 ? '오늘 했어요' : age === null ? '아직 안 했어요' : age + '일 전에 했어요' }); } catch (e) {}
   try { const N = fbnNew(); L.push({ id: 'memo', t: '개선 메모 처리 내용 확인', go: 'memo', show: N.length > 0, bd: N.length + '건', sub: '새로 올라온 처리 내용이 있어요' }); } catch (e) {}
   return L; }
-const TD_AUTO_NAME = { am: '오전 주문 불러오기', pm: '오후 주문 불러오기', stock: '재고 입력', soldout: '품절 품목 확인', hold: '날짜 지정 택배', rkt: '카톡 주문 택배', rfm: '농장 택배', rpo: '발주 입고', rbz: '거래처 알림', call: '손님 연락 약속', inv: '송장 등록', cold: '보냉 · 보온 포장', backup: '백업', memo: '개선 메모 처리 내용 확인' };
-const TD_GO = { farm: '농장', biz: '거래처', run: '정리', stock: '재고', hold: '정리', crm: '고객', inv: '정리', wx: '날씨', backup: '홈', memo: '홈' };
+const TD_AUTO_NAME = { am: '오전 주문 불러오기', pm: '오후 주문 불러오기', stock: '재고 입력', soldout: '품절 품목 확인', hold: '날짜 지정 택배', rkt: '카톡 주문 택배', rfm: '농장 택배', rpo: '발주 입고', rbz: '거래처 알림', rtd: '날짜로 적은 할 일', call: '손님 연락 약속', inv: '송장 등록', cold: '보냉 · 보온 포장', backup: '백업', memo: '개선 메모 처리 내용 확인' };
+const TD_GO = { todo: '할 일', farm: '농장', biz: '거래처', run: '정리', stock: '재고', hold: '정리', crm: '고객', inv: '정리', wx: '날씨', backup: '홈', memo: '홈' };
 // 할 일이 그날 나오는지 (날짜 지정 · 매일 · 매주 · 매월)
 function tdOn(v, iso) { const d = dOf(iso), dom = d.getDate(), last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
   if (v.rep === 'date') return Array.isArray(v.ds) && v.ds.length ? v.ds.includes(iso) : iso >= v.date && iso <= (v.end || v.date); if (v.rep === 'weekly') return (v.wk || []).includes(d.getDay()); if (v.rep === 'monthly') return Math.min(Number(v.md) || 1, last) === dom; return true; }
@@ -16552,6 +16554,7 @@ function tdGo(go) { const tab = t => { const b = document.querySelector('.tab[da
   if (go === 'run') { tab('run'); subSet('run', 'order', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (go === 'hold') { tab('run'); subSet('run', 'order', true); setTimeout(() => { try { dsOpen(); } catch (e) {} }, 120); }
   else if (go === 'inv') { tab('run'); subSet('run', 'inv'); }
+  else if (go === 'todo') { tab('home'); setTimeout(() => { tdOpen('f'); const c = $('todo'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }
   else if (go === 'farm') { tab('run'); subSet('run', 'farm', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (go === 'biz') { tab('crm'); bzForm = null; subSet('crm', 'biz', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (go === 'wx') { tab('run'); subSet('run', 'wx'); }
@@ -16703,7 +16706,7 @@ function rsvItems(today) { today = today || isoDate(new Date()); const L = [], t
     const nmC = id => { const c = C.find(c => c.id === id || (c.ids && c.ids.has && c.ids.has(id))); return c ? c.label : '손님'; };
     L.push({ id: 'call', ic: '📞', t: '손님 연락 약속', nm: ids.map(id => nmC(id) + (FO[id].t ? ' · ' + FO[id].t : '')), n: ids.length + '명', go: 'crm', done: man('call') }); } } catch (e) {}
   // 📝 To Do에 날짜로 적은 할 일 (매일 · 매주 · 매월은 빼요)
-  try { (tdx.fixed || []).filter(v => v.rep === 'date' && tdOn(v, today)).forEach(v => L.push({ id: 'f:' + v.id, key: 'f:' + v.id, ic: '📝', t: v.t, nm: null, sub: (v.time ? v.time + ' 알림 · ' : '') + 'To Do 할 일', n: v.time || '오늘', go: 'todo', done: !!dm['f:' + v.id] })); } catch (e) {}
+  try { (tdx.fixed || []).filter(v => v.rep === 'date' && tdOn(v, today)).forEach(v => L.push({ id: 'f:' + v.id, key: 'f:' + v.id, ic: '📝', t: v.t, nm: null, sub: (v.time ? v.time + ' 알림 · ' : '') + 'To Do 할 일', n: v.time || '오늘', go: 'todo', done: !!dm['f:' + v.id] || man('rtd') })); } catch (e) {}
   return L; }
 const rsvDays = ['일', '월', '화', '수', '목', '금', '토'];
 const rsvDate = iso => { const d = dOf(iso); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + rsvDays[d.getDay()] + ')'; };
