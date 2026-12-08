@@ -41,6 +41,9 @@
   .sdx-mi .lab{font-weight:700;font-size:13.5px}.sdx-mi .lab small{font-weight:500;color:var(--mute)}
   .sdx-row{display:flex;gap:8px;align-items:center}.sdx-row input{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14.5px;background:var(--card);color:var(--ink)}
   .sdx-del{display:flex;align-items:center;gap:8px;color:var(--cret);font-weight:700}
+  .sdx-pick{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:4px}.sdx-pick b{font-size:16px}.sdx-pick select{flex:1;max-width:240px;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14.5px;background:var(--card);color:var(--ink)}
+  .sdx-hint{margin:0 0 10px;font-size:12.5px;color:var(--mute)}
+  #stkedit.pv-new{background:transparent;border:0;box-shadow:none;padding:4px 0}
   .pv-new{outline:2px dashed #b86b00;outline-offset:6px;border-radius:14px}`;
   document.head.appendChild(css);
   const ban = document.createElement('div'); ban.className = 'pv-banner'; ban.textContent = '미리보기 · 예시 품목 · 재고 수정 창만 새 모양'; document.body.appendChild(ban);
@@ -72,8 +75,18 @@
         <div class="sdx-mi"><span class="lab">주문 연결 확인 <small>주문이 이 재고에서 안 빠질 때</small></span><button type="button" class="btn iczno" data-sdt="최근 주문 연결을 확인해요 (미리보기)" style="align-self:flex-start">확인하기</button></div>
         <div class="sdx-mi"><div class="sdx-del"><button type="button" class="ibtn ibtn-bad" id="sdx-del" aria-label="품목 지우기" title="품목 지우기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>품목 지우기</div></div>
       </details></div>`; }
-  function draw() { const b = $('stkd-b'); if (!b) return; const a = document.activeElement, keep = a && a.id === 'sdx-q' ? a.selectionStart : null; b.innerHTML = html(); if (keep !== null) { const i = $('sdx-q'); i.focus(); try { i.setSelectionRange(keep, keep); } catch (e) {} } }
-  stkDrawerOpen = function (key) { S.key = key || ''; S.v = ''; $('stkd-t').textContent = key ? key + ' 재고' : '재고 수정'; draw(); $('stkdrawer').classList.add('on'); $('stkdrawer').setAttribute('aria-hidden', 'false'); $('stkdback').classList.remove('hidden'); stkDrawer = true; };
+  let INL = false;   // 편집(✎) 모드: 재고 표 위 칸에 같은 새 모양
+  function inlBox() { const p = $('stkedit'); if (!p) return null; let b = $('sdx-inl'); if (!b) { b = document.createElement('div'); b.id = 'sdx-inl'; p.appendChild(b); } [...p.children].forEach(c => { if (c !== b) c.style.display = 'none'; }); return b; }
+  function pickHtml() { let L = []; try { L = stkCompute().items.map(x => x.key); } catch (e) {} return `<div class="sdx-pick"><b>재고 수정</b><select data-sdpick aria-label="품목 고르기"><option value="">품목 고르기</option>${L.map(k => `<option${k === S.key ? ' selected' : ''}>${esc(k)}</option>`).join('')}</select></div><p class="sdx-hint">위 표에서 품목을 눌러도 바뀌어요</p>`; }
+  function draw() { const a = document.activeElement, keep = a && a.id === 'sdx-q' ? a.selectionStart : null;
+    const d = $('stkd-b'), i = INL ? inlBox() : null;
+    if (INL && i) { if (d) d.innerHTML = ''; i.innerHTML = pickHtml() + (S.key ? html() : '<p class="sdx-hint" style="padding:18px 4px">품목을 고르면 재고를 바꿀 수 있어요</p>'); }
+    else if (d) { if ($('sdx-inl')) $('sdx-inl').innerHTML = ''; d.innerHTML = html(); }
+    if (keep !== null && $('sdx-q')) { const q = $('sdx-q'); q.focus(); try { q.setSelectionRange(keep, keep); } catch (e) {} } }
+  const _setEdit = stkSetEdit;
+  stkSetEdit = function (on, key) { INL = false; _setEdit(on, key); INL = !!on; const p = $('stkedit'); if (!on) { if ($('sdx-inl')) $('sdx-inl').innerHTML = ''; return; } if (key) S.key = key; S.v = ''; p.classList.add('pv-new'); draw(); setTimeout(() => { try { document.activeElement && document.activeElement.blur(); } catch (e) {} }, 260); };
+  document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.sdpick !== undefined) { S.key = e.target.value; S.v = ''; draw(); } });
+  document.addEventListener('click', e => { const t = e.target.closest('.sg-tile[data-stkpick],[data-sgopen]'); if (!t || !INL) return; e.preventDefault(); e.stopPropagation(); S.key = t.dataset.stkpick || t.dataset.sgopen; S.v = ''; draw(); $('stkedit').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, true);
   document.addEventListener('input', e => { if (e.target.id === 'sdx-q') { S.v = e.target.value; const pv = $('sdx-pv'); const tmp = document.createElement('div'); tmp.innerHTML = html(); pv.innerHTML = tmp.querySelector('#sdx-pv').innerHTML; const go = document.querySelector('[data-sdgo]'); go.disabled = tmp.querySelector('[data-sdgo]').disabled; e.target.closest('.sdx-in').classList.toggle('has', !!S.v); } });   // 칠 때는 칸을 다시 그리지 않아요
   document.addEventListener('click', e => { const t = e.target.closest('[data-sdm],[data-sdw],[data-sdgo],[data-sdt],#sdx-del'); if (!t) return; e.preventDefault(); e.stopPropagation();
     if (t.dataset.sdm) { S.mode = t.dataset.sdm; draw(); setTimeout(() => $('sdx-q').focus(), 30); }
