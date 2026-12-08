@@ -13094,7 +13094,7 @@ const poCur = x => { const a = sgAdjV(x); return x.cur === null && !a ? null : (
 const poNeed = x => { const sf = poGet('sf', x.key); if (!sf) return 0; const n = sf - (poCur(x) || 0); return n > 0 ? n : 0; };
 const poSum = x => (poCur(x) || 0) + poGet('po', x.key);
 function poSumHtml(x) { const u = sgUnit(x), sf = poGet('sf', x.key), sm = poSum(x), lo = sf > 0 && sm < sf;
-  return `<b>${poCur(x) === null && !poGet('po', x.key) ? '—' : esc(stkShow(u, sm))}</b>${lo ? `<small>${esc(stkShow(u, sf - sm))} 모자람</small>` : ''}`; }
+  return `<b>${poCur(x) === null && !poGet('po', x.key) ? '—' : esc(stkShow(u, sm))}</b>`; }
 function poRow(x) { const u = sgUnit(x), w = stkIsW(u), sf = poGet('sf', x.key), q = poGet('po', x.key), nd = poNeed(x), sm = poSum(x), lo = sf > 0 && sm < sf;
   const inp = (k, v, ph, lab) => `<label class="sgx-in po-${k}${v ? ' has' : ''}"><input data-po${k}="${esc(x.key)}" inputmode="${w ? 'text' : 'decimal'}" autocomplete="off" placeholder="${esc(ph)}" value="${v ? esc(retFmtQ(u, v)) : ''}" aria-label="${esc(x.key)} ${lab} (예: ${w ? '2kg · 500g' : '3'})">${w ? '' : `<em>${esc(u)}</em>`}</label>`;
   return `<div class="sgx-r po${lo ? ' lo' : ''}" data-sgrow="${esc(x.key)}"><span class="sgx-nm"><span class="sgx-nmb" role="button" tabindex="0" data-sgopen="${esc(x.key)}" title="메모 · 이름 바꾸기 · 지우기">${esc(x.key)}</span><small class="po-cur2">재고 ${poCur(x) === null ? '미입력' : esc(stkShow(u, poCur(x)))}</small>${x.today ? `<small class="sgx-sub">오늘 −${esc(stkShow(u, x.today))}</small>` : ''}</span>
