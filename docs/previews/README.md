@@ -53,3 +53,5 @@ claude.ai 디자인 캔버스 "허브아이 미리보기"에 만든 미리보기
 | `AiChat.html` | AI 상담사 · 처음 쓰는 사람도 따라 하게 (사용법 · 손님 답장 쓰기 · 재고·주문 묻기, 예시 데이터 · 일반 미리보기 페이지 https://claude.ai/artifact/F69cAFJtBPrAcASEiDkkAk) |
 | `CsChat.html` | 손님용 AI 상담사 · 쇼핑몰 · 톡톡 · 문자 확인 결과 + 진짜 AI 대화(가짜 주문) · 직원 이슈 관리 접수 카드 · https://claude.ai/artifact/VcrRPWNZRXhhT18Bq2Bmrs |
 | `CsDesk.html` | 고객 관리 › AI 고객상담 하위 칸 · 상담 목록 · 문자처럼 대화 · 오른쪽 자세히 + 처리 정하기(관리자) |
+| `MenuRe.html` | 메뉴 다시 짜기 · 기록·통계 + 분석 + 시장 → [분석] 하나, 탭 10 → 8 (상품 분석 → 재고, 고객 숫자 → 고객 관리) |
+| `MenuMore.html` | 메뉴 · 자주 쓰는 4칸 + [☰ 더보기] (앞 4칸 직접 고르기, PC는 자주 쓰는 메뉴 / 그 밖의 메뉴) |

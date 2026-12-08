@@ -1,0 +1,166 @@
+<title>메뉴 다시 짜기 미리보기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, calm
+   IDEA the site's own menu, before and after, clickable
+   PICTURE a working mock of the new menu (PC sidebar / phone bottom bar) with sub-tabs
+   COLOUR herb green #2f7d55 on #f6f7f4, orange for moved, blue for merged
+   TYPE Noto Sans KR
+   LAYOUT top: summary + toggles; middle: clickable mock; bottom: before/after trees */
+:root{color-scheme:light}
+.ap{--bg:#f6f7f4;--card:#fff;--ink:#1f2a24;--mute:#68736c;--line:#e2e6e1;--acc:#2f7d55;--acc2:#e9f4ee;--mv:#b86b00;--mvBg:#fff5e5;--mg:#2f6fd0;--mgBg:#e8f0fd}
+.ap.dark{--bg:#121614;--card:#1a1f1c;--ink:#e4e9e5;--mute:#98a29b;--line:#2a322d;--acc:#3f9a6c;--acc2:#1f3328;--mv:#f2a600;--mvBg:#2e2512;--mg:#79a8ff;--mgBg:#1c2740}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#eceee9;color:#1c2620;font:15px/1.55 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:#0d100e;color:#e8eee9}}
+:root[data-theme=dark] body{background:#0d100e;color:#e8eee9}
+.wrap{max-width:1240px;margin:0 auto;padding-block:24px 60px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:#b86b00;border-radius:99px;padding:4px 12px}
+h1{font-size:clamp(24px,3.6vw,34px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 0}
+.note{background:#fff;border:1px solid #dfe5dc;border-radius:16px;padding:14px 18px;color:#1c2620;font-size:14.5px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .note{background:#1a1f1c;border-color:#2c352f;color:#e8eee9}}
+:root[data-theme=dark] .note{background:#1a1f1c;border-color:#2c352f;color:#e8eee9}
+.note ol{margin:6px 0 0;padding-left:20px}.note li{margin:3px 0}
+.k{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:0 6px;line-height:20px;white-space:nowrap}
+.k.mv{background:#fff5e5;color:#b86b00}.k.mg{background:#e8f0fd;color:#2f6fd0}.k.nw{background:#e9f4ee;color:#2f7d55}
+.tg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tg span{font-weight:700;font-size:14px}
+.tb{min-height:40px;padding:0 14px;border-radius:12px;border:1.5px solid #cfd8cc;background:#fff;color:#1c2620;font:700 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tb[aria-pressed=true]{border-color:#2f7d55;background:#e5efe7;color:#215c3e}
+/* mock */
+.ap{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:200px minmax(0,1fr);min-height:560px;overflow:hidden;position:relative;margin:0 auto;width:100%}
+.ap.mob{grid-template-columns:minmax(0,1fr);max-width:390px;min-height:720px}
+.side{background:var(--card);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:3px}
+.ap.mob .side{display:none}
+.brand{font-weight:800;font-size:18px;color:var(--acc);padding:2px 10px 12px}
+.mi{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font:600 14.5px inherit;font-family:inherit;color:var(--mute);background:none;border:0;cursor:pointer;text-align:left;white-space:nowrap}
+.mi.on{background:var(--acc2);color:var(--acc);font-weight:800}
+.mi .k{margin-left:auto}
+.main{padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.ap.mob .main{padding:12px 12px 96px}
+.ttl{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.subs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.subs::-webkit-scrollbar{display:none}
+.sb{flex:1 0 auto;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:none;color:var(--mute);font:700 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sb.on{background:var(--acc);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.ch{min-height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.ch.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.cd b{display:block;font-size:14.5px;margin-bottom:2px}
+.cd small{color:var(--mute)}
+.from{font-size:12.5px;color:var(--mute)}
+.bnav{display:none}
+.ap.mob .bnav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:absolute;left:10px;right:10px;bottom:12px;height:60px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:4px}
+.ap.mob.guest .bnav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bn{border:0;background:none;color:var(--mute);border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:600 10.5px inherit;font-family:inherit;padding:0;white-space:nowrap}
+.bn i{font-style:normal;font-size:18px;line-height:1}
+.bn.on{background:var(--acc2);color:var(--acc)}
+.guestnote{font-size:13px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:8px 12px}
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.tree{background:#fff;border:1px solid #dfe5dc;border-radius:16px;padding:14px 16px;color:#1c2620}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tree{background:#1a1f1c;border-color:#2c352f;color:#e8eee9}}
+:root[data-theme=dark] .tree{background:#1a1f1c;border-color:#2c352f;color:#e8eee9}
+.tree h2{font-size:17px;margin:0 0 8px}
+.tree ol{margin:0;padding-left:22px}.tree li{margin:5px 0;font-size:14.5px}
+.tree li small{display:block;color:#68736c;font-size:13px}
+.tree .gone{text-decoration:line-through;color:#9aa39d}
+</style>
+
+<div class="wrap">
+  <div><span class="tag">미리보기 · 메뉴만 바뀌어요 · 안의 기능은 그대로</span>
+  <h1>메뉴 다시 짜기 · 탭 10개 → 8개</h1></div>
+
+  <div class="note">
+    <b>이렇게 바뀌어요</b>
+    <ol>
+      <li><b>[기록·통계] + [분석] + [시장]</b>을 <b>[📈 분석]</b> 탭 하나로 합쳐요 <span class="k mg">합침</span>. 위 칸은 <b>[판매 숫자] [기록] [시장]</b> 3개, 그 아래 작은 칩으로 세부를 골라요.</li>
+      <li>[분석 › 상품]은 재고 옆이 찾기 쉬워서 <b>[📦 재고 관리 › 상품 분석]</b>으로 옮겨요 <span class="k mv">옮김</span>.</li>
+      <li>[분석 › 고객]은 <b>[👥 고객 관리 › 고객 숫자]</b>로 옮겨요 <span class="k mv">옮김</span>. 이제 "고객"은 한 곳에서만 봐요.</li>
+      <li>휴대폰 아래 메뉴가 10칸 → <b>8칸</b>이라 덜 빽빽해요. 게스트는 지금처럼 5칸이에요.</li>
+      <li>나머지(홈 · 정리 · 집계 보기 · 이슈 관리 · 규칙 관리)와 <b>안에 있는 기능 · 버튼 · 저장된 내용은 그대로</b>예요. 자리만 옮겨요.</li>
+    </ol>
+    <div style="font-size:13.5px;color:#5d6a62;margin-top:6px">아래 화면에서 탭 · 칸 · 칩을 눌러 보세요. 주황 <span class="k mv">옮김</span> · 파랑 <span class="k mg">합침</span> 표시가 바뀐 곳이에요.</div>
+  </div>
+
+  <div class="tg" role="group" aria-label="보기">
+    <span>보기:</span>
+    <button class="tb" id="vPc" aria-pressed="true">PC</button>
+    <button class="tb" id="vMob" aria-pressed="false">휴대폰</button>
+    <button class="tb" id="vDark" aria-pressed="false">다크 모드</button>
+    <span style="margin-left:8px">로그인:</span>
+    <button class="tb" data-role="admin" aria-pressed="true">관리자</button>
+    <button class="tb" data-role="guest" aria-pressed="false">게스트</button>
+  </div>
+
+  <div class="ap" id="ap">
+    <nav class="side" id="side" aria-label="메뉴"></nav>
+    <main class="main" id="main"></main>
+    <nav class="bnav" id="bnav" aria-label="아래 메뉴"></nav>
+  </div>
+
+  <div class="cmp">
+    <div class="tree"><h2>지금 (탭 10개)</h2><ol>
+      <li>🏠 홈</li><li>📋 정리 <small>주문 정리 · 들어온 주문 · 배송</small></li><li>📊 집계 보기</li>
+      <li>📦 재고 관리 <small>재고 · 판매</small></li><li>⚠️ 이슈 관리 <small>품목 이슈 · 취소·반품·교환 · 택배 사고</small></li>
+      <li>👥 고객 관리 <small>등급 · 고객 · 챙길 손님 · AI 고객상담 · 거래처</small></li>
+      <li class="gone">📑 기록·통계 <small>월간 보고서 · 날짜별 기록</small></li>
+      <li class="gone">📈 분석 <small>매출 · 쇼핑몰 · 상품 · 고객 · 수정</small></li>
+      <li class="gone">🌱 시장 <small>검색 추이 비교 · 경매 가격</small></li>
+      <li>⚙️ 규칙 관리 <small>주문 정리 · 집계 · 날씨·포장 · 재고·쇼핑몰 · 설정·백업</small></li></ol></div>
+    <div class="tree"><h2>바뀐 뒤 (탭 8개)</h2><ol>
+      <li>🏠 홈</li><li>📋 정리 <small>주문 정리 · 들어온 주문 · 배송</small></li><li>📊 집계 보기</li>
+      <li>📦 재고 관리 <small>재고 · 판매 · <b>상품 분석</b> <span class="k mv">옮김</span></small></li>
+      <li>⚠️ 이슈 관리 <small>품목 이슈 · 취소·반품·교환 · 택배 사고</small></li>
+      <li>👥 고객 관리 <small>등급 · 고객 · 챙길 손님 · 거래처 · AI 고객상담 · <b>고객 숫자</b> <span class="k mv">옮김</span></small></li>
+      <li>📈 분석 <span class="k mg">합침</span><small>[판매 숫자] 매출 · 쇼핑몰 비교 · 수정<br>[기록] 월간 보고서 · 날짜별 기록<br>[시장] 검색 추이 비교 · 경매 가격</small></li>
+      <li>⚙️ 규칙 관리 <small>그대로</small></li></ol></div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id), ap=$('ap');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 탭 · 위 칸 · 칩 · 카드(안의 기능)
+const T=[
+ {k:'home',i:'🏠',n:'홈',subs:[{n:'홈',cards:[['To Do','달력 · 매일 · 사이트 · 메모'],['개선 메모','허브아이 · 허브다섯메'],['위젯','주문 · 날씨 · 재고 · 이슈 · 기록 · 고객 · 시장 · 메모 · 달력']]}]},
+ {k:'run',i:'📋',n:'정리',subs:[{n:'주문 정리',cards:[['원본 엑셀 올리기',''],['결과 확인 · 내려받기',''],['배송 불가 · 서비스 추천 · 카톡 주문',''],['배송일 · 날씨 · 포장','']]},{n:'들어온 주문',cards:[['카페24 배송준비중 미리 보기','']]},{n:'배송',cards:[['마감 · 휴무 설정',''],['공지 설정',''],['송장번호 등록 파일','']]}]},
+ {k:'sum',i:'📊',n:'집계 보기',subs:[{n:'집계 보기',cards:[['작업할 양 → 재고 → 새 주문 → 남은 재고','📅 달력']]}]},
+ {k:'stock',i:'📦',n:'재고 관리',subs:[{n:'재고',cards:[['재고 표','입고 · 반송 · 폐기 · 조정']]},{n:'판매',cards:[['카페24 품절 · 판매 재개 · 가격 · 수량','']]},{n:'상품 분석',tag:'mv',from:'분석 › 상품에서 옮겨 왔어요',cards:[['상품별 판매 숫자','지금 [분석 › 상품] 화면 그대로']]}]},
+ {k:'issue',i:'⚠️',n:'이슈 관리',subs:[{n:'품목 이슈',cards:[['품목 이슈','']]},{n:'취소·반품·교환',cards:[['카페24 취소 · 반품 · 교환','[환불] [재배송]']]},{n:'택배 사고',cards:[['택배 사고','']]}]},
+ {k:'crm',i:'👥',n:'고객 관리',g:1,subs:[{n:'등급 · 고객',cards:[['등급 보드 · 손님 목록','거래명세서']]},{n:'챙길 손님',cards:[['🔥 급해요 · 🗓 이번 주','']]},{n:'거래처',cards:[['거래처 · 사고/메모 · 재배송 주문','']]},{n:'AI 고객상담',cards:[['손님 AI 상담 (연결 전)','예시 보기 · ⚙ 설정']]},{n:'고객 숫자',tag:'mv',from:'분석 › 고객에서 옮겨 왔어요',cards:[['고객 분석 숫자','지금 [분석 › 고객] 화면 그대로']]}]},
+ {k:'ana',i:'📈',n:'분석',g:1,tag:'mg',subs:[
+   {n:'판매 숫자',chips:[['매출','분석 › 매출'],['쇼핑몰 비교','분석 › 쇼핑몰'],['수정','분석 › 수정']]},
+   {n:'기록',chips:[['월간 보고서','기록·통계 › 월간 보고서'],['날짜별 기록','기록·통계 › 날짜별 기록']]},
+   {n:'시장',chips:[['검색 추이 비교','시장 › 검색 추이 비교'],['경매 가격','시장 › 경매 가격']]}]},
+ {k:'rules',i:'⚙️',n:'규칙 관리',g:1,subs:[{n:'주문 정리',cards:[['① ~ ④','']]},{n:'집계',cards:[['⑤ ~ ⑨ · ⑫','']]},{n:'날씨·포장',cards:[['⑩ · ⑪','']]},{n:'재고·쇼핑몰',cards:[['⑬ · ⑭ · ⑮','']]},{n:'설정·백업',cards:[['탭 화면 구성 · 비밀번호 · 계정 관리','']]}]}
+];
+let tab='ana',sub={},chip={},role='admin';
+const vis=()=>T.filter(t=>role==='admin'||!t.g);
+const tg=t=>t==='mv'?'<span class="k mv">옮김</span>':t==='mg'?'<span class="k mg">합침</span>':'';
+function render(){
+ const V=vis(); if(!V.find(t=>t.k===tab))tab='home';
+ $('side').innerHTML='<div class="brand">허브아이</div>'+V.map(t=>`<button class="mi${t.k===tab?' on':''}" data-t="${t.k}"><span>${t.i}</span>${t.n}${tg(t.tag)}</button>`).join('');
+ $('bnav').innerHTML=V.map(t=>`<button class="bn${t.k===tab?' on':''}" data-t="${t.k}" aria-label="${t.n}"><i>${t.i}</i>${t.n.replace(' 관리','').replace(' 보기','')}</button>`).join('');
+ const t=T.find(x=>x.k===tab),si=sub[tab]||0,s=t.subs[si];
+ let h=`<div class="ttl">${t.i} ${t.n} ${tg(t.tag)}</div>`;
+ if(t.subs.length>1)h+=`<div class="subs" role="tablist">${t.subs.map((x,i)=>`<button class="sb${i===si?' on':''}" data-s="${i}">${x.n}${x.tag?' '+tg(x.tag):''}</button>`).join('')}</div>`;
+ if(s.from)h+=`<div class="from">↪ ${esc(s.from)}</div>`;
+ if(s.chips){const ci=chip[tab+si]||0;h+=`<div class="chips">${s.chips.map((c,i)=>`<button class="ch${i===ci?' on':''}" data-c="${i}">${c[0]}</button>`).join('')}</div><div class="cards"><div class="cd"><b>${esc(s.chips[ci][0])}</b><small>지금 [${esc(s.chips[ci][1])}] 화면이 그대로 들어와요</small></div></div>`;}
+ else h+=`<div class="cards">${s.cards.map(c=>`<div class="cd"><b>${esc(c[0])}</b>${c[1]?`<small>${esc(c[1])}</small>`:''}</div>`).join('')}</div>`;
+ if(role==='guest')h+=`<div class="guestnote">게스트는 지금처럼 홈 · 정리 · 집계 보기 · 재고 관리 · 이슈 관리만 보여요.</div>`;
+ $('main').innerHTML=h;
+ ap.classList.toggle('guest',role==='guest');}
+ap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){tab=b.dataset.t;render();}else if(b.dataset.s){sub[tab]=+b.dataset.s;render();}else if(b.dataset.c){chip[tab+(sub[tab]||0)]=+b.dataset.c;render();}});
+$('vPc').onclick=()=>{ap.classList.remove('mob');$('vPc').setAttribute('aria-pressed',true);$('vMob').setAttribute('aria-pressed',false);};
+$('vMob').onclick=()=>{ap.classList.add('mob');$('vMob').setAttribute('aria-pressed',true);$('vPc').setAttribute('aria-pressed',false);};
+$('vDark').onclick=e=>{const on=ap.classList.toggle('dark');e.currentTarget.setAttribute('aria-pressed',on);};
+document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{role=b.dataset.role;document.querySelectorAll('[data-role]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
+render();
+}
+</script>

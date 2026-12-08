@@ -1,0 +1,154 @@
+<title>자주 쓰는 메뉴 미리보기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool
+   IDEA the phone's bottom bar: four big buttons the owner picks + a 더보기 drawer
+   PICTURE the working phone/PC menu, drawer open, with the "앞 칸 바꾸기" editor
+   COLOUR herb green #2f7d55 on #f6f7f4
+   TYPE Noto Sans KR
+   LAYOUT note + toggles, then the live mock */
+:root{color-scheme:light}
+.ap{--bg:#f6f7f4;--card:#fff;--ink:#1f2a24;--mute:#68736c;--line:#e2e6e1;--acc:#2f7d55;--acc2:#e9f4ee;--sheet:rgba(0,0,0,.35)}
+.ap.dark{--bg:#121614;--card:#1a1f1c;--ink:#e4e9e5;--mute:#98a29b;--line:#2a322d;--acc:#3f9a6c;--acc2:#1f3328;--sheet:rgba(0,0,0,.55)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#eceee9;color:#1c2620;font:15px/1.55 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:#0d100e;color:#e8eee9}}
+:root[data-theme=dark] body{background:#0d100e;color:#e8eee9}
+.wrap{max-width:1240px;margin:0 auto;padding-block:24px 60px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:#b86b00;border-radius:99px;padding:4px 12px}
+h1{font-size:clamp(24px,3.6vw,34px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 0}
+.note{background:#fff;border:1px solid #dfe5dc;border-radius:16px;padding:14px 18px;color:#1c2620;font-size:14.5px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .note{background:#1a1f1c;border-color:#2c352f;color:#e8eee9}}
+:root[data-theme=dark] .note{background:#1a1f1c;border-color:#2c352f;color:#e8eee9}
+.note ol{margin:6px 0 0;padding-left:20px}.note li{margin:3px 0}
+.tg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tg span{font-weight:700;font-size:14px}
+.tb{min-height:40px;padding:0 14px;border-radius:12px;border:1.5px solid #cfd8cc;background:#fff;color:#1c2620;font:700 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tb[aria-pressed=true]{border-color:#2f7d55;background:#e5efe7;color:#215c3e}
+/* app */
+.ap{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:210px minmax(0,1fr);min-height:600px;overflow:hidden;position:relative;margin:0 auto;width:100%}
+.ap.mob{grid-template-columns:minmax(0,1fr);max-width:390px;height:760px;min-height:0}
+.side{background:var(--card);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:3px}
+.ap.mob .side{display:none}
+.brand{font-weight:800;font-size:18px;color:var(--acc);padding:2px 10px 10px}
+.grp{font-size:12px;font-weight:700;color:var(--mute);padding:10px 12px 4px}
+.mi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font:700 15px inherit;font-family:inherit;color:var(--ink);background:none;border:0;cursor:pointer;text-align:left;white-space:nowrap}
+.mi.big{font-size:15.5px;padding:12px}
+.mi.small{font-weight:600;font-size:14px;color:var(--mute);padding:8px 12px}
+.mi.on{background:var(--acc2);color:var(--acc)}
+.mi i{font-style:normal;font-size:18px;width:22px;text-align:center}
+.edit{margin-top:auto;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;min-height:40px;font:600 13.5px inherit;font-family:inherit;cursor:pointer}
+.main{padding:16px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.ap.mob .main{padding:14px 14px 110px}
+.ttl{font-size:20px;font-weight:800}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;color:var(--mute)}
+.ph{height:12px;border-radius:6px;background:var(--line);margin:8px 0}
+/* bottom bar */
+.bar{display:none}
+.ap.mob .bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;position:absolute;left:10px;right:10px;bottom:12px;height:72px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:6px;z-index:5}
+.bt{border:0;background:none;color:var(--mute);border-radius:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 12.5px inherit;font-family:inherit;padding:0;white-space:nowrap}
+.bt i{font-style:normal;font-size:24px;line-height:1}
+.bt.on{background:var(--acc2);color:var(--acc)}
+/* sheet */
+.scrim{position:absolute;inset:0;background:var(--sheet);z-index:6}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px 18px;z-index:7;box-shadow:0 -8px 30px rgba(0,0,0,.15)}
+.ap:not(.mob) .sheet{left:auto;right:16px;bottom:16px;width:min(380px,calc(100% - 32px));border-radius:20px}
+.ap:not(.mob) .scrim{background:transparent}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.sh-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}.sh-h b{flex:1;font-size:17px}
+.x{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;font-size:18px}
+.gridm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gm{min-height:86px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 14px inherit;font-family:inherit;padding:6px;position:relative}
+.gm i{font-style:normal;font-size:26px;line-height:1}
+.gm small{font-weight:500;font-size:11.5px;color:var(--mute);text-align:center;line-height:1.3}
+.gm.pick{border:2px solid var(--acc);background:var(--acc2)}
+.gm .no{position:absolute;top:6px;left:8px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;display:grid;place-items:center}
+.gm.lock{opacity:.55;cursor:default}
+.sh-f{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.5}
+.hint{font-size:13px;color:var(--mute);margin:0 0 10px}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:#1f2a24;color:#fff;padding:8px 14px;border-radius:99px;font-size:13.5px;z-index:9;white-space:nowrap}
+.ap:not(.mob) .toast{bottom:20px}
+</style>
+
+<div class="wrap">
+  <div><span class="tag">미리보기 · 메뉴 자리만 바뀌어요 · 안의 기능은 그대로</span>
+  <h1>자주 쓰는 것만 앞에 + 더보기</h1></div>
+
+  <div class="note">
+    <b>이렇게 바뀌어요</b>
+    <ol>
+      <li><b>휴대폰 아래 메뉴는 5칸</b>이에요: 자주 쓰는 4칸 + <b>[☰ 더보기]</b>. 칸이 넓어져서 버튼 · 아이콘 · 글씨가 커요.</li>
+      <li>처음 4칸은 <b>홈 · 정리 · 집계 · 재고</b>예요.</li>
+      <li><b>[☰ 더보기]</b>를 누르면 아래에서 판이 올라와요. 나머지 메뉴(이슈 관리 · 고객 관리 · 기록·통계 · 분석 · 시장 · 규칙 관리)를 큰 칸으로 골라요.</li>
+      <li>더보기 판의 <b>[✏️ 앞 4칸 바꾸기]</b>로 자주 쓰는 4개를 직접 골라요. 누른 순서대로 1 · 2 · 3 · 4번 자리에 들어가요.</li>
+      <li><b>PC</b>는 왼쪽 메뉴 위에 "자주 쓰는 메뉴" 4개를 크게, 아래에 "그 밖의 메뉴"를 작게 보여요.</li>
+      <li>게스트는 볼 수 있는 메뉴만 나와요 (홈 · 정리 · 집계 · 재고 + 더보기 안에 이슈 관리).</li>
+    </ol>
+    <div style="font-size:13.5px;color:#5d6a62;margin-top:6px">휴대폰 폭에서 [☰ 더보기] → [✏️ 앞 4칸 바꾸기]를 눌러 보세요.</div>
+  </div>
+
+  <div class="tg" role="group" aria-label="보기">
+    <span>보기:</span>
+    <button class="tb" id="vMob" aria-pressed="true">휴대폰</button>
+    <button class="tb" id="vPc" aria-pressed="false">PC</button>
+    <button class="tb" id="vDark" aria-pressed="false">다크 모드</button>
+    <span style="margin-left:8px">로그인:</span>
+    <button class="tb" data-role="admin" aria-pressed="true">관리자</button>
+    <button class="tb" data-role="guest" aria-pressed="false">게스트</button>
+  </div>
+
+  <div class="ap mob" id="ap">
+    <nav class="side" id="side" aria-label="메뉴"></nav>
+    <main class="main" id="main"></main>
+    <nav class="bar" id="bar" aria-label="아래 메뉴"></nav>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id), ap=$('ap');
+const M=[
+ ['home','🏠','홈','To Do · 위젯',0],['run','📋','정리','주문 정리 · 송장',0],['sum','📊','집계','오늘 포장할 양',0],['stock','📦','재고','재고 · 판매',0],
+ ['issue','⚠️','이슈 관리','취소 · 반품 · 사고',0],['crm','👥','고객 관리','손님 · 거래처 · AI 상담',1],['hist','📑','기록·통계','월간 보고서 · 날짜별',1],
+ ['ana','📈','분석','매출 · 상품 · 고객',1],['market','🌱','시장','검색 추이 · 경매 가격',1],['rules','⚙️','규칙 관리','설정 · 백업',1]];
+const DEF=['home','run','sum','stock'];
+const SHORT={issue:'이슈',crm:'고객',hist:'기록',rules:'규칙',ana:'분석',market:'시장'};   // 아래 메뉴는 짧은 이름
+let role='admin',pins=[...DEF],cur='home',sheet=false,edit=false,pick=[];
+const can=k=>role==='admin'||!M.find(m=>m[0]===k)[4];
+const m=k=>M.find(x=>x[0]===k);
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;ap.appendChild(d);setTimeout(()=>d.remove(),1800);}
+function myPins(){let p=pins.filter(can);DEF.forEach(k=>{if(p.length<4&&can(k)&&!p.includes(k))p.push(k);});return p.slice(0,4);}
+function render(){
+ const P=myPins(),rest=M.filter(x=>can(x[0])&&!P.includes(x[0]));
+ $('side').innerHTML='<div class="brand">허브아이</div><div class="grp">자주 쓰는 메뉴</div>'+P.map(k=>{const x=m(k);return `<button class="mi big${cur===k?' on':''}" data-go="${k}"><i>${x[1]}</i>${x[2]}</button>`;}).join('')+
+  '<div class="grp">그 밖의 메뉴</div>'+rest.map(x=>`<button class="mi small${cur===x[0]?' on':''}" data-go="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('')+'<button class="edit" data-edit="1">✏️ 자주 쓰는 메뉴 바꾸기</button>';
+ const inRest=!P.includes(cur);
+ $('bar').innerHTML=P.map(k=>{const x=m(k);return `<button class="bt${cur===k&&!sheet?' on':''}" data-go="${k}" aria-label="${x[2]}"><i>${x[1]}</i>${SHORT[k]||x[2]}</button>`;}).join('')+`<button class="bt${sheet||inRest?' on':''}" data-more="1" aria-label="더보기"><i>☰</i>${inRest&&!sheet?(SHORT[cur]||m(cur)[2]):'더보기'}</button>`;
+ const x=m(cur);
+ let h=`<div class="ttl">${x[1]} ${x[2]}</div><div class="cd">${x[3]}<div class="ph"></div><div class="ph" style="width:70%"></div><div class="ph" style="width:85%"></div></div><div class="cd"><div class="ph"></div><div class="ph" style="width:60%"></div></div>`;
+ if(sheet){
+  const list=edit?M.filter(y=>can(y[0])):rest;
+  h+=`<div class="scrim" data-close="1"></div><div class="sheet" role="dialog" aria-label="${edit?'앞 4칸 바꾸기':'더보기'}"><div class="grab"></div><div class="sh-h"><b>${edit?'✏️ 앞 4칸 바꾸기':'더보기'}</b><button class="x" data-close="1" aria-label="닫기">✕</button></div>`+
+   (edit?`<p class="hint">자주 쓰는 메뉴를 <b>4개</b> 눌러 주세요. 누른 순서대로 자리에 들어가요. (${pick.length}/4)</p>`:'')+
+   `<div class="gridm">${list.map(y=>{const i=pick.indexOf(y[0]);return `<button class="gm${edit&&i>=0?' pick':''}" data-${edit?'pick':'go'}="${y[0]}">${edit&&i>=0?`<span class="no">${i+1}</span>`:''}<i>${y[1]}</i>${y[2]}<small>${y[3]}</small></button>`;}).join('')}</div>`+
+   (edit?`<div class="sh-f"><button class="btn" data-reset="1">처음대로</button><button class="btn pri" data-save="1" ${pick.length===4||(list.length<4&&pick.length===list.length)?'':'disabled'}>저장</button></div>`:`<div class="sh-f"><button class="btn" data-edit="1">✏️ 앞 4칸 바꾸기</button></div>`)+'</div>';}
+ $('main').innerHTML=h;}
+ap.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-more],[data-close],[data-edit],[data-pick],[data-save],[data-reset]');if(!b)return;
+ if(b.dataset.go){cur=b.dataset.go;sheet=false;edit=false;}
+ else if(b.dataset.more){sheet=!sheet;edit=false;}
+ else if(b.dataset.close){sheet=false;edit=false;}
+ else if(b.dataset.edit){sheet=true;edit=true;pick=[];}
+ else if(b.dataset.pick){const k=b.dataset.pick,i=pick.indexOf(k);if(i>=0)pick.splice(i,1);else if(pick.length<4)pick.push(k);else toast('4개까지 골라요. 빼고 다시 눌러 주세요');}
+ else if(b.dataset.reset){pick=DEF.filter(can);}
+ else if(b.dataset.save){pins=[...pick];sheet=false;edit=false;toast('앞 4칸을 바꿨어요');}
+ render();});
+$('vMob').onclick=()=>{ap.classList.add('mob');$('vMob').setAttribute('aria-pressed',true);$('vPc').setAttribute('aria-pressed',false);sheet=false;render();};
+$('vPc').onclick=()=>{ap.classList.remove('mob');$('vPc').setAttribute('aria-pressed',true);$('vMob').setAttribute('aria-pressed',false);sheet=false;render();};
+$('vDark').onclick=e=>{const on=ap.classList.toggle('dark');e.currentTarget.setAttribute('aria-pressed',on);};
+document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{role=b.dataset.role;document.querySelectorAll('[data-role]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!can(cur))cur='home';sheet=false;render();});
+render();
+}
+</script>
