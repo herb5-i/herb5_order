@@ -9,6 +9,7 @@
 //               NAVER_LOGIN_ID, NAVER_LOGIN_SECRET (네이버 개발자센터 '네이버 로그인' 앱), FIREBASE_SA (Firebase 서비스 계정 키 JSON 통째로 · 네이버 로그인 출입증 만들기)
 //   KV binding: TOKENS
 //   Cron:       0 18 * * *   (매일 새벽 3시(한국)에 토큰을 미리 갱신해서 2주 만료를 막고, 보낼 날이 된 날짜 지정 주문의 배송보류를 풀어요)
+//               30 * * * *   (매시간 30분: 토큰이 1시간 안에 끝나면 미리 갱신 — 여러 요청이 한꺼번에 갱신하다 실패하는 걸 막아요, 2026-12-08)
 
 const API_VERSION = '2026-09-01';
 
@@ -80,7 +81,13 @@ export default {
       return json({ error: e.code || 'error', message: e.message || String(e) }, cors, e.status || 500);
     }
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(refresh(env).catch(() => {}).then(() => holdDue(env)).catch(() => {})); }   // 새벽 3시: 토큰 갱신 + 보낼 날이 된 날짜 지정 주문 보류 풀기
+  async scheduled(event, env, ctx) {   // 매일 새벽 3시: 토큰 갱신 + 보낼 날이 된 날짜 지정 주문 보류 풀기 / (매시간 크론을 더 걸면) 토큰이 1시간 안에 끝날 때만 미리 갱신
+    const daily = event.cron === '0 18 * * *';
+    ctx.waitUntil((async () => {
+      try { const t = JSON.parse((await env.TOKENS.get('tok')) || 'null'); if (t && (daily || kst(t.expires_at) - Date.now() < 70 * 60e3)) await refresh(env); } catch (e) {}
+      if (daily) { try { await holdDue(env); } catch (e) {} }
+    })());
+  }
 };
 
 function corsHeaders(req, env) {
@@ -176,14 +183,26 @@ async function refresh(env) {
   return tokenCall(env, { grant_type: 'refresh_token', refresh_token: t.refresh_token });
 }
 const kst = s => new Date(String(s).replace(' ', 'T') + (/[+Z]/.test(String(s).slice(10)) ? '' : '+09:00')); // 카페24 시간은 한국 시간
+// 토큰(2시간짜리)이 끝날 때 여러 요청이 한꺼번에 새 토큰을 받으려 하면, 카페24는 갱신표를 한 번만 받아 줘서 나머지가 실패해요 (12/7 · 12/8 기록으로 확인).
+// ① 같은 곳에서 동시에 오면 갱신은 한 번만 ② 그래도 실패하면 잠깐 기다렸다가, 먼저 받은 요청이 저장한 새 토큰을 다시 읽어 써요.
+let tokRefreshing = null;
+const freshTok = t => t && t.access_token && kst(t.expires_at) - Date.now() > 5 * 60e3;
 async function accessToken(env) {
   let t = JSON.parse((await env.TOKENS.get('tok')) || 'null');
   if (!t) throw fail(409, 'not_connected', '카페24가 아직 연결되지 않았어요. 관리자가 [카페24 연결]을 눌러 주세요');
-  if (kst(t.expires_at) - Date.now() < 5 * 60e3) {
-    if (kst(t.refresh_token_expires_at) < Date.now()) throw fail(409, 'expired', '카페24 연결이 끝났어요(2주 동안 안 씀). 관리자가 다시 [카페24 연결]을 눌러 주세요');
-    t = await refresh(env);
+  if (freshTok(t)) return t.access_token;
+  if (kst(t.refresh_token_expires_at) < Date.now()) throw fail(409, 'expired', '카페24 연결이 끝났어요(2주 동안 안 씀). 관리자가 다시 [카페24 연결]을 눌러 주세요');
+  try {
+    if (!tokRefreshing) tokRefreshing = refresh(env).finally(() => { tokRefreshing = null; });
+    return (await tokRefreshing).access_token;
+  } catch (e) {
+    for (const ms of [700, 1500, 3000]) {   // 다른 요청이 방금 새 토큰을 받았을 수 있어요
+      await new Promise(r => setTimeout(r, ms));
+      const t2 = JSON.parse((await env.TOKENS.get('tok')) || 'null');
+      if (freshTok(t2)) return t2.access_token;
+    }
+    throw e;
   }
-  return t.access_token;
 }
 async function status(env, who) {
   const t = JSON.parse((await env.TOKENS.get('tok')) || 'null');
