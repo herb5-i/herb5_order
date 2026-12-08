@@ -8,6 +8,9 @@
   .pv-new{outline:2px dashed #b86b00;outline-offset:3px;border-radius:10px}
   .px-add{display:inline-flex;align-items:center;gap:3px;align-self:flex-start;margin-top:3px;min-height:26px;padding:0 9px;border-radius:99px;border:1px dashed var(--po);background:none;color:var(--po);font:700 12px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
   .px-add:hover{background:var(--pobg)}
+  .px-nmw{display:flex;align-items:center;gap:4px;min-width:0}.px-nmw .sgx-nmb{min-width:0}
+  .px-plus{flex:none;width:24px;height:24px;border-radius:7px;border:1px dashed var(--po);background:none;color:var(--po);font:800 16px/1 inherit;font-family:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .px-plus:hover{background:var(--pobg)}
   .sgx-r.px-ex{display:flex;align-items:center;gap:8px;padding:6px 14px 8px;border-top:1px dashed var(--line);background:var(--pobg)}
   .px-ex .px-l{flex:none;color:var(--po);font-weight:800;font-size:14px}
   .px-ex input{min-width:0;height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14px;background:var(--card);color:var(--ink)}
@@ -43,7 +46,7 @@
   const nid = () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 4);
   function exRow(e) { return `<div class="sgx-r po px-ex pv-new" data-pxrow="${e.id}"><input class="px-n" data-pxn="${e.id}" value="${esc(e.n)}" placeholder="${e.p ? esc(e.p) + ' 색지정' : '품목 이름'}" aria-label="따로 발주 품목 이름" autocomplete="off"><input class="px-v" data-pxv="${e.id}" value="${esc(e.v)}" placeholder="${e.p ? '20' : '20팩'}" inputmode="text" aria-label="따로 발주 수량" autocomplete="off"><span class="px-tag">재고 X</span><button type="button" class="px-x" data-pxdel="${e.id}" aria-label="이 줄 빼기">✕</button></div>`; }
   const _row = poRow;
-  poRow = function (x) { const h = _row(x).replace(/(<small class="po-cur2">)/, `<button type="button" class="px-add" data-pxadd="${esc(x.key)}" aria-label="${esc(x.key)} 따로 발주 더하기">＋ 따로</button>$1`);
+  poRow = function (x) { const h = _row(x).replace(/(<span class="sgx-nmb"[^>]*>[^<]*<\/span>)/, `<span class="px-nmw">$1<button type="button" class="px-plus" data-pxadd="${esc(x.key)}" aria-label="${esc(x.key)} 따로 발주 더하기" title="따로 발주 더하기">+</button></span>`);
     return h + EX.filter(e => e.p === x.key).map(exRow).join(''); };
   // 재고에 없는 품목 (맨 아래 칸)
   function freeBox() { const L = EX.filter(e => !e.p); return `<div class="sgx-gb px-free" role="rowgroup"><div class="px-hd">재고에 없는 품목 <small>발주에만 적어요 · 재고 · 입고 칸엔 안 들어가요</small></div>${L.map(exRow).join('')}<div class="px-foot"><button type="button" class="px-add" data-pxadd="">＋ 품목 적기</button></div></div>`; }
