@@ -1,5 +1,5 @@
 // 미리보기 전용: 진짜 사이트(src/index.html) 끝에 붙여서 열어요. 사이트 원래 모양은 그대로, 재고 관리 › [발주] 칸 오른쪽 상자만 바꿔요.
-// ① 품목마다 들어올 날 (작은 📅 달력) ② 들어올 날끼리 묶어 보기 ③ 발주 → 입고: '언제 들어오나' 날짜순 한 줄씩
+// ① 품목마다 들어올 날 (작은 📅 달력) ② 들어올 날끼리 묶어 보기 · 아래 '입고 대기 예정'은 사이트 원래 것
 (() => {
   const DAY = 864e5, kd = off => new Date(Date.now() + 9 * 3600e3 + off * DAY).toISOString().slice(0, 10);
   const W = '일월화수목금토', wd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); };
@@ -64,18 +64,8 @@
         ${G[d].map(({ x, v }) => `<div class="pv-row"><span class="k">${esc(x.key)}<small>재고 ${poCur(x) === null ? '미입력' : esc(q(poCur(x), sgUnit(x)))} → ${esc(q(poSum(x), sgUnit(x)))}</small></span><b>${esc(q(v, sgUnit(x)))}</b><button type="button" class="pv-cb sm" data-cal="item:${esc(x.key)}" aria-label="${esc(x.key)} 들어올 날">${ICAL}${esc(lab(due[x.key] || defDue).replace(/\(.\)/, ''))}</button></div>`).join('')}`).join('')}
       <p class="po-due" style="margin-top:10px">📅 품목 옆 날짜를 누르면 그 품목만, 위 날짜를 누르면 묶음을 한꺼번에 바꿔요</p></div>
       <div class="sgx-db"><button type="button" class="btn sm" data-poclr>비우기</button><button type="button" class="btn" data-pocopy>복사</button><button type="button" class="btn pri" data-pvsend>발주하기</button></div>`; }
-  // ② 발주 → 입고: '언제 들어오나'를 날짜순으로
-  function ioHtml() {
-    const wait = SENT.filter(r => !r[5]), late = wait.filter(r => r[4] < today), td = wait.filter(r => r[4] === today), fut = wait.filter(r => r[4] > today), got = SENT.filter(r => r[5] && dd(r[5], today) <= 7);
-    const row = (r, i, kind) => `<div class="pv-row"><span class="k">${esc(r[0])}<small>${lab(r[3])} 발주${r[5] ? '' : kind === 'l' ? ' · 예정 ' + lab(r[4]) : ''}</small></span><b style="color:inherit;font-weight:600">${esc(q(r[1], r[2]))}</b>${r[5] ? `<span class="pv-ok">✓ ${lab(r[5])}</span>` : `<button type="button" class="pv-cb sm${kind === 'l' ? ' late' : kind === 't' ? ' td' : ''}" data-cal="sent:${i}" aria-label="${esc(r[0])} 예정일 바꾸기">${ICAL}${kind === 'l' ? dd(r[4], today) + '일 늦음' : kind === 't' ? '오늘' : esc(lab(r[4]).replace(/\(.\)/, ''))}</button>`}</div>`;
-    const idx = r => SENT.indexOf(r), FD = {}; fut.forEach(r => (FD[r[4]] = FD[r[4]] || []).push(r));
-    return `<div class="pv-io pv-new"><div class="sgx-dh"><b>🚚 언제 들어오나</b><span class="sgx-tags">${late.length ? `<em class="sgx-tg" style="background:#fde8e1;color:#c2410c">늦음 ${late.length}</em>` : ''}${td.length ? `<em class="sgx-tg" style="background:#fff4e2;color:#b45309">오늘 ${td.length}</em>` : ''}${fut.length ? `<em class="sgx-tg t-po">앞으로 ${fut.length}</em>` : ''}</span></div>
-      ${late.length ? `<div class="pv-sec l">🔴 늦음 <small>예정일이 지났는데 아직 안 왔어요</small></div>${late.map(r => row(r, idx(r), 'l')).join('')}` : ''}
-      ${td.length ? `<div class="pv-sec t">📦 오늘 들어올 것 <small>입고 칸에 들어가 있어요</small></div>${td.map(r => row(r, idx(r), 't')).join('')}` : ''}
-      ${Object.keys(FD).sort().map(d => `<div class="pv-sec f">🗓 ${rel(d) === lab(d) ? lab(d) : rel(d) + ' ' + lab(d)} <small>${FD[d].length}품목</small></div>${FD[d].map(r => row(r, idx(r), 'f')).join('')}`).join('')}
-      ${got.length ? `<details class="pv-done"><summary class="pv-sec k">✅ 최근 들어옴 ${got.length} <small>▾ 펼치기</small></summary>${got.map(r => row(r, idx(r), 'k')).join('')}</details>` : ''}</div>`; }
   const _side = poSideHtml;
-  poSideHtml = function () { const h = _side(), m = h.match(/<p class="msg" id="sgx-msg"><\/p>$/); return basketHtml() + ioHtml() + '<p class="msg" id="sgx-msg"></p>'; };
+  poSideHtml = function () { return basketHtml() + poWaitHtml() + '<p class="msg" id="sgx-msg"></p>'; };   // 아래 '입고 대기 예정'은 사이트 원래 것 그대로
   // 작은 달력
   let cal = null, calT = '', calM = null;
   function calShow(btn, target) { calT = target; const cur = target.startsWith('grp:') ? target.slice(4) : target.startsWith('item:') ? (due[target.slice(5)] || defDue) : SENT[+target.slice(5)][4];
@@ -98,8 +88,8 @@
       return; }
     if (cal && !cal.hidden) cal.hidden = true;
     const sd = e.target.closest('[data-pvsend]'); if (sd) { e.preventDefault(); e.stopPropagation(); const L = poList(); if (!L.length) return;
-      L.forEach(({ x, v }) => SENT.unshift([x.key, v, sgUnit(x), today, due[x.key] || defDue, null])); const n = new Set(L.map(({ x }) => due[x.key] || defDue)).size;
-      Object.keys(poDoc().po || {}).forEach(k => poDoc().po[k] = null); Object.keys(due).forEach(k => delete due[k]); renderStock(); shareToast('발주했어요 · 들어올 날 ' + n + '개로 나눠서 기다려요 (미리보기)'); }
+      const G = {}; L.forEach(({ x, v }) => { const d = due[x.key] || defDue; (G[d] = G[d] || []).push({ key: x.key, v, unit: sgUnit(x) }); }); const n = Object.keys(G).length; const D = poDoc(); D.jobs = (D.jobs || []).concat(Object.keys(G).sort().map((d, i) => ({ id: 'pvj' + Date.now() + i, at: new Date().toISOString(), by: '미리보기', due: d, st: 'wait', items: G[d] }))); stock[PO_ID] = D;   // 날짜마다 발주 하나씩 → 원래 '입고 대기 예정' 목록에 날짜별로
+      Object.keys(poDoc().po || {}).forEach(k => poDoc().po[k] = null); Object.keys(due).forEach(k => delete due[k]); renderStock(); shareToast('발주했어요 · 날짜 ' + n + '개로 나눠서 입고 칸에 들어가요 (미리보기)'); }
   }, true);
   addEventListener('keydown', e => { if (e.key === 'Escape' && cal) cal.hidden = true; });
   addEventListener('scroll', calPlace, true); addEventListener('resize', calPlace);
