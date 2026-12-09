@@ -11701,35 +11701,46 @@ function applyUserEdits(res, edits) {
   if (!edits || !edits.size) return;
   const del = { sheet1: new Set(), sheet2: new Set(), sheet3: new Set() }, cells = [];
   edits.forEach((v, k) => { const [sh, r, h] = k.split('|'); if (!del[sh]) return; if (h === '__del') { if (v) del[sh].add(+r); } else cells.push([sh, +r, h, v]); });
-  // 1) 수령인별 · 집계 시트에서 직접 고친 칸
-  cells.forEach(([sh, r, h, v]) => { if (sh === 'sheet1') return; const c = res[sh][0].indexOf(h), row = res[sh][r]; if (row && c >= 0) row[c] = v; });
-  // 2) 주문정리 시트: 고친 칸 → 수령인별 같은 줄 · 집계 수량도 맞춤
+  // 집계 시트 줄 → 원래 (상품명, 옵션) — 다시 계산해도 같은 줄을 찾을 수 있게
+  const k3 = row => String(row[0] ?? '') + '\u0001' + String(row[1] ?? ''), orig3 = res.sheet3.map(k3), hi3 = new Set(res.highlight.map(i => res.sheet3[i]));
+  // 1) 수령인별 시트에서 직접 고친 칸
+  cells.forEach(([sh, r, h, v]) => { if (sh !== 'sheet2') return; const c = res[sh][0].indexOf(h), row = res[sh][r]; if (row && c >= 0) row[c] = v; });
+  // 2) 주문정리 시트: 고친 칸 → 수령인별 같은 줄도 맞춤
   const s1 = res.sheet1[0], i1 = h => s1.indexOf(h), byRow = new Map();
   cells.forEach(([sh, r, h, v]) => { if (sh !== 'sheet1') return; if (!byRow.has(r)) byRow.set(r, []); byRow.get(r).push([h, v]); });
-  const add3 = (n, o, q) => { const s3 = res.sheet3; let row = s3.find((x, i) => i && String(x[0] ?? '') === String(n ?? '') && String(x[1] ?? '') === String(o ?? '')); if (!row) { if (!q) return; row = [n, o, 0]; s3.push(row); res.rowMaps.sheet3.push(-1); } row[2] = (Number(row[2]) || 0) + q; };
   const trip = row => [row[i1('주문상품명')] ?? null, row[i1('옵션')] ?? null, Number(row[i1('수량')]) || 0];
+  let re3 = del.sheet1.size > 0;
   byRow.forEach((list, r) => {
     const row = res.sheet1[r]; if (!row) return;
-    const before = trip(row);
+    const before = trip(row).join('\u0001');
     list.forEach(([h, v]) => { const c = i1(h); if (c >= 0) row[c] = v; });
     const s2 = res.sheet2[r]; if (s2) ED_LINK.forEach((h, ci) => { const c = i1(h); if (c >= 0) s2[ci] = row[c] ?? null; });
-    const after = trip(row);
-    if (!del.sheet1.has(r) && before.join('\u0001') !== after.join('\u0001')) { add3(before[0], before[1], -before[2]); add3(after[0], after[1], after[2]); }
-    if (del.sheet1.has(r)) { add3(before[0], before[1], -before[2]); del.sheet1.delete(r); del.sheet1.add(-r - 1); }
+    if (before !== trip(row).join('\u0001')) re3 = true;
   });
-  // 3) 주문정리에서 지운 줄 → 수령인별 같은 줄도 지우고, 집계에서 그 수량만큼 빼요
-  [...del.sheet1].forEach(r => { if (r < 0) return; const row = res.sheet1[r]; if (row) { const t = trip(row); add3(t[0], t[1], -t[2]); } });
-  const d1 = new Set([...del.sheet1].map(r => r < 0 ? -r - 1 : r));
+  // 3) 주문정리에서 지운 줄 → 수령인별 같은 줄도 지워요
+  const d1 = new Set(del.sheet1);
   const drop = (sh, set) => { const keep = []; const map = []; res[sh].forEach((row, i) => { if (i === 0 || !set.has(i)) { keep.push(row); map.push(res.rowMaps[sh][i]); } }); res[sh] = keep; res.rowMaps[sh] = map; };
-  drop('sheet1', d1); drop('sheet2', new Set([...d1, ...del.sheet2])); drop('sheet3', del.sheet3);
+  drop('sheet1', d1); drop('sheet2', new Set([...d1, ...del.sheet2]));
+  // 4) 집계: 주문정리 줄이 바뀌었으면 고친 뒤의 줄로 집계를 처음부터 다시 계산해요 (2026-12-09 — 예전엔 고치기 전 수량을 빼고 고친 수량을 더했는데,
+  //    집계는 이름 · 옵션을 합쳐서 세서(애플민트 100g → [보통잎] 200g, 식용꽃 30송이 → 혼합) 빼기가 엉뚱한 줄에 가서 수량이 2배 · 같은 항목 두 줄이 됐어요)
+  if (re3) {
+    const ih = ['주문번호', '주문상품명', '옵션', '수량'].map(i1);
+    const rows = [HIST_HEAD, ...res.sheet1.slice(1).map(r => [ih[0] >= 0 ? r[ih[0]] ?? '' : '', '', r[ih[1]] ?? '', r[ih[2]] ?? '', Number(r[ih[3]]) || 0, '', '', ''])];
+    let R2 = null; try { R2 = CORE.process(rows, rules, { regions: {}, places: {} }); } catch (e) { R2 = null; }
+    if (R2) { const hi2 = new Set(R2.highlight.map(i => R2.sheet3[i])); res.sheet3 = R2.sheet3; res.rowMaps.sheet3 = R2.sheet3.map((row, i) => i ? orig3.indexOf(k3(row)) : 0); hi3.clear(); hi2.forEach(x => hi3.add(x)); }
+  }
+  // 5) 집계 시트에서 직접 고친 칸 · 지운 줄 (원래 줄의 상품명 · 옵션으로 찾아요)
+  const at3 = r => { const k = orig3[r]; if (k === undefined) return -1; return res.sheet3.findIndex((x, i) => i && k3(x) === k); };
+  cells.forEach(([sh, r, h, v]) => { if (sh !== 'sheet3') return; const c = res.sheet3[0].indexOf(h), j = at3(r); if (j > 0 && c >= 0) res.sheet3[j][c] = v; });
+  const d3 = new Set([...del.sheet3].map(at3).filter(j => j > 0)); if (d3.size) drop('sheet3', d3);
   // 집계: 0개가 된 줄 정리
-  const k3 = [], m3 = []; res.sheet3.forEach((row, i) => { if (i === 0 || Number(row[2]) > 0) { k3.push(row); m3.push(res.rowMaps.sheet3[i]); } }); res.sheet3 = k3; res.rowMaps.sheet3 = m3;
+  { const keep = [], map = []; res.sheet3.forEach((row, i) => { if (i === 0 || Number(row[2]) > 0) { keep.push(row); map.push(res.rowMaps.sheet3[i]); } }); res.sheet3 = keep; res.rowMaps.sheet3 = map; }
   // 색 · 확인 필요 · 강조 표시 위치 다시 맞춤
   const inv = sh => { const m = new Map(); res.rowMaps[sh].forEach((o, i) => { if (o >= 0) m.set(o, i); }); return m; };
   const n1 = inv('sheet1'), n3 = inv('sheet3');
   res.colors = res.colors.filter(c => n1.has(c[0])).map(c => [n1.get(c[0]), c[1], c[2]]);
   res.warnings = res.warnings.filter(w => n1.has(w.row - 1)).map(w => Object.assign({}, w, { row: n1.get(w.row - 1) + 1 }));
-  res.highlight = res.highlight.filter(i => n3.has(i)).map(i => n3.get(i));
+  res.highlight = res.sheet3.map((row, i) => hi3.has(row) ? i : -1).filter(i => i > 0);
 }
 function edButtons() {
   const on = edMode, has = userEdits.size;
