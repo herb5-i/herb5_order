@@ -26,7 +26,7 @@ async function readOne(url) {
 const catUrl = home => home.replace(/\/+$/, '') + '/category/ALL';
 async function readStoreList(home) { let r = await readOne(catUrl(home)); if (!r.ok || !(r.list || []).length) r = await readOne(home); return r; }
 // 이름에 그 품목(로즈마리)이 들어간 상품을 모두(점수 높은 3개까지) 골라요 — 로즈마리 생잎 100g · 로즈마리 데코용 둘 다
-function pick(list, kw, kwOf) { return (list || []).map(x => ({ x, sc: X.kwScore(x.name, kw) + (kwOf[x.no] === kw ? 10 : 0) - (x.so ? 6 : 0) })).filter(o => o.sc >= 8).sort((a, b) => b.sc - a.sc).slice(0, 3).map(o => o.x); }
+function pick(list, kw, kwOf, others, store) { const sn = X.norm(store || ''); return (list || []).map(x => ({ x, sc: X.kwScore(sn && sn.length >= 2 ? x.name.replace(new RegExp('^\\s*' + String(store).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*'), '') : x.name, kw, others) - (x.so ? 6 : 0) })).filter(o => o.sc >= 8).sort((a, b) => b.sc - a.sc).slice(0, 3).map(o => o.x); }
 async function runAll(only) {
   RUN.on = true; RUN.stop = false;
   const v = await X.get(['fav', 'cfg', 'sell', 'kwOf']); const cfg = Object.assign({}, X.DEF, v.cfg || {}), home = X.storeHome(cfg.home || X.HOME) || X.HOME, kwOf = v.kwOf || {};
@@ -70,8 +70,11 @@ async function runAll(only) {
         if (rs.name) f.name = rs.name;
         for (const kw of kws) { if (RUN.stop) break; k++;
           await P(f.name || nm, kw + ' 찾는 중 ' + k + '/' + kws.length);
-          let hits = pick(rs.list, kw, kwOf);
-          if (!hits.length) { await sleep(1200); const rq = await readOne(sh + '/search?q=' + encodeURIComponent(kw)); if (rq.ok) hits = pick(rq.list, kw, kwOf); }
+          // 이 가게 · 이 품목 예전 기록은 지우고 새로 읽어요 (예전에 잘못 묶인 레몬타임 같은 것)
+          { const sid = X.storeOf(sh), { db } = await X.get('db'), e = (db || {})[X.norm(kw)]; if (e && e.stores) { let ch = 0; Object.keys(e.stores).forEach(m => { if (String(e.stores[m].url || '').includes('/' + sid + '/')) { delete e.stores[m]; ch = 1; } }); if (ch) await X.set({ db }); }
+            Object.keys(kwOf).forEach(no => { if (kwOf[no] === kw && (rs.list || []).some(x => x.no === no)) delete kwOf[no]; }); }
+          let hits = pick(rs.list, kw, kwOf, kws, rs.name || f.name);
+          if (!hits.length) { await sleep(1200); const rq = await readOne(sh + '/search?q=' + encodeURIComponent(kw)); if (rq.ok) hits = pick(rq.list, kw, kwOf, kws, rs.name || f.name); }
           if (!hits.length) { items[kw] = null; continue; }
           let got = null, cnt = 0;
           for (const hit of hits) { if (RUN.stop) break;

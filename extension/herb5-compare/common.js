@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const X = {};
-  X.VER = '0.4.4';
+  X.VER = '0.4.5';
   X.DEF = { ours: ['허브아이'], open: true, auto: true };
   X.MAX_HIST = 300;
 
@@ -29,9 +29,10 @@
   X.kwOf = title => {
     let t = String(title || '').replace(/\[[^\]]*\]|\([^)]*\)|【[^】]*】|<[^>]*>/g, ' ').replace(/[0-9]+(\.[0-9]+)?\s*(kg|g|그램|키로|송이|개|팩|봉|ea|EA|묶음|단|박스)/gi, ' ');
     t = t.replace(/[^가-힣a-zA-Z\s]/g, ' ').replace(/\s+/g, ' ').trim();
-    const stop = new Set(['국내산', '당일', '수확', '산지직송', '무농약', '친환경', '신선', '생', '허브아이', '판매', '특가', '무료배송', '용', '요리용', '당일수확', '생잎', '허브', '모히또용', '대용량', '소포장', '데코용', '장식용', '가니쉬', '가니시', '잎', '프레시', '모히토용', '향신료', '샐러드용', '식용', '업소용', '가정용', '정품', '햇', '산지', '직송', '농장', '손질', '줄기', '베이킹', '토핑', '최상품', '상품', '선물용', '포장']);
+    const stop = new Set(['국내산', '당일', '수확', '산지직송', '무농약', '친환경', '신선', '생', '허브아이', '판매', '특가', '무료배송', '용', '요리용', '당일수확', '생잎', '허브', '모히또용', '대용량', '소포장', '데코용', '장식용', '가니쉬', '가니시', '잎', '프레시', '모히토용', '향신료', '샐러드용', '식용', '업소용', '가정용', '정품', '햇', '산지', '직송', '농장', '손질', '줄기', '베이킹', '토핑', '최상품', '상품', '선물용', '포장', '유기농', '신선한', '특품', '제주산', '국산', '친환경', '농장직송', '허브농장', '직접재배', '프리미엄', '고급', '싱싱한', '실속형', '카페용', '데코', '플레이팅용', '식용허브', '생허브']);
     const w = t.split(' ').filter(x => x && !stop.has(x));
-    const f = (w[0] || t.slice(0, 20)).replace(/^생(?=[가-힣]{2})/, ''); return f.replace(/(생잎|잎|허브|순)$/, '').length >= 2 ? f.replace(/(생잎|잎|허브|순)$/, '') : f;   // 로즈마리잎 → 로즈마리   // 첫 낱말 하나 (애플민트 · 로즈마리 · 식용꽃) — 검색 결과와 같은 묶음이 되게
+    const GEN = /^(식용꽃|먹는꽃|생화|식용|꽃)$/; let w0 = w[0]; if (w0 && GEN.test(w0)) { const nx = w.find(x => !GEN.test(x)); w0 = nx ? (/^(혼합|모둠|믹스|모음)$/.test(nx) ? '식용꽃혼합' : nx) : w0; }   // 식용꽃 비올라 → 비올라
+    const f = (w0 || t.slice(0, 20)).replace(/^생(?=[가-힣]{2})/, ''); return f.replace(/(생잎|잎|허브|순)$/, '').length >= 2 ? f.replace(/(생잎|잎|허브|순)$/, '') : f;   // 로즈마리잎 → 로즈마리   // 첫 낱말 하나 (애플민트 · 로즈마리 · 식용꽃) — 검색 결과와 같은 묶음이 되게
   };
   // 상품 이름에서 무게(g) 찾기 → 100g당 가격 계산에 써요
   X.gramOf = title => { const m = String(title || '').match(/(\d+(?:\.\d+)?)\s*(kg|키로|g|그램)(?![a-z])/i); if (!m) return null; const v = Number(m[1]) * (/kg|키로/i.test(m[2]) ? 1000 : 1); return v > 0 && v < 100000 ? v : null; };
@@ -165,7 +166,7 @@
   X.storeHome = u => { const id = X.storeOf(u); try { return id ? new URL(u).origin + '/' + id : ''; } catch (e) { return ''; } };
   // 가게 화면에 보이는 상품 링크 모으기: 이름 · 가격 · 주소
   // 상품 이름이 아닌 글자 (링크마다 붙은 '상품 상세보기' · 품절 · 리뷰 · 할인 같은 것)
-  const JUNK = /^(상품\s*)?상세\s*보기$|^품절|^일시\s*품절|^(BEST|NEW|HOT|SALE)$|^무료\s*배송|^오늘\s*출발|^도착\s*보장|^리뷰|^평점|^찜|^구매|^\d+%|할인|^[0-9,.\s]+(원)?$|원$|^쿠폰|^적립|^별점|^배송비|^(장바구니|바로\s*구매|더\s*보기|선택)$|^N\s*pay|^네이버페이|이미지$|^썸네일|^thumbnail|^image|^img|^사진$|^대표|^메인|^상품\s*(사진|이미지)?$|^톡톡|^알림받기|^관심|^공유/i;
+  const JUNK = /^(상품\s*)?상세\s*보기$|^품절|^일시\s*품절|^(BEST|NEW|HOT|SALE)$|^무료\s*배송|^오늘\s*출발|^도착\s*보장|^리뷰|^평점|^찜|^구매|^\d+%|할인|^[0-9,.\s]+(원)?$|원$|^쿠폰|^적립|^별점|^배송비|^(장바구니|바로\s*구매|더\s*보기|선택)$|^N\s*pay|^네이버페이|^\(?[0-9.,]+\s*[가-힣a-zA-Z]*\s*당\s*[0-9,]+\s*원|리뷰\s*[0-9,]|^[0-9.]+\s*리뷰|(니다|어요|해요|세요|이에요|입니다|있다|된다|한다|이다|준다)[.!]?$|[.!?]$|^\d+\s*개\s*구매|^판매\s*[0-9]|이미지$|^썸네일|^thumbnail|^image|^img|^사진$|^대표|^메인|^상품\s*(사진|이미지)?$|^톡톡|^알림받기|^관심|^공유/i;
   X.junkName = t => { t = String(t || '').replace(/\s+/g, ' ').trim(); return !t || t.length < 2 || JUNK.test(t) || /상세\s*보기/.test(t) && t.length < 12; };
   const cleanName = t => String(t || '').replace(/\s+/g, ' ').replace(/(상품\s*)?상세\s*보기|일시\s*품절|품절/g, ' ').replace(/\s+/g, ' ').trim();
   // 가게 화면에 보이는 상품 링크 모으기: 이름 · 가격 · 주소 · 품절
@@ -177,29 +178,46 @@
     const cardOf = (a, no) => { let c = a, up = a.parentElement;
       for (let i = 0; i < 6 && up && up !== doc.body; i++, up = up.parentElement) { const nos = new Set([...up.querySelectorAll('a[href*="/products/"]')].map(noOf).filter(Boolean)); if (nos.size > 1 || !nos.has(no)) break; c = up; }
       return c; };
-    const nameIn = (c, a) => { const cand = [];
-      [a.getAttribute('title'), a.getAttribute('aria-label')].forEach(t => cand.push(t));
-      c.querySelectorAll('img[alt]').forEach(im => cand.push(im.getAttribute('alt')));
-      c.querySelectorAll('[title],[aria-label]').forEach(e => { cand.push(e.getAttribute('title')); cand.push(e.getAttribute('aria-label')); });
-      String(c.innerText || c.textContent || '').split(/\n+/).forEach(t => cand.push(t));
-      const ok = cand.map(cleanName).filter(t => !X.junkName(t) && /[가-힣a-zA-Z]{2}/.test(t) && t.length <= 100);
-      ok.sort((x, y) => (/[가-힣]/.test(y) - /[가-힣]/.test(x)) || Math.min(y.length, 60) - Math.min(x.length, 60)); return ok[0] || ''; };   // 한글 · 긴 것 (상품 이름이 보통 제일 길어요)
+    const nameIn = (c, a, no) => { const T = [[], [], []];
+      c.querySelectorAll('a[href*="/products/"]').forEach(l => { if (noOf(l) !== no) return; T[0].push(l.getAttribute('title'), l.getAttribute('aria-label')); String(l.innerText || l.textContent || '').split(/\n+/).forEach(t => T[0].push(t)); });
+      c.querySelectorAll('img[alt]').forEach(im => T[1].push(im.getAttribute('alt')));
+      c.querySelectorAll('[title],[aria-label]').forEach(e => { T[2].push(e.getAttribute('title'), e.getAttribute('aria-label')); });
+      String(c.innerText || c.textContent || '').split(/\n+/).forEach(t => T[2].push(t));
+      for (const L of T) { const ok = L.map(cleanName).filter(t => !X.junkName(t) && /[가-힣a-zA-Z]{2}/.test(t) && t.length <= 100);
+        ok.sort((x, y) => (/[가-힣]/.test(y) - /[가-힣]/.test(x)) || Math.min(y.length, 60) - Math.min(x.length, 60)); if (ok[0]) return ok[0]; }   // 상품 링크 글 먼저 · 한글 · 긴 것
+      return ''; };
     doc.querySelectorAll('a[href*="/products/"]').forEach(a => { const no = noOf(a); if (!no) return;
-      const c = cardOf(a, no), txt = String(c.innerText || c.textContent || '').replace(/\s+/g, ' ').trim(), name = nameIn(c, a);
-      const pm = txt.replace(/할인\s*[0-9,]+\s*원|[0-9,]+\s*원\s*할인|쿠폰[^원]*원|적립[^원]*원|배송비\s*[0-9,]+\s*원/g, ' ').match(/([0-9][0-9,]{2,})\s*원/g);
+      const c = cardOf(a, no), txt = String(c.innerText || c.textContent || '').replace(/\s+/g, ' ').trim(), name = nameIn(c, a, no);
+      const pm = txt.replace(/\([^)]*당[^)]*\)/g, ' ').replace(/할인\s*[0-9,]+\s*원|[0-9,]+\s*원\s*할인|쿠폰[^원]*원|적립[^원]*원|배송비\s*[0-9,]+\s*원/g, ' ').match(/([0-9][0-9,]{2,})\s*원/g);
       const ps = pm ? pm.map(x => +x.replace(/[^0-9]/g, '')).filter(v => v >= 100) : [], price = ps.length ? Math.min(...ps) : null, so = /품절/.test(txt) ? 1 : 0;
       const o = seen[no]; if (o) { if (!o.name && name) o.name = name; if (o.price == null && price) o.price = price; return; }
       seen[no] = { no, url: location.origin + '/' + id + '/products/' + no, name: name.slice(0, 80), price, so }; out.list.push(seen[no]); });
     out.list = out.list.filter(x => x.name); out.ok = out.list.length > 0; return out; };
   // 이 상품 이름이 그 품목(검색어)인가요? 맞으면 점수 (높을수록 잘 맞아요)
-  const ALIAS = [['바질', '바실'], ['자스민', '쟈스민'], ['로즈마리', '로즈메리'], ['캐모마일', '카모마일'], ['레몬밤', '레몬바암']];
-  X.kwScore = (name, kw) => { const n = X.norm(name), k = X.norm(kw); if (!k) return 0; const ks = [k]; ALIAS.forEach(g => { if (g.includes(k)) g.forEach(x => ks.push(x)); });
-    let sc = 0;
-    if (ks.some(x => n.includes(x))) sc = 10;
-    else { const c = X.norm(X.kwOf(name)); if (c.length >= 2 && ks.some(x => x.length >= 2 && (c.includes(x) || x.includes(c)))) sc = 8; }   // 스위트바질 ↔ 바질처럼 이름 앞뒤만 다른 것
-    if (!sc) return 0; if (ks.includes(X.norm(X.kwOf(name)))) sc += 10;
-    if (/세트|모둠|모음|혼합|선물|씨앗|모종|화분|건조|가루|차$|티백|오일|비누|향초/.test(name) && !/세트|모둠|모음|혼합|선물|씨앗|모종|화분|건조|가루|티백|오일/.test(kw)) return 4;   // 화분 · 세트 같은 다른 물건은 빼요
-    return sc - Math.min(2, Math.floor(n.length / 20)); };   // 이름이 길어도 크게 안 깎아요 (긴 이름 때문에 못 찾던 것)
+  const ALIAS = [['바질', '바실', '스위트바질'], ['자스민', '쟈스민'], ['로즈마리', '로즈메리'], ['캐모마일', '카모마일'], ['레몬밤', '레몬바암'], ['차빌', '처빌', '쳐빌'], ['나스터튬', '한련화', '한련', '한련잎'], ['스피아민트', '스피어민트'], ['쥬리안', '쥴리안', '줄리안'], ['이탈리안파슬리', '이태리파슬리', '파슬리'], ['비올라', '미니팬지']];
+  // 이 상품 이름이 그 품목(검색어)인가요? 맞으면 점수 (8 이상이면 같은 품목) · others = 우리가 파는 다른 품목 이름들
+  const PRE_OK = /(생|스위트|커먼|잉글리시|국산|유기농|신선|햇|제주|특|큰|작은)$/;
+  X.kwScore = (name, kw, others) => { const raw = String(name || ''), n = X.norm(raw), k = X.norm(kw); if (!k) return 0; const ks = [k]; ALIAS.forEach(g => { if (g.includes(k)) g.forEach(x => ks.push(x)); });
+    const core = X.norm(X.kwOf(raw)); let sc = 0;
+    const hit = ks.find(x => n.includes(x));
+    if (hit) { // 레몬타임 · 초코민트처럼 앞에 다른 말이 붙어 다른 품종이면 빼요 (생로즈마리 · 스위트바질은 괜찮아요)
+      const plain = raw.replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').replace(/\s+/g, ' '); let ok = false, re = 0;
+      for (const x of ks) { let at = -1; const P = X.norm(plain); while ((at = P.indexOf(x, at + 1)) >= 0) { re++; const before = P.slice(0, at); if (!before || !/[가-힣]$/.test(before) || PRE_OK.test(before) || plain.replace(/\s+/g, ' ').split(' ').some(wd => X.norm(wd).startsWith(x))) { ok = true; break; } } if (ok) break; }
+      sc = ok || !re ? 10 : 4; }
+    else if (core.length >= 2 && ks.some(x => x.length >= 2 && (core.includes(x) || x.includes(core)))) sc = 8;
+    if (!sc) return 0; if (ks.includes(core)) sc += 10;
+    // 이름 맨 앞 품목이 우리가 파는 다른 품목이면 (애플민트생잎 … 스피아민트) 그 품목 상품이에요
+    if (others && core && !ks.includes(core) && others.some(o => { const oo = X.norm(o); return oo && oo !== k && !ks.includes(oo) && (core === oo || core.startsWith(oo)); })) return Math.min(sc, 4);
+    if (/세트|모둠|모음|혼합|선물|씨앗|모종|화분|키우기|건조|말린|드라이|가루|분말|차$|티백|오일|비누|향초|스머지|포푸리|방향제|입욕/.test(raw) && !/세트|모둠|모음|혼합|선물|씨앗|모종|화분|건조|가루|티백|오일/.test(kw)) return 4;   // 화분 · 세트 · 말린 것 같은 다른 물건은 빼요
+    return sc - Math.min(2, Math.floor(n.length / 20)); };
+  // 스마트스토어 상품 자료를 직접 물어보기 (화면 안에 옵션 자료가 없을 때)
+  X.apiProduct = async (doc, loc, no) => { const html = doc.documentElement.innerHTML, out = { tried: [] };
+    const ch = (html.match(/"channelUid"\s*:\s*"([\w-]+)"/) || html.match(/channelUid\\?"\s*:\s*\\?"([\w-]+)/) || [])[1]; out.ch = !!ch;
+    const urls = []; if (ch) urls.push(`${loc.origin}/i/v2/channels/${ch}/products/${no}?withWindow=false`); urls.push(`${loc.origin}/i/v1/products/${no}`);
+    for (const u of urls) { try { const r = await fetch(u, { credentials: 'include', headers: { accept: 'application/json' } }); out.tried.push(r.status); if (!r.ok) continue; const j = await r.json(); let best = null;
+        X.walk(j, o => { if (o && Array.isArray(o.optionCombinations) && o.optionCombinations.length && !best) best = o; });
+        if (best) { out.opts = best.optionCombinations.slice(0, 60).map(c => ({ n: [c.optionName1, c.optionName2, c.optionName3].filter(Boolean).join(' / '), add: X.num(c.price) || 0, stock: c.stockQuantity })).filter(x => x.n); return out; } } catch (e) { out.tried.push('err'); } }
+    return out; };
   X.favKind = u => { try { return X.pageType(new URL(u)); } catch (e) { return ''; } };
   X.favUrl = u => { try { const x = new URL(u); if (X.storeId(u)) return X.storeHome(u); if (/search/.test(x.pathname) && x.searchParams.get('query')) return x.origin + x.pathname + '?query=' + encodeURIComponent(x.searchParams.get('query')); return x.origin + x.pathname; } catch (e) { return String(u || ''); } };
   X.favOk = u => { try { const x = new URL(u); return x.protocol === 'https:' && !!X.pageType(x); } catch (e) { return false; } };

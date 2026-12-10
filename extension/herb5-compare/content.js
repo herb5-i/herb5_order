@@ -18,8 +18,9 @@
   function rememberProduct(p, kw) {
     const e = ent(kw), mk = X.norm(p.store); if (!mk) return;
     const opts = {};
-    if (p.opts && p.opts.length) p.opts.forEach(o => { const k = X.optKey(o.n) || X.optKey(p.title); if (k && opts[k] == null) opts[k] = p.price + (o.add || 0); });
-    else { const k = X.optKey(p.title); if (k) opts[k] = p.price; }
+    const kk = X.norm(kw).slice(0, 10), fix = k => (!k ? '' : /^\d/.test(k) ? k : k === kk ? k : '');   // '유기농' · '로즈마리'(다른 품목) 같은 옵션 이름은 빼요
+    if (p.opts && p.opts.length) p.opts.forEach(o => { const k = fix(X.optKey(o.n)) || fix(X.optKey(p.title)); if (k && (opts[k] == null || p.price + (o.add || 0) < opts[k])) opts[k] = p.price + (o.add || 0); });
+    if (!Object.keys(opts).length) { const k = fix(X.optKey(p.title)) || kk; if (k) opts[k] = p.price; }
     // 같은 가게의 같은 품목 상품이 여러 개(로즈마리 생잎 · 로즈마리 데코용)면 옵션을 합쳐요 (같은 옵션은 싼 값)
     const old = e.stores[mk]; if (old && old.src === 'page' && old.url !== p.url && Date.now() - (old.at || 0) < 20 * 3600e3) Object.entries(old.opts || {}).forEach(([k, v]) => { if (opts[k] == null || v < opts[k]) opts[k] = v; });
     e.stores[mk] = { m: p.store, o: X.isOurs(p.store, S.cfg.ours) || X.storeOf(location.href) === X.storeOf(S.cfg.home || X.HOME) ? 1 : 0, url: p.url, at: Date.now(), src: 'page', opts, base: { t: p.title.slice(0, 80), p: p.price, k: X.optKey(p.title) } };
@@ -44,7 +45,7 @@
     const ours = Object.values(e.stores).find(s => s.o), cnt = {};
     Object.values(e.stores).forEach(s => Object.keys(s.opts || {}).forEach(k => { cnt[k] = (cnt[k] || 0) + 1; }));
     let keys = ours ? Object.keys(ours.opts || {}) : page && page.type === 'product' ? Object.keys(optsOfPage(page)) : [];
-    if (!keys.length) keys = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 6);
+    keys = keys.concat(Object.keys(cnt).filter(k => cnt[k] >= 2 || !keys.length).sort((a, b) => cnt[b] - cnt[a]));   // 우리에게 없는 옵션도 다른 가게 두 곳 이상이면 칩으로
     const n = k => { const m = String(k).match(/^(\d+(?:\.\d+)?)(kg|g)?/); return m ? Number(m[1]) * (m[2] === 'kg' ? 1000 : 1) : 1e9; };
     return [...new Set(keys)].filter(Boolean).sort((a, b) => n(a) - n(b)).slice(0, 8); }
   const optsOfPage = p => { const o = {}; if (p.opts && p.opts.length) p.opts.forEach(x => { const k = X.optKey(x.n) || X.optKey(p.title); if (k && o[k] == null) o[k] = p.price + (x.add || 0); }); else { const k = X.optKey(p.title); if (k) o[k] = p.price; } return o; };
@@ -178,6 +179,9 @@
     if (type === 'product') { const p = X.readProduct(document, location); S.page = p; diag = Object.assign(diag, { via: p.via, ok: p.ok, title: !!p.title, price: p.price != null, store: !!p.store, opts: (p.opts || []).length });
       if (!p.ok) { diag.pg = X.diagPage(document); await X.set({ diag });   // 화면이 늦게 그려질 수 있어서 1.5초마다 6번까지 다시 읽어요
         if ((S.retry = S.retryHref === location.href ? (S.retry || 0) + 1 : 1) <= 6) { S.retryHref = location.href; again(1500); } else tell({ ok: false, type, diag }); return; }
+      if (!(p.opts && p.opts.length) && p.no && S.apiNo !== p.no) { S.apiNo = p.no; const ap = await X.apiProduct(document, location, p.no); diag.api = { ch: ap.ch, st: ap.tried, n: (ap.opts || []).length }; if (ap.opts && ap.opts.length) { p.opts = ap.opts; S.apiOpts = ap.opts; diag.opts = ap.opts.length; } }
+      else if (!(p.opts && p.opts.length) && S.apiNo === p.no && S.apiOpts) p.opts = S.apiOpts;
+      if (!(p.opts && p.opts.length)) diag.pg = Object.assign(X.diagPage(document), diag.pg || {});
       S.kw = S.kwOf[p.no] || X.kwOf(p.title); if (S.cfg.auto !== false || S.favOn) { rememberProduct(p, S.kw); await saveDb(); }
       tell({ ok: true, type, store: p.store, title: p.title.slice(0, 80), price: p.price, kw: S.kw, opts: optsOfPage(p) }); }
     else { const r = X.readSearch(document, location); S.page = r; S.kw = r.q; diag = Object.assign(diag, { via: r.via, ok: r.ok, n: r.list.length, ads: r.list.filter(x => x.ad).length });
