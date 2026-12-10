@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "허브아이 업체별 비교",
+  "short_name": "업체별 비교",
+  "version": "0.1.0",
+  "description": "스마트스토어 가게 · 상품 주소를 넣으면 상품을 읽고, 허브아이가 파는 품목 · 옵션만 골라 허브아이 사이트 업체별 비교로 올려요.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_title": "허브아이 업체별 비교", "default_popup": "popup.html", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" } },
+  "background": { "service_worker": "bg.js" },
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://smartstore.naver.com/*", "https://brand.naver.com/*", "https://herb5-i.github.io/*"],
+  "content_scripts": [
+    { "matches": ["https://smartstore.naver.com/*", "https://brand.naver.com/*"], "js": ["common.js", "reader.js"], "run_at": "document_idle" },
+    { "matches": ["https://herb5-i.github.io/herb5_order/*"], "js": ["site.js"], "run_at": "document_start", "all_frames": true }
+  ]
+}

@@ -1920,6 +1920,64 @@ html.dark .subtabs{background:rgba(28,36,30,.86);border-color:rgba(255,255,255,.
 .hm-noti{position:relative;white-space:nowrap}.hm-noti svg{flex:none;width:18px;height:18px}.hm-noti span{white-space:nowrap}.hm-noti .ntc{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#d9483b;color:#fff;font:700 12px/20px var(--body);text-align:center}.hm-noti .ntc.hidden{display:none}
 .tabs .tab{position:relative}.tbadge{position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:#d9483b;color:#fff;font:700 10.5px/17px var(--body);text-align:center;pointer-events:none;z-index:2}
 .icz{display:inline-flex;align-items:center;justify-content:center;gap:6px}.hjbtn:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.hjbtn svg.bic{width:18px;height:18px;flex:none}.icz.hidden{display:none!important}.icz>.icz-h{display:none!important}.icz svg.bic{width:18px;height:18px;flex:none;pointer-events:none}button svg,a.btn svg{pointer-events:none}.btn.icz-o{padding-left:0;padding-right:0;width:38px;min-width:38px}.btn.sm.icz-o{width:34px;min-width:34px}.hm-ghost.icz-o{padding:13px 14px}
+/* 시장 › 업체별 비교 */
+#hcmp{--cx-lo:#e7f0fa;--cx-hi:#fdecec;--cx-loT:#1864ab;--cx-hiT:#c92a2a;--cx-hl:#fff3bf}
+html.dark #hcmp{--cx-lo:#1a2a3c;--cx-hi:#3a1f1f;--cx-loT:#74b0f0;--cx-hiT:#ff6b6b;--cx-hl:#4a4215}
+#hcmp .up{color:var(--cx-hiT)}#hcmp .dn{color:var(--cx-loT)}
+.cx-empty{text-align:center;padding:28px 12px;display:grid;gap:8px;justify-items:center}.cx-empty p{margin:0;color:var(--mute);max-width:52ch;font-size:14px}
+.cx-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media(max-width:700px){.cx-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.cx-tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;font:inherit;color:inherit}
+button.cx-tile{cursor:pointer}.cx-tile.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.cx-tile span{display:block;font-size:12px;color:var(--mute)}.cx-tile b{font-size:20px;display:block;line-height:1.3}.cx-tile small{font-size:11.5px;color:var(--mute)}
+.cx-two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;align-items:start}
+@media(max-width:1100px){.cx-two{grid-template-columns:minmax(0,1fr)}}
+.cx-side{display:grid;gap:12px}
+.cx-box,.cx-det{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.cx-box h3,.cx-det h3{font-size:14.5px;margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cx-r{margin-left:auto;font-size:12px;font-weight:400;color:var(--mute)}
+.cx-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.cx-hd h3{flex:1 1 auto}
+.cx-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cx-chip{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:5px 11px;white-space:nowrap;cursor:pointer}
+.cx-chip.on{background:var(--acc2);border-color:var(--acc);color:var(--acc);font-weight:700}
+.cx-xl{white-space:nowrap}
+.cx-tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.cx-t{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+.cx-t th,.cx-t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;background:var(--card);min-width:96px}
+.cx-t th{font-size:12px;color:var(--mute);font-weight:500;background:var(--soft,var(--bg))}
+.cx-t th:first-child,.cx-t td:first-child{text-align:left;position:sticky;left:0;z-index:1;white-space:normal;min-width:110px}
+.cx-t th.us{color:var(--acc);font-weight:700;background:var(--acc2)}
+.cx-t td.us{background:var(--acc2);font-weight:700}
+.cx-t td.na{color:var(--mute);text-align:center;opacity:.5}
+.cx-t td.lo{background:var(--cx-lo)}.cx-t td.hi{background:var(--cx-hi)}
+.cx-t td.us.lo{box-shadow:inset 0 -3px 0 var(--cx-loT)}.cx-t td.us.hi{box-shadow:inset 0 -3px 0 var(--cx-hiT)}
+.cx-t tr[data-cxk]{cursor:pointer}.cx-t tr[data-cxk]:hover td{filter:brightness(.97)}
+.cx-t tr.sel td{background:var(--cx-hl)}
+.cx-t tr.cx-sub td{border-top-color:transparent}.cx-t tr.cx-sub td:first-child{padding-left:20px}
+.cx-t .pn{display:block}.cx-t tr.cx-sub .pn{display:none}
+.cx-t .op{font-size:12px;color:var(--mute)}.cx-t tr.cx-sub .op{font-size:13px;color:var(--ink)}.cx-t tr.cx-sub .op::before{content:'└ ';color:var(--mute)}
+.cx-t td .s{display:block;font-size:11px;color:var(--mute);font-weight:400}.cx-t .ch2{font-size:11px;font-weight:700}
+.cx-t tr.cx-cat td{background:var(--soft,var(--bg));font-weight:700;text-align:left;font-size:12.5px;position:static}.cx-t tr.cx-cat span{position:sticky;left:8px}
+.cx-so{font-size:11px;font-weight:700;color:var(--cx-hiT)}
+@media(max-width:600px){.cx-t th,.cx-t td{min-width:84px;padding:6px}.cx-t th:first-child,.cx-t td:first-child{min-width:92px}}
+.cx-lg{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.cx-lg span[style]::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+.cx-mu{font-size:12.5px;color:var(--mute);margin-top:6px}.cx-c{text-align:center;padding:18px 6px}
+.cx-dh{display:flex;align-items:center;gap:8px}.cx-dh h3{flex:1}
+.cx-x{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:8px;width:32px;height:32px;padding:0;display:grid;place-items:center;flex:none;cursor:pointer}
+.cx-chart{width:100%;height:auto;display:block;margin-top:6px;max-height:300px}.cx-chart text{font-size:10px;fill:var(--mute)}
+.cx-leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cx-leg button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 9px;font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:5px;cursor:pointer}
+.cx-leg button::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--c)}.cx-leg button.off{opacity:.45;text-decoration:line-through}
+.cx-al{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.cx-al li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:8px;border-radius:10px;background:var(--soft,var(--bg));font-size:13px;cursor:pointer}
+.cx-al li i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px}
+.cx-al .i-dn{background:var(--cx-lo);color:var(--cx-loT)}.cx-al .i-up{background:var(--cx-hi);color:var(--cx-hiT)}
+.cx-al .t{font-size:11.5px;color:var(--mute)}
+.cx-ov{display:none}
+@media(max-width:1100px){#hcmp .cx-det.open{display:none}.cx-fl .cx-det.open{position:fixed;top:0;right:0;bottom:0;width:min(88%,420px);z-index:1001;border-radius:14px 0 0 14px;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.2);padding-top:calc(12px + env(safe-area-inset-top))}
+ .cx-fl .cx-ov.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1000}}
+.cx-fl{--cx-lo:#e7f0fa;--cx-hi:#fdecec;--cx-loT:#1864ab;--cx-hiT:#c92a2a}html.dark .cx-fl{--cx-lo:#1a2a3c;--cx-hi:#3a1f1f;--cx-loT:#74b0f0;--cx-hiT:#ff6b6b}
 .subtabs:not([data-subfor=hist]):not([data-subfor=market]):not([data-subfor=stock]):not([data-subfor=crm]):not([data-subfor=ana]):not([data-subfor=sum]):not([data-subfor=issue]) [data-subgo] span{display:none}.subtabs[data-subfor=run] .mn-anc span,.subtabs[data-subfor=rules] .mn-anc span{display:none}
 .hm-noti{padding:13px 14px!important}.hm-noti .ntc{position:absolute;top:-6px;right:-6px}
 .fold-c{position:relative}.fold-c > .sh{cursor:pointer}.fold-c > .sh:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}.foldt{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer}
@@ -2378,7 +2436,7 @@ html.dark .iss-rw,html.dark .ic-rw{--tret:rgba(240,110,110,.16);--cret:#f29a9a;-
 .iss-chip .ip-bd{display:block;font-size:12.5px;font-weight:700;color:#2f7d55;white-space:normal}html.dark .iss-chip .ip-bd{color:#6cc28f}
 @media(max-width:420px){.ip-row{flex-wrap:wrap}.ip-row input{flex-basis:100%}.ip-row .btn{flex:1}}
 /* ---------- 시장 › 경매 가격 ---------- */
-#v-ana[data-cur="sales"] > [data-sub]:not([data-sub="sales"]),#v-ana[data-cur="mall"] > [data-sub]:not([data-sub="mall"]),#v-ana[data-cur="edit"] > [data-sub]:not([data-sub="edit"]),#v-ana[data-cur="prod"] > [data-sub]:not([data-sub="prod"]),#v-ana[data-cur="cust"] > [data-sub]:not([data-sub="cust"]),#v-crm[data-cur="grade"] > [data-sub]:not([data-sub="grade"]),#v-crm[data-cur="todo"] > [data-sub]:not([data-sub="todo"]),#v-crm[data-cur="ai"] > [data-sub]:not([data-sub="ai"]),#v-crm[data-cur="biz"] > [data-sub]:not([data-sub="biz"]),#v-market[data-cur="market"] > [data-sub]:not([data-sub="market"]),#v-market[data-cur="auc"] > [data-sub]:not([data-sub="auc"]){display:none}
+#v-ana[data-cur="sales"] > [data-sub]:not([data-sub="sales"]),#v-ana[data-cur="mall"] > [data-sub]:not([data-sub="mall"]),#v-ana[data-cur="edit"] > [data-sub]:not([data-sub="edit"]),#v-ana[data-cur="prod"] > [data-sub]:not([data-sub="prod"]),#v-ana[data-cur="cust"] > [data-sub]:not([data-sub="cust"]),#v-crm[data-cur="grade"] > [data-sub]:not([data-sub="grade"]),#v-crm[data-cur="todo"] > [data-sub]:not([data-sub="todo"]),#v-crm[data-cur="ai"] > [data-sub]:not([data-sub="ai"]),#v-crm[data-cur="biz"] > [data-sub]:not([data-sub="biz"]),#v-market[data-cur="market"] > [data-sub]:not([data-sub="market"]),#v-market[data-cur="auc"] > [data-sub]:not([data-sub="auc"]),#v-market[data-cur="cmp"] > [data-sub]:not([data-sub="cmp"]){display:none}
 .auc .hh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.auc .hh .sp{flex:1}.auc-mk{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:100%}
 .auc-finds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;margin:12px 0 8px}.auc-qw{position:relative;min-width:0}.auc-q{display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--acc);border-radius:14px;padding:0 12px;background:var(--card)}.auc-q svg{width:20px;height:20px;flex:none;color:var(--mute)}
 .auc-q input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;min-height:44px}.auc-fw .auc-q{border-color:var(--line)}.auc-fw .auc-q:focus-within{border-color:var(--acc)}
@@ -4892,9 +4950,10 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="card ana-box" data-sub="edit" id="ana-edit"></div>
   </section>
   <section id="v-market" class="hidden" data-cur="market">
-    <nav class="subtabs" data-subfor="market" role="tablist"><button type="button" role="tab" data-subgo="market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9.5 12l4 3.5L20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>검색 추이 비교</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="auc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 4.5 5 5M12 7l5 5M6.5 12.5l5 5M9 10l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 20h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>경매 가격</span><i class="sdot"></i></button></nav>
+    <nav class="subtabs" data-subfor="market" role="tablist"><button type="button" role="tab" data-subgo="market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9.5 12l4 3.5L20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>검색 추이 비교</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="auc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 4.5 5 5M12 7l5 5M6.5 12.5l5 5M9 10l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 20h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>경매 가격</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="cmp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>업체별 비교</span><i class="sdot"></i></button></nav>
     <div class="card mkt" id="hmarket" data-sub="market"></div>
     <div class="card auc" id="hauc" data-sub="auc"></div>
+    <div class="card cx" id="hcmp" data-sub="cmp"></div>
   </section>
 
   <section id="v-rules" class="hidden locked" data-cur="order">
@@ -5393,9 +5452,10 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   if (b.dataset.t === 'stock') renderStock();
   if (b.dataset.t === 'sum') { if (sumPastAt) sumGoHome(); else renderSum(); }
   if (b.dataset.t === 'hist') { renderHist(); try { if (stkOpen()) renderStock(); } catch (e) {} }
-  if (b.dataset.t === 'market') { renderMarket(); if ($('v-market').dataset.cur === 'auc') { try { aucShow(); } catch (e) {} } }
+  if (b.dataset.t === 'market') { renderMarket(); if ($('v-market').dataset.cur === 'auc') { try { aucShow(); } catch (e) {} } if ($('v-market').dataset.cur === 'cmp') { try { cmpRender(); } catch (e) {} } }
   try { stMark(b.dataset.t); } catch (e) {}
   try { if (b.dataset.t === 'sum') sumOstRender(); else sumOstClear(); } catch (e) {}
+  try { if (!cmpOpen() && $('cx-float')) { cmpSel = null; cmpFloat(false); } } catch (e) {}   // 업체별 비교 옆 창 닫기
 });
 // ---------- 통계 = 기록·통계 · 분석 · 시장 묶음 (사용자 요청 2026-12-03) ----------
 // 메뉴 줄엔 '통계' 하나만, 화면 위에 묶음 줄 [기록] [분석] [시장] + 아래 원래 하위 메뉴 줄(붙은 단추 모양). 화면 · 기능 · 등급별 탭(hist · ana · market)은 그대로
@@ -7313,9 +7373,11 @@ function subSet(tab, key, noScroll) {
   if (tab === 'run' && key === 'inc') setTimeout(() => { try { incShow(); } catch (e) {} }, 0);
   if (tab === 'run' && key === 'farm') setTimeout(() => { try { fmRender(); } catch (e) {} }, 0);
   if (tab === 'market' && key === 'auc') setTimeout(() => { try { aucShow(); } catch (e) {} }, 0);
+  if (tab === 'market' && key === 'cmp') setTimeout(() => { try { cmpRender(); } catch (e) {} }, 0);   // 업체별 비교
   if (tab === 'crm' && key === 'ai') setTimeout(() => { try { csdRender(); } catch (e) {} }, 0);   // AI 고객상담
   if (tab === 'crm' && key === 'biz') setTimeout(() => { try { bzRender(); } catch (e) {} }, 0);   // 거래처
   if (tab === 'ana') setTimeout(() => { try { anaRender(); } catch (e) {} }, 0);
+  try { if (!cmpOpen() && $('cx-float')) { cmpSel = null; cmpFloat(false); } } catch (e) {}
   try { mnNav(tab); } catch (e) {}   // 메뉴 꾸미기: 옮긴 하위 메뉴 줄 · 위 메뉴 표시
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-subgo]'); if (!b) return; subSet(b.closest('.subtabs').dataset.subfor, b.dataset.subgo); });
@@ -12437,10 +12499,10 @@ function stockInit(db) {
     try { db.collection('stock').onSnapshot(qs => {
       const next = {}, list = qs.docs || (qs.forEach ? (() => { const a = []; qs.forEach(x => a.push(x)); return a; })() : []);
       list.forEach(d => { const v = d.data(); if (v && v.name) next[d.id] = v; });
-      stock = next; try { ktFromStock(true); } catch (e) {} try { if (bzOn() && !bzTyping()) bzRender(); bzBadge(); } catch (e) {} if (stkOpen()) renderStock(); homeSoon(); try { c24SyncCheck(); } catch (e) {} try { poRunSoon(); } catch (e) {} try { if ($('v-run') && $('v-run').dataset.cur === 'farm' && !$('v-run').classList.contains('hidden')) fmRender(); } catch (e) {} if (issOpen()) renderIssue(); if ($('hsales') && !$('v-hist').classList.contains('hidden')) renderSales(); try { if ($('v-sum') && !$('v-sum').classList.contains('hidden') && !shopBusy) renderSum(); } catch (e) {}
+      stock = next; try { ktFromStock(true); } catch (e) {} try { cmpOnStock(); } catch (e) {} try { if (bzOn() && !bzTyping()) bzRender(); bzBadge(); } catch (e) {} if (stkOpen()) renderStock(); homeSoon(); try { c24SyncCheck(); } catch (e) {} try { poRunSoon(); } catch (e) {} try { if ($('v-run') && $('v-run').dataset.cur === 'farm' && !$('v-run').classList.contains('hidden')) fmRender(); } catch (e) {} if (issOpen()) renderIssue(); if ($('hsales') && !$('v-hist').classList.contains('hidden')) renderSales(); try { if ($('v-sum') && !$('v-sum').classList.contains('hidden') && !shopBusy) renderSum(); } catch (e) {}
       try { if (saleOpen()) renderSaleLog(); renderSaleHist(); } catch (e) {}
     }, () => {}); } catch (e) {}
-  } else { try { stock = JSON.parse(localStorage.getItem('herb5_stock') || '{}') || {}; } catch (e) { stock = {}; } }
+  } else { try { stock = JSON.parse(localStorage.getItem('herb5_stock') || '{}') || {}; } catch (e) { stock = {}; } setTimeout(() => { try { cmpOnStock(); } catch (e) {} }, 0); }
 }
 async function stockWrite(id, item) {
   if (item) stock[id] = item; else delete stock[id];
@@ -16439,11 +16501,11 @@ const LAY = {
   sum: { n: '집계 보기', sec: 'v-sum', items: [['ost', '주문 처리 현황 (맨 위)', '#sumost'], ['slot', '오전 · 오후 · 하루 전체 · 달력', '#sumslot'], ['body', '집계 품목', '#sumbody'], ['top', '올린 파일', '.sumtop']] },
   stock: { n: '재고 관리', sec: 'v-stock', items: [['cur', '현재 재고 (표 · 입고 · 반송 · 폐기)', '.stkcur'], ['memo', '비고', '#stkmemocard'], ['sale', '판매 관리 (판매 메뉴)', '#salecard'], ['salelog', '판매 처리 기록 (판매 메뉴)', '#salelogcard']] },
   crm: { n: '고객 관리', sec: 'v-crm', items: [['board', '등급 보드 (요약 · 등급 카드 · 기준 고치기)', '#crm-board'], ['list', '손님 목록 · 검색 · 지도', '.crm-search,.crm-bar,.crm-sumrow,#crm-list,#crm-geo'], ['todo', '챙길 손님 (챙길 손님 메뉴)', '#cg-tasks'], ['ai', 'AI 고객상담 (AI 고객상담 메뉴)', '#crm-ai'], ['biz', '거래처 (거래처 메뉴)', '#crm-biz']] },
-  market: { n: '시장', sec: 'v-market', items: [['trend', '검색 추이 비교 (검색 추이 메뉴)', '#hmarket'], ['auc', '경매 가격 (경매 가격 메뉴)', '#hauc']] },
+  market: { n: '시장', sec: 'v-market', items: [['trend', '검색 추이 비교 (검색 추이 메뉴)', '#hmarket'], ['auc', '경매 가격 (경매 가격 메뉴)', '#hauc'], ['cmp', '업체별 비교 (업체별 비교 메뉴)', '#hcmp']] },
   ana: { n: '분석', sec: 'v-ana', items: [['sales', '매출 (매출 메뉴)', '#ana-sales'], ['mall', '쇼핑몰 비교 (쇼핑몰 비교 메뉴)', '#ana-mall,#hmall'], ['prod', '상품 (상품 메뉴)', '#ana-prod'], ['cust', '고객 (고객 메뉴)', '#ana-cust'], ['edit', '수정 (수정 메뉴)', '#ana-edit']] },
   hist: { n: '기록 · 통계', sec: 'v-hist', items: [['report', '월간 보고서 (월간 보고서 메뉴)', '#mrep'], ['days', '날짜별 기록 달력', '.histrow'], ['dayd', '그날 집계 · 재고 변동', '#hdrow'], ['stat', '통계', '#hstat'], ['c24x', '카페24 전체 주문 엑셀로 받기', '#c24x'], ['salehist', '판매 변경 (품절 · 판매 재개)', '#salehist']] },
 };
-const LAY_SUB = { run: { inc: ['inc'], farm: ['farm'] }, stock: { sale: ['sale', 'salelog'] }, crm: { grade: ['board', 'list'], todo: ['todo'], ai: ['ai'], biz: ['biz'] }, market: { market: ['trend'], auc: ['auc'] }, ana: { sales: ['sales'], mall: ['mall'], prod: ['prod'], cust: ['cust'], edit: ['edit'] }, hist: { report: ['report'], days: ['days', 'dayd', 'stat', 'c24x', 'salehist'] } };   // 칸 → 하위 메뉴 아이콘 (탭 · 하위 메뉴를 새로 만들면 여기와 LAY에도 꼭 넣어요 · 사용자 요청 2026-12-02)   // 칸 → 하위 메뉴 아이콘
+const LAY_SUB = { run: { inc: ['inc'], farm: ['farm'] }, stock: { sale: ['sale', 'salelog'] }, crm: { grade: ['board', 'list'], todo: ['todo'], ai: ['ai'], biz: ['biz'] }, market: { market: ['trend'], auc: ['auc'], cmp: ['cmp'] }, ana: { sales: ['sales'], mall: ['mall'], prod: ['prod'], cust: ['cust'], edit: ['edit'] }, hist: { report: ['report'], days: ['days', 'dayd', 'stat', 'c24x', 'salehist'] } };   // 칸 → 하위 메뉴 아이콘 (탭 · 하위 메뉴를 새로 만들면 여기와 LAY에도 꼭 넣어요 · 사용자 요청 2026-12-02)   // 칸 → 하위 메뉴 아이콘
 const layCfg = t => { const c = (rules.layout && rules.layout[t]) || {}, ks = LAY[t].items.map(i => i[0]); const order = (c.order || []).filter(k => ks.includes(k)); ks.forEach((k, i) => { if (order.includes(k)) return; const pv = ks.slice(0, i).reverse().find(x => order.includes(x)); order.splice(pv ? order.indexOf(pv) + 1 : 0, 0, k); /* 새로 생긴 칸은 기본 순서 자리에 (맨 끝 X) */ }); const f = a => (a || []).filter(k => ks.includes(k)), hide = f(c.hide), fM = f((c.forceM || []).concat(c.force || [])), fP = f((c.forceP || []).concat(c.force || [])); const own = layMobOwn(t); return { order, hide, fM, fP, hm: [...new Set((own ? f(own) : hide.concat(f(c.hideM))).concat(fM))], hp: [...new Set(hide.concat(f(c.hideP), fP))], hmShared: [...new Set(hide.concat(f(c.hideM)))], hpOwn: [...new Set(hide.concat(f(c.hideP)))] }; };   // fM · fP: 서버관리자가 '모든 기기(휴대폰)' · '모든 기기(PC)'에서 끈 칸 — 아이디 · 기기 상관없이 늘 숨겨요   // hm: 휴대폰(이 기기 설정이 있으면 그것) · hp: PC(공용)
 // 휴대폰 숨기기는 기기마다 따로 (이 기기에만 저장), PC 숨기기는 공용 저장소로 모든 기기에 같이 (사용자 요청 2026-11-27)
 const LAY_MOB_KEY = 'h5_lay_mob';
@@ -18777,6 +18839,144 @@ window.addEventListener('message', e => {
   }
 });
 hjShow(); setTimeout(hjShow, 1500);
+
+// ---------- 시장 › 업체별 비교 — '허브아이 업체별 비교 도우미'(PC 크롬 확장 프로그램)가 올린 경쟁 가게 가격 (사용자 요청 2026-12-10) ----------
+// 공용 stock/bizcmp {kind, ours: {품목: {옵션: {p, so}}}, st: {가게: {n, at, url}}, cur: {'가게|품목|옵션': 값}, hist: {'가게|품목|옵션' · 'hi|품목|옵션': {날짜: 값}} = 값이 바뀐 날만}
+const CMP_ID = 'bizcmp', CMP_CATS = ['허브', '식용꽃', '새싹 · 마이크로그린'], CMP_C = ['--ac0', '--ac1', '--ac2', '--ac3', '--mute'];
+const cmpNm = k => String(k).replace(/^식용꽃혼합$/, '식용꽃 혼합');
+const cmpDoc = () => { const r = stock[CMP_ID]; return r && r.kind === 'bizcmp' ? r : null; };
+let cmpFlt = 'all', cmpSel = null, cmpOff = {}, cmpPend = null, cmpLoaded = false; const cmpDone = new Set();
+const cmpDay = (t = Date.now()) => new Date(t + 9 * 3600e3).toISOString().slice(0, 10);
+const cmpCat = kw => /새싹|마이크로|싹채소/.test(kw) ? CMP_CATS[2] : /꽃|비올라|팬지|한련|나스터|베고니아|금어초|장미|국화|데이지|카네이션|보리지|캘린듈라|카렌듈라|메리골드|마리골드|쥬리안|줄리안|패랭이|코스모스|바이올렛|플라워/.test(kw) ? CMP_CATS[1] : CMP_CATS[0];
+const cmpKn = k => { const m = String(k).match(/^(\d+(?:\.\d+)?)(kg|g)?/); return m ? Number(m[1]) * (m[2] === 'kg' ? 1000 : 1) : 1e9; };
+const cmpSortK = (a, b) => cmpKn(a) - cmpKn(b) || String(a).localeCompare(String(b), 'ko');
+const cmpAt = (h, day) => { if (!h) return null; let v = null; Object.keys(h).sort().forEach(d => { if (d <= day) v = h[d]; }); return v; };
+const cmpBack = n => cmpDay(Date.now() - n * 864e5);
+const cmpSg = n => n ? (n > 0 ? '+' : '−') + Math.abs(n).toLocaleString('ko-KR') : '같음';
+const cmpOpen = () => { const s = $('v-market'); return !!s && !s.classList.contains('hidden') && s.dataset.cur === 'cmp'; };
+const cmpWho = () => (typeof fbUser !== 'undefined' && fbUser && fbUser.email) ? (typeof showId === 'function' ? showId(fbUser.email) : fbUser.email) : '';
+function cmpRows(D) {
+  const R = [], d30 = cmpBack(30), H = D.hist || {};
+  Object.keys(D.ours || {}).forEach(kw => Object.keys(D.ours[kw] || {}).forEach(k => {
+    const u = D.ours[kw][k], key = kw + '|' + k, P = {};
+    Object.keys(D.st || {}).forEach(id => { const v = (D.cur || {})[id + '|' + key]; if (v > 0) { const hh = H[id + '|' + key], o = cmpAt(hh, d30) || (hh ? hh[Object.keys(hh).sort()[0]] : null); P[id] = { now: v, ch: o ? v - o : 0 }; } });
+    const us = u && !u.so && u.p > 0 ? u.p : null, ids = Object.keys(P);
+    R.push({ cat: cmpCat(kw), kw, k, key, us, P, cheaper: us ? ids.filter(i => P[i].now < us).length : 0, drop: ids.filter(i => P[i].ch < 0).length });
+  }));
+  return R.sort((a, b) => CMP_CATS.indexOf(a.cat) - CMP_CATS.indexOf(b.cat) || a.kw.localeCompare(b.kw, 'ko') || cmpSortK(a.k, b.k));
+}
+function cmpCols(D, R) { const c = {}; R.forEach(r => Object.keys(r.P).forEach(i => c[i] = (c[i] || 0) + 1)); Object.keys(D.st || {}).forEach(i => { if (!c[i]) c[i] = 0; }); return Object.keys(c).sort((a, b) => c[b] - c[a] || String(D.st[a].n).localeCompare(String(D.st[b].n), 'ko')); }
+function cmpAlerts(D, R) {
+  const A = [], d7 = cmpBack(7), H = D.hist || {}, ok = new Set(R.map(r => r.key));
+  Object.keys(H).forEach(hk => { const i = hk.indexOf('|'), id = hk.slice(0, i), key = hk.slice(i + 1); if (id === 'hi' || !D.st[id] || !ok.has(key)) return;
+    const ds = Object.keys(H[hk]).sort(); for (let j = 1; j < ds.length; j++) if (ds[j] >= d7 && H[hk][ds[j]] !== H[hk][ds[j - 1]]) A.push({ d: ds[j], id, key, from: H[hk][ds[j - 1]], to: H[hk][ds[j]] }); });
+  return A.sort((a, b) => b.d.localeCompare(a.d)).slice(0, 20);
+}
+function cmpChart(D, r, ids) {
+  const W = 360, Ht = 170, L = 42, Rr = 8, T = 8, B = 20, days = Array.from({ length: 30 }, (_, i) => cmpBack(29 - i)), H = D.hist || {};
+  const S = [{ id: 'hi', n: '허브아이', c: '--acc', v: days.map(d => cmpAt(H['hi|' + r.key], d) || null) }];
+  ids.forEach((id, j) => S.push({ id, n: D.st[id].n, c: CMP_C[Math.min(j, CMP_C.length - 1)], v: days.map(d => cmpAt(H[id + '|' + r.key], d) || null) }));
+  if (r.us != null) S[0].v[29] = r.us; ids.forEach((id, j) => { S[j + 1].v[29] = r.P[id].now; });
+  const vis = S.filter(s => !cmpOff[s.id]), all = vis.flatMap(s => s.v).filter(v => v != null);
+  let g = '';
+  if (all.length) { const mn = Math.min(...all), mx = Math.max(...all), pad = (mx - mn) * .15 || mx * .05 || 1, lo = mn - pad, hi = mx + pad;
+    const x = i => L + (W - L - Rr) * i / 29, y = v => Ht - B - (Ht - T - B) * (v - lo) / (hi - lo);
+    for (let k = 0; k <= 3; k++) { const v = lo + (hi - lo) * k / 3; g += `<line x1="${L}" x2="${W - Rr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--line)"/><text x="${L - 6}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${(Math.round(v / 100) / 10).toFixed(1)}천</text>`; }
+    g += [0, 10, 20, 29].map(i => `<text x="${x(i).toFixed(1)}" y="${Ht - 6}" text-anchor="middle">${i === 29 ? '오늘' : (29 - i) + '일 전'}</text>`).join('');
+    vis.forEach(s => { const pts = s.v.map((v, i) => v == null ? null : x(i).toFixed(1) + ',' + y(v).toFixed(1)).filter(Boolean); if (!pts.length) return; const lv = s.v[29];
+      g += `<polyline fill="none" stroke="var(${s.c})" stroke-width="${s.id === 'hi' ? 3 : 2}" stroke-linejoin="round" points="${pts.join(' ')}"/>${lv != null ? `<circle cx="${x(29).toFixed(1)}" cy="${y(lv).toFixed(1)}" r="3.5" fill="var(${s.c})"/>` : ''}`; });
+  }
+  return `<svg class="cx-chart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="30일 가격 흐름">${g}</svg><div class="cx-leg">${S.map(s => `<button type="button" style="--c:var(${s.c})" class="${cmpOff[s.id] ? 'off' : ''}" data-cxoff="${esc(s.id)}">${esc(s.n)}</button>`).join('')}</div>`;
+}
+function cmpRender() {
+  const box = $('hcmp'); if (!box) return; const D = cmpDoc();
+  if (!D || !Object.keys(D.ours || {}).length) { box.innerHTML = `<div class="cx-empty"><b>아직 올라온 가격이 없어요</b><p>PC 크롬에 <b>허브아이 업체별 비교 도우미</b>를 깔고, 경쟁 가게 주소를 붙여 넣은 뒤 [업체별 비교에 올리기]를 누르면 여기에 가게별 가격표로 보여요. 휴대폰에서도 같이 봐요.</p><a class="btn" href="../ext/herb5-biz.zip" download>도우미 설치 파일 받기</a></div>`; return; }
+  const R = cmpRows(D), ids = cmpCols(D, R), A = cmpAlerts(D, R), half = r => r.us != null && r.cheaper >= 2;
+  const nExp = R.filter(half).length, nDrop = new Set(R.flatMap(r => Object.keys(r.P).filter(i => r.P[i].ch < 0))).size;
+  const list = R.filter(r => cmpFlt === 'all' || (cmpFlt === 'exp' ? half(r) : r.drop));
+  if (cmpSel && !R.some(r => r.key === cmpSel)) cmpSel = null;
+  const at = D.at ? new Date(D.at) : null, atTxt = at ? (cmpDay(at.getTime()) === cmpDay() ? '' : (at.getMonth() + 1) + '/' + at.getDate() + ' ') + String(at.getHours()).padStart(2, '0') + ':' + String(at.getMinutes()).padStart(2, '0') : '—';
+  let h = '', cat = '', pkw = '';
+  list.forEach(r => {
+    if (r.cat !== cat) { cat = r.cat; pkw = ''; h += `<tr class="cx-cat"><td colspan="${ids.length + 2}"><span>${esc(cat)}</span></td></tr>`; }
+    const same = r.kw === pkw; pkw = r.kw;
+    const vals = Object.values(r.P).map(p => p.now).concat(r.us != null ? [r.us] : []), lo = Math.min(...vals), hi = Math.max(...vals), lh = v => vals.length < 2 || lo === hi ? '' : v === lo ? ' lo' : v === hi ? ' hi' : '';
+    h += `<tr data-cxk="${esc(r.key)}" class="${cmpSel === r.key ? 'sel' : ''}${same ? ' cx-sub' : ''}" tabindex="0"><td><b class="pn">${esc(cmpNm(r.kw))}</b><span class="op">${esc(r.k)}</span></td><td class="us${r.us != null ? lh(r.us) : ''}">${r.us != null ? won(r.us) : '<span class="cx-so">품절</span>'}</td>${ids.map(i => { const p = r.P[i]; if (!p) return '<td class="na">—</td>'; const df = r.us != null ? p.now - r.us : null;
+      return `<td class="${lh(p.now).trim()}">${won(p.now)}<span class="s">${df != null ? `<span class="${df > 0 ? 'up' : df < 0 ? 'dn' : ''}">${cmpSg(df)}</span>` : ''}${p.ch ? ` <span class="ch2 ${p.ch < 0 ? 'dn' : 'up'}">${p.ch < 0 ? '↓' : '↑'}${Math.abs(p.ch).toLocaleString('ko-KR')}</span>` : ''}</span></td>`; }).join('')}</tr>`;
+  });
+  const sel = R.find(r => r.key === cmpSel), sIds = sel ? ids.filter(i => sel.P[i]) : [];
+  const med = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 20) * 10) : null; };
+  const det = sel ? `<div class="cx-det open" id="cx-det" role="dialog" aria-label="가격 변화"><div class="cx-dh"><h3>${esc(cmpNm(sel.kw))} ${esc(sel.k)} · 30일</h3><button type="button" class="cx-x" data-cxx aria-label="닫기">✕</button></div>
+      <div class="cx-mu">우리 ${sel.us != null ? won(sel.us) : '품절'}${sIds.length ? ` · 다른 가게 가운데 값 ${won(med(sIds.map(i => sel.P[i].now)))}` : ''}</div>${cmpChart(D, sel, sIds)}</div>`
+    : `<div class="cx-det" id="cx-det"><h3>가격 변화</h3><div class="cx-mu cx-c">가격표에서 줄을 누르면 30일 동안 가게마다 가격이 어떻게 바뀌었는지 보여요</div></div>`;
+  const kn = k => { const i = k.indexOf('|'); return esc(cmpNm(k.slice(0, i))) + ' ' + esc(k.slice(i + 1)); };
+  const al = `<div class="cx-box"><h3>🔔 최근 7일 가격 변화 <span class="cx-r">${A.length}건</span></h3>${A.length ? `<ul class="cx-al">${A.map(a => `<li data-cxal="${esc(a.key)}" tabindex="0"><i class="${a.to < a.from ? 'i-dn' : 'i-up'}">${a.to < a.from ? '↓' : '↑'}</i><div>${esc(D.st[a.id].n)} · ${kn(a.key)} <span class="nw">${won(a.from)} → ${won(a.to)}</span><div class="t">${+a.d.slice(5, 7)}/${+a.d.slice(8)}</div></div></li>`).join('')}</ul>` : '<div class="cx-mu cx-c">최근 7일 동안 값이 바뀐 곳이 없어요</div>'}</div>`;
+  box.innerHTML = `<div class="cx-tiles"><div class="cx-tile"><span>마지막 확인</span><b>${esc(atTxt)}</b><small>${esc(D.by || '')}</small></div>
+    <button type="button" class="cx-tile${cmpFlt === 'exp' ? ' on' : ''}" data-cxf="exp"><span>우리가 더 비싼 품목</span><b class="up">${nExp}</b><small>더 싼 곳 2곳 이상</small></button>
+    <button type="button" class="cx-tile${cmpFlt === 'drop' ? ' on' : ''}" data-cxf="drop"><span>값을 내린 경쟁 가게</span><b class="dn">${nDrop}</b><small>30일 전보다</small></button>
+    <div class="cx-tile"><span>지켜보는 가게</span><b>${ids.length}</b><small>품목 ${Object.keys(D.ours).length}</small></div></div>
+    <div class="cx-two"><div class="cx-box"><div class="cx-hd"><h3>가격표 <span class="cx-r">가게 ${ids.length}곳 · ${list.length}줄</span></h3><div class="cx-chips"><button type="button" class="cx-chip${cmpFlt === 'all' ? ' on' : ''}" data-cxf="all">전체</button><button type="button" class="cx-chip${cmpFlt === 'exp' ? ' on' : ''}" data-cxf="exp">우리가 더 비싼 품목</button><button type="button" class="cx-chip${cmpFlt === 'drop' ? ' on' : ''}" data-cxf="drop">값을 내린 경쟁 가게</button></div><button type="button" class="btn cx-xl" id="cx-xl">엑셀 내려받기</button></div>
+    ${list.length ? `<div class="cx-tw"><table class="cx-t"><thead><tr><th>품목 · 옵션</th><th class="us">🌿 허브아이</th>${ids.map(i => `<th>${esc(D.st[i].n)}</th>`).join('')}</tr></thead><tbody>${h}</tbody></table></div>` : '<div class="cx-mu cx-c">해당하는 품목이 없어요</div>'}
+    <div class="cx-lg"><span style="--c:var(--cx-loT)">그 줄에서 가장 싼 곳</span><span style="--c:var(--cx-hiT)">가장 비싼 곳</span><span>+/− 우리와 차이 · ↓↑ 30일 전보다 · — 안 파는 곳</span></div><div class="cx-mu">옆으로 밀면 다른 가게가 보여요 · 줄을 누르면 가격 변화 그래프</div></div>
+    <div class="cx-side">${det}${al}</div></div><div class="cx-ov${sel ? ' open' : ''}" data-cxx></div>`;
+  cmpFloat(!!sel);
+}
+// 좁은 화면(≤1100px)에서 고른 줄의 그래프는 오른쪽 옆 창으로 (body 바로 아래 #cx-float — 위 칸의 transform에 묶이지 않게)
+function cmpFloat(on) {
+  let f = $('cx-float'); const narrow = matchMedia('(max-width:1100px)').matches;
+  if (!on || !narrow) { if (f) f.innerHTML = ''; return; }
+  if (!f) { f = document.createElement('div'); f.id = 'cx-float'; f.className = 'cx-fl'; document.body.appendChild(f); }
+  const d = $('cx-det'), o = document.querySelector('#hcmp .cx-ov'); f.innerHTML = ''; if (o) f.appendChild(o); if (d) f.appendChild(d);
+}
+window.addEventListener('resize', () => { if (cmpSel && cmpOpen()) { clearTimeout(cmpFloat._t); cmpFloat._t = setTimeout(cmpRender, 150); } });
+async function cmpXlsx() {
+  const D = cmpDoc(); if (!D) return; const R = cmpRows(D), ids = cmpCols(D, R);
+  const aoa = [['분류', '품목', '옵션', '허브아이'].concat(ids.map(i => D.st[i].n))].concat(R.map(r => [r.cat, cmpNm(r.kw), r.k, r.us != null ? r.us : '품절'].concat(ids.map(i => r.P[i] ? r.P[i].now : ''))));
+  const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [{ wch: 18 }, { wch: 18 }, { wch: 10 }, { wch: 11 }].concat(ids.map(() => ({ wch: 13 })));
+  const ws2 = XLSX.utils.aoa_to_sheet([['가게', '주소', '확인한 때']].concat(ids.map(i => [D.st[i].n, D.st[i].url || '', D.st[i].at ? new Date(D.st[i].at).toLocaleString('ko-KR') : ''])));
+  ws2['!cols'] = [{ wch: 18 }, { wch: 44 }, { wch: 22 }];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, '업체별 비교'); XLSX.utils.book_append_sheet(wb, ws2, '가게');
+  const nm = '업체별비교_' + cmpDay() + '.xlsx';
+  try { await saveFile(nm, new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); shareToast(nm + ' 로 내려받았어요'); }
+  catch (e) { if (e && e.code === 'declined') return; shareToast('내려받지 못했어요: ' + ((e && e.message) || e)); }
+}
+document.addEventListener('click', e => {
+  const box = e.target.closest && e.target.closest('#hcmp,#cx-float'); if (!box) return; const t = e.target.closest('[data-cxf],[data-cxk],[data-cxoff],[data-cxx],[data-cxal],#cx-xl'); if (!t) return;
+  if (t.id === 'cx-xl') { cmpXlsx(); return; }
+  if (t.dataset.cxf) { cmpFlt = t.dataset.cxf; cmpRender(); return; }
+  if (t.dataset.cxoff) { cmpOff[t.dataset.cxoff] = !cmpOff[t.dataset.cxoff]; cmpRender(); return; }
+  if (t.hasAttribute('data-cxx')) { cmpSel = null; cmpRender(); return; }
+  const k = t.dataset.cxk || t.dataset.cxal; if (k) { cmpSel = cmpSel === k && t.dataset.cxk ? null : k; cmpOff = {}; cmpRender(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && cmpSel && cmpOpen()) { cmpSel = null; cmpRender(); return; }
+  if (e.key === 'Enter' && e.target.closest && e.target.closest('#hcmp,#cx-float') && (e.target.dataset.cxk || e.target.dataset.cxal)) { e.preventDefault(); e.target.click(); }
+});
+// 도우미가 보낸 가격 받기 → 공용 저장소에 합치기 (값이 바뀐 날만 기록 · 가게마다 40번까지)
+async function cmpTake(d) {
+  const x = d.data, num = v => (typeof v === 'number' && isFinite(v) && v > 0 && v < 1e7) ? Math.round(v) : null, sk = s => String(s || '').replace(/[|\/]/g, ' ').trim();
+  if (!x || typeof x.ours !== 'object' || !Array.isArray(x.stores)) throw new Error('자료 모양이 달라요');
+  const old = cmpDoc() || {}, day = cmpDay(), H = JSON.parse(JSON.stringify(old.hist || {})), ours = {}, st = {}, cur = {};
+  const addH = (k, p) => { const h = H[k] || (H[k] = {}); delete h[day]; const ds = Object.keys(h).sort(); if (!ds.length || h[ds[ds.length - 1]] !== p) h[day] = p; const all = Object.keys(h).sort(); all.slice(0, Math.max(0, all.length - 40)).forEach(z => delete h[z]); };
+  Object.keys(x.ours).slice(0, 200).forEach(kw0 => { const kw = sk(kw0).slice(0, 40), o = x.ours[kw0]; if (!kw || !o || typeof o !== 'object') return;
+    Object.keys(o).slice(0, 30).forEach(k0 => { const k = sk(k0).slice(0, 20), v = o[k0] || {}; if (!k) return; const p = num(v.p) || 0; (ours[kw] || (ours[kw] = {}))[k] = { p, so: v.so ? 1 : 0 }; if (p && !v.so) addH('hi|' + kw + '|' + k, p); }); });
+  x.stores.slice(0, 40).forEach(s => { const id = String(s && s.id || '').replace(/[^\w.-]/g, '').slice(0, 40); if (!id || id === 'hi' || !s.p || typeof s.p !== 'object') return;
+    st[id] = { n: String(s.n || id).slice(0, 40), at: num(s.at) || Date.now(), url: /^https:\/\/(smartstore|brand)\.naver\.com\//.test(s.url || '') ? String(s.url).slice(0, 120) : '' };
+    Object.keys(s.p).forEach(k0 => { const i = k0.indexOf('|'); if (i < 0) return; const kw = sk(k0.slice(0, i)).slice(0, 40), k = sk(k0.slice(i + 1)).slice(0, 20), p = num(s.p[k0]); if (!p || !ours[kw] || !ours[kw][k]) return; cur[id + '|' + kw + '|' + k] = p; addH(id + '|' + kw + '|' + k, p); }); });
+  Object.keys(H).forEach(hk => { const id = hk.slice(0, hk.indexOf('|')); if (id !== 'hi' && !st[id]) delete H[hk]; });
+  await stockWrite(CMP_ID, { kind: 'bizcmp', name: '__bizcmp', at: new Date().toISOString(), by: cmpWho(), ver: String(x.ver || '').slice(0, 12), ours, st, cur, hist: H });
+  return Object.keys(st).length;
+}
+async function cmpGot(d) {
+  const ack = m => window.postMessage(Object.assign({ h5x: 'bizcmpok', id: d.id }, m), location.origin);
+  if (cmpDone.has(d.id)) { ack({ n: 0 }); return; }
+  if (!cmpLoaded) { cmpPend = d; return; }
+  cmpDone.add(d.id);
+  try { const n = await cmpTake(d); ack({ n }); shareToast(`업체별 비교에 가게 ${n}곳 가격을 올렸어요`); try { navGo({ t: 'market', sub: 'cmp' }); } catch (e) {} cmpRender(); }
+  catch (e) { cmpDone.delete(d.id); ack({ err: '사이트에 넣지 못했어요: ' + ((e && (e.message || e.code)) || e) }); }
+}
+function cmpOnStock() { const first = !cmpLoaded; cmpLoaded = true; if (cmpPend) { const d = cmpPend; cmpPend = null; cmpGot(d); } if (first) window.postMessage({ h5x: 'bizready' }, location.origin); if (cmpOpen()) cmpRender(); }
+window.addEventListener('message', e => { if (e.source !== window || !e.data || typeof e.data !== 'object') return; if (e.data.h5x === 'bizcmp' && e.data.id && e.data.data) cmpGot(e.data); });
 
 // ---------- 규칙 불러오기 ----------
 function srcLabel(t) { $('rulesrc').textContent = t; }

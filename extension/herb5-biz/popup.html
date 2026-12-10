@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>허브아이 업체별 비교</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f3;--card:#fff;--ink:#1d2620;--mute:#68736c;--line:#e1e7e2;--soft:#f1f5f2;--acc:#2f6b45;--acc2:#e5f1e9;--red:#c92a2a;--red2:#fdecec;--blue:#1971c2}
+@media (prefers-color-scheme:dark){:root{--bg:#121714;--card:#1a211d;--ink:#e6ece8;--mute:#9aa69f;--line:#2c3730;--soft:#212a24;--acc:#4fb07a;--acc2:#1c3326;--red:#ff6b6b;--red2:#3a1f1f;--blue:#5aa2e6}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;width:380px;background:var(--card);color:var(--ink);font:14px/1.5 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all}
+.ph{display:flex;align-items:baseline;gap:6px;padding:12px 14px 8px}.ph b{font-size:15px}.ph small{color:var(--mute);font-size:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 10px 8px}
+.tabs button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--soft);color:var(--mute);border-radius:9px;padding:7px 4px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pb{padding:4px 14px 14px;display:flex;flex-direction:column;gap:10px;max-height:500px;overflow:auto;scrollbar-width:thin}
+.in{display:flex;gap:6px}.in input{flex:1;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:9px 10px}
+.btn{font:inherit;font-size:14px;font-weight:700;border-radius:9px;padding:9px 12px;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink);white-space:nowrap}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.hint{font-size:12.5px;color:var(--mute)}
+.prog{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 10px;background:var(--soft);border-radius:9px}
+.prog span{flex:1}.prog .x{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:2px 8px;cursor:pointer}
+.err{color:var(--red);font-size:13px;background:var(--red2);border-radius:9px;padding:8px 10px}
+.spin{display:inline-block;flex:none;width:13px;height:13px;border:2px solid var(--acc);border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.store{display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;background:var(--acc2)}
+.store b{flex:1}.store small{color:var(--mute);font-size:12px;white-space:nowrap}
+.it{border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.ih{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--soft)}
+.ih b{flex:1;font-size:14px}.ih .src{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.op{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:6px 10px;border-top:1px solid var(--line);font-size:13.5px;align-items:center}
+.op .p{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.d{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.d.up{color:var(--red)}.d.dn{color:var(--blue)}.d.eq{color:var(--mute)}
+.from{font-size:11.5px;color:var(--mute);padding:0 10px 7px}
+.skip{font-size:12.5px;color:var(--mute);background:var(--soft);border-radius:9px;padding:8px 10px}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.tag.so{background:var(--red2);color:var(--red)}.tag.on{background:var(--acc2);color:var(--acc)}
+.tg{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 8px;cursor:pointer;white-space:nowrap}
+.tg.in{background:var(--acc);border-color:var(--acc);color:#fff}
+.op.off{color:var(--mute)}
+.sl{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+.sl b{flex:1;cursor:pointer}.sl small{color:var(--mute);font-size:12px;white-space:nowrap}
+.ic{font:inherit;width:30px;height:30px;flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;display:grid;place-items:center;padding:0}
+.ic.arm{background:var(--red);border-color:var(--red);color:#fff}
+.empty{color:var(--mute);font-size:13px;text-align:center;padding:24px 8px}
+.toast{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:#222;color:#fff;font-size:13px;padding:8px 14px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:calc(100% - 24px);text-align:center}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+</style></head><body>
+<div class="ph"><b>업체별 비교 도우미</b><small id="ver"></small></div>
+<div class="tabs"><button type="button" class="on" data-t="add">🔗 주소 넣기</button><button type="button" data-t="mine">🌿 우리 품목</button><button type="button" data-t="stores" id="t-st">🏪 가게</button></div>
+<div id="run" class="hidden" style="padding:0 14px 6px"></div>
+<div class="pb" id="p-add">
+  <div class="in"><input id="url" placeholder="스마트스토어 가게나 상품 주소" aria-label="가게나 상품 주소"><button class="btn pri" id="go" type="button">읽기</button></div>
+  <div class="hint">스마트스토어 가게 첫 화면 주소나 상품 주소를 붙여 넣어요. 상품 주소면 그 가게 상품을 전부 읽어요.</div>
+  <div id="res"></div>
+</div>
+<div class="pb hidden" id="p-mine"></div>
+<div class="pb hidden" id="p-stores"></div>
+<div class="toast" id="toast"></div>
+<script src="common.js"></script>
+<script src="popup.js"></script>
+</body></html>
