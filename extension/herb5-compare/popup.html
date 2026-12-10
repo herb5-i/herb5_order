@@ -52,6 +52,13 @@ label{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12.5px;cu
 .btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 10px;font-size:12.5px;white-space:nowrap}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
 .rk{font-weight:700;white-space:nowrap}
+.tg{font-size:10.5px;border:1px solid var(--line);color:var(--mute);border-radius:5px;padding:0 4px;margin-left:4px;font-weight:400}
+.run .sub{font-size:11.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{margin-top:6px;font-size:11.5px;color:var(--mute)}
+#kws li{grid-template-columns:20px minmax(0,1fr) auto}
+#kws li.off{opacity:.5}
+#kws input{margin:0;width:16px;height:16px;accent-color:var(--acc)}
+#kws .op{display:block;color:var(--mute);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toast{position:fixed;left:12px;right:12px;bottom:10px;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 10px;font-size:12.5px;text-align:center;display:none;z-index:5}
 .toast.on{display:block}
 </style></head>
@@ -59,19 +66,20 @@ label{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12.5px;cu
 <div class="hd"><img src="icons/icon32.png" alt=""><b>허브아이 비교 도우미</b><span id="ver"></span></div>
 <div class="tabs" role="tablist">
  <button data-tab="fav" role="tab">⭐ 즐겨찾기<em id="favn"></em></button>
- <button data-tab="kw" role="tab">📊 검색어<em id="kwn"></em></button>
+ <button data-tab="sell" role="tab">🌿 판매중<em id="kwn"></em></button>
  <button data-tab="set" role="tab">⚙ 설정</button>
 </div>
 
 <div class="pane" id="p-fav">
  <div class="sec"><p class="sh">지금 화면</p><div class="now" id="now"></div><div id="runbox"></div></div>
- <div class="sec"><p class="sh">즐겨찾기<span class="r" id="favh"></span></p><ul class="list" id="favl"></ul>
+ <div class="sec"><p class="sh">비교할 가게<span class="r" id="favh"></span></p><ul class="list" id="favl"></ul>
   <button class="lnk" id="bmo">📁 크롬 북마크 폴더에서 한꺼번에 넣기</button>
   <div class="bm" id="bm"><select id="bmf" aria-label="북마크 폴더"></select><button class="btn pri" id="bmgo">넣기</button></div></div>
 </div>
 
-<div class="pane" id="p-kw">
- <div class="sec"><p class="sh">모은 검색어<span class="r mu">가게 수 · 허브아이 순위</span></p><ul class="list" id="kws"></ul></div>
+<div class="pane" id="p-sell">
+ <div class="sec"><p class="sh">기준 가게</p><div class="now" id="home"></div></div>
+ <div class="sec"><p class="sh">판매중 품목<span class="r mu">체크한 품목만 찾아요</span></p><ul class="list" id="kws"></ul><div class="mu" id="selln" style="margin-top:6px"></div></div>
 </div>
 
 <div class="pane" id="p-set">

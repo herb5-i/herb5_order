@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const X = {};
-  X.VER = '0.3.0';
+  X.VER = '0.4.0';
   X.DEF = { ours: ['허브아이'], open: true, auto: true };
   X.MAX_HIST = 300;
 
@@ -147,6 +147,7 @@
     if (/(^|\.)search\.shopping\.naver\.com$/.test(h) && /\/(search|ns\/search)/.test(p)) return 'search';
     if (/(^|\.)shopping\.naver\.com$/.test(h) && /search/.test(p) && X.searchQuery(loc)) return 'search';
     if (/(^|\.)(smartstore|brand)\.naver\.com$/.test(h) && /\/products\/\d+/.test(p)) return 'product';
+    if (/(^|\.)(smartstore|brand)\.naver\.com$/.test(h) && X.storeId(loc.href)) return 'store';
     return ''; };
 
   // 검색 결과를 저장할 모양 (위 40개만 · 꼭 필요한 칸만)
@@ -154,7 +155,34 @@
     const us = L.find(x => x.o); return { at: Date.now(), q: res.q, n: L.length, rank: us ? us.pos : null, list: L }; };
 
   // 즐겨찾기 주소: 물음표 뒤(추적 글자)는 빼요 · 검색 결과는 검색어만 남겨요
-  X.favUrl = u => { try { const x = new URL(u); if (/search/.test(x.pathname) && x.searchParams.get('query')) return x.origin + x.pathname + '?query=' + encodeURIComponent(x.searchParams.get('query')); return x.origin + x.pathname; } catch (e) { return String(u || ''); } };
+  // ---------- 가게 화면 (가게 첫 화면 · 전체 상품 · 가게 안 검색) ----------
+  X.HOME = 'https://smartstore.naver.com/herbi';   // 기준 = 허브아이 스마트스토어
+  const NOT_STORE = new Set(['main', 'i', 'inflow', 'search', 'products', 'category', 'm', 'v', 'sell', 'seller']);
+  X.storeId = u => { try { const x = new URL(u); if (!/(^|\.)(smartstore|brand)\.naver\.com$/.test(x.hostname)) return ''; const seg = x.pathname.split('/').filter(Boolean);
+    if (!seg.length || NOT_STORE.has(seg[0].toLowerCase()) || seg.includes('products')) return ''; return /^[\w.-]+$/.test(seg[0]) ? seg[0] : ''; } catch (e) { return ''; } };
+  X.storeOf = u => { try { const x = new URL(u), seg = x.pathname.split('/').filter(Boolean); return seg[0] && !NOT_STORE.has(seg[0].toLowerCase()) ? seg[0] : ''; } catch (e) { return ''; } };
+  X.storeHome = u => { const id = X.storeOf(u); try { return id ? new URL(u).origin + '/' + id : ''; } catch (e) { return ''; } };
+  // 가게 화면에 보이는 상품 링크 모으기: 이름 · 가격 · 주소
+  X.readStore = (doc, loc) => {
+    const id = X.storeOf(loc.href), out = { type: 'store', id, name: '', q: X.searchQuery(loc), list: [] }, seen = {};
+    const og = doc.querySelector('meta[property="og:site_name"],meta[property="og:title"]'); out.name = ((og && og.content) || doc.title || '').split(/\s*[:|]\s*/)[0].trim();
+    doc.querySelectorAll('a[href*="/products/"]').forEach(a => { const m = (a.href || '').match(/\/([\w.-]+)\/products\/(\d+)/); if (!m || m[1] !== id) return;
+      const no = m[2]; const img = a.querySelector('img[alt]'); let name = (a.getAttribute('aria-label') || a.title || '').trim();
+      const txt = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!name) name = txt.replace(/[0-9,]+\s*원.*$/, '').replace(/^(BEST|NEW|HOT|무료배송|오늘출발|\d+%)\s*/gi, '').trim();
+      if (!name && img) name = img.alt.trim();
+      const pm = txt.match(/([0-9][0-9,]{2,})\s*원/g); const price = pm ? Math.min(...pm.map(x => +x.replace(/[^0-9]/g, '')).filter(v => v >= 100)) : null;
+      const o = seen[no]; if (o) { if (!o.name && name) o.name = name; if (o.price == null && price) o.price = price; return; }
+      seen[no] = { no, url: location.origin + '/' + id + '/products/' + no, name: name.slice(0, 80), price: isFinite(price) ? price : null }; out.list.push(seen[no]); });
+    out.list = out.list.filter(x => x.name); out.ok = out.list.length > 0; return out; };
+  // 이 상품 이름이 그 품목(검색어)인가요? 맞으면 점수 (높을수록 잘 맞아요)
+  const ALIAS = [['바질', '바실'], ['자스민', '쟈스민'], ['로즈마리', '로즈메리'], ['캐모마일', '카모마일'], ['레몬밤', '레몬바암']];
+  X.kwScore = (name, kw) => { const n = X.norm(name), k = X.norm(kw); if (!k) return 0; const ks = [k]; ALIAS.forEach(g => { if (g.includes(k)) g.forEach(x => ks.push(x)); });
+    if (!ks.some(x => n.includes(x))) return 0; let sc = 10; if (ks.includes(X.norm(X.kwOf(name)))) sc += 10;
+    if (/세트|모둠|모음|혼합|선물|씨앗|모종|화분|건조|가루|차$|티백|오일|비누|향초/.test(name) && !/세트|모둠|모음|혼합|선물|씨앗|모종|화분|건조|가루|티백|오일/.test(kw)) sc -= 8;
+    return sc - Math.min(5, Math.floor(n.length / 12)); };
+  X.favKind = u => { try { return X.pageType(new URL(u)); } catch (e) { return ''; } };
+  X.favUrl = u => { try { const x = new URL(u); if (X.storeId(u)) return X.storeHome(u); if (/search/.test(x.pathname) && x.searchParams.get('query')) return x.origin + x.pathname + '?query=' + encodeURIComponent(x.searchParams.get('query')); return x.origin + x.pathname; } catch (e) { return String(u || ''); } };
   X.favOk = u => { try { const x = new URL(u); return x.protocol === 'https:' && !!X.pageType(x); } catch (e) { return false; } };
   globalThis.H5X = X;
 })();

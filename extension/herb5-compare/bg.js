@@ -22,22 +22,70 @@ async function readOne(url) {
   await sleep(400); try { await chrome.tabs.remove(tab.id); } catch (e) {}
   return res;
 }
+// 기준 가게(허브아이)에서 파는 품목 → 즐겨찾기 가게마다 같은 품목을 찾아 옵션 가격 읽기
+const catUrl = home => home.replace(/\/+$/, '') + '/category/ALL';
+async function readStoreList(home) { let r = await readOne(catUrl(home)); if (!r.ok || !(r.list || []).length) r = await readOne(home); return r; }
+function pick(list, kw, kwOf) { let best = null, bs = 0; (list || []).forEach(x => { let sc = X.kwScore(x.name, kw); if (kwOf[x.no] === kw) sc += 10; if (sc > bs) { bs = sc; best = x; } }); return bs >= 8 ? best : null; }
 async function runAll(only) {
   RUN.on = true; RUN.stop = false;
-  const { fav } = await X.get('fav'); const F = Array.isArray(fav) ? fav : [];
-  const list = F.filter(f => X.favOk(f.url) && (!only || only.includes(f.url))).slice(0, 50);
-  let done = 0, good = 0; await prog({ on: true, total: list.length, done, good, now: '' });
-  for (const f of list) {
+  const v = await X.get(['fav', 'cfg', 'sell', 'kwOf']); const cfg = Object.assign({}, X.DEF, v.cfg || {}), home = X.storeHome(cfg.home || X.HOME) || X.HOME, kwOf = v.kwOf || {};
+  const F = (Array.isArray(v.fav) ? v.fav : []).filter(f => X.favOk(f.url) && X.storeOf(f.url) !== X.storeOf(home) && (!only || only.includes(f.url))).slice(0, 50);
+  const total = 1 + F.length; let done = 0, good = 0;
+  const P = (now, sub) => prog({ on: true, total, done, good, now: now || '', sub: sub || '' });
+  // ① 기준 가게: 상품 목록 → 품목마다 옵션 가격
+  await P('허브아이 (기준)', '상품 목록 읽는 중');
+  let sell = v.sell && v.sell.list ? v.sell : { list: [] };
+  const r0 = await readStoreList(home);
+  if (r0.ok && (r0.list || []).length) {
+    const old = {}; (sell.list || []).forEach(x => { old[x.no] = x; });
+    sell = { at: Date.now(), id: r0.id || X.storeOf(home), name: r0.name || '허브아이', url: home, list: r0.list.map(x => Object.assign({}, old[x.no] || {}, { no: x.no, url: x.url, name: x.name, kw: (old[x.no] && old[x.no].kwSet) ? old[x.no].kw : (kwOf[x.no] || X.kwOf(x.name)), price: x.price })) };
+    const seen = new Set(Object.values(old).map(x => x.kw)), nOff = sell.list.filter(x => x.kw && !seen.has(x.kw) && /세트|선물|모둠|모음|혼합|씨앗|모종|화분/.test(x.name)).map(x => x.kw);
+    if (nOff.length) { cfg.selloff = [...new Set((cfg.selloff || []).concat(nOff))]; const { cfg: c0 } = await X.get('cfg'); await X.set({ cfg: Object.assign({}, X.DEF, c0 || {}, { selloff: cfg.selloff }) }); }
+    await X.set({ sell });
+    const L = sell.list.filter(x => x.kw && !(cfg.selloff || []).includes(x.kw));
+    let i = 0;
+    for (const x of L) { if (RUN.stop) break; i++;
+      if (x.at && Date.now() - x.at < 20 * 3600e3) continue;
+      kwOf[x.no] = x.kw; await X.set({ kwOf });
+      await P('허브아이 (기준)', x.kw + ' 읽는 중 ' + i + '/' + L.length);
+      const r = await readOne(x.url);
+      if (r.ok) { x.at = Date.now(); x.opts = r.opts || {}; x.price = r.price || x.price; await X.set({ sell }); }
+      await sleep(1500 + Math.random() * 1500); }
+    good++;
+  } else { sell.err = r0.why || '상품 목록을 못 읽었어요'; sell.errAt = Date.now(); await X.set({ sell }); }
+  done++;
+  const kws = [...new Set((sell.list || []).map(x => x.kw).filter(k => k && !(cfg.selloff || []).includes(k)))];
+  // ② 즐겨찾기 가게들
+  for (const f of F) {
     if (RUN.stop) break;
-    await prog({ on: true, total: list.length, done, good, now: f.name || f.title || f.url });
-    const r = await readOne(f.url);
+    const nm = f.name || f.title || f.url, kind = X.favKind(f.url); let last;
+    await P(nm, '');
+    if (kind === 'store') {
+      const sh = X.storeHome(f.url), rs = await readStoreList(sh);
+      if (!rs.ok) last = { at: Date.now(), ok: false, type: 'store', why: rs.why || '가게 상품 목록을 못 읽었어요' };
+      else { const items = {}; let n = 0, k = 0;
+        if (rs.name) f.name = rs.name;
+        for (const kw of kws) { if (RUN.stop) break; k++;
+          await P(f.name || nm, kw + ' 찾는 중 ' + k + '/' + kws.length);
+          let hit = pick(rs.list, kw, kwOf);
+          if (!hit) { await sleep(1200); const rq = await readOne(sh + '/search?q=' + encodeURIComponent(kw)); if (rq.ok) hit = pick(rq.list, kw, kwOf); }
+          if (!hit) { items[kw] = null; continue; }
+          kwOf[hit.no] = kw; await X.set({ kwOf }); await sleep(1500 + Math.random() * 1500);
+          const rp = await readOne(hit.url);
+          items[kw] = rp.ok ? { url: hit.url, name: hit.name.slice(0, 60), price: rp.price || hit.price, n: Object.keys(rp.opts || {}).length } : { url: hit.url, name: hit.name.slice(0, 60), price: hit.price, bad: 1 };
+          if (rp.ok) n++; }
+        last = { at: Date.now(), ok: true, type: 'store', n, items, all: (rs.list || []).length }; }
+    } else {
+      const r = await readOne(f.url);
+      last = r.ok ? { at: Date.now(), ok: true, type: r.type, price: r.price, n: r.opts ? Object.keys(r.opts).length : (r.n || 0), rank: r.rank, kw: r.kw } : { at: Date.now(), ok: false, why: r.why || '가격을 읽지 못했어요' };
+      if (r.ok && r.store) f.name = r.store; if (r.ok && r.title) f.title = r.title;
+    }
     const { fav: F2 } = await X.get('fav'); const g = (F2 || []).find(x => x.url === f.url);
-    if (g) { g.last = r.ok ? { at: Date.now(), ok: true, type: r.type, price: r.price, n: r.opts ? Object.keys(r.opts).length : (r.n || 0), rank: r.rank, kw: r.kw } : { at: Date.now(), ok: false, why: r.why || '가격을 읽지 못했어요' };
-      if (r.ok && r.store) g.name = r.store; if (r.ok && r.title) g.title = r.title; await X.set({ fav: F2 }); }
-    done++; if (r.ok) good++;
-    await prog({ on: true, total: list.length, done, good, now: '' });
-    if (done < list.length && !RUN.stop) await sleep(3000 + Math.random() * 2000);
+    if (g) { g.last = last; if (f.name) g.name = f.name; if (f.title) g.title = f.title; await X.set({ fav: F2 }); }
+    done++; if (last.ok) good++;
+    await P('', '');
+    if (done < total && !RUN.stop) await sleep(3000 + Math.random() * 2000);
   }
-  await prog({ on: false, total: list.length, done, good, stopped: RUN.stop, end: Date.now() });
+  await prog({ on: false, total, done, good, stopped: RUN.stop, end: Date.now() });
   RUN.on = false;
 }

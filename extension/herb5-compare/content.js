@@ -16,7 +16,7 @@
     const opts = {};
     if (p.opts && p.opts.length) p.opts.forEach(o => { const k = X.optKey(o.n) || X.optKey(p.title); if (k && opts[k] == null) opts[k] = p.price + (o.add || 0); });
     else { const k = X.optKey(p.title); if (k) opts[k] = p.price; }
-    e.stores[mk] = { m: p.store, o: X.isOurs(p.store, S.cfg.ours) ? 1 : 0, url: p.url, at: Date.now(), src: 'page', opts, base: { t: p.title.slice(0, 80), p: p.price, k: X.optKey(p.title) } };
+    e.stores[mk] = { m: p.store, o: X.isOurs(p.store, S.cfg.ours) || X.storeOf(location.href) === X.storeOf(S.cfg.home || X.HOME) ? 1 : 0, url: p.url, at: Date.now(), src: 'page', opts, base: { t: p.title.slice(0, 80), p: p.price, k: X.optKey(p.title) } };
   }
   // 검색 결과 → 가게마다 기본 가격 · 우리 순위 기억 (상품 화면에서 본 옵션 값은 그대로 둬요)
   function rememberSearch(res) {
@@ -82,6 +82,7 @@
   li .s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   li .p{font-weight:700;white-space:nowrap}
   li.ours{background:var(--acc2);font-weight:700}
+  li.pin{margin-bottom:5px;outline:1px solid var(--acc);outline-offset:-1px}
   li.here{background:var(--hl)}
   .tg{font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;white-space:nowrap;min-width:44px;text-align:center}
   .tg.up{background:var(--red2)}.tg.dn{background:var(--blu2)}.tg.us{background:var(--acc);color:#fff}.tg.eq{background:var(--soft);color:var(--mute)}
@@ -110,8 +111,8 @@
       return rk.now ? `<div class="big"><b>${rk.now}등</b>${rk.prev && rk.now ? `<span class="${d > 0 ? 'ok' : d < 0 ? 'up' : 'mu'}">${d > 0 ? '▲ ' + d + ' 올랐어요' : d < 0 ? '▼ ' + (-d) + ' 내려갔어요' : '전과 같아요'}</span>` : ''}</div><div class="note">${rk.today ? '오늘' : rk.day.slice(5).replace('-', '/')} ${X.hm(rk.at)}에 본 검색 결과</div>`
         : `<div class="empty">첫 화면(${rk.n || 40}개)에 허브아이가 없어요 · ${rk.today ? '오늘' : rk.day.slice(5).replace('-', '/')}</div>`; })() : `<div class="empty">‘${X.esc(S.kw)}’ 검색 결과를 열면 순위를 세요.</div>`}</div>`;
     h += `<div class="box"><div class="h3">옵션별 가격 비교</div>${keys.length ? `<div class="oc">${keys.map(k => `<button data-k="${X.esc(k)}" class="${k === S.key ? 'on' : ''}">${X.esc(k)}</button>`).join('')}</div>` : ''}
-      ${L.length ? `<ul>${L.map((x, i) => `<li class="${x.o ? 'ours' : ''}${here && x === here ? ' here' : ''}"><span class="n">${i + 1}</span><span class="s" title="${X.esc(x.m)}">${X.esc(x.m)}${here && x === here ? ' · 이 가게' : ''}</span><span class="p">${X.won(x.v)}</span>${x.o ? '<span class="tg us">우리</span>' : tag(x.v, usV) || '<span></span>'}</li>`).join('')}</ul>
-        <div class="note" style="margin-top:5px">비싼 곳부터 · ${X.esc(S.key)} 옵션끼리${miss.length ? ` · 이 옵션이 없는 곳: ${X.esc(miss.slice(0, 5).join(', '))}${miss.length > 5 ? ' 외 ' + (miss.length - 5) : ''}` : ''}${unk.length ? ` · ${X.esc(S.key)} 가격 모름 ${unk.length}곳(그 가게 상품 화면을 열면 알아요)` : ''}</div>`
+      ${L.length ? `<ul>${(us ? [us].concat(L.filter(x => x !== us)) : L).map((x, i) => `<li class="${x.o ? 'ours pin' : ''}${here && x === here ? ' here' : ''}"><span class="n">${x.o ? '📌' : us ? i : i + 1}</span><span class="s" title="${X.esc(x.m)}">${X.esc(x.m)}${here && x === here ? ' · 이 가게' : ''}</span><span class="p">${X.won(x.v)}</span>${x.o ? '<span class="tg us">우리</span>' : tag(x.v, usV) || '<span></span>'}</li>`).join('')}</ul>
+        <div class="note" style="margin-top:5px">${us ? '우리는 맨 위 고정 · ' : ''}다른 가게는 비싼 곳부터 · ${X.esc(S.key)} 옵션끼리${miss.length ? ` · 이 옵션이 없는 곳: ${X.esc(miss.slice(0, 5).join(', '))}${miss.length > 5 ? ' 외 ' + (miss.length - 5) : ''}` : ''}${unk.length ? ` · ${X.esc(S.key)} 가격 모름 ${unk.length}곳(그 가게 상품 화면을 열면 알아요)` : ''}</div>`
         : `<div class="empty">아직 모은 가격이 없어요. ‘${X.esc(S.kw)}’ 검색 결과나 다른 가게 상품 화면을 열면 저절로 모여요.</div>`}</div>`;
     const others = L.filter(x => !x.o).map(x => x.v), med = X.median(others);
     if (med != null && usV != null) h += `<div class="rec">💡 다른 가게 가운데 값 <b>${X.won(med)}</b> · 우리 <b>${X.won(usV)}</b> → ${usV > med ? `<span class="up">가운데보다 ${X.won(usV - med)} 비싸요</span>` : usV < med ? `<span class="dn">가운데보다 ${X.won(med - usV)} 싸요</span>` : '딱 가운데예요'}</div>`;
@@ -160,6 +161,14 @@
     if (!type) { if (host) { host.remove(); host = null; } return; }
     await load(); { const { fav, favRun } = await X.get(['fav', 'favRun']); S.isFav = (fav || []).some(f => f.url === X.favUrl(location.href)); S.favOn = !!(favRun && favRun.on); }
     let diag = { at: Date.now(), type, host: location.hostname };
+    if (type === 'store') {   // 가게 화면: 상품 목록만 읽어요 (비교 칸은 안 붙여요)
+      if (host) { host.remove(); host = null; }
+      if (!S.storeScrolled) { S.storeScrolled = 1; try { window.scrollTo(0, document.body.scrollHeight); setTimeout(() => window.scrollTo(0, 0), 600); } catch (e) {} }
+      const r = X.readStore(document, location); S.page = r; diag = Object.assign(diag, { via: 'store', ok: r.ok, n: r.list.length });
+      if (!r.ok) { diag.pg = X.diagPage(document); await X.set({ diag });
+        if ((S.retry = S.retryHref === location.href ? (S.retry || 0) + 1 : 1) <= 6) { S.retryHref = location.href; again(1500); } else tell({ ok: false, type, why: '가게 상품 목록을 못 읽었어요', diag }); return; }
+      if (S.storeTold !== location.href) { S.storeTold = location.href; await X.set({ diag }); setTimeout(() => { const r2 = X.readStore(document, location); tell({ ok: true, type, id: r2.id, name: r2.name, q: r2.q, list: r2.list.slice(0, 200) }); }, 1200); }
+      return; }
     if (type === 'product') { const p = X.readProduct(document, location); S.page = p; diag = Object.assign(diag, { via: p.via, ok: p.ok, title: !!p.title, price: p.price != null, store: !!p.store, opts: (p.opts || []).length });
       if (!p.ok) { diag.pg = X.diagPage(document); await X.set({ diag });   // 화면이 늦게 그려질 수 있어서 1.5초마다 6번까지 다시 읽어요
         if ((S.retry = S.retryHref === location.href ? (S.retry || 0) + 1 : 1) <= 6) { S.retryHref = location.href; again(1500); } else tell({ ok: false, type, diag }); return; }
@@ -182,6 +191,7 @@
   chrome.storage && chrome.storage.onChanged && chrome.storage.onChanged.addListener((ch, ar) => { if (ar !== 'local' || !ch.fav) return; const f = (ch.fav.newValue || []).some(x => x.url === X.favUrl(location.href)); if (f !== !!S.isFav) { S.isFav = f; if (host) render(); } });
   // 작은 창이 '지금 화면'을 물어보면 알려 줘요
   chrome.runtime && chrome.runtime.onMessage && chrome.runtime.onMessage.addListener((m, sd, reply) => { if (!m || m.t !== 'h5x-info') return; const p = S.page;
+    if (p && p.type === 'store') { reply({ type: 'store', ok: !!p.ok, id: p.id, store: p.name || p.id, n: p.list.length }); return; }
     reply(p ? { type: X.pageType(location), ok: !!p.ok, store: p.store || '', title: (p.title || '').slice(0, 80), price: p.price, n: p.type === 'product' && p.ok ? Object.keys(optsOfPage(p)).length : 0, q: p.q || '' } : { type: X.pageType(location), ok: false }); });
   run();
 })();

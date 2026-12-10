@@ -27,7 +27,7 @@ GitHub Pages로 열려요: https://herb5-i.github.io/herb5_order/
 | `firebase-config.js` | Firebase 연결값 (공개돼도 되는 값) |
 | `cafe24-worker/worker.js` | Cloudflare 워커 (카페24 · 네이버 API 중계). 사용자가 Cloudflare에 직접 붙여 넣어 배포해요 |
 | `firestore.rules` | Firestore 보안 규칙 |
-| `extension/herb5-compare/`, `ext/herb5-compare.zip` | **허브아이 비교 도우미**(크롬 확장 프로그램, PC만): 스마트스토어 상품 화면 · 네이버 쇼핑 검색 결과 옆에 옵션별 가격 · 순위 비교 칸. 사장님이 연 화면만 읽고 이 컴퓨터 크롬 안에만 저장. 고치면 zip 다시 만들기 · 버전 올리기 (`extension/README.md`) · 작은 창(popup) 메뉴 [⭐ 즐겨찾기] [📊 검색어] [⚙ 설정] · 즐겨찾기 [전부 가져오기] = bg.js가 뒤 탭으로 하나씩 열어 읽기 |
+| `extension/herb5-compare/`, `ext/herb5-compare.zip` | **허브아이 비교 도우미**(크롬 확장 프로그램, PC만): 스마트스토어 상품 화면 · 네이버 쇼핑 검색 결과 옆에 옵션별 가격 · 순위 비교 칸. 사장님이 연 화면만 읽고 이 컴퓨터 크롬 안에만 저장. 고치면 zip 다시 만들기 · 버전 올리기 (`extension/README.md`) · 작은 창(popup) 메뉴 [⭐ 즐겨찾기] [🌿 판매중] [⚙ 설정] · 기준 가게 허브아이(smartstore.naver.com/herbi, X.HOME) · 즐겨찾기 = 상품 · 검색 · **가게 첫 화면** · [전부 가져오기] = bg.js가 뒤 탭으로 ① 허브아이 상품 목록 · 옵션 가격(sell) ② 가게마다 판매중 품목(cfg.selloff 빼고)만 찾아 읽기 · 옆 칸은 📌 허브아이 맨 위 고정 |
 
 ## 고치는 순서 (매번 지켜 주세요)
 
