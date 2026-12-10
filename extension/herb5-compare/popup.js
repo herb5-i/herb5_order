@@ -119,8 +119,13 @@
     const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = '허브아이_가격비교_' + X.day() + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('내려받았어요'); };
   $('clr').onclick = async e => { if (!arm(e.currentTarget, '한 번 더 누르면 기록을 모두 지워요')) return; await X.set({ hist: [] }); toast('기록을 지웠어요'); };
-  $('diag').onclick = async () => { const v = await X.get(['diag', 'db', 'hist', 'fav']);
-    const t = JSON.stringify({ ver: X.VER, ua: navigator.userAgent.replace(/\([^)]*\)/, '(…)'), diag: v.diag || null, kw: Object.keys(v.db || {}).length, hist: (v.hist || []).length, fav: (v.fav || []).length }, null, 1);
+  $('diag').onclick = async () => { const v = await X.get(['diag', 'db', 'hist', 'fav', 'sell', 'favRun', 'cfg']);
+    // 손님 정보는 없어요: 가게 이름 · 상품 이름 · 가격 · 읽은 결과만
+    const sell = v.sell || {}, db = v.db || {};
+    const t = JSON.stringify({ ver: X.VER, ua: navigator.userAgent.replace(/\([^)]*\)/, '(…)'), diag: v.diag || null, run: v.favRun || null, off: (v.cfg || {}).selloff || [],
+      sell: { at: sell.at, err: sell.err, n: (sell.list || []).length, list: (sell.list || []).slice(0, 30).map(x => [x.name.slice(0, 40), x.kw, Object.keys(x.opts || {}).length]) },
+      fav: (v.fav || []).map(f => ({ u: f.url, n: f.name, last: f.last })),
+      db: Object.fromEntries(Object.entries(db).slice(0, 30).map(([k, e]) => [k, Object.values(e.stores || {}).map(s => s.m + (s.o ? '*' : '') + ':' + Object.keys(s.opts || {}).join('/'))])) }, null, 1);
     try { await navigator.clipboard.writeText(t); toast('복사했어요 · 대화에 붙여 넣어 주세요'); } catch (e) { toast('복사하지 못했어요'); } };
 
   chrome.storage.onChanged.addListener((ch, ar) => { if (ar !== 'local') return; if (ch.fav || ch.favRun || ch.cfg) drawFav(); if (ch.db || ch.hist || ch.diag || ch.cfg || ch.sell || ch.fav) draw(); if (ch.sell) drawFav(); });

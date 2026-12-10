@@ -63,7 +63,7 @@ async function runAll(only) {
     await P(nm, '');
     if (kind === 'store') {
       const sh = X.storeHome(f.url), rs = await readStoreList(sh);
-      if (!rs.ok) last = { at: Date.now(), ok: false, type: 'store', why: rs.why || '가게 상품 목록을 못 읽었어요' };
+      if (!rs.ok) last = { at: Date.now(), ok: false, type: 'store', why: rs.why || '가게 상품 목록을 못 읽었어요', pg: rs.diag && rs.diag.pg };
       else { const items = {}; let n = 0, k = 0;
         if (rs.name) f.name = rs.name;
         for (const kw of kws) { if (RUN.stop) break; k++;
@@ -78,7 +78,7 @@ async function runAll(only) {
             if (!got || (rp.ok && got.bad)) got = rp.ok ? { url: hit.url, name: hit.name.slice(0, 60), price: rp.price || hit.price, n: Object.keys(rp.opts || {}).length } : { url: hit.url, name: hit.name.slice(0, 60), price: hit.price, bad: 1 }; }
           if (got) got.cnt = cnt; items[kw] = got;
           if (cnt) n++; }
-        last = { at: Date.now(), ok: true, type: 'store', n, items, all: (rs.list || []).length }; }
+        last = { at: Date.now(), ok: true, type: 'store', n, items, all: (rs.list || []).length, sample: (rs.list || []).slice(0, 12).map(x => x.name.slice(0, 40)) }; }
     } else {
       const r = await readOne(f.url);
       last = r.ok ? { at: Date.now(), ok: true, type: r.type, price: r.price, n: r.opts ? Object.keys(r.opts).length : (r.n || 0), rank: r.rank, kw: r.kw } : { at: Date.now(), ok: false, why: r.why || '가격을 읽지 못했어요' };

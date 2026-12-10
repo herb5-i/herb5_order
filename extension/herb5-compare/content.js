@@ -170,7 +170,7 @@
       if (host) { host.remove(); host = null; }
       if (!S.storeScrolled) { S.storeScrolled = 1; try { window.scrollTo(0, document.body.scrollHeight); setTimeout(() => window.scrollTo(0, 0), 600); } catch (e) {} }
       const r = X.readStore(document, location); S.page = r; diag = Object.assign(diag, { via: 'store', ok: r.ok, n: r.list.length });
-      if (!r.ok) { diag.pg = X.diagPage(document); await X.set({ diag });
+      if (!r.ok) { diag.pg = Object.assign(X.diagPage(document), { a: document.links.length, pa: document.querySelectorAll('a[href*="/products/"]').length, pa1: [...document.querySelectorAll('a[href*="/products/"]')].slice(0, 3).map(x => x.getAttribute('href').slice(0, 80)), t: document.title.slice(0, 40), u: location.pathname.slice(0, 60) }); await X.set({ diag });
         if ((S.retry = S.retryHref === location.href ? (S.retry || 0) + 1 : 1) <= 6) { S.retryHref = location.href; again(1500); } else tell({ ok: false, type, why: '가게 상품 목록을 못 읽었어요', diag }); return; }
       if (S.storeTold !== location.href) { S.storeTold = location.href; await X.set({ diag }); setTimeout(() => { const r2 = X.readStore(document, location); tell({ ok: true, type, id: r2.id, name: r2.name, q: r2.q, list: r2.list.slice(0, 200) }); }, 1200); }
       return; }
