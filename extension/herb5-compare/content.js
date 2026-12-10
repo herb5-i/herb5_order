@@ -178,5 +178,10 @@
   new MutationObserver(m => { if (X.pageType(location) === 'search' && m.some(r => r.addedNodes.length && ![...r.addedNodes].every(n => n.nodeType === 1 && n.classList && n.classList.contains('h5x-tag')))) again(1200); })
     .observe(document.documentElement, { childList: true, subtree: true });
   chrome.storage && chrome.storage.onChanged && chrome.storage.onChanged.addListener((ch, ar) => { if (ar === 'local' && ch.cfg) run(); });
+  // 작은 창에서 [☆ 넣기]를 누르면 ★도 같이 바뀌어요
+  chrome.storage && chrome.storage.onChanged && chrome.storage.onChanged.addListener((ch, ar) => { if (ar !== 'local' || !ch.fav) return; const f = (ch.fav.newValue || []).some(x => x.url === X.favUrl(location.href)); if (f !== !!S.isFav) { S.isFav = f; if (host) render(); } });
+  // 작은 창이 '지금 화면'을 물어보면 알려 줘요
+  chrome.runtime && chrome.runtime.onMessage && chrome.runtime.onMessage.addListener((m, sd, reply) => { if (!m || m.t !== 'h5x-info') return; const p = S.page;
+    reply(p ? { type: X.pageType(location), ok: !!p.ok, store: p.store || '', title: (p.title || '').slice(0, 80), price: p.price, n: p.type === 'product' && p.ok ? Object.keys(optsOfPage(p)).length : 0, q: p.q || '' } : { type: X.pageType(location), ok: false }); });
   run();
 })();

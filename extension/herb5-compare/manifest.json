@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "허브아이 비교 도우미",
   "short_name": "허브아이 비교",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "스마트스토어 · 네이버 쇼핑 화면 옆에 허브아이 가격 · 순위 비교 칸을 붙여요. 사장님이 연 화면만 읽어요.",
   "icons": {
     "16": "icons/icon16.png",
@@ -20,7 +20,8 @@
   },
   "permissions": [
     "storage",
-    "bookmarks"
+    "bookmarks",
+    "activeTab"
   ],
   "content_scripts": [
     {
@@ -39,5 +40,11 @@
   ],
   "background": {
     "service_worker": "bg.js"
-  }
+  },
+  "host_permissions": [
+    "https://brand.naver.com/*",
+    "https://search.shopping.naver.com/*",
+    "https://shopping.naver.com/*",
+    "https://smartstore.naver.com/*"
+  ]
 }
