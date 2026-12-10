@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "허브아이 업체별 비교",
   "short_name": "업체별 비교",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "스마트스토어 가게 · 상품 주소를 넣으면 상품을 읽고, 허브아이가 파는 품목 · 옵션만 골라 허브아이 사이트 업체별 비교로 올려요.",
   "icons": {
     "16": "icons/icon16.png",
