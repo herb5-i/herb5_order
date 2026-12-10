@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const X = {};
-  X.VER = '0.4.1';
+  X.VER = '0.4.2';
   X.DEF = { ours: ['허브아이'], open: true, auto: true };
   X.MAX_HIST = 300;
 
@@ -31,7 +31,7 @@
     t = t.replace(/[^가-힣a-zA-Z\s]/g, ' ').replace(/\s+/g, ' ').trim();
     const stop = new Set(['국내산', '당일', '수확', '산지직송', '무농약', '친환경', '신선', '생', '허브아이', '판매', '특가', '무료배송', '용', '요리용', '당일수확', '생잎', '허브', '모히또용', '대용량', '소포장', '데코용', '장식용', '가니쉬', '가니시', '잎', '프레시', '모히토용', '향신료', '샐러드용', '식용', '업소용', '가정용', '정품', '햇', '산지', '직송', '농장', '손질', '줄기', '베이킹', '토핑', '최상품', '상품', '선물용', '포장']);
     const w = t.split(' ').filter(x => x && !stop.has(x));
-    return w[0] || t.slice(0, 20);   // 첫 낱말 하나 (애플민트 · 로즈마리 · 식용꽃) — 검색 결과와 같은 묶음이 되게
+    const f = (w[0] || t.slice(0, 20)).replace(/^생(?=[가-힣]{2})/, ''); return f.replace(/(생잎|잎|허브|순)$/, '').length >= 2 ? f.replace(/(생잎|잎|허브|순)$/, '') : f;   // 로즈마리잎 → 로즈마리   // 첫 낱말 하나 (애플민트 · 로즈마리 · 식용꽃) — 검색 결과와 같은 묶음이 되게
   };
   // 상품 이름에서 무게(g) 찾기 → 100g당 가격 계산에 써요
   X.gramOf = title => { const m = String(title || '').match(/(\d+(?:\.\d+)?)\s*(kg|키로|g|그램)(?![a-z])/i); if (!m) return null; const v = Number(m[1]) * (/kg|키로/i.test(m[2]) ? 1000 : 1); return v > 0 && v < 100000 ? v : null; };
@@ -141,7 +141,8 @@
   X.optKey = name => { const t = String(name || '').replace(/,/g, '');
     const w = t.match(/(\d+(?:\.\d+)?)\s*(kg|키로|g|그램)(?![a-z])/i); if (w) { const g = Number(w[1]) * (/kg|키로/i.test(w[2]) ? 1000 : 1); return (g >= 1000 && g % 1000 === 0 ? g / 1000 + 'kg' : g + 'g'); }
     const c = t.match(/(\d+)\s*(송이|개|팩|봉|묶음|단|박스|ea)/i); if (c) return c[1] + c[2].toLowerCase();
-    return X.norm(t).replace(/[^가-힣a-z0-9]/g, '').slice(0, 20); };
+    const k = X.kwOf(t); return X.norm(k).replace(/[^가-힣a-z0-9]/g, '').slice(0, 10); };   // 무게 · 개수가 없으면 대표 이름 하나 (로즈마리)
+  X.optOld = k => !/^\d/.test(k) && String(k).length > 10;   // 예전에 이름 통째로 만든 긴 옵션 이름
   X.optLabel = k => String(k || '');
   X.pageType = loc => { const h = loc.hostname, p = loc.pathname;
     if (/(^|\.)search\.shopping\.naver\.com$/.test(h) && /\/(search|ns\/search)/.test(p)) return 'search';

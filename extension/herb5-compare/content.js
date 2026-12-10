@@ -6,10 +6,13 @@
   const S = { key: null, page: null, kw: '', cfg: null, db: {}, open: true, editKw: false, href: '' };
 
   // ---------- 저장된 자료 ----------
-  async function load() { const v = await X.get(['cfg', 'db', 'kwOf', 'ui']); S.cfg = Object.assign({}, X.DEF, v.cfg || {}); S.db = v.db || {}; S.kwOf = v.kwOf || {}; S.open = !(v.ui && v.ui.closed); }
+  async function load() { const v = await X.get(['cfg', 'db', 'kwOf', 'ui']); S.cfg = Object.assign({}, X.DEF, v.cfg || {}); S.db = v.db || {}; S.kwOf = v.kwOf || {}; fixOld(); S.open = !(v.ui && v.ui.closed); }
   const ent = kw => { const k = X.norm(kw); if (!S.db[k]) S.db[k] = { q: kw, stores: {}, rank: {} }; return S.db[k]; };
   const saveDb = () => X.set({ db: S.db });
 
+  // 예전 버전이 상품 이름 통째로 만든 긴 옵션 칩(로즈마리잎생잎허브…) → 대표 이름(로즈마리)으로
+  function fixOld() { Object.values(S.db).forEach(e => { const nk = X.norm(X.kwOf(e.q)).slice(0, 10) || '기본'; Object.values(e.stores || {}).forEach(st => { const o = st.opts || {};
+    Object.keys(o).forEach(k => { if (!X.optOld(k)) return; if (o[nk] == null || o[k] < o[nk]) o[nk] = o[k]; delete o[k]; }); if (st.base && X.optOld(st.base.k || '')) st.base.k = nk; }); }); }
   // 상품 화면 → 그 가게 옵션별 가격 기억
   function rememberProduct(p, kw) {
     const e = ent(kw), mk = X.norm(p.store); if (!mk) return;

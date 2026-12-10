@@ -98,7 +98,7 @@
     const ks = Object.keys(G);
     $('kwn').textContent = ks.length || '';
     $('kws').innerHTML = ks.length ? ks.map(k => { const L = G[k], x = L[0], e = db[X.norm(k)], days = Object.keys((e && e.rank) || {}).sort(), r = days.length ? e.rank[days[days.length - 1]] : null, on = !off.includes(k);
-      const op = Object.entries(x.opts || {}).slice(0, 3).map(([o, p]) => o + ' ' + X.won(p)).join(' · ') || (x.price ? X.won(x.price) : '옵션 가격은 [전부 가져오기] 때 읽어요');
+      const op = Object.entries(x.opts || {}).filter(([o]) => !X.optOld(o)).slice(0, 3).map(([o, p]) => o + ' ' + X.won(p)).join(' · ') || (x.price ? X.won(x.price) : '옵션 가격은 [전부 가져오기] 때 읽어요');
       return `<li class="${on ? '' : 'off'}"><input type="checkbox" data-kw="${X.esc(k)}"${on ? ' checked' : ''} aria-label="${X.esc(k)} 찾기"><span class="n"><b>${X.esc(k)}${L.length > 1 ? ` <span class="tg">상품 ${L.length}개</span>` : ''}</b><span class="op">${X.esc(op)}</span></span><span class="rk">${r ? '검색 ' + r + '등' : ''}</span></li>`; }).join('')
       : `<div class="empty">${S2.err ? '허브아이 가게를 읽지 못했어요.<br>' : '아직 없어요.<br>'}⭐ 즐겨찾기에서 [▶ 전부 가져오기]를 누르면<br>허브아이 품목을 먼저 읽어요.</div>`;
     const nOn = ks.filter(k => !off.includes(k)).length, nSt = (sv.fav || []).filter(f => typeOf(f.url) === 'store').length;
