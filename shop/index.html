@@ -16313,9 +16313,14 @@ function xlBandRows(full) { const pc = full[0].indexOf((rules.weather && rules.w
   const loOf = r => { const m = String(tc >= 0 ? r[tc] ?? '' : '').match(/^\s*(-?\d+(?:\.\d+)?)/); return m ? '[' + Number(m[1]) + '도]' : ''; };
   if (!(pc >= 0 && nc >= 0 && BM.size)) return full;
   return full.map((r, i) => { if (!i) return r; const mk = [...new Set(String(r[pc] || '').split(/\s*\/\s*|\s*·\s*|,\s*/).map(l => BM.get(l.trim())).filter(Boolean))].map(x => x === '@T' ? loOf(r) : x).filter(Boolean).join(' '); if (!mk) return r; const c = r.slice(), nt = String(c[nc] ?? '').trim(); c[nc] = nt ? nt + '\n' + mk : mk; if (r.__kt) c.__kt = 1; return c; }); }
+// 부산 주소 주문은 엑셀 비고 칸 아래 줄에 파손주의를 적어요 (사용자 요청 2026-12-10 · 카톡 주문 포함 · 화면 표는 그대로)
+const XL_BUSAN = '!!!!!!파손주의!!!!!!!';
+const xlIsBusan = a => /^[\s\d()[\]\-]*부산/.test(String(a ?? ''));   // 앞에 우편번호 (48000) [48000] 이 붙어도 돼요
+function xlBusanRows(full) { const ac = full[0].indexOf('주소'), nc = full[0].indexOf('비고'); if (ac < 0 || nc < 0) return full;
+  return full.map((r, i) => { if (!i || !xlIsBusan(r[ac])) return r; const nt = String(r[nc] ?? '').replace(/\s+$/, ''); if (nt.includes(XL_BUSAN)) return r; const c = r.slice(); if (r.__kt) c.__kt = 1; c[nc] = (nt ? nt + '\n' : '') + XL_BUSAN; return c; }); }
 function xlCols(aoa) { return aoa[0].map((h, c) => {
   let w = String(h).length * 2;
-  for (let r = 1; r < Math.min(aoa.length, 300); r++) { const v = fmt(aoa[r][c]); w = Math.max(w, [...String(v)].reduce((s, ch) => s + (ch.charCodeAt(0) > 255 ? 2 : 1), 0)); }
+  for (let r = 1; r < Math.min(aoa.length, 300); r++) { const v = fmt(aoa[r][c]); String(v).split('\n').forEach(l => { w = Math.max(w, [...l].reduce((s, ch) => s + (ch.charCodeAt(0) > 255 ? 2 : 1), 0)); }); }   // 두 줄 비고는 긴 줄 기준
   return { wch: Math.min(Math.max(w + 2, 8), 60) }; }); }
 function buildXlsx() {
   const wb = XLSX.utils.book_new();
@@ -16325,7 +16330,7 @@ function buildXlsx() {
   SHEETS.forEach(([name, key], si) => {
     let full = result[key], ord = null;
     if (si === 0) { const nBase = full.length; full = full.concat(ktSheetRows(full[0], true).map(r => { r.__kt = 1; return r; })); full = svcApplyRows(full); full = nsFilter(full, 0); full = qkFilter(full, 0); const pc = full[0].indexOf((rules.weather && rules.weather.col) || '포장방법');
-      full = xlBandRows(full);
+      full = xlBusanRows(xlBandRows(full));
       // 포장 방법끼리 묶어 정렬: 규칙의 날씨 기준 순서(배송X → 두껍게 → 얇게 → 아이스팩 …), 기준 없는 줄은 맨 뒤. 같은 묶음 안에서는 원래 순서 그대로
       // 카톡 주문은 맨 위로, 그다음 포장 방법끼리
       // 📦 송장 순서가 켜져 있으면 포장 방법과 상관없이 전체를 품목끼리 (slRank)
@@ -16343,6 +16348,7 @@ function buildXlsx() {
       const a = XLSX.utils.encode_cell({ r: R, c: C }), cell = ws[a]; if (!cell) continue;
       if (cell.t === 'd' || cell.v instanceof Date) cell.z = 'yyyy-mm-dd';
       if (si === 0 && !drop.size) { const c = colorMap0.get((ord ? ord[R] : R) + ',' + C); if (c) cell.s = { fill: { patternType: 'solid', fgColor: { rgb: c.toUpperCase() } } }; }
+      if (si === 0 && typeof cell.v === 'string' && cell.v.includes('\n')) cell.s = Object.assign({}, cell.s || {}, { alignment: { wrapText: true, vertical: 'top' } });   // 비고 두 줄(부산 파손주의)이 엑셀에서도 줄 바꿈돼요
     }
     ws['!cols'] = xlCols(aoa);
     XLSX.utils.book_append_sheet(wb, ws, name);
@@ -18496,7 +18502,7 @@ function fmSheetRows(H, list) { const fixed = new Map((rules.fixedValues || []).
   return out; }
 // 농장 택배 엑셀 = 주문 엑셀과 같은 모양: 주문정리 · 수령인별 · 집계 3장, 포장 표시는 비고에, 예보 · 포장 칸 빼기, 칸 너비 저절로
 function fmXlSheets(H, list) { const wxHeads = new Set(['예보기온(최저/최고)', (rules.weather && rules.weather.col) || '포장방법']), rows = fmSheetRows(H, list);
-  const full = xlBandRows([H].concat(rows)), keep = H.map((h, c) => wxHeads.has(String(h)) ? -1 : c).filter(c => c >= 0), s1 = full.map(r => keep.map(c => r[c]));
+  const full = xlBusanRows(xlBandRows([H].concat(rows))), keep = H.map((h, c) => wxHeads.has(String(h)) ? -1 : c).filter(c => c >= 0), s1 = full.map(r => keep.map(c => r[c]));
   const s2 = [['수령인', '주문상품명', '옵션', '수량']], s3 = [['주문상품명', '옵션', '수량']], ix = h => H.indexOf(h), g = new Map(), ord = (((rules.summary || {}).order) || []).map(x => String(x).trim());
   rows.forEach(r => { const nm = r[ix('주문상품명')], op = r[ix('옵션')] ?? null, q = Number(r[ix('수량')]) || 0; s2.push([String(r[ix('수령인')] ?? '').replace(/^\*+/, '') || null, nm, op, q]);
     const k = nm + '\u0001' + (op ?? ''); if (!g.has(k)) g.set(k, { nm, op, q: 0, i: g.size }); g.get(k).q += q; });
@@ -18508,7 +18514,7 @@ async function fmXl() { const m = $('fm-lmsg'), day = ($('fm-dlday') || {}).valu
   if (!list.length) { m.className = 'msg err'; m.textContent = day.slice(5).replace('-', '/') + ' 배송일 농장 택배가 없어요'; return; }
   try { let H = result && result.sheet1 && result.sheet1[0]; if (!H) { const r0 = CORE.process([HIST_HEAD, ['FM0', day, '-', '', 1, '', '', '']], rules, wxCtx()); H = r0.sheet1[0]; }
     const wb = XLSX.utils.book_new(); fmXlSheets(H, list).forEach(([name, aoa]) => { const ws = XLSX.utils.aoa_to_sheet(aoa, { cellDates: true, dateNF: 'yyyy-mm-dd' }), rg = XLSX.utils.decode_range(ws['!ref']);
-      for (let R = rg.s.r; R <= rg.e.r; R++) for (let C = rg.s.c; C <= rg.e.c; C++) { const cell = ws[XLSX.utils.encode_cell({ r: R, c: C })]; if (cell && (cell.t === 'd' || cell.v instanceof Date)) cell.z = 'yyyy-mm-dd'; }
+      for (let R = rg.s.r; R <= rg.e.r; R++) for (let C = rg.s.c; C <= rg.e.c; C++) { const cell = ws[XLSX.utils.encode_cell({ r: R, c: C })]; if (cell && (cell.t === 'd' || cell.v instanceof Date)) cell.z = 'yyyy-mm-dd'; if (cell && typeof cell.v === 'string' && cell.v.includes('\n')) cell.s = Object.assign({}, cell.s || {}, { alignment: { wrapText: true, vertical: 'top' } }); }
       ws['!cols'] = xlCols(aoa); XLSX.utils.book_append_sheet(wb, ws, name); }); const nm = '농장택배_' + day + '.xlsx';
     await saveFile(nm, new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); m.className = 'msg ok'; m.textContent = nm + ' 로 내려받았어요 · ' + list.length + '건'; }
   catch (e) { if (e && e.code === 'declined') { m.textContent = '내려받기를 취소했어요'; return; } m.className = 'msg err'; m.textContent = '내려받지 못했어요: ' + ((e && (e.message || e.code)) || e); } }
