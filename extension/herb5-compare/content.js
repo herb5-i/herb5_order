@@ -11,7 +11,8 @@
   const saveDb = () => X.set({ db: S.db });
 
   // 예전 버전이 상품 이름 통째로 만든 긴 옵션 칩(로즈마리잎생잎허브…) → 대표 이름(로즈마리)으로
-  function fixOld() { Object.values(S.db).forEach(e => { const nk = X.norm(X.kwOf(e.q)).slice(0, 10) || '기본'; Object.values(e.stores || {}).forEach(st => { const o = st.opts || {};
+  function fixOld() { Object.keys(S.db).forEach(k => { if (X.junkName(S.db[k].q) || /상세보기/.test(k)) delete S.db[k]; }); Object.keys(S.kwOf).forEach(n => { if (X.junkName(S.kwOf[n]) || /상세보기/.test(S.kwOf[n])) delete S.kwOf[n]; });
+    Object.values(S.db).forEach(e => { const nk = X.norm(X.kwOf(e.q)).slice(0, 10) || '기본'; Object.values(e.stores || {}).forEach(st => { const o = st.opts || {};
     Object.keys(o).forEach(k => { if (!X.optOld(k)) return; if (o[nk] == null || o[k] < o[nk]) o[nk] = o[k]; delete o[k]; }); if (st.base && X.optOld(st.base.k || '')) st.base.k = nk; }); }); }
   // 상품 화면 → 그 가게 옵션별 가격 기억
   function rememberProduct(p, kw) {

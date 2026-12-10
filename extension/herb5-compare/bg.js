@@ -26,10 +26,12 @@ async function readOne(url) {
 const catUrl = home => home.replace(/\/+$/, '') + '/category/ALL';
 async function readStoreList(home) { let r = await readOne(catUrl(home)); if (!r.ok || !(r.list || []).length) r = await readOne(home); return r; }
 // 이름에 그 품목(로즈마리)이 들어간 상품을 모두(점수 높은 3개까지) 골라요 — 로즈마리 생잎 100g · 로즈마리 데코용 둘 다
-function pick(list, kw, kwOf) { return (list || []).map(x => ({ x, sc: X.kwScore(x.name, kw) + (kwOf[x.no] === kw ? 10 : 0) })).filter(o => o.sc >= 8).sort((a, b) => b.sc - a.sc).slice(0, 3).map(o => o.x); }
+function pick(list, kw, kwOf) { return (list || []).map(x => ({ x, sc: X.kwScore(x.name, kw) + (kwOf[x.no] === kw ? 10 : 0) - (x.so ? 6 : 0) })).filter(o => o.sc >= 8).sort((a, b) => b.sc - a.sc).slice(0, 3).map(o => o.x); }
 async function runAll(only) {
   RUN.on = true; RUN.stop = false;
   const v = await X.get(['fav', 'cfg', 'sell', 'kwOf']); const cfg = Object.assign({}, X.DEF, v.cfg || {}), home = X.storeHome(cfg.home || X.HOME) || X.HOME, kwOf = v.kwOf || {};
+  const bad = k => !k || X.junkName(k) || /상세보기/.test(k); Object.keys(kwOf).forEach(n => { if (bad(kwOf[n])) delete kwOf[n]; });   // 예전에 '상세보기'로 잘못 붙은 이름 지우기
+  if (v.sell && v.sell.list) v.sell.list.forEach(x => { if (bad(x.kw) || X.junkName(x.name)) { x.kw = ''; x.kwSet = 0; x.at = 0; } });
   const F = (Array.isArray(v.fav) ? v.fav : []).filter(f => X.favOk(f.url) && X.storeOf(f.url) !== X.storeOf(home) && (!only || only.includes(f.url))).slice(0, 50);
   const total = 1 + F.length; let done = 0, good = 0;
   const P = (now, sub) => prog({ on: true, total, done, good, now: now || '', sub: sub || '' });
@@ -39,11 +41,11 @@ async function runAll(only) {
   const r0 = await readStoreList(home);
   if (r0.ok && (r0.list || []).length) {
     const old = {}; (sell.list || []).forEach(x => { old[x.no] = x; });
-    sell = { at: Date.now(), id: r0.id || X.storeOf(home), name: r0.name || '허브아이', url: home, list: r0.list.map(x => Object.assign({}, old[x.no] || {}, { no: x.no, url: x.url, name: x.name, kw: (old[x.no] && old[x.no].kwSet) ? old[x.no].kw : (kwOf[x.no] || X.kwOf(x.name)), price: x.price })) };
+    sell = { at: Date.now(), id: r0.id || X.storeOf(home), name: r0.name || '허브아이', url: home, list: r0.list.map(x => Object.assign({}, old[x.no] || {}, { no: x.no, url: x.url, name: x.name, kw: (old[x.no] && old[x.no].kwSet) ? old[x.no].kw : (kwOf[x.no] || X.kwOf(x.name)), price: x.price, so: x.so })) };
     const seen = new Set(Object.values(old).map(x => x.kw)), nOff = sell.list.filter(x => x.kw && !seen.has(x.kw) && /세트|선물|모둠|모음|혼합|씨앗|모종|화분/.test(x.name)).map(x => x.kw);
     if (nOff.length) { cfg.selloff = [...new Set((cfg.selloff || []).concat(nOff))]; const { cfg: c0 } = await X.get('cfg'); await X.set({ cfg: Object.assign({}, X.DEF, c0 || {}, { selloff: cfg.selloff }) }); }
     await X.set({ sell });
-    const L = sell.list.filter(x => x.kw && !(cfg.selloff || []).includes(x.kw));
+    const L = sell.list.filter(x => x.kw && !x.so && !(cfg.selloff || []).includes(x.kw));
     let i = 0;
     for (const x of L) { if (RUN.stop) break; i++;
       if (x.at && Date.now() - x.at < 20 * 3600e3) continue;
@@ -55,7 +57,7 @@ async function runAll(only) {
     good++;
   } else { sell.err = r0.why || '상품 목록을 못 읽었어요'; sell.errAt = Date.now(); await X.set({ sell }); }
   done++;
-  const kws = [...new Set((sell.list || []).map(x => x.kw).filter(k => k && !(cfg.selloff || []).includes(k)))];
+  const kws = [...new Set((sell.list || []).filter(x => !x.so).map(x => x.kw).filter(k => k && !bad(k) && !(cfg.selloff || []).includes(k)))];
   // ② 즐겨찾기 가게들
   for (const f of F) {
     if (RUN.stop) break;

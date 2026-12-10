@@ -94,7 +94,7 @@
     // 🌿 판매중: 기준 가게(허브아이) 품목 — 체크한 것만 다른 가게에서 찾아요
     const sv = await X.get(['sell', 'fav']), S2 = sv.sell || {}, off = cfg.selloff || [], home = X.storeHome(cfg.home || X.HOME) || X.HOME; SELL = S2;
     $('home').innerHTML = `<span><b>${X.esc(S2.name || '허브아이')}</b><small>${X.esc(home.replace(/^https:\/\//, ''))}${S2.at ? ' · ' + when(S2.at) + ' 읽음' : ' · 아직 안 읽었어요'}</small></span><button class="btn" id="hopen">열기</button>`;
-    const G = {}; (S2.list || []).forEach(x => { if (!x.kw) return; (G[x.kw] = G[x.kw] || []).push(x); });
+    const G = {}; (S2.list || []).forEach(x => { if (!x.kw || x.so || X.junkName(x.kw) || /상세보기/.test(x.kw)) return; (G[x.kw] = G[x.kw] || []).push(x); });
     const ks = Object.keys(G);
     $('kwn').textContent = ks.length || '';
     $('kws').innerHTML = ks.length ? ks.map(k => { const L = G[k], x = L[0], e = db[X.norm(k)], days = Object.keys((e && e.rank) || {}).sort(), r = days.length ? e.rank[days[days.length - 1]] : null, on = !off.includes(k);

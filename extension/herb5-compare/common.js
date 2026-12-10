@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const X = {};
-  X.VER = '0.4.3';
+  X.VER = '0.4.4';
   X.DEF = { ours: ['허브아이'], open: true, auto: true };
   X.MAX_HIST = 300;
 
@@ -164,17 +164,32 @@
   X.storeOf = u => { try { const x = new URL(u), seg = x.pathname.split('/').filter(Boolean); return seg[0] && !NOT_STORE.has(seg[0].toLowerCase()) ? seg[0] : ''; } catch (e) { return ''; } };
   X.storeHome = u => { const id = X.storeOf(u); try { return id ? new URL(u).origin + '/' + id : ''; } catch (e) { return ''; } };
   // 가게 화면에 보이는 상품 링크 모으기: 이름 · 가격 · 주소
+  // 상품 이름이 아닌 글자 (링크마다 붙은 '상품 상세보기' · 품절 · 리뷰 · 할인 같은 것)
+  const JUNK = /^(상품\s*)?상세\s*보기$|^품절|^일시\s*품절|^(BEST|NEW|HOT|SALE)$|^무료\s*배송|^오늘\s*출발|^도착\s*보장|^리뷰|^평점|^찜|^구매|^\d+%|할인|^[0-9,.\s]+(원)?$|원$|^쿠폰|^적립|^별점|^배송비|^(장바구니|바로\s*구매|더\s*보기|선택)$|^N\s*pay|^네이버페이|이미지$|^썸네일|^thumbnail|^image|^img|^사진$|^대표|^메인|^상품\s*(사진|이미지)?$|^톡톡|^알림받기|^관심|^공유/i;
+  X.junkName = t => { t = String(t || '').replace(/\s+/g, ' ').trim(); return !t || t.length < 2 || JUNK.test(t) || /상세\s*보기/.test(t) && t.length < 12; };
+  const cleanName = t => String(t || '').replace(/\s+/g, ' ').replace(/(상품\s*)?상세\s*보기|일시\s*품절|품절/g, ' ').replace(/\s+/g, ' ').trim();
+  // 가게 화면에 보이는 상품 링크 모으기: 이름 · 가격 · 주소 · 품절
   X.readStore = (doc, loc) => {
     const id = X.storeOf(loc.href), out = { type: 'store', id, name: '', q: X.searchQuery(loc), list: [] }, seen = {};
     const og = doc.querySelector('meta[property="og:site_name"],meta[property="og:title"]'); out.name = ((og && og.content) || doc.title || '').split(/\s*[:|]\s*/)[0].trim();
-    doc.querySelectorAll('a[href*="/products/"]').forEach(a => { const m = (a.href || '').match(/\/([\w.-]+)\/products\/(\d+)/); if (!m || m[1] !== id) return;
-      const no = m[2]; const img = a.querySelector('img[alt]'); let name = (a.getAttribute('aria-label') || a.title || '').trim();
-      const txt = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
-      if (!name) name = txt.replace(/[0-9,]+\s*원.*$/, '').replace(/^(BEST|NEW|HOT|무료배송|오늘출발|\d+%)\s*/gi, '').trim();
-      if (!name && img) name = img.alt.trim();
-      const pm = txt.match(/([0-9][0-9,]{2,})\s*원/g); const price = pm ? Math.min(...pm.map(x => +x.replace(/[^0-9]/g, '')).filter(v => v >= 100)) : null;
+    const noOf = a => { const m = (a.getAttribute('href') || '').match(/\/([\w.-]+)\/products\/(\d+)/) || (a.href || '').match(/\/([\w.-]+)\/products\/(\d+)/); return m && m[1] === id ? m[2] : null; };
+    // 상품 한 칸(카드) 찾기: 같은 상품 링크만 들어 있는 가장 큰 조상
+    const cardOf = (a, no) => { let c = a, up = a.parentElement;
+      for (let i = 0; i < 6 && up && up !== doc.body; i++, up = up.parentElement) { const nos = new Set([...up.querySelectorAll('a[href*="/products/"]')].map(noOf).filter(Boolean)); if (nos.size > 1 || !nos.has(no)) break; c = up; }
+      return c; };
+    const nameIn = (c, a) => { const cand = [];
+      [a.getAttribute('title'), a.getAttribute('aria-label')].forEach(t => cand.push(t));
+      c.querySelectorAll('img[alt]').forEach(im => cand.push(im.getAttribute('alt')));
+      c.querySelectorAll('[title],[aria-label]').forEach(e => { cand.push(e.getAttribute('title')); cand.push(e.getAttribute('aria-label')); });
+      String(c.innerText || c.textContent || '').split(/\n+/).forEach(t => cand.push(t));
+      const ok = cand.map(cleanName).filter(t => !X.junkName(t) && /[가-힣a-zA-Z]{2}/.test(t) && t.length <= 100);
+      ok.sort((x, y) => (/[가-힣]/.test(y) - /[가-힣]/.test(x)) || Math.min(y.length, 60) - Math.min(x.length, 60)); return ok[0] || ''; };   // 한글 · 긴 것 (상품 이름이 보통 제일 길어요)
+    doc.querySelectorAll('a[href*="/products/"]').forEach(a => { const no = noOf(a); if (!no) return;
+      const c = cardOf(a, no), txt = String(c.innerText || c.textContent || '').replace(/\s+/g, ' ').trim(), name = nameIn(c, a);
+      const pm = txt.replace(/할인\s*[0-9,]+\s*원|[0-9,]+\s*원\s*할인|쿠폰[^원]*원|적립[^원]*원|배송비\s*[0-9,]+\s*원/g, ' ').match(/([0-9][0-9,]{2,})\s*원/g);
+      const ps = pm ? pm.map(x => +x.replace(/[^0-9]/g, '')).filter(v => v >= 100) : [], price = ps.length ? Math.min(...ps) : null, so = /품절/.test(txt) ? 1 : 0;
       const o = seen[no]; if (o) { if (!o.name && name) o.name = name; if (o.price == null && price) o.price = price; return; }
-      seen[no] = { no, url: location.origin + '/' + id + '/products/' + no, name: name.slice(0, 80), price: isFinite(price) ? price : null }; out.list.push(seen[no]); });
+      seen[no] = { no, url: location.origin + '/' + id + '/products/' + no, name: name.slice(0, 80), price, so }; out.list.push(seen[no]); });
     out.list = out.list.filter(x => x.name); out.ok = out.list.length > 0; return out; };
   // 이 상품 이름이 그 품목(검색어)인가요? 맞으면 점수 (높을수록 잘 맞아요)
   const ALIAS = [['바질', '바실'], ['자스민', '쟈스민'], ['로즈마리', '로즈메리'], ['캐모마일', '카모마일'], ['레몬밤', '레몬바암']];
