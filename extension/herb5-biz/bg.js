@@ -33,10 +33,14 @@ async function readOne(url) {
   let tab; try { tab = await chrome.tabs.create({ url, active: false }); } catch (e) { return { ok: false, why: '탭을 열지 못했어요' }; }
   const res = await new Promise(resolve => { pend.set(tab.id, resolve); setTimeout(() => { if (pend.has(tab.id)) { pend.delete(tab.id); resolve({ ok: false, why: '30초 안에 읽지 못했어요' }); } }, 30e3); });
   await sleep(300); try { await chrome.tabs.remove(tab.id); } catch (e) {}
+  try { const { dlog = [] } = await X.get('dlog'); let path = ''; try { path = new URL(url).pathname; } catch (e) {}
+    dlog.push({ at: Date.now(), u: path.slice(0, 60), ok: !!res.ok, why: res.why || '', ti: (res.title || res.name || '').slice(0, 40), pr: res.price || null, no: (res.opts || []).length, on: (res.opts || []).slice(0, 8).map(o => String(o.n).slice(0, 20) + (o.add ? '+' + o.add : '') + (o.stock === 0 ? '(품절)' : '')), ln: (res.list || []).length || undefined, dg: res.dg || null });
+    await X.set({ dlog: dlog.slice(-80) }); } catch (e) {}
   return res;
 }
 const catUrl = home => home.replace(/\/+$/, '') + '/category/ALL';
-async function readList(home) { let r = await readOne(catUrl(home)); if (!r.ok || !(r.list || []).length) r = await readOne(home); return r; }
+async function readList(home) { let r = await readOne(catUrl(home)); if (!r.ok || !(r.list || []).length) r = await readOne(home); if (!r.ok || !(r.list || []).length) { await sleep(2000); r = await readOne(catUrl(home)); } return r; }
+async function readProd(url) { let p = await readOne(url); if (!p.ok) { await sleep(1500); p = await readOne(url); } return p; }
 
 // 옵션 → { 열쇠: {p: 가격, so: 품절} } (100g · 0.1kg → '100g', 30송이 → '30송이')
 function optsOf(r) {
@@ -58,7 +62,7 @@ async function loadOurs(force) {
   const home = (cfg && cfg.home) || X.HOME;
   await prog({ on: true, now: '허브아이', sub: '상품 목록 읽는 중', done: 0, total: 1 });
   const r = await readList(home);
-  if (!r.ok) { await prog({ on: true, now: '허브아이', sub: '상품 목록을 못 읽었어요', err: r.why }); throw new Error('허브아이 상품 목록을 못 읽었어요'); }
+  if (!r.ok || !(r.list || []).length) { await X.set({ oursErr: { at: Date.now(), why: r.why || '상품이 0개' } }); throw new Error('허브아이 스마트스토어 상품 목록을 못 읽었어요 (' + (r.why || '상품 0개') + ') · [📋 진단 복사]를 보내 주세요'); }
   const L = r.list.filter(x => !X.junkName(x.name)), items = {}, known = [];
   let i = 0;
   for (const x of L) {
@@ -68,12 +72,13 @@ async function loadOurs(force) {
     const it = items[kw] || (items[kw] = { o: {}, from: [] });
     it.from.push(x.name.slice(0, 60));
     if (x.so) { const k = X.optKey(x.name); if (k && !it.o[k]) it.o[k] = { p: x.price || 0, so: 1 }; continue; }
-    const p = await readOne(x.url);
+    const p = await readProd(x.url);
+    it.n = (it.n || 0) + 1; if (p.ok && !(p.opts || []).length) it.noOpt = (it.noOpt || 0) + 1; if (!p.ok) it.bad = (it.bad || 0) + 1;
     if (p.ok) { const o = optsOf(p); Object.entries(o).forEach(([k, v]) => { const e = it.o[k]; if (!e || (e.so && !v.so) || (!e.so === !v.so && v.p < e.p)) it.o[k] = v; }); }
     await sleep(1200 + Math.random() * 1300);
   }
   const ours = { at: Date.now(), name: r.name || '허브아이', n: L.length, items };
-  await X.set({ ours }); return ours;
+  await X.set({ ours, oursErr: null }); return ours;
 }
 
 // 가게 주소 → 그 가게에서 우리 품목만 찾아 옵션 가격
@@ -100,7 +105,7 @@ async function readStore(home, ours, label) {
     if (RUN.stop) break; i++;
     await prog({ on: true, now: sname, sub: h.kw + ' 읽는 중 ' + i + '/' + L.length, done: i, total: L.length });
     await sleep(1200 + Math.random() * 1500);
-    const p = await readOne(h.url); if (!p.ok) continue;
+    const p = await readProd(h.url); if (!p.ok) { skip.bad = (skip.bad || 0) + 1; continue; }
     const o = optsOf(p), ok = want(h.kw), it = items[h.kw] || (items[h.kw] = { o: {}, from: [] });
     let used = 0;
     Object.entries(o).forEach(([k, v]) => { if (v.so) return; if (!ok.includes(k)) { skip.opt++; return; } used = 1; if (it.o[k] == null || v.p < it.o[k]) it.o[k] = v.p; });

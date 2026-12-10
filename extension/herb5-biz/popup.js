@@ -10,7 +10,7 @@ const diff = (p, o) => { if (o == null || !p) return '<span></span>'; const d = 
 
 document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { TAB = b.dataset.t; document.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('on', x === b)); ['add', 'mine', 'stores'].forEach(k => $('p-' + k).classList.toggle('hidden', k !== TAB)); draw(); });
 
-async function load() { S = await X.get(['ours', 'stores', 'optOn', 'run', 'last', 'upRes', 'up']); S.stores = S.stores || []; S.optOn = S.optOn || {}; draw(); }
+async function load() { S = await X.get(['ours', 'stores', 'optOn', 'run', 'last', 'upRes', 'up', 'oursErr']); S.stores = S.stores || []; S.optOn = S.optOn || {}; draw(); }
 chrome.storage.onChanged.addListener((c, a) => { if (a === 'local') load(); });
 
 function drawRun() {
@@ -41,6 +41,7 @@ async function doUp() { const r = await send({ t: 'biz-up' }); if (!r || !r.ok) 
 function drawMine() {
   const box = $('p-mine'), ours = S.ours;
   let h = '<div class="hint">허브아이 스마트스토어에서 지금 파는 것만 비교해요. 품절 옵션은 빠져 있고, 다시 팔면 [넣기]로 넣어요.</div>';
+  if (S.oursErr) h += `<div class="err">😥 허브아이 상품 목록을 못 읽었어요 (${E(S.oursErr.why)}) · 위 [📋 진단 복사]를 눌러 보내 주세요</div>`;
   if (!ours) h += '<div class="empty">아직 우리 품목을 안 읽었어요</div>';
   else {
     h += `<div class="hint">${ago(ours.at)} 읽음 · 품목 ${Object.keys(ours.items).length}개</div>`;
@@ -48,7 +49,7 @@ function drawMine() {
       const keys = Object.keys(it.o).sort(sortK), live = keys.some(k => !it.o[k].so);
       h += `<div class="it"><div class="ih"><b>${E(NM(kw))}</b>${live ? '<span class="tag on">판매중</span>' : '<span class="tag so">품절</span>'}</div>${keys.map(k => { const v = it.o[k], key = kw + '|' + k, on = !!S.optOn[key];
         return v.so ? `<div class="op${on ? '' : ' off'}"><span>${E(k)} <span class="tag so">품절</span></span><span class="p">${v.p ? X.won(v.p) : '—'}</span><button class="tg${on ? ' in' : ''}" type="button" data-tg="${E(key)}">${on ? '빼기' : '넣기'}</button></div>`
-          : `<div class="op"><span>${E(k)}</span><span class="p">${X.won(v.p)}</span><span class="tag on">비교</span></div>`; }).join('')}</div>`;
+          : `<div class="op"><span>${E(k)}</span><span class="p">${X.won(v.p)}</span><span class="tag on">비교</span></div>`; }).join('')}${it.noOpt || it.bad ? `<div class="warn">⚠ ${it.bad ? `상품 ${it.bad}개를 못 읽었어요` : ''}${it.bad && it.noOpt ? ' · ' : ''}${it.noOpt ? `상품 ${it.noOpt}개는 옵션이 없거나 못 읽어서 상품 이름의 무게만 썼어요` : ''}</div>` : ''}</div>`;
     });
   }
   h += '<button class="btn" type="button" id="re">허브아이 상품 다시 읽기</button>';
@@ -78,3 +79,15 @@ $('go').onclick = async () => { const u = $('url').value.trim(); if (!u) { toast
 $('url').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
 chrome.tabs.query({ active: true, currentWindow: true }, t => { const u = t && t[0] && t[0].url || ''; if (/^https:\/\/(smartstore|brand)\.naver\.com\/[\w.-]+/.test(u) && X.storeOf(u) !== X.storeOf(X.HOME)) $('url').value = u; });
 load();
+
+// 진단 복사: 도우미가 열어 본 화면마다 읽은 것 · 못 읽은 이유 (가게 · 상품 이름과 가격만 · 손님 정보 없음)
+$('diag').onclick = async () => {
+  const v = await X.get(['run', 'ours', 'oursErr', 'stores', 'optOn', 'dlog', 'upRes']);
+  const out = { ver: chrome.runtime.getManifest().version, ua: navigator.userAgent.slice(0, 80), run: v.run, oursErr: v.oursErr, upRes: v.upRes,
+    ours: v.ours ? { at: v.ours.at, n: v.ours.n, items: Object.fromEntries(Object.entries(v.ours.items || {}).map(([k, it]) => [k, { o: Object.keys(it.o).map(o => o + (it.o[o].so ? '(품절)' : '')), from: it.from, n: it.n, noOpt: it.noOpt, bad: it.bad }])) } : null,
+    stores: (v.stores || []).map(s => ({ id: s.id, n: s.n, at: s.at, skip: s.skip, more: s.more, items: Object.fromEntries(Object.entries(s.items || {}).map(([k, it]) => [k, { o: it.o, from: it.from }])) })),
+    optOn: v.optOn, log: (v.dlog || []).slice(-60) };
+  const t = JSON.stringify(out);
+  try { await navigator.clipboard.writeText(t); toast('진단 정보를 복사했어요 · 대화에 붙여 넣어 주세요'); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('진단 정보를 복사했어요 · 대화에 붙여 넣어 주세요'); }
+};
