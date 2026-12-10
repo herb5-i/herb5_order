@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>허브아이 비교 도우미</title>
+<style>
+:root{--bg:#fff;--ink:#18201b;--mute:#66706a;--line:#e2e6e1;--soft:#f0f2ee;--acc:#2f7d55;--acc2:#e9f4ee;--red:#c92a2a;--red2:#fdecec;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#181f1b;--ink:#e7ece8;--mute:#9aa59e;--line:#2b352f;--soft:#202823;--acc:#4cb57f;--acc2:#1d3328;--red:#ff6b6b;--red2:#3a1f1f;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;width:340px;background:var(--bg);color:var(--ink);font:13px/1.5 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}
+.hd{display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+.hd img{width:28px;height:28px;border-radius:7px}
+.hd b{font-size:14px}.hd span{margin-left:auto;color:var(--mute);font-size:11px}
+.sec{padding:10px 12px;border-bottom:1px solid var(--line)}
+.sec h2{font-size:12px;color:var(--mute);font-weight:500;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.sec h2 .r{margin-left:auto}
+.st{border-radius:8px;padding:7px 9px;background:var(--soft);font-size:12.5px}
+.st.ok{background:var(--acc2)}.st.bad{background:var(--red2)}
+.row{display:flex;gap:6px;align-items:center}
+input[type=text]{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+label{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12.5px;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 10px;font-size:12.5px;white-space:nowrap;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.btn.arm,.x.arm{background:var(--red);border-color:var(--red);color:#fff}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:180px;overflow:auto;scrollbar-width:none}
+ul::-webkit-scrollbar{display:none}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:5px 7px;border-radius:8px;background:var(--soft)}
+li small{display:block;color:var(--mute);font-size:11px}
+li .rk{font-weight:700;white-space:nowrap}
+.x{border:1px solid var(--line);background:var(--bg);border-radius:6px;width:24px;height:24px;padding:0;cursor:pointer;font-size:12px}
+.mu{color:var(--mute);font-size:12px}
+.ft{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px}
+.toast{position:fixed;left:12px;right:12px;bottom:10px;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 10px;font-size:12.5px;text-align:center;display:none}
+.toast.on{display:block}
+</style></head>
+<body>
+<div class="hd"><img src="icons/icon32.png" alt=""><b>허브아이 비교 도우미</b><span id="ver"></span></div>
+<div class="sec"><h2>지금 화면</h2><div class="st" id="now">불러오는 중…</div></div>
+<div class="sec"><h2>우리 가게 이름 <span class="r mu">쉼표로 여러 개</span></h2>
+ <div class="row"><input type="text" id="ours" placeholder="허브아이"><button class="btn pri" id="saveOurs">저장</button></div>
+ <label><input type="checkbox" id="auto"> 화면을 열면 가격 · 순위를 저절로 모으기</label>
+ <label><input type="checkbox" id="open"> 화면 옆에 비교 칸 보이기</label></div>
+<div class="sec"><h2>모은 검색어 <span class="r mu" id="kwn"></span></h2><ul id="kws"></ul></div>
+<div class="sec"><h2>기록 <span class="r mu" id="hn"></span></h2>
+ <div class="row"><button class="btn" id="csv">엑셀(CSV) 내려받기</button><button class="btn" id="clr">기록 모두 지우기</button></div></div>
+<div class="ft"><button class="btn" id="diag">문제 생기면: 진단 정보 복사</button></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="common.js"></script>
+<script src="popup.js"></script>
+</body></html>
