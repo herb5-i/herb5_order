@@ -5,10 +5,11 @@
 
 ## 넣는 법 (처음 한 번, 1분)
 
-1. https://herb5-i.github.io/herb5_order/ext/herb5-compare.zip 을 내려받아 압축을 풀어요.
+1. https://herb5-i.github.io/herb5_order/ext/herb5-compare.zip 을 내려받아 압축을 풀어요. (풀린 폴더 안에 바로 `manifest.json`이 있어요)
 2. 크롬 주소창에 `chrome://extensions` 를 쳐요.
 3. 오른쪽 위 **개발자 모드**를 켜요.
-4. **압축해제된 확장 프로그램을 로드합니다** → 압축을 푼 `herb5-compare` 폴더를 골라요.
+4. **압축해제된 확장 프로그램을 로드합니다** → 압축을 푼 `herb5-compare` 폴더(안에 `manifest.json`이 보이는 폴더)를 골라요.
+   - '매니페스트 파일이 없거나 읽을 수 없습니다'가 뜨면 폴더 안에 폴더가 하나 더 있는 거예요. 안쪽 폴더를 골라요.
 5. 크롬 오른쪽 위 퍼즐 조각 → '허브아이 비교 도우미' 옆 📌 고정.
 
 ## 새 버전으로 바꾸기
@@ -39,9 +40,9 @@
 | `content.js` | 화면 옆 비교 칸 · 검색 결과 꼬리표 |
 | `popup.html` · `popup.js` | 아이콘을 누르면 뜨는 작은 창 (설정 · 기록 · 진단) |
 
-고친 뒤에는 `ext/herb5-compare.zip`도 다시 만들어요:
+고친 뒤에는 `ext/herb5-compare.zip`도 다시 만들어요 (파일이 zip 맨 위에 오게 — 폴더째 넣으면 Windows에서 폴더가 두 겹이 돼요):
 
 ```
-cd extension && python3 -c "import zipfile,os;z=zipfile.ZipFile('../ext/herb5-compare.zip','w',zipfile.ZIP_DEFLATED);[z.write(os.path.join(r,n)) for r,d,f in os.walk('herb5-compare') for n in sorted(f)];z.close()"
+cd extension/herb5-compare && python3 -c "import zipfile,os;z=zipfile.ZipFile('../../ext/herb5-compare.zip','w',zipfile.ZIP_DEFLATED);[z.write(os.path.join(r,n),os.path.normpath(os.path.join(r,n))) for r,d,f in os.walk('.') for n in sorted(f)];z.close()"
 ```
 그리고 `manifest.json`의 `version`과 `common.js`의 `X.VER`를 같이 올려요.
