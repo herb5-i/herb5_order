@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>허브아이 택배 도우미</title>
+<style>
+:root{--bg:#fff;--fg:#1f2a24;--sub:#6b7a70;--line:#dfe8e2;--soft:#f3f8f4;--ac:#2f6b45;--acf:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1a201c;--fg:#e6efe8;--sub:#9fb0a5;--line:#313d35;--soft:#222b25;--ac:#3d8a59}}
+body{margin:0;width:300px;background:var(--bg);color:var(--fg);font:13px/1.45 -apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all}
+.hd{padding:12px 14px 8px;display:flex;align-items:baseline;gap:6px}.hd b{font-size:14px}.hd small{color:var(--sub)}
+.bd{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:700;white-space:nowrap}
+button.pri{background:var(--ac);color:var(--acf);border-color:var(--ac)}button:hover{filter:brightness(.97)}button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button span{flex:1}button small{font-weight:500;opacity:.75}
+.st{border-top:1px solid var(--line);padding-top:8px;color:var(--sub);font-size:12px;display:flex;flex-direction:column;gap:3px}
+.st b{color:var(--fg)}
+</style></head><body>
+<div class="hd"><b>허브아이 택배 도우미</b><small id="ver"></small></div>
+<div class="bd">
+  <button class="pri" id="site" type="button">🌿 <span>허브아이 열기</span><small>새 탭</small></button>
+  <button id="side" type="button">📑 <span>허브아이 옆 칸에 열기</span></button>
+  <button id="hj" type="button">🚚 <span>한진 n-Focus 열기</span></button>
+  <div class="st" id="st"></div>
+</div>
+<script src="popup.js"></script></body></html>

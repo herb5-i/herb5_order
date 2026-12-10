@@ -1836,7 +1836,7 @@ html.dark .subtabs{background:rgba(28,36,30,.86);border-color:rgba(255,255,255,.
 .hmbar .btn.danger{background:#fbe5e9;color:#b44a64}
 .hm-noti{position:relative;white-space:nowrap}.hm-noti svg{flex:none;width:18px;height:18px}.hm-noti span{white-space:nowrap}.hm-noti .ntc{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:#d9483b;color:#fff;font:700 12px/20px var(--body);text-align:center}.hm-noti .ntc.hidden{display:none}
 .tabs .tab{position:relative}.tbadge{position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:#d9483b;color:#fff;font:700 10.5px/17px var(--body);text-align:center;pointer-events:none;z-index:2}
-.icz{display:inline-flex;align-items:center;justify-content:center;gap:6px}.icz.hidden{display:none!important}.icz>.icz-h{display:none!important}.icz svg.bic{width:18px;height:18px;flex:none;pointer-events:none}button svg,a.btn svg{pointer-events:none}.btn.icz-o{padding-left:0;padding-right:0;width:38px;min-width:38px}.btn.sm.icz-o{width:34px;min-width:34px}.hm-ghost.icz-o{padding:13px 14px}
+.icz{display:inline-flex;align-items:center;justify-content:center;gap:6px}.hjbtn:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.hjbtn svg.bic{width:18px;height:18px;flex:none}.icz.hidden{display:none!important}.icz>.icz-h{display:none!important}.icz svg.bic{width:18px;height:18px;flex:none;pointer-events:none}button svg,a.btn svg{pointer-events:none}.btn.icz-o{padding-left:0;padding-right:0;width:38px;min-width:38px}.btn.sm.icz-o{width:34px;min-width:34px}.hm-ghost.icz-o{padding:13px 14px}
 .subtabs:not([data-subfor=hist]):not([data-subfor=market]):not([data-subfor=stock]):not([data-subfor=crm]):not([data-subfor=ana]):not([data-subfor=sum]):not([data-subfor=issue]) [data-subgo] span{display:none}.subtabs[data-subfor=run] .mn-anc span,.subtabs[data-subfor=rules] .mn-anc span{display:none}
 .hm-noti{padding:13px 14px!important}.hm-noti .ntc{position:absolute;top:-6px;right:-6px}
 .fold-c{position:relative}.fold-c > .sh{cursor:pointer}.fold-c > .sh:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}.foldt{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer}
@@ -4358,6 +4358,7 @@ html.dark .sx-sb{--shop:#9d85ff;--shopbg:#2a2447}
           <div class="row shact">
             <button class="btn" id="rerun">규칙 다시 적용</button>
             <button class="btn pri big" id="dl">엑셀 내려받기</button>
+            <button class="btn big hjbtn iczno" id="dlhj" type="button" hidden title="허브아이 택배 도우미(크롬 확장 프로그램)가 한진 화면에 이 엑셀을 넣어 줘요" aria-label="한진으로 보내기"><svg class="bic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h12.5V16H2.5zM15 9h3.2l3.3 3.6V16H15M6.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>한진</span></button>
           </div>
         </div>
         <p class="msg" id="dlmsg"></p>
@@ -18116,6 +18117,35 @@ $('dl').onclick = async () => {
     m.className = 'msg err'; m.textContent = '내려받지 못했어요: ' + ((e && (e.message || e.code)) || e);
   }
 };
+
+// ---------- 허브아이 택배 도우미(크롬 확장 프로그램)와 연결 — 한진 n-Focus에 엑셀 넣기 · 송장 파일 받기 (사용자 요청 2026-12-10) ----------
+const hjOn = () => !!document.documentElement.dataset.h5ext;
+function hjShow() { const b = $('dlhj'); if (b) b.hidden = !hjOn(); }
+const hjB64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const hjU8 = b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+let hjWait = null;
+$('dlhj').onclick = () => {
+  if (!result) return; const m = $('dlmsg'); m.className = 'msg';
+  if (!hjOn()) { m.className = 'msg err'; m.textContent = '허브아이 택배 도우미가 없어요 · [엑셀 내려받기]로 받아 주세요'; return; }
+  try {
+    const buf = new Uint8Array(buildXlsx()), name = dlName() + '.xlsx';
+    hjWait = setTimeout(() => { m.className = 'msg err'; m.textContent = '도우미가 답이 없어요 · 크롬 확장 프로그램이 켜져 있는지 봐 주세요'; }, 4000);
+    window.postMessage({ h5x: 'ship', name, b64: hjB64(buf) }, location.origin);
+    m.textContent = '한진 화면으로 보내는 중…';
+  } catch (e) { m.className = 'msg err'; m.textContent = '보내지 못했어요: ' + ((e && e.message) || e); }
+};
+window.addEventListener('message', e => {
+  if (e.source !== window || !e.data || typeof e.data !== 'object') return; const d = e.data;
+  if (d.h5x === 'hello') hjShow();
+  if (d.h5x === 'shipok') { clearTimeout(hjWait); const m = $('dlmsg'); m.className = 'msg ok'; m.textContent = d.name + ' 을(를) 한진 화면으로 보냈어요 · 한진 탭에서 [📥 한진에 넣기]를 눌러 주세요'; try { ktAfterDl(); svcAfterDl(); } catch (er) {} }
+  if (d.h5x === 'inv' && d.b64) {
+    window.postMessage({ h5x: 'invok', id: d.id }, location.origin);
+    try { navGo({ t: 'run', sub: 'order' }); } catch (er) {}
+    const f = new File([hjU8(d.b64)], d.name || '한진송장.xlsx', { type: /\.csv$/i.test(d.name || '') ? 'text/csv' : 'application/octet-stream' });
+    Promise.resolve(invHandle(f)).then(() => { const c = $('invcard'); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - 90), behavior: 'smooth' }); shareToast('한진 송장 파일을 받았어요 · 아래에서 확인하고 [카페24에 바로 등록]을 눌러 주세요'); });
+  }
+});
+hjShow(); setTimeout(hjShow, 1500);
 
 // ---------- 규칙 불러오기 ----------
 function srcLabel(t) { $('rulesrc').textContent = t; }

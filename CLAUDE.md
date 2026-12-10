@@ -24,6 +24,7 @@ GitHub Pages로 열려요: https://herb5-i.github.io/herb5_order/
 | `shop/` | **허브아이 완성본. 직접 고치지 말고 빌드로만 만들어요.** |
 | `farm/`, `sync_farm.sh` | 허브다섯메 농장 사이트 (herbfive-farm 저장소에서 가져온 완성본) |
 | `tools/farm_theme.py`, `tools/farm_memo.js` | 허브다섯메에 허브아이 디자인 · **개선 메모 칸**(첫 화면 맨 위 고정)을 덧붙여요. `sync_farm.sh`가 저절로 불러요. 메모 칸은 `tools/farm_memo.js`를 고치고 `python3 tools/farm_theme.py` (farm/ 파일 직접 X) |
+| `extension/herb5-ship/`, `ext/herb5-ship.zip` | **허브아이 택배 도우미**(크롬 확장 프로그램, PC만, 2026-12-11): 정리 › 결과 확인 [한진](#dlhj, `html[data-h5ext]`일 때만 · hj* 묶음) → 사이트가 postMessage {h5x:'ship'} → site.js → bg.js가 storage 'ship'에 두고 한진 탭 열기 → hanjin.js 도우미 칸 [📥 한진에 넣기](input[type=file]에 DataTransfer, 없으면 '엑셀파일로 일괄등록' 눌러 기다림) · hook.js(MAIN)가 URL.createObjectURL 엑셀을 잡고 bg가 chrome.downloads 완료도 잡아 'cap' → [보내기] · [화면 표에서 읽기](운송장번호 칸 있는 표 → CSV) → storage 'inv' → 사이트 {h5x:'inv'} → invHandle(정리 › 송장 등록) → 관리자 [카페24에 바로 등록]. 파일은 30분 뒤 지움 · 고치면 버전 올리고 zip 다시 · **zip을 대화에 꼭 보내기** |
 | `firebase-config.js` | Firebase 연결값 (공개돼도 되는 값) |
 | `cafe24-worker/worker.js` | Cloudflare 워커 (카페24 · 네이버 API 중계). 사용자가 Cloudflare에 직접 붙여 넣어 배포해요 |
 | `firestore.rules` | Firestore 보안 규칙 |
