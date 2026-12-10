@@ -44,7 +44,7 @@
   const optsOfPage = p => { const o = {}; if (p.opts && p.opts.length) p.opts.forEach(x => { const k = X.optKey(x.n) || X.optKey(p.title); if (k && o[k] == null) o[k] = p.price + (x.add || 0); }); else { const k = X.optKey(p.title); if (k) o[k] = p.price; } return o; };
   function rowsFor(e, key) { const L = [], miss = [], unk = [];
     Object.values(e.stores).forEach(s => { const v = (s.opts || {})[key]; if (v != null) L.push({ m: s.m, v, o: s.o, url: s.url, at: s.at });
-      else if (s.src === 'page') miss.push(s.m); else unk.push(s.m); });
+      else if (s.src === 'page' && Object.keys(s.opts || {}).some(k => /\d/.test(k))) miss.push(s.m); else unk.push(s.m); });   // 무게 · 개수를 모르는 가게는 '모름'으로
     L.sort((a, b) => b.v - a.v); return { L, miss, unk }; }
 
   // ---------- 비교 칸 ----------
@@ -103,14 +103,14 @@
     const rk = rankInfo(e), sUrl = 'https://search.shopping.naver.com/search/all?query=' + encodeURIComponent(S.kw);
     let h = '';
     if (p && p.type === 'product' && !X.isOurs(p.store, S.cfg.ours)) {
-      h += `<div class="box"><div class="h3">이 가게 vs 허브아이</div>${!here ? `<div class="empty">${X.esc(p.store || '이 가게')}에는 ${X.esc(S.key || '')} 옵션이 없어요. 다른 옵션을 눌러 보세요.</div>` : usV == null ? `<div class="empty">허브아이 ${X.esc(S.key)} 가격을 아직 몰라요. 우리 상품 화면을 한 번 열어 주세요.</div>`
+      h += `<div class="box"><div class="h3">이 가게 vs 허브아이</div>${!here ? `<div class="empty">${Object.keys(optsOfPage(p)).some(k => /\d/.test(k)) ? `${X.esc(p.store || '이 가게')}에는 ${X.esc(S.key || '')} 옵션이 없어요. 다른 옵션을 눌러 보세요.` : '이 상품은 무게 · 개수가 이름에 없어서 옵션끼리 비교하기 어려워요.'}</div>` : usV == null ? `<div class="empty">허브아이 ${X.esc(S.key)} 가격을 아직 몰라요. 우리 상품 화면을 한 번 열어 주세요.</div>`
         : `<div class="big"><b>${here.v > usV ? '우리가 ' + X.won(here.v - usV) + ' 싸요' : here.v < usV ? '우리가 ' + X.won(usV - here.v) + ' 비싸요' : '가격이 같아요'}</b></div><div class="note">${X.esc(here.m)} ${X.won(here.v)} · 허브아이 ${X.won(usV)} (${X.esc(S.key)})</div>`}</div>`; }
     h += `<div class="box"><div class="h3">네이버 쇼핑 순위<span class="r">광고 빼고 · 첫 화면</span></div>${rk ? (() => { const d = rk.prev ? rk.prev - rk.now : 0;
       return rk.now ? `<div class="big"><b>${rk.now}등</b>${rk.prev && rk.now ? `<span class="${d > 0 ? 'ok' : d < 0 ? 'up' : 'mu'}">${d > 0 ? '▲ ' + d + ' 올랐어요' : d < 0 ? '▼ ' + (-d) + ' 내려갔어요' : '전과 같아요'}</span>` : ''}</div><div class="note">${rk.today ? '오늘' : rk.day.slice(5).replace('-', '/')} ${X.hm(rk.at)}에 본 검색 결과</div>`
         : `<div class="empty">첫 화면(${rk.n || 40}개)에 허브아이가 없어요 · ${rk.today ? '오늘' : rk.day.slice(5).replace('-', '/')}</div>`; })() : `<div class="empty">‘${X.esc(S.kw)}’ 검색 결과를 열면 순위를 세요.</div>`}</div>`;
     h += `<div class="box"><div class="h3">옵션별 가격 비교</div>${keys.length ? `<div class="oc">${keys.map(k => `<button data-k="${X.esc(k)}" class="${k === S.key ? 'on' : ''}">${X.esc(k)}</button>`).join('')}</div>` : ''}
       ${L.length ? `<ul>${L.map((x, i) => `<li class="${x.o ? 'ours' : ''}${here && x === here ? ' here' : ''}"><span class="n">${i + 1}</span><span class="s" title="${X.esc(x.m)}">${X.esc(x.m)}${here && x === here ? ' · 이 가게' : ''}</span><span class="p">${X.won(x.v)}</span>${x.o ? '<span class="tg us">우리</span>' : tag(x.v, usV) || '<span></span>'}</li>`).join('')}</ul>
-        <div class="note" style="margin-top:5px">비싼 곳부터 · ${X.esc(S.key)} 옵션끼리${miss.length ? ` · 이 옵션이 없는 곳: ${X.esc(miss.slice(0, 5).join(', '))}${miss.length > 5 ? ' 외 ' + (miss.length - 5) : ''}` : ''}${unk.length ? ` · 옵션 가격 모름 ${unk.length}곳(상품 화면을 열면 알아요)` : ''}</div>`
+        <div class="note" style="margin-top:5px">비싼 곳부터 · ${X.esc(S.key)} 옵션끼리${miss.length ? ` · 이 옵션이 없는 곳: ${X.esc(miss.slice(0, 5).join(', '))}${miss.length > 5 ? ' 외 ' + (miss.length - 5) : ''}` : ''}${unk.length ? ` · ${X.esc(S.key)} 가격 모름 ${unk.length}곳(그 가게 상품 화면을 열면 알아요)` : ''}</div>`
         : `<div class="empty">아직 모은 가격이 없어요. ‘${X.esc(S.kw)}’ 검색 결과나 다른 가게 상품 화면을 열면 저절로 모여요.</div>`}</div>`;
     const others = L.filter(x => !x.o).map(x => x.v), med = X.median(others);
     if (med != null && usV != null) h += `<div class="rec">💡 다른 가게 가운데 값 <b>${X.won(med)}</b> · 우리 <b>${X.won(usV)}</b> → ${usV > med ? `<span class="up">가운데보다 ${X.won(usV - med)} 비싸요</span>` : usV < med ? `<span class="dn">가운데보다 ${X.won(med - usV)} 싸요</span>` : '딱 가운데예요'}</div>`;
@@ -154,10 +154,12 @@
     await load();
     let diag = { at: Date.now(), type, host: location.hostname };
     if (type === 'product') { const p = X.readProduct(document, location); S.page = p; diag = Object.assign(diag, { via: p.via, ok: p.ok, title: !!p.title, price: p.price != null, store: !!p.store, opts: (p.opts || []).length });
-      if (!p.ok) { await X.set({ diag }); return; }
+      if (!p.ok) { diag.pg = X.diagPage(document); await X.set({ diag });   // 화면이 늦게 그려질 수 있어서 1.5초마다 6번까지 다시 읽어요
+        if ((S.retry = S.retryHref === location.href ? (S.retry || 0) + 1 : 1) <= 6) { S.retryHref = location.href; again(1500); } return; }
       S.kw = S.kwOf[p.no] || X.kwOf(p.title); if (S.cfg.auto !== false) { rememberProduct(p, S.kw); await saveDb(); } }
     else { const r = X.readSearch(document, location); S.page = r; S.kw = r.q; diag = Object.assign(diag, { via: r.via, ok: r.ok, n: r.list.length, ads: r.list.filter(x => x.ad).length });
-      if (!r.ok || !r.q) { await X.set({ diag }); return; }
+      if (!r.ok || !r.q) { diag.pg = X.diagPage(document); await X.set({ diag });
+        if ((S.retry = S.retryHref === location.href ? (S.retry || 0) + 1 : 1) <= 6) { S.retryHref = location.href; again(1500); } return; }
       if (S.cfg.auto !== false) { const sn = rememberSearch(r); diag.rank = sn && sn.rank; await saveDb(); }
       badges(); }
     await X.set({ diag }); if (S.cfg.open === false && !host) return; render();

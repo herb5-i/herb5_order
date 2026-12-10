@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const X = {};
-  X.VER = '0.1.0';
+  X.VER = '0.1.1';
   X.DEF = { ours: ['허브아이'], open: true, auto: true };
   X.MAX_HIST = 300;
 
@@ -68,13 +68,49 @@
     // 못 읽었으면 화면 글자로 (제목 · 가게 이름 · 가격)
     if (!out.title) { const og = doc.querySelector('meta[property="og:title"]'); out.title = (og && og.content) || doc.title.split(' : ')[0] || ''; out.via = 'meta'; }
     if (!out.store) { const parts = String(doc.title || '').split(' : '); if (parts.length > 1) out.store = parts[parts.length - 1].trim(); const sn = doc.querySelector('meta[property="og:site_name"]'); if (!out.store && sn) out.store = sn.content; }
-    if (out.price == null) { const pm = doc.querySelector('meta[property="product:price:amount"], meta[property="og:price:amount"]'); if (pm) out.price = X.num(pm.content);
-      if (out.price == null) { for (const el of doc.querySelectorAll('[class*="price"] strong, [class*="Price"] strong, strong[class*="price"], span[class*="price_num"]')) { const v = X.num(el.textContent); if (v && v >= 100) { out.price = v; break; } } } }
+    // 숨은 자료가 다른 모양일 때: 화면 안 모든 <script> 글에서 "salePrice" · "optionCombinations" 같은 이름을 찾아요 (Next.js 글처럼 \" 로 감싼 것도)
+    if (out.price == null || !(out.opts && out.opts.length)) { const T = X.scriptsText(doc);
+      if (T) { const at = out.no ? Math.max(0, T.indexOf(out.no)) : 0, seg = T.slice(Math.max(0, at - 20000));
+        const dsp = X.keyNum(seg, 'discountedSalePrice') ?? X.keyNum(T, 'discountedSalePrice'), sp = X.keyNum(seg, 'salePrice') ?? X.keyNum(T, 'salePrice');
+        if (out.price == null && (dsp || sp)) { out.price = dsp || sp; out.list = sp || dsp; out.via = out.via === 'meta' ? 'script' : out.via || 'script'; }
+        if (!(out.opts && out.opts.length)) { const oc = X.keyJson(seg, 'optionCombinations') || X.keyJson(T, 'optionCombinations');
+          if (Array.isArray(oc)) out.opts = oc.slice(0, 60).map(c => ({ n: [c.optionName1, c.optionName2, c.optionName3].filter(Boolean).join(' / '), add: X.num(c.price) || 0, stock: c.stockQuantity })).filter(x => x.n); }
+        if (!out.store) { const cn = X.keyStr(seg, 'channelName'); if (cn) out.store = cn; } } }
+    // 상품 표준 정보(JSON-LD) · meta
+    if (out.price == null) { for (const s of doc.querySelectorAll('script[type="application/ld+json"]')) { try { let j = JSON.parse(s.textContent); j = Array.isArray(j) ? j : [j];
+        for (const x of j) { const of = x && (x.offers || (x['@graph'] || []).map(g => g.offers).find(Boolean)); const o = Array.isArray(of) ? of[0] : of; const v = o && X.num(o.price != null ? o.price : o.lowPrice); if (v) { out.price = v; out.via = 'ld'; if (x.name && !/\d/.test(out.title)) out.title = String(x.name); break; } } } catch (e) {} if (out.price != null) break; } }
+    if (out.price == null) { const pm = doc.querySelector('meta[property="product:price:amount"], meta[property="og:price:amount"], meta[itemprop="price"]'); if (pm) { out.price = X.num(pm.content); if (out.price != null) out.via = 'meta-price'; } }
+    // 마지막: 화면에 보이는 숫자 중 '원'이 붙은 가장 큰 글씨 (줄 그은 정가는 빼요)
+    if (out.price == null) { const v = X.domPrice(doc); if (v) { out.price = v; out.via = 'dom'; } }
     out.title = String(out.title || '').trim(); out.store = String(out.store || '').trim();
     out.g = X.gramOf(out.title + ' ' + ((out.opts && out.opts[0] && out.opts[0].n) || ''));
     out.ok = !!(out.title && out.price);
     return out;
   };
+
+  // <script> 글 모으기 (너무 길면 앞 6MB만) · \" 를 " 로 풀어서 같이 찾아요
+  X.scriptsText = doc => { let t = ''; for (const s of doc.querySelectorAll('script:not([src])')) { const x = s.textContent || ''; if (/salePrice|optionCombinations|channelName/.test(x)) t += '\n' + x; if (t.length > 6e6) break; }
+    return t.includes('\\"') ? t + '\n' + t.replace(/\\\\"/g, '"').replace(/\\"/g, '"') : t; };
+  X.keyNum = (t, k) => { const m = new RegExp('"' + k + '"\\s*:\\s*"?(\\d{2,9})(?:\\.\\d+)?"?').exec(t); return m ? Number(m[1]) : null; };
+  X.keyStr = (t, k) => { const m = new RegExp('"' + k + '"\\s*:\\s*"([^"]{1,60})"').exec(t); return m ? m[1] : ''; };
+  X.keyJson = (t, k) => { const i = t.indexOf('"' + k + '"'); if (i < 0) return null; let j = t.indexOf(':', i) + 1; while (/\s/.test(t[j])) j++; const open = t[j], close = open === '[' ? ']' : open === '{' ? '}' : ''; if (!close) return null;
+    let d = 0, inS = false, esc = false; for (let x = j; x < t.length && x < j + 400000; x++) { const c = t[x];
+      if (inS) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inS = false; continue; }
+      if (c === '"') { inS = true; continue; } if (c === open) d++; else if (c === close) { d--; if (!d) { try { return JSON.parse(t.slice(j, x + 1)); } catch (e) { return null; } } } } return null; };
+  X.domPrice = doc => { if (!doc.body || typeof getComputedStyle !== 'function') return null; let best = null, n = 0;
+    const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT); let nd;
+    while ((nd = walker.nextNode()) && n < 6000) { n++; const t = nd.nodeValue; if (!t || !/\d/.test(t)) continue; const m = t.match(/^\s*([\d]{1,3}(?:,\d{3})+|\d{3,7})\s*(원)?\s*$/); if (!m) continue;
+      const el = nd.parentElement; if (!el || el.closest('#h5x-host, del, s, strike, script, style, [class*="coupon"], [class*="review"], [class*="delivery"]')) continue;
+      const near = m[2] || /^\s*원/.test((el.nextSibling && el.nextSibling.textContent) || '') || /원/.test((el.parentElement && el.parentElement.textContent || '').slice(0, 60)); if (!near) continue;
+      const cs = getComputedStyle(el); if (/line-through/.test(cs.textDecorationLine || cs.textDecoration || '') || cs.visibility === 'hidden' || cs.display === 'none') continue;
+      const r = el.getBoundingClientRect(); if (!r.width || !r.height || r.top + (globalThis.scrollY || 0) > 1600) continue;
+      const v = X.num(m[1]), fs = parseFloat(cs.fontSize) || 0; if (!v || v < 100) continue;
+      if (!best || fs > best.fs + 0.5) best = { v, fs }; }
+    return best ? best.v : null; };
+  // 진단: 어떤 자료가 화면에 있는지만 (글 내용 · 손님 정보는 안 넣어요)
+  X.diagPage = doc => { const sc = [...doc.querySelectorAll('script:not([src])')], names = new Set(); let sale = 0, oc = 0, nf = 0;
+    sc.forEach(s => { const t = s.textContent || ''; (t.match(/window\.(__[A-Z_]+__)/g) || []).forEach(x => names.add(x.slice(7))); if (/salePrice/.test(t)) sale++; if (/optionCombinations/.test(t)) oc++; if (/__next_f/.test(t)) nf++; });
+    return { sc: sc.length, win: [...names].slice(0, 8), sale, oc, nf, ld: doc.querySelectorAll('script[type="application/ld+json"]').length, next: !!doc.getElementById('__NEXT_DATA__') }; };
 
   // ---------- 쇼핑 검색 결과 읽기 ----------
   X.searchQuery = loc => { try { const u = new URL(loc.href); return (u.searchParams.get('query') || u.searchParams.get('q') || '').trim(); } catch (e) { return ''; } };
