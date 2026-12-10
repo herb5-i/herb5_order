@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const X = {};
-  X.VER = '0.4.0';
+  X.VER = '0.4.1';
   X.DEF = { ours: ['허브아이'], open: true, auto: true };
   X.MAX_HIST = 300;
 
@@ -29,7 +29,7 @@
   X.kwOf = title => {
     let t = String(title || '').replace(/\[[^\]]*\]|\([^)]*\)|【[^】]*】|<[^>]*>/g, ' ').replace(/[0-9]+(\.[0-9]+)?\s*(kg|g|그램|키로|송이|개|팩|봉|ea|EA|묶음|단|박스)/gi, ' ');
     t = t.replace(/[^가-힣a-zA-Z\s]/g, ' ').replace(/\s+/g, ' ').trim();
-    const stop = new Set(['국내산', '당일', '수확', '산지직송', '무농약', '친환경', '신선', '생', '허브아이', '판매', '특가', '무료배송', '용', '요리용', '당일수확', '생잎', '허브', '모히또용', '대용량', '소포장']);
+    const stop = new Set(['국내산', '당일', '수확', '산지직송', '무농약', '친환경', '신선', '생', '허브아이', '판매', '특가', '무료배송', '용', '요리용', '당일수확', '생잎', '허브', '모히또용', '대용량', '소포장', '데코용', '장식용', '가니쉬', '가니시', '잎', '프레시', '모히토용', '향신료', '샐러드용', '식용', '업소용', '가정용', '정품', '햇', '산지', '직송', '농장', '손질', '줄기', '베이킹', '토핑', '최상품', '상품', '선물용', '포장']);
     const w = t.split(' ').filter(x => x && !stop.has(x));
     return w[0] || t.slice(0, 20);   // 첫 낱말 하나 (애플민트 · 로즈마리 · 식용꽃) — 검색 결과와 같은 묶음이 되게
   };
@@ -178,9 +178,12 @@
   // 이 상품 이름이 그 품목(검색어)인가요? 맞으면 점수 (높을수록 잘 맞아요)
   const ALIAS = [['바질', '바실'], ['자스민', '쟈스민'], ['로즈마리', '로즈메리'], ['캐모마일', '카모마일'], ['레몬밤', '레몬바암']];
   X.kwScore = (name, kw) => { const n = X.norm(name), k = X.norm(kw); if (!k) return 0; const ks = [k]; ALIAS.forEach(g => { if (g.includes(k)) g.forEach(x => ks.push(x)); });
-    if (!ks.some(x => n.includes(x))) return 0; let sc = 10; if (ks.includes(X.norm(X.kwOf(name)))) sc += 10;
-    if (/세트|모둠|모음|혼합|선물|씨앗|모종|화분|건조|가루|차$|티백|오일|비누|향초/.test(name) && !/세트|모둠|모음|혼합|선물|씨앗|모종|화분|건조|가루|티백|오일/.test(kw)) sc -= 8;
-    return sc - Math.min(5, Math.floor(n.length / 12)); };
+    let sc = 0;
+    if (ks.some(x => n.includes(x))) sc = 10;
+    else { const c = X.norm(X.kwOf(name)); if (c.length >= 2 && ks.some(x => x.length >= 2 && (c.includes(x) || x.includes(c)))) sc = 8; }   // 스위트바질 ↔ 바질처럼 이름 앞뒤만 다른 것
+    if (!sc) return 0; if (ks.includes(X.norm(X.kwOf(name)))) sc += 10;
+    if (/세트|모둠|모음|혼합|선물|씨앗|모종|화분|건조|가루|차$|티백|오일|비누|향초/.test(name) && !/세트|모둠|모음|혼합|선물|씨앗|모종|화분|건조|가루|티백|오일/.test(kw)) return 4;   // 화분 · 세트 같은 다른 물건은 빼요
+    return sc - Math.min(2, Math.floor(n.length / 20)); };   // 이름이 길어도 크게 안 깎아요 (긴 이름 때문에 못 찾던 것)
   X.favKind = u => { try { return X.pageType(new URL(u)); } catch (e) { return ''; } };
   X.favUrl = u => { try { const x = new URL(u); if (X.storeId(u)) return X.storeHome(u); if (/search/.test(x.pathname) && x.searchParams.get('query')) return x.origin + x.pathname + '?query=' + encodeURIComponent(x.searchParams.get('query')); return x.origin + x.pathname; } catch (e) { return String(u || ''); } };
   X.favOk = u => { try { const x = new URL(u); return x.protocol === 'https:' && !!X.pageType(x); } catch (e) { return false; } };

@@ -16,6 +16,8 @@
     const opts = {};
     if (p.opts && p.opts.length) p.opts.forEach(o => { const k = X.optKey(o.n) || X.optKey(p.title); if (k && opts[k] == null) opts[k] = p.price + (o.add || 0); });
     else { const k = X.optKey(p.title); if (k) opts[k] = p.price; }
+    // 같은 가게의 같은 품목 상품이 여러 개(로즈마리 생잎 · 로즈마리 데코용)면 옵션을 합쳐요 (같은 옵션은 싼 값)
+    const old = e.stores[mk]; if (old && old.src === 'page' && old.url !== p.url && Date.now() - (old.at || 0) < 20 * 3600e3) Object.entries(old.opts || {}).forEach(([k, v]) => { if (opts[k] == null || v < opts[k]) opts[k] = v; });
     e.stores[mk] = { m: p.store, o: X.isOurs(p.store, S.cfg.ours) || X.storeOf(location.href) === X.storeOf(S.cfg.home || X.HOME) ? 1 : 0, url: p.url, at: Date.now(), src: 'page', opts, base: { t: p.title.slice(0, 80), p: p.price, k: X.optKey(p.title) } };
   }
   // 검색 결과 → 가게마다 기본 가격 · 우리 순위 기억 (상품 화면에서 본 옵션 값은 그대로 둬요)

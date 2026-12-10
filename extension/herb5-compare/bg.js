@@ -25,7 +25,8 @@ async function readOne(url) {
 // 기준 가게(허브아이)에서 파는 품목 → 즐겨찾기 가게마다 같은 품목을 찾아 옵션 가격 읽기
 const catUrl = home => home.replace(/\/+$/, '') + '/category/ALL';
 async function readStoreList(home) { let r = await readOne(catUrl(home)); if (!r.ok || !(r.list || []).length) r = await readOne(home); return r; }
-function pick(list, kw, kwOf) { let best = null, bs = 0; (list || []).forEach(x => { let sc = X.kwScore(x.name, kw); if (kwOf[x.no] === kw) sc += 10; if (sc > bs) { bs = sc; best = x; } }); return bs >= 8 ? best : null; }
+// 이름에 그 품목(로즈마리)이 들어간 상품을 모두(점수 높은 3개까지) 골라요 — 로즈마리 생잎 100g · 로즈마리 데코용 둘 다
+function pick(list, kw, kwOf) { return (list || []).map(x => ({ x, sc: X.kwScore(x.name, kw) + (kwOf[x.no] === kw ? 10 : 0) })).filter(o => o.sc >= 8).sort((a, b) => b.sc - a.sc).slice(0, 3).map(o => o.x); }
 async function runAll(only) {
   RUN.on = true; RUN.stop = false;
   const v = await X.get(['fav', 'cfg', 'sell', 'kwOf']); const cfg = Object.assign({}, X.DEF, v.cfg || {}), home = X.storeHome(cfg.home || X.HOME) || X.HOME, kwOf = v.kwOf || {};
@@ -67,13 +68,16 @@ async function runAll(only) {
         if (rs.name) f.name = rs.name;
         for (const kw of kws) { if (RUN.stop) break; k++;
           await P(f.name || nm, kw + ' 찾는 중 ' + k + '/' + kws.length);
-          let hit = pick(rs.list, kw, kwOf);
-          if (!hit) { await sleep(1200); const rq = await readOne(sh + '/search?q=' + encodeURIComponent(kw)); if (rq.ok) hit = pick(rq.list, kw, kwOf); }
-          if (!hit) { items[kw] = null; continue; }
-          kwOf[hit.no] = kw; await X.set({ kwOf }); await sleep(1500 + Math.random() * 1500);
-          const rp = await readOne(hit.url);
-          items[kw] = rp.ok ? { url: hit.url, name: hit.name.slice(0, 60), price: rp.price || hit.price, n: Object.keys(rp.opts || {}).length } : { url: hit.url, name: hit.name.slice(0, 60), price: hit.price, bad: 1 };
-          if (rp.ok) n++; }
+          let hits = pick(rs.list, kw, kwOf);
+          if (!hits.length) { await sleep(1200); const rq = await readOne(sh + '/search?q=' + encodeURIComponent(kw)); if (rq.ok) hits = pick(rq.list, kw, kwOf); }
+          if (!hits.length) { items[kw] = null; continue; }
+          let got = null, cnt = 0;
+          for (const hit of hits) { if (RUN.stop) break;
+            kwOf[hit.no] = kw; await X.set({ kwOf }); await sleep(1500 + Math.random() * 1500);
+            const rp = await readOne(hit.url); if (rp.ok) cnt++;
+            if (!got || (rp.ok && got.bad)) got = rp.ok ? { url: hit.url, name: hit.name.slice(0, 60), price: rp.price || hit.price, n: Object.keys(rp.opts || {}).length } : { url: hit.url, name: hit.name.slice(0, 60), price: hit.price, bad: 1 }; }
+          if (got) got.cnt = cnt; items[kw] = got;
+          if (cnt) n++; }
         last = { at: Date.now(), ok: true, type: 'store', n, items, all: (rs.list || []).length }; }
     } else {
       const r = await readOne(f.url);
