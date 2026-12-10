@@ -22,6 +22,8 @@
       return `<li><span>${X.esc(e.q)}<small>가게 ${Object.keys(e.stores || {}).length}곳${e.rankAt ? ' · ' + X.day(e.rankAt).slice(5).replace('-', '/') + ' ' + X.hm(e.rankAt) : ''}</small></span><span class="rk">${r ? r + '등' : r === 0 ? '<span class="mu">순위 밖</span>' : ''}</span><button class="x" data-del="${X.esc(k)}" title="이 검색어 지우기" aria-label="이 검색어 지우기">✕</button></li>`; }).join('')
       : '<li><span class="mu">아직 없어요</span></li>';
     $('hn').textContent = H.length + '건';
+    { const { fav, favRun: R } = await X.get(['fav', 'favRun']); $('favn').textContent = (fav || []).length + '개';
+      $('favst').textContent = R && R.on && Date.now() - (R.at || 0) < 60e3 ? `가져오는 중 · ${R.done} / ${R.total}` : R && R.end ? `마지막 가져오기 ${X.day(R.end).slice(5).replace('-', '/')} ${X.hm(R.end)} · ${R.total}개 중 ${R.good}개 읽음` : ''; }
   }
   $('saveOurs').onclick = async () => { const ours = $('ours').value.split(',').map(s => s.trim()).filter(Boolean); if (!ours.length) { toast('가게 이름을 적어 주세요'); return; }
     const { cfg } = await X.get('cfg'); await X.set({ cfg: Object.assign({}, X.DEF, cfg || {}, { ours }) });
@@ -40,5 +42,6 @@
   $('diag').onclick = async () => { const v = await X.get(['diag', 'db', 'hist']);
     const t = JSON.stringify({ ver: X.VER, ua: navigator.userAgent.replace(/\([^)]*\)/, '(…)'), diag: v.diag || null, kw: Object.keys(v.db || {}).length, hist: (v.hist || []).length }, null, 1);
     try { await navigator.clipboard.writeText(t); toast('복사했어요 · 대화에 붙여 넣어 주세요'); } catch (e) { toast('복사하지 못했어요'); } };
+  $('fav').onclick = () => { chrome.tabs.create({ url: chrome.runtime.getURL('fav.html') }); window.close(); };
   draw();
 })();

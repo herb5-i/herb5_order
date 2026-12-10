@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const X = {};
-  X.VER = '0.1.1';
+  X.VER = '0.2.0';
   X.DEF = { ours: ['허브아이'], open: true, auto: true };
   X.MAX_HIST = 300;
 
@@ -153,5 +153,8 @@
   X.snapOf = (res, ours) => { const L = res.list.filter(x => !x.ad).slice(0, 40).map(x => ({ t: x.title.slice(0, 80), m: x.mall.slice(0, 30), p: x.price, k: X.optKey(x.title), pos: x.pos, o: X.isOurs(x.mall, ours) ? 1 : 0 }));
     const us = L.find(x => x.o); return { at: Date.now(), q: res.q, n: L.length, rank: us ? us.pos : null, list: L }; };
 
+  // 즐겨찾기 주소: 물음표 뒤(추적 글자)는 빼요 · 검색 결과는 검색어만 남겨요
+  X.favUrl = u => { try { const x = new URL(u); if (/search/.test(x.pathname) && x.searchParams.get('query')) return x.origin + x.pathname + '?query=' + encodeURIComponent(x.searchParams.get('query')); return x.origin + x.pathname; } catch (e) { return String(u || ''); } };
+  X.favOk = u => { try { const x = new URL(u); return x.protocol === 'https:' && !!X.pageType(x); } catch (e) { return false; } };
   globalThis.H5X = X;
 })();

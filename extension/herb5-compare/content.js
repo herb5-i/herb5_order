@@ -61,6 +61,7 @@
   button{font:inherit;color:inherit;cursor:pointer}
   .hd{display:flex;align-items:center;gap:6px;padding:9px 10px;border-bottom:1px solid var(--line)}
   .hd b{font-size:13.5px;white-space:nowrap}
+  .fv{color:#e8a100;font-size:15px}.fv.on{background:#fff4d6;border-color:#e8a100}
   .x{border:1px solid var(--line);background:var(--bg);border-radius:8px;width:28px;height:28px;padding:0;display:grid;place-items:center;flex:none}
   .kw{margin-left:auto;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:2px 9px;font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .kwi{margin-left:auto;width:150px;border:1px solid var(--acc);border-radius:8px;padding:3px 8px;font:13px inherit;background:var(--bg);color:var(--ink)}
@@ -115,7 +116,7 @@
     const others = L.filter(x => !x.o).map(x => x.v), med = X.median(others);
     if (med != null && usV != null) h += `<div class="rec">💡 다른 가게 가운데 값 <b>${X.won(med)}</b> · 우리 <b>${X.won(usV)}</b> → ${usV > med ? `<span class="up">가운데보다 ${X.won(usV - med)} 비싸요</span>` : usV < med ? `<span class="dn">가운데보다 ${X.won(med - usV)} 싸요</span>` : '딱 가운데예요'}</div>`;
     root.innerHTML = `<style>${CSS}</style><div class="pn" role="complementary" aria-label="허브아이 비교">
-      <div class="hd"><button class="x" data-a="close" title="칸 접기" aria-label="칸 접기">›</button><b>허브아이 비교</b>${S.editKw ? `<input class="kwi" value="${X.esc(S.kw)}" aria-label="검색어 바꾸기">` : `<button class="kw" data-a="kw" title="눌러서 검색어 바꾸기">‘${X.esc(S.kw)}’ ✎</button>`}</div>
+      <div class="hd"><button class="x" data-a="close" title="칸 접기" aria-label="칸 접기">›</button><b>허브아이 비교</b>${p && p.type === 'product' ? `<button class="x fv${S.isFav ? ' on' : ''}" data-a="fav" title="${S.isFav ? '즐겨찾기에서 빼기' : '즐겨찾기에 넣기 (한꺼번에 가져오기)'}" aria-label="즐겨찾기">${S.isFav ? '★' : '☆'}</button>` : ''}${S.editKw ? `<input class="kwi" value="${X.esc(S.kw)}" aria-label="검색어 바꾸기">` : `<button class="kw" data-a="kw" title="눌러서 검색어 바꾸기">‘${X.esc(S.kw)}’ ✎</button>`}</div>
       <div class="bd">${h}</div>
       <div class="ft"><button class="btn pri" data-a="rec" ${L.length ? '' : 'disabled'}>💾 기록하기</button>${p && p.type === 'search' ? '' : `<a class="btn" href="${sUrl}" target="_blank" rel="noopener">검색 결과 열기</a>`}</div>
       ${msg ? `<div class="toast" role="status">${X.esc(msg)}</div>` : ''}</div>`;
@@ -127,6 +128,7 @@
     const a = b.dataset.a;
     if (a === 'close' || a === 'open') { S.open = a === 'open'; await X.set({ ui: { closed: !S.open } }); render(); return; }
     if (a === 'kw') { S.editKw = true; render(); return; }
+    if (a === 'fav') { favToggle(); return; }
     if (a === 'rec') { const e = ent(S.kw), { L } = rowsFor(e, S.key), rk = rankInfo(e);
       const { hist } = await X.get('hist'); const H = Array.isArray(hist) ? hist : [];
       H.push({ at: Date.now(), kw: S.kw, k: S.key, rank: rk && rk.today ? rk.now : null, list: L.slice(0, 30).map(x => ({ m: x.m, p: x.v, o: x.o })) });
@@ -148,20 +150,26 @@
       el.appendChild(b); }); }
 
   // ---------- 화면 읽기 ----------
+  // 즐겨찾기 한꺼번에 가져오기: 뒤에서 연 탭이면 읽은 결과를 알려 줘요 (그 탭은 다 읽으면 닫혀요)
+  const tell = res => { try { chrome.runtime.sendMessage({ t: 'h5x-read', url: location.href, res }); } catch (e) {} };
+  async function favToggle() { const p = S.page; if (!p || p.type !== 'product') return; const { fav } = await X.get('fav'); const F = Array.isArray(fav) ? fav : [], u = X.favUrl(location.href), i = F.findIndex(f => f.url === u);
+    if (i >= 0) F.splice(i, 1); else F.push({ url: u, name: p.store || '', title: (p.title || '').slice(0, 80), add: Date.now(), last: p.ok ? { at: Date.now(), ok: true, price: p.price, n: Object.keys(optsOfPage(p)).length } : null });
+    await X.set({ fav: F }); S.isFav = i < 0; render(i >= 0 ? '즐겨찾기에서 뺐어요' : '즐겨찾기에 넣었어요 ⭐'); }
   async function run() {
     const type = X.pageType(location); S.href = location.href;
     if (!type) { if (host) { host.remove(); host = null; } return; }
-    await load();
+    await load(); { const { fav, favRun } = await X.get(['fav', 'favRun']); S.isFav = (fav || []).some(f => f.url === X.favUrl(location.href)); S.favOn = !!(favRun && favRun.on); }
     let diag = { at: Date.now(), type, host: location.hostname };
     if (type === 'product') { const p = X.readProduct(document, location); S.page = p; diag = Object.assign(diag, { via: p.via, ok: p.ok, title: !!p.title, price: p.price != null, store: !!p.store, opts: (p.opts || []).length });
       if (!p.ok) { diag.pg = X.diagPage(document); await X.set({ diag });   // 화면이 늦게 그려질 수 있어서 1.5초마다 6번까지 다시 읽어요
-        if ((S.retry = S.retryHref === location.href ? (S.retry || 0) + 1 : 1) <= 6) { S.retryHref = location.href; again(1500); } return; }
-      S.kw = S.kwOf[p.no] || X.kwOf(p.title); if (S.cfg.auto !== false) { rememberProduct(p, S.kw); await saveDb(); } }
+        if ((S.retry = S.retryHref === location.href ? (S.retry || 0) + 1 : 1) <= 6) { S.retryHref = location.href; again(1500); } else tell({ ok: false, type, diag }); return; }
+      S.kw = S.kwOf[p.no] || X.kwOf(p.title); if (S.cfg.auto !== false || S.favOn) { rememberProduct(p, S.kw); await saveDb(); }
+      tell({ ok: true, type, store: p.store, title: p.title.slice(0, 80), price: p.price, kw: S.kw, opts: optsOfPage(p) }); }
     else { const r = X.readSearch(document, location); S.page = r; S.kw = r.q; diag = Object.assign(diag, { via: r.via, ok: r.ok, n: r.list.length, ads: r.list.filter(x => x.ad).length });
       if (!r.ok || !r.q) { diag.pg = X.diagPage(document); await X.set({ diag });
-        if ((S.retry = S.retryHref === location.href ? (S.retry || 0) + 1 : 1) <= 6) { S.retryHref = location.href; again(1500); } return; }
-      if (S.cfg.auto !== false) { const sn = rememberSearch(r); diag.rank = sn && sn.rank; await saveDb(); }
-      badges(); }
+        if ((S.retry = S.retryHref === location.href ? (S.retry || 0) + 1 : 1) <= 6) { S.retryHref = location.href; again(1500); } else tell({ ok: false, type, diag }); return; }
+      if (S.cfg.auto !== false || S.favOn) { const sn = rememberSearch(r); diag.rank = sn && sn.rank; await saveDb(); }
+      badges(); tell({ ok: true, type, kw: r.q, rank: diag.rank || 0, n: r.list.length }); }
     await X.set({ diag }); if (S.cfg.open === false && !host) return; render();
   }
   // 스마트스토어는 화면이 바뀌어도 주소만 바뀌어서, 주소가 바뀌면 다시 읽어요 · 검색 결과는 내려 보며 더 생기니 그때도
