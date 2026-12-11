@@ -1598,6 +1598,40 @@ html.dark .c24cal .d.on{color:#0b1f12}
 body.fbmode .upcard #c24set>summary{display:none}
 body.fbmode .upcard #c24set:not([open]){display:none}
 body.fbmode .upcard #c24set{margin-top:10px;background:rgba(64,120,80,.05);border-radius:12px;padding:4px 14px 12px}
+
+/* 주문 불러오기 + 배송 달력 한 칸 (2026-12-11 · 1번 B) */
+.ldx{display:none}
+body.fbmode .upcard .ldg{display:grid}
+body.fbmode .upcard .c24bar{display:none}
+.upcard{container-type:inline-size}
+.ldg{grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.ldl .hw-calw{border:1px solid var(--line,#e4e7e1);border-radius:16px;padding:14px!important;height:auto}
+.ldl .hw-cg{grid-auto-rows:minmax(54px,auto)}
+.ldr{display:grid;gap:10px;align-content:start}
+.ldt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ldt b{font-size:21px;font-variant-numeric:tabular-nums}
+.ldtag{font-size:12px;border-radius:7px;padding:2px 8px;background:rgba(64,120,80,.1);color:var(--acc);font-weight:600}.ldtag.no{background:rgba(0,0,0,.05);color:var(--mute)}
+.ldbig{font:inherit;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line,#dcdfd8);background:var(--card,#fff);color:var(--ink);border-radius:14px;padding:12px 16px;cursor:pointer;min-height:64px}
+.ldbig svg{width:22px;height:22px;flex:none;color:var(--acc)}
+.ldbig b{display:block;font-size:16px}.ldbig small{display:block;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ldbig:hover{border-color:var(--acc)}
+.ldbig.on{background:var(--acc);border-color:var(--acc);color:#fff}.ldbig.on svg,.ldbig.on small{color:inherit}.ldbig.on small{opacity:.88}
+.ldbig:disabled{opacity:.55;cursor:wait}
+#ldra:empty{display:none}#ldra .c24ra{margin-top:0}
+.ldwarn{font-size:12.5px;color:#a8721a;margin:0}
+.ldhol{border:1px solid var(--line,#e4e7e1);border-radius:14px;padding:10px 12px}
+.ldhol .ldsub{font-size:12.5px;color:var(--mute);font-weight:600;margin:0 0 4px}
+.ldhol ul{list-style:none;margin:0;padding:0;font-size:13px}
+.ldhol li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line,#e4e7e1)}.ldhol li:last-child{border:0}
+.ldhol .dt{color:#c92a2a;font-weight:600;white-space:nowrap;flex:none}
+.ldhol .nm{margin-right:auto;min-width:0}.ldhol .nm em{font-style:normal;font-size:11px;color:var(--mute)}
+.ldhol small{color:var(--mute);font-size:12px;white-space:nowrap}
+.ldhol .ldnone{font-size:13px;color:var(--mute);margin:0}
+.ldset{display:flex;flex-wrap:wrap;gap:8px}
+.ldset .btn{display:inline-flex;align-items:center;gap:6px}.ldset .btn svg{width:16px;height:16px;flex:none}
+html.dark .ldbig.on{color:#0b1f12}html.dark .ldtag.no{background:rgba(255,255,255,.07)}html.dark .ldhol .dt{color:#ff8787}html.dark .ldwarn{color:#e7b45a}
+@container (max-width:720px){.ldg{grid-template-columns:1fr}.ldr{order:-1}}
+@container (max-width:420px){.ldl .hm-lb{display:none}.ldl .hm-wt b{white-space:nowrap}.ldl .hw-calw{padding:10px!important}}
+@container (max-width:380px){.ldl .hw-cg{grid-auto-rows:minmax(44px,auto)}.ldbig{padding:10px 12px;gap:10px}}
 html.dark body.fbmode .upcard #c24set{background:rgba(255,255,255,.04)}
 body.fbmode .upcard .c24or{display:none}
 body.fbmode .upcard .drop{flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;padding:0 14px!important;min-height:44px;border-width:1.5px;border-radius:12px;width:max-content;max-width:100%;background:none!important;box-shadow:none!important;color:var(--mute);margin-top:4px}
@@ -4665,6 +4699,18 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
       <div class="sh"><span class="num">1</span><div><h2>원본 엑셀 올리기</h2><p>Cafe24에서 내려받은 주문 파일 (.xlsx · .csv)</p></div></div>
       <div class="c24" id="c24">
         <div class="c24h"><b>카페24에서 바로 불러오기</b><span class="c24st" id="c24st">확인 중…</span><button type="button" class="c24gear adm-only" id="c24gear" aria-label="연결 설정 (관리자)" aria-expanded="false" title="연결 설정 (관리자)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+        <div class="ldg ldx" id="ldg">
+          <div class="ldl" id="ldcal"></div>
+          <div class="ldr">
+            <div class="ldt"><b id="ldday"></b><span class="ldtag" id="ldtag"></span></div>
+            <button type="button" class="ldbig" data-ldgo="am"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg><span><b>오전 불러오기</b><small id="ldw-am"></small></span></button>
+            <button type="button" class="ldbig" data-ldgo="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg><span><b>오후 불러오기</b><small id="ldw-pm"></small></span></button>
+            <div id="ldra"></div>
+            <p class="ldwarn" id="ldwarn" hidden></p>
+            <div class="ldhol" id="ldhol"></div>
+            <div class="ldset"><button type="button" class="btn sm iczno" id="ldcbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>마감 · 휴무 설정</span></button><button type="button" class="btn sm iczno" id="ldnbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 15-6v14L3 13z"/><path d="M11 15v4a2 2 0 0 1-4 0v-5"/></svg><span>공지 설정 ▾</span></button></div>
+          </div>
+        </div>
         <div class="c24row c24bar">
           <span class="c24dsel"><button type="button" data-c24dd="-1" aria-label="전날">‹</button><button type="button" class="c24dbtn" id="c24dbtn" aria-label="보낼 날 · 달력 열기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><b id="c24dtx"></b></button><button type="button" data-c24dd="1" aria-label="다음 날">›</button><input type="date" id="c24day" hidden></span>
           <span class="c24seg" id="c24slot"><button type="button" data-c24slot="am"><b>오전</b><span></span></button><button type="button" data-c24slot="pm"><b>오후</b><span></span></button></span>
@@ -10974,7 +11020,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !wrapEl.cl
 
 
 // ---------- 정리 → 배송: 배송 달력 · 휴무 일정 · 기본 설정 ----------
-function hcRefresh() { try { renderHome(); } catch (e) {} try { renderShip(); } catch (e) {} }
+function hcRefresh() { try { renderHome(); } catch (e) {} try { renderShip(); } catch (e) {} try { ldRender(); } catch (e) {} }
 const shipOpen = () => $('v-run') && !$('v-run').classList.contains('hidden') && $('v-run').dataset.cur === 'ship';
 function hcPeriods() {
   const c = c24Cfg(), t = isoDate(new Date()), offs = new Set((c.off || []).map(String)), used = new Set(), out = [];
@@ -15922,6 +15968,7 @@ function c24ShowWin() {
   try { c24UpTitle(); } catch (e) {}
   if ($('c24dtx')) $('c24dtx').textContent = c24Fmt(new Date(el.value + 'T00:00:00'));
   if ($('c24cal') && !$('c24cal').hidden) c24CalDraw();
+  try { ldRender(); } catch (e) {}
 }
 async function c24Call(path, opt) {
   const c = c24Cfg(); if (!c.worker) throw new Error('관리자가 [연결 설정]에서 중계 서버 주소를 넣어 주세요');
@@ -16034,6 +16081,32 @@ async function c24Callback() {   // 카페24 동의 화면에서 돌아왔을 �
 }
 // 보낼 날: ‹ › 하루씩(보내는 날만) · 날짜를 누르면 달력 (사용자 요청 2026-12-11)
 let c24CalM = null;
+// 주문 불러오기 + 배송 달력 한 칸 (사용자 요청 2026-12-11 · 미리보기 1번 B: 왼쪽 한 달 달력 = 불러올 날 고르기 · 오른쪽 [오전 불러오기] [오후 불러오기] 큰 버튼 · 결과 · 경고 · 다가오는 공휴일 · 마감 · 휴무 설정 · 공지 설정)
+function ldRender() {
+  if (!$('ldg') || !document.body.classList.contains('fbmode')) return;
+  const c = c24Cfg(), v = $('c24day').value || isoDate(c24DefaultDay(c)), d = new Date(v + 'T00:00:00'), ship = c24IsShip(d, c);
+  $('ldday').textContent = c24Fmt(d); $('ldtag').textContent = ship ? '보내는 날' : '보내지 않는 날'; $('ldtag').classList.toggle('no', !ship);
+  const wd = x => '일월화수목금토'[x.getDay()], busy = $('c24go').disabled;
+  ['am', 'pm'].forEach(k => { const w = c24Window(v, c, k), t1 = k === 'am' ? c24PmCut(c, w.fromDay) : c.amCut, t2 = k === 'am' ? c.amCut : c24PmCut(c, w.toDay);
+    const far = Math.round((w.toDay - w.fromDay) / 864e5) > 6, f1 = far ? c24Fmt(w.fromDay) : wd(w.fromDay), f2 = far ? c24Fmt(w.toDay) : wd(w.toDay);
+    $('ldw-' + k).textContent = +w.fromDay === +w.toDay ? `${t1} ~ ${t2}` : `${f1} ${t1} ~ ${f2} ${t2}`;
+    const b = document.querySelector(`[data-ldgo="${k}"]`); b.classList.toggle('on', k === c24Slot); b.disabled = busy; b.title = (k === 'am' ? '오전' : '오후') + ' 주문 불러오기 · ' + c24Fmt(w.fromDay) + ' ' + t1 + ' ~ ' + c24Fmt(w.toDay) + ' ' + t2 + ' 사이에 결제된 주문'; });
+  const ra = $('c24ra'); if (ra && ra.parentElement !== $('ldra')) $('ldra').append(ra);
+  let w = ''; try { const tmp = document.createElement('div'); tmp.innerHTML = HW.calship({}); const f = tmp.querySelector('.hw-foot.warn'); w = f ? f.textContent : ''; } catch (e) {}
+  $('ldwarn').textContent = w; $('ldwarn').hidden = !w;
+  const t = isoDate(new Date()), L = Object.keys(KR_HOL).filter(x => x >= t).sort().slice(0, 3);
+  const hh = `<p class="ldsub">다가오는 공휴일</p>${L.length ? `<ul>${L.map(x => `<li><span class="dt">${esc(hcD(x))}</span><span class="nm">${esc(KR_HOL[x])}${hcOff(x) ? ' <em>배송 쉼</em>' : ''}</span><small>${esc(hcAgo(x))}</small></li>`).join('')}</ul>` : '<p class="ldnone">등록된 공휴일이 없어요</p>'}`;
+  if ($('ldhol')._h !== hh) { $('ldhol').innerHTML = hh; $('ldhol')._h = hh; }
+  hmCalSel.ld = v; const h = HW.cal({ id: 'ld' }), cb = $('ldcal'); if (cb._h !== h) { cb.innerHTML = h; cb._h = h; }
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest) return;
+  const g = e.target.closest('[data-ldgo]'); if (g) { if ($('c24go').disabled) return; c24Slot = g.dataset.ldgo; c24ShowWin(); $('c24go').click(); return; }
+  const cd = e.target.closest('[data-hmcald="ld"]'); if (cd) { const dd = cd.dataset.d; setTimeout(() => { c24CalOpen(false); c24SetDay(dd); }, 0); return; }
+  if (e.target.closest('#ldcbtn')) { if (!hcCanEdit()) { alert('관리자 아이디로 로그인해야 바꿀 수 있어요'); return; } const sel = $('c24day').value, t = isoDate(new Date()); hcOpen(sel && sel > t ? sel : hcAdd(t, 7)); return; }
+  if (e.target.closest('#ldnbtn')) { try { navGo({ t: 'run', sub: 'ship' }); } catch (er) {} setTimeout(() => { try { renderShip(); } catch (er) {} if ($('ship-nbox').classList.contains('hidden')) shipNoticeOpen(); }, 80); return; }
+});
+if ($('c24go')) new MutationObserver(() => { try { ldRender(); } catch (e) {} }).observe($('c24go'), { attributes: true, attributeFilter: ['disabled'] });
 function c24CalDraw() {
   const box = $('c24cal'), c = c24Cfg(), sel = $('c24day').value, m = c24CalM, y = m.getFullYear(), mo = m.getMonth(), first = new Date(y, mo, 1).getDay(), n = new Date(y, mo + 1, 0).getDate(), td = isoDate(new Date());
   let h = `<div class="ch"><button type="button" data-c24cm="-1" aria-label="전 달">‹</button><b>${y}년 ${mo + 1}월</b><button type="button" data-c24cm="1" aria-label="다음 달">›</button></div><div class="g">` + [...'일월화수목금토'].map(x => `<span class="w">${x}</span>`).join('') + '<span></span>'.repeat(first);
@@ -16058,7 +16131,7 @@ function c24UpTitle() {   // 웹 버전: 칸 이름 '주문 불러오기'
   const t = [...h.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (t) t.textContent = '주문 불러오기';
   const p = u.querySelector('.sh p'); if (p) p.textContent = '카페24 주문을 바로 불러오거나 엑셀 파일(.xlsx · .csv)을 올려요';
   // 한 줄 결과 띠 (사용자 요청 2026-12-11 · 미리보기 A): 결과 · 되돌리기 · 되돌린 뒤 글을 한 줄에, 엑셀 올리기는 제목 옆 아이콘
-  if (!$('c24ra') && $('c24msg')) { const ra = document.createElement('div'); ra.id = 'c24ra'; ra.className = 'c24ra'; $('c24msg').before(ra); ra.append($('c24msg')); if ($('undoup')) ra.append($('undoup')); if ($('histsave')) ra.append($('histsave')); }
+  if (!$('c24ra') && $('c24msg')) { const ra = document.createElement('div'); ra.id = 'c24ra'; ra.className = 'c24ra'; $('c24msg').before(ra); ra.append($('c24msg')); if ($('undoup')) ra.append($('undoup')); if ($('histsave')) ra.append($('histsave')); } try { ldRender(); } catch (e) {}
   const dr = $('drop'), gh = $('c24gear'); if (dr && gh && dr.parentElement !== gh.parentElement) { gh.before(dr); dr.title = '엑셀로 올리기 (파일을 이 칸에 끌어다 놓아도 돼요)'; dr.setAttribute('role', 'button'); dr.setAttribute('aria-label', '엑셀로 올리기');
     u.addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); dr.classList.add('over'); } });
     u.addEventListener('dragleave', e => { if (!u.contains(e.relatedTarget)) dr.classList.remove('over'); });
