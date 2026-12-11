@@ -1612,7 +1612,7 @@ body.fbmode .upcard{position:relative}
 body.fbmode .upcard .c24{border:0;background:none;padding:0;margin:0 0 10px}
 body.fbmode .upcard .c24h{position:absolute;top:16px;right:18px;gap:6px;flex-wrap:nowrap}
 body.fbmode .upcard .c24h b{display:none}
-body.fbmode .upcard>.sh{padding-right:136px}
+body.fbmode .upcard>.sh{padding-right:180px}
 body.fbmode .upcard .c24st{max-width:92px;overflow:hidden;text-overflow:ellipsis}
 .c24 .c24st{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .c24 .c24st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
@@ -1660,12 +1660,40 @@ body.fbmode .upcard .drop b,body.fbmode .upcard .drop>.msg{display:none}
 body.fbmode .upcard .drop .drop-fb{display:inline;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
 body.fbmode .upcard .drop:hover,body.fbmode .upcard .drop.over{border-color:var(--acc);color:var(--acc)}
 .drop .drop-fb{display:none}
-@media(max-width:420px){body.fbmode .upcard .c24st{font-size:0;padding:6px;gap:0}body.fbmode .upcard>.sh{padding-right:72px}}
+@media(max-width:420px){body.fbmode .upcard .c24st{font-size:0;padding:6px;gap:0}body.fbmode .upcard>.sh{padding-right:116px}}
 @media(max-width:600px){.c24 .c24bar .c24dsel{flex:1 1 100%;justify-content:space-between}.c24 .c24bar .c24seg{flex:1 1 auto}.c24 .c24bar .c24seg button{flex:1}.c24 .c24bar #c24go{flex:1 1 100%;justify-content:center}.c24cal{max-width:none}}
 .undoup{display:inline-flex;align-items:center;gap:7px;margin-top:8px;height:38px;padding:0 14px;border-radius:12px;border:1px solid #ecd7c9;background:#fdf5ef;color:#a8562f;font:600 13.5px var(--body);cursor:pointer}
 .undoup svg{width:17px;height:17px}
 .undoup.sure,.uf-del.sure{background:#c4503a!important;border-color:#c4503a!important;color:#fff!important}
 .undoup.hidden{display:none}
+/* 주문 불러오기 · 한 줄 결과 (사용자 요청 2026-12-11 · 미리보기 A · 웹 버전) */
+body.fbmode #pksum{display:none}
+body.fbmode #c24win:not(.c24warn){display:none}
+body.fbmode #c24win.c24warn{color:#a8562f}
+.c24ra{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:12px;border-radius:12px}
+.c24ra:has(#c24msg.ok:not(:empty)),.c24ra:has(.urestore){background:rgba(64,120,80,.1);padding:6px 6px 6px 14px}
+.c24ra:has(.urestore) #c24msg{display:none}
+.c24ra #c24msg{margin:0!important;padding:0!important;background:none!important;border:0!important;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;font-size:15px;min-height:0}
+.c24ra #c24msg:empty{display:none}
+.c24ra #c24msg b{color:var(--acc);white-space:nowrap}
+.c24ra #c24msg .c24sub{font-size:13px;font-weight:400;color:var(--mute)}
+.c24ra .undoup{margin:0 0 0 auto;height:36px;border:0;background:none!important;color:var(--mute);padding:0 10px;border-radius:9px}
+.c24ra .undoup:hover{color:var(--ink);background:rgba(0,0,0,.05)!important}
+.c24ra .undoup span{display:none}.c24ra .undoup::after{content:'되돌리기'}
+.c24ra .undoup.sure{color:#fff}
+.c24ra #histsave{margin:0;flex:1 1 auto;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.c24ra #histsave:has(.urestore) .urestore{margin-left:auto}
+.c24ra #histsave.err{color:#c4503a}
+.c24ra #histsave:not(.err):not(:has(.urestore)){display:none}
+.c24h #drop{order:0;width:40px;height:40px;min-height:0!important;padding:0!important;margin:0;border:0!important;border-radius:10px;display:grid!important;place-items:center;color:var(--mute);cursor:pointer;flex:none}
+.c24h #drop:hover,.c24h #drop.over{background:rgba(0,0,0,.05)!important;color:var(--acc)}
+.c24h #drop.over{box-shadow:inset 0 0 0 2px var(--acc)}
+.c24h #drop svg{width:20px;height:20px;margin:0}
+.c24h #drop>:not(svg):not(input){display:none!important}
+html.dark .c24ra:has(#c24msg.ok:not(:empty)),html.dark .c24ra:has(.urestore){background:rgba(95,179,122,.12)}
+html.dark .c24ra .undoup:not(.sure){color:var(--mute)}html.dark .c24h #drop:hover,html.dark .c24ra .undoup:hover{background:rgba(255,255,255,.07)!important}
+.c24 .c24bar .c24seg button{display:inline-flex!important;align-items:center;justify-content:center;text-align:center;min-width:64px}
+.c24 .c24bar .c24seg button b{display:block;line-height:1;width:100%;text-align:center}
 .ufiles{grid-column:1/-1;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .ufiles.hidden{display:none}
 .uf-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.uf-h b{font-size:14.5px}.uf-h span{font-size:12.5px;color:var(--mute)}
@@ -12230,7 +12258,7 @@ document.addEventListener('click', async e => {
       const n = await uplDeleteFiles(day, [{ slot, id }]);
       u.classList.add('hidden'); delete u.dataset.ufile; delete u.dataset.sure; u.classList.remove('sure'); lbl.textContent = '방금 올린 것 되돌리기';
       srcKeys = []; lastUp = null; renderHist(); if (stkOpen()) renderStock(); homeSoon();
-      renderTrash(); $('histsave').className = 'msg ok'; $('histsave').innerHTML = '되돌렸어요 · 이 파일로 저장된 주문 줄 ' + n + '개가 집계 · 재고 · 기록에서 빠졌어요 (화면의 정리 결과와 내려받기는 그대로 쓸 수 있어요) <button class="urestore" type="button" data-urestore="' + lastTrash + '">↶ 다시 넣기</button>';
+      renderTrash(); $('histsave').className = 'msg ok'; $('histsave').innerHTML = document.body.classList.contains('fbmode') ? '<span title="이 파일로 저장된 주문 줄 ' + n + '개가 집계 · 재고 · 기록에서 빠졌어요 (화면의 정리 결과와 내려받기는 그대로 쓸 수 있어요)">되돌렸어요 · ' + n + '줄 뺐어요</span> <button class="urestore" type="button" data-urestore="' + lastTrash + '">다시 넣기</button>' : '되돌렸어요 · 이 파일로 저장된 주문 줄 ' + n + '개가 집계 · 재고 · 기록에서 빠졌어요 (화면의 정리 결과와 내려받기는 그대로 쓸 수 있어요) <button class="urestore" type="button" data-urestore="' + lastTrash + '">↶ 다시 넣기</button>';
     } catch (er) { $('histsave').className = 'msg err'; $('histsave').textContent = '되돌리지 못했어요: ' + (er.message || er.code); }
   }
 });
@@ -16395,6 +16423,7 @@ function c24ShowWin() {
   const far = Math.round((w.toDay - w.fromDay) / 864e5) > 6, f1 = far ? c24Fmt(w.fromDay) : wd(w.fromDay), f2 = far ? c24Fmt(w.toDay) : wd(w.toDay);
   $('c24win').innerHTML = '가져올 주문 · <b>' + esc(+w.fromDay === +w.toDay ? `${f1} ${t1} ~ ${t2}` : `${f1} ${t1} ~ ${f2} ${t2}`) + '</b>' + (c24IsShip(w.toDay, c) ? '' : ' · 이 날은 보내는 날이 아니에요');
   $('c24win').title = c24Fmt(w.fromDay) + ' ' + t1 + ' ~ ' + c24Fmt(w.toDay) + ' ' + t2 + ' 사이에 결제된 주문';
+  $('c24win').classList.toggle('c24warn', !c24IsShip(w.toDay, c)); if ($('c24dbtn')) $('c24dbtn').title = $('c24win').textContent.replace(/ · 이 날은.*$/, '') + ' (누르면 달력)';
   try { c24UpTitle(); } catch (e) {}
   if ($('c24dtx')) $('c24dtx').textContent = c24Fmt(new Date(el.value + 'T00:00:00'));
   if ($('c24cal') && !$('c24cal').hidden) c24CalDraw();
@@ -16450,6 +16479,10 @@ async function c24Load(day, slot, sync) {
   if ($('c24day').value !== day || c24Slot !== slot) { $('c24day').value = day; c24Slot = slot; try { c24ShowWin(); } catch (e) {} }
   const wxr = wxForOrderDay(day);
   msg.className = 'msg ok msg-big'; msg.textContent = (sync ? '다른 기기에서 불러온 ' : '') + (slot === 'am' ? '오전' : '오후') + ' 주문 ' + d.orders.length + '건 · 상품 ' + (rows.length - 1) + '줄을 가져왔어요' + wxNote(wxr);
+  if (document.body.classList.contains('fbmode')) {   // 웹 버전: 한 줄 결과 (사용자 요청 2026-12-11 · 미리보기 A)
+    msg.title = msg.textContent; const sd = iso => { const x = dOf(iso); return x.getDate() + '일(' + WDK[x.getDay()] + ')'; };
+    msg.innerHTML = '<b>✓ ' + (sync ? '다른 기기 · ' : '') + (slot === 'am' ? '오전' : '오후') + ' ' + d.orders.length + '건</b>' + (wxr ? '<span class="c24sub">' + (wxr.use === wxr.target ? sd(wxr.target) + ' 도착 날씨' : sd(wxr.use) + ' 예보로 포장') + '</span>' : '');
+  }
   $('runmsg').textContent = '';
   runProcess();
   if (!sync) histSaveUpload(srcRows, fname, { slot, day });
@@ -16529,6 +16562,12 @@ function c24UpTitle() {   // 웹 버전: 칸 이름 '주문 불러오기'
   const u = $('c24') && $('c24').closest('.upcard'), h = u && u.querySelector('.sh h2'); if (!h || !document.body.classList.contains('fbmode')) return;
   const t = [...h.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (t) t.textContent = '주문 불러오기';
   const p = u.querySelector('.sh p'); if (p) p.textContent = '카페24 주문을 바로 불러오거나 엑셀 파일(.xlsx · .csv)을 올려요';
+  // 한 줄 결과 띠 (사용자 요청 2026-12-11 · 미리보기 A): 결과 · 되돌리기 · 되돌린 뒤 글을 한 줄에, 엑셀 올리기는 제목 옆 아이콘
+  if (!$('c24ra') && $('c24msg')) { const ra = document.createElement('div'); ra.id = 'c24ra'; ra.className = 'c24ra'; $('c24msg').before(ra); ra.append($('c24msg')); if ($('undoup')) ra.append($('undoup')); if ($('histsave')) ra.append($('histsave')); }
+  const dr = $('drop'), gh = $('c24gear'); if (dr && gh && dr.parentElement !== gh.parentElement) { gh.before(dr); dr.title = '엑셀로 올리기 (파일을 이 칸에 끌어다 놓아도 돼요)'; dr.setAttribute('role', 'button'); dr.setAttribute('aria-label', '엑셀로 올리기');
+    u.addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); dr.classList.add('over'); } });
+    u.addEventListener('dragleave', e => { if (!u.contains(e.relatedTarget)) dr.classList.remove('over'); });
+    u.addEventListener('drop', e => { if (e.target.closest('#drop')) return; e.preventDefault(); dr.classList.remove('over'); e.dataTransfer.files[0] && readFile(e.dataTransfer.files[0]); }); }
 }
 function c24Bind() {
   if (!$('c24')) return;
