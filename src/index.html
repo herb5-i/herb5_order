@@ -1583,6 +1583,29 @@ body.fbmode .upcard .drop:hover,body.fbmode .upcard .drop.over{border-color:var(
 .undoup svg{width:17px;height:17px}
 .undoup.sure,.uf-del.sure{background:#c4503a!important;border-color:#c4503a!important;color:#fff!important}
 .undoup.hidden{display:none}
+/* 결과 · 내려받기 한 칸 (사용자 요청 2026-12-11 · 미리보기 C 왼쪽 세로 탭 · 설명 줄 없음): 주문 표 · 배송 불가 · 서비스 · 카톡 주문 */
+.rxbox{container-type:inline-size}
+.rx{margin-top:6px;display:grid;grid-template-columns:176px minmax(0,1fr);gap:16px;align-items:start}
+.rx-rail{display:grid;gap:4px;position:sticky;top:12px}
+.rx-rail button{font:inherit;font-size:14.5px;text-align:left;border:0;border-radius:12px;background:none;color:var(--ink);min-height:44px;padding:0 10px 0 12px;display:flex;align-items:center;gap:9px;cursor:pointer;white-space:nowrap}
+.rx-rail button svg{width:19px;height:19px;flex:none;color:var(--mute)}
+.rx-rail button b{font-weight:600;flex:1}
+.rx-rail button:hover:not(.on){background:var(--soft,rgba(0,0,0,.035))}
+.rx-rail button.on{background:rgba(64,120,80,.1);color:var(--acc)}.rx-rail button.on b{font-weight:800}.rx-rail button.on svg{color:var(--acc)}
+.rxn{font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:rgba(0,0,0,.05);color:var(--mute);font-variant-numeric:tabular-nums}
+.rxn:empty{display:none}
+.rxn.r{background:#fbe9e5;color:#c4503a}.rxn.v{background:#f0ebfa;color:#6a4fb0}.rxn.y{background:#fff3cc;color:#8a6d00}
+html.dark .rxn{background:rgba(255,255,255,.08)}html.dark .rxn.r{background:rgba(239,138,116,.15);color:#ef8a74}html.dark .rxn.v{background:rgba(185,162,240,.15);color:#b9a2f0}html.dark .rxn.y{background:rgba(231,194,79,.15);color:#e7c24f}
+html.dark .rx-rail button.on{background:rgba(95,179,122,.14)}html.dark .rx-rail button:hover:not(.on){background:rgba(255,255,255,.05)}
+.rx-body,.rx-p{min-width:0}
+.rx-p #out>#stats{display:none}
+.rx-ph{display:none;margin:6px 0}
+.rx-p #out.hidden+.rx-ph{display:block}
+.rxbox:has(#out.hidden) .rx-act{display:none}
+.rxbox:has(#nscard.ns-off) [data-rx=n]{display:none}
+.rx-rail button.rx-off{display:none}
+#nscard,#svccard,#ktcard{margin:0}
+@container (max-width:760px){.rx{grid-template-columns:minmax(0,1fr);gap:10px}.rx-rail{position:static;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.rx-rail button{flex:none;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:0 12px;font-size:14px}.rx-rail button.on{border-color:var(--acc)}.rx-rail button b{flex:none}}
 /* 주문 불러오기 · 한 줄 결과 (사용자 요청 2026-12-11 · 미리보기 A · 웹 버전) */
 body.fbmode #pksum{display:none}
 body.fbmode #c24win:not(.c24warn){display:none}
@@ -4608,15 +4631,24 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
       <div id="pksum"></div>
     </div>
 
-    <div id="out" class="hidden" data-sub="order">
-      <div class="card step fold-c" data-fold="out">
-        <div class="sh"><span class="num">2</span><div><h2>결과 확인 · 내려받기</h2><p>확인이 필요한 줄을 먼저 보고 내려받으세요</p></div>
-          <div class="row shact">
+    <div class="card step fold-c rxbox" data-sub="order" id="rxbox" data-fold="out">
+      <div class="sh"><span class="num">2</span><div><h2>결과 · 내려받기</h2><p>확인이 필요한 줄을 먼저 보고 내려받으세요</p></div>
+          <div class="row shact rx-act">
             <button class="btn" id="rerun">규칙 다시 적용</button>
             <button class="btn pri big" id="dl">엑셀 내려받기</button>
             <button class="btn big hjbtn iczno" id="dlhj" type="button" hidden title="허브아이 택배 도우미(크롬 확장 프로그램)가 한진 화면에 이 엑셀을 넣어 줘요" aria-label="한진으로 보내기"><svg class="bic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h12.5V16H2.5zM15 9h3.2l3.3 3.6V16H15M6.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>한진</span></button>
           </div>
+      </div>
+      <div class="rx">
+        <div class="rx-rail" role="tablist" aria-label="결과 칸">
+          <button type="button" role="tab" class="on" data-rx="t" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg><b>주문 표</b><span class="rxn" id="rxn-t"></span></button>
+          <button type="button" role="tab" data-rx="n" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg><b>배송 불가</b><span class="rxn r" id="rxn-n"></span></button>
+          <button type="button" role="tab" data-rx="s" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M12 9v11M3.5 13h17M12 9c-1.5-3.5-6-4-6-1.5S9 9 12 9Zm0 0c1.5-3.5 6-4 6-1.5S15 9 12 9Z"/></svg><b>서비스</b><span class="rxn v" id="rxn-s"></span></button>
+          <button type="button" role="tab" data-rx="k" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.7 0 2.4 1.6 4.5 4 5.7l-.8 3.1 3.5-2.2c.6.1 1.2.1 1.8.1 4.7 0 8.5-3 8.5-6.7S16.7 4.5 12 4.5Z"/></svg><b>카톡 주문</b><span class="rxn y" id="rxn-k"></span></button>
         </div>
+        <div class="rx-body">
+          <div class="rx-p" data-rxp="t">
+            <div id="out" class="hidden">
         <p class="msg" id="dlmsg"></p>
         <div class="ktauto hidden" id="ktauto"></div>
         <div class="stats" id="stats"></div>
@@ -4627,21 +4659,17 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
           <button class="ibtn ibtn-acc hidden" id="edsave" title="저장 (내려받는 엑셀에도 적용)" aria-label="저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z"/><path d="M8.5 4v5h6V4M8.5 20v-6h7v6"/></svg></button>
           <button class="ibtn ibtn-bad hidden" id="edreset" title="직접 고친 것 모두 되돌리기" aria-label="직접 고친 것 모두 되돌리기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button></div>
         <div class="tblwrap"><table id="tbl"></table></div>
-      </div>
-    </div>
-    <div class="card step ph4 fold-c" data-sub="order" data-fold="out">
-      <div class="sh"><span class="num">2</span><div><h2>결과 확인 · 내려받기</h2><p>원본 엑셀을 올리면 여기에 결과가 나와요</p></div></div>
-    </div>
-    <div class="card step nsc fold-c" data-sub="order" id="nscard" data-fold="nship">
-      <div class="sh"><span class="num">3</span><div><h2>배송 불가 주문 (영하 10도 이하)</h2><p>날씨 기준에서 배송 불가로 나온 주문을 묶어서 엑셀에서 빼고, 연락할 수령인 · 핸드폰만 따로 받아요</p></div></div>
-      <div id="nsbody"></div>
-    </div>
-    <div class="card step svcc fold-c" data-sub="order" id="svccard" data-fold="svc">
-      <div class="sh"><span class="num">3</span><div><h2>남는 재고 서비스 추천</h2><p>남는 재고를 이번 주문 손님 중 잘 쓸 것 같은 분께 서비스로 넣어요 · 고객 관리의 과거 주문을 보고 골라요</p></div></div>
-      <div id="svcbody"></div>
-    </div>
-    <div class="card step ktc fold-c" data-sub="order" id="ktcard" data-fold="kt">
-      <div class="sh"><span class="num">3</span><div><h2>카톡 주문 넣기</h2><p>배송일을 정해 저장하면 그날 엑셀 주문정리에 자동으로 들어가요 · 집계에는 안 들어가요</p></div></div>
+            </div>
+            <p class="help rx-ph">원본 엑셀을 올리거나 주문을 불러오면 여기에 결과가 나와요</p>
+          </div>
+          <div class="rx-p" data-rxp="n" hidden>
+            <div class="nsc" id="nscard"><div id="nsbody"></div></div>
+          </div>
+          <div class="rx-p" data-rxp="s" hidden>
+            <div class="svcc" id="svccard"><div id="svcbody"></div></div>
+          </div>
+          <div class="rx-p" data-rxp="k" hidden>
+            <div class="ktc" id="ktcard">
       <div class="ktbiz"><label class="ktl">업체<select id="ktbiz"></select></label>
         <button class="ibtn" id="ktbizadd" type="button" title="업체 등록" aria-label="업체 등록"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="ibtn" id="ktbized" type="button" title="업체 정보 고치기" aria-label="업체 정보 고치기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg></button></div>
@@ -4669,8 +4697,11 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
       <div class="ktbtns ktsave"><button class="ibtn ibtn-acc ktgo" id="ktgo" type="button" title="주문 저장" aria-label="주문 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z"/><path d="M8.5 4v5h6V4M8.5 20v-6h7v6"/></svg></button><button class="btn sm hidden" id="ktcancel" type="button">고치기 취소</button><span class="msg" id="ktmsg"></span></div>
       <div id="ktlist"></div>
       <datalist id="ktnames"></datalist><datalist id="ktops"></datalist>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-
     <div class="card step fold-c wxone" data-sub="order" id="wxcal" data-fold="wxcal">
       <div class="sh"><span class="num">4</span><div><h2>배송일 · 포장</h2><p>날짜를 고르면 지역마다 포장이 바뀌어요 · 지역을 누르면 기온을 고칠 수 있어요</p></div>
         <div class="row shact"><button class="ibtn" id="wcalbtn" type="button" title="한 달 달력" aria-label="한 달 달력" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><span class="msg" id="wmsg"></span><button class="ibtn" id="wrefresh" title="날씨 새로고침" aria-label="날씨 새로고침"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5A8 8 0 1 0 17.6 17"/><path d="M20 5v6.5h-6.5"/></svg></button><button class="ibtn ibtn-acc" id="wsave" title="고친 기온 저장" aria-label="고친 기온 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z"/><path d="M8.5 4v5h6V4M8.5 20v-6h7v6"/></svg></button></div>
@@ -9550,7 +9581,7 @@ document.addEventListener('click', e => {
   if (b.dataset.stkgo) { const k = b.dataset.stkgo; setTimeout(() => { const el = [...document.querySelectorAll('[data-stkpick],[data-sgrow]')].find(x => (x.dataset.stkpick || x.dataset.sgrow) === k); if (el) h5Hl(el); }, 350); }
 });
 // 🔍 찾아간 칸을 주황 형광펜으로 3초 표시 (작은 칸은 가운데, 큰 칸은 위쪽으로 스크롤)
-function h5Hl(el) { if (!el) return; const big = el.getBoundingClientRect().height > innerHeight * .6; try { el.scrollIntoView({ behavior: 'smooth', block: big ? 'start' : 'center' }); } catch (e) { el.scrollIntoView(); }
+function h5Hl(el) { if (!el) return; try { rxReveal(el); } catch (e) {} const big = el.getBoundingClientRect().height > innerHeight * .6; try { el.scrollIntoView({ behavior: 'smooth', block: big ? 'start' : 'center' }); } catch (e) { el.scrollIntoView(); }
   el.classList.remove('h5-hl'); void el.offsetWidth; el.classList.add('h5-hl'); clearTimeout(el._h5hl); el._h5hl = setTimeout(() => el.classList.remove('h5-hl'), 3200); }
 
 
@@ -10966,7 +10997,7 @@ function hmOpenApp(a) {
   if (a === 'auc') { subSet('market', 'auc', true); go('market'); return; }
   if (a === 'sale') { subSet('stock', 'sale', true); go('stock'); return; }
   if (a === 'biz') { subSet('crm', 'biz', true); go('crm'); return; }
-  if (a === 'kakao') { subSet('run', 'order', true); go('run'); setTimeout(() => { const c = $('ktcard'); if (c) { try { c.classList.remove('folded'); } catch (e) {} h5Hl(c); } }, 120); return; }
+  if (a === 'kakao') { subSet('run', 'order', true); go('run'); setTimeout(() => { const c = $('ktcard'); if (c) { try { rxReveal(c); } catch (e) {} h5Hl(c); } }, 120); return; }
   if (a === 'stm') { subSet('crm', 'grade', true); go('crm'); return; }
   if (a === 'todo') { const td = $('todo'); if (td && td.closest('#hmg')) { go('home'); setTimeout(() => h5Hl(td), 80); } return; }
   if (a === 'cal' || a === 'ost' || a === 'clock' || a === 'tdo' || a === 'ai') { go('home'); return; }
@@ -16128,7 +16159,7 @@ iczAll();
 // ---------- 탭 화면 구성 (규칙 관리 → 설정): 탭마다 칸 순서 바꾸기 · 빼기 · 다시 넣기 ----------
 const LAY = {
   ai: { n: 'AI 비서', sec: 'v-ai', items: [['chat', 'AI 비서 (대화 · 바로 가기 · 찾기)', '#ai-pg']] },
-  run: { n: '정리', sec: 'v-run', items: [['one', '택배 한 번에 (택배 도우미가 있는 PC만)', '#shipone'], ['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 확인 · 내려받기', '#out,.ph4'], ['nship', '배송 불가 주문', '#nscard'], ['svc', '남는 재고 서비스 추천', '#svccard'], ['kt', '카톡 주문 넣기', '#ktcard'], ['wxcal', '배송일 · 포장 (날짜 · 지역 기온)', '#wxcal'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard'], ['farm', '농장 택배 (농장 택배 메뉴)', '#farmcard']] },
+  run: { n: '정리', sec: 'v-run', items: [['one', '택배 한 번에 (택배 도우미가 있는 PC만)', '#shipone'], ['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 · 내려받기 (주문 표 · 배송 불가 · 서비스 · 카톡 주문)', '#rxbox'], ['nship', '결과 칸 › 배송 불가 탭', '#nscard'], ['svc', '결과 칸 › 서비스 탭', '#svccard'], ['kt', '결과 칸 › 카톡 주문 탭', '#ktcard'], ['wxcal', '배송일 · 포장 (날짜 · 지역 기온)', '#wxcal'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard'], ['farm', '농장 택배 (농장 택배 메뉴)', '#farmcard']] },
   sum: { n: '집계 보기', sec: 'v-sum', items: [['ost', '주문 처리 현황 (맨 위)', '#sumost'], ['slot', '오전 · 오후 · 하루 전체 · 달력', '#sumslot'], ['body', '집계 품목', '#sumbody'], ['top', '올린 파일', '.sumtop']] },
   stock: { n: '재고 관리', sec: 'v-stock', items: [['cur', '현재 재고 (표 · 입고 · 반송 · 폐기)', '.stkcur'], ['memo', '비고', '#stkmemocard'], ['sale', '판매 관리 (판매 메뉴)', '#salecard'], ['salelog', '판매 처리 기록 (판매 메뉴)', '#salelogcard']] },
   crm: { n: '고객 관리', sec: 'v-crm', items: [['board', '등급 보드 (요약 · 등급 카드 · 기준 고치기)', '#crm-board'], ['list', '손님 목록 · 검색 · 지도', '.crm-search,.crm-bar,.crm-sumrow,#crm-list,#crm-geo'], ['todo', '챙길 손님 (챙길 손님 메뉴)', '#cg-tasks'], ['ai', 'AI 고객상담 (AI 고객상담 메뉴)', '#crm-ai'], ['biz', '거래처 (거래처 메뉴)', '#crm-biz']] },
@@ -17981,10 +18012,41 @@ $('ktitems').addEventListener('mousedown', e => { if (e.target.closest('.ktsug,.
 $('ktitems').addEventListener('click', e => { const s = e.target.closest('[data-ktsug]'); if (s) { ktSugPick(s.dataset.ktsug); return; }
   const a = e.target.closest('[data-ktarr]'); if (a) { const i = +a.dataset.ktarr; if (ktSugI === i) ktSugClose(); else { ktSugOpen(i, true); const inp = a.parentElement.querySelector('input'); inp.focus(); } } });
 $('ktitems').addEventListener('focusout', e => { if (e.target.matches('.ktcb input')) setTimeout(() => { if (!document.activeElement || !document.activeElement.closest('.ktsug')) ktSugClose(); }, 150); });
+// 결과 · 내려받기 한 칸의 왼쪽 탭 (사용자 요청 2026-12-11 · 미리보기 C): 주문 표 t · 배송 불가 n · 서비스 s · 카톡 주문 k — 칸 · 기능은 예전 그대로, 보이는 탭만 바꿔요
+const RX_LAY = { n: 'nship', s: 'svc', k: 'kt' };
+let rxCur = (() => { try { return localStorage.getItem('h5_rx_t') || 't'; } catch (e) { return 't'; } })();
+function rxGo(k, save = true) {
+  const box = $('rxbox'); if (!box) return; const bt = box.querySelector(`[data-rx="${k}"]`); if (!bt || bt.classList.contains('rx-off') || getComputedStyle(bt).display === 'none') k = 't';
+  rxCur = k; box.querySelectorAll('[data-rx]').forEach(b => { const on = b.dataset.rx === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+  box.querySelectorAll('[data-rxp]').forEach(p => { p.hidden = p.dataset.rxp !== k; });
+  if (save) try { localStorage.setItem('h5_rx_t', k); } catch (e) {}
+  const on = box.querySelector(`[data-rx="${k}"]`), rl = on && on.parentElement; if (rl && rl.scrollWidth > rl.clientWidth) rl.scrollLeft = Math.max(0, on.offsetLeft - rl.clientWidth / 2 + on.offsetWidth / 2);
+}
+function rxReveal(el) {   // 숨은 탭 안의 칸으로 가야 하면(검색 · 카톡 숫자 등) 그 탭을 열고 칸을 펼쳐요
+  const p = el && el.closest && el.closest('[data-rxp]'); if (!p) return; const box = $('rxbox'); if (box && box.classList.contains('folded')) try { foldSet(box, false); } catch (e) {}
+  if (p.hidden) rxGo(p.dataset.rxp);
+}
+function rxSync() {
+  const box = $('rxbox'); if (!box) return;
+  let off = []; try { const c = layCfg('run'); off = layMob() ? c.hm : c.hp; } catch (e) {}
+  Object.entries(RX_LAY).forEach(([k, lk]) => { const b = box.querySelector(`[data-rx="${k}"]`); if (b) b.classList.toggle('rx-off', off.includes(lk)); });
+  const set = (k, v) => { const e = $('rxn-' + k); if (e) e.textContent = v ? String(v) : ''; };
+  let nO = 0; try { if (result) { const h = result.sheet1[0], oc = h.indexOf('주문번호'); const os = new Set(result.sheet1.slice(1).map(r => r[oc])); try { nsOut.forEach(x => os.delete(x)); } catch (e) {} nO = os.size; } } catch (e) {}
+  set('t', nO);
+  let nN = 0; try { if (result && nsOn()) nN = nsOrders().length; } catch (e) {} set('n', nN);
+  let nS = 0; try { nS = svcIn && svcIn.size || 0; } catch (e) {} set('s', nS);
+  let nK = 0; try { nK = ktOn().length; } catch (e) {} set('k', nK);
+  const cur = box.querySelector(`[data-rx="${rxCur}"]`); if (!cur || cur.classList.contains('rx-off') || getComputedStyle(cur).display === 'none') rxGo('t', false);
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#rxbox [data-rx]'); if (b) rxGo(b.dataset.rx); });
+['renderNs', 'renderSvc', 'layApply'].forEach(n => { const f = window[n]; if (typeof f !== 'function') return; window[n] = function () { const r = f.apply(this, arguments); try { rxSync(); } catch (e) {} return r; }; });
+try { rxGo(rxCur, false); } catch (e) {}
+document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('#rxbox [data-rx]'); if (!b || !/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(e.key)) return; e.preventDefault();
+  const L = [...b.parentElement.querySelectorAll('[data-rx]')].filter(x => getComputedStyle(x).display !== 'none'), i = L.indexOf(b), n = L[(i + (/Up|Left/.test(e.key) ? L.length - 1 : 1)) % L.length]; if (n) { rxGo(n.dataset.rx); n.focus(); } });
 // 결과 확인 칸의 [카톡 주문] 숫자: 이번 엑셀에 들어가는 카톡 주문 수 · 누르면 카톡 주문 칸으로
 function statKt() { const b = $('stat-kt'); if (!b) return; let L = []; try { L = ktOn(); } catch (e) {} const it = L.reduce((a, o) => a + (o.items || []).length, 0);
-  b.innerHTML = `<div class="n">${L.length}</div><div class="l">카톡 주문${it ? ' · ' + it + '줄' : ''}</div>`; b.classList.toggle('k', L.length > 0); }
-document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('#stat-kt')) return; const c = $('ktcard'); if (!c) return; if (c.classList.contains('folded')) foldSet(c, false);
+  b.innerHTML = `<div class="n">${L.length}</div><div class="l">카톡 주문${it ? ' · ' + it + '줄' : ''}</div>`; b.classList.toggle('k', L.length > 0); try { rxSync(); } catch (e) {} }
+document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('#stat-kt')) return; const c = $('ktcard'); if (!c) return; rxReveal(c);
   const L = $('ktlist') || c; L.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 function ktLists() {
   try { statKt(); } catch (e) {}
