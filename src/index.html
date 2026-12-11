@@ -4286,6 +4286,52 @@ html.dark .sx-sb{--shop:#9d85ff;--shopbg:#2a2447}
 .sx-calbox:empty,.sx-calbox:has(>.scal.hidden){display:none}.sx-calbox{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.sx-calbox .scal.hidden{display:none}.sx-calbox .scal{margin:0}
 #v-sum .sumslot.nocal{grid-template-columns:minmax(0,1fr)}#v-sum .sumslot.nocal .sslot{grid-column:1}
 @media(max-width:420px){.sx-calslot .scaltog{padding:0 7px}.sx-calslot .scaltog .chev{display:none}}
+
+/* 정리 › 📦 택배 한 번에 (택배 도우미가 있는 PC만 · 사용자 요청 2026-12-11) */
+.so-card{--so-amb:#a85a00;--so-amb2:#fff3e0;--so-red:#c92a2a;--so-red2:#fdecec;--so-soft:#f1f5f2}
+html.dark .so-card{--so-amb:#f0b453;--so-amb2:rgba(240,180,83,.13);--so-red:#ff8a80;--so-red2:rgba(255,120,120,.12);--so-soft:rgba(255,255,255,.05)}
+.so-card[hidden]{display:none!important}
+.so-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.so-hd h2{margin:0;font-size:18px;flex:1;white-space:nowrap}
+.so-seg{display:inline-flex;background:var(--so-soft);border-radius:10px;padding:3px}
+.so-seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--mute);padding:6px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.so-seg button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.so-seg button:disabled{cursor:default}
+.so-ext{font-size:12px;color:var(--acc);background:var(--acc2);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.so-go{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:18px;font-weight:800;color:#fff;background:var(--acc);border:0;border-radius:14px;padding:15px;cursor:pointer}
+html.dark .so-go{color:#06201c}
+.so-go:disabled{opacity:.55;cursor:default}.so-go svg{width:22px;height:22px;flex:none}
+.so-sub{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
+.so-ol{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.so-ol li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--so-soft);border:1px solid transparent}
+.so-ol .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.so-ol b{display:block;font-size:15px}.so-ol small{display:block;color:var(--mute);font-size:13px}
+.so-ol .st{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.so-ol li.run{border-color:var(--acc);background:var(--acc2)}.so-ol li.run .n{border-color:var(--acc);color:var(--acc)}.so-ol li.run .st{color:var(--acc)}
+.so-ol li.ok .n{background:var(--acc);border-color:var(--acc);color:#fff}.so-ol li.ok .st{color:var(--acc)}
+html.dark .so-ol li.ok .n{color:#06201c}
+.so-ol li.bad{border-color:var(--so-red);background:var(--so-red2)}.so-ol li.bad .n{background:var(--so-red);border-color:var(--so-red);color:#fff}.so-ol li.bad .st{color:var(--so-red)}
+.so-ol li.wait{border-color:var(--so-amb);background:var(--so-amb2)}.so-ol li.wait .n{border-color:var(--so-amb);color:var(--so-amb)}.so-ol li.wait .st{color:var(--so-amb)}
+.so-spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sospin .8s linear infinite}
+@keyframes sospin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.so-spin{animation:none}}
+.so-btn{font:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.so-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}html.dark .so-btn.pri{color:#06201c}
+.so-btn.amb{background:var(--so-amb);border-color:var(--so-amb);color:#fff}html.dark .so-btn.amb{color:#2a1a00}
+.so-btn.pri.danger{background:var(--so-red);border-color:var(--so-red);color:#fff}
+.so-btn:disabled{opacity:.55;cursor:default}
+.so-box{margin-top:12px;border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.so-box p{margin:0 0 8px}.so-box p:last-child{margin-bottom:0}
+.so-box .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.so-box.fin{border:2px solid var(--so-amb);background:var(--so-amb2)}.so-box.fin .so-btn.pri{flex:1}
+.so-box.bad{border:2px solid var(--so-red);background:var(--so-red2)}
+.so-box.done{border:2px solid var(--acc);background:var(--acc2);color:var(--acc);font-weight:700}
+.so-sep small{color:var(--mute);font-size:13px}
+.so-sepl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0 0;border-top:1px dashed var(--line);font-size:14px;margin-top:8px}
+.so-sepl .so-btn{margin-left:auto;font-size:13px;padding:4px 10px;font-weight:600}
+.so-tg{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;background:var(--acc2);color:var(--acc)}.so-tg.d{background:var(--so-amb2);color:var(--so-amb)}
+.so-x{display:block;margin:10px auto 0;font:inherit;font-size:13px;color:var(--mute);background:none;border:0;cursor:pointer;text-decoration:underline}
+@media (max-width:520px){.so-hd h2{flex-basis:100%}.so-ol li{grid-template-columns:28px 1fr}.so-ol .st{grid-column:2}}
 </style>
 </head>
 <body>
@@ -4375,6 +4421,12 @@ html.dark .sx-sb{--shop:#9d85ff;--shopbg:#2a2447}
       <p class="help">카페24에서 지금 배송준비중인 주문을 모아 봐요. 보기만 하는 칸이라 엑셀 · 송장 · 재고는 안 바뀌어요.</p>
       <p class="msg" id="inc-msg"></p>
       <div id="inc-body"></div>
+    </div>
+    <div class="card so-card" data-sub="order" id="shipone" hidden>
+      <div class="so-hd"><h2>📦 택배 한 번에</h2><span class="so-seg" id="so-seg"><button type="button" data-soslot="am">오전</button><button type="button" data-soslot="pm">오후</button></span><span class="so-ext">✓ 택배 도우미 연결됨</span></div>
+      <button class="so-go" id="so-go" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="so-gol">오전 택배 시작</span></button>
+      <p class="so-sub" id="so-sub"></p>
+      <div id="so-b"></div>
     </div>
     <div class="card step upcard" data-sub="order">
       <div class="sh"><span class="num">1</span><div><h2>원본 엑셀 올리기</h2><p>Cafe24에서 내려받은 주문 파일 (.xlsx · .csv)</p></div></div>
@@ -15535,17 +15587,22 @@ document.addEventListener('click', async e => {
   if (!todo.length) { box.innerHTML = `<p class="msg">${done.length}건 모두 이 기기에서 이미 등록했어요</p>`; return; }
   const stTxt = $('invapist').value === 'standby' ? '배송대기' : '배송중';
   if (!confirmTap(btn, 'go', `${todo.length}건을 ${stTxt}(으)로 카페24에 등록해요 · 한 번 더 누르세요`)) { box.innerHTML = done.length ? `<p class="msg">이미 등록한 ${done.length}건은 빼고 보내요</p>` : ''; return; }
+  await invApiSend(btn, box, todo);
+});
+async function invApiSend(btn, box, todo) {   // [카페24에 바로 등록] 두 번 누른 뒤 하는 일 (택배 한 번에의 마지막 버튼도 이걸 불러요)
+  const stTxt = $('invapist').value === 'standby' ? '배송대기' : '배송중'; let res = null;
   delete btn.dataset.sure; btn.classList.remove('sure'); btn.disabled = true; btn.textContent = '카페24에 등록하는 중…';
   try {
-    const d = await c24Call('/shipments', { method: 'POST', body: JSON.stringify({ status: $('invapist').value, items: todo.map(({ who, ...x }) => x) }) });
+    const d = await c24Call('/shipments', { method: 'POST', body: JSON.stringify({ status: $('invapist').value, items: todo.map(({ who, ...x }) => x) }) }); res = d;
     const badK = new Set((d.fail || []).map(f => f.order_id + '|' + f.tracking_no));
     c24SentAdd(todo.map(x => x.order_id + '|' + x.tracking_no).filter(k => !badK.has(k)));
     const whoOf = o => (todo.find(x => x.order_id === o) || {}).who || '';
     box.innerHTML = `<div class="inv-res">${d.ok ? `<p class="msg ok">${d.ok}건을 카페24에 ${stTxt}(으)로 등록했어요</p>` : ''}` + (d.fail && d.fail.length ? `<p class="msg err">${d.fail.length}건은 등록하지 못했어요</p><ul>${d.fail.map(f => `<li>${esc(f.order_id)}${whoOf(f.order_id) ? ' · ' + esc(whoOf(f.order_id)) : ''} · ${esc(f.tracking_no)} — ${esc(f.message)}</li>`).join('')}</ul>` : '') + '</div>';
   } catch (er) {
-    box.innerHTML = `<p class="msg err">${esc(er.code === 'not_found' ? '중계 서버 코드가 예전 것이에요. Cloudflare에서 새 worker.js로 바꿔 붙여넣고 Deploy해 주세요' : er.message)}</p>`;
+    box.innerHTML = `<p class="msg err">${esc(er.code === 'not_found' ? '중계 서버 코드가 예전 것이에요. Cloudflare에서 새 worker.js로 바꿔 붙여넣고 Deploy해 주세요' : er.message)}</p>`; res = { err: er.message || String(er) };
   } finally { btn.disabled = false; btn.textContent = `카페24에 ${invLast.out.length}건 바로 등록`; }
-});
+  return res;
+}
 
 // ---------- 카페24에서 바로 불러오기 (웹 버전 전용 · 중계 서버를 거쳐요) ----------
 const C24_DEF = { worker: '', amCut: '08:00', pmCut: '13:10', days: [1, 2, 3, 4, 5], off: [] };
@@ -15866,7 +15923,7 @@ iczAll();
 // ---------- 탭 화면 구성 (규칙 관리 → 설정): 탭마다 칸 순서 바꾸기 · 빼기 · 다시 넣기 ----------
 const LAY = {
   ai: { n: 'AI 비서', sec: 'v-ai', items: [['chat', 'AI 비서 (대화 · 바로 가기 · 찾기)', '#ai-pg']] },
-  run: { n: '정리', sec: 'v-run', items: [['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 확인 · 내려받기', '#out,.ph4'], ['nship', '배송 불가 주문', '#nscard'], ['svc', '남는 재고 서비스 추천', '#svccard'], ['kt', '카톡 주문 넣기', '#ktcard'], ['wxcal', '배송일 고르기', '#wxcal'], ['wxcard', '지역별 기온 · 포장 확인', '#wxcard'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard'], ['farm', '농장 택배 (농장 택배 메뉴)', '#farmcard']] },
+  run: { n: '정리', sec: 'v-run', items: [['one', '택배 한 번에 (택배 도우미가 있는 PC만)', '#shipone'], ['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 확인 · 내려받기', '#out,.ph4'], ['nship', '배송 불가 주문', '#nscard'], ['svc', '남는 재고 서비스 추천', '#svccard'], ['kt', '카톡 주문 넣기', '#ktcard'], ['wxcal', '배송일 고르기', '#wxcal'], ['wxcard', '지역별 기온 · 포장 확인', '#wxcard'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard'], ['farm', '농장 택배 (농장 택배 메뉴)', '#farmcard']] },
   sum: { n: '집계 보기', sec: 'v-sum', items: [['ost', '주문 처리 현황 (맨 위)', '#sumost'], ['slot', '오전 · 오후 · 하루 전체 · 달력', '#sumslot'], ['body', '집계 품목', '#sumbody'], ['top', '올린 파일', '.sumtop']] },
   stock: { n: '재고 관리', sec: 'v-stock', items: [['cur', '현재 재고 (표 · 입고 · 반송 · 폐기)', '.stkcur'], ['memo', '비고', '#stkmemocard'], ['sale', '판매 관리 (판매 메뉴)', '#salecard'], ['salelog', '판매 처리 기록 (판매 메뉴)', '#salelogcard']] },
   crm: { n: '고객 관리', sec: 'v-crm', items: [['board', '등급 보드 (요약 · 등급 카드 · 기준 고치기)', '#crm-board'], ['list', '손님 목록 · 검색 · 지도', '.crm-search,.crm-bar,.crm-sumrow,#crm-list,#crm-geo'], ['todo', '챙길 손님 (챙길 손님 메뉴)', '#cg-tasks'], ['ai', 'AI 고객상담 (AI 고객상담 메뉴)', '#crm-ai'], ['biz', '거래처 (거래처 메뉴)', '#crm-biz']] },
@@ -18182,20 +18239,21 @@ $('dl').onclick = async () => {
 
 // ---------- 허브아이 택배 도우미(크롬 확장 프로그램)와 연결 — 한진 n-Focus에 엑셀 넣기 · 송장 파일 받기 (사용자 요청 2026-12-10) ----------
 const hjOn = () => !!document.documentElement.dataset.h5ext;
-function hjShow() { const b = $('dlhj'); if (b) b.hidden = !hjOn(); }
+function hjShow() { const b = $('dlhj'); if (b) b.hidden = !hjOn(); try { oneShow(); } catch (e) {} }
 const hjB64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
 const hjU8 = b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
 let hjWait = null;
-$('dlhj').onclick = () => {
-  if (!result) return; const m = $('dlmsg'); m.className = 'msg';
+$('dlhj').onclick = () => hjSend();
+function hjSend(auto) {   // auto = 택배 한 번에 진행 번호 (있으면 도우미가 한진 화면에서 이어서 눌러요)
+  if (!result) return false; const m = $('dlmsg'); m.className = 'msg';
   if (!hjOn()) { m.className = 'msg err'; m.textContent = '허브아이 택배 도우미가 없어요 · [엑셀 내려받기]로 받아 주세요'; return; }
   try {
     const buf = new Uint8Array(buildXlsx()), name = dlName() + '.xlsx';
     hjWait = setTimeout(() => { m.className = 'msg err'; m.textContent = '도우미가 답이 없어요 · 크롬 확장 프로그램이 켜져 있는지 봐 주세요'; }, 4000);
-    window.postMessage({ h5x: 'ship', name, b64: hjB64(buf) }, location.origin);
-    m.textContent = '한진 화면으로 보내는 중…';
-  } catch (e) { m.className = 'msg err'; m.textContent = '보내지 못했어요: ' + ((e && e.message) || e); }
-};
+    window.postMessage(Object.assign({ h5x: 'ship', name, b64: hjB64(buf) }, auto ? { auto } : {}), location.origin);
+    m.textContent = '한진 화면으로 보내는 중…'; return true;
+  } catch (e) { m.className = 'msg err'; m.textContent = '보내지 못했어요: ' + ((e && e.message) || e); return false; }
+}
 window.addEventListener('message', e => {
   if (e.source !== window || !e.data || typeof e.data !== 'object') return; const d = e.data;
   if (d.h5x === 'hello') hjShow();
@@ -18204,10 +18262,143 @@ window.addEventListener('message', e => {
     window.postMessage({ h5x: 'invok', id: d.id }, location.origin);
     try { navGo({ t: 'run', sub: 'order' }); } catch (er) {}
     const f = new File([hjU8(d.b64)], d.name || '한진송장.xlsx', { type: /\.csv$/i.test(d.name || '') ? 'text/csv' : 'application/octet-stream' });
-    Promise.resolve(invHandle(f)).then(() => { const c = $('invcard'); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - 90), behavior: 'smooth' }); shareToast('한진 송장 파일을 받았어요 · 아래에서 확인하고 [카페24에 바로 등록]을 눌러 주세요'); });
+    Promise.resolve(invHandle(f)).then(() => { if (oneInv()) return; const c = $('invcard'); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - 90), behavior: 'smooth' }); shareToast('한진 송장 파일을 받았어요 · 아래에서 확인하고 [카페24에 바로 등록]을 눌러 주세요'); });
   }
 });
 hjShow(); setTimeout(hjShow, 1500);
+
+// ---------- 📦 택배 한 번에 (사용자 요청 2026-12-10 · 12-11 · 택배 도우미가 있는 PC만) ----------
+// [▶ 시작]은 새 기능이 아니라 사람이 누르던 버튼을 같은 순서로 대신 눌러요 (원래 버튼 · 손으로 하는 방법은 그대로):
+// ① [주문 불러오기](c24Import = 정리 · 재고 · 기록까지) ② 비고에 퀵 말이 있으면 🛵(qkToggle) ③ [한진](hjSend)
+// ④ 도우미가 한진에 넣고 [운송장 즉시출력] ⑤ 사장님이 프로그램에서 인쇄 → [다 뽑았어요] → 도우미가 [합포 List 저장] → 송장 등록(invHandle)
+// ⑥ [카페24에 한꺼번에 넣기](두 번 누르기 · 관리자) = 송장 등록 [카페24에 바로 등록](invApiSend) + 날짜 지정 [카페24에 반영](dsGo)
+const ONE_N = ['주문 불러오기', '집계 정리', '택배 엑셀 만들기', '한진 접수', '운송장 출력', '카페24 배송대기'];
+let one = null, oneSlot = null, oneT = null;
+const oneSl = () => oneSlot || c24Slot || 'am';
+const oneSlN = sl => sl === 'am' ? '오전' : '오후';
+function oneShow() { const c = $('shipone'); if (!c) return; const on = hjOn(); if (c.hidden === !on) { if (on) oneRender(); return; } c.hidden = !on; if (on) oneRender(); }
+function oneSet(k, st, sm) { if (!one) return; for (let i = 0; i < k; i++) if (!one.st[i] || one.st[i] === 'run' || one.st[i] === 'wait') one.st[i] = 'ok'; one.st[k] = st; if (sm != null) one.sm[k] = sm; if (st !== 'wait') one.rt[k] = one.rt[k] && st === 'ok' ? one.rt[k] : ''; oneRender(); }
+function oneTimer(ms, fn) { clearTimeout(oneT); oneT = ms ? setTimeout(fn, ms) : null; }
+function oneFail(k, msg, acts) { if (!one) return; oneTimer(0); one.st[k] = 'bad'; one.bad = { msg, acts: acts || [] }; if (!(acts || []).length) { one.busy = false; one.end = true; } oneRender(); }
+function oneEnd() { if (!one) return; oneTimer(0); one.busy = false; one.end = true; oneRender(); }
+function oneOrd(ex) {   // 택배로 나갈 주문 수 (ex = 퀵 · 날짜 지정으로 뺀 것 빼기)
+  if (!result || !result.sheet1) return 0; const h = result.sheet1[0], oc = h.indexOf('주문번호'); if (oc < 0) return 0;
+  const held = ex ? dsHeld() : new Set(), S = new Set();
+  result.sheet1.slice(1).forEach(r => { const o = String(r[oc] ?? '').trim(); if (!o) return; if (ex && (qkHas(o) || held.has(o))) return; S.add(o); }); return S.size; }
+function oneQkFind() {   // 비고에 퀵 · 직접 수령 말이 있는데 아직 🛵 표시 안 한 주문
+  if (!srcRows || srcRows.length < 2) return []; const H = srcRows[0].map(v => String(v ?? '')), oc = H.indexOf('주문번호'), nc = H.indexOf('비고'); if (oc < 0 || nc < 0) return [];
+  const S = new Set(); srcRows.slice(1).forEach(r => { if (!r) return; const o = String(r[oc] ?? '').trim(); if (o && !qkHas(o) && QK_HINT.test(String(r[nc] ?? ''))) S.add(o); }); return [...S]; }
+function oneSep() { const q = qkSheet().map(g => ({ k: 'q', o: g.o, who: g.who, note: g.note })), held = dsHeld();
+  const d = dsList.filter(x => held.has(x.o)).map(x => ({ k: 'd', o: x.o, who: x.who, note: x.hit, day: x.day })); return q.concat(d); }
+function oneRender() {
+  const c = $('shipone'); if (!c || c.hidden) return; const sl = oneSl(), busy = !!(one && one.busy);
+  $('so-seg').querySelectorAll('[data-soslot]').forEach(b => { b.classList.toggle('on', b.dataset.soslot === sl); b.disabled = busy; });
+  $('so-gol').textContent = oneSlN(sl) + ' 택배 시작'; $('so-go').disabled = busy;
+  let sub = '카페24 ' + oneSlN(sl) + ' 주문을 불러와서 한진 출력까지 해요';
+  try { const cf = c24Cfg(), day = $('c24day').value; if (day) { const w = c24Window(day, cf, sl); sub = `카페24 ${oneSlN(sl)} 주문(${c24Fmt(w.fromDay)} ${sl === 'am' ? c24PmCut(cf, w.fromDay) : cf.amCut} ~ ${c24Fmt(w.toDay)} ${sl === 'am' ? cf.amCut : c24PmCut(cf, w.toDay)})을 불러와서 한진 출력까지 해요`; } } catch (e) {}
+  $('so-sub').textContent = sub;
+  if (!one) { $('so-b').innerHTML = ''; return; }
+  const ol = '<ol class="so-ol">' + ONE_N.map((n, i) => { const st = one.st[i] || '';
+    const rt = st === 'run' ? '<span class="so-spin" role="img" aria-label="하는 중"></span>' : (one.rt[i] || '');
+    return `<li class="${st}"><span class="n">${st === 'ok' ? '✓' : i + 1}</span><span><b>${n}</b>${one.sm[i] ? `<small>${esc(one.sm[i])}</small>` : ''}</span><span class="st">${rt}</span></li>`; }).join('') + '</ol>';
+  const sep = one.sep && one.sep.length ? `<div class="so-box so-sep"><b>따로 뺀 주문 ${one.sep.length}건</b> <small>한진 엑셀에는 안 들어가요 · 재고 · 집계엔 그대로</small>${one.sep.map(x => `<div class="so-sepl"><span class="so-tg${x.k === 'd' ? ' d' : ''}">${x.k === 'q' ? '🛵 퀵 · 직접' : '📅 ' + esc(fmtDay(x.day))}</span>${esc(x.who || ('주문 ' + x.o))}${x.note ? ' · 비고 \'' + esc(String(x.note).slice(0, 24)) + '\'' : ''}${one.end ? '' : x.k === 'q' ? `<button type="button" class="so-btn" data-qk="${esc(x.o)}" data-qkon="0">택배로 돌리기</button>` : '<button type="button" class="so-btn" data-dsopen="1">날짜 지정 칸</button>'}</div>`).join('')}</div>` : '';
+  const bad = one.bad ? `<div class="so-box bad"><p><b>${esc(one.bad.msg)}</b></p>${one.bad.acts.length ? `<div class="row">${one.bad.acts.map(a => a === 'go' ? '<button type="button" class="so-btn pri" data-soact="go">이어서 하기</button>' : a === 'printed' ? '<button type="button" class="so-btn amb" data-soact="printed">다 뽑았어요</button>' : a === 'file' ? '<button type="button" class="so-btn" data-soact="see">송장 파일 직접 올리기</button>' : '').join('')}</div>` : ''}</div>` : '';
+  const adm = bakCanSee();
+  const fin = one.fin && !one.done ? `<div class="so-box fin"><p><b>${esc(one.finMsg || '')}</b>${one.finSub ? '<br>' + esc(one.finSub) : ''}</p>${adm ? '' : '<p>카페24에 넣는 건 관리자만 할 수 있어요.</p>'}<div class="row">${adm ? `<button type="button" class="so-btn pri" data-soact="reg" id="so-reg">카페24에 한꺼번에 넣기</button>` : ''}<button type="button" class="so-btn" data-soact="see">송장 목록 보기</button></div></div>` : '';
+  const done = one.done ? `<div class="so-box done">${esc(one.done)}</div>` : '';
+  $('so-b').innerHTML = ol + sep + bad + fin + done + (one.end ? '' : '<button type="button" class="so-x" data-soact="stop">그만하기</button>');
+}
+async function oneStart() {
+  if (one && one.busy) return;
+  if (!hjOn()) { shareToast('택배 도우미가 없어요 · 크롬 확장 프로그램을 켜 주세요'); return; }
+  const sl = oneSl(); if (!$('c24day').value) { try { c24ShowWin(); } catch (e) {} }
+  one = { id: 'one' + Date.now(), slot: sl, st: [], sm: [], rt: [], busy: true, sep: null, bad: null, fin: false, end: false };
+  oneSet(0, 'run', '카페24 ' + oneSlN(sl) + ' 주문');
+  // ① [주문 불러오기] 그대로 (정리 · 재고 · 기록도 원래대로 같이 돼요)
+  if (c24Slot !== sl) { const b = document.querySelector(`#c24slot [data-c24slot="${sl}"]`); if (b) b.click(); }
+  const at0 = c24Cur && c24Cur.at;
+  try { await c24Import(); } catch (e) {}
+  if (!one) return;
+  if (!c24Cur || c24Cur.at === at0 || !result) { const t = ($('c24msg').textContent || '').trim();
+    if (/없어요/.test(t)) { one.rt[0] = '0건'; oneSet(0, 'ok', '새 주문이 없어요 · 할 일이 없어요'); oneEnd(); return; }
+    oneFail(0, t || '주문을 불러오지 못했어요'); return; }
+  one.rt[0] = oneOrd(false) + '건'; oneSet(1, 'run');
+  // ② 집계 정리는 ①에서 끝났어요 · 비고에 퀵 · 직접 수령 말이 있으면 🛵 표시 (손으로 누르던 그 버튼)
+  for (const o of oneQkFind()) { try { await qkToggle(o, true); } catch (e) {} }
+  if (!one) return;
+  one.sep = oneSep();
+  const kinds = result.sheet3 ? result.sheet3.length - 1 : 0;
+  one.sm[1] = '품목 ' + kinds + '가지 · 재고 · 기록' + (one.sep.length ? ' · 따로 뺀 주문 ' + one.sep.length + '건' : '');
+  const left = oneOrd(true);
+  if (!left) { oneSet(2, 'ok', '택배로 보낼 주문이 없어요'); oneEnd(); return; }
+  // ③ [한진] 버튼 그대로 (도우미가 이어서 누르도록 진행 번호만 붙여요)
+  oneSet(2, 'run', dlName() + '.xlsx');
+  one.wait = 'ship';
+  if (!hjSend(one.id)) { oneFail(2, ($('dlmsg').textContent || '').trim() || '엑셀을 만들지 못했어요'); return; }
+  oneTimer(6000, () => { if (one && one.wait === 'ship') oneFail(2, '택배 도우미가 답이 없어요 · 크롬 확장 프로그램이 켜져 있는지 봐 주세요'); });
+}
+function oneHjStuck() { if (!one || one.wait !== 'hj') return; one.st[3] = 'bad'; one.bad = { msg: '한진 화면에서 진행이 멈췄어요 · 한진 탭을 봐 주세요. 로그인이 풀렸으면 로그인한 뒤 [이어서 하기]를 눌러요. 손으로 출력까지 했다면 [다 뽑았어요]를 눌러요.', acts: ['go', 'printed'] }; oneRender(); }
+function oneRun(r) {   // 도우미가 알려 주는 한진 쪽 진행
+  if (!one || !r || r.id !== one.id || one.end) return;
+  if (r.k === 'hj') {
+    one.wait = 'hj'; one.bad = null;
+    if (r.st === 'run') { oneSet(3, 'run', r.msg || '한진 탭에서 넣는 중'); oneTimer(r.slow ? 240000 : 120000, oneHjStuck); }
+    else if (r.st === 'bad') { oneTimer(0); one.st[3] = 'bad'; one.sm[3] = r.msg || ''; one.bad = { msg: r.why || r.msg || '한진에서 멈췄어요', acts: ['go', 'printed'] }; oneRender(); }
+  } else if (r.k === 'print') {
+    oneTimer(0); one.wait = 'print'; one.bad = null; one.sm[3] = r.hj || one.sm[3]; one.rt[4] = '<button type="button" class="so-btn amb" data-soact="printed">다 뽑았어요</button>';
+    oneSet(4, 'wait', r.msg || '한진 프로그램에서 [인쇄]를 눌러 주세요 · 다 뽑으면 [다 뽑았어요]');
+  } else if (r.k === 'inv') {
+    if (r.st === 'run') { one.bad = null; oneSet(4, 'run', r.msg || '송장번호 파일 받는 중'); }
+    else if (r.st === 'bad') { oneTimer(0); one.st[4] = 'bad'; one.bad = { msg: r.why || '송장 파일을 못 받았어요', acts: ['printed', 'file'] }; oneRender(); }
+  }
+}
+function oneInv() {   // 한진 송장 파일이 송장 등록 칸에 들어왔어요 (invHandle 뒤)
+  if (!one || one.end || !(one.st[3] || one.st[4])) return false;
+  oneTimer(0); one.wait = ''; one.bad = null;
+  if (!invLast || !invLast.out.length) { one.st[4] = 'bad'; one.bad = { msg: '송장 파일에서 이번 주문과 맞는 송장을 못 찾았어요 · 아래 송장 등록 칸을 봐 주세요', acts: ['file'] }; oneRender(); return false; }
+  const n = new Set(invLast.out.map(x => x.order)).size, P = dsList.filter(x => dsIsHeld(x) && !dsDone[x.o] && x.c24);
+  one.rt[4] = n + '장'; one.sm[4] = '송장번호 파일 받음'; oneSet(5, 'wait', `송장 ${n}건 연결${P.length ? ' · 날짜 지정 보류 ' + P.length + '건' : ''}`); one.rt[5] = '확인 기다림';
+  one.fin = true; one.finMsg = invLast.bad.length ? `송장 ${n}건을 주문과 맞췄어요 · 못 찾은 송장 ${invLast.bad.length}건은 아래 송장 등록 칸에서 봐 주세요` : `송장 ${n}건이 주문과 모두 맞았어요.`;
+  const stT = $('invapist') && $('invapist').value === 'shipping' ? '배송중' : '배송대기';
+  one.finSub = P.length ? `누르면 ① ${n}건은 ${stT}로 ② 날짜 지정 ${P.length}건은 배송보류 + 희망배송일로 같이 넣어요` : `누르면 ${n}건을 카페24 ${stT}로 넣어요`;
+  oneRender(); const c = $('shipone'); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - 90), behavior: 'smooth' });
+  shareToast('한진 송장 파일을 받았어요 · [카페24에 한꺼번에 넣기]를 눌러 주세요'); return true;
+}
+async function oneReg(btn) {
+  if (!one || !invLast) return; if (!bakCanSee()) { shareToast('카페24에 넣는 건 관리자만 할 수 있어요'); return; }
+  if (!String(invCfg().carrier || '').trim()) { shareToast('송장 등록 칸의 [배송 업체 번호]를 먼저 넣어 주세요'); oneSee(); return; }
+  const { todo } = c24ShipItems(), P = dsList.filter(x => dsIsHeld(x) && !dsDone[x.o] && x.c24), stT = $('invapist') && $('invapist').value === 'shipping' ? '배송중' : '배송대기';
+  if (!todo.length && !P.length) { shareToast('넣을 게 없어요 · 이 기기에서 이미 등록했어요'); return; }
+  if (P.length > 20) { shareToast('날짜 지정은 한 번에 20건까지 넣을 수 있어요 · 날짜 지정 칸에서 나눠 넣어 주세요'); return; }
+  if (!confirmTap(btn, 'reg', [todo.length ? todo.length + '건 ' + stT : '', P.length ? '날짜 지정 보류 ' + P.length + '건' : ''].filter(Boolean).join(' · ') + '을 카페24에 넣어요 · 한 번 더 누르세요')) return;
+  btn.disabled = true; one.st[5] = 'run'; oneRender();
+  let okN = 0, warn = '';
+  if (todo.length) { const b = $('invapi'), box = $('invapimsg'); const d = b && box ? await invApiSend(b, box, todo) : { err: '송장 등록 칸이 없어요' };
+    if (d && d.err) warn = d.err; else { okN = (d && d.ok) || 0; if (d && d.fail && d.fail.length) warn = d.fail.length + '건은 못 넣었어요 · 송장 등록 칸에서 이유를 봐 주세요'; } }
+  let dsN = 0; if (P.length) { await dsGo(P); dsN = P.filter(x => dsDone[x.o]).length; if (dsN < P.length) warn = (warn ? warn + ' · ' : '') + '날짜 지정 ' + (P.length - dsN) + '건은 못 넣었어요 · 날짜 지정 칸을 봐 주세요'; }
+  if (!one) return;
+  if (okN || dsN) { for (let i = 0; i < 6; i++) one.st[i] = one.st[i] === 'bad' ? 'bad' : 'ok'; one.rt[5] = ''; }
+  else { one.st[5] = 'wait'; }
+  one.done = (okN || dsN ? '✓ ' + [okN ? okN + '건 ' + stT : '', dsN ? '날짜 지정 ' + dsN + '건 보류' : ''].filter(Boolean).join(' · ') + '로 넣었어요 · 기록에 남겼어요' : '') + (warn ? (okN || dsN ? ' · ' : '') + '⚠ ' + warn : '');
+  if (okN || dsN) { one.fin = false; oneEnd(); } else { btn.disabled = false; oneRender(); }
+}
+function oneSee() { try { navGo({ t: 'run', sub: 'order' }); } catch (e) {} const c = $('invcard'); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - 90), behavior: 'smooth' }); }
+function oneCtl(act) { if (one) window.postMessage({ h5x: 'shipctl', id: one.id, act }, location.origin); }
+$('so-go').onclick = () => oneStart();
+$('so-seg').onclick = e => { const b = e.target.closest('[data-soslot]'); if (!b || (one && one.busy)) return; oneSlot = b.dataset.soslot; oneRender(); };
+$('shipone').addEventListener('click', e => { const b = e.target.closest('[data-soact]'); if (!b || !one) return; const a = b.dataset.soact;
+  if (a === 'printed') { one.bad = null; one.wait = 'inv'; one.rt[4] = ''; oneSet(4, 'run', '송장번호 파일 받는 중'); oneCtl('printed');
+    oneTimer(70000, () => { if (one && one.wait === 'inv') { one.st[4] = 'bad'; one.bad = { msg: '송장 파일이 안 왔어요 · 한진 화면에서 [합포 List 저장]을 눌러 주세요. 저장하면 저절로 이어가요.', acts: ['printed', 'file'] }; oneRender(); } }); }
+  else if (a === 'go') { one.bad = null; one.wait = 'hj'; oneSet(3, 'run', '한진 탭에서 이어서 하는 중'); oneCtl('go'); oneTimer(120000, oneHjStuck); }
+  else if (a === 'reg') oneReg(b);
+  else if (a === 'see') oneSee();
+  else if (a === 'stop') { oneCtl('stop'); one = null; oneTimer(0); oneRender(); shareToast('택배 한 번에를 멈췄어요 · 지금까지 한 것은 그대로예요'); } });
+window.addEventListener('message', e => {
+  if (e.source !== window || !e.data || typeof e.data !== 'object') return; const d = e.data;
+  if (d.h5x === 'shipok' && one && one.wait === 'ship') { one.wait = 'hj'; oneSet(3, 'run', '한진 탭을 여는 중'); oneTimer(120000, oneHjStuck); }
+  if (d.h5x === 'shiprun' && d.run) oneRun(d.run);
+});
+oneShow();
 
 // ---------- 시장 › 업체별 비교 — '허브아이 업체별 비교 도우미'(PC 크롬 확장 프로그램)가 올린 경쟁 가게 가격 (사용자 요청 2026-12-10) ----------
 // 공용 stock/bizcmp {kind, ours: {품목: {옵션: {p, so}}}, st: {가게: {n, at, url}}, cur: {'가게|품목|옵션': 값}, hist: {'가게|품목|옵션' · 'hi|품목|옵션': {날짜: 값}} = 값이 바뀐 날만}

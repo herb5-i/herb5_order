@@ -148,6 +148,76 @@
     toSite('한진화면_' + rows.length + '건.csv', b64of(u8));
     say('송장 ' + rows.length + '건을 허브아이로 보냈어요', 'ok');
   };
+
+
+  // ---------- 📦 택배 한 번에 (허브아이 [▶ 시작]에서 온 엑셀일 때만 · 사람이 누르던 한진 버튼을 같은 순서로 눌러요) ----------
+  // 엑셀 넣기 → 목록이 뜨면 오류 건수 보기 → [운송장 즉시출력] → (사장님이 프로그램에서 인쇄 · 허브아이 [다 뽑았어요]) → [합포 List 저장] → 받은 파일을 허브아이로
+  const LIST = /\/release\/listup/.test(location.pathname), ME = Math.random().toString(36).slice(2);
+  const A = { id: '', ph: '', t0: 0, stop: false, busy: false };
+  const st = r => chrome.storage.local.set({ run: Object.assign({ id: A.id, at: Date.now(), own: ME }, r) });
+  const btnOf = name => [...document.querySelectorAll('button,a,input[type=button],input[type=submit],span,div,li')].filter(el => txt(el) === name && vis(el)).sort((a, b) => a.querySelectorAll('*').length - b.querySelectorAll('*').length)[0];
+  const press = el => { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} ['pointerdown', 'mousedown', 'pointerup', 'mouseup'].forEach(t => el.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window }))); el.click(); };
+  const rowsN = () => { let n = 0; document.querySelectorAll('table tbody tr').forEach(tr => { if (!vis(tr)) return; const t = tr.innerText || ''; if (tr.cells && tr.cells.length >= 5 && /\d{2,4}-?\d{3,4}-?\d{4}|\d{5}/.test(t)) n++; }); return n; };
+  const cnt = () => { const T = (document.body && document.body.innerText) || '', g = rx => { const m = T.match(rx); return m ? +m[1] : null; };
+    return { tot: g(/Total\s*[:：]?\s*([\d,]+)/i), ok: g(/정상\s*(?:건수)?\s*[:：]?\s*([\d,]+)/), bad: g(/오류\s*(?:건수)?\s*[:：]?\s*([\d,]+)\s*건?/) }; };
+  async function aStart(ship) {
+    if (A.busy || !LIST) return;
+    const { run } = await chrome.storage.local.get('run');
+    if (run && run.id === ship.auto && run.own && run.own !== ME && Date.now() - run.at < 20000) return;   // 다른 한진 탭이 하는 중
+    A.id = ship.auto; A.stop = false; A.busy = true;
+    try {
+      await st({ k: 'hj', st: 'run', msg: '한진에 엑셀 넣는 중' });
+      let r = await put(ship.name, ship.b64).catch(() => null);
+      if (!r) r = await chrome.runtime.sendMessage({ t: 'put', name: ship.name, b64: ship.b64 }).catch(() => null);
+      if (!r || !r.ok) { await st({ k: 'hj', st: 'bad', msg: '엑셀을 못 넣었어요', why: '한진 화면에 엑셀을 못 넣었어요 · 한진 탭에서 [엑셀파일로 일괄등록]으로 직접 넣고 [이어서 하기]를 눌러 주세요' }); A.ph = 'put'; return; }
+      chrome.runtime.sendMessage({ t: 'shipdone', name: ship.name }); say('택배 한 번에 · 엑셀을 넣었어요', 'ok');
+      await aCheck();
+    } finally { A.busy = false; }
+  }
+  async function aCheck() {   // 목록이 뜰 때까지 기다리고 오류 건수를 봐요
+    A.ph = 'list'; await st({ k: 'hj', st: 'run', msg: '한진 목록이 뜨기를 기다리는 중 · 한진 화면에 창이 뜨면 [확인]을 눌러 주세요', slow: 1 });
+    let n = 0; for (let i = 0; i < 90 && !A.stop; i++) { n = rowsN(); if (n) { await wait(1500); n = rowsN(); break; } await wait(1000); }
+    if (A.stop) return;
+    if (!n) { await st({ k: 'hj', st: 'bad', msg: '목록이 안 보여요', why: '엑셀을 넣었는데 한진 목록이 안 보여요 · 한진 화면을 확인하고 [이어서 하기]를 눌러 주세요' }); return; }
+    const c = cnt(), sum = c.tot != null ? `Total ${c.tot} · 정상 ${c.ok != null ? c.ok : '?'} · 오류 ${c.bad != null ? c.bad : 0}` : `목록 ${n}줄`;
+    if (c.bad) { A.ph = 'err'; await st({ k: 'hj', st: 'bad', msg: sum, why: `한진에서 오류 ${c.bad}건이 나와서 멈췄어요 · 한진 화면에서 오류 줄을 고치거나 빼고 [이어서 하기]를 눌러 주세요` }); return; }
+    await aPrint(sum);
+  }
+  async function aPrint(sum) {   // [운송장 즉시출력]
+    const b = btnOf('운송장즉시출력');
+    if (!b) { A.ph = 'err'; await st({ k: 'hj', st: 'bad', msg: sum, why: '[운송장 즉시출력] 버튼을 못 찾았어요 · 한진 화면에서 직접 눌러 출력하고 [다 뽑았어요]를 눌러 주세요' }); return; }
+    press(b); A.ph = 'print';
+    await st({ k: 'print', st: 'wait', hj: sum, msg: '한진 프로그램에서 [인쇄]를 눌러 주세요 · 다 뽑으면 [다 뽑았어요]' });
+  }
+  async function aSave() {   // 다 뽑았어요 → [합포 List 저장] → 받은 파일을 허브아이로
+    A.ph = 'inv'; A.t0 = Date.now();
+    const b = btnOf('합포List저장');
+    if (b) { press(b); await st({ k: 'inv', st: 'run', msg: '합포 List 저장 중' }); }
+    else await st({ k: 'inv', st: 'bad', why: '[합포 List 저장] 버튼을 못 찾았어요 · 한진 화면에서 직접 눌러 주세요 · 저장하면 저절로 이어가요' });
+    setTimeout(async () => { if (A.ph === 'inv' && !A.stop) await st({ k: 'inv', st: 'bad', why: '송장 파일이 안 왔어요 · 한진 화면에서 [합포 List 저장]을 눌러 주세요 · 저장하면 저절로 이어가요' }); }, 45000);
+  }
+  async function aCap(L) {   // 합포 List 저장으로 받은 파일
+    if (A.ph !== 'inv' || A.stop) return;
+    const x = (L || []).find(c => c.at >= A.t0 - 3000); if (!x) return;
+    if (!x.b64) { A.ph = 'done'; await st({ k: 'inv', st: 'bad', why: '받은 파일을 바로 못 읽었어요 · [송장 파일 직접 올리기]로 다운로드 폴더의 파일을 골라 주세요' }); return; }
+    A.ph = 'done'; toSite(x.name, x.b64); await st({ k: 'inv', st: 'ok', msg: '송장 파일을 허브아이로 보냈어요' });
+  }
+  if (TOP && LIST) {
+    const go = async () => { const { ship } = await chrome.storage.local.get('ship'); if (ship && ship.auto && ship.b64 && Date.now() - ship.at < 30 * 60e3) aStart(ship); };
+    chrome.storage.onChanged.addListener(async (ch, a) => {
+      if (a !== 'local') return;
+      if (ch.ship && ch.ship.newValue && ch.ship.newValue.auto) go();
+      if (ch.cap && ch.cap.newValue) aCap(ch.cap.newValue);
+      const c = ch.runctl && ch.runctl.newValue; if (!c || !c.id) return;
+      if (!A.id) { const { run } = await chrome.storage.local.get('run'); if (!run || run.id !== c.id) return; A.id = c.id; }   // 한진 화면이 새로 열렸어도 이어서 해요
+      if (c.id !== A.id) return;
+      if (c.act === 'stop') { A.stop = true; A.ph = ''; say('택배 한 번에를 멈췄어요'); }
+      else if (c.act === 'printed') { A.stop = false; aSave(); }
+      else if (c.act === 'go' && !A.busy) { A.stop = false; if (A.ph === 'put') { const { ship } = await chrome.storage.local.get('ship'); if (ship && ship.auto === A.id) aStart(ship); else aCheck(); } else aCheck(); }
+    });
+    setTimeout(go, 1200);
+  }
+
   $('pick').onclick = () => $('fi').click();
   $('fi').onchange = async () => { const f = $('fi').files[0]; $('fi').value = ''; if (!f) return; toSite(f.name, b64of(new Uint8Array(await f.arrayBuffer()))); };
   $('site').onclick = () => chrome.runtime.sendMessage({ t: 'open', what: 'site' });

@@ -2,6 +2,7 @@
 const SITE = 'https://herb5-i.github.io/herb5_order/shop/';
 const HJ = 'https://focus.hanjin.com/';
 const HJ_HOME = 'https://focus.hanjin.com/dashboard';
+const HJ_LIST = 'https://focus.hanjin.com/release/listup';   // 출고관리 › 출력자료등록
 
 async function focusOrOpen(prefix, url) {
   const tabs = await chrome.tabs.query({ url: prefix + '*' });
@@ -20,9 +21,14 @@ chrome.runtime.onMessage.addListener((m, s, reply) => {
   if (!m || !MSG.has(m.t)) return false;
   (async () => {
     if (m.t === 'ship') {   // 사이트 → 한진 엑셀
-      await chrome.storage.local.set({ ship: { name: m.name, b64: m.b64, at: Date.now() } });
-      await log('엑셀 받음 · ' + m.name);
-      await focusOrOpen(HJ, HJ_HOME);
+      const auto = typeof m.auto === 'string' && m.auto ? m.auto : '';
+      await chrome.storage.local.set(Object.assign({ ship: { name: m.name, b64: m.b64, at: Date.now(), auto } }, auto ? { run: { id: auto, k: 'hj', st: 'run', msg: '한진 출력자료등록 화면을 여는 중 · 로그인이 풀렸으면 로그인해 주세요', slow: 1, at: Date.now() }, runctl: null } : {}));
+      await log('엑셀 받음 · ' + m.name + (auto ? ' (택배 한 번에)' : ''));
+      if (auto) {   // 택배 한 번에: 출력자료등록 화면으로 (이미 그 화면이면 그대로 — hanjin.js가 이어서 해요)
+        const tabs = await chrome.tabs.query({ url: HJ + '*' }), t = tabs.find(x => /\/release\/listup/.test(x.url || '')) || tabs.find(x => x.active) || tabs[0];
+        if (t) { await chrome.tabs.update(t.id, Object.assign({ active: true }, /\/release\/listup/.test(t.url || '') ? {} : { url: HJ_LIST })); try { await chrome.windows.update(t.windowId, { focused: true }); } catch (e) {} }
+        else await chrome.tabs.create({ url: HJ_LIST });
+      } else await focusOrOpen(HJ, HJ_HOME);
       reply({ ok: true });
     } else if (m.t === 'inv') {   // 한진 → 사이트 송장 파일
       const id = 'i' + Date.now();
@@ -66,8 +72,9 @@ chrome.runtime.onMessage.addListener((m, s, reply) => {
 
 // 30분 지난 파일은 지워요 (손님 이름 · 전화가 들어 있어서)
 async function sweep() {
-  const o = await chrome.storage.local.get(['ship', 'inv']), old = [];
+  const o = await chrome.storage.local.get(['ship', 'inv', 'run', 'runctl']), old = [];
   for (const k of ['ship', 'inv']) if (o[k] && Date.now() - o[k].at > 30 * 60e3) old.push(k);
+  for (const k of ['run', 'runctl']) if (o[k] && Date.now() - o[k].at > 3 * 3600e3) old.push(k);
   if (old.length) await chrome.storage.local.remove(old);
 }
 chrome.runtime.onStartup.addListener(sweep);
