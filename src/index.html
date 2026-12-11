@@ -1484,6 +1484,45 @@ html.dark .c24 .c24seg{background:rgba(255,255,255,.04)}
 .c24 .c24days{display:flex;gap:4px;flex-wrap:wrap}.c24 .c24days label{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line,#dcdfd8);cursor:pointer;font-size:13px}
 .c24 .c24days input{display:none}.c24 .c24days label:has(input:checked){background:#2f6b3e;color:#fff;border-color:#2f6b3e}
 .c24 .c24or{margin:12px 0 0;text-align:center;font-size:12px;color:var(--mute,#889)}
+/* 배송일 · 포장 한 칸 (사용자 요청 2026-12-11 · 미리보기 B안) */
+.wxone.calcard,.card.wxone{display:block}
+.wxone .wsel{margin:0;font:inherit}
+.wdays{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.wday{flex:1 0 70px;font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--card,#fff);border-radius:12px;padding:7px 4px 8px;cursor:pointer;display:grid;justify-items:center;gap:1px;min-height:62px}
+.wxone .wday small{font:500 11.5px var(--body);color:var(--mute);background:none;padding:0;margin:0;border-radius:0;vertical-align:0}
+.wday b{font-size:15px;white-space:nowrap}
+.wday .dots{display:flex;gap:2px;min-height:7px;margin-top:3px}
+.wday .dots i{width:12px;height:6px;border-radius:2px;display:block;border:1px solid rgba(0,0,0,.06)}
+.wday:hover{border-color:var(--acc)}
+.wday.on{background:var(--acc);border-color:var(--acc);color:#fff}html.dark .wday.on{color:#0b1f12}
+.wxone .wday.on small{color:inherit;opacity:.85}html.dark .wxone .wday small{background:none;color:var(--mute)}html.dark .wxone .wday.on small{color:inherit}
+.wxone .cal#wcal{margin-top:10px;max-width:520px}
+.wxb{position:relative;margin-top:12px;max-width:620px}
+.wtmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wt{font:inherit;color:#22281f;border:2px solid transparent;background:var(--wt,#eef0ec);border-radius:10px;padding:6px 4px;min-height:58px;cursor:pointer;display:grid;justify-items:center;align-content:center;line-height:1.25}
+html.dark .wt{background:color-mix(in srgb,var(--wt,#888) 30%,#1d201d);color:var(--ink)}
+.wt .pn{font-size:13.5px;font-weight:700;white-space:nowrap}
+.wt .pn,.wt .pt{max-width:100%;overflow:hidden;text-overflow:ellipsis}.wt{min-width:0}
+.wt .pt{font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.wt .pt i{font-style:normal;margin:0 3px;opacity:.6}
+.wt.range{border-style:dashed;border-color:rgba(60,80,100,.4)}
+html.dark .wt.range{border-color:rgba(255,255,255,.35)}
+.wt.noval .pt{color:var(--mute)}
+.wt.manual .pn::after{content:' ✎';color:var(--acc)}
+.wt.on{border-style:solid;border-color:var(--ink);box-shadow:0 0 0 2px var(--card,#fff) inset}
+.wt:hover{filter:brightness(.97)}
+.wpop{position:absolute;z-index:5;width:min(290px,100%);box-shadow:0 8px 24px rgba(0,0,0,.16);background:var(--card,#fff);padding:12px 40px 12px 14px}
+.wpop h3{font-size:15.5px}
+.wpop .src{margin-bottom:8px}
+.wpop input{width:68px}
+.wpop .pk2{margin-top:8px}
+.wpx{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--mute);font-size:20px;line-height:1;cursor:pointer;border-radius:8px}
+.wpx:hover{background:rgba(0,0,0,.05);color:var(--ink)}
+.wxfoot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-start;margin-top:12px}
+.wxfoot .srcbox{font-size:13px}
+.wxfoot .srcbox[open]{flex:1 1 100%}
+.wxfoot .wmapnote{font-size:12.5px;align-self:center}
+@media(max-width:420px){.wdays{gap:4px}.wday:nth-child(n+6):not(.on){display:none}.wday b{font-size:12.5px!important}.wxone .wday small{font-size:11px}.wtmap{gap:4px}.wt{padding:5px 2px}.wt .pt{font-size:11px;white-space:normal;display:flex;flex-wrap:wrap;justify-content:center;line-height:1.2}.wt .pt i{margin:0 1px}}
+@media(max-width:600px){.wday{flex:1 1 0;min-width:0;padding:6px 2px}.wday .wdm{display:none}.wday b{font-size:14px}.wday small{font-size:11px}.wt{min-height:54px}.wt .pn{font-size:13px}.wt .pt{font-size:12px}}
 html.dark .c24{background:rgba(255,255,255,.03)}html.dark .c24 .c24st{background:rgba(255,255,255,.08);color:#bbb}
 /* 주문 불러오기 간단한 모양 (사용자 요청 2026-12-11 · 미리보기 A-2 작게 + 달력) */
 body.fbmode .upcard{position:relative}
@@ -4604,28 +4643,24 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
       <datalist id="ktnames"></datalist><datalist id="ktops"></datalist>
     </div>
 
-    <div class="card step calcard fold-c" data-sub="order" id="wxcal" data-fold="wxcal">
-        <div class="sh"><span class="num">4</span><div><h2>배송일 고르기</h2><p>이 날의 예보로 포장 방법을 정해요</p></div></div>
-        <div class="wsel" id="wsel"></div>
-        <div class="cal" id="wcal"></div>
-    </div>
-
-    <div class="card step fold-c" data-sub="order" id="wxcard" data-fold="wxcard">
-      <div class="sh"><span class="num">5</span><div><h2>지역별 기온 · 포장 확인</h2><p>지역을 누르면 기온을 직접 고칠 수 있어요</p></div>
-        <div class="row shact"><span class="msg" id="wmsg"></span><button class="ibtn" id="wrefresh" title="날씨 새로고침" aria-label="날씨 새로고침"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5A8 8 0 1 0 17.6 17"/><path d="M20 5v6.5h-6.5"/></svg></button><button class="ibtn ibtn-acc" id="wsave" title="고친 기온 저장" aria-label="고친 기온 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z"/><path d="M8.5 4v5h6V4M8.5 20v-6h7v6"/></svg></button></div>
+    <div class="card step fold-c wxone" data-sub="order" id="wxcal" data-fold="wxcal">
+      <div class="sh"><span class="num">4</span><div><h2>배송일 · 포장</h2><p>날짜를 고르면 지역마다 포장이 바뀌어요 · 지역을 누르면 기온을 고칠 수 있어요</p></div>
+        <div class="row shact"><button class="ibtn" id="wcalbtn" type="button" title="한 달 달력" aria-label="한 달 달력" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><span class="msg" id="wmsg"></span><button class="ibtn" id="wrefresh" title="날씨 새로고침" aria-label="날씨 새로고침"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5A8 8 0 1 0 17.6 17"/><path d="M20 5v6.5h-6.5"/></svg></button><button class="ibtn ibtn-acc" id="wsave" title="고친 기온 저장" aria-label="고친 기온 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z"/><path d="M8.5 4v5h6V4M8.5 20v-6h7v6"/></svg></button></div>
       </div>
-      <div class="wmaprow" id="wgrid">
-        <div class="wmap" id="wmap"></div>
-        <div class="wside">
-          <div class="wedit" id="wedit"></div>
-          <div class="legend" id="bandsTxt"></div>
-          <div class="wmapnote"><span class="ex"></span>점선 테두리는 도 전체 범위 예보예요. 범위 중 가장 조심스러운 값으로 판단해요.</div>
-          <details class="srcbox"><summary>예보 출처 · 판단 방법</summary><dl class="kv" id="wsrc"></dl></details>
-        </div>
+      <div class="wsel" id="wsel"></div>
+      <div class="cal" id="wcal" hidden></div>
+      <div class="wxb" id="wgrid">
+        <div class="wtmap" id="wmap"></div>
+        <div class="wedit wpop" id="wedit" hidden></div>
       </div>
+      <div class="wxfoot"><span class="wmapnote"><span class="ex"></span>점선 = 도 전체 범위 예보 · 가장 조심스러운 값으로 판단</span>
+        <details class="srcbox"><summary>포장 기준</summary><div class="legend" id="bandsTxt"></div></details>
+        <details class="srcbox"><summary>예보 출처 · 판단 방법</summary><dl class="kv" id="wsrc"></dl></details></div>
       <div id="wplaces" class="help"></div>
       <div id="wneed" class="warnbox hidden"></div>
     </div>
+    <div id="wxcard" hidden></div>
+
     <div class="ship-top" data-sub="ship"><div class="hmi ship-cal" data-s="L" id="ship-cal"></div><div class="ship-side"><div class="hmi" data-s="M" id="ship-next"></div><div class="hmi ship-hol" data-s="M" id="ship-hol"></div></div></div>
     <div class="ship-nwrap" data-sub="ship"><div class="ship-acts"><button class="btn ship-nbtn iczno" type="button" id="ship-cbtn"><span class="sn-ic" aria-hidden="true">📅</span>마감 · 휴무 설정</button><button class="btn ship-nbtn iczno" type="button" id="ship-nbtn" aria-expanded="false"><span class="sn-ic" aria-hidden="true">📢</span>공지 설정 <i>▾</i></button></div>
       <div class="card ship-nbox hidden" id="ship-nbox"><div class="ship-nsel" id="ship-nsel"></div><div id="ship-nhost"></div></div></div>
@@ -5685,14 +5720,21 @@ function renderDays() {
   }
   g += '</div>';
   $('wcal').innerHTML = g;
-  const d0 = new Date(); d0.setDate(d0.getDate() + dayOff);
-  $('wsel').innerHTML = (d0.getMonth() + 1) + '월 ' + d0.getDate() + '일 (' + WD[d0.getDay()] + ')' + (DAYN[dayOff] ? `<small>${DAYN[dayOff]} 배송</small>` : '');
+  // 날짜 칩 (사용자 요청 2026-12-11 · 배송일 · 포장 한 칸): 오늘부터 예보 있는 날 6개 · 고른 날이 그 밖이면 맨 끝에 하나 더
+  const offs = []; for (let o = 0; o < 6; o++) { const iso = isoOf(o); if (avail.includes(iso) || o < 5) offs.push(o); }
+  if (dayOff >= 0 && !offs.includes(dayOff)) offs.push(dayOff);
+  $('wsel').innerHTML = '<div class="wdays" role="group" aria-label="배송일">' + offs.map(o => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + o); const iso = isoD(d);
+    const dots = wdata && wdata.days ? dayBands(wdata.days[iso]).map(b => `<i style="background:#${esc(b.color)}" title="${esc(b.label)}"></i>`).join('') : '';
+    return `<button type="button" class="wday${o === dayOff ? ' on' : ''}" data-woff="${o}" aria-pressed="${o === dayOff}"><small>${DAYN[o] || WD[d.getDay()] + '요일'}</small><b><span class="wdm">${d.getMonth() + 1}/</span>${d.getDate()} (${WD[d.getDay()]})</b><span class="dots">${dots}</span></button>`; }).join('') + '</div>';
 }
+function wDayPick(off) { dayOff = off; wDirty = false; edited.clear(); wSel = null; computeTemps(); renderDays(); renderWeather(); if (srcRows) runProcess(); }
+$('wsel').addEventListener('click', e => { const b = e.target.closest('[data-woff]'); if (b) wDayPick(+b.dataset.woff); });
+$('wcalbtn').onclick = () => { const c = $('wcal'), on = c.hidden; c.hidden = !on; $('wcalbtn').setAttribute('aria-expanded', String(on)); };
 $('wcal').addEventListener('click', e => {
   const nv = e.target.closest('[data-nav]');
   if (nv) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + Number(nv.dataset.nav), 1); renderDays(); return; }
   const b = e.target.closest('.cd.has'); if (!b) return;
-  dayOff = +b.dataset.off; wDirty = false; edited.clear(); computeTemps(); renderDays(); renderWeather(); if (srcRows) runProcess();
+  wDayPick(+b.dataset.off); $('wcal').hidden = true; $('wcalbtn').setAttribute('aria-expanded', 'false');
 });
 function renderWeather() {
   renderDays();
@@ -5727,31 +5769,43 @@ function bandsFor(t) {
   if (t.max !== undefined) { const b = B.find(b => !String(b.basis).includes('최저') && t.max >= lim(b.min, -1e9) && t.max <= lim(b.max, 1e9)); if (b) out.push(b); }
   return out;
 }
-function renderMap() {
+const WTILE = {'서울':[2,1],'강원':[3,1],'인천':[1,2],'경기':[2,2],'충북':[3,2],'경북':[4,2],'충남':[1,3],'세종':[2,3],'대전':[3,3],'대구':[4,3],'전북':[2,4],'울산':[4,4],'광주':[1,5],'전남':[2,5],'경남':[3,5],'부산':[4,5],'제주':[2,6]};
+const wN = v => { const n = +v; return isFinite(n) ? String(Math.round(n * 10) / 10) : esc(v); };
+function renderMap() {   // 지역 타일 지도 (사용자 요청 2026-12-11 · 칸 색 = 포장)
   const dd = dayData() || {}, regs = regionList();
-  if (!wSel || !regs.includes(wSel)) wSel = regs[0] || null;
+  if (wSel && !regs.includes(wSel)) wSel = null;
   let extra = 0;
-  $('wmap').innerHTML = KOR_LAND + regs.map(r => {
+  $('wmap').innerHTML = regs.map(r => {
     const t = temps[r] || {}, v = dd[r], has = t.min !== undefined && t.max !== undefined;
-    const pos = MAPPOS[r] || [92, 6 + 9 * (extra++)];
+    const pos = WTILE[r] || [1 + (extra % 4), 7 + Math.floor(extra++ / 4)];
     const bs = has ? bandsFor(t) : [], main = bs[0];
-    const cls = ['pin', r === wSel ? 'on' : '', v && v.src === '권역예보' && !edited.has(r) ? 'range' : '', has ? '' : 'noval', (edited.has(r) || (v && v.manual)) ? 'manual' : ''].join(' ');
-    return `<button class="${cls}" data-pin="${esc(r)}" style="left:${pos[0]}%;top:${pos[1]}%" title="${esc(r)} · ${bs.map(b => esc(b.label)).join(' · ')}">` +
-      `<span class="pn">${esc(r)}</span><span class="pt">${has ? `<span class="lo">${esc(t.min)}°</span> / <span class="hi">${esc(t.max)}°</span>` : '–'}</span>` +
-      (main ? `<span class="pk" style="background:#${esc(main.color)}">${esc(main.label)}</span>` : '') + '</button>';
+    const cls = ['wt', r === wSel ? 'on' : '', v && v.src === '권역예보' && !edited.has(r) ? 'range' : '', has ? '' : 'noval', (edited.has(r) || (v && v.manual)) ? 'manual' : ''].join(' ');
+    return `<button type="button" class="${cls}" data-pin="${esc(r)}" style="grid-column:${pos[0]};grid-row:${pos[1]};${main ? `--wt:#${esc(main.color)}` : ''}" aria-pressed="${r === wSel}" title="${esc(r)}${bs.length ? ' · ' + bs.map(b => esc(b.label)).join(' · ') : ''}">` +
+      `<span class="pn">${esc(r)}</span><span class="pt">${has ? `${wN(t.min)}°<i>/</i>${wN(t.max)}°` : '–'}</span></button>`;
   }).join('');
 }
+function wPopPlace() {   // 고른 타일 바로 아래 작은 창
+  const box = $('wedit'), tl = wSel && $('wmap').querySelector(`[data-pin="${CSS.escape(wSel)}"]`); if (!tl || box.hidden) return;
+  const W = $('wgrid').clientWidth, bw = Math.min(box.offsetWidth || 270, W);
+  box.style.left = Math.max(0, Math.min(tl.offsetLeft + tl.offsetWidth / 2 - bw / 2, W - bw)) + 'px'; box.style.top = (tl.offsetTop + tl.offsetHeight + 6) + 'px';
+}
 function renderEdit() {
-  const r = wSel; if (!r) { $('wedit').innerHTML = ''; return; }
+  const r = wSel; if (!r) { $('wedit').innerHTML = ''; $('wedit').hidden = true; return; }
   const dd = dayData() || {}, v = dd[r], t = temps[r] || {};
   const src = edited.has(r) ? '직접 고침 (저장 전)' : v ? (v.manual ? '직접 고친 값' : v.src === '권역예보' ? `기상청 도 단위 예보 · 최저 ${fmtR(v.min)}° / 최고 ${fmtR(v.max)}° 중 가장 조심스러운 값` : '기상청 동네예보 (시청 근처)') : '이 날짜 예보 없음';
   const bs = bandsFor(t);
   $('wedit').innerHTML = `<h3>${esc(r)}</h3><div class="src">${esc(src)}</div><div class="ins">` +
     ['min', 'max'].map(k => `<label>${k === 'min' ? '최저기온' : '최고기온'}<input inputmode="decimal" data-reg2="${esc(r)}" data-k2="${k}" value="${esc(t[k] ?? '')}" class="${t[k] === undefined ? 'empty' : ''}"></label>`).join('') +
-    `</div><div class="pk2" id="wpk">${bs.map(b => `<span style="background:#${esc(b.color)}">${esc(b.label)}</span>`).join('')}</div>`;
+    `</div><div class="pk2" id="wpk">${bs.map(b => `<span style="background:#${esc(b.color)}">${esc(b.label)}</span>`).join('')}</div><button type="button" class="wpx" data-wclose aria-label="닫기">×</button>`;
+  $('wedit').hidden = false; wPopPlace();
 }
+function wPopClose() { if (!wSel) return; wSel = null; renderMap(); renderEdit(); }
+$('wedit').addEventListener('click', e => { if (e.target.closest('[data-wclose]')) wPopClose(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && wSel && $('wedit') && !$('wedit').hidden) wPopClose(); });
+addEventListener('resize', () => { try { wPopPlace(); } catch (e) {} });
 $('wmap').addEventListener('click', e => {
   const p = e.target.closest('[data-pin]'); if (!p) return;
+  if (wSel === p.dataset.pin) { wPopClose(); return; }
   wSel = p.dataset.pin; renderMap(); renderEdit();
   const i = $('wedit').querySelector('input'); if (i && window.innerWidth > 760) i.focus();
 });
@@ -6864,7 +6918,7 @@ function subSet(tab, key, noScroll) {
   if (tab === 'rules' && h5RulesOff().includes(key)) key = 'order';
   if (tab === 'stock' && key === 'chg') { key = 'cur'; setTimeout(() => { const t = document.querySelector('.tab[data-t="hist"]'); if (t) t.click(); subSet('hist', 'days', true); setTimeout(() => { try { renderStock(); } catch (e) {} const c = $('stkhistcard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }, 0); }
   if (tab === 'stock' && key === 'ret') { key = 'cur'; setTimeout(() => { const c = $('stkretcard'); if (c && !c.classList.contains('lay-off')) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
-  if (tab === 'run' && (key === 'wx' || key === 'inv')) { const tgt = key === 'wx' ? 'wxcard' : 'invcard'; key = 'order'; setTimeout(() => { const c = $(tgt); if (!c) return; if (c.classList.contains('folded')) foldSet(c, false); if (!noScroll || true) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+  if (tab === 'run' && (key === 'wx' || key === 'inv')) { const tgt = key === 'wx' ? 'wxcal' : 'invcard'; key = 'order'; setTimeout(() => { const c = $(tgt); if (!c) return; if (c.classList.contains('folded')) foldSet(c, false); if (!noScroll || true) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
   sec.dataset.cur = key; try { sessionStorage.setItem('herb5_sub_' + tab, key); } catch (e) {}
   sec.querySelectorAll('[data-subgo]').forEach(b => { const on = b.dataset.subgo === key; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   if (!noScroll) { const t = sec.querySelector('.subtabs'); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: 'start' }); }
@@ -16035,7 +16089,7 @@ iczAll();
 // ---------- 탭 화면 구성 (규칙 관리 → 설정): 탭마다 칸 순서 바꾸기 · 빼기 · 다시 넣기 ----------
 const LAY = {
   ai: { n: 'AI 비서', sec: 'v-ai', items: [['chat', 'AI 비서 (대화 · 바로 가기 · 찾기)', '#ai-pg']] },
-  run: { n: '정리', sec: 'v-run', items: [['one', '택배 한 번에 (택배 도우미가 있는 PC만)', '#shipone'], ['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 확인 · 내려받기', '#out,.ph4'], ['nship', '배송 불가 주문', '#nscard'], ['svc', '남는 재고 서비스 추천', '#svccard'], ['kt', '카톡 주문 넣기', '#ktcard'], ['wxcal', '배송일 고르기', '#wxcal'], ['wxcard', '지역별 기온 · 포장 확인', '#wxcard'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard'], ['farm', '농장 택배 (농장 택배 메뉴)', '#farmcard']] },
+  run: { n: '정리', sec: 'v-run', items: [['one', '택배 한 번에 (택배 도우미가 있는 PC만)', '#shipone'], ['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 확인 · 내려받기', '#out,.ph4'], ['nship', '배송 불가 주문', '#nscard'], ['svc', '남는 재고 서비스 추천', '#svccard'], ['kt', '카톡 주문 넣기', '#ktcard'], ['wxcal', '배송일 · 포장 (날짜 · 지역 기온)', '#wxcal'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard'], ['farm', '농장 택배 (농장 택배 메뉴)', '#farmcard']] },
   sum: { n: '집계 보기', sec: 'v-sum', items: [['ost', '주문 처리 현황 (맨 위)', '#sumost'], ['slot', '오전 · 오후 · 하루 전체 · 달력', '#sumslot'], ['body', '집계 품목', '#sumbody'], ['top', '올린 파일', '.sumtop']] },
   stock: { n: '재고 관리', sec: 'v-stock', items: [['cur', '현재 재고 (표 · 입고 · 반송 · 폐기)', '.stkcur'], ['memo', '비고', '#stkmemocard'], ['sale', '판매 관리 (판매 메뉴)', '#salecard'], ['salelog', '판매 처리 기록 (판매 메뉴)', '#salelogcard']] },
   crm: { n: '고객 관리', sec: 'v-crm', items: [['board', '등급 보드 (요약 · 등급 카드 · 기준 고치기)', '#crm-board'], ['list', '손님 목록 · 검색 · 지도', '.crm-search,.crm-bar,.crm-sumrow,#crm-list,#crm-geo'], ['todo', '챙길 손님 (챙길 손님 메뉴)', '#cg-tasks'], ['ai', 'AI 고객상담 (AI 고객상담 메뉴)', '#crm-ai'], ['biz', '거래처 (거래처 메뉴)', '#crm-biz']] },
