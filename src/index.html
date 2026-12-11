@@ -298,7 +298,36 @@ html.dark .ktc .ktsug{background:#1d2622}.ktc .ktsug button{display:block;width:
 .ktc .ktchips .ktnone{font-size:13px;color:var(--bad)}.ktc .ktsave .ktgo{width:46px;height:46px;background:var(--acc);border-color:var(--acc);color:#fff}.ktc .ktsave .ktgo svg{width:22px;height:22px}
 .ktc .ktdh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 2px;font-size:14px;font-weight:700;color:var(--ink)}.ktc .ktdh small{font-weight:400;color:var(--mute);font-size:12px}.ktc .ktdh.today{color:var(--acc)}.ktc .ktdh .btn{margin-left:auto}
 .ktc .ktit .btn{flex:none}.ktc .ktit.in{border-color:var(--acc)}.ktc .ktit.past:not(.in){border-style:dashed}.ktc .ktdone{margin-top:12px}.ktc .ktdone summary{cursor:pointer;font-size:13px;color:var(--mute)}
-.ktc #ktlist{margin-top:14px}.ktc #ktlist:empty{display:none}.ktc .ktlh{font-size:13px;font-weight:700;margin:10px 0 6px;color:var(--ink)}
+.ktc #ktlist{margin-top:14px}.ktc #ktlist:empty{display:none}
+.kt2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.kt-l{display:grid;gap:10px;min-width:0}
+.ktbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.ktbox>.ktbh{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--mute)}
+.ktc .ktbox .kthd{margin-top:8px}.ktc .ktbox .ktpaste{margin-top:2px}.ktc .ktbox>.ktfoot:first-of-type{margin-top:6px}
+.ktsv{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.ktc .ktsv .ktchk{margin:0;flex:1 1 220px}.ktc .ktsv .ktsave{margin:0}
+#ktcard .kt2 .ktsave .ktgo{width:auto;height:44px;padding:0 18px;border-radius:12px;display:inline-flex;align-items:center;gap:6px}
+#ktcard .kt2 .ktsave .ktgo svg{width:19px;height:19px}.ktgo-t{font-weight:700;font-size:14.5px;white-space:nowrap}
+.kt-r{border-left:1px solid var(--line);padding-left:18px;min-width:0;position:sticky;top:12px}
+.ktrh{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.ktrh b{font-size:14.5px}.ktrh span{margin-left:auto;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.ktc .kt-r #ktlist{margin-top:8px}.kt-r .ktlh{display:none}
+.ktempty{font-size:13px;color:var(--mute);margin:10px 0 0}
+.ktc .kt-r .ktit{flex-wrap:wrap;gap:6px 8px}.ktc .kt-r .ktit .ktt{flex:1 1 100%}.ktc .kt-r .ktit .ktst{margin-right:auto}
+.ktc .kt-r .ktdh{margin-top:10px}
+.ktcal{border:1px solid var(--line);border-radius:14px;padding:8px 8px 6px}
+.kch{display:flex;align-items:center;justify-content:space-between}.kch b{font-size:14px}
+.kch button{font:inherit;font-size:18px;border:0;background:none;color:var(--mute);width:36px;height:32px;border-radius:8px;cursor:pointer}.kch button:hover{background:rgba(0,0,0,.05)}
+.kcg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.kcw{font-size:11px;color:var(--mute);padding:2px 0}.kcw.sun,.kcd.sun b{color:#c4503a}.kcw.sat,.kcd.sat b{color:#2f6db5}
+.kcd{font:inherit;border:0;background:none;color:var(--ink);border-radius:9px;height:40px;padding:2px 0 0;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:1px;line-height:1.2}
+.kcd b{font-size:13px;font-weight:500}.kcd i{font-style:normal;font-size:10.5px;font-weight:800;min-width:16px;border-radius:99px;padding:0 4px;background:#fee500;color:#3a1d1d}
+.kcd i:empty{visibility:hidden}
+.kcd:hover{background:rgba(0,0,0,.04)}.kcd.tdy{box-shadow:inset 0 0 0 1.5px var(--line)}
+.kcd.inx i{background:var(--acc);color:#fff}
+.kcd.on{background:rgba(64,120,80,.12);box-shadow:inset 0 0 0 1.5px var(--acc)}.kcd.on b{font-weight:800;color:var(--acc)}
+.kcf{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:var(--mute);margin-top:4px;flex-wrap:wrap}.kcf button{font:inherit;font-size:12.5px;font-weight:700;border:0;background:none;color:var(--acc);cursor:pointer;min-height:30px}
+html.dark .kcd:hover,html.dark .kch button:hover{background:rgba(255,255,255,.06)}html.dark .kcd i{background:#d9c400;color:#2a2410}html.dark .kcd.inx i{background:var(--acc);color:#0b1f12}html.dark .kcw.sun,html.dark .kcd.sun b{color:#ef8a74}html.dark .kcw.sat,html.dark .kcd.sat b{color:#7fb0ef}
+@container (max-width:900px){.kt2{grid-template-columns:minmax(0,1fr)}.kt-r{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px;position:static}.ktcal{max-width:360px}}.ktc .ktlh{font-size:13px;font-weight:700;margin:10px 0 6px;color:var(--ink)}
 .ktc .ktit{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-top:6px;font-size:14px}.ktc .ktit .ktt{flex:1;min-width:0;overflow-wrap:anywhere}.ktc .ktit .ktt small{display:block;color:var(--mute);font-size:12px}
 .ktc .ktit.done{opacity:.6}.ktc .ktst{flex:none;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);white-space:nowrap}.ktc .ktit.saved .ktst{background:var(--line);color:var(--mute)}
 #tbl tr.ktr td{background:var(--acc2)}#tbl tr.ktr td.rn span{font-size:11px;color:var(--acc);font-weight:700}
@@ -4670,6 +4699,9 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
           </div>
           <div class="rx-p" data-rxp="k" hidden>
             <div class="ktc" id="ktcard">
+      <div class="kt2">
+      <div class="kt-l">
+      <div class="ktbox">
       <div class="ktbiz"><label class="ktl">업체<select id="ktbiz"></select></label>
         <button class="ibtn" id="ktbizadd" type="button" title="업체 등록" aria-label="업체 등록"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="ibtn" id="ktbized" type="button" title="업체 정보 고치기" aria-label="업체 정보 고치기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg></button></div>
@@ -4683,6 +4715,8 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
         <p class="ktsm">업체 정보는 공용 저장소에 저장돼서 로그인한 모든 기기에서 같이 보여요.</p>
         <div class="ktbtns"><button class="btn pri sm" type="submit">업체 저장</button><button class="btn sm" type="button" id="ktb-cancel">취소</button><button class="btn sm hidden" type="button" id="ktb-del">업체 지우기</button></div>
       </form>
+      </div>
+      <div class="ktbox"><h4 class="ktbh">상품</h4>
       <details class="ktpaste"><summary>카톡 대화 붙여 넣기</summary>
         <textarea id="ktpt" rows="4" placeholder="카톡 대화를 복사해서 붙여 넣으면 상품 · 수량을 찾아 아래 칸에 채워요"></textarea>
         <div class="ktbtns"><button class="btn sm" id="ktparse" type="button">상품 찾기</button><span class="msg" id="ktpmsg"></span></div>
@@ -4690,12 +4724,23 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
       <div class="kthd"><span>주문상품명</span><span>옵션</span><span>수량</span><span></span></div>
       <div id="ktitems"></div>
       <button class="btn sm ktadd" id="ktrowadd" type="button">+ 상품 줄</button>
+      </div>
+      <div class="ktbox"><h4 class="ktbh">배송일 · 비고</h4>
       <div class="ktfoot"><label class="ktl">배송일<input type="date" id="ktday"></label><div class="ktdq"><button class="btn sm" id="ktdayadd" type="button">+ 날짜 추가</button></div></div>
       <div class="ktchips" id="ktchips"></div>
       <div class="ktfoot"><label class="ktl ktnote">비고<input type="text" id="ktnote" maxlength="50"></label></div>
+      </div>
+      <div class="ktsv">
       <label class="ktchk"><input type="checkbox" id="ktsplit" checked><span>상품마다 송장 따로 <small>(엑셀을 내려받을 때 두 번째 줄부터 받는 분 이름 앞에 * 가 붙어서 한진에서 합포장으로 안 합쳐져요)</small></span></label>
-      <div class="ktbtns ktsave"><button class="ibtn ibtn-acc ktgo" id="ktgo" type="button" title="주문 저장" aria-label="주문 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z"/><path d="M8.5 4v5h6V4M8.5 20v-6h7v6"/></svg></button><button class="btn sm hidden" id="ktcancel" type="button">고치기 취소</button><span class="msg" id="ktmsg"></span></div>
-      <div id="ktlist"></div>
+      <div class="ktbtns ktsave"><button class="ibtn ibtn-acc ktgo" id="ktgo" type="button" title="주문 저장" aria-label="주문 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z"/><path d="M8.5 4v5h6V4M8.5 20v-6h7v6"/></svg><span class="ktgo-t">저장</span></button><button class="btn sm hidden" id="ktcancel" type="button">고치기 취소</button><span class="msg" id="ktmsg"></span></div>
+      </div>
+      </div>
+      <div class="kt-r">
+        <div class="ktrh"><b>저장된 카톡 주문</b><span id="ktrn"></span></div>
+        <div class="ktcal" id="ktcal"></div>
+        <div id="ktlist"></div>
+      </div>
+      </div>
       <datalist id="ktnames"></datalist><datalist id="ktops"></datalist>
             </div>
           </div>
@@ -18073,8 +18118,27 @@ const ktDayTxt = d => { const [y, m, dd] = d.split('-').map(Number); return m + 
 const ktAddDay = (d, n) => { const [y, m, dd] = d.split('-').map(Number); return isoDate(new Date(y, m - 1, dd + n)); };
 function ktRenderDays() { ktDays = [...new Set(ktDays)].sort();
   $('ktchips').innerHTML = ktDays.length ? ktDays.map(d => `<span class="ktchip">${ktDayTxt(d)}<button type="button" data-ktdayrm="${d}" title="이 날짜 빼기" aria-label="${ktDayTxt(d)} 빼기">×</button></span>`).join('') + (ktDays.length > 1 ? `<span class="ktchip">${ktDays.length}번 배송</span>` : '') : '<span class="ktnone">배송일을 골라 주세요</span>'; }
+// 카톡 주문 탭 오른쪽 작은 달력 (사용자 요청 2026-12-11 · 미리보기 3번 B · 한 주 대신 한 달): 저장된 주문이 있는 날에 노란 숫자 · 누르면 그날 주문만 · 다시 누르면 전체
+let ktCalM = null, ktCalSel = null;
+function ktCalDraw() {
+  const el = $('ktcal'); if (!el) return;
+  const today = isoDate(new Date()), on = new Set(ktOn().map(o => o.id)), cnt = {}, inX = {};
+  ktList.filter(o => o.st !== 'done' || on.has(o.id)).forEach(o => { cnt[o.day] = (cnt[o.day] || 0) + 1; if (on.has(o.id)) inX[o.day] = 1; });
+  if (!ktCalM) { const d = ktCalSel ? new Date(ktCalSel + 'T00:00:00') : new Date(); ktCalM = new Date(d.getFullYear(), d.getMonth(), 1); }
+  const y = ktCalM.getFullYear(), m = ktCalM.getMonth(), f = new Date(y, m, 1).getDay(), nd = new Date(y, m + 1, 0).getDate();
+  let g = ''; for (let i = 0; i < f; i++) g += '<span></span>';
+  for (let d = 1; d <= nd; d++) { const iso = isoDate(new Date(y, m, d)), c = cnt[iso] || 0, wd = (f + d - 1) % 7;
+    g += `<button type="button" class="kcd${c ? ' has' : ''}${inX[iso] ? ' inx' : ''}${iso === today ? ' tdy' : ''}${iso === ktCalSel ? ' on' : ''}${wd === 0 ? ' sun' : wd === 6 ? ' sat' : ''}" data-ktcd="${iso}" aria-pressed="${iso === ktCalSel}" title="${ktDayTxt(iso)}${c ? ' · 카톡 주문 ' + c + '건' : ''}"><b>${d}</b><i>${c || ''}</i></button>`; }
+  el.innerHTML = `<div class="kch"><button type="button" data-ktcm="-1" aria-label="이전 달">‹</button><b>${y}년 ${m + 1}월</b><button type="button" data-ktcm="1" aria-label="다음 달">›</button></div><div class="kcg">${KT_WD.map((w, i) => `<span class="kcw${i === 0 ? ' sun' : i === 6 ? ' sat' : ''}">${w}</span>`).join('')}${g}</div>` +
+    (ktCalSel ? `<div class="kcf"><span>${ktDayTxt(ktCalSel)} 주문만 보는 중</span><button type="button" data-ktcd="">전체 보기</button></div>` : '');
+  const n = ktOn().reduce((a, o) => a + o.items.length, 0); if ($('ktrn')) $('ktrn').textContent = '이번 엑셀 ' + n + '줄';
+}
+document.addEventListener('click', e => { if (!e.target.closest) return;
+  const m = e.target.closest('[data-ktcm]'); if (m) { const d = ktCalM || new Date(); ktCalM = new Date(d.getFullYear(), d.getMonth() + +m.dataset.ktcm, 1); ktCalDraw(); return; }
+  const c = e.target.closest('[data-ktcd]'); if (c) { const v = c.dataset.ktcd; ktCalSel = !v || v === ktCalSel ? null : v; ktRenderList(); } });
 function ktRenderList() {
   try { statKt(); } catch (e) {}
+  try { ktCalDraw(); } catch (e) {}
   const today = isoDate(new Date()), on = new Set(ktOn().map(o => o.id)), tm = iso => { const d = new Date(iso); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }); };
   const ic = (k, id, t, path) => `<button class="ibtn" type="button" data-${k}="${esc(id)}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${path}</svg></button>`;
   const P_DEL = '<path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/>', P_ED = '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/>';
@@ -18083,8 +18147,9 @@ function ktRenderList() {
     const act = isOn ? `<button class="btn sm" type="button" data-ktout="${esc(o.id)}">빼기</button>` : `<button class="btn sm pri" type="button" data-ktin="${esc(o.id)}">${o.st === 'done' ? '다시 합치기' : '합치기'}</button>`;
     return `<div class="ktit ${cls}${past ? ' past' : ''}"><span class="ktt"><b>${esc(o.biz)}</b> · ${esc(ktItemTxt(o))}<small>${esc(o.no)}${o.items.length > 1 ? ' · 송장 ' + (o.split !== false ? o.items.length + '장' : '1장(합포장)') : ''}${o.note && o.note !== (rules.defaultNote || '') ? ' · ' + esc(o.note) : ''}</small></span><span class="ktst">${st}</span>${act}${ic('kted', o.id, '고치기', P_ED)}${ic('ktrm', o.id, '지우기', P_DEL)}</div>`; };
   const act = ktList.filter(o => o.st !== 'done' || on.has(o.id)), done = ktList.filter(o => o.st === 'done' && !on.has(o.id)).sort((a, b) => String(b.doneAt).localeCompare(String(a.doneAt))).slice(0, 30);
-  const days = [...new Set(act.map(o => o.day))].sort(), n = ktOn().reduce((s, o) => s + o.items.length, 0);
-  if (!act.length && !done.length) { $('ktlist').innerHTML = ''; return; }
+  const days = [...new Set(act.map(o => o.day))].sort().filter(d => !ktCalSel || d === ktCalSel), n = ktOn().reduce((s, o) => s + o.items.length, 0);
+  if (ktCalSel && !days.length) { $('ktlist').innerHTML = `<p class="ktempty">${ktDayTxt(ktCalSel)}에는 저장된 카톡 주문이 없어요</p>`; return; }
+  if (!act.length && !done.length) { $('ktlist').innerHTML = '<p class="ktempty">저장된 카톡 주문이 없어요</p>'; return; }
   $('ktlist').innerHTML = `<div class="ktlh">저장된 카톡 주문 · 이번 엑셀에 ${n}줄 들어가요</div>` + days.map(d => { const L = act.filter(o => o.day === d).sort((a, b) => String(a.at).localeCompare(String(b.at))), nIn = L.filter(o => !on.has(o.id)).length;
     return `<div class="ktdh${d === today ? ' today' : ''}">${ktDayTxt(d)}${d === today ? ' · 오늘' : ''} <small>${L.length}건</small>${nIn > 1 ? `<button class="btn sm" type="button" data-ktinday="${d}">이 날 모두 합치기</button>` : ''}</div>` + L.map(row).join(''); }).join('') +
     (done.length ? `<details class="ktdone"><summary>내려받은 주문 ${done.length}건</summary>${done.map(row).join('')}</details>` : '');
@@ -18301,7 +18366,7 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
   if (t.dataset.fmundo) { if (!confirmTap(t, 'fmundo' + t.dataset.fmundo, '한 번 더 누르면 되돌려요 (재고 다시 더하기 · 엑셀에서 빼기)')) return; fmUndo(t.dataset.fmundo); } });
 $('ktlist').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const k = Object.keys(b.dataset).find(x => /^kt(out|in|inday|ed|rm)$/.test(x)); if (!k) return; const id = b.dataset[k];
   if (k === 'kted') { const o = ktList.find(x => x.id === id); if (!o) return; ktEditId = id; ktItems = o.items.map(it => Object.assign({}, it)); if (ktBiz.some(x => x.id === o.bizId)) $('ktbiz').value = o.bizId; ktRenderBiz(); ktDays = [o.day]; $('ktchips').dataset.touched = '1'; $('ktnote').value = o.note || ''; $('ktsplit').checked = o.split !== false; ktRenderItems(); ktRenderDays();
-    $('ktgo').title = '고친 내용 저장'; $('ktgo').setAttribute('aria-label', '고친 내용 저장'); $('ktcancel').classList.remove('hidden'); $('ktmsg').className = 'msg'; $('ktmsg').textContent = o.no + ' 고치는 중 · 저장 아이콘을 누르면 바뀌어요'; $('ktitems').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    $('ktgo').title = '고친 내용 저장'; $('ktgo').setAttribute('aria-label', '고친 내용 저장'); $('ktcancel').classList.remove('hidden'); $('ktmsg').className = 'msg'; $('ktmsg').textContent = o.no + ' 고치는 중 · [저장]을 누르면 바뀌어요'; $('ktitems').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   if (k === 'ktrm' && !confirmTap(b, id, '한 번 더 누르면 지워져요')) return;
   try { await ktWriteOrd(L => {
     if (k === 'ktinday') L.forEach(o => { if (o.day === id && (o.st === 'saved' || o.st === 'skip')) { o.st = 'in'; delete o.batch; } });
