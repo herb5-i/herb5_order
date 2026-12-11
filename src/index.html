@@ -4303,7 +4303,7 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
 .so-seg button:disabled{cursor:default}.so-seg button:disabled:not(.on){opacity:.55}
 .so-sub{font-size:13px;color:#b9cfbe;margin:4px 0 0}
 .so-sub i{font-style:normal;white-space:nowrap}.so-sub i::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--so-gl);margin:0 5px 1px 2px}
-.so-road{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-top:44px;margin-top:20px}
+.so-road{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-top:44px;margin-top:8px}
 .so-road::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:58px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 10px,transparent 10px 18px)}
 .so-done{position:absolute;left:calc(100%/12);top:58px;height:4px;border-radius:4px;background:var(--so-gl);width:0;transition:width .7s cubic-bezier(.3,.7,.3,1)}
 .so-pkg{position:absolute;top:0;width:48px;height:38px;margin-left:-24px;left:calc(100%/12);transition:left .7s cubic-bezier(.3,.7,.3,1);color:#fff;pointer-events:none}
@@ -4311,7 +4311,6 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
 .so-pkg svg{width:48px;height:38px;display:block}
 .so-pkg .pk{display:block}.so-pkg .pk.pop{animation:sopk .45s cubic-bezier(.3,1.5,.5,1)}
 .so-pkg.go .pk{animation:sobump .4s ease-in-out infinite alternate}
-.so-pkg .nm{position:absolute;left:50%;top:-17px;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap;color:#cfe0d2}
 @keyframes sopk{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
 @keyframes sobump{to{transform:translateY(-3px)}}
 @keyframes sopulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
@@ -4347,7 +4346,7 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
 .so-sep b{color:var(--ink)}
 .so-sepl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .so-tg{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;background:var(--acc2);color:var(--acc)}.so-tg.d{background:var(--so-amb2);color:var(--so-amb)}
-@media(max-width:560px){.so-top{padding:16px 14px 20px}.so-low{padding:16px 14px}.so-stn{font-size:0;gap:0}.so-stn.cur{font-size:12px;gap:5px}.so-stn em{display:none}.so-pkg .nm{font-size:10px}}
+@media(max-width:560px){.so-top{padding:16px 14px 20px}.so-low{padding:16px 14px}.so-stn{font-size:0;gap:0}.so-stn.cur{font-size:12px;gap:5px}.so-stn em{display:none}}
 @media(prefers-reduced-motion:reduce){.so-card *{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -4443,7 +4442,7 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
       <div class="so-top">
         <div class="so-hd"><h2>택배 한 번에</h2><span class="so-seg" id="so-seg"><button type="button" data-soslot="am">오전</button><button type="button" data-soslot="pm">오후</button></span></div>
         <p class="so-sub" id="so-sub"></p>
-        <div class="so-road" id="so-road"><span class="so-done" id="so-done"></span><span class="so-pkg" id="so-pkg" aria-hidden="true"><span class="nm" id="so-pkn"></span><span class="pk" id="so-pk"></span></span></div>
+        <div class="so-road" id="so-road"><span class="so-done" id="so-done"></span><span class="so-pkg" id="so-pkg" aria-hidden="true"><span class="pk" id="so-pk"></span></span></div>
       </div>
       <div class="so-low">
         <div class="so-msg" id="so-msg" role="status"></div>
@@ -18371,7 +18370,6 @@ function oneRender() {
   pk.style.left = `calc(100%/12 + ${pos / 5} * (100% - 100%/6))`;
   pk.className = 'so-pkg' + (ps === 'bad' ? ' bad' : ps === 'wait' ? ' wait' : '') + (allOk ? ' go' : '');
   if (pi !== onePk) { const e = $('so-pk'); e.innerHTML = ONE_PK[pi][1]; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); onePk = pi; }
-  $('so-pkn').textContent = one ? ONE_PK[pi][0] : '';
   // 아래 칸
   const m = oneMsg(sl);
   $('so-msg').className = 'so-msg' + (m.k ? ' ' + m.k : ''); $('so-msg').setAttribute('role', m.k === 'bad' ? 'alert' : 'status');
