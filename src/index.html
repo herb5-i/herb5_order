@@ -1490,6 +1490,8 @@ body.fbmode .upcard{position:relative}
 body.fbmode .upcard .c24{border:0;background:none;padding:0;margin:0 0 10px}
 body.fbmode .upcard .c24h{position:absolute;top:16px;right:18px;gap:6px;flex-wrap:nowrap}
 body.fbmode .upcard .c24h b{display:none}
+body.fbmode .upcard>.sh{padding-right:136px}
+body.fbmode .upcard .c24st{max-width:92px;overflow:hidden;text-overflow:ellipsis}
 .c24 .c24st{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .c24 .c24st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
 .c24gear{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid transparent;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;padding:0}
@@ -1536,7 +1538,7 @@ body.fbmode .upcard .drop b,body.fbmode .upcard .drop>.msg{display:none}
 body.fbmode .upcard .drop .drop-fb{display:inline;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
 body.fbmode .upcard .drop:hover,body.fbmode .upcard .drop.over{border-color:var(--acc);color:var(--acc)}
 .drop .drop-fb{display:none}
-@media(max-width:420px){body.fbmode .upcard .c24st{font-size:0;padding:6px;gap:0}}
+@media(max-width:420px){body.fbmode .upcard .c24st{font-size:0;padding:6px;gap:0}body.fbmode .upcard>.sh{padding-right:72px}}
 @media(max-width:600px){.c24 .c24bar .c24dsel{flex:1 1 100%;justify-content:space-between}.c24 .c24bar .c24seg{flex:1 1 auto}.c24 .c24bar .c24seg button{flex:1}.c24 .c24bar #c24go{flex:1 1 100%;justify-content:center}.c24cal{max-width:none}}
 .undoup{display:inline-flex;align-items:center;gap:7px;margin-top:8px;height:38px;padding:0 14px;border-radius:12px;border:1px solid #ecd7c9;background:#fdf5ef;color:#a8562f;font:600 13.5px var(--body);cursor:pointer}
 .undoup svg{width:17px;height:17px}
@@ -15708,6 +15710,7 @@ function c24ShowWin() {
   const far = Math.round((w.toDay - w.fromDay) / 864e5) > 6, f1 = far ? c24Fmt(w.fromDay) : wd(w.fromDay), f2 = far ? c24Fmt(w.toDay) : wd(w.toDay);
   $('c24win').innerHTML = '가져올 주문 · <b>' + esc(+w.fromDay === +w.toDay ? `${f1} ${t1} ~ ${t2}` : `${f1} ${t1} ~ ${f2} ${t2}`) + '</b>' + (c24IsShip(w.toDay, c) ? '' : ' · 이 날은 보내는 날이 아니에요');
   $('c24win').title = c24Fmt(w.fromDay) + ' ' + t1 + ' ~ ' + c24Fmt(w.toDay) + ' ' + t2 + ' 사이에 결제된 주문';
+  try { c24UpTitle(); } catch (e) {}
   if ($('c24dtx')) $('c24dtx').textContent = c24Fmt(new Date(el.value + 'T00:00:00'));
   if ($('c24cal') && !$('c24cal').hidden) c24CalDraw();
 }
