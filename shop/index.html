@@ -1568,6 +1568,59 @@ html.dark .c24 .c24seg{background:rgba(255,255,255,.04)}
 .c24 .c24days input{display:none}.c24 .c24days label:has(input:checked){background:#2f6b3e;color:#fff;border-color:#2f6b3e}
 .c24 .c24or{margin:12px 0 0;text-align:center;font-size:12px;color:var(--mute,#889)}
 html.dark .c24{background:rgba(255,255,255,.03)}html.dark .c24 .c24st{background:rgba(255,255,255,.08);color:#bbb}
+/* 주문 불러오기 간단한 모양 (사용자 요청 2026-12-11 · 미리보기 A-2 작게 + 달력) */
+body.fbmode .upcard{position:relative}
+body.fbmode .upcard .c24{border:0;background:none;padding:0;margin:0 0 10px}
+body.fbmode .upcard .c24h{position:absolute;top:16px;right:18px;gap:6px;flex-wrap:nowrap}
+body.fbmode .upcard .c24h b{display:none}
+.c24 .c24st{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.c24 .c24st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.c24gear{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid transparent;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;padding:0}
+.c24gear:hover,.c24gear[aria-expanded=true]{border-color:var(--line,#dcdfd8);color:var(--ink);background:var(--card,#fff)}
+.c24gear svg{width:19px;height:19px}
+.c24 .c24bar{margin-top:0}
+.c24dsel{display:inline-flex;align-items:center;border:1px solid var(--line,#dcdfd8);border-radius:12px;height:44px;background:var(--card,#fff);flex:none}
+.c24dsel>button{font:inherit;border:0;background:none;color:var(--mute);width:34px;height:42px;cursor:pointer;font-size:18px;padding:0}
+.c24dsel .c24dbtn{width:auto;display:inline-flex;align-items:center;gap:6px;padding:0 6px;border-radius:8px;color:var(--ink)}
+.c24dsel .c24dbtn:hover,.c24dsel .c24dbtn[aria-expanded=true]{background:rgba(64,120,80,.08)}
+.c24dsel .c24dbtn svg{width:17px;height:17px;color:var(--acc)}
+.c24dsel .c24dbtn b{font-size:15.5px;white-space:nowrap;min-width:78px;text-align:center}
+.c24 .c24bar .c24seg{border:0;gap:6px;background:none;overflow:visible}
+.c24 .c24bar .c24seg button{height:44px;padding:0 16px;border:1px solid var(--line,#dcdfd8);border-radius:12px;background:var(--card,#fff)}
+.c24 .c24bar .c24seg button span{display:none}
+.c24 .c24bar .c24seg button.on{background:rgba(64,120,80,.1);border-color:var(--acc);color:var(--acc)}
+.c24 .c24bar .c24seg button b{font-size:14.5px}
+.c24 .c24bar #c24go{height:44px;display:inline-flex;align-items:center;gap:7px;padding:0 18px;border-radius:12px;white-space:nowrap}
+.c24 .c24bar #c24go svg{width:18px;height:18px;flex:none}
+.c24 .c24win#c24win{margin:8px 2px 0}
+.c24 .c24win b{color:var(--ink);font-weight:600}
+.c24cal{margin-top:10px;border:1px solid var(--line,#dcdfd8);border-radius:14px;padding:12px;max-width:320px;background:var(--card,#fff)}
+.c24cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.c24cal .ch b{font-size:15px}
+.c24cal .ch button{font:inherit;font-size:18px;border:0;background:none;color:var(--mute);width:40px;height:36px;border-radius:8px;cursor:pointer}
+.c24cal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.c24cal .w{font-size:12px;color:var(--mute);padding:4px 0}
+.c24cal .d{font:inherit;font-size:14px;height:38px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;padding:0}
+.c24cal .d:hover,.c24cal .ch button:hover{background:rgba(64,120,80,.08)}
+.c24cal .d.off{color:var(--mute);opacity:.55}
+.c24cal .d.tdy{box-shadow:inset 0 0 0 1.5px var(--line,#dcdfd8)}
+.c24cal .d.on{background:var(--acc);color:#fff;font-weight:700}
+html.dark .c24cal .d.on{color:#0b1f12}
+.c24cal .cf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--mute)}
+.c24cal .cf button{font:inherit;font-size:13px;border:0;background:none;color:var(--acc);font-weight:700;cursor:pointer;min-height:34px;white-space:nowrap}
+body.fbmode .upcard #c24set>summary{display:none}
+body.fbmode .upcard #c24set:not([open]){display:none}
+body.fbmode .upcard #c24set{margin-top:10px;background:rgba(64,120,80,.05);border-radius:12px;padding:4px 14px 12px}
+html.dark body.fbmode .upcard #c24set{background:rgba(255,255,255,.04)}
+body.fbmode .upcard .c24or{display:none}
+body.fbmode .upcard .drop{flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;padding:0 14px!important;min-height:44px;border-width:1.5px;border-radius:12px;width:max-content;max-width:100%;background:none!important;box-shadow:none!important;color:var(--mute);margin-top:4px}
+body.fbmode .upcard .drop svg{width:18px;height:18px;margin:0}
+body.fbmode .upcard .drop b,body.fbmode .upcard .drop>.msg{display:none}
+body.fbmode .upcard .drop .drop-fb{display:inline;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+body.fbmode .upcard .drop:hover,body.fbmode .upcard .drop.over{border-color:var(--acc);color:var(--acc)}
+.drop .drop-fb{display:none}
+@media(max-width:420px){body.fbmode .upcard .c24st{font-size:0;padding:6px;gap:0}}
+@media(max-width:600px){.c24 .c24bar .c24dsel{flex:1 1 100%;justify-content:space-between}.c24 .c24bar .c24seg{flex:1 1 auto}.c24 .c24bar .c24seg button{flex:1}.c24 .c24bar #c24go{flex:1 1 100%;justify-content:center}.c24cal{max-width:none}}
 .undoup{display:inline-flex;align-items:center;gap:7px;margin-top:8px;height:38px;padding:0 14px;border-radius:12px;border:1px solid #ecd7c9;background:#fdf5ef;color:#a8562f;font:600 13.5px var(--body);cursor:pointer}
 .undoup svg{width:17px;height:17px}
 .undoup.sure,.uf-del.sure{background:#c4503a!important;border-color:#c4503a!important;color:#fff!important}
@@ -4674,12 +4727,13 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="card step upcard" data-sub="order">
       <div class="sh"><span class="num">1</span><div><h2>원본 엑셀 올리기</h2><p>Cafe24에서 내려받은 주문 파일 (.xlsx · .csv)</p></div></div>
       <div class="c24" id="c24">
-        <div class="c24h"><b>카페24에서 바로 불러오기</b><span class="c24st" id="c24st">확인 중…</span></div>
-        <div class="c24row">
-          <label class="c24win">보낼 날 <input type="date" id="c24day"></label>
+        <div class="c24h"><b>카페24에서 바로 불러오기</b><span class="c24st" id="c24st">확인 중…</span><button type="button" class="c24gear adm-only" id="c24gear" aria-label="연결 설정 (관리자)" aria-expanded="false" title="연결 설정 (관리자)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+        <div class="c24row c24bar">
+          <span class="c24dsel"><button type="button" data-c24dd="-1" aria-label="전날">‹</button><button type="button" class="c24dbtn" id="c24dbtn" aria-label="보낼 날 · 달력 열기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><b id="c24dtx"></b></button><button type="button" data-c24dd="1" aria-label="다음 날">›</button><input type="date" id="c24day" hidden></span>
           <span class="c24seg" id="c24slot"><button type="button" data-c24slot="am"><b>오전</b><span></span></button><button type="button" data-c24slot="pm"><b>오후</b><span></span></button></span>
-          <button class="btn pri" id="c24go" type="button">주문 불러오기</button>
+          <button class="btn pri" id="c24go" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg><span>불러오기</span></button>
         </div>
+        <div class="c24cal" id="c24cal" hidden></div>
         <p class="c24win" id="c24win"></p>
         <p class="msg" id="c24msg"></p>
         <div class="c24sync hidden" id="c24sync"></div>
@@ -4696,6 +4750,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
       <div class="drop" id="drop">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <b>파일을 여기에 끌어다 놓기</b>
+        <span class="drop-fb">엑셀로 올리기</span>
         <span class="msg">또는 눌러서 파일 고르기</span>
         <input type="file" id="file" accept=".xlsx,.xls,.csv" class="hidden">
       </div>
@@ -16280,7 +16335,12 @@ function c24ShowWin() {
   const w = c24Window(el.value, c, c24Slot), hm = d => pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   $('c24slot').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.c24slot === c24Slot));
   $('c24slot').querySelector('[data-c24slot=am] span').textContent = '~' + c.amCut; $('c24slot').querySelector('[data-c24slot=pm] span').textContent = '~' + c24PmCut(c, el.value);
-  $('c24win').textContent = c24Fmt(w.fromDay) + ' ' + (c24Slot === 'am' ? c24PmCut(c, w.fromDay) : c.amCut) + ' ~ ' + c24Fmt(w.toDay) + ' ' + (c24Slot === 'am' ? c.amCut : c24PmCut(c, w.toDay)) + ' 사이에 결제된 주문을 가져와요' + (c24IsShip(w.toDay, c) ? '' : ' · 이 날은 보내는 날이 아니에요');
+  const wd = d => '일월화수목금토'[d.getDay()], t1 = c24Slot === 'am' ? c24PmCut(c, w.fromDay) : c.amCut, t2 = c24Slot === 'am' ? c.amCut : c24PmCut(c, w.toDay);
+  const far = Math.round((w.toDay - w.fromDay) / 864e5) > 6, f1 = far ? c24Fmt(w.fromDay) : wd(w.fromDay), f2 = far ? c24Fmt(w.toDay) : wd(w.toDay);
+  $('c24win').innerHTML = '가져올 주문 · <b>' + esc(+w.fromDay === +w.toDay ? `${f1} ${t1} ~ ${t2}` : `${f1} ${t1} ~ ${f2} ${t2}`) + '</b>' + (c24IsShip(w.toDay, c) ? '' : ' · 이 날은 보내는 날이 아니에요');
+  $('c24win').title = c24Fmt(w.fromDay) + ' ' + t1 + ' ~ ' + c24Fmt(w.toDay) + ' ' + t2 + ' 사이에 결제된 주문';
+  if ($('c24dtx')) $('c24dtx').textContent = c24Fmt(new Date(el.value + 'T00:00:00'));
+  if ($('c24cal') && !$('c24cal').hidden) c24CalDraw();
 }
 async function c24Call(path, opt) {
   const c = c24Cfg(); if (!c.worker) throw new Error('관리자가 [연결 설정]에서 중계 서버 주소를 넣어 주세요');
@@ -16299,7 +16359,7 @@ function c24ScopeTxt(sc) { const M = { read_order: '주문 읽기', write_order:
 async function c24Status() {
   const st = $('c24st');
   if (!c24Cfg().worker) { st.className = 'c24st off'; st.textContent = '설정 전'; return; }
-  try { const d = await c24Call('/status'); st.className = 'c24st ' + (d.connected ? 'on' : 'off'); st.textContent = d.connected ? '연결됨 · ' + d.mall : '연결 필요'; st.title = d.scopes ? '받은 권한: ' + c24ScopeTxt(d.scopes) : ''; if ($('c24scopes')) $('c24scopes').textContent = d.scopes && d.scopes.length ? '받은 권한: ' + c24ScopeTxt(d.scopes) : ''; }
+  try { const d = await c24Call('/status'); st.className = 'c24st ' + (d.connected ? 'on' : 'off'); st.textContent = d.connected ? '연결됨' : '연결 필요'; st.title = (d.connected ? '카페24(' + d.mall + ') 연결됨' : '') + (d.scopes ? ' · 받은 권한: ' + c24ScopeTxt(d.scopes) : ''); if ($('c24scopes')) $('c24scopes').textContent = d.scopes && d.scopes.length ? '받은 권한: ' + c24ScopeTxt(d.scopes) : ''; }
   catch (e) { st.className = 'c24st off'; st.textContent = '연결 확인 실패'; st.title = e.message; }
 }
 const C24_PAY = { card: '신용카드', credit: '선불금', prepaid: '선불금', cash: '무통장입금', tcash: '계좌이체', icash: '가상계좌', cell: '휴대폰', mileage: '적립금', point: '적립금', deferpay: '후불' };
@@ -16387,10 +16447,37 @@ async function c24Callback() {   // 카페24 동의 화면에서 돌아왔을 �
   catch (e) { msg.className = 'msg err'; msg.textContent = '연결하지 못했어요: ' + e.message; }
   c24Status();
 }
+// 보낼 날: ‹ › 하루씩(보내는 날만) · 날짜를 누르면 달력 (사용자 요청 2026-12-11)
+let c24CalM = null;
+function c24CalDraw() {
+  const box = $('c24cal'), c = c24Cfg(), sel = $('c24day').value, m = c24CalM, y = m.getFullYear(), mo = m.getMonth(), first = new Date(y, mo, 1).getDay(), n = new Date(y, mo + 1, 0).getDate(), td = isoDate(new Date());
+  let h = `<div class="ch"><button type="button" data-c24cm="-1" aria-label="전 달">‹</button><b>${y}년 ${mo + 1}월</b><button type="button" data-c24cm="1" aria-label="다음 달">›</button></div><div class="g">` + [...'일월화수목금토'].map(x => `<span class="w">${x}</span>`).join('') + '<span></span>'.repeat(first);
+  for (let d = 1; d <= n; d++) { const x = new Date(y, mo, d), iso = isoDate(x); h += `<button type="button" class="d${c24IsShip(x, c) ? '' : ' off'}${iso === sel ? ' on' : ''}${iso === td ? ' tdy' : ''}" data-c24pick="${iso}" aria-label="${mo + 1}월 ${d}일">${d}</button>`; }
+  box.innerHTML = h + `</div><div class="cf"><span>흐린 날 = 보내지 않는 날</span><button type="button" data-c24pick="${td}">오늘</button></div>`;
+}
+function c24CalOpen(on) { const box = $('c24cal'), b = $('c24dbtn'); if (!box) return; if (on) { const v = $('c24day').value; const d = v ? new Date(v + 'T00:00:00') : new Date(); c24CalM = new Date(d.getFullYear(), d.getMonth(), 1); c24CalDraw(); } box.hidden = !on; if (b) b.setAttribute('aria-expanded', String(!!on)); }
+function c24SetDay(iso) { $('c24day').value = iso; c24ShowWin(); }
+function c24CalBind() {
+  if (!$('c24dbtn')) return;
+  $('c24dbtn').onclick = () => c24CalOpen($('c24cal').hidden);
+  document.querySelectorAll('[data-c24dd]').forEach(b => b.onclick = () => { const c = c24Cfg(), v = $('c24day').value || isoDate(c24DefaultDay(c)); c24CalOpen(false); c24SetDay(isoDate(c24Shift(new Date(v + 'T00:00:00'), +b.dataset.c24dd, c))); });
+  $('c24cal').onclick = e => { const m = e.target.closest('[data-c24cm]'); if (m) { c24CalM = new Date(c24CalM.getFullYear(), c24CalM.getMonth() + +m.dataset.c24cm, 1); c24CalDraw(); return; }
+    const p = e.target.closest('[data-c24pick]'); if (p) { c24CalOpen(false); c24SetDay(p.dataset.c24pick); $('c24dbtn').focus(); } };
+  $('c24cal').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); c24CalOpen(false); $('c24dbtn').focus(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('c24cal') && !$('c24cal').hidden) c24CalOpen(false); });
+  document.addEventListener('pointerdown', e => { const box = $('c24cal'); if (box && !box.hidden && !e.target.closest('#c24cal,#c24dbtn')) c24CalOpen(false); });
+  $('c24gear').onclick = () => { const d = $('c24set'), on = !d.open; d.open = on; $('c24gear').setAttribute('aria-expanded', String(on)); };
+}
+function c24UpTitle() {   // 웹 버전: 칸 이름 '주문 불러오기'
+  const u = $('c24') && $('c24').closest('.upcard'), h = u && u.querySelector('.sh h2'); if (!h || !document.body.classList.contains('fbmode')) return;
+  const t = [...h.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (t) t.textContent = '주문 불러오기';
+  const p = u.querySelector('.sh p'); if (p) p.textContent = '카페24 주문을 바로 불러오거나 엑셀 파일(.xlsx · .csv)을 올려요';
+}
 function c24Bind() {
   if (!$('c24')) return;
   c24FillSet(); c24ShowWin();
   $('c24day').onchange = c24ShowWin;
+  c24CalBind();
   $('c24slot').onclick = e => { const b = e.target.closest('[data-c24slot]'); if (b) { c24Slot = b.dataset.c24slot; c24ShowWin(); } };
   $('c24go').onclick = c24Import;
   $('c24save').onclick = async () => {
@@ -16410,7 +16497,7 @@ function c24Bind() {
   };
   const go = async () => {   // 규칙(중계 서버 주소)이 공유 저장소에서 다 불러와질 때까지 잠깐 기다려요
     for (let i = 0; i < 60 && !c24Cfg().worker; i++) await new Promise(r => setTimeout(r, 250));
-    c24FillSet(); c24ShowWin(); c24Status(); c24Callback(); try { c24SyncCheck(); } catch (e) {}
+    c24FillSet(); c24ShowWin(); c24Status(); c24Callback(); try { c24SyncCheck(); } catch (e) {} try { c24UpTitle(); } catch (e) {}
   };
   if (window.h5Fb && window.h5Fb.ready) go(); else window.addEventListener('h5ready', go, { once: true });
 }
