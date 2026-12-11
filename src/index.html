@@ -4287,51 +4287,67 @@ html.dark .sx-sb{--shop:#9d85ff;--shopbg:#2a2447}
 #v-sum .sumslot.nocal{grid-template-columns:minmax(0,1fr)}#v-sum .sumslot.nocal .sslot{grid-column:1}
 @media(max-width:420px){.sx-calslot .scaltog{padding:0 7px}.sx-calslot .scaltog .chev{display:none}}
 
-/* 정리 › 📦 택배 한 번에 (택배 도우미가 있는 PC만 · 사용자 요청 2026-12-11) */
-.so-card{--so-amb:#a85a00;--so-amb2:#fff3e0;--so-red:#c92a2a;--so-red2:#fdecec;--so-soft:#f1f5f2}
-html.dark .so-card{--so-amb:#f0b453;--so-amb2:rgba(240,180,83,.13);--so-red:#ff8a80;--so-red2:rgba(255,120,120,.12);--so-soft:rgba(255,255,255,.05)}
+/* 정리 › 📦 택배 한 번에 (택배 도우미가 있는 PC만 · 사용자 요청 2026-12-11 · 모양 = 미리보기 A '택배 길' · 단계마다 택배 그림이 바뀜) */
+.so-card{--so-amb:#985000;--so-amb2:#fff1dc;--so-red:#b42d24;--so-red2:#fdebe8;--so-band:#163f2b;--so-gl:#8fd08c;padding:0!important;overflow:hidden;border-radius:20px}
+html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8a80;--so-red2:rgba(255,138,128,.12);--so-band:#0f2a1b}
 .so-card[hidden]{display:none!important}
-.so-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.so-hd h2{margin:0;font-size:18px;flex:1;white-space:nowrap}
-.so-seg{display:inline-flex;background:var(--so-soft);border-radius:10px;padding:3px}
-.so-seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--mute);padding:6px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
-.so-seg button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.so-seg button:disabled{cursor:default}
-.so-ext{font-size:12px;color:var(--acc);background:var(--acc2);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.so-go{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:18px;font-weight:800;color:#fff;background:var(--acc);border:0;border-radius:14px;padding:15px;cursor:pointer}
-html.dark .so-go{color:#06201c}
-.so-go:disabled{opacity:.55;cursor:default}.so-go svg{width:22px;height:22px;flex:none}
-.so-sub{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
-.so-ol{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.so-ol li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--so-soft);border:1px solid transparent}
-.so-ol .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--card);color:var(--mute);border:1px solid var(--line)}
-.so-ol b{display:block;font-size:15px}.so-ol small{display:block;color:var(--mute);font-size:13px}
-.so-ol .st{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:6px}
-.so-ol li.run{border-color:var(--acc);background:var(--acc2)}.so-ol li.run .n{border-color:var(--acc);color:var(--acc)}.so-ol li.run .st{color:var(--acc)}
-.so-ol li.ok .n{background:var(--acc);border-color:var(--acc);color:#fff}.so-ol li.ok .st{color:var(--acc)}
-html.dark .so-ol li.ok .n{color:#06201c}
-.so-ol li.bad{border-color:var(--so-red);background:var(--so-red2)}.so-ol li.bad .n{background:var(--so-red);border-color:var(--so-red);color:#fff}.so-ol li.bad .st{color:var(--so-red)}
-.so-ol li.wait{border-color:var(--so-amb);background:var(--so-amb2)}.so-ol li.wait .n{border-color:var(--so-amb);color:var(--so-amb)}.so-ol li.wait .st{color:var(--so-amb)}
-.so-spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sospin .8s linear infinite}
+.so-card [hidden]{display:none!important}
+.so-card .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.so-top{background:var(--so-band);color:#eef6ee;padding:18px 22px 22px}
+.so-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.so-hd h2{margin:0 auto 0 0;font-size:20px;font-weight:900;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.so-seg{display:inline-flex;border-radius:999px;padding:3px;background:rgba(255,255,255,.1)}
+.so-seg button{font:inherit;font-size:14px;border:0;background:none;color:#cfe0d2;min-height:36px;padding:0 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.so-seg button.on{background:#fff;color:#163f2b;font-weight:700}
+.so-seg button:disabled{cursor:default}.so-seg button:disabled:not(.on){opacity:.55}
+.so-sub{font-size:13px;color:#b9cfbe;margin:4px 0 0}
+.so-sub i{font-style:normal;white-space:nowrap}.so-sub i::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--so-gl);margin:0 5px 1px 2px}
+.so-road{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-top:44px;margin-top:20px}
+.so-road::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:58px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 10px,transparent 10px 18px)}
+.so-done{position:absolute;left:calc(100%/12);top:58px;height:4px;border-radius:4px;background:var(--so-gl);width:0;transition:width .7s cubic-bezier(.3,.7,.3,1)}
+.so-pkg{position:absolute;top:0;width:48px;height:38px;margin-left:-24px;left:calc(100%/12);transition:left .7s cubic-bezier(.3,.7,.3,1);color:#fff;pointer-events:none}
+.so-pkg.bad{color:#ff9d94}.so-pkg.wait{color:#f2b553}
+.so-pkg svg{width:48px;height:38px;display:block}
+.so-pkg .pk{display:block}.so-pkg .pk.pop{animation:sopk .45s cubic-bezier(.3,1.5,.5,1)}
+.so-pkg.go .pk{animation:sobump .4s ease-in-out infinite alternate}
+.so-pkg .nm{position:absolute;left:50%;top:-17px;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap;color:#cfe0d2}
+@keyframes sopk{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes sobump{to{transform:translateY(-3px)}}
+@keyframes sopulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
 @keyframes sospin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.so-spin{animation:none}}
-.so-btn{font:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
-.so-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}html.dark .so-btn.pri{color:#06201c}
-.so-btn.amb{background:var(--so-amb);border-color:var(--so-amb);color:#fff}html.dark .so-btn.amb{color:#2a1a00}
-.so-btn.pri.danger{background:var(--so-red);border-color:var(--so-red);color:#fff}
-.so-btn:disabled{opacity:.55;cursor:default}
-.so-box{margin-top:12px;border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
-.so-box p{margin:0 0 8px}.so-box p:last-child{margin-bottom:0}
-.so-box .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.so-box.fin{border:2px solid var(--so-amb);background:var(--so-amb2)}.so-box.fin .so-btn.pri{flex:1}
-.so-box.bad{border:2px solid var(--so-red);background:var(--so-red2)}
-.so-box.done{border:2px solid var(--acc);background:var(--acc2);color:var(--acc);font-weight:700}
-.so-sep small{color:var(--mute);font-size:13px}
-.so-sepl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0 0;border-top:1px dashed var(--line);font-size:14px;margin-top:8px}
-.so-sepl .so-btn{margin-left:auto;font-size:13px;padding:4px 10px;font-weight:600}
+.so-stn{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;font-size:13px;color:#b9cfbe;min-width:0}
+.so-stn .d{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#24533b;color:#cfe0d2;font-weight:700;font-size:13px;border:2px solid #2f6a4b;position:relative}
+.so-stn .d svg{width:15px;height:15px}
+.so-stn.ok{color:#eef6ee}.so-stn.ok .d{background:var(--so-gl);border-color:var(--so-gl);color:#0e2214}
+.so-stn.cur{color:#fff;font-weight:700}.so-stn.cur .d{background:#fff;color:#163f2b;border-color:#fff;animation:sopulse 1.6s infinite}
+.so-stn.bad .d{background:#ff8a80;border-color:#ff8a80;color:#2a0f0c;animation:none}.so-stn.wait .d{background:#f2b553;border-color:#f2b553;color:#201603;animation:none}
+.so-stn em{font-style:normal;font-size:12px;color:var(--so-gl);font-weight:700;margin-top:-3px;min-height:18px;white-space:nowrap}
+.so-low{display:grid;gap:16px;padding:20px 22px 18px}
+@media(min-width:760px){.so-low{grid-template-columns:minmax(0,1fr) minmax(0,280px);align-items:center}}
+.so-msg{display:flex;gap:14px;align-items:flex-start}
+.so-mi{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--acc2);color:var(--acc)}
+.so-mi svg{width:24px;height:24px}
+.so-msg.bad .so-mi{background:var(--so-red2);color:var(--so-red)}.so-msg.wait .so-mi{background:var(--so-amb2);color:var(--so-amb)}
+.so-msg.run .so-mi svg{animation:sospin 1.2s linear infinite}
+.so-msg h3{margin:0;font-size:18px;letter-spacing:-.01em;line-height:1.35}
+.so-msg p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.so-acts{display:flex;flex-direction:column;gap:8px}
+.so-btn{font:inherit;font-size:15px;font-weight:700;min-height:48px;border-radius:12px;padding:0 18px;cursor:pointer;border:0;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;transition:filter .12s ease-out,transform .1s ease-out}
+.so-btn:hover{filter:brightness(1.07)}.so-btn:active{transform:scale(.98)}
+.so-btn svg{width:18px;height:18px;flex:none}
+.so-btn.pri{background:var(--acc);color:#fff}html.dark .so-btn.pri{color:#06201c}
+.so-btn.amb{background:var(--so-amb);color:#fff}html.dark .so-btn.amb{color:#201603}
+.so-btn.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.so-btn.pri.danger{background:var(--so-red);color:#fff}
+.so-btn:disabled{opacity:.55;cursor:default;transform:none;filter:none}
+.so-x{font:inherit;font-size:13px;color:var(--mute);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0 8px}
+.so-x:hover{color:var(--ink)}
+.so-sep{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-wrap:wrap;gap:2px 18px;font-size:13px;color:var(--mute);align-items:center}
+.so-sep b{color:var(--ink)}
+.so-sepl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .so-tg{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;background:var(--acc2);color:var(--acc)}.so-tg.d{background:var(--so-amb2);color:var(--so-amb)}
-.so-x{display:block;margin:10px auto 0;font:inherit;font-size:13px;color:var(--mute);background:none;border:0;cursor:pointer;text-decoration:underline}
-@media (max-width:520px){.so-hd h2{flex-basis:100%}.so-ol li{grid-template-columns:28px 1fr}.so-ol .st{grid-column:2}}
+@media(max-width:560px){.so-top{padding:16px 14px 20px}.so-low{padding:16px 14px}.so-stn{font-size:0;gap:0}.so-stn.cur{font-size:12px;gap:5px}.so-stn em{display:none}.so-pkg .nm{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.so-card *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -4423,10 +4439,16 @@ html.dark .so-ol li.ok .n{color:#06201c}
       <div id="inc-body"></div>
     </div>
     <div class="card so-card" data-sub="order" id="shipone" hidden>
-      <div class="so-hd"><h2>📦 택배 한 번에</h2><span class="so-seg" id="so-seg"><button type="button" data-soslot="am">오전</button><button type="button" data-soslot="pm">오후</button></span><span class="so-ext">✓ 택배 도우미 연결됨</span></div>
-      <button class="so-go" id="so-go" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="so-gol">오전 택배 시작</span></button>
-      <p class="so-sub" id="so-sub"></p>
-      <div id="so-b"></div>
+      <div class="so-top">
+        <div class="so-hd"><h2>택배 한 번에</h2><span class="so-seg" id="so-seg"><button type="button" data-soslot="am">오전</button><button type="button" data-soslot="pm">오후</button></span></div>
+        <p class="so-sub" id="so-sub"></p>
+        <div class="so-road" id="so-road"><span class="so-done" id="so-done"></span><span class="so-pkg" id="so-pkg" aria-hidden="true"><span class="nm" id="so-pkn"></span><span class="pk" id="so-pk"></span></span></div>
+      </div>
+      <div class="so-low">
+        <div class="so-msg" id="so-msg" role="status"></div>
+        <div class="so-acts"><button class="so-btn pri" id="so-go" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="so-gol">오전 택배 시작</span></button><div class="so-acts" id="so-b"></div></div>
+        <div class="so-sep" id="so-sep" hidden></div>
+      </div>
     </div>
     <div class="card step upcard" data-sub="order">
       <div class="sh"><span class="num">1</span><div><h2>원본 엑셀 올리기</h2><p>Cafe24에서 내려받은 주문 파일 (.xlsx · .csv)</p></div></div>
@@ -18290,23 +18312,72 @@ function oneQkFind() {   // 비고에 퀵 · 직접 수령 말이 있는데 아�
   const S = new Set(); srcRows.slice(1).forEach(r => { if (!r) return; const o = String(r[oc] ?? '').trim(); if (o && !qkHas(o) && QK_HINT.test(String(r[nc] ?? ''))) S.add(o); }); return [...S]; }
 function oneSep() { const q = qkSheet().map(g => ({ k: 'q', o: g.o, who: g.who, note: g.note })), held = dsHeld();
   const d = dsList.filter(x => held.has(x.o)).map(x => ({ k: 'd', o: x.o, who: x.who, note: x.hit, day: x.day })); return q.concat(d); }
+const ONE_S = ['주문', '정리', '엑셀', '한진', '출력', '카페24'];
+const ONE_RUN = ['카페24 주문을 불러오는 중이에요', '집계를 정리하는 중이에요', '택배 엑셀을 만드는 중이에요', '한진에 엑셀을 넣는 중이에요', '송장번호 파일을 받는 중이에요', '카페24에 넣는 중이에요'];
+const oneSv = b => `<svg viewBox="0 0 44 36" aria-hidden="true">${b}</svg>`, ONE_BG = 'var(--so-band)';
+const ONE_PK = [   // 단계마다 바뀌는 택배 그림 (사용자 요청 2026-12-11)
+  ['주문서', oneSv(`<rect x="11" y="4" width="22" height="29" rx="3" fill="currentColor"/><rect x="16" y="1" width="12" height="6" rx="2" fill="${ONE_BG}" stroke="currentColor" stroke-width="2"/><path d="M16 14h12M16 19h12M16 24h7" stroke="${ONE_BG}" stroke-width="2.5" stroke-linecap="round"/>`)],
+  ['허브 담기', oneSv(`<path d="M9 16h26v15a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z" fill="currentColor"/><path d="M9 16 4 10h13l5 6zM35 16l5-6H27l-5 6z" fill="currentColor" opacity=".75"/><path d="M16 15c-2-5 0-9 4-10 1 4-1 8-4 10zM23 15c0-5 3-8 7-8 0 4-3 7-7 8z" fill="#8fd08c"/><path d="M15 24h14" stroke="${ONE_BG}" stroke-width="2.5" stroke-linecap="round"/>`)],
+  ['엑셀', oneSv(`<rect x="9" y="3" width="26" height="30" rx="3" fill="currentColor"/><path d="M9 11h26M9 18h26M9 25h26M18 3v30M26 3v30" stroke="${ONE_BG}" stroke-width="2"/><rect x="9" y="3" width="26" height="8" rx="3" fill="#8fd08c"/>`)],
+  ['상자 접수', oneSv(`<rect x="13" y="5" width="22" height="19" rx="2" fill="currentColor"/><path d="M24 5v8" stroke="${ONE_BG}" stroke-width="3"/><path d="M7 2v24h30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="30" r="3.5" fill="${ONE_BG}" stroke="currentColor" stroke-width="2.5"/><circle cx="31" cy="30" r="3.5" fill="${ONE_BG}" stroke="currentColor" stroke-width="2.5"/>`)],
+  ['송장 붙이기', oneSv(`<rect x="5" y="8" width="34" height="24" rx="2" fill="currentColor"/><path d="M5 14h34" stroke="${ONE_BG}" stroke-width="2" opacity=".5"/><rect x="19" y="17" width="16" height="11" rx="1.5" fill="${ONE_BG}"/><path d="M22 20v5M24.5 20v5M27 20v5M30 20v5M32 20v5" stroke="currentColor" stroke-width="1.4"/><path d="M14 2l6 6M30 2l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/>`)],
+  ['트럭에 싣기', oneSv(`<rect x="1" y="7" width="26" height="18" rx="3" fill="currentColor"/><rect x="6" y="11" width="10" height="8" rx="1" fill="${ONE_BG}" opacity=".5"/><path d="M27 12h8l7 7v6H27z" fill="currentColor" opacity=".85"/><path d="M30 14h4l5 5h-9z" fill="${ONE_BG}" opacity=".55"/><circle cx="9" cy="28" r="4.5" fill="${ONE_BG}" stroke="currentColor" stroke-width="2.5"/><circle cx="34" cy="28" r="4.5" fill="${ONE_BG}" stroke="currentColor" stroke-width="2.5"/>`)],
+  ['출발', oneSv(`<path d="M0 10h6M0 16h4M0 22h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".6"/><rect x="8" y="7" width="22" height="18" rx="3" fill="currentColor"/><path d="M30 12h7l6 7v6H30z" fill="currentColor" opacity=".85"/><circle cx="15" cy="28" r="4.5" fill="${ONE_BG}" stroke="currentColor" stroke-width="2.5"/><circle cx="36" cy="28" r="4.5" fill="${ONE_BG}" stroke="currentColor" stroke-width="2.5"/><path d="m14 16 3 3 6-6" stroke="${ONE_BG}" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)]];
+const ONE_IC = {
+  chk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  ex: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6v7M12 17.5v.5"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.3"/></svg>',
+  prt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><path d="M7 14h10v7H7z"/></svg>',
+  spin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>',
+  done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>',
+  box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>' };
+let onePk = -1;
+function oneVal(i) {   // 정류장 아래 작은 값 (끝난 단계만)
+  if (!one) return ''; if (i === 3) { const m = /정상\s*(\d+)/.exec(one.sm[3] || ''); return m ? '정상 ' + m[1] : ''; }
+  if (i === 1) { const m = /품목\s*(\d+)/.exec(one.sm[1] || ''); return m ? m[1] + '가지' : ''; }
+  if (i === 2) return one.st[2] === 'ok' && one.st[3] ? '1개' : '';
+  const v = String(one.rt[i] || ''); return /</.test(v) || v === '확인 기다림' ? '' : v; }
+function oneMsg(sl) {   // 아래 칸: 그림 · 제목 · 설명 · 버튼
+  const B = (c, a, t, x) => `<button type="button" class="so-btn ${c}" data-soact="${a}"${x || ''}>${t}</button>`;
+  if (!one) return { ic: 'box', h: oneSlN(sl) + ' 택배를 시작할까요?', p: '카페24 주문을 불러와서 한진 출력까지 차례로 해요. 한진 탭은 닫지 말아 주세요.', b: '' };
+  if (one.done) { const w = /⚠/.test(one.done); return { ic: w ? 'warn' : 'done', k: w ? 'wait' : '', h: w && !/^✓/.test(one.done) ? '카페24에 다 넣지 못했어요' : oneSlN(one.slot) + ' 택배를 다 했어요', p: one.done.replace(/^✓\s*/, ''), b: '' }; }
+  if (one.bad) { const m = String(one.bad.msg || ''), i = m.indexOf(' · ');
+    const b = one.bad.acts.map((a, j) => a === 'go' ? B('pri', 'go', '이어서 하기') : a === 'printed' ? B(j ? 'out' : 'amb', 'printed', j ? '손으로 다 뽑았어요' : '다 뽑았어요') : a === 'file' ? B('out', 'see', '송장 파일 직접 올리기') : '').join('');
+    return { ic: 'warn', k: 'bad', h: i > 0 ? m.slice(0, i) : m, p: i > 0 ? m.slice(i + 3) : '', b }; }
+  if (one.fin) { const adm = bakCanSee();
+    return { ic: 'up', k: 'wait', h: one.finMsg || '', p: (one.finSub || '') + (adm ? '' : ' · 카페24에 넣는 건 관리자만 할 수 있어요'), b: (adm ? B('pri', 'reg', '카페24에 한꺼번에 넣기', ' id="so-reg"') : '') + B('out', 'see', '송장 목록 보기') }; }
+  if (one.wait === 'print' && one.st[4] === 'wait') return { ic: 'prt', k: 'wait', h: '한진 프로그램에서 인쇄해 주세요', p: '운송장을 다 뽑았으면 아래 버튼을 눌러요. 송장번호 파일은 저절로 받아요.' + (one.sm[3] ? ' (' + one.sm[3] + ')' : ''), b: B('amb', 'printed', '다 뽑았어요') };
+  if (one.end) { const i = Math.max(0, one.st.map(x => !!x).lastIndexOf(true)); return { ic: 'done', h: one.sm[i] || '끝났어요', p: '', b: '' }; }
+  const k = Math.max(0, one.st.findIndex(x => x === 'run' || x === 'wait'));
+  return { ic: 'spin', k: 'run', h: ONE_RUN[k], p: (one.sm[k] ? one.sm[k] : '') + (k >= 2 ? (one.sm[k] ? ' · ' : '') + '한진 탭은 닫지 말아 주세요' : ''), b: '' };
+}
 function oneRender() {
   const c = $('shipone'); if (!c || c.hidden) return; const sl = oneSl(), busy = !!(one && one.busy);
   $('so-seg').querySelectorAll('[data-soslot]').forEach(b => { b.classList.toggle('on', b.dataset.soslot === sl); b.disabled = busy; });
-  $('so-gol').textContent = oneSlN(sl) + ' 택배 시작'; $('so-go').disabled = busy;
-  let sub = '카페24 ' + oneSlN(sl) + ' 주문을 불러와서 한진 출력까지 해요';
-  try { const cf = c24Cfg(), day = $('c24day').value; if (day) { const w = c24Window(day, cf, sl); sub = `카페24 ${oneSlN(sl)} 주문(${c24Fmt(w.fromDay)} ${sl === 'am' ? c24PmCut(cf, w.fromDay) : cf.amCut} ~ ${c24Fmt(w.toDay)} ${sl === 'am' ? cf.amCut : c24PmCut(cf, w.toDay)})을 불러와서 한진 출력까지 해요`; } } catch (e) {}
-  $('so-sub').textContent = sub;
-  if (!one) { $('so-b').innerHTML = ''; return; }
-  const ol = '<ol class="so-ol">' + ONE_N.map((n, i) => { const st = one.st[i] || '';
-    const rt = st === 'run' ? '<span class="so-spin" role="img" aria-label="하는 중"></span>' : (one.rt[i] || '');
-    return `<li class="${st}"><span class="n">${st === 'ok' ? '✓' : i + 1}</span><span><b>${n}</b>${one.sm[i] ? `<small>${esc(one.sm[i])}</small>` : ''}</span><span class="st">${rt}</span></li>`; }).join('') + '</ol>';
-  const sep = one.sep && one.sep.length ? `<div class="so-box so-sep"><b>따로 뺀 주문 ${one.sep.length}건</b> <small>한진 엑셀에는 안 들어가요 · 재고 · 집계엔 그대로</small>${one.sep.map(x => `<div class="so-sepl"><span class="so-tg${x.k === 'd' ? ' d' : ''}">${x.k === 'q' ? '🛵 퀵 · 직접' : '📅 ' + esc(fmtDay(x.day))}</span>${esc(x.who || ('주문 ' + x.o))}${x.note ? ' · 비고 \'' + esc(String(x.note).slice(0, 24)) + '\'' : ''}${one.end ? '' : x.k === 'q' ? `<button type="button" class="so-btn" data-qk="${esc(x.o)}" data-qkon="0">택배로 돌리기</button>` : '<button type="button" class="so-btn" data-dsopen="1">날짜 지정 칸</button>'}</div>`).join('')}</div>` : '';
-  const bad = one.bad ? `<div class="so-box bad"><p><b>${esc(one.bad.msg)}</b></p>${one.bad.acts.length ? `<div class="row">${one.bad.acts.map(a => a === 'go' ? '<button type="button" class="so-btn pri" data-soact="go">이어서 하기</button>' : a === 'printed' ? '<button type="button" class="so-btn amb" data-soact="printed">다 뽑았어요</button>' : a === 'file' ? '<button type="button" class="so-btn" data-soact="see">송장 파일 직접 올리기</button>' : '').join('')}</div>` : ''}</div>` : '';
-  const adm = bakCanSee();
-  const fin = one.fin && !one.done ? `<div class="so-box fin"><p><b>${esc(one.finMsg || '')}</b>${one.finSub ? '<br>' + esc(one.finSub) : ''}</p>${adm ? '' : '<p>카페24에 넣는 건 관리자만 할 수 있어요.</p>'}<div class="row">${adm ? `<button type="button" class="so-btn pri" data-soact="reg" id="so-reg">카페24에 한꺼번에 넣기</button>` : ''}<button type="button" class="so-btn" data-soact="see">송장 목록 보기</button></div></div>` : '';
-  const done = one.done ? `<div class="so-box done">${esc(one.done)}</div>` : '';
-  $('so-b').innerHTML = ol + sep + bad + fin + done + (one.end ? '' : '<button type="button" class="so-x" data-soact="stop">그만하기</button>');
+  $('so-gol').textContent = oneSlN(sl) + ' 택배 ' + (one && one.end ? '다시 시작' : '시작'); $('so-go').disabled = busy; $('so-go').hidden = !!(one && !one.end);
+  let sub = '카페24 ' + oneSlN(sl) + ' 주문';
+  try { const cf = c24Cfg(), day = $('c24day').value; if (day) { const w = c24Window(day, cf, sl); sub = `카페24 ${oneSlN(sl)} 주문 · ${c24Fmt(w.fromDay)} ${sl === 'am' ? c24PmCut(cf, w.fromDay) : cf.amCut} ~ ${c24Fmt(w.toDay)} ${sl === 'am' ? cf.amCut : c24PmCut(cf, w.toDay)}`; } } catch (e) {}
+  $('so-sub').innerHTML = esc(sub) + ' · <i>택배 도우미 연결됨</i>';
+  // 길 · 정류장 · 택배 그림
+  const st = one ? one.st : [], road = $('so-road');
+  road.querySelectorAll('.so-stn').forEach(e => e.remove());
+  road.insertAdjacentHTML('beforeend', ONE_S.map((n, i) => { const s = st[i] || '', cl = s === 'ok' ? 'ok' : s ? 'cur ' + s : '';
+    return `<div class="so-stn ${cl}"><span class="d">${s === 'ok' ? ONE_IC.chk : s === 'bad' ? ONE_IC.ex : i + 1}</span><span class="sr-only">${i + 1}단계 ${ONE_N[i]} ${({ ok: '끝남', run: '하는 중', bad: '멈춤', wait: '기다림' })[s] || '아직'}</span>${n}<em>${s === 'ok' ? esc(oneVal(i)) : ''}</em></div>`; }).join(''));
+  const fi = st.findIndex((x, i) => i < 6 && x !== 'ok'), allOk = one && st.length >= 6 && fi < 0, pos = !one ? 0 : allOk ? 5 : Math.min(Math.max(fi, 0), 5);
+  $('so-done').style.width = `calc(${allOk ? 1 : pos / 5} * (100% - 100%/6))`;
+  const pk = $('so-pkg'), pi = allOk ? 6 : pos, ps = st[pos] || '';
+  pk.style.left = `calc(100%/12 + ${pos / 5} * (100% - 100%/6))`;
+  pk.className = 'so-pkg' + (ps === 'bad' ? ' bad' : ps === 'wait' ? ' wait' : '') + (allOk ? ' go' : '');
+  if (pi !== onePk) { const e = $('so-pk'); e.innerHTML = ONE_PK[pi][1]; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); onePk = pi; }
+  $('so-pkn').textContent = one ? ONE_PK[pi][0] : '';
+  // 아래 칸
+  const m = oneMsg(sl);
+  $('so-msg').className = 'so-msg' + (m.k ? ' ' + m.k : ''); $('so-msg').setAttribute('role', m.k === 'bad' ? 'alert' : 'status');
+  $('so-msg').innerHTML = `<span class="so-mi">${ONE_IC[m.ic]}</span><div><h3>${esc(m.h)}</h3>${m.p ? `<p>${esc(m.p)}</p>` : ''}</div>`;
+  $('so-b').innerHTML = m.b + (one && !one.end ? '<button type="button" class="so-x" data-soact="stop">그만하기 · 지금까지 한 건 그대로</button>' : '');
+  const sp = one && one.sep && one.sep.length ? one.sep : null, sep = $('so-sep'); sep.hidden = !sp;
+  sep.innerHTML = sp ? `<span><b>따로 뺀 주문 ${sp.length}건</b> · 한진 엑셀엔 안 들어가요 · 재고 · 집계엔 그대로</span>` + sp.map(x => `<span class="so-sepl"><span class="so-tg${x.k === 'd' ? ' d' : ''}">${x.k === 'q' ? '퀵 · 직접' : esc(fmtDay(x.day))}</span>${esc(x.who || ('주문 ' + x.o))}${x.note ? ' \'' + esc(String(x.note).slice(0, 24)) + '\'' : ''}${one.end || one.st[3] ? '' : x.k === 'q' ? `<button type="button" class="so-x" data-qk="${esc(x.o)}" data-qkon="0">택배로 돌리기</button>` : '<button type="button" class="so-x" data-dsopen="1">날짜 지정 칸</button>'}</span>`).join('') : '';
 }
 async function oneStart() {
   if (one && one.busy) return;
@@ -18345,7 +18416,7 @@ function oneRun(r) {   // 도우미가 알려 주는 한진 쪽 진행
     if (r.st === 'run') { oneSet(3, 'run', r.msg || '한진 탭에서 넣는 중'); oneTimer(r.slow ? 240000 : 120000, oneHjStuck); }
     else if (r.st === 'bad') { oneTimer(0); one.st[3] = 'bad'; one.sm[3] = r.msg || ''; one.bad = { msg: r.why || r.msg || '한진에서 멈췄어요', acts: ['go', 'printed'] }; oneRender(); }
   } else if (r.k === 'print') {
-    oneTimer(0); one.wait = 'print'; one.bad = null; one.sm[3] = r.hj || one.sm[3]; one.rt[4] = '<button type="button" class="so-btn amb" data-soact="printed">다 뽑았어요</button>';
+    oneTimer(0); one.wait = 'print'; one.bad = null; one.sm[3] = r.hj || one.sm[3]; one.rt[4] = '';
     oneSet(4, 'wait', r.msg || '한진 프로그램에서 [인쇄]를 눌러 주세요 · 다 뽑으면 [다 뽑았어요]');
   } else if (r.k === 'inv') {
     if (r.st === 'run') { one.bad = null; oneSet(4, 'run', r.msg || '송장번호 파일 받는 중'); }
