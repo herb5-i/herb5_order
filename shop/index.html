@@ -1753,6 +1753,7 @@ html.dark .rx-rail button.on{background:rgba(95,179,122,.14)}html.dark .rx-rail 
 .rxbox:has(#out.hidden) .rx-act{display:none}
 .rxbox:has(#nscard.ns-off) [data-rx=n]{display:none}
 .rx-rail button.rx-off{display:none}
+.subtabs.sub-one{display:none!important}
 #nscard,#svccard,#ktcard{margin:0}
 @container (max-width:760px){.rx{grid-template-columns:minmax(0,1fr);gap:10px}.rx-rail{position:static;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.rx-rail button{flex:none;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:0 12px;font-size:14px}.rx-rail button.on{border-color:var(--acc)}.rx-rail button b{flex:none}}
 /* 주문 불러오기 · 한 줄 결과 (사용자 요청 2026-12-11 · 미리보기 A · 웹 버전) */
@@ -10213,7 +10214,9 @@ function mnNav(S) { const own = MN_OWN.includes(S); if (!mnBtns || !(own || MN_N
   if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[O] || ''; try { stMark(O); } catch (e) {} try { if (O === 'sum') sumOstRender(); } catch (e) {} try { subFitWatch(nav); subFit(nav); } catch (e) {} }
 // 하위 메뉴 줄 맞추기 (사용자 요청 2026-12-05: 칸을 옮겨 넣어 많아지면 좁은 화면에서 이름이 겹쳐 안 보였어요)
 // 이름이 칸에 안 들어가면 아이콘 위 · 이름 아래(sf-col) → 그래도 안 들어가거나 칸이 너무 좁으면 옆으로 밀어 보기(sf-scr) — 이름은 늘 보여요
-function subFit(nav) { if (!nav || !nav.offsetParent) return; nav.classList.remove('sf-col', 'sf-ic', 'sf-scr');
+// 하위 메뉴가 하나뿐이면 줄을 숨겨요 (사용자 요청 2026-12-12 '이거 없애줘': 정리에 주문 정리 하나만 남은 초록 줄)
+function subOne(nav) { if (!nav || !nav.classList || !nav.classList.contains('subtabs')) return; const n = [...nav.querySelectorAll(':scope > button')].filter(b => !b.hidden && getComputedStyle(b).display !== 'none').length; nav.classList.toggle('sub-one', n <= 1); }
+function subFit(nav) { try { subOne(nav); } catch (e) {} if (!nav || !nav.offsetParent) return; nav.classList.remove('sf-col', 'sf-ic', 'sf-scr');
   const bs = [...nav.children].filter(b => b.tagName === 'BUTTON' && b.offsetParent); if (!bs.length) return;
   const over = tol => bs.some(b => { const sp = b.querySelector(':scope > span'); if (!sp || getComputedStyle(sp).display === 'none') return false; const o = b.style.overflow; b.style.overflow = 'hidden'; const r = b.scrollWidth > b.clientWidth + tol; b.style.overflow = o; return r; });
   if (over(8)) { nav.classList.add('sf-col'); if (over(1)) nav.classList.add('sf-scr'); }   // ① 아이콘 위 · 이름 아래 (띄어쓰기에서 두 줄까지) → 그래도 안 들어가면 이름 그대로 옆으로 밀어 보기
@@ -10221,6 +10224,7 @@ function subFit(nav) { if (!nav || !nav.offsetParent) return; nav.classList.remo
 let subFitRo = null;
 function subFitWatch(nav) { if (!nav || nav._sfw) return; nav._sfw = 1; try { if (!subFitRo) subFitRo = new ResizeObserver(es => es.forEach(e => subFit(e.target))); subFitRo.observe(nav); } catch (e) {} }
 function subFitAll() { document.querySelectorAll('.subtabs').forEach(n => { subFitWatch(n); subFit(n); }); }
+window.addEventListener('resize', () => { clearTimeout(subOne._t); subOne._t = setTimeout(() => document.querySelectorAll('.subtabs').forEach(n => { try { subOne(n); if (!n.classList.contains('sub-one')) subFit(n); } catch (e) {} }), 150); });
 try { addEventListener('resize', () => { clearTimeout(subFitAll._t); subFitAll._t = setTimeout(subFitAll, 120); }); } catch (e) {}
 function mnGo(A, k) { const tb = document.querySelector(`.tab[data-t="${A}"]`), sec = $('v-' + A); mnBusy = true; try { if (tb && sec && sec.classList.contains('hidden')) tb.click(); } finally { mnBusy = false; } subSet(A, k); }
 function mnAfterTab(T) { if (!mnBusy && mnBtns && MN_OWN.includes(T)) { mnNav(T); return; } if (mnBusy || !mnBtns || !MN_NAV.includes(T)) return; const sec = $('v-' + T); if (!sec || sec.classList.contains('hidden')) return; const c = mnCfg(), ids = mnList(T, c); if (!ids.length) return;
