@@ -4373,6 +4373,38 @@ html.dark .sgx,html.dark .sgx-hpop{--tin:rgba(110,200,150,.16);--cin:#86d3a6;--t
 .sgx-sort{margin-left:auto;display:flex;background:rgba(120,120,120,.11);border-radius:10px;padding:3px;gap:2px}
 .sgx-sort button{border:0;background:transparent;border-radius:8px;padding:6px 11px;font:inherit;font-size:13px;color:var(--mute);cursor:pointer;white-space:nowrap}
 .sgx-sort button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* 입고일별 남은 재고 (사용자 요청 2026-12-13 미리보기 H) — sgBx* */
+.sgx{--bxn:#1f5fa8;--bxg:#2c6845;--bxy:#8a5000;--bxr:#b3261e;--bxo:#6b746e;--bxnd:#5b9be0;--bxgd:#4f9a6c;--bxyd:#e0a43a;--bxrd:#d9534f;--bxod:#b9c0bb}
+html.dark .sgx{--bxn:#8cbcf2;--bxg:#7fd0a0;--bxy:#f0b54a;--bxr:#ff8a80;--bxo:#a3aca6;--bxnd:#5b9be0;--bxgd:#4fae78;--bxyd:#e0a43a;--bxrd:#e0605a;--bxod:#6d7570}
+.sgx-bxall{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;margin-left:auto}
+.sgx-bxall svg{transform:rotate(90deg);transition:transform .15s}.sgx-bxall.on svg{transform:rotate(-90deg)}
+.sgx-bxall.on{border-color:var(--acc);color:var(--acc);font-weight:700}.sgx-bxall:disabled{opacity:.45;cursor:default}
+.sgx-bxall+.sgx-sort{margin-left:0}
+.sgx-bt{display:inline-flex;align-items:center;gap:2px;border:0;background:none;padding:1px 4px 1px 0;margin-left:-3px;min-height:26px;font:inherit;font-size:11.5px;color:var(--mute);cursor:pointer;text-align:left;border-radius:6px;max-width:100%}
+.sgx-bt svg{flex:none;transition:transform .15s}.sgx-bt[aria-expanded=true] svg{transform:rotate(90deg);color:var(--acc)}
+.sgx-bt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sgx-bt i{font-style:normal}
+@media(max-width:400px){.sgx-bt .bx-nn{display:none}}.sgx-bt:hover{color:var(--ink)}
+.sgx-bt b.bx-a-n{color:var(--bxn)}.sgx-bt b.bx-a-g{color:var(--bxg)}.sgx-bt b.bx-a-y{color:var(--bxy)}.sgx-bt b.bx-a-r{color:var(--bxr)}
+.sgx-bx{border-top:1px dashed var(--line);padding:4px 14px 10px 30px;background:color-mix(in srgb,var(--acc) 4%,transparent)}
+.sgx-bx[hidden]{display:none}
+.bx-t{max-width:560px;font-size:13px}
+.bx-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.5fr) 48px;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.bx-r:last-child{border-bottom:0}
+.bx-h{font-size:11.5px;color:var(--mute);padding:4px 0}
+.bx-dt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-width:0}.bx-dt small{color:var(--mute);font-size:11.5px}
+.bx-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--bxod)}
+.bx-in{text-align:right;color:var(--mute);white-space:nowrap}
+.bx-lf{display:flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap}
+.bx-bar{width:64px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--mute) 18%,transparent);overflow:hidden;flex:none}.bx-bar>i{display:block;height:100%;background:var(--bxod)}
+.bx-ag{text-align:right;font-weight:700;color:var(--bxo);white-space:nowrap}
+.bx-h .bx-ag{font-weight:400;color:var(--mute)}
+.bx-old{color:var(--mute);font-weight:600}.bx-old i{font-style:normal}
+.bx-a-n .bx-dot,.bx-a-n .bx-bar>i{background:var(--bxnd)}.bx-a-n .bx-ag{color:var(--bxn)}
+.bx-a-g .bx-dot,.bx-a-g .bx-bar>i{background:var(--bxgd)}.bx-a-g .bx-ag{color:var(--bxg)}
+.bx-a-y .bx-dot,.bx-a-y .bx-bar>i{background:var(--bxyd)}.bx-a-y .bx-ag{color:var(--bxy)}
+.bx-a-r .bx-dot,.bx-a-r .bx-bar>i{background:var(--bxrd)}.bx-a-r .bx-ag{color:var(--bxr)}
+@media(max-width:520px){.sgx-bx{padding:2px 10px 8px 12px}.bx-bar{display:none}.bx-r{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 40px;gap:6px}.bx-h{font-size:11px}}
+@media(max-width:360px){.sgx-bx{padding:2px 8px 8px}.bx-t{font-size:12.5px}.bx-dt small{display:none}.bx-r{grid-template-columns:minmax(0,1fr) minmax(0,.95fr) minmax(0,1fr) 36px;gap:5px}.bx-h{font-size:10.5px;letter-spacing:-.3px}.bx-old i{display:none}}
 .sgx-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start;max-width:1096px;margin:0 auto}
 .sgx-tbl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
 .sgx-r{display:grid;grid-template-columns:var(--sgc);align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);min-width:0}
@@ -14801,17 +14833,45 @@ async function poRun() { if (poRunning || !poJobs().some(j => j.st === 'wait' &&
     else { const od = JSON.parse(JSON.stringify(poDoc())), rd = JSON.parse(JSON.stringify(retDoc())); rd.items = rd.items || []; if (apply(od, rd)) { stock[PO_ID] = od; await retSave(rd); } } }
   catch (e) {} poRunning = false; }
 setInterval(() => { try { poRun(); } catch (e) {} }, 60000);
-function sgRow(x) { if (sgMode === 'po') return poRow(x); const u = sgUnit(x), o = sgD[x.key] || {}, note = stkNote(x.key), sub = [x.today ? '오늘 −' + stkShow(u, x.today) : '', note].filter(Boolean);
+// 입고일별 남은 재고 (사용자 요청 2026-12-13 미리보기 H '펼치는 입고 기록' + 전체 펼치기): 저장은 안 바꾸고 기록(rec.log 입고)만 읽어서 계산 —
+// 들어온 날마다 입고를 합치고, 먼저 들어온 것부터 나간다고 보고(오래된 것 먼저) 지금 재고를 최근 입고부터 채워요. 기록보다 재고가 많으면 '이전 재고' 한 줄 (코드 sgBx* 묶음)
+const sgBxDay = at => new Date(new Date(at).getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+function sgBatches(x) { if (!x || x.cur === null || !(x.cur > 0)) return []; const M = new Map();
+  ((x.rec && x.rec.log) || []).forEach(l => { const d = Number(l.d); if (!l || l.t !== 'in' || l.adj || l.svc || !(d > 0) || !l.at) return; const k = sgBxDay(l.at); M.set(k, (M.get(k) || 0) + d); });
+  let rem = x.cur; const out = [];
+  [...M.keys()].sort().reverse().forEach(k => { if (rem <= 1e-9) return; const left = Math.min(M.get(k), rem); rem = Math.round((rem - left) * 1000) / 1000; out.push({ day: k, inV: M.get(k), left }); });
+  if (rem > 1e-9) out.push({ day: null, inV: null, left: rem }); return out.reverse(); }
+const sgBxAgo = k => { if (!k) return null; const t = poToday(), a = Date.UTC(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10)), b = Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)); return Math.max(0, Math.round((a - b) / 864e5)); };
+const sgBxAge = d => d === null ? 'o' : d <= 0 ? 'n' : d <= 2 ? 'g' : d <= 4 ? 'y' : 'r';
+const sgBxMd = k => +k.slice(5, 7) + '/' + +k.slice(8, 10);
+const sgBxWd = k => '일월화수목금토'[new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10))).getUTCDay()];
+let sgBxO = (() => { try { return new Set(JSON.parse(localStorage.getItem('h5_sg_bx') || '[]')); } catch (e) { return new Set(); } })();
+const sgBxSave = () => { try { localStorage.setItem('h5_sg_bx', JSON.stringify([...sgBxO])); } catch (e) {} };
+const SG_CHV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+function sgBxBtn(x, B) { const real = B.filter(b => b.day); if (!real.length) return ''; const o = sgBxO.has(x.key), f = real[0], a = sgBxAge(sgBxAgo(f.day));
+  return `<button type="button" class="sgx-bt" data-sgbx="${esc(x.key)}" aria-expanded="${o}" aria-controls="sgbx-${esc(stkId(x.key))}" title="입고일별 남은 양 보기 (가장 먼저 들어온 날부터)">${SG_CHV}<span><i class="bx-nn">${real.length}번 </i>입고 · <b class="bx-a-${a}">${sgBxMd(f.day)}~</b></span></button>`; }
+function sgBxHtml(x, B) { if (!B.some(b => b.day)) return ''; const u = sgUnit(x), o = sgBxO.has(x.key);
+  const rows = B.map(b => { const d = sgBxAgo(b.day), a = sgBxAge(d), pct = b.inV ? Math.max(4, Math.min(100, Math.round(b.left / b.inV * 100))) : 100;
+    return `<div class="bx-r bx-a-${a}"><span class="bx-dt"><i class="bx-dot" aria-hidden="true"></i>${b.day ? `<b>${sgBxMd(b.day)}</b><small>${sgBxWd(b.day)}</small>` : '<b class="bx-old">이전<i> 재고</i></b>'}</span><span class="bx-in">${b.inV ? esc(stkShow(u, b.inV)) : '—'}</span><span class="bx-lf"><i class="bx-bar" aria-hidden="true"><i style="width:${pct}%"></i></i><b>${esc(stkShow(u, b.left))}</b></span><span class="bx-ag">${d === null ? '—' : d === 0 ? '오늘' : d + '일'}</span></div>`; }).join('');
+  return `<div class="sgx-bx" id="sgbx-${esc(stkId(x.key))}" data-sgbxk="${esc(x.key)}"${o ? '' : ' hidden'}><div class="bx-t" role="table" aria-label="${esc(x.key)} 입고일별 남은 양"><div class="bx-r bx-h"><span>들어온 날</span><span class="bx-in">들어온 양</span><span class="bx-lf">남은 양</span><span class="bx-ag">지난 날</span></div>${rows}</div></div>`; }
+function sgBxAllSync() { const b = document.querySelector('.sgx [data-sgbxall]'); if (!b) return; const ks = [...document.querySelectorAll('.sgx [data-sgbx]')].map(e => e.dataset.sgbx), all = ks.length && ks.every(k => sgBxO.has(k));
+  b.setAttribute('aria-pressed', all ? 'true' : 'false'); b.classList.toggle('on', !!all); const s = b.querySelector('span'); if (s) s.textContent = all ? '전체 접기' : '전체 펼치기'; b.disabled = !ks.length; }
+function sgBxSet(k, on) { if (on) sgBxO.add(k); else sgBxO.delete(k); const bx = document.querySelector(`.sgx-bx[data-sgbxk="${CSS.escape(k)}"]`), bt = document.querySelector(`.sgx [data-sgbx="${CSS.escape(k)}"]`); if (bx) bx.hidden = !on; if (bt) bt.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.sgx [data-sgbx],.sgx [data-sgbxall]'); if (!t) return;
+  if (t.dataset.sgbx) sgBxSet(t.dataset.sgbx, !sgBxO.has(t.dataset.sgbx));
+  else { const ks = [...document.querySelectorAll('.sgx [data-sgbx]')].map(x => x.dataset.sgbx), all = ks.length && ks.every(k => sgBxO.has(k)); ks.forEach(k => sgBxSet(k, !all)); }
+  sgBxSave(); sgBxAllSync(); });
+function sgRow(x) { if (sgMode === 'po') return poRow(x); const B = sgBatches(x), u = sgUnit(x), o = sgD[x.key] || {}, note = stkNote(x.key), sub = [x.today ? '오늘 −' + stkShow(u, x.today) : '', note].filter(Boolean);
   const inp = sgMode ? `<label class="sgx-in t-${sgMode}${o[sgMode] && o[sgMode].v ? ' has' : ''}"><input data-sgq="${esc(x.key)}" inputmode="${stkIsW(u) ? 'text' : 'decimal'}" autocomplete="off" placeholder="${stkIsW(u) ? '0kg' : '0'}" value="${o[sgMode] && o[sgMode].v ? esc(retFmtQ(u, o[sgMode].v)) : ''}" aria-label="${esc(x.key)} ${SG_T[sgMode]} 수량 (예: ${stkIsW(u) ? '2kg · 500g' : '3'})">${stkIsW(u) ? '' : `<em>${esc(u)}</em>`}</label>`
     : `<span class="sgx-df${sgAdjV(x) > 0 ? ' p' : sgAdjV(x) < 0 ? ' n' : ''}" data-sgdf="${esc(x.key)}">${sgAdjV(x) ? esc(sgSign(u, sgAdjV(x))) : ''}</span>`;
   const curC = sgMode ? `<span class="sgx-cur">${x.cur === null ? '미입력' : esc(stkShow(u, x.cur))}</span>`
     : `<span class="sgx-cur"><input class="sgx-ci${sgAdjV(x) > 0 ? ' p' : sgAdjV(x) < 0 ? ' n' : ''}" data-sgset="${esc(x.key)}" inputmode="${stkIsW(u) ? 'text' : 'decimal'}" autocomplete="off" placeholder="미입력" value="${esc(sgSetVal(x))}" aria-label="${esc(x.key)} 재고 고치기 (예: ${stkIsW(u) ? '3.4kg · 500g' : '55'})" title="숫자를 고치면 옆에 늘고 준 만큼 보여요 · [완료]를 눌러야 재고에 들어가요"></span>`;
-  return `<div class="sgx-r ${sgCls(x)}" data-sgrow="${esc(x.key)}"><span class="sgx-nm"><span class="sgx-nmb" role="button" tabindex="0" data-sgopen="${esc(x.key)}" title="메모 · 이름 바꾸기 · 지우기">${esc(x.key)}</span>${sub.length ? `<small class="sgx-sub">${sub.map(esc).join(' · ')}</small>` : ''}<span class="sgx-pv" data-sgpv="${esc(x.key)}">${sgPv(x)}</span></span>
-    ${curC}<span class="sgx-ip">${inp}</span><span class="sgx-days">${sgDaysTxt(x)}</span></div>`; }
+  return `<div class="sgx-r ${sgCls(x)}" data-sgrow="${esc(x.key)}"><span class="sgx-nm"><span class="sgx-nmb" role="button" tabindex="0" data-sgopen="${esc(x.key)}" title="메모 · 이름 바꾸기 · 지우기">${esc(x.key)}</span>${sub.length ? `<small class="sgx-sub">${sub.map(esc).join(' · ')}</small>` : ''}<span class="sgx-pv" data-sgpv="${esc(x.key)}">${sgPv(x)}</span>${sgBxBtn(x, B)}</span>
+    ${curC}<span class="sgx-ip">${inp}</span><span class="sgx-days">${sgDaysTxt(x)}</span></div>${sgBxHtml(x, B)}`; }
 function sgBar() { const why = sgMode === 'ret' || sgMode === 'wst' ? sgWhy[sgMode] : null;
   return `<div class="sgx-modes" role="group" aria-label="입력 모드">${[['po', '발주', '계산만'], ['in', '입고', '농장→가게'], ['ret', '반송', '가게→농장'], ['wst', '폐기', '']].map(([k, n, s]) => `<button type="button" class="sgx-mode t-${k}${sgMode === k ? ' on' : ''}" data-sgmode="${k}" aria-pressed="${sgMode === k}"><b>${n}</b>${s ? `<small>${s}</small>` : ''}</button>`).join('')}</div>
     ${why ? `<div class="sgx-why" role="radiogroup" aria-label="사유">${SG_WHY.map(w => `<button type="button" role="radio" aria-checked="${why.k === w}" class="sgx-chip${why.k === w ? ' on' : ''}" data-sgwhy="${w}">${w}</button>`).join('')}${why.k === '기타' ? `<input class="sgx-whyt" id="sgx-whyt" maxlength="40" placeholder="사유 적기" value="${esc(why.t)}" aria-label="기타 사유">` : ''}</div>` : ''}${sgMode === 'po' ? '<p class="po-band">📝 발주 계산용이에요 · 재고 · 기록엔 아무것도 안 바뀌어요</p>' : ''}
-    <div class="sgx-sort" role="radiogroup" aria-label="정렬">${[['cat', '분류별'], ['urg', '급한 순']].map(([k, n]) => `<button type="button" role="radio" aria-checked="${sgSort === k}" class="${sgSort === k ? 'on' : ''}" data-sgsort="${k}">${n}</button>`).join('')}</div>`; }
+    ${sgMode === 'po' ? '' : `<button type="button" class="sgx-bxall" data-sgbxall aria-pressed="false" title="품목마다 입고일별 남은 양을 한꺼번에 펼치거나 접어요">${SG_CHV}<span>전체 펼치기</span></button>`}<div class="sgx-sort" role="radiogroup" aria-label="정렬">${[['cat', '분류별'], ['urg', '급한 순']].map(([k, n]) => `<button type="button" role="radio" aria-checked="${sgSort === k}" class="${sgSort === k ? 'on' : ''}" data-sgsort="${k}">${n}</button>`).join('')}</div>`; }
 function sgDoneHtml() { const L = sgList(), c = { in: 0, ret: 0, wst: 0, adj: 0 }; L.forEach(e => c[e.t]++);
   return `<div class="sgx-dh"><b>완료</b>${L.length ? `<span class="sgx-tags">${Object.keys(c).filter(t => c[t]).map(t => `<em class="sgx-tg t-${t}">${SG_T[t]} ${c[t]}</em>`).join('')}</span>` : '<small>재고 숫자를 고치거나 입고 · 반송 · 폐기를 적으면 여기 모여요</small>'}</div>
     ${L.length ? `<div class="sgx-dl">${(() => { const C = stkCompute().items; return L.map(e => { const x = C.find(i => i.key === e.key), u = x ? sgUnit(x) : '개', dv = sgDd(e.t, e.v); return `<div class="sgx-dr"><em class="sgx-tg t-${e.t}">${SG_T[e.t]}</em><span class="k">${esc(e.key)}${e.t === 'adj' && x ? `<small>${x.cur === null ? '미입력' : esc(stkShow(u, x.cur))} → ${esc(stkShow(u, (x.cur || 0) + e.v))}</small>` : ''}</span><b class="${dv > 0 ? 'p' : 'n'}">${esc(sgSign(u, dv))}</b></div>`; }).join(''); })()}</div>` : ''}
@@ -14946,7 +15006,7 @@ function sgRender(items, gs, groups, oidx) { const host = $('stklist'); if (sgTy
   else rows = gs.map(g => `<div class="sgx-gb" role="rowgroup" aria-label="${esc(g)}">` + groups.get(g).slice().sort((a, b) => oidx(a.key) - oidx(b.key) || a.key.localeCompare(b.key, 'ko')).map(sgRow).join('') + '</div>').join('');   // 묶음마다 칸 · 묶음 이름 줄 없음 (사용자 요청 2026-12-03)
   if (sgSort === 'urg') rows = `<div class="sgx-gb" role="rowgroup">${rows}</div>`;
   host.innerHTML = `<div class="sgx${sgMode ? ' m-' + sgMode : ' m-set'}"><div class="sgx-bar">${sgBar()}</div><div class="sgx-grid"><div class="sgx-tbl" role="table" aria-label="재고 표">${sgMode === 'po' ? '<div class="sgx-r sgx-h po" role="row"><span>품목</span><span class="po-c">안전<span class="lg">재고</span></span><span class="sgx-cur">재고</span><span class="po-c">발주량</span><span class="po-sum">합계</span></div>' : `<div class="sgx-r sgx-h" role="row"><span>품목</span><span class="sgx-cur">재고</span><span class="sgx-ip">${sgMode ? SG_T[sgMode] : '바뀜'}</span><span class="sgx-days">남은<i class="lg"> 일수</i></span></div>`}${rows}${sgMode === 'po' ? poFreeBox() : ''}</div>
-    <aside class="sgx-side">${sgMode === 'po' ? `<div class="sgx-done po${poList().length || poExL().some(poExOk) || poJobs().some(j => j.st === 'wait') ? '' : ' empty'}" id="sgx-done">${poSideHtml()}</div>` : `<div class="sgx-done${sgList().length ? '' : ' empty'}" id="sgx-done">${sgDoneHtml()}</div>`}${rcSusAll().length ? `<div class="sgx-rcb">${rcBand(rcSusAll().length)}</div>` : ''}</aside></div></div>`; sgHistRe();
+    <aside class="sgx-side">${sgMode === 'po' ? `<div class="sgx-done po${poList().length || poExL().some(poExOk) || poJobs().some(j => j.st === 'wait') ? '' : ' empty'}" id="sgx-done">${poSideHtml()}</div>` : `<div class="sgx-done${sgList().length ? '' : ' empty'}" id="sgx-done">${sgDoneHtml()}</div>`}${rcSusAll().length ? `<div class="sgx-rcb">${rcBand(rcSusAll().length)}</div>` : ''}</aside></div></div>`; sgHistRe(); sgBxAllSync();
   const h = $('stkhint'); if (h && !stkEditMode) h.innerHTML = '품목 이름을 누르면 메모 · 이름 바꾸기 · 지우기 창이 열려요 · ✎ 를 누르면 순서 바꾸기'; }
 function sgRefresh(key) { const x = stkCompute().items.find(i => i.key === key); if (x) { const pv = document.querySelector(`[data-sgpv="${CSS.escape(key)}"]`); if (pv) pv.innerHTML = sgPv(x); const inl = document.querySelector(`[data-sgq="${CSS.escape(key)}"]`); if (inl) inl.parentNode.classList.toggle('has', !!(sgD[key] && sgD[key][sgMode] && sgD[key][sgMode].v)); }
   const dn = $('sgx-done'); if (dn) { dn.innerHTML = sgDoneHtml(); dn.classList.toggle('empty', !sgList().length); } }
@@ -18125,6 +18185,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-13', items: [
+    { tab: 'stock', t: '현재 재고에서 입고일별로 남은 양이 보여요', d: '품목 이름 아래 \'N번 입고\'를 누르면 들어온 날 · 들어온 양 · 남은 양 · 지난 날이 펼쳐져요 · 위 [전체 펼치기]로 한꺼번에 · 먼저 들어온 것부터 나간다고 계산해요', q: '입고일' },
     { tab: 'stock', t: '완료 기록이 현재 재고 오른쪽 위 버튼으로 옮겨 갔어요', d: '버튼을 누르면 작은 창으로 열려요 · 관리자는 기록 옆 🗑로 기록만 지울 수 있어요 (재고 숫자는 그대로)', q: '완료 기록' },
     { tab: 'stock', t: '재고 관리에 메모장 · 계산기가 생겼어요', d: '날짜와 상관없는 메모를 적고, 계산한 식은 [메모장에 붙이기]로 남겨요', q: '계산기' },
     { tab: 'run', t: '택배 도우미가 꺼져 있으면 켜는 방법이 보여요', d: '정리 › 주문 정리 맨 위 초록 칸 자리에 안내와 [설치 파일 받기]가 나와요', q: '택배 한 번에' },
@@ -18253,6 +18314,7 @@ const HP_TOUR = {
   stock: [['nav.subtabs[data-subfor=stock]', '재고 작은 메뉴', '현재 재고 · 판매 같은 칸을 골라요'],
     ['.sgx-mode', '입고 · 반송 · 폐기', '하나를 누르면 표에 수량 칸이 생겨요. 다 적고 [완료]를 눌러야 재고에 반영돼요', 1],
     ['#stklist', '재고 표', '모드를 끈 채 재고 숫자 칸을 누르면 바로 고칠 수 있어요'],
+    ['.sgx-bxall', '입고일별 보기', '품목 이름 아래 \'N번 입고\'를 누르면 언제 얼마나 들어왔고 지금 얼마 남았는지 펼쳐져요. 이 버튼은 전부 한꺼번에 펼치고 접어요'],
     ['#sgx-hbtn', '완료 기록', '그동안 한 입고 · 반송 · 폐기 기록을 달력으로 봐요'],
     ['#stkpadcard', '메모장', '날짜와 상관없이 적어 두는 메모예요. 저절로 저장돼요'],
     ['#stkcalccard', '계산기', '계산한 식을 [메모장에 붙이기]로 남길 수 있어요']],
