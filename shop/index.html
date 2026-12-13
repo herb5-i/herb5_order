@@ -2280,6 +2280,20 @@ html.dark .hw-pin{background:rgba(26,31,28,.94)}html.dark .hw-pin b{color:#e4e9e
 @media(min-width:900px){.hcalfull #hcal .hd{min-height:64px}.hcalfull #hcal .hd .n{font-size:15px}}
 #hcal .sdots{display:flex;gap:3px;justify-content:center;height:6px;margin-top:1px}#hcal .sdots i{width:6px;height:6px;border-radius:50%}#hcal .sdots .di{background:#4c8a5b}#hcal .sdots .do{background:#e7859c}#hcal .hd.on .sdots .di{background:#d9f2cf}#hcal .hd.on .sdots .do{background:#ffd3de}
 .hdrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start;margin:16px 0}.hdrow > .card{margin:0;min-width:0}.hdrow .stkhistrow{display:block}
+/* 날짜별 기록 새 모양 (사용자 요청 2026-12-13 미리보기 '1-3 고른 날 맨 위'): 기간 숫자 → 고른 날(넓게) → 재고 변동 · 판매 변경 → 달력 | 일별 그래프 | 품목 · 지역 */
+#v-hist[data-cur="days"]{display:grid;grid-template-columns:minmax(0,1fr);column-gap:16px;align-items:start}
+#v-hist[data-cur="days"]>*{grid-column:1/-1;min-width:0}
+#v-hist[data-cur="days"]>#hstat{order:1}#v-hist[data-cur="days"]>#hdrow{order:2}#v-hist[data-cur="days"]>#salehist{order:3}#v-hist[data-cur="days"]>.histrow{order:4;display:block}#v-hist[data-cur="days"]>#hchart{order:5}#v-hist[data-cur="days"]>#hprreg{order:6}#v-hist[data-cur="days"]>#c24x{order:7}
+#v-hist[data-cur="days"]>.histrow>.card{margin-bottom:16px}
+#v-hist .hdrow{grid-template-columns:minmax(0,1fr)!important;margin-top:0}
+#hday .sumgrid{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px}
+.hdhd{flex-wrap:wrap;row-gap:8px;align-items:center}.hdhd h2{margin-right:0}.hdsum{font-size:13px;color:var(--mute);flex:1 1 auto;min-width:0}.hdsum b{color:var(--ink);font-weight:700}
+.hdnav{display:flex;gap:6px;align-items:center;margin-left:auto}.hdn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;min-height:34px}.hdn:hover{border-color:var(--acc)}
+#hchart .dchart{max-height:none;margin-bottom:4px}#hchart .hh .msg{margin-left:auto}
+#hprreg .statgrid{gap:20px}
+@media(min-width:1000px){#v-hist[data-cur="days"]{grid-template-columns:minmax(280px,340px) minmax(0,1fr)}#v-hist[data-cur="days"]>.histrow{grid-column:1}#v-hist[data-cur="days"]>#hchart{grid-column:2}.hdcal{display:none!important}}
+@media(min-width:1280px){#v-hist[data-cur="days"]{grid-template-columns:minmax(300px,360px) minmax(0,1fr) minmax(0,1fr)}#v-hist[data-cur="days"]>#hprreg{grid-column:3}#hprreg .statgrid{grid-template-columns:minmax(0,1fr)}#hprreg .pgrp summary{grid-template-columns:76px minmax(0,1fr) 62px 46px;gap:8px}#hprreg .rrow{grid-template-columns:48px minmax(0,1fr) 44px 36px;gap:8px}}
+@media(max-width:560px){.hdsum{flex-basis:100%;order:3}.hdnav{margin-left:auto}}
 @media(max-width:860px){.hdrow{grid-template-columns:minmax(0,1fr)}}
 #v-stock .ret-past{display:none}.ret-moved{font-size:12.5px;color:var(--mute);margin:10px 0 0}.linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--acc);text-decoration:underline;cursor:pointer}
 .sd-sblk li em{font-style:normal;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:2px}.sd-sblk li em.rt-in{background:#e8f3ec;color:#2f7d55}.sd-sblk li em.rt-ret{background:#fdf2f3;color:#b0384c}.sd-sblk li em.rt-wst{background:#f1ede6;color:#7a5a2e}
@@ -5377,6 +5391,8 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     </div>
     <div class="card salehc hidden" id="salehist" data-sub="days"></div>
     <div class="card" id="hstat" data-sub="days"></div>
+    <div class="card" id="hchart" data-sub="days"></div>
+    <div class="card" id="hprreg" data-sub="days"></div>
     <div class="card adm-only c24x" id="c24x" data-sub="days">
       <div class="hh"><h2>카페24 전체 주문 엑셀로 받기</h2></div>
       <p class="help">고른 기간의 카페24 주문을 한 달씩 모두 받아서 엑셀 한 파일로 정리해요. 결제가 끝난 주문만, 취소된 주문은 빼고 받아요.</p>
@@ -12106,27 +12122,32 @@ function renderHistCal() {
   const mt = counts.reduce((a, b) => a + b, 0), md = counts.filter(Boolean).length;
   $('hcal').innerHTML = g + `</div><p class="msg hmsum">${m + 1}월 기록 ${md}일 · 주문 ${mt}건</p>`;
 }
+// 날짜별 기록 새 모양 (사용자 요청 2026-12-13 미리보기 '1-3 고른 날 맨 위'): 그날 칸 제목 줄에 ‹ 전날 · 다음 날 › · 📅 달력으로 (휴대폰)
+function hdNav(d) { const sh = k => { const x = dOf(d); x.setDate(x.getDate() + k); return isoDate(x); }, p = sh(-1), n = sh(1), md = iso => { const x = dOf(iso); return (x.getMonth() + 1) + '/' + x.getDate(); };
+  return `<span class="hdnav"><button type="button" class="hdn iczno" data-hday="${p}" aria-label="전날 ${md(p)}">‹ ${md(p)}</button><button type="button" class="hdn iczno" data-hday="${n}" aria-label="다음 날 ${md(n)}">${md(n)} ›</button><button type="button" class="ibtn hdcal iczno" data-hcaljump="1" title="달력에서 고르기" aria-label="달력에서 고르기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span>`; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-hcaljump]'); if (!b) return; const c = document.querySelector('#v-hist .histrow'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 function renderHistDay() {
   try { renderSaleHist(); } catch (er) {}
   const el = $('hday'), d = histSel, e = hist[d];
-  if (!e) { el.innerHTML = `<div class="hh"><h2>${fmtDay(d)}</h2></div><div class="sumempty">이 날짜에는 기록이 없어요.<br>정리 탭에서 원본을 올리면 주문이 들어온 날짜 기준으로 자동 저장돼요.</div>`; return; }
+  if (!e) { el.innerHTML = `<div class="hh hdhd"><h2>${fmtDay(d)}</h2>${hdNav(d)}</div><div class="sumempty">이 날짜에는 기록이 없어요.<br>정리 탭에서 원본을 올리면 주문이 들어온 날짜 기준으로 자동 저장돼요.</div>`; return; }
   const res = dayResult(d), ords = dayOrders(d);
   const regs = new Map(); e.rows.filter(x => !x.del).forEach(x => { const r = regionOf(x.a); if (!regs.has(r)) regs.set(r, new Set()); regs.get(r).add(x.o); });
   const regTxt = [...regs.entries()].sort((a, b) => b[1].size - a[1].size).map(([r, s]) => `<span>${esc(r)} <b>${s.size}</b></span>`).join('');
   const cards = res ? sumCards(res.sheet3) : { html: '<p class="msg err">이 날 기록을 지금 규칙으로 정리하지 못했어요.</p>', total: 0 };
-  el.innerHTML = `<div class="hh"><h2>${fmtDay(d)} 집계</h2><button class="ibtn ibtn-bad" id="hdel" data-d="${d}" title="이 날 기록 지우기" aria-label="이 날 기록 지우기">${IC.trash}</button></div>
-    <div class="kpis sm"><div><b>${ords}</b><span>주문</span></div><div><b>${e.rows.length}</b><span>상품 줄</span></div><div><b>${cards.total}</b><span>집계 수량</span></div></div>
+  el.innerHTML = `<div class="hh hdhd"><h2>${fmtDay(d)}</h2><span class="hdsum">주문 <b>${ords}건</b> · 상품 줄 <b>${e.rows.length}</b> · 집계 <b>${cards.total}개</b></span>${hdNav(d)}<button class="ibtn ibtn-bad" id="hdel" data-d="${d}" title="이 날 기록 지우기" aria-label="이 날 기록 지우기">${IC.trash}</button></div>
     <div class="regchips">${regTxt}</div>
     ${cards.html}
     <p class="msg hfiles">저장된 파일: ${(e.files || []).map(f => esc(f.name) + ' (' + new Date(f.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ')').join(' · ')}</p>`;
 }
+let hchartRO = null, hchartW = 0;
+function hchartWatch() { const c = $('hchart'); if (!c || hchartRO || !window.ResizeObserver) return; hchartW = c.clientWidth; hchartRO = new ResizeObserver(() => { const w = c.clientWidth; if (w && Math.abs(w - hchartW) > 24) { hchartW = w; try { renderHistStat(); } catch (e) {} } }); hchartRO.observe(c); }
 function renderHistStat() {
   const el = $('hstat'), P = periodOf(statMode, statAnchor), prevP = periodOf(statMode, shiftAnchor(statMode, statAnchor, -1));
   const S = rangeStats(P.start, P.end), Sp = rangeStats(prevP.start, prevP.end);
   const delta = (a, b) => { if (!b) return a ? '<em class="up">새 기록</em>' : ''; const p = Math.round((a - b) / b * 100); return p === 0 ? '<em>지난 기간과 같음</em>' : `<em class="${p > 0 ? 'up' : 'down'}">${p > 0 ? '▲' : '▼'} ${Math.abs(p)}% (지난 ${statMode === 'month' ? '달' : '주'} ${b})</em>`; };
   // 일별 막대
   const dates = []; for (let d = dOf(P.start); d <= dOf(P.end); d.setDate(d.getDate() + 1)) dates.push(isoDate(d));
-  const mx = Math.max(1, ...dates.map(d => S.perDay.get(d) || 0)), W = 1000, H = 170, bw = W / dates.length;
+  const cw = ($('hchart') && $('hchart').clientWidth) || 0, W = cw > 200 ? Math.round(cw - 40) : 1000, H = W < 700 ? 220 : 170, mx = Math.max(1, ...dates.map(d => S.perDay.get(d) || 0)), bw = W / dates.length;   // 그림 폭 = 칸 폭 (좁은 칸에서도 글자가 작아지지 않게) · 칸 폭이 바뀌면 다시 그려요 (hchartWatch)
   const bars = dates.map((d, i) => { const v = S.perDay.get(d) || 0, h = v / mx * (H - 34), dt = dOf(d);
     const lbl = statMode === 'month' ? (dt.getDate() === 1 || dt.getDate() % 5 === 0 ? dt.getDate() : '') : (dt.getMonth() + 1) + '/' + dt.getDate() + ' ' + WDK[dt.getDay()];
     return `<g><title>${fmtDay(d)} · 주문 ${v}건</title><rect x="${i * bw + bw * .18}" y="${H - 20 - h}" width="${bw * .64}" height="${Math.max(h, v ? 2 : 0)}" rx="3" class="bar${d === histSel ? ' sel' : ''}"/>` +
@@ -12148,13 +12169,16 @@ function renderHistStat() {
   // 지역별
   const rl = [...S.regions.entries()].map(([r, s]) => [r, s.size]).sort((a, b) => b[1] - a[1]), rmax = Math.max(1, ...rl.map(x => x[1]));
   const regHtml = rl.length ? rl.map(([r, n]) => `<div class="rrow"><span class="rn">${esc(r)}</span><span class="pbar"><i style="width:${n / rmax * 100}%"></i></span><span class="rq">${n}건</span><span class="rp">${Math.round(n / S.orders * 100)}%</span></div>`).join('') : '<p class="msg">이 기간에는 기록이 없어요.</p>';
-  el.innerHTML = `<div class="hh"><h2>품목 · 지역 통계</h2>
+  el.innerHTML = `<div class="hh"><h2>기간 통계</h2>
       <div class="row"><div class="seg" role="group" aria-label="기간"><button data-smode="week" class="${statMode === 'week' ? 'on' : ''}">주간</button><button data-smode="month" class="${statMode === 'month' ? 'on' : ''}">월간</button></div>
       <button class="calnav" data-snav="-1" aria-label="이전 기간">‹</button><span class="ympick"><button class="ymbtn plabel" data-ymopen="stat" aria-haspopup="true">${P.label} <i>▾</i></button></span><button class="calnav" data-snav="1" aria-label="다음 기간">›</button></div></div>
-    <div class="kpis"><div><b>${S.orders}</b><span>주문</span>${delta(S.orders, Sp.orders)}</div><div><b>${S.qty}</b><span>상품 수량</span>${delta(S.qty, Sp.qty)}</div><div><b>${S.days.length}</b><span>기록된 날</span></div><div><b>${S.regions.size}</b><span>주문 들어온 지역</span></div></div>
-    <h3 class="sub3">일별 주문 수</h3>${chart}
-    <div class="statgrid"><div><h3 class="sub3">품목별 수량 <span class="msg">눌러서 옵션별 보기 · 변화는 지난 ${statMode === 'month' ? '달' : '주'} 대비</span></h3>${prodHtml}</div>
+    <div class="kpis"><div><b>${S.orders}</b><span>주문</span>${delta(S.orders, Sp.orders)}</div><div><b>${S.qty}</b><span>상품 수량</span>${delta(S.qty, Sp.qty)}</div><div><b>${S.days.length}</b><span>기록된 날</span></div><div><b>${S.regions.size}</b><span>주문 들어온 지역</span></div></div>`;
+  // 새 모양 (사용자 요청 2026-12-13 미리보기 1-3): 일별 그래프 · 품목 · 지역은 아래 따로 칸 (#hchart · #hprreg)
+  const per = statMode === 'month' ? '달' : '주';
+  if ($('hchart')) $('hchart').innerHTML = `<div class="hh"><h2>일별 주문 수</h2><span class="msg">${esc(P.label)}</span></div>${chart}`;
+  if ($('hprreg')) $('hprreg').innerHTML = `<div class="statgrid"><div><h3 class="sub3">품목별 수량 <span class="msg">눌러서 옵션별 보기 · 변화는 지난 ${per} 대비</span></h3>${prodHtml}</div>
     <div><h3 class="sub3">지역별 주문 수 <span class="msg">주문번호 기준</span></h3>${regHtml}</div></div>`;
+  hchartWatch();
 }
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-hnav],[data-hday],[data-smode],[data-snav],#hdel');
@@ -17099,7 +17123,7 @@ const LAY = {
   crm: { n: '고객 관리', sec: 'v-crm', items: [['board', '등급 보드 (요약 · 등급 카드 · 기준 고치기)', '#crm-board'], ['list', '손님 목록 · 검색 · 지도', '.crm-search,.crm-bar,.crm-sumrow,#crm-list,#crm-geo'], ['todo', '챙길 손님 (챙길 손님 메뉴)', '#cg-tasks'], ['ai', 'AI 고객상담 (AI 고객상담 메뉴)', '#crm-ai'], ['biz', '거래처 (거래처 메뉴)', '#crm-biz']] },
   market: { n: '시장', sec: 'v-market', items: [['trend', '검색 추이 비교 (검색 추이 메뉴)', '#hmarket'], ['auc', '경매 가격 (경매 가격 메뉴)', '#hauc'], ['cmp', '업체별 비교 (업체별 비교 메뉴)', '#hcmp']] },
   ana: { n: '분석', sec: 'v-ana', items: [['sales', '매출 (매출 메뉴)', '#ana-sales'], ['mall', '쇼핑몰 비교 (쇼핑몰 비교 메뉴)', '#ana-mall,#hmall'], ['prod', '상품 (상품 메뉴)', '#ana-prod'], ['cust', '고객 (고객 메뉴)', '#ana-cust'], ['edit', '수정 (수정 메뉴)', '#ana-edit']] },
-  hist: { n: '기록 · 통계', sec: 'v-hist', items: [['report', '월간 보고서 (월간 보고서 메뉴)', '#mrep'], ['days', '날짜별 기록 달력', '.histrow'], ['dayd', '그날 집계 · 재고 변동', '#hdrow'], ['stat', '통계', '#hstat'], ['c24x', '카페24 전체 주문 엑셀로 받기', '#c24x'], ['salehist', '판매 변경 (품절 · 판매 재개)', '#salehist']] },
+  hist: { n: '기록 · 통계', sec: 'v-hist', items: [['report', '월간 보고서 (월간 보고서 메뉴)', '#mrep'], ['days', '날짜별 기록 달력', '.histrow'], ['dayd', '그날 집계 · 재고 변동', '#hdrow'], ['stat', '통계', '#hstat,#hchart,#hprreg'], ['c24x', '카페24 전체 주문 엑셀로 받기', '#c24x'], ['salehist', '판매 변경 (품절 · 판매 재개)', '#salehist']] },
 };
 const LAY_SUB = { run: { inc: ['inc'] }, stock: { sale: ['sale', 'salelog'] }, crm: { grade: ['board', 'list'], todo: ['todo'], ai: ['ai'], biz: ['biz'] }, market: { market: ['trend'], auc: ['auc'], cmp: ['cmp'] }, ana: { sales: ['sales'], mall: ['mall'], prod: ['prod'], cust: ['cust'], edit: ['edit'] }, hist: { report: ['report'], days: ['days', 'dayd', 'stat', 'c24x', 'salehist'] } };   // 칸 → 하위 메뉴 아이콘 (탭 · 하위 메뉴를 새로 만들면 여기와 LAY에도 꼭 넣어요 · 사용자 요청 2026-12-02)   // 칸 → 하위 메뉴 아이콘
 const layCfg = t => { const c = (rules.layout && rules.layout[t]) || {}, ks = LAY[t].items.map(i => i[0]); const order = (c.order || []).filter(k => ks.includes(k)); ks.forEach((k, i) => { if (order.includes(k)) return; const pv = ks.slice(0, i).reverse().find(x => order.includes(x)); order.splice(pv ? order.indexOf(pv) + 1 : 0, 0, k); /* 새로 생긴 칸은 기본 순서 자리에 (맨 끝 X) */ }); const f = a => (a || []).filter(k => ks.includes(k)), hide = f(c.hide), fM = f((c.forceM || []).concat(c.force || [])), fP = f((c.forceP || []).concat(c.force || [])); const own = layMobOwn(t); return { order, hide, fM, fP, hm: [...new Set((own ? f(own) : hide.concat(f(c.hideM))).concat(fM))], hp: [...new Set(hide.concat(f(c.hideP), fP))], hmShared: [...new Set(hide.concat(f(c.hideM)))], hpOwn: [...new Set(hide.concat(f(c.hideP)))] }; };   // fM · fP: 서버관리자가 '모든 기기(휴대폰)' · '모든 기기(PC)'에서 끈 칸 — 아이디 · 기기 상관없이 늘 숨겨요   // hm: 휴대폰(이 기기 설정이 있으면 그것) · hp: PC(공용)
