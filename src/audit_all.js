@@ -12,7 +12,7 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
   await p.evaluate(new Function(MOCK));
   await p.evaluate(() => { document.body.classList.add('fbmode', 'is-admin'); });
   await p.click('.tab[data-t=run]'); await p.evaluate(r => window.__rows = r, require(require('path').join(__dirname, 'test', 'anon.json')).orig); await p.setInputFiles('#file', { name: 'a.csv', buffer: Buffer.from('x') }); await p.waitForTimeout(500);
-  const issues = [], widths = {};
+  const issues = [], widths = {}; let shotN = 0;
   const check = async (name, scope) => { await p.waitForTimeout(220); const r = await p.evaluate(([W, scope]) => { const out = [];
     if (document.documentElement.scrollWidth > W + 1) out.push('PAGE 가로 스크롤 ' + document.documentElement.scrollWidth);
     const root = scope ? document.querySelectorAll(scope) : document.querySelectorAll('section:not(.hidden), header.top, .tabbar, .pagehead, .modal:not(.hidden), .crm-drawer, #acbox');
@@ -40,6 +40,12 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
       const lines = []; kids.forEach(k => { const q = k.getBoundingClientRect(), cy = (q.top + q.bottom) / 2; const ln = lines.find(l => Math.abs(l.cy - cy) < Math.max(8, q.height / 2)); if (ln) ln.k.push([k, q]); else lines.push({ cy, k: [[k, q]] }); });
       if (lines.length < 2) return; const last = lines[lines.length - 1]; if (last.k.length !== 1 || lines[lines.length - 2].k.length < 2) return; const [k, q] = last.k[0];
       if (q.width < 40) out.push('ALONE ' + k.tagName + '.' + String(k.className).slice(0, 20) + ' 혼자 아랫줄 "' + (k.textContent || '').trim().slice(0, 10) + '" (' + String(e.className).slice(0, 20) + ')'); }));
+    // 줄 맞춤: 같은 목록(같은 이름의 줄 3개 이상, 폭 같음)에서 줄 끝 아이콘 · 버튼(마지막 칸) 오른쪽 끝이 줄마다 다른 것 (사용자 요청 2026-12-13 '정렬 체크')
+    root.forEach(R => R.querySelectorAll('*').forEach(par => { const ch = [...par.children].filter(k => { const c = getComputedStyle(k); return c.display !== 'none' && c.visibility !== 'hidden' && k.getBoundingClientRect().height > 0 && /flex|grid/.test(c.display) && (c.flexDirection || 'row') === 'row'; }); if (ch.length < 3) return;
+      const by = {}; ch.forEach(k => { const key = k.tagName + '.' + String(k.className).split(' ').filter(c => !/^(on|sel|active|done|wait|open|has|k-|is-|st-|t-|c-|lv|g\d)/.test(c)).join('.'); (by[key] = by[key] || []).push(k); });
+      Object.entries(by).forEach(([key, ks]) => { if (ks.length < 3) return; const ws = ks.map(k => Math.round(k.getBoundingClientRect().width)); if (Math.max(...ws) - Math.min(...ws) > 2) return;
+        const ends = ks.map(k => { const last = [...k.children].filter(x => { const c = getComputedStyle(x); return c.display !== 'none' && c.visibility !== 'hidden' && c.position !== 'absolute' && x.getBoundingClientRect().width > 0; }).pop(); if (!last) return null; const q = last.getBoundingClientRect(), kq = k.getBoundingClientRect(); if (q.top > kq.top + kq.height * 0.6 && kq.height > 60) return null; return Math.round(kq.right - q.right); }).filter(v => v !== null);
+        if (ends.length >= 3) { const mx = Math.max(...ends), mn = Math.min(...ends); if (mx - mn > 4 && mn < 40) out.push('ROW ' + key.slice(0, 30) + ' 줄 끝 자리 다름 ' + mn + '~' + mx + 'px'); } }); }));
     // 겹침: 글자 · 버튼끼리 서로 겹치는지 (지도 · 달력 그림 안은 빼고)
     const L = []; root.forEach(R => R.querySelectorAll('*').forEach(e => { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .2) return; if (!e.offsetParent && cs.position !== 'fixed') return;
       if (e.closest('.geo-map,.wmap,svg,.cd-cal,.hm-ring,.crm-chart,.hmdg,.sg-ghost,#acbox,.tabs,.tab,.hmx,.hmsz,.subtabs')) return; const dc = e.closest('details:not([open])'); if (dc && !e.closest('summary')) return;
@@ -53,7 +59,9 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
       const ix = Math.min(ra.right, rc.right) - Math.max(ra.left, rc.left), iy = Math.min(ra.bottom, rc.bottom) - Math.max(ra.top, rc.top);
       if (ix > 4 && iy > 4 && ix * iy > 0.25 * Math.min(ra.width * ra.height, rc.width * rc.height)) out.push('OVER "' + (a.textContent || a.tagName).trim().slice(0, 14) + '" × "' + (c.textContent || c.tagName).trim().slice(0, 14) + '"'); }
     const sec = document.querySelector('section:not(.hidden)'); return { out: [...new Set(out)].slice(0, 12), w: sec ? Math.round(sec.getBoundingClientRect().width) : 0 }; }, [W, scope || null]);
-    if (r.out.length) issues.push([name, r.out]); return r.w; };
+    if (r.out.length) issues.push([name, r.out]);
+    if (process.env.SHOT && !scope) { try { const fs = require('fs'); fs.mkdirSync(process.env.SHOT, { recursive: true }); await p.screenshot({ path: process.env.SHOT + '/' + W + (DARK ? 'd' : '') + '_' + String(++shotN).padStart(3, '0') + '_' + name.replace(/[\/ ·]+/g, '-') + '.png', fullPage: true }); } catch (e) {} }
+    return r.w; };
   const tab = async t => { await p.evaluate(t => document.querySelector(`.tab[data-t=${t}]`).click(), t); await p.waitForTimeout(250); };   // 메뉴가 화면을 따라 움직여서(snavFollow) 직접 눌러요
   for (const t of ['home', 'run', 'sum', 'stock', 'crm', 'issue', 'hist', 'market', 'rules']) {
     await tab(t); if (t === 'rules') await p.evaluate(() => $('v-rules').classList.remove('locked'));
