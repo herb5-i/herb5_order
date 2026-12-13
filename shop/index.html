@@ -1388,8 +1388,12 @@ html.dark .iss-tabs button.on{background:var(--acc);box-shadow:none}
 html.dark .ik-b small{background:rgba(255,255,255,.08)}html.dark .ik-b.on small{color:#1a1a1a}
 html.dark .ik-a{--ikc:#e6e1d6;--ikb:rgba(255,255,255,.08)}html.dark .ik-i{--ikc:#7fd09a;--ikb:rgba(108,192,139,.15)}html.dark .ik-c{--ikc:#c4c9cf;--ikb:rgba(200,205,210,.12)}html.dark .ik-r{--ikc:#f0a07f;--ikb:rgba(240,140,100,.14)}html.dark .ik-e{--ikc:#8db8f0;--ikb:rgba(100,150,230,.15)}html.dark .ik-p{--ikc:#f0c58c;--ikb:rgba(214,150,70,.16)}
 .iss-adds{display:flex;gap:8px;flex:none}
-.iss-add.iss-addp{background:var(--card);color:#9a5a12;border:1.5px solid #ead7bd;box-shadow:none}.iss-add.iss-addp svg{width:20px;height:20px}
-html.dark .iss-add.iss-addp{color:#f0c58c;border-color:rgba(214,150,70,.35)}
+.iss-kseg{display:flex;gap:4px;padding:4px;margin:0 0 12px;border-radius:13px;background:#efe9dd}.iss-kseg.hidden{display:none}
+.iss-kseg button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:9px 6px;background:none;font:500 14px var(--body);color:var(--mute);cursor:pointer;white-space:nowrap}
+.iss-kseg button svg{width:16px;height:16px;flex:none}
+.iss-kseg button.on{background:var(--card);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}.iss-kseg button.on[data-isskseg=item]{color:#2f7d55}.iss-kseg button.on[data-isskseg=parcel]{color:#9a5a12}
+html.dark .iss-kseg{background:rgba(255,255,255,.06)}html.dark .iss-kseg button.on[data-isskseg=item]{color:#7fd09a}html.dark .iss-kseg button.on[data-isskseg=parcel]{color:#f0c58c}
+
 .iss-dgh{margin:12px 2px 2px;font:700 14.5px var(--body);color:var(--mute)}
 .iss-e1{padding:12px 10px}
 .iss-card.ir{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:14px}
@@ -5291,7 +5295,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="iss-row">
       <div class="iss-side"><div class="card iss-calcard"><div id="isscal"></div><button type="button" class="iss-monb" id="iss-monb">이번 달 전체 보기</button></div><div class="card iss-kinds" id="iss-kinds" role="tablist" aria-label="이슈 종류"></div></div>
       <div class="card iss-daycard">
-        <div class="iss-dh"><div><h2 id="iss-dt"></h2></div><span class="iss-adds"><button class="iss-add iss-addi iss-addp" id="iss-addp" type="button" aria-label="택배 사고 적기" title="택배 사고 적기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4A1 1 0 0 0 17.5 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></button><button class="iss-add" id="iss-addbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>이슈 적기</button></span></div>
+        <div class="iss-dh"><div><h2 id="iss-dt"></h2></div><span class="iss-adds"><button class="iss-add" id="iss-addbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>이슈 적기</button></span></div>
         <div class="iss-pf hidden" id="iss-pf"></div>
         <div class="iss-items" id="iss-items"></div>
       </div>
@@ -5305,6 +5309,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
       <div class="iss-ord hidden" id="iss-ord"></div>
       <div class="iss-proc hidden" id="iss-proc"></div>
       <div class="iss-rw hidden" id="iss-rw"></div>
+      <div class="iss-kseg hidden" id="iss-kseg" role="tablist" aria-label="무엇을 적을까요"><button type="button" role="tab" data-isskseg="item"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1"/></svg>품목 이슈</button><button type="button" role="tab" data-isskseg="parcel"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4A1 1 0 0 0 17.5 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>택배 사고</button></div>
       <form class="iss-form" id="iss-form" autocomplete="off">
         <input id="iss-item" data-ac="1" autocomplete="off" placeholder="품목 (예: 로즈마리)" required>
         <textarea id="iss-text" rows="3" placeholder="어떤 이슈였는지 적어 주세요 (예: 잎 끝 갈변 · 3팩 교환)"></textarea>
@@ -7341,12 +7346,18 @@ function issOpenModal(item) {
   const PC = issCat === 'parcel'; $('iss-mt').textContent = item ? item : PC ? '택배 사고 적기' : '새 이슈 적기';
   $('iss-item').placeholder = PC ? '송장번호 · 송장 사진을 붙이면 자동으로 적어요' : '품목 (예: 로즈마리)'; $('iss-pimg').classList.add('hidden'); $('iss-pdir').classList.add('hidden'); wbAuto = false;
   $('iss-item').value = item || ''; $('iss-item').classList.toggle('hidden', !!item);
+  issKSeg(!item && (issCat === 'item' || issCat === 'parcel'));
   $('iss-text').value = ''; $('iss-msg').textContent = ''; $('iss-save').textContent = '저장'; issPend = []; renderPend();
   renderIssList();
   $('issModal').classList.remove('hidden'); if (!item) issSel = ''; issDockPlace();
   setTimeout(() => { if ($('issModal').classList.contains('iss-m')) { $('issModal').querySelector('.iss-mbox').scrollTop = 0; return; }   // 휴대폰 자세히 창: 위부터 보여 주고 글자판은 안 띄워요
     const f = item ? $('iss-text') : $('iss-item'); if ($('issModal').classList.contains('iss-dk') && innerWidth >= 860) f.focus({ preventScroll: true }); else f.focus(); if ($('issModal').classList.contains('iss-dk')) $('issModal').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 50);
 }
+function issKSeg(on) {   // 새 이슈 적기: 맨 위 [품목 이슈 | 택배 사고] (사용자 요청 2026-12-13 미리보기 2번 · 버튼은 하나)
+  const b = $('iss-kseg'); if (!b) return; b.classList.toggle('hidden', !on); if (!on) return;
+  b.querySelectorAll('[data-isskseg]').forEach(x => { const o = x.dataset.isskseg === issCat; x.classList.toggle('on', o); x.setAttribute('aria-selected', o); });
+  const PC = issCat === 'parcel'; $('iss-mt').textContent = PC ? '택배 사고 적기' : '새 이슈 적기';
+  $('iss-item').placeholder = PC ? '송장번호 · 송장 사진을 붙이면 자동으로 적어요' : '품목 (예: 로즈마리)'; $('iss-text').placeholder = PC ? '어떤 일이었는지 적어 주세요 (예: 상자 밑부분이 깨져서 옴)' : '어떤 이슈였는지 적어 주세요 (예: 잎 끝 갈변 · 3팩 교환)'; }
 function renderIssList() {
   const arr = issModalItem ? issOfDay(issDay).filter(x => x.item === issModalItem).reverse() : [];
   $('iss-list').innerHTML = arr.map(x => `<div class="iss-note ${issEditId === x.id ? 'editing' : ''}"><p>${x.cat === 'claim' ? `<b class="iss-who" style="display:block">${esc(claimWho(x) || '이름 모름')}</b>${claimPosLine(x) ? `<b class="iss-pos">${esc(claimPosLine(x))}</b>` : ''}<span style="display:block;height:6px"></span>` : ''}${esc(x.text).replace(/\n/g, '<br>')}</p>${x.cat === 'claim' && claimOid(x) ? `<div class="iss-cord" data-cord="${esc(claimOid(x))}|${esc(x.oic || '')}">${claimOrdHtml(claimOid(x), x.oic || '')}</div>` : ''}${x.ph && x.ph.length ? `<div class="iss-phs">${photoThumbs(x.ph)}</div>` : ''}<div class="iss-nf"><small>${esc(hhmm(x.at))}${x.by ? ' · ' + esc(x.by) : ''}</small><span><button class="ibtn sm" type="button" data-issedit="${x.id}" title="고치기" aria-label="고치기">${IC.edit}</button><button class="ibtn sm" type="button" data-issdel="${x.id}" title="지우기" aria-label="지우기">${IC.trash}</button></span></div></div>`).join('');
@@ -7496,13 +7507,13 @@ document.addEventListener('click', async e => {
   const dd = t.closest('[data-issday]'); if (dd) { issDay = issLD = dd.dataset.issday; issMon = false; if (!$('issModal').classList.contains('hidden')) issClose(); renderIssue(); if (innerWidth < 860) $('iss-items').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const tp = t.closest('[data-isstop]'); if (tp) { const k = tp.dataset.isstop; if (k === issTop()) return; if (!$('issModal').classList.contains('hidden')) issClose(); issCat = k === 'prod' ? 'claim' : 'item'; renderIssue(); if (k === 'prod') claimSync(); return; }
   const pf = t.closest('[data-isspf]'); if (pf) { issPF = pf.dataset.isspf; renderIssue(); return; }
+  const ks = t.closest('[data-isskseg]'); if (ks) { const k = ks.dataset.isskseg; if (k !== issCat) { issCat = k; $('iss-item').value = ''; wbAuto = false; $('iss-msg').textContent = ''; try { renderIssOrd(); } catch (er) {} issKSeg(true); $('iss-item').focus(); } return; }
   const kf = t.closest('[data-isskf]'); if (kf) { issKF = kf.dataset.isskf; if (issCat === 'review') issCat = 'item'; if (!$('issModal').classList.contains('hidden')) issClose(); renderIssue(); return; }
   if (t.closest('#iss-monb')) { issMon = !issMon; if (!$('issModal').classList.contains('hidden')) issClose(); renderIssue(); return; }
   const pim = t.closest('[data-issimg]'); if (pim) { if (pim.dataset.issimgday) { issCat = 'parcel'; issDay = pim.dataset.issimgday; } return issParcelImg(pim.dataset.issimg, pim); }
   const cd = t.closest('[data-isscard]'); if (cd && !t.closest('[data-phview],a,button')) { const k = cd.dataset.isscard; if (issSel === k && !$('issModal').classList.contains('hidden')) { issClose(); issDockPlace(); return; }
     issCat = cd.dataset.iccat; issDay = cd.dataset.icday; issSel = k; issOpenModal(cd.dataset.icitem); if (innerWidth >= 860) { renderIssue(); const c = document.querySelector('.iss-card.ic2.sel'); if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } return; }
   if (t.closest('#iss-addbtn')) { issCat = issKF === 'parcel' ? 'parcel' : 'item'; issDay = issMon ? issDay : issLD || issDay; return issOpenModal(null); }
-  if (t.closest('#iss-addp')) { issCat = 'parcel'; issDay = issMon ? issDay : issLD || issDay; return issOpenModal(null); }
   if (t.closest('#iss-pimg')) return issParcelImg();
   if (t.closest('#iss-pdir')) return issParcelDir(null, t.closest('#iss-pdir'));
   const pdr = t.closest('[data-issdir]'); if (pdr) { if (pdr.dataset.issimgday) { issCat = 'parcel'; issDay = pdr.dataset.issimgday; } return issParcelDir(pdr.dataset.issdir, pdr); }
