@@ -34,6 +34,12 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
       if (cs.display.includes('flex') && cs.flexDirection === 'row' && cs.flexWrap === 'nowrap' && boxes.length > 1) { const ys = boxes.map(x => (x.top + x.bottom) / 2); if (Math.max(...ys) - Math.min(...ys) > 8) out.push('WRAP ' + nm); }
       const ic = e.querySelector(':scope > svg, :scope > .ic, :scope > img'); if (ic && boxes.length && cs.flexDirection !== 'column' && cs.display !== 'grid') { const q = ic.getBoundingClientRect(); const cy = (q.top + q.bottom) / 2; if (q.height > 2 && !boxes.some(x => cy >= x.top - 3 && cy <= x.bottom + 3)) out.push('ICON ' + nm); }
     }));
+    // 정렬: 줄바꿈 되는 칸에서 작은 아이콘(› · ✕ 등)만 혼자 다음 줄로 떨어진 것 (사용자 요청 2026-12-13 '정렬 안 맞는 거')
+    root.forEach(R => R.querySelectorAll('*').forEach(e => { const cs = getComputedStyle(e); if (!cs.display.includes('flex') || cs.flexWrap !== 'wrap' || cs.flexDirection !== 'row') return; if (!e.offsetParent && cs.position !== 'fixed') return;
+      const kids = [...e.children].filter(k => { const c = getComputedStyle(k); if (c.display === 'none' || c.visibility === 'hidden' || /absolute|fixed/.test(c.position)) return false; const q = k.getBoundingClientRect(); return q.width > 0 && q.height > 0; }); if (kids.length < 3) return;
+      const lines = []; kids.forEach(k => { const q = k.getBoundingClientRect(), cy = (q.top + q.bottom) / 2; const ln = lines.find(l => Math.abs(l.cy - cy) < Math.max(8, q.height / 2)); if (ln) ln.k.push([k, q]); else lines.push({ cy, k: [[k, q]] }); });
+      if (lines.length < 2) return; const last = lines[lines.length - 1]; if (last.k.length !== 1 || lines[lines.length - 2].k.length < 2) return; const [k, q] = last.k[0];
+      if (q.width < 40) out.push('ALONE ' + k.tagName + '.' + String(k.className).slice(0, 20) + ' 혼자 아랫줄 "' + (k.textContent || '').trim().slice(0, 10) + '" (' + String(e.className).slice(0, 20) + ')'); }));
     // 겹침: 글자 · 버튼끼리 서로 겹치는지 (지도 · 달력 그림 안은 빼고)
     const L = []; root.forEach(R => R.querySelectorAll('*').forEach(e => { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .2) return; if (!e.offsetParent && cs.position !== 'fixed') return;
       if (e.closest('.geo-map,.wmap,svg,.cd-cal,.hm-ring,.crm-chart,.hmdg,.sg-ghost,#acbox,.tabs,.tab,.hmx,.hmsz,.subtabs')) return; const dc = e.closest('details:not([open])'); if (dc && !e.closest('summary')) return;
