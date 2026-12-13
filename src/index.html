@@ -1363,12 +1363,13 @@ html.dark .iss-nth{color:#7fd09a;background:rgba(108,192,139,.16)}
 .iss-det{margin:0 0 12px}
 .iss-card.ic2{display:block;padding:0;background:var(--card);overflow:hidden;border-color:#efe3d6}
 .ic-top{display:flex;gap:12px;align-items:flex-start;padding:13px 16px 11px;background:linear-gradient(160deg,#fffaf5,#fbefe5);border-bottom:1px solid #f1e3d6}
-.ic-tl{flex:1;display:grid;gap:4px;min-width:0}
+.ic-tl{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
 .ic-t1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ic-t1 b{font-size:16.5px;letter-spacing:-.01em}
 .ic-t1 .iss-ct{margin-right:0}
 .ic-qty{font-size:12.5px;font-weight:700;background:#fff;border:1px solid #eadfce;border-radius:8px;padding:0 7px}
 .ic-t2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.ic-t2>.nw{max-width:100%;white-space:normal}
 .ic-ch{font-size:11.5px;font-weight:700;border-radius:6px;padding:0 6px;white-space:nowrap;color:#fff}
 .ic-ch.np{background:#0CA678}.ic-ch.ss{background:#1971C2}.ic-ch.cp{background:#E03131}.ic-ch.sf{background:#F59F00}
 .ic-st{font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;flex:none}
@@ -6754,7 +6755,7 @@ function issClaimParse(t) {   // '취소 신청 · 네이버페이 · 주문 …
     else if (!out.qty && /(\d+)개\s*$/.test(l) && l.length < 60) out.qty = l.replace(/^옵션\s*/, ''); else if (l.trim()) out.rest.push(l); });
   return out; }
 function issCardHtml(k, arr, full) {   // 상품 이슈 카드: 무슨 일 → 사유 → 손님 | 주문 → 처리 (사용자 요청 2026-12-04) · full = 휴대폰 팝업 위쪽 자세히
-  const x = arr[0], cat = x.cat || 'item', it = x.item, mon = issMon ? esc(fmtDay(x.day)) + ' · ' : '', tm = v => [v.by, hhmm(v.at)].filter(Boolean).map(esc).join(' · ');
+  const x = arr[0], cat = x.cat || 'item', it = x.item, mon = issMon ? esc(fmtDay(x.day)) + ' · ' : '', tm = v => [v.by, hhmm(v.at)].filter(Boolean).map(t => '<span class="nw">' + esc(t) + '</span>').join(' · ');
   const kk = cat === 'claim' ? ({ 취소: 'c', 반품: 'r', 교환: 'e' })[x.ctype] || 'm' : cat === 'parcel' ? 'p' : 'i';
   const tag = cat === 'claim' ? `<i class="iss-ct iss-ct-${kk}">${esc(x.ctype || '메모')}</i>` : cat === 'parcel' ? '<i class="iss-ct iss-ct-p">택배 사고</i>' : '';
   const notes = arr.slice().sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))).filter(v => (v.text || '').trim());

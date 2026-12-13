@@ -60,7 +60,7 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
       if (ix > 4 && iy > 4 && ix * iy > 0.25 * Math.min(ra.width * ra.height, rc.width * rc.height)) out.push('OVER "' + (a.textContent || a.tagName).trim().slice(0, 14) + '" × "' + (c.textContent || c.tagName).trim().slice(0, 14) + '"'); }
     const sec = document.querySelector('section:not(.hidden)'); return { out: [...new Set(out)].slice(0, 12), w: sec ? Math.round(sec.getBoundingClientRect().width) : 0 }; }, [W, scope || null]);
     if (r.out.length) issues.push([name, r.out]);
-    if (process.env.SHOT && !scope) { try { const fs = require('fs'); fs.mkdirSync(process.env.SHOT, { recursive: true }); await p.screenshot({ path: process.env.SHOT + '/' + W + (DARK ? 'd' : '') + '_' + String(++shotN).padStart(3, '0') + '_' + name.replace(/[\/ ·]+/g, '-') + '.png', fullPage: true }); } catch (e) {} }
+    if (process.env.SHOT) { try { const fs = require('fs'); fs.mkdirSync(process.env.SHOT, { recursive: true }); await p.screenshot({ path: process.env.SHOT + '/' + W + (DARK ? 'd' : '') + '_' + String(++shotN).padStart(3, '0') + '_' + name.replace(/[\/ ·]+/g, '-') + '.png', fullPage: true }); } catch (e) {} }
     return r.w; };
   const tab = async t => { await p.evaluate(t => document.querySelector(`.tab[data-t=${t}]`).click(), t); await p.waitForTimeout(250); };   // 메뉴가 화면을 따라 움직여서(snavFollow) 직접 눌러요
   for (const t of ['home', 'ai', 'run', 'sum', 'stock', 'crm', 'issue', 'hist', 'ana', 'market', 'rules']) {
