@@ -2198,7 +2198,8 @@ html.dark .hw-pin{background:rgba(26,31,28,.94)}html.dark .hw-pin b{color:#e4e9e
 #hcal .sdots{display:flex;gap:3px;justify-content:center;height:6px;margin-top:1px}#hcal .sdots i{width:6px;height:6px;border-radius:50%}#hcal .sdots .di{background:#4c8a5b}#hcal .sdots .do{background:#e7859c}#hcal .hd.on .sdots .di{background:#d9f2cf}#hcal .hd.on .sdots .do{background:#ffd3de}
 .hdrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start;margin:16px 0}.hdrow > .card{margin:0;min-width:0}.hdrow .stkhistrow{display:block}
 /* 날짜별 기록 = 왼쪽 목차 + 접는 칸 (사용자 요청 2026-12-13 미리보기 2-2) · PC ≥1000px: 왼쪽 목차 + 달력(따라 내려옴) | 오른쪽 날짜 띠 → 집계 → 재고 변동 → 판매 변경 → 기간 통계 · 휴대폰: 날짜 띠(📅 = 달력 열기) + 칩 → 접는 칸 */
-#v-hist[data-cur="days"]{display:grid;grid-template-columns:minmax(0,1fr);column-gap:16px;align-items:start;align-content:start}
+#v-hist[data-cur="days"]:not(.hidden){display:grid}
+#v-hist[data-cur="days"]{grid-template-columns:minmax(0,1fr);column-gap:16px;align-items:start;align-content:start}
 #v-hist[data-cur="days"]>*{grid-column:1/-1;min-width:0}
 #v-hist[data-cur="days"]>nav{order:-2}
 #v-hist[data-cur="days"]>#hdbar{order:1}#v-hist[data-cur="days"]>.histrow{order:2;display:none}#v-hist[data-cur="days"].hcal-open>.histrow{display:block}#v-hist[data-cur="days"]>#hdrow{order:3}#v-hist[data-cur="days"]>#salehist{order:4}#v-hist[data-cur="days"]>#hstat{order:5}#v-hist[data-cur="days"]>#hchart{order:6}#v-hist[data-cur="days"]>#hprreg{order:7}#v-hist[data-cur="days"]>#c24x{order:8}
