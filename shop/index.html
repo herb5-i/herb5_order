@@ -3608,6 +3608,33 @@ header.top .tabs .tab[data-t=ai]::before{color:var(--acc)}
 #ai-pg .hai-log{flex:1 1 auto;max-height:none;min-height:0}
 #ai-pg>#hai>.hai-in{margin-top:auto}
 #ai-pg>#hai.memo{height:auto;min-height:0}
+/* AI 비서 탭 새 모양 (사용자 요청 2026-12-13 미리보기 '4번 첫 화면 + 2번 대화창'): 대화가 없으면 가운데 큰 입력 칸 + 예시 6칸 · 대화가 생기면 왼쪽 '자주 시키는 일' + 오른쪽 대화 */
+.hai-wel,.hai-ex,.hai-ml,.ai-side{display:none}
+#ai-pg.ai-emp>#hai{height:auto;min-height:calc(100dvh - var(--aitop,150px));justify-content:center;align-items:center;gap:18px;padding:28px 22px}
+#ai-pg.ai-emp>#hai>.hai-hd,#ai-pg.ai-emp>#hai>.hai-log{display:none}
+#ai-pg.ai-emp>#hai>*{width:100%;max-width:760px}
+#ai-pg.ai-emp .hai-wel{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;order:1}
+.hai-wi{width:56px;height:56px;border-radius:18px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.hai-wel b{font-size:26px;font-weight:800;color:var(--ink);line-height:1.3}.hai-ws{font-size:14px;color:var(--mute)}
+#ai-pg.ai-emp #hai-pv{order:2}
+#ai-pg.ai-emp>#hai>.hai-in{order:3;margin:0!important;padding:6px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 10px 24px -18px rgba(40,40,30,.5);align-items:center;box-sizing:border-box}
+#ai-pg.ai-emp .hai-in textarea{border:0!important;box-shadow:none!important;min-height:42px;padding:11px 6px;background:transparent!important;outline:none!important}#ai-pg.ai-emp .hai-in .hai-mic:not(.on){border-color:transparent;background:transparent}
+#ai-pg.ai-emp .hai-in:focus-within{border-color:var(--acc)}
+#ai-pg.ai-emp>#hai>.hai-mode{order:4;margin:0;justify-content:center}
+#ai-pg.ai-emp .hai-ex{display:grid;order:5;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#ai-pg.ai-emp>#hai>.hai-ml{display:flex;order:6;width:auto;max-width:none}
+.hai-ml{align-items:center;gap:6px;border:0;background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px 10px;border-radius:10px;white-space:nowrap}.hai-ml:hover{color:var(--acc)}
+.aex{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:14px;padding:12px;font:inherit;font-size:13px;cursor:pointer;min-width:0}
+.aex:hover{border-color:var(--acc)}.aex>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}.aex b{color:var(--ink);font-size:14px}
+.aex-i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--acc2);color:var(--acc)}
+.aex-i.c1{background:#fdf0e6;color:#b9532a}.aex-i.c2{background:#edf3fc;color:#2f6fd0}
+body.dark .aex-i.c1{background:#3a2a20;color:#f0a27a}body.dark .aex-i.c2{background:#1f2a3a;color:#8db6f0}
+@media(max-width:700px){#ai-pg.ai-emp .hai-ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#ai-pg.ai-emp>#hai{gap:14px;padding:20px 12px}.hai-wel b{font-size:21px}.hai-wi{width:46px;height:46px;border-radius:15px}.aex{padding:10px;gap:8px}.aex-i{width:28px;height:28px}.aex b{font-size:13px}.aex>span:last-child{font-size:12px}}
+@media(max-width:480px){.aex{flex-direction:column;gap:6px}.hws2{display:none}}
+@media(min-width:1000px){#v-ai .ai-pg.ai-sd{max-width:1180px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+ #ai-pg.ai-sd>.ai-side{display:flex;flex-direction:column;gap:2px;position:sticky;top:12px;max-height:calc(100dvh - var(--aitop,150px));overflow:auto;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px}}
+.ai-sg{font-size:12px;font-weight:800;color:var(--mute);padding:10px 10px 4px}.ai-sg:first-child{padding-top:4px}
+.ai-sb{display:flex;gap:10px;align-items:center;width:100%;border:0;border-radius:10px;padding:8px 10px;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}.ai-sb:hover{background:var(--acc2)}.ai-sb .aex-i{width:28px;height:28px;border-radius:8px}
 .hai-fl{display:flex;flex-direction:column;gap:10px;margin:8px 0 2px}
 /* 찾기 결과 = 이슈 카드 모양 (사용자 요청 2026-12-07): 연한 머리 칸(배지 · 이름 · 칩 · 상태 / 쇼핑몰 · 둘째 줄) + 아이콘 줄 + 상세보기 */
 .hai-fc{--h:#2f8f5b;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);cursor:pointer;text-align:left}
@@ -4935,7 +4962,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="hm-w td" id="todo" aria-label="To Do"><div id="td-hd"></div><div class="td-grid" id="td-grid"><div id="td-cal"></div><div class="td-side"><div class="td-nav hidden" id="td-nav"></div><div class="td-tabs" id="td-tabs" role="group" aria-label="To Do 묶음"></div><div class="td-in" id="td-in"><div class="td-in-b" id="tdx-b" role="region" aria-label="할 일 목록"></div></div></div></div></div>
     <div class="hm-w hai" id="hai" role="region" aria-label="AI 비서">
       <div class="hm-wt hai-hd"><span class="hai-t" title="AI 비서"><i aria-hidden="true">AI</i></span><span class="hai-sp"></span><button type="button" class="hai-ib iczno" id="hai-memo" title="개선 메모 쓰기" aria-label="개선 메모 쓰기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M9 9h6M9 13h3"/></svg></button><button type="button" class="hai-ib iczno" id="hai-x" title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-      <div class="hai-mode" id="hai-mode" role="group" aria-label="무엇을 할까요"><button type="button" data-haim="go" aria-pressed="true">📍 바로 가기</button><button type="button" data-haim="ai" aria-pressed="false">🤖 AI 비서</button></div><div class="hai-log" id="hai-log" aria-live="polite"></div>
+      <div class="hai-wel" aria-hidden="true"><span class="hai-wi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><b>무엇을 도와드릴까요?</b><span class="hai-ws">말로 시키면 확인 카드가 나와요<span class="hws2"> · [진행]을 눌러야 바뀌어요</span></span></div><div class="hai-ex" id="hai-ex" aria-label="이렇게 시켜 보세요"></div><button type="button" class="hai-ml" id="hai-ml"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M9 9h6M9 13h3"/></svg>개선 메모 남기기</button><div class="hai-mode" id="hai-mode" role="group" aria-label="무엇을 할까요"><button type="button" data-haim="go" aria-pressed="true">📍 바로 가기</button><button type="button" data-haim="ai" aria-pressed="false">🤖 AI 비서</button></div><div class="hai-log" id="hai-log" aria-live="polite"></div>
       <div class="hai-pv hidden" id="hai-pv" aria-label="올릴 사진"></div><form class="hai-in" id="hai-f" autocomplete="off"><input type="file" id="hai-file" accept="image/*" multiple hidden><button type="button" class="hai-mic iczno" id="hai-pic" title="사진 올리기" aria-label="사진 올리기"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button type="button" class="hai-mic iczno" id="hai-mic" title="말로 하기" aria-label="말로 하기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="hai-q" rows="1" maxlength="1000" placeholder="시킬 일을 적어 주세요" aria-label="AI 비서에게 시키기 · 물어보기"></textarea><button class="hai-snd iczno" id="hai-send" aria-label="보내기" title="보내기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
     </div>
     <div class="hm-w hmfb hidden" id="hmfb">
@@ -4951,7 +4978,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="modal hidden" id="hmAdd" role="dialog" aria-modal="true" aria-label="홈에 추가"><div class="mbox hmabox"><div class="hmf-h"><b>홈에 추가</b><button class="ibtn" type="button" id="hma-close" aria-label="닫기">✕</button></div><div id="hma-body"></div></div></div>
   </section>
 
-  <section id="v-ai" class="hidden"><div class="ai-pg" id="ai-pg"></div></section>
+  <section id="v-ai" class="hidden"><div class="ai-pg" id="ai-pg"><aside class="ai-side" id="ai-side" aria-label="자주 시키는 일"></aside></div></section>
 
   <section id="v-run" class="hidden" data-cur="order">
     <nav class="subtabs" data-subfor="run" role="tablist"><button type="button" role="tab" data-subgo="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>주문 정리</span><i class="sdot"></i></button><button type="button" role="tab" data-subgo="inc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5 6 5.5A1.5 1.5 0 0 1 7.4 4.5h9.2A1.5 1.5 0 0 1 18 5.5l2.5 8V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 13.5H8l1.2 2.2h5.6l1.2-2.2h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>들어온 주문</span><i class="sdot"></i></button></nav>
@@ -11313,7 +11340,7 @@ function hmHostPark() { hmHostInit(); hmfbBack(); ['tdx', 'hai'].forEach(k => { 
 function hmHostPlace() { if (!$('hmg')) return; hmHostInit(); const home = document.body.classList.contains('is-home'), slot = k => document.querySelector('#hmg .hw-host[data-host="' + k + '"]');
   ['tdx', 'hai'].forEach(k => { const el = hmHostEl(k), s = k === 'hai' ? ($('v-ai') && !$('v-ai').classList.contains('hidden') ? $('ai-pg') : null) : slot(k); if (!el || el.closest('#aip')) return; if (s) { if (el.parentNode !== s) s.appendChild(el); } else if (el.parentNode !== hmPark) hmPark.appendChild(el); });
   const ph = hmHostEl('hclock'), s = slot('hclock'); if (ph) { if (home && s) { if (ph.parentNode !== s) s.appendChild(ph); } else if (ph.closest('#hmg') && hmPhSlot) hmPhSlot.parentNode.insertBefore(ph, hmPhSlot.nextSibling); }
-  document.body.classList.toggle('hm-nohd', home && !s); hmAutoRows(); hmfbPlace(); try { haiFitRows(); } catch (e) {} hmScrFix(); }
+  document.body.classList.toggle('hm-nohd', home && !s); hmAutoRows(); hmfbPlace(); try { haiFitRows(); } catch (e) {} try { aiEmp(); } catch (e) {} hmScrFix(); }
 // 개선 메모 (사용자 요청 2026-12-03 '고정 풀고 누르면 밑에'): AI 비서 위젯 바로 아래 줄에 열어요 · 홈 꾸미기 땐 숨김 · 그 밖엔 원래 자리
 let hmfbSlot = null;
 function hmfbBack() { const f = $('hmfb'); if (!f || f.closest('#hai')) return; if (!hmfbSlot) { hmfbSlot = document.createComment('hmfb'); f.parentNode.insertBefore(hmfbSlot, f); } if (f.closest('#hmg')) hmfbSlot.parentNode.insertBefore(f, hmfbSlot.nextSibling); }
@@ -18338,7 +18365,23 @@ function haiPh() { const q = $('hai-q'); if (!q) return; const on = $('hai').cla
 // [📍 바로 가기] [🤖 AI 비서] 칩 (사용자 요청 2026-12-03): 마지막에 고른 칩은 이 기기에 기억 (h5_hai_m)
 // AI 비서 = 따로 탭 (사용자 요청 2026-12-07 '홈화면에 칸을 빼고 옆에 다른 탭들처럼'): #hai 칸을 #ai-pg로 옮겨 와요 (hmHostPlace) · 💬 버튼 창은 그대로 같은 칸을 빌려 써요
 function aiTabGo() { const t = document.querySelector('.tab[data-t="ai"]'); if (t && !t.classList.contains('on')) t.click(); else if (t) aiTabIn(); }
-function aiTabIn() { aiFit(); try { haiPh(); } catch (e) {} const l = $('hai-log'); if (l) l.scrollTop = l.scrollHeight; }
+// 새 모양 (사용자 요청 2026-12-13): 예시를 누르면 [AI 비서]로 바꾸고 입력 칸에 예시 글을 넣어요 (바로 보내지 않아요 · 고쳐서 보내기)
+const AI_IC = { stk: '<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/>', po: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', usr: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', ord: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>', off: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>', td: '<path d="M20 6 9 17l-5-5"/>', memo: '<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M9 9h6M9 13h3"/>' };
+const AI_EX = [['재고', 'stk', '', '재고 빼기 · 더하기', '로즈마리 3개 빼 줘', 1], ['재고', 'po', '', '발주 적기', '바질 발주 2kg 적어 줘', 1], ['주문 · 손님', 'usr', 'c1', '손님 찾기', '○○○ 손님 찾아 줘', 1], ['주문 · 손님', 'ord', 'c1', '주문 찾기', '오늘 주문 중에 ○○○ 주문 찾아 줘', 0], ['주문 · 손님', 'off', 'c1', '품절 · 판매 재개', '애플민트 품절로 바꿔 줘', 1], ['할 일', 'td', 'c2', '할 일 적기', '내일 10시에 발주 전화 할 일 추가해 줘', 1], ['할 일', 'memo', 'c2', '개선 메모', '이런 기능 있었으면 해요', 1]];
+function aiIc(k, c) { return '<span class="aex-i ' + c + '" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + AI_IC[k] + '</svg></span>'; }
+function aiExDraw() { const ex = $('hai-ex'), sd = $('ai-side'); if (ex) ex.innerHTML = AI_EX.filter(x => x[5]).map(x => '<button type="button" class="aex" data-aiex="' + AI_EX.indexOf(x) + '">' + aiIc(x[1], x[2]) + '<span><b>' + x[3] + '</b>' + x[4] + '</span></button>').join('');
+  if (sd) { let g = ''; sd.innerHTML = AI_EX.map((x, i) => (x[0] !== g ? '<div class="ai-sg">' + (g = x[0]) + '</div>' : '') + '<button type="button" class="ai-sb" data-aiex="' + i + '" title="' + x[4] + '">' + aiIc(x[1], x[2]) + '<span>' + (x[1] === 'memo' ? '개선 메모 남기기' : x[3]) + '</span></button>').join(''); } }
+function aiExUse(i) { const x = AI_EX[i]; if (!x) return; const h = $('hai'), q = $('hai-q');
+  if (x[1] === 'memo') { if (!h.classList.contains('memo')) $('hai-memo').click(); q.focus({ preventScroll: true }); return; }
+  if (h.classList.contains('memo')) $('hai-memo').click(); haiMode('ai'); q.value = x[4]; q.dispatchEvent(new Event('input', { bubbles: true })); q.focus({ preventScroll: true });
+  const k = x[4].indexOf('○○○'); if (k >= 0) q.setSelectionRange(k, k + 3); else q.setSelectionRange(q.value.length, q.value.length); }
+function aiEmp() { const pg = $('ai-pg'), h = $('hai'), l = $('hai-log'); if (!pg || !h || !l) return; const inPg = h.parentNode === pg, emp = inPg && !l.children.length && !h.classList.contains('memo');
+  pg.classList.toggle('ai-emp', emp); pg.classList.toggle('ai-sd', inPg && !emp); }
+(() => { aiExDraw(); document.addEventListener('click', e => { const b = e.target.closest('[data-aiex]'); if (b) { e.preventDefault(); aiExUse(+b.dataset.aiex); } });
+  const ml = $('hai-ml'); if (ml) ml.addEventListener('click', () => aiExUse(AI_EX.findIndex(x => x[1] === 'memo')));
+  const l = $('hai-log'); if (l && window.MutationObserver) new MutationObserver(aiEmp).observe(l, { childList: true });
+  const h = $('hai'); if (h && window.MutationObserver) new MutationObserver(aiEmp).observe(h, { attributes: true, attributeFilter: ['class'] }); })();
+function aiTabIn() { aiEmp(); aiFit(); try { haiPh(); } catch (e) {} const l = $('hai-log'); if (l) l.scrollTop = l.scrollHeight; }
 function aiFit() { const pg = $('ai-pg'), v = $('v-ai'); if (!pg || !v || v.classList.contains('hidden')) return; const top = pg.getBoundingClientRect().top + scrollY, nb = document.querySelector('header.top .navs .tabs');   // 화면 남은 높이만큼 (휴대폰 아래 메뉴 빼고)
   const nr = nb && getComputedStyle(nb).position === 'fixed' ? nb.getBoundingClientRect() : null, bot = nr && nr.top > innerHeight / 2 ? innerHeight - nr.top : 0; pg.style.setProperty('--aitop', Math.round(top + bot + 16) + 'px'); }
 addEventListener('resize', () => { try { aiFit(); } catch (e) {} });
