@@ -4353,7 +4353,30 @@ html.dark .sgx-r.amb .sgx-days{color:#f0b54a}
 html.dark .stkpad textarea{background:rgba(255,240,200,.04) repeating-linear-gradient(transparent 0 23px,rgba(255,255,255,.07) 23px 24px);border-color:rgba(242,196,107,.25);background-attachment:local;background-position:0 8px}
 .sgx-side #stkpadcard{margin:0;padding:12px 14px;border-radius:14px;box-shadow:none}
 .sgx-side #stkpadcard .hh{margin-bottom:8px}
-@media(max-width:999px){.sgx-side #stkpadcard{order:3}.sgx-side .sgx-hist{order:4}}
+@media(max-width:999px){.sgx-side #stkpadcard,.sgx-side #stkcalccard{order:3}.sgx-side .sgx-hist{order:4}}
+/* 재고 관리 › 계산기 (사용자 요청 2026-12-13 미리보기 '계산기 1 · 버튼 계산기') — 메모장 바로 아래 · 기기 안에서만 계산 */
+.stkcalc .hh{flex-wrap:nowrap;margin-bottom:8px}.stkcalc .hh h2{display:flex;align-items:center;gap:6px;white-space:nowrap}.stkcalc .pad-ic{width:17px;height:17px;flex:none}
+.stkcalc:focus{outline:none}
+.calc-fold{flex:none;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--mute);font:inherit;font-size:12.5px;cursor:pointer;min-height:32px;padding:0 4px;white-space:nowrap}
+.calc-fold .ar{font-size:10px;transition:transform .15s}.stkcalc.fold .calc-fold .ar{transform:rotate(-90deg)}
+.stkcalc.fold .hh{margin-bottom:0}.stkcalc.fold .calc-body{display:none}
+.calc-disp{background:var(--bg2,#f2f4f1);border-radius:12px;padding:9px 14px;text-align:right;min-width:0}
+html.dark .calc-disp{background:rgba(255,255,255,.05)}
+.calc-ex{font-size:13px;color:var(--mute);min-height:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+.calc-v{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc-v.err{font-size:16px;color:var(--bad);font-weight:700;line-height:35px}
+.calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.calc-keys button{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-variant-numeric:tabular-nums;transition:transform .08s,filter .12s}
+.calc-keys button:active{transform:scale(.96)}.calc-keys button:hover{filter:brightness(.97)}
+.calc-keys button svg{width:20px;height:20px}
+.calc-keys .ck-c{background:var(--bg2,#f2f4f1);color:var(--mute);font-weight:700}html.dark .calc-keys .ck-c{background:rgba(255,255,255,.06)}
+.calc-keys .ck-o{background:var(--acc2);color:var(--acc);border-color:transparent;font-weight:700;font-size:20px}
+.calc-keys .ck-e{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:800;font-size:20px}html.dark .calc-keys .ck-e{color:#06201c}
+.calc-keys .ck-o.on{box-shadow:inset 0 0 0 2px var(--acc)}
+.calc-memo{width:100%;margin-top:8px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.calc-memo svg{width:15px;height:15px;flex:none}.calc-memo:disabled{opacity:.45;cursor:default}
+.sgx-side #stkcalccard{margin:0;padding:12px 14px;border-radius:14px;box-shadow:none}
+@media(max-width:360px){.calc-keys button{height:42px;font-size:17px}.calc-keys{gap:5px}}
 @media(min-width:1000px){.sgx-side:has(#stkpadcard){max-height:calc(100vh - 24px);overflow-y:auto}.sgx-side:has(#stkpadcard) .sgx-hist{max-height:none;overflow:visible}}
 .sgx-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .sgx-done,.sgx-hist{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -5117,6 +5140,14 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
       <div class="hh"><h2><svg class="pad-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>메모장</h2><span class="msg pad-sub">모든 기기 같이</span><span class="sp"></span><button class="ibtn ibtn-acc" type="button" id="pad-save" title="저장" aria-label="메모장 저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z"/><path d="M8.5 4v5h6V4M8.5 20v-6h7v6"/></svg></button></div>
       <textarea id="stk-pad" rows="8" placeholder="계속 남겨 둘 메모를 적어요 (예: 로즈마리 하우스 2번 다음 주 수확 많음)" aria-label="메모장"></textarea>
       <p class="msg pad-msg" id="pad-msg"></p>
+    </div>
+    <div class="card stkcalc" id="stkcalccard" data-sub="cur" tabindex="-1">
+      <div class="hh"><h2><svg class="pad-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg>계산기</h2><span class="sp"></span><button type="button" class="calc-fold" id="calc-fold" aria-expanded="true" aria-controls="calc-body"><span class="ar" aria-hidden="true">▾</span><span class="t">접기</span></button></div>
+      <div class="calc-body" id="calc-body">
+        <div class="calc-disp" aria-live="polite"><div class="calc-ex" id="calc-ex"></div><div class="calc-v" id="calc-v">0</div></div>
+        <div class="calc-keys"><button type="button" class="ck-c" data-calk="C" aria-label="모두 지우기">C</button><button type="button" class="ck-c" data-calk="B" aria-label="한 글자 지우기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"/><path d="m18 9-6 6M12 9l6 6"/></svg></button><button type="button" class="ck-c" data-calk="%" aria-label="퍼센트">%</button><button type="button" class="ck-o" data-calk="/" aria-label="나누기">÷</button><button type="button" class="ck-n" data-calk="7">7</button><button type="button" class="ck-n" data-calk="8">8</button><button type="button" class="ck-n" data-calk="9">9</button><button type="button" class="ck-o" data-calk="*" aria-label="곱하기">×</button><button type="button" class="ck-n" data-calk="4">4</button><button type="button" class="ck-n" data-calk="5">5</button><button type="button" class="ck-n" data-calk="6">6</button><button type="button" class="ck-o" data-calk="-" aria-label="빼기">−</button><button type="button" class="ck-n" data-calk="1">1</button><button type="button" class="ck-n" data-calk="2">2</button><button type="button" class="ck-n" data-calk="3">3</button><button type="button" class="ck-o" data-calk="+" aria-label="더하기">+</button><button type="button" class="ck-n" data-calk="00">00</button><button type="button" class="ck-n" data-calk="0">0</button><button type="button" class="ck-n" data-calk="." aria-label="소수점">.</button><button type="button" class="ck-e" data-calk="=" aria-label="계산">=</button></div>
+        <button type="button" class="calc-memo" id="calc-memo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>메모장에 붙이기</button>
+      </div>
     </div>
     <div class="card stkret" data-sub="cur" id="stkretcard">
       <div class="hh"><h2>입고 · 반송</h2><span class="msg" id="ret-sum"></span><span class="sp"></span><button class="btn sm" type="button" id="ret-copy">목록 복사</button></div>
@@ -12713,10 +12744,54 @@ async function padSave() { clearTimeout(padTimer); const ta = $('stk-pad'), m = 
   if (!padDirty && t === (stkPad().t || '')) return;
   try { await stockWrite(STK_PAD_ID, { kind: 'pad', name: '__pad', t, at: new Date().toISOString(), by: retWho() }); padDirty = false; m.className = 'msg pad-msg'; padRender(); }
   catch (e) { m.className = 'msg pad-msg err'; m.textContent = '메모를 저장하지 못했어요: ' + (e.message || e.code); } }
-function padPark() { const c = $('stkpadcard'), sec = $('v-stock'); if (!c || !sec || c.parentNode === sec || document.activeElement === $('stk-pad')) return; const cur = sec.querySelector(':scope > .stkcur'); if (cur) cur.after(c); else sec.appendChild(c); }
+function padPark() { const c = $('stkpadcard'), k = $('stkcalccard'), sec = $('v-stock'); if (!c || !sec || c.parentNode === sec || document.activeElement === $('stk-pad')) return; const cur = sec.querySelector(':scope > .stkcur'); if (cur) cur.after(c); else sec.appendChild(c); if (k) c.after(k); }
 function padPlace() { const c = $('stkpadcard'), side = document.querySelector('#stklist .sgx-side'); if (!c) return;
-  if (side && c.parentNode !== side) side.appendChild(c);
-  try { const L = layCfg('stock'), mm = L.hm.includes('memo'), pp = L.hp.includes('memo'); c.classList.toggle('lay-off', mm && pp); c.classList.toggle('lay-offm', mm && !pp); c.classList.toggle('lay-offp', pp && !mm); } catch (e) {} }
+  const k = $('stkcalccard'); if (side && c.parentNode !== side) side.appendChild(c); if (side && k && k.previousElementSibling !== c) c.after(k);
+  try { const L = layCfg('stock'); [[c, 'memo'], [k, 'calc']].forEach(([el, id]) => { if (!el) return; const mm = L.hm.includes(id), pp = L.hp.includes(id); el.classList.toggle('lay-off', mm && pp); el.classList.toggle('lay-offm', mm && !pp); el.classList.toggle('lay-offp', pp && !mm); }); } catch (e) {} }
+// 재고 관리 › 계산기 (사용자 요청 2026-12-13 미리보기 '계산기 1 · 버튼 계산기'): 메모장 바로 아래 · 이 기기 안에서만 계산(저장 안 함) · [메모장에 붙이기] = '식 = 답' 한 줄을 메모장 끝에 · ▾ 접기는 기기마다(h5_calc_fold)
+const CALC_OP = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+let calc = { e: '', done: false, r: null, x: '' };
+const calcTok = e => e.match(/\d*\.?\d+|\d+\.|[-+*/]/g) || [];
+function calcEval(e) { const t = calcTok(e.replace(/[-+*/]$/, '')); if (!t.length) return null;
+  const st = [Number(t[0])]; const ops = [];
+  for (let i = 1; i < t.length; i += 2) { const o = t[i], n = Number(t[i + 1]); if (isNaN(n)) break;
+    if (o === '*') st[st.length - 1] *= n; else if (o === '/') { if (n === 0) return NaN; st[st.length - 1] /= n; } else { ops.push(o); st.push(n); } }
+  let v = st[0]; ops.forEach((o, i) => { v = o === '+' ? v + st[i + 1] : v - st[i + 1]; });
+  return Math.round(v * 1e10) / 1e10; }
+const calcNum = n => { if (n === null || n === undefined || isNaN(n)) return ''; return Number(n).toLocaleString('ko-KR', { maximumFractionDigits: 10 }); };
+const calcFmt = e => calcTok(e).map(t => CALC_OP[t] ? ' ' + CALC_OP[t] + ' ' : (/\.$/.test(t) ? calcNum(Number(t)) + '.' : /\.\d*0$/.test(t) ? calcNum(Math.trunc(Number(t))) + t.slice(t.indexOf('.')) : calcNum(Number(t)))).join('') + (/\.$/.test(e) && !/\d\.$/.test(e) ? '' : '');
+function calcRender() { const ex = $('calc-ex'), v = $('calc-v'); if (!ex) return; v.classList.remove('err');
+  if (calc.done) { ex.textContent = calc.x + ' ='; if (isNaN(calc.r)) { v.textContent = '0으로는 못 나눠요'; v.classList.add('err'); } else v.textContent = calcNum(calc.r); }
+  else { const live = /[-+*/]/.test(calc.e.replace(/^-/, '')) ? calcEval(calc.e) : null; ex.textContent = live !== null && !isNaN(live) && /\d$/.test(calc.e) ? '= ' + calcNum(live) : ''; v.textContent = calc.e ? calcFmt(calc.e) : '0'; }
+  const last = calc.e.slice(-1); document.querySelectorAll('.calc-keys .ck-o').forEach(b => b.classList.toggle('on', !calc.done && b.dataset.calk === last));
+  const m = $('calc-memo'); if (m) m.disabled = !(calc.done ? !isNaN(calc.r) : calc.e && /\d/.test(calc.e)); }
+function calcKey(k) { let e = calc.e;
+  if (k === 'C') { calc = { e: '', done: false, r: null, x: '' }; return calcRender(); }
+  if (k === 'B') { if (calc.done) { calc = { e: '', done: false, r: null, x: '' }; } else calc.e = e.slice(0, -1); return calcRender(); }
+  if (k === '=') { const ee = e.replace(/[-+*/.]$/, ''); if (!/\d/.test(ee)) return; const r = calcEval(ee); calc = { e: ee, done: true, r, x: calcFmt(ee) }; return calcRender(); }
+  if ('+-*/'.includes(k)) { if (calc.done) { if (isNaN(calc.r)) return; e = String(calc.r); calc.done = false; }
+    if (!e) { if (k !== '-') return; calc.e = '-'; return calcRender(); }
+    if (/[-+*/]$/.test(e)) { if (e === '-') return; e = e.slice(0, -1); } calc.e = e + k; return calcRender(); }
+  if (k === '%') { if (calc.done) { if (isNaN(calc.r)) return; e = String(calc.r); calc.done = false; } const m = e.match(/(\d*\.?\d+)$/); if (!m) return; calc.e = e.slice(0, -m[1].length) + String(Math.round(Number(m[1]) / 100 * 1e10) / 1e10); return calcRender(); }
+  if (calc.done) { e = ''; calc.done = false; }
+  const cur = (e.match(/(\d*\.?\d*)$/) || ['', ''])[1];
+  if (k === '.') { if (cur.includes('.')) return; e += cur ? '.' : '0.'; }
+  else if (k === '00') { if (!cur) e += '0'; else if (cur !== '0') e += '00'; }
+  else { if (cur === '0') e = e.slice(0, -1); if (cur.replace('.', '').length >= 15) return; e += k; }
+  calc.e = e; calcRender(); }
+function calcMemo() { let x, r; if (calc.done) { if (isNaN(calc.r)) return; x = calc.x; r = calc.r; } else { const ee = calc.e.replace(/[-+*/.]$/, ''); if (!/\d/.test(ee)) return; x = calcFmt(ee); r = calcEval(ee); if (isNaN(r)) return; }
+  const line = /[-+*/]/.test(calc.done ? calc.e.replace(/^-/, '') : calc.e.replace(/^-/, '').replace(/[-+*/.]$/, '')) ? x + ' = ' + calcNum(r) : calcNum(r);
+  const ta = $('stk-pad'); if (!ta) return; ta.value = ta.value.replace(/\s+$/, '') + (ta.value.trim() ? '\n' : '') + line; padDirty = true; padSave(); shareToast('메모장에 넣었어요 · ' + line); }
+function calcFoldSet(f) { const c = $('stkcalccard'), b = $('calc-fold'); if (!c) return; c.classList.toggle('fold', f); b.setAttribute('aria-expanded', String(!f)); b.querySelector('.t').textContent = f ? '펼치기' : '접기'; }
+try { calcFoldSet(localStorage.getItem('h5_calc_fold') === '1'); } catch (e) {}
+$('stkcalccard').addEventListener('click', e => { const k = e.target.closest('[data-calk]'); if (k) { calcKey(k.dataset.calk); $('stkcalccard').focus({ preventScroll: true }); return; }
+  if (e.target.closest('#calc-fold')) { const f = !$('stkcalccard').classList.contains('fold'); calcFoldSet(f); try { localStorage.setItem('h5_calc_fold', f ? '1' : '0'); } catch (er) {} return; }
+  if (e.target.closest('#calc-memo')) calcMemo(); });
+$('stkcalccard').addEventListener('keydown', e => { if (e.target.closest('textarea,input') || e.ctrlKey || e.metaKey || e.altKey) return; let k = e.key;
+  if (k === 'Enter' && e.target.closest('button') && !e.target.closest('[data-calk="="]')) return;
+  if (k === 'Enter') k = '='; else if (k === 'Backspace') k = 'B'; else if (k === 'Escape' || k === 'Delete') k = 'C'; else if (k === 'x' || k === 'X') k = '*'; else if (k === ',') k = '.';
+  if (!/^[0-9.+\-*/%=BC]$/.test(k)) return; if (k === 'C' && e.key === 'Escape' && !calc.e && !calc.done) return; e.preventDefault(); calcKey(k); });
+calcRender();
 document.addEventListener('input', e => { if (e.target.id !== 'stk-pad') return; padDirty = true; const m = $('pad-msg'); m.className = 'msg pad-msg'; m.textContent = '입력 중…'; clearTimeout(padTimer); padTimer = setTimeout(padSave, 1200); });
 document.addEventListener('focusout', e => { if (e.target.id === 'stk-pad' && padDirty) padSave(); });
 document.addEventListener('click', e => { if (e.target.closest('#pad-save')) { padDirty = true; padSave(); } });
@@ -16625,7 +16700,7 @@ const LAY = {
   ai: { n: 'AI 비서', sec: 'v-ai', items: [['chat', 'AI 비서 (대화 · 바로 가기 · 찾기)', '#ai-pg']] },
   run: { n: '정리', sec: 'v-run', items: [['one', '택배 한 번에 (택배 도우미가 있는 PC만)', '#shipone,#shipoff'], ['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 · 내려받기 (주문 표 · 배송 불가 · 서비스 · 카톡 주문 · 농장 택배)', '#rxbox'], ['nship', '결과 칸 › 배송 불가 탭', '#nscard'], ['svc', '결과 칸 › 서비스 탭', '#svccard'], ['kt', '결과 칸 › 카톡 주문 탭', '#ktcard'], ['wxcal', '배송일 · 포장 (날짜 · 지역 기온)', '#wxcal'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard'], ['farm', '결과 칸 › 농장 택배 탭', '#farmcard']] },
   sum: { n: '집계 보기', sec: 'v-sum', items: [['ost', '주문 처리 현황 (맨 위)', '#sumost'], ['slot', '오전 · 오후 · 하루 전체 · 달력', '#sumslot'], ['body', '집계 품목', '#sumbody'], ['top', '올린 파일', '.sumtop']] },
-  stock: { n: '재고 관리', sec: 'v-stock', items: [['cur', '현재 재고 (표 · 입고 · 반송 · 폐기)', '.stkcur'], ['memo', '메모장', '#stkpadcard'], ['sale', '판매 관리 (판매 메뉴)', '#salecard'], ['salelog', '판매 처리 기록 (판매 메뉴)', '#salelogcard']] },
+  stock: { n: '재고 관리', sec: 'v-stock', items: [['cur', '현재 재고 (표 · 입고 · 반송 · 폐기)', '.stkcur'], ['memo', '메모장', '#stkpadcard'], ['calc', '계산기', '#stkcalccard'], ['sale', '판매 관리 (판매 메뉴)', '#salecard'], ['salelog', '판매 처리 기록 (판매 메뉴)', '#salelogcard']] },
   crm: { n: '고객 관리', sec: 'v-crm', items: [['board', '등급 보드 (요약 · 등급 카드 · 기준 고치기)', '#crm-board'], ['list', '손님 목록 · 검색 · 지도', '.crm-search,.crm-bar,.crm-sumrow,#crm-list,#crm-geo'], ['todo', '챙길 손님 (챙길 손님 메뉴)', '#cg-tasks'], ['ai', 'AI 고객상담 (AI 고객상담 메뉴)', '#crm-ai'], ['biz', '거래처 (거래처 메뉴)', '#crm-biz']] },
   market: { n: '시장', sec: 'v-market', items: [['trend', '검색 추이 비교 (검색 추이 메뉴)', '#hmarket'], ['auc', '경매 가격 (경매 가격 메뉴)', '#hauc'], ['cmp', '업체별 비교 (업체별 비교 메뉴)', '#hcmp']] },
   ana: { n: '분석', sec: 'v-ana', items: [['sales', '매출 (매출 메뉴)', '#ana-sales'], ['mall', '쇼핑몰 비교 (쇼핑몰 비교 메뉴)', '#ana-mall,#hmall'], ['prod', '상품 (상품 메뉴)', '#ana-prod'], ['cust', '고객 (고객 메뉴)', '#ana-cust'], ['edit', '수정 (수정 메뉴)', '#ana-edit']] },
