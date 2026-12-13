@@ -4393,6 +4393,54 @@ html.dark .calc-disp{background:rgba(255,255,255,.05)}
 .sgx-hh .sgx-hx{margin-left:auto;width:30px;height:30px}.sgx-hh small{font-size:12px;color:var(--mute);margin-left:6px}
 .sgx-ht2 td.x{white-space:nowrap;text-align:right}.sgx-ht2 td.x .ibtn{width:28px;height:28px}.sgx-del{color:var(--mute)}.sgx-del:hover{color:#d23}
 .sgx-rcb .rc-band{margin:0}
+/* 기능 설명서 · 바뀐 기능 알림 (2026-12-13) */
+.h5help.hidden{display:none!important}.h5help svg{width:16px;height:16px}
+.hp{position:fixed;inset:0;z-index:1300}.hp.hidden,.hpwn.hidden{display:none}
+.hp-bd,.wn-bd{position:absolute;inset:0;background:rgba(20,24,20,.38)}
+.hp-p{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--bg,#f7f4ec);box-shadow:-14px 0 40px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:10px;padding:16px 16px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box}
+html.dark .hp-p{background:#1c231e}
+.hp-hd{display:flex;align-items:center;gap:8px}.hp-hd b{font-size:18px;flex:1;min-width:0}.hp-ic{width:20px;height:20px;color:var(--acc,#2f7d4f)}
+.hp-sch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--mute)}.hp-sch svg{width:16px;height:16px;flex:none}.hp-sch input{flex:1;min-width:0;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;font:inherit;font-size:14px;padding:10px 0!important;margin:0;height:auto;color:var(--ink);outline:0;-webkit-appearance:none;appearance:none}.hp-sch:focus-within{border-color:var(--acc,#2f7d4f)}
+.hp-chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;flex:none}.hp-chips::-webkit-scrollbar{display:none}.hp-ch{flex:none}
+.hp-ch{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}.hp-ch.on{background:var(--acc,#2f7d4f);border-color:var(--acc,#2f7d4f);color:#fff}
+.hp-l{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.hp-cnt{font-size:12px;color:var(--mute);margin:2px 0}.hp-no{font-size:13px;color:var(--mute);padding:14px 2px}
+.hp-c{border:1px solid var(--line);border-radius:14px;background:var(--card);flex:none}.hp-c.open{border-color:var(--acc,#2f7d4f)}
+.hp-ct{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;border:0;background:none;font:inherit;color:var(--ink);text-align:left;padding:11px 13px 6px;cursor:pointer}
+.hp-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.hp-h b{font-size:14.5px}
+.hp-tg{font-style:normal;font-size:11.5px;font-weight:700;color:var(--mute);background:rgba(120,110,90,.12);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.hp-new{font-style:normal;font-size:11px;font-weight:700;color:#1b67b3;background:rgba(25,113,194,.12);border-radius:99px;padding:1px 7px}html.dark .hp-new{color:#8fc0f2}
+.hp-sub{font-size:11.5px;color:var(--mute)}
+.hp-s{font-size:13px;color:var(--mute);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hp-b{padding:0 13px 4px 13px;font-size:13px;line-height:1.6;color:var(--ink)}.hp-b p{margin:4px 0}.hp-b ul{margin:4px 0;padding-left:18px}.hp-b li{margin:2px 0}.hp-b code{font-size:12px;background:rgba(120,110,90,.12);border-radius:4px;padding:0 4px}
+.hp-tr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;font-size:12px;border-top:1px solid var(--line);padding:3px 0}
+.hp-f{display:flex;justify-content:flex-end;padding:0 10px 8px}
+.hp-go,.wn-go{display:inline-flex;align-items:center;gap:2px;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--acc,#2f7d4f);cursor:pointer;white-space:nowrap;padding:4px 2px}.hp-go svg,.wn-go svg{width:14px;height:14px}
+html.dark .hp-go,html.dark .wn-go{color:#86d3a6}
+.hp-news{border:1px solid rgba(25,113,194,.3);background:rgba(25,113,194,.06);border-radius:14px;padding:10px 13px;font-size:13px;flex:none}.hp-news ul{margin:4px 0;padding-left:18px;line-height:1.55}
+.hp-lk{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:#1b67b3;padding:0;cursor:pointer}html.dark .hp-lk{color:#8fc0f2}
+.hp-me{border-top:1px solid var(--line);padding-top:6px;display:flex;flex-direction:column;gap:2px;flex:none}.hp-mt{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink);padding:4px 0;cursor:pointer;text-align:left}.hp-mt svg{width:15px;height:15px;color:var(--mute)}.hp-mt i{margin-left:auto;font-style:normal;color:var(--mute);font-size:12px;font-weight:600}.hp-mt small{font-weight:500;color:var(--mute);font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp-row{display:flex;align-items:center;gap:10px;padding:5px 0}.hp-row>span{flex:1;min-width:0;display:flex;flex-direction:column}.hp-row b{font-size:13.5px}.hp-row small{font-size:11.5px;color:var(--mute);line-height:1.4}
+.hp-mb{display:flex;gap:6px;padding-top:4px}
+.hp-tog{flex:none;width:42px;height:24px;border-radius:99px;border:0;background:#d4cec2;position:relative;cursor:pointer;padding:0}.hp-tog::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.hp-tog[aria-pressed="true"]{background:var(--acc,#2f7d4f)}.hp-tog[aria-pressed="true"]::after{left:21px}
+.hp-tog.sm{width:34px;height:20px}.hp-tog.sm::after{width:14px;height:14px}.hp-tog.sm[aria-pressed="true"]::after{left:17px}
+html.dark .hp-tog{background:#4a524c}
+.hp-adm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}.hp-adm small{font-size:11.5px;color:var(--mute)}
+.hpwn{position:fixed;inset:0;z-index:1310;display:flex;align-items:center;justify-content:center;padding:16px}
+.wn-box{position:relative;width:min(600px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:20px 22px;box-sizing:border-box}
+.wn-top{display:flex;align-items:center;gap:8px}.wn-top>svg{width:22px;height:22px;color:var(--acc,#2f7d4f);flex:none}.wn-top b{font-size:19px;flex:1;min-width:0}
+.wn-s{font-size:13px;color:var(--mute);margin:4px 0 6px}
+.wn-l{list-style:none;margin:0;padding:0}.wn-l li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.wn-n{width:26px;height:26px;border-radius:50%;background:rgba(47,125,79,.12);color:var(--acc,#2f7d4f);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.wn-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.wn-h{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.wn-h b{font-size:14px}.wn-t>span{font-size:13px;color:var(--mute);line-height:1.5}
+.wn-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}.wn-f small{flex:1;min-width:180px;font-size:12px;color:var(--mute)}.wn-b{display:flex;gap:8px}
+@media(max-width:999px){.hpwn{align-items:flex-end;padding:0}.wn-box{width:100%;max-width:620px;border-radius:20px 20px 0 0;max-height:88vh;padding-bottom:calc(18px + env(safe-area-inset-bottom))}.wn-f{flex-direction:column;align-items:stretch}.wn-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.wn-f small{min-width:0}
+  .hp-p{top:auto;height:92vh;width:100%;border-radius:20px 20px 0 0}}
+@media(max-width:480px){.wn-l li{flex-wrap:wrap;row-gap:2px}.wn-t{flex:1 1 calc(100% - 40px)}.wn-go{margin-left:38px}.wn-top b{font-size:17px}.wn-box{padding:16px 16px calc(16px + env(safe-area-inset-bottom))}.wn-b .btn{padding-left:6px;padding-right:6px}}
+@media(max-width:389px){header.top .brand h1{display:none}}
+@media(max-width:379px){.wn-b{grid-template-columns:minmax(0,1fr)!important}}   /* 좁은 휴대폰: 위 버튼(? · 밝기 · 규칙)이 들어가게 로고만 */
+
 @media(max-width:999px){.sgx-hbd{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:1200}.sgx-hpop{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-width:620px;margin:0 auto;z-index:1201;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.2)}.sgx-hpop .sgx-hist{border-radius:18px 18px 0 0;max-height:82vh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}.sgx-hpop .sgx-hist::before{content:'';display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:-4px auto 8px}}
 @media(max-width:480px){.sgx-hbtn .t,.sgx-hbtn .ar,.sgx-hbtn .mo{display:none}.sgx-hbtn{padding:0 8px;gap:4px;height:32px}.stkcur>.hh{gap:6px}}
 @media(max-width:400px){.stkcur>.hh>#stksum{display:none}.stkcur>.hh>h2{margin-right:auto}}
@@ -4820,6 +4868,7 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
     </div>
     <div class="navs">
       <span class="sync" id="syncbadge" title=""></span>
+      <button class="themebtn h5help" id="h5help" type="button" title="기능 설명서 (모든 기능 설명)" aria-label="기능 설명서"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button>
       <button class="themebtn" id="themebtn" type="button" title="화면 밝기: 누를 때마다 자동 → 다크 → 라이트"></button>
       <nav class="tabs" aria-label="화면">
         <button class="tab on" data-t="home" aria-label="홈" title="홈">홈</button>
@@ -5475,6 +5524,19 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
     </div>
   </div>
 </div>
+<!-- 기능 설명서 · 바뀐 기능 알림 (사용자 요청 2026-12-13) -->
+<div class="hp hidden" id="hp"><div class="hp-bd" data-hpx="1"></div><aside class="hp-p" role="dialog" aria-modal="true" aria-labelledby="hp-tt">
+  <div class="hp-hd"><svg class="hp-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M20 19v3H6.5A2.5 2.5 0 0 1 4 19.5"/></svg><b id="hp-tt">기능 설명서</b><button type="button" class="ibtn iczno" id="hp-x" aria-label="설명서 닫기" title="닫기 (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <label class="hp-sch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="hp-q" type="search" autocomplete="off" placeholder="무엇이 궁금해요? (예: 반송, ㅂㅅ)" aria-label="기능 찾기"></label>
+  <div class="hp-chips" id="hp-chips" aria-label="탭 고르기"></div>
+  <div class="hp-l" id="hp-l"></div>
+  <div class="hp-me" id="hp-me"></div>
+</aside></div>
+<div class="hpwn hidden" id="hpwn"><div class="wn-bd"></div><div class="wn-box" role="dialog" aria-modal="true" aria-labelledby="wn-tt">
+  <div class="wn-top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><b id="wn-tt">허브아이가 새로 바뀌었어요</b><button type="button" class="ibtn iczno wn-x" aria-label="닫기" title="닫기 (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <p class="wn-s"></p><ol class="wn-l"></ol>
+  <div class="wn-f"><small>이 알림은 설명서 맨 아래 [내 설정]에서 끌 수 있어요</small><div class="wn-b"><button type="button" class="btn" data-hpgo="base" data-q="">모든 기능 설명 보기</button><button type="button" class="btn pri wn-ok">다 봤어요</button></div></div>
+</div></div>
 
 <script>
 // 정리 로직 (사이트와 테스트에서 함께 씀)
@@ -12560,7 +12622,7 @@ function stockInit(db) {
     try { db.collection('stock').onSnapshot(qs => {
       const next = {}, list = qs.docs || (qs.forEach ? (() => { const a = []; qs.forEach(x => a.push(x)); return a; })() : []);
       list.forEach(d => { const v = d.data(); if (v && v.name) next[d.id] = v; });
-      stock = next; try { ktFromStock(true); } catch (e) {} try { cmpOnStock(); } catch (e) {} try { if (bzOn() && !bzTyping()) bzRender(); bzBadge(); } catch (e) {} if (stkOpen()) renderStock(); homeSoon(); try { c24SyncCheck(); } catch (e) {} try { poRunSoon(); } catch (e) {} try { if ($('v-run') && typeof rxCur !== 'undefined' && rxCur === 'f' && !$('v-run').classList.contains('hidden')) fmRender(); } catch (e) {} if (issOpen()) renderIssue(); if ($('hsales') && !$('v-hist').classList.contains('hidden')) renderSales(); try { if ($('v-sum') && !$('v-sum').classList.contains('hidden') && !shopBusy) renderSum(); } catch (e) {}
+      stock = next; try { ktFromStock(true); } catch (e) {} try { cmpOnStock(); } catch (e) {} try { hpOnStock(); } catch (e) {} try { if (bzOn() && !bzTyping()) bzRender(); bzBadge(); } catch (e) {} if (stkOpen()) renderStock(); homeSoon(); try { c24SyncCheck(); } catch (e) {} try { poRunSoon(); } catch (e) {} try { if ($('v-run') && typeof rxCur !== 'undefined' && rxCur === 'f' && !$('v-run').classList.contains('hidden')) fmRender(); } catch (e) {} if (issOpen()) renderIssue(); if ($('hsales') && !$('v-hist').classList.contains('hidden')) renderSales(); try { if ($('v-sum') && !$('v-sum').classList.contains('hidden') && !shopBusy) renderSum(); } catch (e) {}
       try { if (saleOpen()) renderSaleLog(); renderSaleHist(); } catch (e) {}
     }, () => {}); } catch (e) {}
   } else { try { stock = JSON.parse(localStorage.getItem('herb5_stock') || '{}') || {}; } catch (e) { stock = {}; } setTimeout(() => { try { cmpOnStock(); } catch (e) {} }, 0); }
@@ -17403,6 +17465,113 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
   const qs = String(q || '').replace(/\s+/g, ''), n = String(name || ''); if (!qs) return esc(n);
   for (let a = 0; a < n.length; a++) { if (/\s/.test(n[a])) continue; for (let b = a + 1; b <= n.length; b++) { const part = n.slice(a, b); if (h5Match(part, qs) === 0) { const e = part.replace(/\s+$/, '').length + a; return esc(n.slice(0, a)) + '<mark>' + esc(n.slice(a, e)) + '</mark>' + esc(n.slice(e)); } } }
   return esc(n); }
+// ---- 기능 설명 (사용자 요청 2026-12-13 미리보기 '설명 1 + 2 + 4') ----
+// 바뀐 기능 알림 = H5_NEWS (사이트를 바꿀 때마다 맨 앞에 더해요) · 기능 설명서 = docs/ai_guide.md를 읽어 그대로 보여요
+// 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
+const H5_NEWS = [
+  { id: '2026-12-13', items: [
+    { tab: 'stock', t: '완료 기록이 현재 재고 오른쪽 위 버튼으로 옮겨 갔어요', d: '버튼을 누르면 작은 창으로 열려요 · 관리자는 기록 옆 🗑로 기록만 지울 수 있어요 (재고 숫자는 그대로)', q: '완료 기록' },
+    { tab: 'stock', t: '재고 관리에 메모장 · 계산기가 생겼어요', d: '날짜와 상관없는 메모를 적고, 계산한 식은 [메모장에 붙이기]로 남겨요', q: '계산기' },
+    { tab: 'run', t: '택배 도우미가 꺼져 있으면 켜는 방법이 보여요', d: '정리 › 주문 정리 맨 위 초록 칸 자리에 안내와 [설치 파일 받기]가 나와요', q: '택배 한 번에' },
+    { tab: 'base', t: '화면 위 ? 버튼으로 모든 기능 설명을 볼 수 있어요', d: '찾기 칸 · 탭 칩으로 골라 보고 [이 화면 열기]로 바로 가요 · 이 알림은 설명서 맨 아래 [내 설정]에서 꺼요', q: '' }] }
+];
+const HP_T = { base: '기본', home: '홈', ai: 'AI 비서', run: '정리', sum: '집계', stock: '재고', issue: '이슈', crm: '고객', hist: '기록', ana: '분석', market: '시장', rules: '규칙', shop: '가게 안내', faq: '자주 묻는 질문', word: '용어' };
+const HP_ORD = Object.keys(HP_T);
+const hpMail = () => (typeof fbMail !== 'undefined' && fbMail) ? fbMail : '';
+const hpFb = () => document.body.classList.contains('fbmode');
+const hpIsSuper = () => typeof fbRole !== 'undefined' && fbRole === 'super';
+const hpLoc = () => { try { return JSON.parse(localStorage.getItem('h5_help') || '{}') || {}; } catch (e) { return {}; } };
+function hpCfg(mail) { if (!hpFb()) return hpLoc(); const u = ((stock.helpcfg || {}).u || {}); return u[mail || hpMail()] || {}; }
+const hpOn = k => !hpIsSuper() && hpCfg()[k] !== 0;
+async function hpSet(mail, p) {
+  if (!hpFb()) { const o = Object.assign(hpLoc(), p); try { localStorage.setItem('h5_help', JSON.stringify(o)); } catch (e) {} hpApply(); return; }
+  const v = Object.assign({}, p, { at: new Date().toISOString(), by: hpMail() }), u = {}; u[mail] = v;
+  const d = stock.helpcfg = stock.helpcfg || { kind: 'helpcfg', name: '__helpcfg', u: {} }; d.u = d.u || {}; d.u[mail] = Object.assign({}, d.u[mail] || {}, v); hpApply();
+  try { if (stockDb) await stockDb.doc('stock/helpcfg').set({ kind: 'helpcfg', name: '__helpcfg', u }, { merge: true }); } catch (e) { shareToast('설정을 저장하지 못했어요: ' + ((e && e.message) || e)); } }
+function hpApply() { const b = $('h5help'); if (b) b.classList.toggle('hidden', !hpOn('btn') || (hpFb() && !hpMail()));
+  document.querySelectorAll('[data-hpu]').forEach(t => { const c = hpCfg(t.dataset.hpu)[t.dataset.hpk] !== 0; t.setAttribute('aria-pressed', c); });
+  const pn = $('hp-me'); if (pn && !pn.contains(document.activeElement)) pn.innerHTML = hpMeHtml(); }
+function hpOnStock() { hpApply(); hpWnSoon(); }
+// ---- 1. 바뀐 기능 알림 ----
+const hpNewId = () => H5_NEWS[0] ? H5_NEWS[0].id : '';
+const hpSeen = () => { let s = hpCfg().seen || ''; try { const l = localStorage.getItem('h5_wn_seen') || ''; if (l > s) s = l; } catch (e) {} return s; };
+let hpWnT = null, hpWnDone = false;
+function hpWnSoon() { if (hpWnDone || !hpFb() || !hpMail() || hpIsSuper()) return; clearTimeout(hpWnT); hpWnT = setTimeout(() => {
+  if (hpWnDone || !hpOn('wn') || !hpNewId() || hpSeen() >= hpNewId()) return;
+  if (document.querySelector('.modal:not(.hidden),#hp:not(.hidden)') || !document.body.classList.contains('fbmode')) return hpWnSoon();
+  hpWnDone = true; hpWnOpen(); }, 1800); }
+const hpNews = () => { const s = hpSeen(); const L = H5_NEWS.filter(n => n.id > s); return (L.length ? L : H5_NEWS.slice(0, 1)); };
+function hpWnOpen(all) { const w = $('hpwn'); if (!w) return; const L = all ? H5_NEWS.slice(0, 1) : hpNews(), off = h5TabOff(), its = L.flatMap(n => n.items.map(x => Object.assign({ day: n.id }, x))).filter(x => !off.includes(x.tab));
+  if (!its.length) { hpWnMark(); return; } const d = its[0].day.split('-').map(Number), dd = new Date(d[0], d[1] - 1, d[2]);
+  w.querySelector('.wn-s').textContent = (d[1]) + '월 ' + d[2] + '일 (' + '일월화수목금토'[dd.getDay()] + ') · 바뀐 것 ' + its.length + '가지';
+  w.querySelector('.wn-l').innerHTML = its.map((x, i) => `<li><span class="wn-n" aria-hidden="true">${i + 1}</span><div class="wn-t"><div class="wn-h"><em class="hp-tg">${esc(HP_T[x.tab] || '')}</em><b>${esc(x.t)}</b></div><span>${esc(x.d)}</span></div>${x.q !== undefined ? `<button type="button" class="wn-go" data-hpgo="${esc(x.tab)}" data-q="${esc(x.q)}">${x.q ? '보러 가기' : '설명서 열기'}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>` : ''}</div></li>`).join('');
+  w.classList.remove('hidden'); document.body.classList.add('hpwn-on'); setTimeout(() => { const b = w.querySelector('.wn-ok'); if (b) b.focus({ preventScroll: true }); }, 30); }
+function hpWnMark() { const id = hpNewId(); try { localStorage.setItem('h5_wn_seen', id); } catch (e) {} if (hpFb() && hpMail() && (hpCfg().seen || '') < id) hpSet(hpMail(), { seen: id }); }
+function hpWnClose() { const w = $('hpwn'); if (!w || w.classList.contains('hidden')) return false; w.classList.add('hidden'); document.body.classList.remove('hpwn-on'); hpWnMark(); return true; }
+// ---- 2. 기능 설명서 ----
+let hpData = null, hpBusy = null, hpTab = '', hpOpenId = -1, hpMeOpen = false;
+function hpTabOf(h) { return /^0\.|화면 메뉴|^1\.|^2\./.test(h) ? 'base' : /분석/.test(h) ? 'ana' : /홈/.test(h) ? 'home' : /정리/.test(h) ? 'run' : /집계/.test(h) ? 'sum' : /재고/.test(h) ? 'stock' : /이슈/.test(h) ? 'issue' : /고객/.test(h) ? 'crm' : /기록/.test(h) ? 'hist' : /시장/.test(h) ? 'market' : /규칙/.test(h) ? 'rules' : /가게 안내/.test(h) ? 'shop' : /자주 묻는/.test(h) ? 'faq' : /용어/.test(h) ? 'word' : 'base'; }
+function hpTitle(s) { s = String(s).replace(/^\d+(-\d+)*\.\s*/, '').trim(); const m = s.match(/^(.*?)\s*\(([^()]*)\)\s*$/); return m && m[1] ? [m[1].replace(/\s*[—–-]\s*$/, ''), m[2]] : [s, '']; }
+function hpParse(md) { const out = []; let tab = 'base', cur = null; const push = () => { if (cur && cur.lines.join('').trim()) { cur.id = out.length; cur.text = cur.lines.join(' ').replace(/\*\*|`|\|/g, ''); out.push(cur); } cur = null; };
+  String(md).replace(/\r/g, '').split('\n').forEach(L => { let m;
+    if ((m = L.match(/^## (.+)/))) { push(); tab = hpTabOf(m[1]); const [t, sub] = hpTitle(m[1]); cur = { tab, t, sub, lines: [] }; return; }
+    if ((m = L.match(/^#{3,4} (.+)/))) { push(); const [t, sub] = hpTitle(m[1]); cur = { tab: /AI 비서|개선 메모/.test(t) ? 'ai' : tab, t, sub, lines: [] }; return; }
+    if (tab === 'faq' && (m = L.match(/^\*\*(?:Q\d+\.\s*)?(.+?)\*\*\s*$/))) { push(); cur = { tab, t: m[1], sub: '', lines: [] }; return; }
+    if (/^# |^> |^---\s*$/.test(L)) return; if (cur) cur.lines.push(L); });
+  push(); return out; }
+function hpMd(lines) { let h = '', lv = 0; const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>'), close = n => { while (lv > n) { h += '</ul>'; lv--; } };
+  lines.forEach(L => { const m = L.match(/^(\s*)[-*] (.+)/); if (m) { const n = m[1].length >= 2 ? 2 : 1; while (lv < n) { h += '<ul>'; lv++; } close(n); h += '<li>' + inl(m[2]) + '</li>'; return; }
+    close(0); if (/^\|/.test(L)) { if (/^\|[\s:|-]+\|?\s*$/.test(L)) return; h += '<div class="hp-tr">' + L.split('|').slice(1, -1).map(c => '<span>' + inl(c.trim()) + '</span>').join('') + '</div>'; return; }
+    if (L.trim()) h += '<p>' + inl(L.trim()) + '</p>'; });
+  close(0); return h; }
+const hpSum = c => { const L = c.lines.find(l => l.trim() && !/^\|[\s:|-]+\|?\s*$/.test(l)) || ''; return L.replace(/^\s*[-*] /, '').replace(/^A\.\s*/, '').replace(/\*\*|`/g, '').replace(/^\|/, '').replace(/\|/g, ' · ').trim(); };
+const hpNew = c => { const m = (c.t + ' ' + c.sub + ' ' + c.lines.slice(0, 3).join(' ')).match(/20\d\d-\d\d-\d\d/g); if (!m) return false; const d = m.sort().pop(); return (Date.now() - new Date(d + 'T00:00:00+09:00').getTime()) / 864e5 <= 14; };
+function hpLoad() { if (hpData) return Promise.resolve(hpData); if (hpBusy) return hpBusy;
+  hpBusy = fetch('../docs/ai_guide.md', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => { hpData = hpParse(t); return hpData; }).finally(() => { hpBusy = null; }); return hpBusy; }
+const hpTabs = () => { const off = h5TabOff(); return HP_ORD.filter(k => !off.includes(k) && (hpData || []).some(c => c.tab === k)); };
+function hpCurTab() { let t = navLoc().t; if (t === 'stat') t = 'hist'; return t; }
+function hpOpen(tab) { const w = $('hp'); if (!w) return; hpWnClose(); w.classList.remove('hidden'); document.body.classList.add('hp-on'); hpOpenId = -1; $('hp-q').value = '';
+  $('hp-me').innerHTML = hpMeHtml(); $('hp-l').innerHTML = '<p class="hp-no">설명서를 불러오는 중이에요…</p>'; $('hp-chips').innerHTML = '';
+  hpLoad().then(() => { const T = hpTabs(), c = tab || hpCurTab(); hpTab = T.includes(c) ? c : ''; hpRender(); }).catch(() => { $('hp-l').innerHTML = '<p class="hp-no">설명서를 불러오지 못했어요 · 인터넷 연결을 확인하고 다시 열어 주세요</p>'; });
+  setTimeout(() => { if (matchMedia('(min-width:1000px)').matches) $('hp-q').focus({ preventScroll: true }); else $('hp-x').focus({ preventScroll: true }); }, 40); }
+function hpClose() { const w = $('hp'); if (!w || w.classList.contains('hidden')) return false; w.classList.add('hidden'); document.body.classList.remove('hp-on'); return true; }
+function hpRender() { const T = hpTabs(), q = $('hp-q').value.trim();
+  $('hp-chips').innerHTML = ['', ...T].map(k => `<button type="button" class="hp-ch${k === hpTab && !q ? ' on' : ''}" data-hptab="${k}" aria-pressed="${k === hpTab && !q}">${k ? HP_T[k] : '전체'}</button>`).join('');
+  const on = $('hp-chips').querySelector('.on'); if (on) $('hp-chips').scrollLeft = Math.max(0, on.offsetLeft - 60);
+  hpList(); }
+function hpList() { const q = $('hp-q').value.trim(), T = hpTabs(); let L = (hpData || []).filter(c => T.includes(c.tab)), news = '';
+  if (q) { L = L.map(c => { const a = h5Match(c.t, q), b = a < 0 ? (h5Match(c.sub, q) >= 0 ? 1.5 : h5Match(c.text, q) >= 0 ? 2 : -1) : a; return [b, c]; }).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0]).map(x => x[1]); }
+  else if (hpTab) L = L.filter(c => c.tab === hpTab);
+  else { const off = h5TabOff(), its = H5_NEWS[0] ? H5_NEWS[0].items.filter(x => !off.includes(x.tab)) : []; if (its.length) news = `<div class="hp-news"><b>최근 바뀐 것 · ${esc(H5_NEWS[0].id.slice(5).replace('-', '/'))}</b><ul>${its.map(x => `<li>${esc(x.t)}</li>`).join('')}</ul><button type="button" class="hp-lk" data-hpwn="1">자세히 보기</button></div>`; }
+  const lab = q ? '찾은 기능 ' + L.length + '개' : (hpTab ? HP_T[hpTab] : '전체') + ' · 기능 ' + L.length + '개' + (hpTab && hpTab === hpCurTab() ? ' · 지금 보는 화면' : '');
+  $('hp-l').innerHTML = news + `<p class="hp-cnt">${esc(lab)}</p>` + (L.length ? L.map(c => hpCard(c, q)).join('') : '<p class="hp-no">찾는 기능이 없어요 · 다른 말로 쳐 보세요 (예: 반송, 송장, ㅂㅅ)</p>'); }
+function hpCard(c, q) { const open = c.id === hpOpenId, s = hpSum(c), go = !['base', 'shop', 'faq', 'word'].includes(c.tab);
+  let sn = s; if (q && h5Match(c.t, q) < 0) { const hit = c.lines.map(l => l.replace(/^\s*[-*] /, '').replace(/\*\*|`/g, '').trim()).find(l => l && h5Match(l, q) >= 0); if (hit) sn = hit; }
+  return `<div class="hp-c${open ? ' open' : ''}"><button type="button" class="hp-ct" data-hpc="${c.id}" aria-expanded="${open}"><span class="hp-h"><em class="hp-tg">${esc(HP_T[c.tab])}</em><b>${q ? h5Hilite(c.t, q) : esc(c.t)}</b>${hpNew(c) ? '<em class="hp-new">새로</em>' : ''}</span>${c.sub ? `<small class="hp-sub">${esc(c.sub)}</small>` : ''}${open ? '' : `<span class="hp-s">${q ? h5Hilite(sn, q) : esc(sn)}</span>`}</button>${open ? `<div class="hp-b">${hpMd(c.lines)}</div>` : ''}${go ? `<div class="hp-f"><button type="button" class="hp-go" data-hpgo="${c.tab}" data-q="${esc(c.t)}">이 화면 열기<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>` : ''}</div>`; }
+function hpGo(tab, q) { hpClose(); hpWnClose(); if (tab === 'base' && !q) return hpOpen('');
+  const hit = q ? h5fFind(q).find(x => x.to && x.to.t === tab) : null; if (hit) { try { h5fGo(hit); return; } catch (e) {} }
+  const b = document.querySelector('.tab[data-t="' + tab + '"]'); if (b) b.click(); scrollTo({ top: 0 }); }
+// ---- 4. 아이디마다 켜고 끄기 ----
+const HP_K = [['wn', '바뀐 기능 알림', '사이트가 바뀌면 처음 들어올 때 한 번 알려 줘요'], ['btn', '? 설명서 버튼', '화면 위에 ? 버튼을 보여 줘요 (꺼도 계정 메뉴의 [기능 설명]으로 열 수 있어요)']];
+function hpMeHtml() { if (hpIsSuper()) return '<p class="hp-cnt">서버관리자 아이디는 기능 설명이 안 나와요 · 다른 아이디는 계정 관리에서 켜고 꺼요</p>';
+  const me = hpMail(), on = HP_K.filter(([k]) => hpCfg(me)[k] !== 0).length;
+  return `<button type="button" class="hp-mt" data-hpme="1" aria-expanded="${hpMeOpen}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>내 설정${me && typeof showId === 'function' ? `<small>· ${esc(showId(me))}</small>` : ''}<i>${hpMeOpen ? '접기 ▴' : '켜짐 ' + on + '/' + HP_K.length + ' ▾'}</i></button>` + (hpMeOpen ? HP_K.map(([k, t, d]) => `<div class="hp-row"><span><b>${t}</b><small>${d}</small></span><button type="button" class="hp-tog" data-hpu="${esc(me)}" data-hpk="${k}" aria-pressed="${hpCfg(me)[k] !== 0}" aria-label="${t}"></button></div>`).join('') + '<div class="hp-mb"><button type="button" class="btn sm" data-hpwn="1">최근 바뀐 것 다시 보기</button></div>' : ''); }
+function hpAdmChips(id) { const sup = typeof SUPER_ID !== 'undefined' && typeof idDomain === 'function' && id === SUPER_ID + '@' + idDomain(); if (sup) return '<span class="hp-adm"><small>기능 설명 안 나와요</small></span>';
+  return '<span class="hp-adm"><small>기능 설명</small>' + HP_K.map(([k, t]) => `<button type="button" class="hp-tog sm" data-hpu="${esc(id)}" data-hpk="${k}" aria-pressed="${hpCfg(id)[k] !== 0}" aria-label="${esc(typeof showId === 'function' ? showId(id) : id)} ${t}" title="${t}"></button><small>${k === 'wn' ? '알림' : '? 버튼'}</small>`).join('') + '</span>'; }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#h5help,#hpacct,[data-hpx],#hp-x,[data-hptab],[data-hpc],[data-hpgo],[data-hpu],[data-hpwn],[data-hpme],#hpwn .wn-ok,#hpwn .wn-x,#hpwn .wn-bd'); if (!t) return; const d = t.dataset;
+  if (t.id === 'h5help' || t.id === 'hpacct') { e.preventDefault(); return hpOpen(); }
+  if (d.hpx !== undefined || t.id === 'hp-x') return hpClose();
+  if (t.matches('#hpwn .wn-ok,#hpwn .wn-x,#hpwn .wn-bd')) return hpWnClose();
+  if (d.hpwn) { hpClose(); return hpWnOpen(true); }
+  if (d.hpme) { hpMeOpen = !hpMeOpen; $('hp-me').innerHTML = hpMeHtml(); const b = $('hp-me').querySelector('[data-hpme]'); if (b) b.focus({ preventScroll: true }); return; }
+  if (d.hptab !== undefined) { hpTab = d.hptab; $('hp-q').value = ''; hpOpenId = -1; hpRender(); $('hp-l').scrollTop = 0; return; }
+  if (d.hpc !== undefined) { hpOpenId = hpOpenId === +d.hpc ? -1 : +d.hpc; hpList(); const c = document.querySelector('[data-hpc="' + hpOpenId + '"]'); if (c) c.scrollIntoView({ block: 'nearest' }); return; }
+  if (d.hpgo !== undefined) { if (t.closest('#hpwn')) hpWnClose(); if (d.hpgo === 'base' && !d.q) return hpOpen(''); return hpGo(d.hpgo, d.q); }
+  if (d.hpu !== undefined) { const on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', on); const p = {}; p[d.hpk] = on ? 1 : 0; hpSet(d.hpu || hpMail(), p); return; } });
+document.addEventListener('input', e => { if (e.target.id === 'hp-q') { hpOpenId = -1; document.querySelectorAll('#hp-chips .hp-ch').forEach(b => { const on = !e.target.value.trim() && b.dataset.hptab === hpTab; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); hpList(); $('hp-l').scrollTop = 0; } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (hpWnClose() || hpClose()) { e.stopPropagation(); e.preventDefault(); } return; }
+  if (e.key === 'Enter' && e.target.id === 'hp-q') { const f = document.querySelector('#hp-l [data-hpc]'); if (f) f.click(); } }, true);
+setTimeout(hpApply, 0);
 // ---- 품목 이름표 ----
 function aucGoodsLoad() { if (aucGoods) return Promise.resolve(aucGoods); if (aucGoodsBusy) return aucGoodsBusy;
   try { const v = JSON.parse(localStorage.getItem(AUC_LS + 'goods') || 'null'); if (v && v.at && Date.now() - v.at < 7 * 864e5 && Array.isArray(v.list) && v.list.length > 1000) { aucGoods = v.list; return Promise.resolve(aucGoods); } } catch (e) {}

@@ -156,7 +156,7 @@ function applyRole() {
   document.body.classList.toggle('is-staff', !adm);
   document.body.classList.toggle('is-guest', !adm);
   const a = $('acct'), nm = showId(fbMail);
-  a.innerHTML = `<span class="em">${esc(nm)}</span><span class="rl ${adm ? 'r-adm' : 'r-gst'}">${ROLE_TXT[fbRole]}</span><button class="btn sm" id="logout">로그아웃</button>`;
+  a.innerHTML = `<span class="em">${esc(nm)}</span><span class="rl ${adm ? 'r-adm' : 'r-gst'}">${ROLE_TXT[fbRole]}</span>${fbRole === 'super' ? '' : '<button class="btn sm" id="hpacct" data-hpgo="base" data-q="">기능 설명</button>'}<button class="btn sm" id="logout">로그아웃</button>`;
   a.hidden = false; a.title = nm + ' · ' + ROLE_TXT[fbRole] + (fbHow === 'naver' ? ' · 네이버로 로그인' : '');
   $('logout').onclick = () => fbAuth.signOut();
   setRulesOpen(true);   // 규칙은 게스트도 고칠 수 있어요 (내보내기·가져오기·초기화·계정 관리는 관리자만)
@@ -167,6 +167,7 @@ function applyRole() {
   else { document.querySelectorAll('[data-rsub]').forEach(b => b.classList.toggle('on', b.dataset.rsub === 'rules')); $('v-rules').classList.remove('sub-admin'); }
   try { const r = $('v-rules'); if (r && r.dataset.cur) subSet('rules', r.dataset.cur, true); } catch (e) {}   // 등급이 정해진 뒤 숨긴 칸을 보고 있었으면 주문 정리로
   if (typeof homeSoon === 'function') homeSoon();
+  try { if (typeof hpApply === 'function') hpApply(); if (typeof hpWnSoon === 'function') hpWnSoon(); } catch (e) {}
 }
 // 관리자는 로그인만으로 규칙 관리가 열려요 (화면 비밀번호 대신 계정 권한으로 지켜요)
 const _showLock = showLock;
@@ -182,7 +183,7 @@ function membersInit() {
     list.sort((a, b) => rk(a) - rk(b) || showId(a.id).localeCompare(showId(b.id)));
     const HOW = { naver: ['nv', '네이버로 로그인'], id: ['id', '아이디로 로그인'] };   // 계정 관리에는 어떻게 로그인했는지만 보여요 (사용자 요청 2026-11-30)
     $('mlist').innerHTML = list.map(m => { const s0 = m.id === sup, h = HOW[m.how] || ['no', '아직 로그인 안 함'];
-      return `<tr><td><div class="mwho"><span class="mav ${s0 ? 'sup' : m.role === 'admin' ? 'adm' : 'gst'}">${esc(showId(m.id).slice(0, 1).toUpperCase())}</span><div class="mnm"><b>${esc(showId(m.id))}${m.id === me ? ' <span class="msg">(나)</span>' : ''}</b><span class="mhow ${h[0]}">${h[1]}</span></div></div></td>
+      return `<tr><td><div class="mwho"><span class="mav ${s0 ? 'sup' : m.role === 'admin' ? 'adm' : 'gst'}">${esc(showId(m.id).slice(0, 1).toUpperCase())}</span><div class="mnm"><b>${esc(showId(m.id))}${m.id === me ? ' <span class="msg">(나)</span>' : ''}</b><span class="mhow ${h[0]}">${h[1]}</span>${typeof hpAdmChips === 'function' ? hpAdmChips(m.id) : ''}</div></div></td>
       <td>${s0 ? '<span class="msup">서버관리자</span>' : `<select data-mrole="${esc(m.id)}" aria-label="${esc(showId(m.id))} 등급"><option value="guest" ${m.role !== 'admin' ? 'selected' : ''}>게스트</option><option value="admin" ${m.role === 'admin' ? 'selected' : ''}>관리자</option></select>`}</td>
       <td>${s0 || m.id === me ? '' : `<button class="btn sm" data-mdel="${esc(m.id)}">빼기</button>`}</td></tr>`; }).join('') || '<tr><td colspan="3" class="msg">아직 아무도 없어요</td></tr>';
   }, e => { $('mmsg').className = 'msg err'; $('mmsg').textContent = '계정 목록을 불러오지 못했어요: ' + fbErr(e); });
