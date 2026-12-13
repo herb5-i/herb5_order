@@ -63,7 +63,7 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
     if (process.env.SHOT && !scope) { try { const fs = require('fs'); fs.mkdirSync(process.env.SHOT, { recursive: true }); await p.screenshot({ path: process.env.SHOT + '/' + W + (DARK ? 'd' : '') + '_' + String(++shotN).padStart(3, '0') + '_' + name.replace(/[\/ ·]+/g, '-') + '.png', fullPage: true }); } catch (e) {} }
     return r.w; };
   const tab = async t => { await p.evaluate(t => document.querySelector(`.tab[data-t=${t}]`).click(), t); await p.waitForTimeout(250); };   // 메뉴가 화면을 따라 움직여서(snavFollow) 직접 눌러요
-  for (const t of ['home', 'run', 'sum', 'stock', 'crm', 'issue', 'hist', 'market', 'rules']) {
+  for (const t of ['home', 'ai', 'run', 'sum', 'stock', 'crm', 'issue', 'hist', 'ana', 'market', 'rules']) {
     await tab(t); if (t === 'rules') await p.evaluate(() => $('v-rules').classList.remove('locked'));
     const subs = await p.$$eval(`#v-${t} .subtabs [data-subgo]`, a => a.filter(x => x.offsetParent).map(x => x.dataset.subgo));
     if (!subs.length) { widths[t] = [await check(t)]; }

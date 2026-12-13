@@ -4492,7 +4492,7 @@ html.dark .stkpad textarea{background:rgba(255,240,200,.04) repeating-linear-gra
 #mnlist{display:flex;flex-direction:column;gap:14px;margin:6px 0 10px}
 .mn-t{border:1px solid var(--line);border-radius:14px;padding:10px 10px 6px;background:var(--card)}
 .mn-th{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 2px 6px}.mn-th b{font-size:15px}.mn-th small{font-size:12px;color:var(--mute)}
-.mn-r{display:grid;grid-template-columns:32px 32px 44px minmax(0,1fr) auto;gap:6px;align-items:center;padding:5px 6px;border-radius:12px;min-width:0}
+.mn-r{display:grid;grid-template-columns:32px 32px 44px minmax(0,1fr) 104px;gap:6px;align-items:center;padding:5px 6px;border-radius:12px;min-width:0}
 .mn-r.on{background:rgba(47,125,85,.1)}
 .mn-r.empty .mn-in{color:var(--mute)}
 .mn-r .ibtn{width:32px;height:32px;min-width:0;padding:0;display:grid;place-items:center;border-radius:9px}.mn-r .ibtn svg{width:16px;height:16px}
@@ -4504,7 +4504,7 @@ html.dark .stkpad textarea{background:rgba(255,240,200,.04) repeating-linear-gra
 .mn-sb{height:36px;border:0;border-radius:10px;padding:0 12px;font:inherit;font-size:13px;white-space:nowrap;background:var(--chip,rgba(0,0,0,.05));color:var(--ink);cursor:pointer}
 .mn-sb.on{background:var(--acc,#2f7d55);color:#fff}
 .mn-fx{font-size:12px;color:var(--mute);white-space:nowrap;padding:0 4px}
-.mn-r.cust{grid-template-columns:32px 32px 44px minmax(0,1fr) auto 32px}.mn-r.mn-kid>.ibtn{visibility:hidden}.mn-r.mn-kid{margin-left:18px;border-left:2px solid var(--line2)}.mn-del{color:#c92a2a}
+.mn-r.cust{grid-template-columns:32px 32px 44px minmax(0,1fr) 66px 32px}.mn-r>.mn-sb,.mn-r>.mn-fx{justify-self:end;max-width:100%;overflow:hidden;text-overflow:ellipsis}   /* 줄마다 이름 칸 폭이 같게 (사용자 요청 2026-12-13 정렬) */.mn-r.mn-kid>.ibtn{visibility:hidden}.mn-r.mn-kid{margin-left:18px;border-left:2px solid var(--line2)}.mn-del{color:#c92a2a}
 .mn-add{margin:0 0 12px 6px;border-style:dashed}
 .mn-own{margin:2px 6px 6px;padding:8px 10px;border-radius:10px;background:rgba(47,125,85,.07);font-size:13px}
 .mn-bring{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 6px 4px;font-size:13px}.mn-bring span{white-space:nowrap}.mn-bring select{flex:1 1 200px;min-width:0;height:36px;border:1px dashed var(--acc,#2f7d55);border-radius:10px;padding:0 8px;background:var(--card);color:inherit;font:inherit;font-size:14px}
