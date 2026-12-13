@@ -4752,6 +4752,22 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
 .so-tg{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;background:var(--acc2);color:var(--acc)}.so-tg.d{background:var(--so-amb2);color:var(--so-amb)}
 @media(max-width:560px){.so-top{padding:16px 14px 20px}.so-low{padding:16px 14px}.so-stn{font-size:0;gap:0}.so-stn.cur{font-size:12px;gap:5px}.so-stn em{display:none}}
 @media(prefers-reduced-motion:reduce){.so-card *{animation:none!important;transition:none!important}}
+/* 택배 도우미가 꺼졌을 때 안내 (사용자 요청 2026-12-13 미리보기 '안내 1 · 같은 자리에 안내 칸') — 길은 흐리게 · 켜는 방법 3줄 */
+.so-hd .sof-tag{font-size:12px;font-weight:700;color:#dcebdf;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;white-space:nowrap;margin-right:auto}
+.so-off .so-hd h2{margin-right:0}
+.sof-road{padding-top:8px;opacity:.4}.sof-road::before{top:22px}
+.sof-low{padding:18px 22px;display:flex;gap:14px;align-items:flex-start}
+.sof-ic{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--so-amb2);color:var(--so-amb)}.sof-ic svg{width:22px;height:22px}
+.sof-ic.n{background:var(--acc2);color:var(--acc)}
+.sof-m{flex:1;min-width:0}.sof-m h3{margin:0;font-size:17px;line-height:1.35}.sof-m>p{margin:3px 0 0;color:var(--mute);font-size:13.5px}
+.sof-st{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;counter-reset:sof}
+.sof-st li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;counter-increment:sof}
+.sof-st li::before{content:counter(sof);width:22px;height:22px;flex:none;border-radius:50%;background:var(--acc2);color:var(--acc);font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:1px}
+.sof-st li span{color:var(--mute)}
+.sof-acts{display:flex;flex-direction:column;gap:8px;flex:none}
+.sof-acts .so-btn{min-height:44px;font-size:14px;text-decoration:none}
+@media(max-width:999px){#shipoff.m-off{display:none!important}}
+@media(max-width:760px){.sof-low{flex-wrap:wrap}.sof-acts{flex-direction:row;flex-wrap:wrap;width:100%}.sof-acts .so-btn{flex:1}}
 </style>
 </head>
 <body>
@@ -4844,6 +4860,13 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
         <div class="so-acts"><button class="so-btn pri" id="so-go" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="so-gol">오전 택배 시작</span></button><div class="so-acts" id="so-b"></div></div>
         <div class="so-sep" id="so-sep" hidden></div>
       </div>
+    </div>
+    <div class="card so-card so-off" data-sub="order" id="shipoff" hidden>
+      <div class="so-top">
+        <div class="so-hd"><h2>택배 한 번에</h2><span class="sof-tag" id="sof-tag">도우미 꺼짐</span></div>
+        <div class="so-road sof-road" aria-hidden="true"><div class="so-stn"><span class="d">1</span>주문</div><div class="so-stn"><span class="d">2</span>정리</div><div class="so-stn"><span class="d">3</span>엑셀</div><div class="so-stn"><span class="d">4</span>한진</div><div class="so-stn"><span class="d">5</span>출력</div><div class="so-stn"><span class="d">6</span>카페24</div></div>
+      </div>
+      <div class="sof-low" id="sof-low"></div>
     </div>
     <div class="card step upcard" data-sub="order">
       <div class="sh"><span class="num">1</span><div><h2>원본 엑셀 올리기</h2><p>Cafe24에서 내려받은 주문 파일 (.xlsx · .csv)</p></div></div>
@@ -16600,7 +16623,7 @@ iczAll();
 // ---------- 탭 화면 구성 (규칙 관리 → 설정): 탭마다 칸 순서 바꾸기 · 빼기 · 다시 넣기 ----------
 const LAY = {
   ai: { n: 'AI 비서', sec: 'v-ai', items: [['chat', 'AI 비서 (대화 · 바로 가기 · 찾기)', '#ai-pg']] },
-  run: { n: '정리', sec: 'v-run', items: [['one', '택배 한 번에 (택배 도우미가 있는 PC만)', '#shipone'], ['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 · 내려받기 (주문 표 · 배송 불가 · 서비스 · 카톡 주문 · 농장 택배)', '#rxbox'], ['nship', '결과 칸 › 배송 불가 탭', '#nscard'], ['svc', '결과 칸 › 서비스 탭', '#svccard'], ['kt', '결과 칸 › 카톡 주문 탭', '#ktcard'], ['wxcal', '배송일 · 포장 (날짜 · 지역 기온)', '#wxcal'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard'], ['farm', '결과 칸 › 농장 택배 탭', '#farmcard']] },
+  run: { n: '정리', sec: 'v-run', items: [['one', '택배 한 번에 (택배 도우미가 있는 PC만)', '#shipone,#shipoff'], ['up', '원본 엑셀 올리기', '.upcard'], ['out', '결과 · 내려받기 (주문 표 · 배송 불가 · 서비스 · 카톡 주문 · 농장 택배)', '#rxbox'], ['nship', '결과 칸 › 배송 불가 탭', '#nscard'], ['svc', '결과 칸 › 서비스 탭', '#svccard'], ['kt', '결과 칸 › 카톡 주문 탭', '#ktcard'], ['wxcal', '배송일 · 포장 (날짜 · 지역 기온)', '#wxcal'], ['inv', '송장번호 등록 파일 만들기', '#invcard'], ['inc', '들어온 주문 (들어온 주문 메뉴)', '#inccard'], ['farm', '결과 칸 › 농장 택배 탭', '#farmcard']] },
   sum: { n: '집계 보기', sec: 'v-sum', items: [['ost', '주문 처리 현황 (맨 위)', '#sumost'], ['slot', '오전 · 오후 · 하루 전체 · 달력', '#sumslot'], ['body', '집계 품목', '#sumbody'], ['top', '올린 파일', '.sumtop']] },
   stock: { n: '재고 관리', sec: 'v-stock', items: [['cur', '현재 재고 (표 · 입고 · 반송 · 폐기)', '.stkcur'], ['memo', '메모장', '#stkpadcard'], ['sale', '판매 관리 (판매 메뉴)', '#salecard'], ['salelog', '판매 처리 기록 (판매 메뉴)', '#salelogcard']] },
   crm: { n: '고객 관리', sec: 'v-crm', items: [['board', '등급 보드 (요약 · 등급 카드 · 기준 고치기)', '#crm-board'], ['list', '손님 목록 · 검색 · 지도', '.crm-search,.crm-bar,.crm-sumrow,#crm-list,#crm-geo'], ['todo', '챙길 손님 (챙길 손님 메뉴)', '#cg-tasks'], ['ai', 'AI 고객상담 (AI 고객상담 메뉴)', '#crm-ai'], ['biz', '거래처 (거래처 메뉴)', '#crm-biz']] },
@@ -19036,7 +19059,25 @@ const ONE_N = ['주문 불러오기', '집계 정리', '택배 엑셀 만들기'
 let one = null, oneSlot = null, oneT = null;
 const oneSl = () => oneSlot || c24Slot || 'am';
 const oneSlN = sl => sl === 'am' ? '오전' : '오후';
-function oneShow() { const c = $('shipone'); if (!c) return; const on = hjOn(); if (c.hidden === !on) { if (on) oneRender(); return; } c.hidden = !on; if (on) oneRender(); }
+function oneShow() { const c = $('shipone'); if (!c) return; try { sofShow(); } catch (e) {} const on = hjOn(); if (c.hidden === !on) { if (on) oneRender(); return; } c.hidden = !on; if (on) oneRender(); }
+// 택배 도우미가 꺼졌을 때 안내 (사용자 요청 2026-12-13 · 미리보기 안내 1): PC 크롬에서 도우미가 없으면 같은 자리에 켜는 방법 · 도우미는 있는데 창이 좁으면(1000px↓) '창을 넓히면 나와요'
+let sofReady = false; setTimeout(() => { sofReady = true; try { sofShow(); } catch (e) {} }, 2500);   // 도우미 인사(hello)가 늦게 올 수 있어서 잠깐 기다려요
+const SOF_PZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 13a2.5 2.5 0 1 0 0-2H18V7a1 1 0 0 0-1-1h-4V4.6a2.5 2.5 0 1 0-2 0V6H7a1 1 0 0 0-1 1v4h1.4a2.5 2.5 0 1 1 0 2H6v4a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4z"/></svg>';
+const SOF_WD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>';
+const SOF_RF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5"/></svg>';
+const SOF_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+const sofPcChrome = () => /Chrome\//.test(navigator.userAgent) && !/Mobile|Android|iPhone|iPad/i.test(navigator.userAgent);
+function sofShow() {
+  const c = $('shipoff'); if (!c) return; const on = hjOn(), web = document.body.classList.contains('fbmode');
+  const mode = !web ? '' : on ? (innerWidth <= 999 ? 'narrow' : '') : (sofReady && sofPcChrome() ? 'off' : '');
+  c.hidden = !mode; c.classList.toggle('m-off', mode === 'off'); if (!mode || c.dataset.m === mode) return; c.dataset.m = mode;
+  $('sof-tag').textContent = mode === 'off' ? '도우미 꺼짐' : '창이 좁아요';
+  $('sof-low').innerHTML = mode === 'off'
+    ? `<span class="sof-ic">${SOF_PZ}</span><div class="sof-m"><h3>택배 도우미가 꺼져 있어요</h3><p>도우미를 켜면 [▶ 시작] 한 번으로 한진 · 카페24까지 이어서 해요</p><ol class="sof-st"><li><div><b>chrome://extensions</b> <span>크롬 주소창에 적고 Enter</span></div></li><li><div><b>허브아이 택배 도우미</b> <span>오른쪽 아래 스위치를 파랗게 켜요</span></div></li><li><div><b>이 화면 새로 고침</b> <span>F5를 누르면 칸이 다시 나와요</span></div></li></ol></div><div class="sof-acts"><button class="so-btn pri" type="button" data-sofre>${SOF_RF}다시 확인</button><a class="so-btn out" href="../ext/herb5-ship.zip" download>${SOF_DL}설치 파일 받기</a></div>`
+    : `<span class="sof-ic n">${SOF_WD}</span><div class="sof-m"><h3>창이 좁아서 숨겼어요</h3><p>크롬 창을 더 넓히면(최대화) 택배 한 번에가 나와요</p></div>`;
+}
+$('shipoff').addEventListener('click', e => { if (e.target.closest('[data-sofre]')) location.reload(); });
+addEventListener('resize', () => { try { sofShow(); } catch (e) {} });
 function oneSet(k, st, sm) { if (!one) return; for (let i = 0; i < k; i++) if (!one.st[i] || one.st[i] === 'run' || one.st[i] === 'wait') one.st[i] = 'ok'; one.st[k] = st; if (sm != null) one.sm[k] = sm; if (st !== 'wait') one.rt[k] = one.rt[k] && st === 'ok' ? one.rt[k] : ''; oneRender(); }
 function oneTimer(ms, fn) { clearTimeout(oneT); oneT = ms ? setTimeout(fn, ms) : null; }
 function oneFail(k, msg, acts) { if (!one) return; oneTimer(0); one.st[k] = 'bad'; one.bad = { msg, acts: acts || [] }; if (!(acts || []).length) { one.busy = false; one.end = true; } oneRender(); }
