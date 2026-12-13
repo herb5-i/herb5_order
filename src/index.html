@@ -4315,7 +4315,7 @@ html.dark .sgx{--bxn:#8cbcf2;--bxg:#7fd0a0;--bxy:#f0b54a;--bxr:#ff8a80;--bxo:#a3
 .bx-bar{width:64px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--mute) 18%,transparent);overflow:hidden;flex:none}.bx-bar>i{display:block;height:100%;background:var(--bxod)}
 .bx-ag{text-align:right;font-weight:700;color:var(--bxo);white-space:nowrap}
 .bx-h .bx-ag{font-weight:400;color:var(--mute)}
-.bx-old{color:var(--mute);font-weight:600}.bx-old i{font-style:normal}
+.bx-old{color:var(--mute);font-weight:600}.bx-gone{color:var(--mute);font-weight:600}.sgx-bt b.bx-a-o{color:var(--ink)}.bx-old i{font-style:normal}
 .bx-a-n .bx-dot,.bx-a-n .bx-bar>i{background:var(--bxnd)}.bx-a-n .bx-ag{color:var(--bxn)}
 .bx-a-g .bx-dot,.bx-a-g .bx-bar>i{background:var(--bxgd)}.bx-a-g .bx-ag{color:var(--bxg)}
 .bx-a-y .bx-dot,.bx-a-y .bx-bar>i{background:var(--bxyd)}.bx-a-y .bx-ag{color:var(--bxy)}
@@ -14204,8 +14204,9 @@ setInterval(() => { try { poRun(); } catch (e) {} }, 60000);
 // 입고일별 남은 재고 (사용자 요청 2026-12-13 미리보기 H '펼치는 입고 기록' + 전체 펼치기): 저장은 안 바꾸고 기록(rec.log 입고)만 읽어서 계산 —
 // 들어온 날마다 입고를 합치고, 먼저 들어온 것부터 나간다고 보고(오래된 것 먼저) 지금 재고를 최근 입고부터 채워요. 기록보다 재고가 많으면 '이전 재고' 한 줄 (코드 sgBx* 묶음)
 const sgBxDay = at => new Date(new Date(at).getTime() + 9 * 3600e3).toISOString().slice(0, 10);
-function sgBatches(x) { if (!x || x.cur === null || !(x.cur > 0)) return []; const M = new Map();
+function sgBatches(x) { if (!x || x.cur === null) return []; const M = new Map();
   ((x.rec && x.rec.log) || []).forEach(l => { const d = Number(l.d); if (!l || l.t !== 'in' || l.adj || l.svc || !(d > 0) || !l.at) return; const k = sgBxDay(l.at); M.set(k, (M.get(k) || 0) + d); });
+  if (!(x.cur > 0)) return [...M.keys()].sort().slice(-3).map(k => ({ day: k, inV: M.get(k), left: 0, gone: 1 }));   // 품절이어도 최근 입고 3번은 '다 나감'으로 보여요 (사용자 요청 2026-12-13)
   let rem = x.cur; const out = [];
   [...M.keys()].sort().reverse().forEach(k => { if (rem <= 1e-9) return; const left = Math.min(M.get(k), rem); rem = Math.round((rem - left) * 1000) / 1000; out.push({ day: k, inV: M.get(k), left }); });
   if (rem > 1e-9) out.push({ day: null, inV: null, left: rem }); return out.reverse(); }
@@ -14217,10 +14218,10 @@ let sgBxO = (() => { try { return new Set(JSON.parse(localStorage.getItem('h5_sg
 const sgBxSave = () => { try { localStorage.setItem('h5_sg_bx', JSON.stringify([...sgBxO])); } catch (e) {} };
 const SG_CHV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 function sgBxBtn(x, B) { const real = B.filter(b => b.day); if (!real.length) return ''; const o = sgBxO.has(x.key), f = real[0], a = sgBxAge(sgBxAgo(f.day));
-  return `<button type="button" class="sgx-bt" data-sgbx="${esc(x.key)}" aria-expanded="${o}" aria-controls="sgbx-${esc(stkId(x.key))}" title="입고일별 남은 양 보기 (가장 먼저 들어온 날부터)">${SG_CHV}<span><i class="bx-nn">${real.length}번 </i>입고 · <b class="bx-a-${a}">${sgBxMd(f.day)}~</b></span></button>`; }
+  return `<button type="button" class="sgx-bt" data-sgbx="${esc(x.key)}" aria-expanded="${o}" aria-controls="sgbx-${esc(stkId(x.key))}" title="입고일별 남은 양 보기 (가장 먼저 들어온 날부터)">${SG_CHV}${real[0].gone ? `<span>품절 · <i class="bx-nn">마지막 입고 </i><b class="bx-a-o">${sgBxMd(real[real.length - 1].day)}</b></span>` : `<span><i class="bx-nn">${real.length}번 </i>입고 · <b class="bx-a-${a}">${sgBxMd(f.day)}~</b></span>`}</button>`; }
 function sgBxHtml(x, B) { if (!B.some(b => b.day)) return ''; const u = sgUnit(x), o = sgBxO.has(x.key);
-  const rows = B.map(b => { const d = sgBxAgo(b.day), a = sgBxAge(d), pct = b.inV ? Math.max(4, Math.min(100, Math.round(b.left / b.inV * 100))) : 100;
-    return `<div class="bx-r bx-a-${a}"><span class="bx-dt"><i class="bx-dot" aria-hidden="true"></i>${b.day ? `<b>${sgBxMd(b.day)}</b><small>${sgBxWd(b.day)}</small>` : '<b class="bx-old">이전<i> 재고</i></b>'}</span><span class="bx-in">${b.inV ? esc(stkShow(u, b.inV)) : '—'}</span><span class="bx-lf"><i class="bx-bar" aria-hidden="true"><i style="width:${pct}%"></i></i><b>${esc(stkShow(u, b.left))}</b></span><span class="bx-ag">${d === null ? '—' : d === 0 ? '오늘' : d + '일'}</span></div>`; }).join('');
+  const rows = B.map(b => { const d = sgBxAgo(b.day), a = b.gone ? 'o' : sgBxAge(d), pct = b.inV ? Math.max(4, Math.min(100, Math.round(b.left / b.inV * 100))) : 100;
+    return `<div class="bx-r bx-a-${a}"><span class="bx-dt"><i class="bx-dot" aria-hidden="true"></i>${b.day ? `<b>${sgBxMd(b.day)}</b><small>${sgBxWd(b.day)}</small>` : '<b class="bx-old">이전<i> 재고</i></b>'}</span><span class="bx-in">${b.inV ? esc(stkShow(u, b.inV)) : '—'}</span><span class="bx-lf">${b.gone ? '<b class="bx-gone">다 나감</b>' : `<i class="bx-bar" aria-hidden="true"><i style="width:${pct}%"></i></i><b>${esc(stkShow(u, b.left))}</b>`}</span><span class="bx-ag">${d === null ? '—' : d === 0 ? '오늘' : d + '일'}</span></div>`; }).join('');
   return `<div class="sgx-bx" id="sgbx-${esc(stkId(x.key))}" data-sgbxk="${esc(x.key)}"${o ? '' : ' hidden'}><div class="bx-t" role="table" aria-label="${esc(x.key)} 입고일별 남은 양"><div class="bx-r bx-h"><span>들어온 날</span><span class="bx-in">들어온 양</span><span class="bx-lf">남은 양</span><span class="bx-ag">지난 날</span></div>${rows}</div></div>`; }
 function sgBxAllSync() { const b = document.querySelector('.sgx [data-sgbxall]'); if (!b) return; const ks = [...document.querySelectorAll('.sgx [data-sgbx]')].map(e => e.dataset.sgbx), all = ks.length && ks.every(k => sgBxO.has(k));
   b.setAttribute('aria-pressed', all ? 'true' : 'false'); b.classList.toggle('on', !!all); const s = b.querySelector('span'); if (s) s.textContent = all ? '전체 접기' : '전체 펼치기'; b.disabled = !ks.length; }
@@ -17553,7 +17554,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-13', items: [
-    { tab: 'stock', t: '현재 재고에서 입고일별로 남은 양이 보여요', d: '품목 이름 아래 \'N번 입고\'를 누르면 들어온 날 · 들어온 양 · 남은 양 · 지난 날이 펼쳐져요 · 위 [전체 펼치기]로 한꺼번에 · 먼저 들어온 것부터 나간다고 계산해요', q: '입고일' },
+    { tab: 'stock', t: '현재 재고에서 입고일별로 남은 양이 보여요', d: '품목 이름 아래 \'N번 입고\'를 누르면 들어온 날 · 들어온 양 · 남은 양 · 지난 날이 펼쳐져요 · 위 [전체 펼치기]로 한꺼번에 · 먼저 들어온 것부터 나간다고 계산해요 · 품절 품목은 최근 입고 3번을 \'다 나감\'으로 보여 줘요', q: '입고일' },
     { tab: 'stock', t: '완료 기록이 현재 재고 오른쪽 위 버튼으로 옮겨 갔어요', d: '버튼을 누르면 작은 창으로 열려요 · 관리자는 기록 옆 🗑로 기록만 지울 수 있어요 (재고 숫자는 그대로)', q: '완료 기록' },
     { tab: 'stock', t: '재고 관리에 메모장 · 계산기가 생겼어요', d: '날짜와 상관없는 메모를 적고, 계산한 식은 [메모장에 붙이기]로 남겨요', q: '계산기' },
     { tab: 'run', t: '택배 도우미가 꺼져 있으면 켜는 방법이 보여요', d: '정리 › 주문 정리 맨 위 초록 칸 자리에 안내와 [설치 파일 받기]가 나와요', q: '택배 한 번에' },
