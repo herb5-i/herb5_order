@@ -67,6 +67,7 @@
 
   chrome.runtime.onMessage.addListener((m, s, reply) => {
     if (m.t === 'put') { if (!pickInput() && !bulkBtn()) return false; put(m.name, m.b64).then(r => reply(r)); return true; }
+    if (m.t === 'ping') { if (!TOP) return false; reply({ ok: true, ver: VER, list: /\/release\/listup/.test(location.pathname) }); return false; }   // 맨 위 화면에 도우미가 살아 있는지
     if (m.t === 'scan') { reply(scan()); return false; }
     if (m.t === 'grid') { const g = gridRead(); if (!g.length) return false; reply({ rows: g }); return false; }
     return false;

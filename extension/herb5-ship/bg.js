@@ -4,10 +4,17 @@ const HJ = 'https://focus.hanjin.com/';
 const HJ_HOME = 'https://focus.hanjin.com/dashboard';
 const HJ_LIST = 'https://focus.hanjin.com/release/listup';   // 출고관리 › 출력자료등록
 
+// 한진 탭에 도우미(hanjin.js)가 붙어 있는지 — 도우미를 새로 깔거나 ↻ 하기 전에 열어 둔 탭은 도우미가 없어요(0.2.1)
+const hjAlive = async id => { const r = await chrome.tabs.sendMessage(id, { t: 'ping' }, { frameId: 0 }).catch(() => null); return !!(r && r.ok); };
+async function hjWake(t) {   // 도우미가 없으면 그 탭을 새로 고쳐서 붙여요
+  if (!t || !/^https:\/\/focus\.hanjin\.com\//.test(t.url || '') || t.status === 'loading' || await hjAlive(t.id)) return false;
+  await chrome.tabs.reload(t.id); await log('한진 화면을 새로 고쳤어요 · 도우미가 안 붙어 있었어요'); return true;
+}
+
 async function focusOrOpen(prefix, url) {
   const tabs = await chrome.tabs.query({ url: prefix + '*' });
   const t = tabs.find(x => x.active) || tabs[0];
-  if (t) { await chrome.tabs.update(t.id, { active: true }); try { await chrome.windows.update(t.windowId, { focused: true }); } catch (e) {} return t; }
+  if (t) { await chrome.tabs.update(t.id, { active: true }); try { await chrome.windows.update(t.windowId, { focused: true }); } catch (e) {} if (prefix === HJ) await hjWake(t); return t; }
   return chrome.tabs.create({ url });
 }
 
@@ -26,7 +33,7 @@ chrome.runtime.onMessage.addListener((m, s, reply) => {
       await log('엑셀 받음 · ' + m.name + (auto ? ' (택배 한 번에)' : ''));
       if (auto) {   // 택배 한 번에: 출력자료등록 화면으로 (이미 그 화면이면 그대로 — hanjin.js가 이어서 해요)
         const tabs = await chrome.tabs.query({ url: HJ + '*' }), t = tabs.find(x => /\/release\/listup/.test(x.url || '')) || tabs.find(x => x.active) || tabs[0];
-        if (t) { await chrome.tabs.update(t.id, Object.assign({ active: true }, /\/release\/listup/.test(t.url || '') ? {} : { url: HJ_LIST })); try { await chrome.windows.update(t.windowId, { focused: true }); } catch (e) {} }
+        if (t) { const onL = /\/release\/listup/.test(t.url || ''); await chrome.tabs.update(t.id, Object.assign({ active: true }, onL ? {} : { url: HJ_LIST })); try { await chrome.windows.update(t.windowId, { focused: true }); } catch (e) {} if (onL) await hjWake(t); }
         else await chrome.tabs.create({ url: HJ_LIST });
       } else await focusOrOpen(HJ, HJ_HOME);
       reply({ ok: true });

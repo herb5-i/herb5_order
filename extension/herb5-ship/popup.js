@@ -33,6 +33,7 @@ $('diag').onclick = async () => {
     const { cap = [], ship, hist = [] } = await chrome.storage.local.get(['cap', 'ship', 'hist']);
     d.ship = ship ? { name: ship.name, at: ship.at } : null; d.cap = cap.map(x => ({ name: x.name, at: x.at, via: x.via, has: !!x.b64 })); d.hist = hist.slice(0, 10);
     await navigator.clipboard.writeText(JSON.stringify(d, null, 1));
+    if (t && d.frames[0] && d.frames[0].noScript) { await chrome.tabs.reload(t.id); st.innerHTML = '<div><b>진단을 복사했어요</b> · 한진 화면에 도우미가 안 붙어 있어서 <b>새로 고쳤어요</b>. 허브아이에서 [▶ 시작]을 다시 눌러 주세요</div>'; return; }
     st.innerHTML = t ? '<div><b>진단을 복사했어요</b> · 대화에 붙여 넣어 주세요 (손님 정보는 없어요)</div>' : '<div><b>한진 탭이 없어요</b> · [한진 n-Focus 열기] → 출고관리 › 출력자료등록을 연 뒤 다시 눌러 주세요 (지금 상태는 복사했어요)</div>';
   } catch (e) { st.innerHTML = '<div>복사하지 못했어요: ' + String(e && e.message || e).replace(/[<>&]/g, '') + '</div>'; }
 };
