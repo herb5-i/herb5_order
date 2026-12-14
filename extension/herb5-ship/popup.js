@@ -30,7 +30,7 @@ $('diag').onclick = async () => {
         d.frames.push(r || { url: (f.url || '').replace(/[?#].*$/, ''), noReply: true });
       }
     }
-    const { cap = [], ship, hist = [] } = await chrome.storage.local.get(['cap', 'ship', 'hist']);
+    const { cap = [], ship, hist = [], run, runctl } = await chrome.storage.local.get(['cap', 'ship', 'hist', 'run', 'runctl']); d.run = run || null; d.runctl = runctl || null;
     d.ship = ship ? { name: ship.name, at: ship.at } : null; d.cap = cap.map(x => ({ name: x.name, at: x.at, via: x.via, has: !!x.b64 })); d.hist = hist.slice(0, 10);
     await navigator.clipboard.writeText(JSON.stringify(d, null, 1));
     if (t && d.frames[0] && d.frames[0].noScript) { await chrome.tabs.reload(t.id); st.innerHTML = '<div><b>진단을 복사했어요</b> · 한진 화면에 도우미가 안 붙어 있어서 <b>새로 고쳤어요</b>. 허브아이에서 [▶ 시작]을 다시 눌러 주세요</div>'; return; }

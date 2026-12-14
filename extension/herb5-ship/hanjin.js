@@ -57,12 +57,18 @@
     const seen = new Set(); return out.filter(v => { const k = v[7].replace(/\D/g, ''); if (seen.has(k)) return false; seen.add(k); return true; });
   }
 
+  const rowsN = () => { let n = 0; document.querySelectorAll('table tbody tr').forEach(tr => { if (!vis(tr)) return; const t = tr.innerText || ''; if (tr.cells && tr.cells.length >= 5 && /\d{2,4}-?\d{3,4}-?\d{4}|\d{5}/.test(t)) n++; }); return n; };
+  const cnt = () => { const T = (document.body && document.body.innerText) || '', g = rx => { const m = T.match(rx); return m ? +m[1].replace(/,/g, '') : null; };
+    return { tot: g(/Total\s*[:：]?\s*([\d,]+)/i), ok: g(/정상\s*(?:건수)?\s*[:：]?\s*([\d,]+)/), bad: g(/오류\s*(?:건수)?\s*[:：]?\s*([\d,]+)\s*건?/) }; };
+  const rowsAll = () => { let n = 0; document.querySelectorAll('table tr').forEach(tr => { if (vis(tr) && tr.cells && tr.cells.length >= 5 && !tr.querySelector('th')) n++; }); return n; };
+  const mask = t => String(t || '').replace(/\s+/g, ' ').replace(/\d{4,}/g, '#').slice(0, 80);
+  const dlgs = () => [...document.querySelectorAll('[role=dialog],[role=alertdialog],.modal,.popup,.layer,[class*=Modal],[class*=Popup],[class*=Dialog],[class*=dialog],[class*=modal],[class*=popup]')].filter(vis).slice(0, 6).map(d => ({ cls: String(d.className || '').slice(0, 40), msg: mask(d.innerText).slice(0, 60), btns: [...d.querySelectorAll('button,a,input[type=button]')].map(txt).filter(t => t && t.length < 12).slice(0, 8) }));
   // ---------- 진단 (손님 정보는 빼고 화면 모양만) ----------
   function scan() {
     const heads = [];
     document.querySelectorAll('th,[role=columnheader]').forEach(h => { const t = txt(h); if (t && t.length < 12 && heads.length < 40 && !heads.includes(t)) heads.push(t); });
     const btns = [...document.querySelectorAll('button,a,input[type=button]')].map(txt).filter(t => /엑셀|일괄|저장|출력|List|송장|운송장|오류|합포/.test(t) && t.length < 20).slice(0, 30);
-    return { url: location.href.replace(/[?#].*$/, ''), top: TOP, files: fileInputs().map(i => ({ acc: i.accept || '', vis: vis(i), id: i.id || i.name || '' })), heads, btns, tables: document.querySelectorAll('table').length, canvas: document.querySelectorAll('canvas').length, iframes: document.querySelectorAll('iframe').length, grid: gridRead().length };
+    return { url: location.href.replace(/[?#].*$/, ''), top: TOP, files: fileInputs().map(i => ({ acc: i.accept || '', vis: vis(i), id: i.id || i.name || '' })), heads, btns, tables: document.querySelectorAll('table').length, canvas: document.querySelectorAll('canvas').length, iframes: document.querySelectorAll('iframe').length, grid: gridRead().length, rowsN: rowsN(), rowsAll: rowsAll(), cnt: cnt(), dlg: dlgs() };
   }
 
   chrome.runtime.onMessage.addListener((m, s, reply) => {
@@ -155,12 +161,10 @@
   // 엑셀 넣기 → 목록이 뜨면 오류 건수 보기 → [운송장 즉시출력] → (사장님이 프로그램에서 인쇄 · 허브아이 [다 뽑았어요]) → [합포 List 저장] → 받은 파일을 허브아이로
   const LIST = /\/release\/listup/.test(location.pathname), ME = Math.random().toString(36).slice(2);
   const A = { id: '', ph: '', t0: 0, stop: false, busy: false };
-  const st = r => chrome.storage.local.set({ run: Object.assign({ id: A.id, at: Date.now(), own: ME }, r) });
+  const st = async r => { await chrome.storage.local.set({ run: Object.assign({ id: A.id, at: Date.now(), own: ME }, r) });
+    try { const { hist = [] } = await chrome.storage.local.get('hist'); hist.unshift({ at: Date.now(), t: '한 번에 · ' + r.k + ' ' + r.st + ' · ' + mask(r.msg || r.why || '') }); await chrome.storage.local.set({ hist: hist.slice(0, 30) }); } catch (e) {} };
   const btnOf = name => [...document.querySelectorAll('button,a,input[type=button],input[type=submit],span,div,li')].filter(el => txt(el) === name && vis(el)).sort((a, b) => a.querySelectorAll('*').length - b.querySelectorAll('*').length)[0];
   const press = el => { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} ['pointerdown', 'mousedown', 'pointerup', 'mouseup'].forEach(t => el.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window }))); el.click(); };
-  const rowsN = () => { let n = 0; document.querySelectorAll('table tbody tr').forEach(tr => { if (!vis(tr)) return; const t = tr.innerText || ''; if (tr.cells && tr.cells.length >= 5 && /\d{2,4}-?\d{3,4}-?\d{4}|\d{5}/.test(t)) n++; }); return n; };
-  const cnt = () => { const T = (document.body && document.body.innerText) || '', g = rx => { const m = T.match(rx); return m ? +m[1] : null; };
-    return { tot: g(/Total\s*[:：]?\s*([\d,]+)/i), ok: g(/정상\s*(?:건수)?\s*[:：]?\s*([\d,]+)/), bad: g(/오류\s*(?:건수)?\s*[:：]?\s*([\d,]+)\s*건?/) }; };
   async function aStart(ship) {
     if (A.busy || !LIST) return;
     const { run } = await chrome.storage.local.get('run');
@@ -177,7 +181,7 @@
   }
   async function aCheck() {   // 목록이 뜰 때까지 기다리고 오류 건수를 봐요
     A.ph = 'list'; await st({ k: 'hj', st: 'run', msg: '한진 목록이 뜨기를 기다리는 중 · 한진 화면에 창이 뜨면 [확인]을 눌러 주세요', slow: 1 });
-    let n = 0; for (let i = 0; i < 90 && !A.stop; i++) { n = rowsN(); if (n) { await wait(1500); n = rowsN(); break; } await wait(1000); }
+    let n = 0; for (let i = 0; i < 90 && !A.stop; i++) { n = rowsN() || ((cnt().tot || 0) > 0 ? rowsAll() || cnt().tot : 0); if (n) { await wait(1500); n = rowsN() || rowsAll() || cnt().tot || n; break; } await wait(1000); }
     if (A.stop) return;
     if (!n) { await st({ k: 'hj', st: 'bad', msg: '목록이 안 보여요', why: '엑셀을 넣었는데 한진 목록이 안 보여요 · 한진 화면을 확인하고 [이어서 하기]를 눌러 주세요' }); return; }
     const c = cnt(), sum = c.tot != null ? `Total ${c.tot} · 정상 ${c.ok != null ? c.ok : '?'} · 오류 ${c.bad != null ? c.bad : 0}` : `목록 ${n}줄`;
