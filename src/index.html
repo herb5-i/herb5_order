@@ -2161,13 +2161,14 @@ html.dark #avcard .sw{background:#4a544f}
 #avcard .av-rule{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,var(--card))}
 #avcard .av-rr{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;font-size:13.5px}#avcard .av-rr>b{width:72px}#avcard .av-rr>b.sub{font-weight:600;color:var(--mute);text-align:right;padding-right:4px}#avcard .av-rr .mut{color:var(--mute);font-size:12.5px}
 #avcard .av-otb{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-#avcard .av-otb .r{display:grid;grid-template-columns:minmax(0,1fr) 90px 110px minmax(0,1.4fr) 44px;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);font-size:14px}
+#avcard .av-otb .r{display:grid;grid-template-columns:minmax(0,1.4fr) 90px 110px 100px 44px;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);font-size:14px}
 #avcard .av-otb .r.h{border-top:0;background:color-mix(in srgb,var(--ink) 4%,var(--card));font-size:12.5px;color:var(--mute);font-weight:700}
 #avcard .av-otb .r.xr{background:color-mix(in srgb,var(--no) 6%,var(--card))}#avcard .av-otb .r.wr{background:color-mix(in srgb,var(--wn) 7%,var(--card))}
 #avcard .av-otb .rt{text-align:right}#avcard .av-otb .nm small{display:block;color:var(--mute);font-size:11.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #avcard .av-otb .wy{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:1px;line-height:1.35;min-width:0}
 #avcard .av-otb .wy b{color:var(--no);font-size:13.5px}#avcard .av-otb .wy small{font-size:12px}#avcard .av-otb .wy .avc{color:var(--ink);font-size:12px}
-#avcard .av-otb .need{display:flex;align-items:center;justify-content:flex-end;gap:4px}#avcard .av-otb .need .av-num{width:58px;height:30px}
+#avcard .av-otb .need{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:12.5px;color:var(--mute)}#avcard .av-otb .need .av-num{width:58px;height:30px}
+#avcard .av-otb .oq b,#avcard .av-otb .lk b{font-size:14px}#avcard .av-otb .oq small{display:block;color:var(--mute);font-size:12px}#avcard .av-otb .lk b{color:var(--no)}#avcard .av-otb .nd{color:var(--mute);font-size:13px}#avcard .av-tt .eq b{color:var(--ink)}#avcard .av-tt .eq b.neg{color:var(--no)}
 #avcard .av-none{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,var(--card));font-size:13.5px;line-height:1.6}#avcard .av-none span{color:var(--mute);font-size:13px}
 #avcard .av-lh{padding:8px 14px;font-size:12px;font-weight:700;color:var(--mute);background:color-mix(in srgb,var(--ink) 4%,var(--card));border-top:1px solid var(--line)}#avcard .av-lh:first-child{border-top:0}
 #avcard .av-multi{font-size:12.5px;color:var(--mute);line-height:1.6}
@@ -2202,14 +2203,15 @@ html.dark #avcard .sw{background:#4a544f}
 #avpop .dys{display:flex;gap:4px}#avpop .dys button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:700;font-size:13px;font-family:inherit}
 #avpop .dys button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #avpop .ft{display:flex;justify-content:flex-end;gap:8px}
-@media (min-width:1000px) and (max-width:1379px){#avcard .av-flt{flex-wrap:nowrap;gap:4px}#avcard .av-flt button{flex:1;min-width:0;justify-content:center;padding:0 6px;font-size:12.5px;gap:4px}#avcard .av-md{grid-template-columns:250px minmax(0,1fr)}#avcard .av-otb .r{grid-template-columns:minmax(0,1fr) 100px minmax(0,1.3fr) 44px}#avcard .av-otb .r .nd,#avcard .av-otb .r.h .hn{display:none}}
+@media (min-width:1000px) and (max-width:1379px){#avcard .av-flt{flex-wrap:nowrap;gap:4px}#avcard .av-flt button{flex:1;min-width:0;justify-content:center;padding:0 6px;font-size:12.5px;gap:4px}#avcard .av-md{grid-template-columns:250px minmax(0,1fr)}#avcard .av-otb .r{grid-template-columns:minmax(0,1fr) 84px 84px 90px 44px}}
 @media (max-width:999px){#avcard .av-md{grid-template-columns:minmax(0,1fr)}#avcard .av-dt{display:none}#avcard.pd .av-dt{display:flex}#avcard.pd .av-lsw{display:none}#avcard .av-back{display:inline-block}}
 @media (max-width:600px){#avcard .av-ts{white-space:nowrap;gap:5px;font-size:12.5px;padding:7px 8px 7px 10px}#avcard .av-ts .lw{display:none}
- #avcard .av-otb .r{grid-template-columns:minmax(0,1fr) auto 40px}#avcard .av-otb .r .nd,#avcard .av-otb .r.h .hn{display:none}#avcard .av-otb .r .wy{grid-column:1/-1;grid-row:2;flex-direction:row;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+ #avcard .av-otb .r{grid-template-columns:minmax(0,1fr) 64px 64px 40px}#avcard .av-otb .r .nd,#avcard .av-otb .r.h .hn{display:none}#avcard .av-otb .r.h>div{font-size:11.5px;line-height:1.25}
  #avcard .av-note{font-size:12.5px}}
 @media (max-width:400px){#avcard .av-seg button,#avpop .av-seg button{padding:0 9px;font-size:12px}#avcard .av-rr>b{width:100%}#avcard .av-rr>b.sub{width:48px;text-align:left}#avcard .av-hd h2{font-size:17px}#avcard .av-ts .dy{display:none}#avnav button{padding:0 14px}}
-@media (max-width:440px){#avcard .av-ts .d1{display:none}#avcard .av-ts{gap:4px 8px}#avcard .av-dt{border:0;padding:0;border-radius:0}#avcard .av-rule{padding:10px}#avcard .av-otb .r{padding:9px 10px;gap:6px}#avcard .av-otb .nm b{white-space:nowrap}#avcard .av-otb .nm .st{margin-top:3px}
+@media (max-width:440px){#avcard .av-ts .d1{display:none}#avcard .av-ts{gap:4px 8px}#avcard .av-dt{border:0;padding:0;border-radius:0}#avcard .av-rule{padding:10px}#avcard .av-otb .r{padding:9px 8px;gap:4px;grid-template-columns:minmax(0,1fr) 52px 60px 38px}#avcard .av-otb .oq small{font-size:11px}#avcard .av-otb .nm b{white-space:nowrap}#avcard .av-otb .nm .st{margin-top:3px}
  #avcard .av-seg{display:flex;width:100%}#avcard .av-seg button{flex:1;min-width:0;padding:0 6px}#avcard .av-rr>b.sub{width:100%;text-align:left}.av-tp select{padding:0 2px;font-size:13px}}
+@media (max-width:360px){#avcard .av-otb .r{padding:9px 6px;gap:3px;grid-template-columns:minmax(0,1fr) 46px 54px 36px}#avcard .av-otb .nm .st{font-size:11px;padding:2px 6px}#avcard .av-otb .lk b,#avcard .av-otb .oq b{font-size:13px}}
 @media (max-width:360px){#avcard .av-flt{flex-wrap:nowrap;gap:4px}#avcard .av-flt button{flex:1;min-width:0;justify-content:center}#avcard .av-flt button{padding:0 7px;font-size:11.5px;gap:4px}#avcard .av-li{padding:10px 12px;font-size:14px}#avpop .dys button{width:30px}}
 
 
@@ -2923,6 +2925,12 @@ html.dark .sx-orph{background:#2b2110;color:#ffd58a;border-color:#a06a00}
 @keyframes rsvsk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.rsv,.rsv-shk{animation:none}}
 .rsv-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ava-hd{display:flex;align-items:center;gap:12px}.ava-ic{font-size:34px;line-height:1;flex:none}.ava-dt{min-width:0;display:flex;flex-direction:column;gap:2px}.ava-dt b{font-size:20px;color:#c92a2a}.ava-dt small{font-size:13.5px;color:var(--ink);line-height:1.45}
+.ava-l{display:flex;flex-direction:column;gap:6px;margin:10px 0}.ava-i{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid rgba(224,49,49,.35);background:#fff;border-radius:12px;padding:9px 12px;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.ava-t{display:flex;align-items:baseline;gap:8px;min-width:0}.ava-t b{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ava-t em{font-style:normal;font-size:12.5px;color:var(--mute);flex:none}.ava-o{font-size:13px;color:#c92a2a;font-weight:700}.ava-more{font-size:12.5px;color:var(--mute)}
+.ava-ft{display:flex;justify-content:flex-end}.ava-ft .btn{min-height:44px;padding:0 22px;font-size:15px}
+html.dark .ava-i{background:var(--card)}html.dark .ava-dt b,html.dark .ava-o{color:#ff8787}
+@media (max-width:560px){.ava-ic{font-size:28px}.ava-dt b{font-size:18px}.ava-dt small{font-size:13px}.ava-ft .btn{width:100%}}
 .rsv-wn{width:56px;height:56px;flex:none}
 .rsv.ok .rsv-wn{display:none}
 .rsv-dt{flex:1 1 220px}
@@ -5048,6 +5056,7 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
   </div>
 
   <section id="v-home">
+    <div class="rsv ava hidden" id="avalert" role="alert" aria-label="자동 품절 알림"></div>
     <div class="rsv hidden" id="rsv" role="alert" aria-label="오늘 예약한 일"></div>
     <div class="hm-w hm-bak hidden" id="hm-bak"></div>
     <div class="hm-w hmnsw hidden" id="hmnsw"></div>
@@ -17089,6 +17098,7 @@ let ntOpen = false, ntLast = [];
 function ntItems() {
   const L = [], now = new Date(), today = isoDate(now), seen = ntSeen();
   NT_NEWS.filter(n => !seen.includes(n.v)).forEach(n => L.push({ k: 'news', n: 1, cls: '', t: '새 소식 · ' + n.t, d: n.d, go: n.go }));
+  try { const A = avAlNew(); if (A.length) L.push({ k: 'avsold', n: A.length, cls: 'bad', t: '자동 품절 ' + A.length + '건 · 확인해 주세요', d: A.slice(0, 4).map(a => a.n + ' ' + (a.o || []).join('·')).join(', ') + (A.length > 4 ? ' 외' : ''), key: A.length === 1 ? A[0].key : '' }); } catch (e) {}
   try { const { out } = hwStk(); if (out.length) L.push({ k: 'out', n: out.length, cls: 'bad', t: '품절 ' + out.length + '품목', d: out.slice(0, 4).map(x => x.key).join(', ') + (out.length > 4 ? ' 외' : ''), go: 'stock' }); } catch (e) {}
   try { const D = nswData(); if (D && D.bad.length && now.getDay() === 0 || (D && D.bad.length && localStorage.getItem(NSW_KEY + '_n') === D.mon)) { if (localStorage.getItem(NSW_KEY) !== D.mon) { try { localStorage.setItem(NSW_KEY + '_n', D.mon); } catch (e) {} L.push({ k: 'nsw', n: 1, cls: 'bad', t: '이번 주 배송 불가 예보 · ' + D.bad.map(x => nswDay(x.d)).join(' '), d: D.bad.map(x => nswDay(x.d) + ' ' + x.regs.slice(0, 3).map(g => g.r).join('·')).join(' / ') + ' 도착분', go: 'home' }); } } } catch (e) {}
   try { const N = fbnNew(); if (N.length) L.push({ k: 'fbnote', n: N.length, cls: '', t: '개선 메모 처리 내용 ' + N.length + '건이 올라왔어요', d: N.slice(0, 5).map(n => '#' + n).join(' · ') + ' · 눌러서 확인해요', go: 'home' }); } catch (e) {}
@@ -17105,7 +17115,7 @@ function ntItems() {
   try { if (document.body.classList.contains('is-admin') && hmfbL) { const N = fbmNew(); if (N.length) L.push({ k: 'fb', n: N.length, cls: '', t: '새 개선 메모 ' + N.length + '건', d: N.slice(0, 5).map(n => '#' + n).join(' · ') + ' · 눌러서 확인해요', go: 'home' }); } } catch (e) {}
   return L;
 }
-function ntRender() { try { rsvRender(); } catch (e) {}
+function ntRender() { try { rsvRender(); } catch (e) {} try { avAlRender(); } catch (e) {}
   const L = ntItems(), n = L.reduce((t, x) => t + x.n, 0); ntLast = L;
   const c = $('hm-notic'); if (c) { c.textContent = n > 99 ? '99+' : n; c.classList.toggle('hidden', !n); }
   const tab = document.querySelector('.tab[data-t="home"]'); if (tab) { let b = tab.querySelector('.tbadge'); if (n) { if (!b) { b = document.createElement('span'); b.className = 'tbadge'; tab.appendChild(b); } b.textContent = n > 99 ? '99+' : n; } else if (b) b.remove(); }
@@ -17125,6 +17135,7 @@ document.addEventListener('click', async e => {
     if (x.k === 'nsw') { const t = document.querySelector('.tab[data-t="home"]'); if (t) t.click(); setTimeout(() => $('hmnsw').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); return; }
     if (x.k === 'fbnote') { aiTabGo(); if (!$('hai').classList.contains('memo')) haiMemoMode(true); setTimeout(() => { const N = fbnNew(); if (N.length) { const x = (hmfbL || []).find(m => m.no === N[0]); if (x) hmfbF = hmfbStat(x); } hmfbRender(); $('hmfb').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(fbnMarkSeen, 4000); }, 80); return; }
     if (x.k === 'rsv') { rsvGo(x.v); return; }
+    if (x.k === 'avsold') { avAlGo(x.key); return; }
     if (x.k === 'load') ldMark([x.key]);
     if (x.k === 'bz') { const t = document.querySelector('.tab[data-t="crm"]'); if (t) t.click(); bzSel = x.biz || null; bzForm = null; subSet('crm', 'biz', true); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (x.k === 'todo') { const t = document.querySelector('.tab[data-t="home"]'); if (t && !t.classList.contains('on')) t.click(); setTimeout(() => { tdOpen(x.tab || 'f'); const c = $('todo'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
@@ -17657,6 +17668,8 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-15', items: [
+    { tab: 'home', t: '자동 품절되면 알려 줘요', d: '자동 품절이 일어나면 홈 맨 위 빨간 칸 · 종 알림에 떠요 · [확인했어요]를 누를 때까지 휴대폰이 3분마다 진동해요' },
+    { tab: 'stock', t: '자동 품절 표가 바뀌었어요', d: '옵션 표 칸이 현재 재고 · 현재까지 주문 · 부족한 재고예요 · 품절은 주문을 뺀 남은 재고로 계산해요' },
     { tab: 'stock', t: '자동 품절이 카페24 옵션을 더 잘 찾아요', d: '지금까지 들어온 카페24 주문(최대 3년)의 옵션 글자로 짝을 찾아요 · 예: 카페24 \'크기지정 X [랜덤]\' → 재고 \'애플민트 보통잎\' · 띄어쓰기 · / · 괄호 차이는 무시해요 · 고객 관리나 분석에서 주문을 받아 둔 기기일수록 더 많이 이어져요', q: '자동 품절' },
     { tab: 'stock', t: '자동 품절에 카페24 옵션을 직접 이어요', d: '이름이 달라 저절로 못 찾은 품목은 [＋ 카페24 옵션 이어 붙이기]로 상품 · 옵션을 골라 이어요 · 옵션 없는 상품은 \'상품 통째로\' 한 줄로 보여요 · 1개당 빠지는 양은 저절로 채워져요 · 잇기만으로는 카페24가 안 바뀌고, 자동 품절이 켜져 있을 때부터 같이 맞춰요', q: '자동 품절' },
     { tab: 'stock', t: '자동 품절 목록에 재고 품목이 전부 보여요', d: '카페24 옵션과 아직 안 이어진 품목도 목록 아래에 따로 모여 보여요 · 주문서 옵션 글자(예: 허브 단위=100g)로도 찾아서 더 많은 옵션이 이어져요', q: '자동 품절' },
@@ -17769,7 +17782,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (hpWnCl
 // ---- 3. 화면 풍선 설명 (사용자 요청 2026-12-13 '풍선 설명도 진행' · 미리보기 N3) ----
 // 처음 여는 화면에서 한 번(아이디마다 tv {탭: 1}) · ? 설명서 [이 화면 설명] · 보이는 칸만 차례로 짚어요 (이전 · 다음 · 그만 보기 · Esc)
 const HP_TOUR = {
-  home: [['#rsv', '오늘 예약 알림', '오늘 보내야 할 택배 · 카톡 주문 · 연락할 손님이 크게 떠요. 다 하면 칸이 사라져요'],
+  home: [['#avalert', '자동 품절 알림', '재고가 모자라 저절로 품절된 옵션이 떠요. [확인했어요]를 누를 때까지 휴대폰이 진동해요'], ['#rsv', '오늘 예약 알림', '오늘 보내야 할 택배 · 카톡 주문 · 연락할 손님이 크게 떠요. 다 하면 칸이 사라져요'],
     ['#todo', 'To Do (할 일)', '[매일] [사이트] [메모] 칸을 누르면 목록이 열려요. 동그라미를 누르면 했어요로 바뀌어요'],
     ['.ho-st', '주문 처리 현황', '카페24 주문 상태별 건수예요. 칸을 누르면 주문 목록이 열려요'],
     ['header.top .navs .tabs', '메뉴', '여기서 정리 · 집계 · 재고 · 이슈 · 고객 화면으로 가요'],
@@ -20230,7 +20243,7 @@ let avTab = (() => { try { return localStorage.getItem('h5_av_t') === 'auto' ? '
 let avSel = null, avPd = false, avFlt = '', avTm0 = null, avPopTm = null, avRunning = false, avRunT = null, avErr = '';
 const avDev = (() => { try { let d = localStorage.getItem('h5_dev'); if (!d) { d = 'd' + Math.random().toString(36).slice(2, 10); localStorage.setItem('h5_dev', d); } return d; } catch (e) { return 'd0'; } })();
 function avDoc() { const d = stock[AV_ID]; const o = d && d.kind === 'autosold' ? d : {};
-  return { kind: 'autosold', name: '__autosold', on: !!o.on, tm: Object.assign({}, AV_TM0, o.tm || {}), it: o.it || {}, closed: o.closed || {}, lk: o.lk || {}, runs: o.runs || {}, lock: o.lock || null, at: o.at || '', by: o.by || '' }; }
+  return { kind: 'autosold', name: '__autosold', on: !!o.on, tm: Object.assign({}, AV_TM0, o.tm || {}), it: o.it || {}, closed: o.closed || {}, lk: o.lk || {}, al: Array.isArray(o.al) ? o.al : [], runs: o.runs || {}, lock: o.lock || null, at: o.at || '', by: o.by || '' }; }
 async function avWrite(d) { d.at = new Date().toISOString(); d.by = saleMe(); await stockWrite(AV_ID, JSON.parse(JSON.stringify(d))); }
 const avCfg = (D, key) => Object.assign({ on: true, mode: 'tot', m: 0, own: false, ct: '17:00', ot: '08:00', th: {}, off: {} }, D.it[key] || {});
 const avK = () => { const t = new Date(Date.now() + 9 * 3600e3); return { ymd: t.toISOString().slice(0, 10), min: t.getUTCHours() * 60 + t.getUTCMinutes(), wd: (t.getUTCDay() + 6) % 7 }; };
@@ -20245,10 +20258,23 @@ const avTpVal = g => { const q = k => +g.querySelector(`[data-k="${k}"]`).value;
 // 옵션 없는 상품은 카페24가 품목을 여러 개 줄 때가 있어도 하나로 봐요 (상품 통째로 품절 · 판매)
 const avVs = p => { const vs = p.v.filter(v => v.display !== false); return p.opt ? vs : vs.slice(0, 1); };
 // 카페24 상품 · 옵션 → 재고 품목별 옵션 목록
+// 오늘 주문 (사용자 요청 2026-12-15 '현재 재고 · 현재까지 주문 · 부족한 재고'): 집계 보기와 같은 계산
+// 재고 품목마다 새 주문 양(정리 안 한 카페24 배송준비중) nw · 옵션마다 오늘 주문 개수(정리한 주문 + 새 주문) q(상품, 옵션)
+let avOqSig = '', avOq = null;
+function avOrdQ() { const today = isoDate(new Date()), sig = today + '|' + uplRev + '|' + (incD ? incD.at : 0) + '|' + Math.floor(Date.now() / 20e3); if (avOq && sig === avOqSig) return avOq;
+  const nw = new Map(), byP = new Map(), add = (p, op, q) => { q = Number(q) || 0; if (!q) return; const pk = avNz(p); let m = byP.get(pk); if (!m) byP.set(pk, m = { t: 0, v: new Map() }); m.t += q; const vk = avNk(avOv(op)); m.v.set(vk, (m.v.get(vk) || 0) + q); };
+  ['am', 'pm'].forEach(sl => (((upl[today] || {})[sl] || {}).rows || []).forEach(r => { if (!r.del) add(r.p, r.op, r.q); }));
+  let L = null; try { L = sumLiveCalc(today, 'all'); } catch (e) {}
+  if (L) { L.newQ.forEach((q, k) => { const [n, o] = k.split('\u0001'); L.keyOf(n, o, q).forEach(([kk, a]) => { if (kk) nw.set(kk, (nw.get(kk) || 0) + a); }); });
+    const done = new Set(); Object.keys(upl).filter(d => d >= isoDate(new Date(Date.now() - 7 * 864e5))).forEach(d => ['am', 'pm'].forEach(sl => ((upl[d][sl] && upl[d][sl].rows) || []).forEach(x => { if (x.o) done.add(String(x.o)); })));
+    qkList().forEach(x => done.add(x.o));
+    (incD.orders || []).forEach(o => { if (!done.has(String(o.order_id))) (o.items || []).forEach(i => add(i.product_name, i.option_value, i.quantity)); }); }
+  const q = (p, v) => { const m = byP.get(avNz(p.name)); if (!m) return 0; return p.opt ? (m.v.get(avNk(v.name)) || 0) : m.t; };
+  avOqSig = sig; return (avOq = { nw, q }); }
 function avModel() {
   const D = avDoc(), out = new Map(), multi = []; if (!saleL) return { D, items: [], multi };
   let kf; try { kf = sumKeyFn(); } catch (e) { return { D, items: [], multi }; }
-  const om = avOptMap();
+  const om = avOptMap(), OQ = avOrdQ();
   saleL.forEach(p => { if (!p.display) return; avVs(p).forEach(v => {
     const L = D.lk[v.code] || (!p.opt && p.v.map(x => D.lk[x.code]).find(Boolean)), lx = L && kf.byKey.get(L.key);   // 손으로 이은 옵션이 먼저예요
     if (lx && lx.rec && Number(L.a) > 0) { if (!out.has(L.key)) out.set(L.key, []); out.get(L.key).push({ p, v, nd: avR(Number(L.a)), code: v.code, man: true }); return; }
@@ -20258,13 +20284,14 @@ function avModel() {
     const k = ks[0], nd = avR(r.reduce((a, z) => a + z[1], 0)); if (!out.has(k)) out.set(k, []); out.get(k).push({ p, v, nd, code: v.code }); }); });
   const items = []; kf.byKey.forEach((x, key) => { if (!x.rec) return; const os = out.get(key) || [];   // 재고에 넣은 품목은 옵션이 안 이어져도 늘 목록에 보여요
     const one = new Set(os.map(o => o.p.no)).size === 1; os.sort((a, b) => a.nd - b.nd || a.p.name.localeCompare(b.p.name, 'ko'));
-    const c = avCfg(D, key), cur = x.cur;
-    os.forEach(o => { o.lab = one || !o.p.opt ? (o.p.opt ? o.v.name : o.p.name) : o.v.name; o.sub = one ? '' : o.p.name;
+    const c = avCfg(D, key), cur = x.cur, od = cur === null || cur === undefined ? 0 : (x.today || 0) + (OQ.nw.get(key) || 0), rem = cur === null || cur === undefined ? cur : avR(cur - (OQ.nw.get(key) || 0));   // 남은 재고 = 현재 재고 − 현재까지 주문 (정리한 주문은 이미 재고에서 빠져 있어서 새 주문만 더 빼요)
+    os.forEach(o => { o.oq = OQ.q(o.p, o.v); o.lab = one || !o.p.opt ? (o.p.opt ? o.v.name : o.p.name) : o.v.name; o.sub = one ? '' : o.p.name;
       o.need = c.mode === 'own' && c.th[o.code] != null ? Number(c.th[o.code]) : avR(o.nd + (Number(c.m) || 0));
-      o.st = !c.on || c.off[o.code] ? 'm' : cur === null || cur === undefined ? 'u' : cur < o.need - 1e-9 ? 'x' : cur - o.nd < o.need - 1e-9 ? 'w' : 'on';
-      o.k = o.st === 'on' || o.st === 'w' ? Math.floor(avR(cur - o.need + o.nd) / o.nd + 1e-9) : 0; });
+      o.st = !c.on || c.off[o.code] ? 'm' : cur === null || cur === undefined ? 'u' : rem < o.need - 1e-9 ? 'x' : rem - o.nd < o.need - 1e-9 ? 'w' : 'on';
+      o.lack = o.st === 'u' ? 0 : Math.max(0, avR(o.need - rem));
+      o.k = o.st === 'on' || o.st === 'w' ? Math.floor(avR(rem - o.need + o.nd) / o.nd + 1e-9) : 0; });
     const ss = os.map(o => o.st).filter(s => s !== 'm'); const st = !os.length ? 'n' : !ss.length ? 'm' : ss.includes('u') ? 'u' : ss.includes('x') ? 'x' : ss.includes('w') ? 'w' : 'on';
-    items.push({ key, x, name: (x.rec && x.rec.name) || key, cur, c, os, st }); });
+    items.push({ key, x, name: (x.rec && x.rec.name) || key, cur, stk: cur === null || cur === undefined ? cur : avR(cur + (x.today || 0)), od: avR(od), rem, c, os, st }); });
   return { D, items, multi, out };
 }
 // 정리한 주문(upl)에서 상품마다 옵션 글자 모으기: 값('100g') → 주문서 글자('허브 단위=100g')
@@ -20308,27 +20335,19 @@ function avRender(force) {
   if (!avSel || !items.some(i => i.key === avSel)) avSel = (items.find(i => i.st === 'x') || items.find(i => i.os.length) || items[0]).key;
   const it = items.find(i => i.key === avSel), U = avU(it.x), c = it.c, own = c.own, fmt = v => stkShow(it.x.unit, v), tmc = own ? { close: 'time', ct: c.ct, open: 'time', ot: c.ot } : T;
   box.classList.toggle('pd', avPd);
-  const wy = o => { const cl = D.closed[o.code], sell = o.p.selling && o.v.selling;
-    let a = o.st === 'm' ? '<small>자동으로 안 바꿔요</small>' : o.st === 'u' ? '<small>재고를 아직 안 적었어요</small>' : o.st === 'x' ? (it.cur > 0 ? `<b>${fmt(avR(o.need - it.cur))} 모자라요</b><small>지금 ${fmt(it.cur)} · ${fmt(o.need)} 있어야 팔아요</small>` : `<b>재고가 없어요</b><small>${fmt(o.need)} 있어야 팔아요</small>`) : `<span>${o.k}개 더 팔 수 있어요</span>`;
-    let b = '';
-    if (o.st === 'x' && sell) b = D.on && c.on ? (tmc.close === 'now' ? '곧 품절로 바뀌어요' : avKo(tmc.ct) + '에 품절로 바뀌어요') : '카페24: 판매 중';
-    else if (o.st !== 'x' && o.st !== 'u' && !sell) b = cl ? (tmc.open === 'in' ? '자동 품절 중 · 곧 재판매돼요' : '자동 품절 중 · ' + avKo(tmc.ot) + '에 재판매돼요') : '카페24에서 품절로 해 둠 (자동으로 안 열어요)';
-    else if (o.st === 'x' && !sell) b = cl ? '자동 품절 중 · 입고하면 재판매' : '카페24: 품절';
-    return a + (b ? `<small class="avc">${b}</small>` : ''); };
   h += `<div class="av-md${D.on ? '' : ' av-dim'}"><div class="av-lsw"><div class="av-flt" role="group" aria-label="상태로 거르기">${[['on', '판매 중'], ['w', '곧 품절'], ['x', '품절']].map(([k, t]) => `<button type="button" class="${k}${avFlt === k ? ' sel' : ''}" data-avflt="${k}" aria-pressed="${avFlt === k}"><i></i>${t} <b>${cnt(k)}</b></button>`).join('')}</div>
 <div class="av-ls">${vis.length ? vis.map((i, n) => (i.st === 'n' && (!n || vis[n - 1].st !== 'n') ? `<div class="av-lh">카페24 옵션과 안 이어진 품목 ${vis.filter(z => z.st === 'n').length}</div>` : '') + `<button type="button" class="av-li${i.key === avSel ? ' on' : ''}${i.c.on && i.os.length ? '' : ' off'}" data-avsel="${esc(i.key)}"><b>${esc(i.name)}</b><span class="q${i.cur === null ? ' u' : i.cur <= 0 ? ' x' : ''}">${i.cur === null ? '재고 미입력' : stkShow(i.x.unit, i.cur)}</span></button>`).join('') : '<div class="av-empty">이 상태인 품목이 없어요</div>'}</div>${multi.length ? `<p class="av-multi">재고 품목 여러 개를 같이 쓰는 상품은 자동으로 안 바꿔요: ${esc(multi.slice(0, 6).join(', '))}${multi.length > 6 ? ' 외 ' + (multi.length - 6) + '개' : ''}</p>` : ''}</div>
 <div class="av-dt"><button type="button" class="av-back" data-avact="back">‹ 품목 목록</button>
-<div class="av-tt"><b>${esc(it.name)}</b><span class="mut">총재고 <b>${it.cur === null ? '미입력' : fmt(it.cur)}</b>${c.mode === 'tot' && it.os.length ? ' · 여유 ' + fmt(Number(c.m) || 0) : ''}</span><span class="sp"></span>${!it.os.length ? '' : `<button type="button" class="sw${c.on ? ' on' : ''}" data-avact="ion" aria-label="이 품목 자동" aria-pressed="${c.on}"${dis}></button>`}</div>
+<div class="av-tt"><b>${esc(it.name)}</b><span class="mut eq">${it.cur === null ? '재고 <b>미입력</b>' : `현재 재고 <b>${fmt(it.stk)}</b>${it.os.length ? ` − 주문 <b>${fmt(it.od)}</b> = 남은 재고 <b class="${it.rem < 0 ? 'neg' : ''}">${fmt(it.rem)}</b>` : ''}`}${c.mode === 'tot' && it.os.length && Number(c.m) ? ' · 여유 ' + fmt(Number(c.m)) : ''}</span><span class="sp"></span>${!it.os.length ? '' : `<button type="button" class="sw${c.on ? ' on' : ''}" data-avact="ion" aria-label="이 품목 자동" aria-pressed="${c.on}"${dis}></button>`}</div>
 ${!it.os.length ? `<div class="av-none"><b>이 품목과 이어진 카페24 옵션을 아직 못 찾았어요</b><span>카페24 상품 이름이 재고 품목 이름과 달라서 저절로 못 찾았어요. ${adm ? '아래 버튼으로 직접 이어 주면 그때부터 자동 품절이 돼요.' : '관리자가 카페24 옵션을 직접 이어 줄 수 있어요.'}</span>${adm ? '<button type="button" class="btn pri av-lkb" data-avact="lk">＋ <span class="lw">카페24 </span>옵션 이어 붙이기</button>' : ''}</div>` : `<div class="av-rule"><div class="av-rr"><b>품절 기준</b><div class="av-seg"><button type="button" class="${c.mode === 'tot' ? 'on' : ''}" data-avmode="tot"${dis}>총재고로 맞추기</button><button type="button" class="${c.mode === 'own' ? 'on' : ''}" data-avmode="own"${dis}>옵션마다 따로</button></div></div>
-${c.mode === 'tot' ? `<div class="av-rr"><b>여유</b><input class="av-num" id="av-mg" inputmode="decimal" value="${avR((Number(c.m) || 0) / U.f)}" aria-label="여유"${dis}><span>${esc(U.u)}</span><span class="mut">남겨 둘 양 (0이면 딱 맞게)</span></div>` : '<div class="av-rr"><b></b><span class="mut">아래 표 \'있어야 할 양\' 칸에 옵션마다 적어요</span></div>'}
+${c.mode === 'tot' ? `<div class="av-rr"><b>여유</b><input class="av-num" id="av-mg" inputmode="decimal" value="${avR((Number(c.m) || 0) / U.f)}" aria-label="여유"${dis}><span>${esc(U.u)}</span><span class="mut">남겨 둘 양 (0이면 딱 맞게)</span></div>` : '<div class="av-rr"><b></b><span class="mut">아래 표 옵션 이름 밑 \'기준\' 칸에 옵션마다 적어요</span></div>'}
 <div class="av-rr"><b>시간</b><div class="av-seg"><button type="button" class="${own ? '' : 'on'}" data-avown="0"${dis}>기본 시간</button><button type="button" class="${own ? 'on' : ''}" data-avown="1"${dis}>따로 정하기</button></div></div>
 ${own ? `<div class="av-rr"><b class="sub">품절</b>${avTp('ct', c.ct, '이 품목 품절 시간', dis)}</div><div class="av-rr"><b class="sub">재판매</b>${avTp('ot', c.ot, '이 품목 재판매 시간', dis)}</div>` : ''}</div>
-<div class="av-otb"><div class="r h"><div>옵션</div><div class="rt hn">1개당 빠지는 양</div><div class="rt">있어야 할 양</div><div class="hn">지금</div><div>자동</div></div>
-${it.os.map(o => `<div class="r${o.st === 'x' ? ' xr' : o.st === 'w' ? ' wr' : ''}"><div class="nm"><b>${esc(o.lab)}</b> <span class="st ${o.st}">${{ on: '판매 중', w: '곧 품절', x: '품절', m: '자동 끔', u: '재고 미입력' }[o.st]}</span>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}${o.man ? `<div class="av-man">🔗 직접 이음${o.sub ? '' : ' · ' + esc(o.p.name)}${adm ? ` <button type="button" class="av-ul" data-avul="${esc(o.code)}" aria-label="${esc(o.lab)} 연결 끊기">끊기</button>` : ''}</div>` : ''}</div><div class="rt nd" style="color:var(--mute);font-size:12.5px">${fmt(o.nd)}</div>
-<div class="rt">${c.mode === 'own' ? `<span class="need"><input class="av-num" inputmode="decimal" data-avth="${esc(o.code)}" value="${avR(o.need / U.f)}" aria-label="${esc(o.lab)} 있어야 할 양"${dis}><span style="color:var(--mute);font-size:12.5px">${esc(U.u)}</span></span>` : `<b>${fmt(o.need)}</b>`}</div>
-<div class="wy">${wy(o)}</div><button type="button" class="sw sm${c.off[o.code] ? '' : ' on'}" data-avopt="${esc(o.code)}" aria-label="${esc(o.lab)} 자동"${dis}></button></div>`).join('')}</div>
+<div class="av-otb"><div class="r h"><div>옵션</div><div class="rt hn">현재 재고</div><div class="rt">현재까지 주문</div><div class="rt">부족한 재고</div><div>자동</div></div>
+${it.os.map(o => `<div class="r${o.st === 'x' ? ' xr' : o.st === 'w' ? ' wr' : ''}"><div class="nm"><b>${esc(o.lab)}</b> <span class="st ${o.st}">${{ on: '판매 중', w: '곧 품절', x: '품절', m: '자동 끔', u: '재고 미입력' }[o.st]}</span>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}${o.man ? `<div class="av-man">🔗 직접 이음${o.sub ? '' : ' · ' + esc(o.p.name)}${adm ? ` <button type="button" class="av-ul" data-avul="${esc(o.code)}" aria-label="${esc(o.lab)} 연결 끊기">끊기</button>` : ''}</div>` : ''}${c.mode === 'own' ? `<span class="need">기준 <input class="av-num" inputmode="decimal" data-avth="${esc(o.code)}" value="${avR(o.need / U.f)}" aria-label="${esc(o.lab)} 기준"${dis}><span>${esc(U.u)}</span></span>` : ''}</div>
+<div class="rt nd">${it.cur === null ? '—' : fmt(it.stk)}</div><div class="rt oq"><b>${o.oq}개</b>${o.oq ? `<small>${fmt(avR(o.oq * o.nd))}</small>` : ''}</div><div class="rt lk">${o.lack > 0 && o.st !== 'm' ? `<b>${fmt(o.lack)}</b>` : '<span class="mut">—</span>'}</div><button type="button" class="sw sm${c.off[o.code] ? '' : ' on'}" data-avopt="${esc(o.code)}" aria-label="${esc(o.lab)} 자동"${dis}></button></div>`).join('')}</div>
 ${adm ? '<button type="button" class="av-ab av-more" data-avact="lk">＋ 카페24 옵션 더 잇기</button>' : ''}
-<p class="av-note" style="margin:0">${c.mode === 'tot' ? `총재고 하나로 옵션을 다 맞춰요. 총재고가 <b>옵션 1개당 빠지는 양${c.m ? ' + 여유 ' + fmt(Number(c.m)) : ''}</b>보다 적으면 그 옵션만 품절돼요. 입고해서 다시 넘으면 저절로 재판매해요.` : '옵션마다 적은 양보다 총재고가 적으면 그 옵션만 품절돼요.'} 카페24에서 손으로 품절해 둔 옵션은 자동으로 다시 열지 않아요.</p>`}</div></div>`;
+<p class="av-note" style="margin:0">${c.mode === 'tot' ? `남은 재고 = 현재 재고 − 현재까지 주문(오늘 정리한 주문 + 아직 정리 안 한 새 주문)이에요. 남은 재고가 <b>그 옵션 1개 팔 때 쓰는 양${c.m ? ' + 여유 ' + fmt(Number(c.m)) : ''}</b>보다 적으면 그 옵션만 품절돼요. 모자란 만큼이 '부족한 재고'예요. 입고해서 다시 넘으면 저절로 재판매해요.` : '옵션마다 적은 기준보다 남은 재고(현재 재고 − 현재까지 주문)가 적으면 그 옵션만 품절돼요.'} 카페24에서 손으로 품절해 둔 옵션은 자동으로 다시 열지 않아요.</p>`}</div></div>`;
   box.innerHTML = h;
 }
 async function avItSet(key, patch) { if (!saleAdm()) return; const D = avDoc(); D.it[key] = Object.assign(avCfg(D, key), patch); await avWrite(D); avRender(); avRunSoon(); }
@@ -20451,13 +20470,45 @@ async function avRun() {
           if (a.on) delete D.closed[a.o.code]; else D.closed[a.o.code] = { no, key: a.it.key, at: new Date().toISOString() }; done.push(a); }); avErr = ''; }
       catch (e) { avErr = '자동 품절을 카페24에 반영하지 못했어요: ' + ((e && e.message) || e); } }
     Object.keys(D.closed).forEach(code => { const p = saleL.find(x => x.no === D.closed[code].no), v = p && p.v.find(y => y.code === code); if (p && v && v.selling && p.selling) delete D.closed[code]; });   // 사람이 다시 열었으면 목록에서 빼요
-    Object.assign(D.runs, runs); D.lock = null; await avWrite(D); saleCache();
+    const off = done.filter(a => !a.on);   // 자동 품절 알림: 품목마다 한 줄 · 확인할 때까지 홈 칸 · 진동 · 종 알림
+    if (off.length) { const at = new Date().toISOString(), byK = new Map(); off.forEach(a => { const k = a.it.key; if (!byK.has(k)) byK.set(k, { id: 'a' + Date.now().toString(36) + byK.size, at, key: k, n: a.it.name, o: [], ack: null }); byK.get(k).o.push(a.o.lab + (a.o.sub ? ' (' + a.o.sub + ')' : '')); });
+      D.al = [...byK.values()].concat(D.al || []).slice(0, 60); }
+    Object.assign(D.runs, runs); D.lock = null; await avWrite(D); saleCache(); if (off.length) { avAlSig = ''; try { avAlRender(); ntRender(); } catch (e) {} }
     if (logs.length) { try { await saleLog(logs); for (const no of new Set(done.map(a => a.o.p.no))) await saleSnapSet(no); } catch (e) {}
       if (saleOpen()) shareToast('자동 품절 ' + done.filter(a => !a.on).length + '개 · 재판매 ' + done.filter(a => a.on).length + '개를 카페24에 반영했어요'); }
   } catch (e) { avErr = '자동 품절 확인 중 오류: ' + ((e && e.message) || e); }
   finally { avRunning = false; if (saleOpen()) { avRender(); renderSale(); } }
 }
 setInterval(() => { avRun().catch(() => {}); }, 60000);
+// ---------- 자동 품절 알림 (사용자 요청 2026-12-15 '자동으로 품절되면 진동으로 확인하기 전까지 알림 · 홈 화면에도') ----------
+// 공용 autosold.al [{id, at, key, n: 품목, o: [옵션], ack: {by, at} | null}] 최근 60 · 누구든 [확인했어요]를 누르면 모든 기기에서 멈춰요
+// 홈 맨 위 #avalert(빨간 반짝 칸) · 종 알림 · 확인 전까지 사이트가 보이는 동안 3분마다 진동(이 휴대폰 진동 끄기는 오늘 예약 알림과 같이 h5_rsv_vib)
+const avAlNew = () => avDoc().al.filter(a => a && !a.ack);
+let avAlSig = '', avAlBzAt = 0, avAlBzWait = false;
+const avAlT = at => { const t = new Date(new Date(at).getTime() + 9 * 3600e3), n = new Date(Date.now() + 9 * 3600e3), hm = t.toISOString().slice(11, 16);
+  return (t.toISOString().slice(0, 10) === n.toISOString().slice(0, 10) ? '오늘 ' : (t.getUTCMonth() + 1) + '/' + t.getUTCDate() + ' ') + avKo(hm); };
+function avAlRender() { const box = $('avalert'); if (!box) return; const L = avAlNew();
+  if (!L.length) { box.classList.add('hidden'); box.innerHTML = ''; avAlSig = ''; return; }
+  box.classList.remove('hidden'); const sig = L.map(a => a.id).join(','); if (sig === avAlSig) return;
+  const old = avAlSig ? avAlSig.split(',') : [], fresh = L.some(a => !old.includes(a.id)); avAlSig = sig;
+  box.innerHTML = `<div class="ava-hd"><span class="ava-ic" aria-hidden="true">🚫</span><div class="ava-dt"><b>자동 품절됐어요 <span class="nw">${L.length}건</span></b><small>재고가 모자라서 카페24에서 품절로 바꿨어요 · 확인하면 알림이 멈춰요</small></div></div>
+    <div class="ava-l">${L.slice(0, 8).map(a => `<button type="button" class="ava-i" data-avalgo="${esc(a.key)}"><span class="ava-t"><b>${esc(a.n)}</b><em>${esc(avAlT(a.at))}</em></span><span class="ava-o">${esc((a.o || []).join(' · '))}</span></button>`).join('')}${L.length > 8 ? `<small class="ava-more">외 ${L.length - 8}건</small>` : ''}</div>
+    <div class="ava-ft"><button type="button" class="btn pri" data-avalok>확인했어요</button></div>`;
+  if (fresh) avAlBuzz(true); }
+function avAlBuzz(now) { if (!avAlNew().length || document.hidden) return; if (!now && Date.now() - avAlBzAt < 3 * 60e3) return;
+  const go = () => { avAlBzWait = false; if (!avAlNew().length) return; avAlBzAt = Date.now(); const b = $('avalert'); if (b && b.offsetParent) { b.classList.remove('rsv-shk'); void b.offsetWidth; b.classList.add('rsv-shk'); }
+    if (rsvVibOn()) try { navigator.vibrate && navigator.vibrate([500, 200, 500, 200, 500]); } catch (e) {} };
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) { if (!avAlBzWait) { avAlBzWait = true; document.addEventListener('pointerdown', () => setTimeout(go, 50), { once: true, capture: true }); } return; }
+  go(); }
+function avAlGo(key) { const b = document.querySelector('.tab[data-t="stock"]'); if (b && !b.classList.contains('on')) b.click(); subSet('stock', 'sale', true); avTabSet('auto');
+  if (key) { avSel = key; avPd = true; } setTimeout(() => { try { avRender(); const c = $('avcard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 120); }
+async function avAlAck(btn) { const D = avDoc(), at = new Date().toISOString(), by = saleMe(); let n = 0; D.al.forEach(a => { if (a && !a.ack) { a.ack = { by, at }; n++; } }); if (!n) return;
+  if (btn) btn.disabled = true; try { await avWrite(D); shareToast('확인했어요 · 자동 품절 알림을 멈췄어요'); } catch (e) { shareToast('확인을 저장하지 못했어요: ' + ((e && e.message) || e)); if (btn) btn.disabled = false; return; }
+  avAlSig = ''; avAlRender(); try { ntRender(); } catch (e) {} }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-avalok],[data-avalgo]'); if (!b) return;
+  if (b.hasAttribute('data-avalok')) return avAlAck(b); avAlGo(b.dataset.avalgo); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) try { avAlBuzz(false); } catch (e) {} });
+setInterval(() => { try { avAlRender(); avAlBuzz(false); } catch (e) {} }, 60e3);
 let avRzT = null; addEventListener('resize', () => { clearTimeout(avRzT); avRzT = setTimeout(() => { if (saleOpen()) { const on = $('v-stock').classList.contains('av-on'); avApply(); if (on !== $('v-stock').classList.contains('av-on') && !on) renderSale(); } }, 250); });
 // 수정 창
 async function saleEdOpen(no) {
