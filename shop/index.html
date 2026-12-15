@@ -18290,7 +18290,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 const H5_NEWS = [
   { id: '2026-12-15', items: [
     { tab: 'stock', t: '자동 품절이 카페24 옵션을 더 잘 찾아요', d: '지금까지 들어온 카페24 주문(최대 3년)의 옵션 글자로 짝을 찾아요 · 예: 카페24 \'크기지정 X [랜덤]\' → 재고 \'애플민트 보통잎\' · 띄어쓰기 · / · 괄호 차이는 무시해요 · 고객 관리나 분석에서 주문을 받아 둔 기기일수록 더 많이 이어져요', q: '자동 품절' },
-    { tab: 'stock', t: '자동 품절에 카페24 옵션을 직접 이어요', d: '이름이 달라 저절로 못 찾은 품목은 [＋ 카페24 옵션 이어 붙이기]로 상품 · 옵션을 골라 이어요 · 한 개 양은 저절로 채워져요 · 잇기만으로는 카페24가 안 바뀌고, 자동 품절이 켜져 있을 때부터 같이 맞춰요', q: '자동 품절' },
+    { tab: 'stock', t: '자동 품절에 카페24 옵션을 직접 이어요', d: '이름이 달라 저절로 못 찾은 품목은 [＋ 카페24 옵션 이어 붙이기]로 상품 · 옵션을 골라 이어요 · 옵션 없는 상품은 \'상품 통째로\' 한 줄로 보여요 · 한 개 양은 저절로 채워져요 · 잇기만으로는 카페24가 안 바뀌고, 자동 품절이 켜져 있을 때부터 같이 맞춰요', q: '자동 품절' },
     { tab: 'stock', t: '자동 품절 목록에 재고 품목이 전부 보여요', d: '카페24 옵션과 아직 안 이어진 품목도 목록 아래에 따로 모여 보여요 · 주문서 옵션 글자(예: 허브 단위=100g)로도 찾아서 더 많은 옵션이 이어져요', q: '자동 품절' },
     { tab: 'stock', t: '재고가 떨어지면 저절로 품절해요', d: '재고 관리 › 판매 위 [자동 품절]을 눌러요 · 총재고가 옵션 한 개 양(+ 여유)보다 적으면 그 옵션만 카페24에서 품절, 입고해서 다시 넘으면 재판매해요 · 시간은 1분 단위로 오전/오후 · 처음엔 꺼져 있고 관리자가 켜요', q: '자동 품절' }] },
   { id: '2026-12-13', items: [
@@ -20877,13 +20877,15 @@ function avTp(id, v, lab, dis) { const [h, m] = String(v || '00:00').split(':').
   const o = (n, f, sel) => Array.from({ length: n }, (_, i) => f(i)).map(([val, t]) => `<option value="${val}"${val == sel ? ' selected' : ''}>${t}</option>`).join('');
   return `<span class="av-tp" data-avtp="${id}" role="group" aria-label="${esc(lab)}"><select data-k="ap" aria-label="오전 오후"${dis}>${o(2, i => [i, i ? '오후' : '오전'], ap)}</select><select data-k="h" aria-label="시"${dis}>${o(12, i => [i + 1, (i + 1) + '시'], h12)}</select><select data-k="m" aria-label="분"${dis}>${o(60, i => [i, String(i).padStart(2, '0') + '분'], m || 0)}</select></span>`; }
 const avTpVal = g => { const q = k => +g.querySelector(`[data-k="${k}"]`).value; return String(q('h') % 12 + (q('ap') ? 12 : 0)).padStart(2, '0') + ':' + String(q('m')).padStart(2, '0'); };
+// 옵션 없는 상품은 카페24가 품목을 여러 개 줄 때가 있어도 하나로 봐요 (상품 통째로 품절 · 판매)
+const avVs = p => { const vs = p.v.filter(v => v.display !== false); return p.opt ? vs : vs.slice(0, 1); };
 // 카페24 상품 · 옵션 → 재고 품목별 옵션 목록
 function avModel() {
   const D = avDoc(), out = new Map(), multi = []; if (!saleL) return { D, items: [], multi };
   let kf; try { kf = sumKeyFn(); } catch (e) { return { D, items: [], multi }; }
   const om = avOptMap();
-  saleL.forEach(p => { if (!p.display) return; p.v.forEach(v => { if (v.display === false) return;
-    const L = D.lk[v.code], lx = L && kf.byKey.get(L.key);   // 손으로 이은 옵션이 먼저예요
+  saleL.forEach(p => { if (!p.display) return; avVs(p).forEach(v => {
+    const L = D.lk[v.code] || (!p.opt && p.v.map(x => D.lk[x.code]).find(Boolean)), lx = L && kf.byKey.get(L.key);   // 손으로 이은 옵션이 먼저예요
     if (lx && lx.rec && Number(L.a) > 0) { if (!out.has(L.key)) out.set(L.key, []); out.get(L.key).push({ p, v, nd: avR(Number(L.a)), code: v.code, man: true }); return; }
     let r = [], ks = [];   // 주문서엔 옵션이 '허브 단위=100g'처럼 와서, 정리한 주문에 나온 옵션 글자를 먼저 써 봐요
     for (const op of avOptCands(om, p, v)) { const kg = String(op || p.name).match(/(\d+(?:\.\d+)?)\s*kg\b/i), r2 = kf.keyOf(p.name, op, 1).map(([k, a]) => [k, !a && k && kg && kf.byKey.get(k) && stkIsW(kf.byKey.get(k).unit) ? Number(kg[1]) * 1000 : a]).filter(([k, a]) => k && a > 0), k2 = [...new Set(r2.map(z => z[0]))]; if (k2.length === 1) { r = r2; ks = k2; break; } if (k2.length > 1 && !ks.length) { r = r2; ks = k2; } }
@@ -21026,11 +21028,11 @@ function avLkGuess(x, vn, pn) { const t = vn + ' ' + pn; let m;
 function avLkList() { const M = avModel(), it = M.items.find(i => i.key === avLk.key); if (!it || !saleL) return '';
   const own = new Map(); M.out.forEach((os, k) => os.forEach(o => own.set(o.code, { k, n: ((M.items.find(i => i.key === k) || {}).name) || k })));
   const q = avLk.q.trim(), U = avU(it.x);
-  let ps = saleL.filter(p => p.display && p.v.some(v => v.display !== false)).map(p => ({ p, sc: avBi(it.name, p.name), hm: q ? Math.min(...[h5Match(p.name, q), ...p.v.map(v => h5Match(v.name, q) < 0 ? -1 : 2)].map(z => z < 0 ? 9 : z)) : 0 }));
+  let ps = saleL.filter(p => p.display && avVs(p).length).map(p => ({ p, sc: avBi(it.name, p.name), hm: q ? Math.min(...[h5Match(p.name, q), ...(p.opt ? avVs(p) : []).map(v => h5Match(v.name, q) < 0 ? -1 : 2)].map(z => z < 0 ? 9 : z)) : 0 }));
   if (q) ps = ps.filter(z => z.hm < 9).sort((a, b) => a.hm - b.hm || b.sc - a.sc); else ps.sort((a, b) => b.sc - a.sc || a.p.name.localeCompare(b.p.name, 'ko'));
   const near = q ? ps : ps.filter(z => z.sc >= .3), rest = q ? [] : ps.filter(z => z.sc < .3);
-  const one = z => { const p = z.p, op = avLk.open === String(p.no), vs = p.v.filter(v => v.display !== false);
-    return `<div class="pp${op ? ' op' : ''}"><button type="button" class="ph" data-avlkp="${esc(String(p.no))}" aria-expanded="${op}"><span>${q ? h5Hilite(p.name, q) : esc(p.name)}</span><small>${p.opt ? '옵션 ' + vs.length + '개' : '옵션 없음'} ${op ? '▴' : '▾'}</small></button>${op ? vs.map(v => { const w = own.get(v.code), mine = w && w.k === it.key, dis = w && !mine, on = v.code in avLk.pick, vn = p.opt ? v.name : '기본';
+  const one = z => { const p = z.p, op = avLk.open === String(p.no), vs = avVs(p);
+    return `<div class="pp${op ? ' op' : ''}"><button type="button" class="ph" data-avlkp="${esc(String(p.no))}" aria-expanded="${op}"><span>${q ? h5Hilite(p.name, q) : esc(p.name)}</span><small>${p.opt ? '옵션 ' + vs.length + '개' : '옵션 없음'} ${op ? '▴' : '▾'}</small></button>${op ? vs.map(v => { const w = own.get(v.code), mine = w && w.k === it.key, dis = w && !mine, on = v.code in avLk.pick, vn = p.opt ? v.name : '상품 통째로 (옵션 없음)';
       return `<label class="ov${dis ? ' dis' : ''}"><input type="checkbox" data-avlkc="${esc(v.code)}" data-pn="${esc(p.name)}" data-vn="${esc(p.opt ? v.name : '')}"${on || mine ? ' checked' : ''}${dis || mine ? ' disabled' : ''}><span>${esc(vn)}${dis ? `<small>${esc(w.n)}에 이어져 있어요</small>` : mine ? '<small>이미 이어져 있어요</small>' : ''}</span>${on ? `<span class="amt">한 개 양 <input class="av-num" inputmode="decimal" data-avlka="${esc(v.code)}" value="${esc(String(avLk.pick[v.code]))}" aria-label="${esc(vn)} 한 개 양">${esc(U.u)}</span>` : '<span></span>'}</label>`; }).join('') : ''}</div>`; };
   return (near.length ? `<div class="lkg">${q ? '찾은 상품' : '이름이 비슷한 상품'}</div><div class="lkl">${near.map(one).join('')}</div>` : q ? '<div class="av-empty">찾는 상품이 없어요</div>' : '') + (rest.length ? `<div class="lkg">다른 상품</div><div class="lkl">${rest.map(one).join('')}</div>` : ''); }
 function avLkFoot() { const n = Object.keys(avLk.pick).length, bad = Object.values(avLk.pick).some(v => !(parseFloat(String(v).replace(/,/g, '')) > 0));
