@@ -2161,6 +2161,11 @@ html.dark #avcard .sw{background:#4a544f}
 #avcard .av-rule{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,var(--card))}
 #avcard .av-rr{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;font-size:13.5px}#avcard .av-rr>b{width:72px}#avcard .av-rr>b.sub{font-weight:600;color:var(--mute);text-align:right;padding-right:4px}#avcard .av-rr .mut{color:var(--mute);font-size:12.5px}
 #avcard .av-otb{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#avcard .pu-box{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 10px;background:var(--card)}#avcard .pu-box.on{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+#avcard .pu-r{display:flex;align-items:center;gap:10px}#avcard .pu-ic{font-size:20px;flex:none}#avcard .pu-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}#avcard .pu-tx b{font-size:14px}#avcard .pu-tx small{font-size:12.5px;color:var(--mute);line-height:1.45}
+#avcard .pu-b{display:flex;gap:6px;flex:none;align-items:center}#avcard .pu-b .btn{min-height:34px;padding:0 12px;font-size:13px;white-space:nowrap}#avcard .pu-kb{border:0;background:none;font-size:16px;width:32px;height:32px;cursor:pointer;border-radius:8px}
+#avcard .pu-vk{display:flex;gap:6px;margin-top:8px}#avcard .pu-vk input{flex:1;min-width:0;height:36px;font-size:13px}#avcard .pu-vk .btn{min-height:36px;padding:0 12px;flex:none}
+@media (max-width:440px){#avcard .pu-r{flex-wrap:wrap}#avcard .pu-b{width:100%;justify-content:flex-end}}
 #avcard .av-otb .r{display:grid;grid-template-columns:minmax(0,1.4fr) 90px 110px 100px 44px;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);font-size:14px}
 #avcard .av-otb .r.h{border-top:0;background:color-mix(in srgb,var(--ink) 4%,var(--card));font-size:12.5px;color:var(--mute);font-weight:700}
 #avcard .av-otb .r.xr{background:color-mix(in srgb,var(--no) 6%,var(--card))}#avcard .av-otb .r.wr{background:color-mix(in srgb,var(--wn) 7%,var(--card))}
@@ -17668,6 +17673,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-15', items: [
+    { tab: 'stock', t: '사이트가 꺼져 있어도 상태창으로 알려 줘요', d: '재고 관리 › 판매 › 자동 품절 위 [📲 이 기기로 받기]를 누르고 알림을 허용하면, 자동 품절이 생겼을 때 휴대폰 상태창에 알림 · 진동 · 알림음이 와요 · 확인할 때까지 1시간마다 다시 (밤엔 쉬어요)' },
     { tab: 'home', t: '자동 품절되면 알려 줘요', d: '자동 품절이 일어나면 홈 맨 위 빨간 칸 · 종 알림에 떠요 · [확인했어요]를 누를 때까지 휴대폰이 3분마다 진동해요' },
     { tab: 'stock', t: '자동 품절 표가 바뀌었어요', d: '옵션 표 칸이 현재 재고 · 현재까지 주문 · 부족한 재고예요 · 품절은 주문을 뺀 남은 재고로 계산해요' },
     { tab: 'stock', t: '자동 품절이 카페24 옵션을 더 잘 찾아요', d: '지금까지 들어온 카페24 주문(최대 3년)의 옵션 글자로 짝을 찾아요 · 예: 카페24 \'크기지정 X [랜덤]\' → 재고 \'애플민트 보통잎\' · 띄어쓰기 · / · 괄호 차이는 무시해요 · 고객 관리나 분석에서 주문을 받아 둔 기기일수록 더 많이 이어져요', q: '자동 품절' },
@@ -17801,7 +17807,7 @@ const HP_TOUR = {
   sum: [['#sumost', '주문 처리 현황', '칸을 누르면 그 상태 주문 목록이 열려요'],
     ['#sumslot', '오전 · 오후 · 하루 전체', '어느 묶음의 집계를 볼지 골라요'],
     ['#sumbody', '주문 집계 표', '품목마다 작업할 양 · 재고 · 새 주문 · 남은 재고를 한 줄로 봐요']],
-  stock: [['nav.subtabs[data-subfor=stock]', '재고 작은 메뉴', '현재 재고 · 판매 같은 칸을 골라요'],
+  stock: [['nav.subtabs[data-subfor=stock]', '재고 작은 메뉴', '현재 재고 · 판매 같은 칸을 골라요'], ['#avcard .pu-box', '상태창 알림', '[이 기기로 받기]를 누르면 사이트가 꺼져 있어도 자동 품절을 휴대폰 상태창으로 알려 줘요'],
     ['.sgx-mode', '입고 · 반송 · 폐기', '하나를 누르면 표에 수량 칸이 생겨요. 다 적고 [완료]를 눌러야 재고에 반영돼요', 1],
     ['#stklist', '재고 표', '모드를 끈 채 재고 숫자 칸을 누르면 바로 고칠 수 있어요'],
     ['.sgx-bxall', '입고일별 보기', '품목 이름 아래 \'N번 입고\'를 누르면 언제 얼마나 들어왔고 지금 얼마 남았는지 펼쳐져요. 이 버튼은 전부 한꺼번에 펼치고 접어요'],
@@ -20327,6 +20333,7 @@ function avRender(force) {
   if (!c24Cfg().worker || !window.h5Fb) { box.innerHTML = h + '<div class="av-empty">카페24에 연결된 웹 사이트에서 로그인하면 쓸 수 있어요.</div>'; return; }
   if (!adm) h += '<p class="av-note">보기만 돼요 · 바꾸는 건 관리자만 할 수 있어요.</p>';
   if (avErr) h += `<p class="av-note red">${esc(avErr)}</p>`;
+  h += pushBox();
   if (!D.on) h += '<p class="av-note red">자동 품절이 꺼져 있어요. 아래 상태는 켰을 때 이렇게 된다는 뜻이에요.</p>';
   else h += '<p class="av-note">카페24에 연결된 관리자 기기에서 사이트가 열려 있을 때 1분마다 확인해서 바꿔요.</p>';
   if (!saleL) { box.innerHTML = h + `<div class="av-empty">${saleBusy ? '카페24 상품을 불러오는 중이에요…' : '판매 관리에서 카페24 상품을 먼저 불러와 주세요.'}</div>`; return; }
@@ -20473,7 +20480,7 @@ async function avRun() {
     const off = done.filter(a => !a.on);   // 자동 품절 알림: 품목마다 한 줄 · 확인할 때까지 홈 칸 · 진동 · 종 알림
     if (off.length) { const at = new Date().toISOString(), byK = new Map(); off.forEach(a => { const k = a.it.key; if (!byK.has(k)) byK.set(k, { id: 'a' + Date.now().toString(36) + byK.size, at, key: k, n: a.it.name, o: [], ack: null }); byK.get(k).o.push(a.o.lab + (a.o.sub ? ' (' + a.o.sub + ')' : '')); });
       D.al = [...byK.values()].concat(D.al || []).slice(0, 60); }
-    Object.assign(D.runs, runs); D.lock = null; await avWrite(D); saleCache(); if (off.length) { avAlSig = ''; try { avAlRender(); ntRender(); } catch (e) {} }
+    Object.assign(D.runs, runs); D.lock = null; await avWrite(D); saleCache(); if (off.length) { avAlSig = ''; try { avAlRender(); ntRender(); } catch (e) {} pushAvSend(true); }
     if (logs.length) { try { await saleLog(logs); for (const no of new Set(done.map(a => a.o.p.no))) await saleSnapSet(no); } catch (e) {}
       if (saleOpen()) shareToast('자동 품절 ' + done.filter(a => !a.on).length + '개 · 재판매 ' + done.filter(a => a.on).length + '개를 카페24에 반영했어요'); }
   } catch (e) { avErr = '자동 품절 확인 중 오류: ' + ((e && e.message) || e); }
@@ -20508,7 +20515,54 @@ async function avAlAck(btn) { const D = avDoc(), at = new Date().toISOString(), 
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-avalok],[data-avalgo]'); if (!b) return;
   if (b.hasAttribute('data-avalok')) return avAlAck(b); avAlGo(b.dataset.avalgo); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) try { avAlBuzz(false); } catch (e) {} });
-setInterval(() => { try { avAlRender(); avAlBuzz(false); } catch (e) {} }, 60e3);
+setInterval(() => { try { avAlRender(); avAlBuzz(false); pushAvSend(false); } catch (e) {} }, 60e3);
+// ---------- 상태창 알림 (푸시 · 사용자 요청 2026-12-15 '앱이 꺼져 있어도 상태창으로 요약 · 진동이나 벨소리') ----------
+// 기기마다 [이 기기로 받기] → 알림 허용 → Firebase 알림 번호(FCM 토큰)를 공용 stock/pushtok {kind, name:'__pushtok', vk: 알림 열쇠(공개 VAPID 키), t: {k…: {tok, by, at, ua}}}에 · 이 기기 번호 id는 h5_push_id
+// 보내기는 worker /push: 자동 품절이 일어나면 바로(avRun) · 확인 안 했으면 사이트를 연 관리자 기기에서 30분마다 · 워커 크론이 1시간마다(밤 10시~아침 7시 쉼) · 누르면 #h5go=avsold
+const PUSH_ID = 'pushtok', PUSH_LS = 'h5_push_id';
+let pushBusy = false, pushAvAt = 0, pushVkEd = false;
+const pushDoc = () => { const d = stock[PUSH_ID]; return d && d.kind === 'pushtok' ? d : { t: {} }; };
+const pushMyId = () => { try { return localStorage.getItem(PUSH_LS) || ''; } catch (e) { return ''; } };
+const pushIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const pushStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const pushSup = () => 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window && !!(window.firebase && firebase.messaging) && (location.protocol === 'https:' || location.hostname === 'localhost');
+const pushUa = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? '아이폰' : /iPad/.test(u) ? '아이패드' : /Android/.test(u) ? (/Mobile/.test(u) ? '안드로이드 휴대폰' : '안드로이드 태블릿') : /Mac/.test(u) ? '맥' : /Windows/.test(u) ? '윈도우 PC' : '기기'; };
+const pushOnHere = () => { const id = pushMyId(); return !!(id && (pushDoc().t || {})[id] && 'Notification' in window && Notification.permission === 'granted'); };
+function pushBox() { if (!window.h5Fb || !stockDb) return ''; const P = pushDoc(), n = Object.keys(P.t || {}).length, on = pushOnHere(), adm = saleAdm(), sup = pushSup();
+  let st, btn = '';
+  if (!P.vk) { st = adm ? '알림 열쇠를 먼저 넣어 주세요 (한 번만)' : '관리자가 알림 열쇠를 넣으면 쓸 수 있어요'; }
+  else if (pushIos() && !pushStandalone()) st = '아이폰은 Safari 공유 › <b>홈 화면에 추가</b> 한 아이콘으로 열어야 받을 수 있어요';
+  else if (!sup) st = '이 브라우저는 상태창 알림을 못 받아요 (크롬 · 삼성 인터넷 · 홈 화면 아이콘으로 열어 주세요)';
+  else if ('Notification' in window && Notification.permission === 'denied') st = '이 기기에서 알림을 막아 뒀어요 · 휴대폰 설정 › 알림에서 허용해 주세요';
+  else if (on) { st = '이 기기에서 받는 중이에요'; btn = `<button type="button" class="btn" data-push="test"${pushBusy ? ' disabled' : ''}>시험 알림</button><button type="button" class="btn" data-push="off"${pushBusy ? ' disabled' : ''}>끄기</button>`; }
+  else { st = '이 기기는 아직 안 받아요'; btn = `<button type="button" class="btn pri" data-push="on"${pushBusy ? ' disabled' : ''}>이 기기로 받기</button>`; }
+  const vk = adm && (!P.vk || pushVkEd) ? `<div class="pu-vk"><input id="pu-vk" placeholder="웹 푸시 인증서의 키 쌍 붙여 넣기" value="${esc(P.vk || '')}" aria-label="알림 열쇠" autocomplete="off" spellcheck="false"><button type="button" class="btn pri" data-push="vk">저장</button>${P.vk ? '<button type="button" class="btn" data-push="vkx">닫기</button>' : ''}</div>` : '';
+  return `<div class="pu-box${on ? ' on' : ''}"><div class="pu-r"><span class="pu-ic" aria-hidden="true">📲</span><div class="pu-tx"><b>상태창 알림</b><small>${st}${n ? ` · <span class="nw">받는 기기 ${n}대</span>` : ''}</small></div><div class="pu-b">${btn}${adm && P.vk && !pushVkEd ? '<button type="button" class="pu-kb" data-push="vke" aria-label="알림 열쇠 바꾸기" title="알림 열쇠 바꾸기">🔑</button>' : ''}</div></div>${vk}</div>`; }
+async function pushHash(t) { const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))); return 'k' + [...b].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function pushOn() { const P = pushDoc(); if (!P.vk) return shareToast('관리자가 알림 열쇠를 먼저 넣어야 해요');
+  const perm = await Notification.requestPermission(); if (perm !== 'granted') return shareToast('알림을 허용해야 받을 수 있어요 · 휴대폰 설정 › 알림에서 허용해 주세요');
+  const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+  const tok = await firebase.messaging().getToken({ vapidKey: P.vk, serviceWorkerRegistration: reg }); if (!tok) throw new Error('알림 번호를 못 받았어요');
+  const id = await pushHash(tok); await stockDb.doc('stock/' + PUSH_ID).set({ kind: 'pushtok', name: '__pushtok', t: { [id]: { tok, by: saleMe(), at: new Date().toISOString(), ua: pushUa() } } }, { merge: true });
+  try { localStorage.setItem(PUSH_LS, id); } catch (e) {} shareToast('이 기기에서 상태창 알림을 받아요 · [시험 알림]으로 확인해 보세요'); }
+async function pushOff() { const id = pushMyId(); if (id) await stockDb.doc('stock/' + PUSH_ID).update({ ['t.' + id]: firebase.firestore.FieldValue.delete() });
+  try { await firebase.messaging().deleteToken(); } catch (e) {} try { localStorage.removeItem(PUSH_LS); } catch (e) {} shareToast('이 기기에서는 상태창 알림을 안 받아요'); }
+async function pushTest() { const r = await c24Call('/push', { method: 'POST', body: JSON.stringify({ k: 'test', id: pushMyId() }) }); shareToast(r.ok ? '시험 알림을 보냈어요 · 상태창을 확인해 보세요' : '시험 알림을 못 보냈어요 · 끄기 → 이 기기로 받기를 다시 해 주세요'); }
+async function pushVk(v) { v = String(v || '').trim(); if (!/^[A-Za-z0-9_-]{80,100}$/.test(v)) return shareToast('알림 열쇠 모양이 아니에요 · 웹 푸시 인증서의 \'키 쌍\' 긴 글자를 통째로 붙여 넣어 주세요');
+  await stockDb.doc('stock/' + PUSH_ID).set({ kind: 'pushtok', name: '__pushtok', vk: v }, { merge: true }); pushVkEd = false; shareToast('알림 열쇠를 저장했어요 · 이제 [이 기기로 받기]를 눌러요'); }
+// 자동 품절 알림을 상태창으로 (새 알림은 바로 · 확인 안 했으면 30분마다 · 워커가 한 번 더 25분 안 겹치게 막아요)
+function pushAvSend(now) { if (!saleAdm() || !window.h5Fb || !c24Cfg().worker || !Object.keys(pushDoc().t || {}).length) return; if (!avAlNew().length) return;
+  if (!now && Date.now() - pushAvAt < 30 * 60e3) return; pushAvAt = Date.now(); c24Call('/push', { method: 'POST', body: JSON.stringify({ k: 'avsold' }) }).catch(() => {}); }
+document.addEventListener('click', async e => { const b = e.target.closest && e.target.closest('[data-push]'); if (!b) return; const k = b.dataset.push;
+  if (k === 'vke') { pushVkEd = true; return avRender(); } if (k === 'vkx') { pushVkEd = false; return avRender(); }
+  if (pushBusy) return; const vkv = (($('pu-vk') || {}).value || ''); pushBusy = true; avRender();
+  try { if (k === 'on') await pushOn(); else if (k === 'off') await pushOff(); else if (k === 'test') await pushTest(); else if (k === 'vk') await pushVk(vkv); }
+  catch (er) { shareToast('상태창 알림: ' + ((er && er.message) || er)); }
+  finally { pushBusy = false; avRender(); } });
+// 알림을 누르면: 사이트가 열려 있으면 그 창으로 · 새로 열리면 주소 #h5go=avsold
+function pushGo(go) { if (go === 'avsold') { const L = avAlNew(); avAlGo(L.length === 1 ? L[0].key : ''); } }
+try { navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', e => { if (e.data && 'h5push' in e.data) pushGo(e.data.h5push); }); } catch (e) {}
+(() => { const m = location.hash.match(/h5go=([a-z]+)/); if (!m) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} const go = n => { if ((!stock[AV_ID] || !document.querySelector('.tab[data-t="stock"]')) && n < 15) return setTimeout(() => go(n + 1), 1500); pushGo(m[1]); }; setTimeout(() => go(0), 2000); })();   // 로그인 · 자료를 기다렸다가 가요
 let avRzT = null; addEventListener('resize', () => { clearTimeout(avRzT); avRzT = setTimeout(() => { if (saleOpen()) { const on = $('v-stock').classList.contains('av-on'); avApply(); if (on !== $('v-stock').classList.contains('av-on') && !on) renderSale(); } }, 250); });
 // 수정 창
 async function saleEdOpen(no) {

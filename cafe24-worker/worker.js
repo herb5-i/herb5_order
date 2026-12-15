@@ -6,7 +6,7 @@
 //   Variables:  CAFE24_MALL_ID, CAFE24_CLIENT_ID, REDIRECT_URI, FIREBASE_PROJECT, ALLOWED_ORIGIN
 //   Secret:     CAFE24_CLIENT_SECRET, DATA_GO_KR_KEY (공공데이터포털 인증키 · 경매 가격)
 //               ANTHROPIC_API_KEY (AI 상담사 · Claude 사용 키, Anthropic 콘솔에서 충전)
-//               NAVER_LOGIN_ID, NAVER_LOGIN_SECRET (네이버 개발자센터 '네이버 로그인' 앱), FIREBASE_SA (Firebase 서비스 계정 키 JSON 통째로 · 네이버 로그인 출입증 만들기)
+//               NAVER_LOGIN_ID, NAVER_LOGIN_SECRET (네이버 개발자센터 '네이버 로그인' 앱), FIREBASE_SA (Firebase 서비스 계정 키 JSON 통째로 · 네이버 로그인 출입증 만들기 · 상태창 알림(푸시) 보내기)
 //   KV binding: TOKENS
 //   Cron:       0 18 * * *   (매일 새벽 3시(한국)에 토큰을 미리 갱신해서 2주 만료를 막고, 보낼 날이 된 날짜 지정 주문의 배송보류를 풀어요)
 //               30 * * * *   (매시간 30분: 토큰이 1시간 안에 끝나면 미리 갱신 — 여러 요청이 한꺼번에 갱신하다 실패하는 걸 막아요, 2026-12-08)
@@ -32,6 +32,7 @@ export default {
       const who = await checkUser(req, env);                       // 로그인한 사람인지 확인
       if (url.pathname === '/ai' && req.method === 'POST') return await aiChat(env, await req.json(), who, cors);   // AI 상담사: 로그인 등급을 보고 답해요 (하루 100번 · 가게 전체)
       if (url.pathname === '/ai/left') return json(await aiLeft(env, who), cors);
+      if (url.pathname === '/push' && req.method === 'POST') return json(await pushRoute(env, await req.json(), who), cors);   // 상태창 알림(푸시): 자동 품절 알림 · 시험 알림
       if (url.pathname === '/status') return json(await status(env, who), cors);
       if (url.pathname === '/auth-url') { needAdmin(who); return json({ url: authUrl(env, url.searchParams.get('state') || '') }, cors); }
       if (url.pathname === '/exchange' && req.method === 'POST') { needAdmin(who); const { code } = await req.json(); return json(await exchange(env, code), cors); }
@@ -86,6 +87,7 @@ export default {
     ctx.waitUntil((async () => {
       try { const t = JSON.parse((await env.TOKENS.get('tok')) || 'null'); if (t && (daily || kst(t.expires_at) - Date.now() < 70 * 60e3)) await refresh(env); } catch (e) {}
       if (daily) { try { await holdDue(env); } catch (e) {} }
+      try { await pushAv(env, { cron: true }); } catch (e) {}   // 확인 안 한 자동 품절 알림은 1시간마다 다시 (밤 10시~아침 7시는 쉬어요)
     })());
   }
 };
@@ -1120,4 +1122,51 @@ async function aiChat(env, b, who, cors) {
     try { await w.close(); } catch (e) {}
   })();
   return new Response(readable, { headers: Object.assign({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-AI-Used': String(c.t), 'X-AI-Me': String(c.u[uk]) }, cors) });
+}
+
+
+// ---------- 상태창 알림 (푸시 · 사용자 요청 2026-12-15 '앱이 꺼져 있어도 상태창으로 · 진동이나 벨소리') ----------
+// 휴대폰마다 받은 알림 번호(FCM 토큰)는 공용 stock/pushtok {t: {k…: {tok, by, at, ua}}} · 알림 열쇠(공개 VAPID 키)는 같은 문서 vk (사이트가 씀)
+// 보내기는 Firebase 서비스 계정(FIREBASE_SA, 네이버 로그인과 같은 키)으로 FCM에 · 자동 품절 알림은 stock/autosold.al 중 확인 안 한 것
+let gTok = null;
+async function gAccess(env) {   // 서비스 계정으로 Google 출입증 (Firestore 읽기 · 쓰기 + 알림 보내기, 1시간)
+  if (gTok && gTok.exp > Date.now() + 60e3) return gTok.t;
+  let sa; try { sa = JSON.parse(env.FIREBASE_SA); } catch (e) { throw fail(500, 'push_sa', 'Cloudflare에 FIREBASE_SA(Firebase 서비스 계정 키)가 없거나 JSON이 아니에요'); }
+  const pem = String(sa.private_key || '').replace(/-----[^-]+-----/g, '').replace(/\s+/g, ''), der = Uint8Array.from(atob(pem), c => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']), now = Math.floor(Date.now() / 1000);
+  const head = b64uStr(JSON.stringify({ alg: 'RS256', typ: 'JWT' })), pay = b64uStr(JSON.stringify({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/firebase.messaging', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }));
+  const jwt = head + '.' + pay + '.' + b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(head + '.' + pay)));
+  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: jwt }).toString() });
+  const j = await r.json().catch(() => ({})); if (!r.ok || !j.access_token) throw fail(500, 'push_sa', 'Google 출입증을 못 받았어요 (' + r.status + ')');
+  gTok = { t: j.access_token, exp: Date.now() + (Number(j.expires_in) || 3600) * 1000, p: sa.project_id }; return gTok.t;
+}
+const fsv = v => { if (!v || typeof v !== 'object') return null; if ('stringValue' in v) return v.stringValue; if ('integerValue' in v) return Number(v.integerValue); if ('doubleValue' in v) return v.doubleValue; if ('booleanValue' in v) return v.booleanValue; if ('nullValue' in v) return null; if ('timestampValue' in v) return v.timestampValue;
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(fsv); if ('mapValue' in v) { const o = {}; Object.entries(v.mapValue.fields || {}).forEach(([k, x]) => { o[k] = fsv(x); }); return o; } return null; };
+const fsUrl = (env, id) => `https://firestore.googleapis.com/v1/projects/${env.FIREBASE_PROJECT || (gTok && gTok.p)}/databases/(default)/documents/stock/${id}`;
+async function fsGet(env, id) { const t = await gAccess(env), r = await fetch(fsUrl(env, id), { headers: { Authorization: 'Bearer ' + t } }); if (r.status === 404) return {}; if (!r.ok) throw fail(500, 'push_fs', '저장소를 못 읽었어요 (' + r.status + ')'); const d = await r.json(); return fsv({ mapValue: { fields: d.fields || {} } }); }
+async function pushTo(env, toks, msg) {   // 휴대폰마다 보내요 · 없어진 번호는 지워요
+  const t = await gAccess(env), proj = env.FIREBASE_PROJECT || gTok.p, dead = []; let ok = 0;
+  for (const [id, x] of toks.slice(0, 40)) {
+    const r = await fetch(`https://fcm.googleapis.com/v1/projects/${proj}/messages:send`, { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: { token: x.tok, data: Object.fromEntries(Object.entries(msg).map(([k, v]) => [k, String(v)])), webpush: { headers: { Urgency: 'high', TTL: '86400' } }, android: { priority: 'high' } } }) });
+    if (r.ok) ok++; else { const j = await r.json().catch(() => ({})), st = String((j.error && j.error.status) || ''); if (r.status === 404 || st === 'NOT_FOUND' || st === 'UNREGISTERED' || (r.status === 400 && /registration|token/i.test(JSON.stringify(j)))) dead.push(id); } }
+  if (dead.length) { try { const u = new URL(fsUrl(env, 'pushtok')); dead.forEach(id => u.searchParams.append('updateMask.fieldPaths', 't.' + id)); await fetch(u, { method: 'PATCH', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: {} }) }); } catch (e) {} }
+  return { ok, dead: dead.length, n: Math.min(toks.length, 40) };
+}
+async function pushAv(env, o) {   // 확인 안 한 자동 품절 알림을 보내요 · 새 알림이면 바로, 같은 알림이면 25분(크론은 55분)에 한 번
+  if (!env.FIREBASE_SA) return { sent: 0, why: 'sa' };
+  const T = await fsGet(env, 'pushtok'), toks = Object.entries(T.t || {}).filter(([id, x]) => /^k[a-z0-9]{6,40}$/.test(id) && x && x.tok); if (!toks.length) return { sent: 0, why: 'notok' };
+  const A = await fsGet(env, 'autosold'), L = (A.al || []).filter(a => a && !a.ack); if (!L.length) return { sent: 0, why: 'none' };
+  const sig = L.map(a => a.id).join(','), last = JSON.parse((await env.TOKENS.get('push:av')) || '{}'), h = new Date(Date.now() + 9 * 3600e3).getUTCHours(), fresh = sig !== last.sig && L.some(a => !String(last.sig || '').split(',').includes(a.id));
+  if (!fresh) { if (Date.now() - (last.at || 0) < (o.cron ? 55 : 25) * 60e3) return { sent: 0, why: 'wait' }; if (o.cron && (h >= 22 || h < 7)) return { sent: 0, why: 'night' }; }
+  const nm = L.slice(0, 4).map(a => a.n + ' ' + (a.o || []).join('·')).join(', ') + (L.length > 4 ? ' 외 ' + (L.length - 4) + '건' : '');
+  await env.TOKENS.put('push:av', JSON.stringify({ sig, at: Date.now() }));
+  const r = await pushTo(env, toks, { title: '🚫 자동 품절 ' + L.length + '건 · 확인해 주세요', body: nm, tag: 'avsold', go: 'avsold' });
+  return Object.assign({ sent: r.ok }, r);
+}
+async function pushRoute(env, b, who) {
+  if (b.k === 'test') { const T = await fsGet(env, 'pushtok'), id = String(b.id || ''), x = (T.t || {})[id]; if (!x || !x.tok) throw fail(400, 'push_none', '이 기기 알림 번호가 아직 저장되지 않았어요');
+    return pushTo(env, [[id, x]], { title: '🌿 허브아이 알림 시험', body: '이렇게 상태창으로 알려 드려요 · 자동 품절이 생기면 이 모양으로 와요', tag: 'test', go: 'avsold' }); }
+  if (b.k === 'avsold') return pushAv(env, {});
+  throw fail(400, 'push_k', '알 수 없는 알림이에요');
 }
