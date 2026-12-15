@@ -2251,6 +2251,8 @@ html.dark #avcard .sw{background:#4a544f}
 #avcard .av-otb .wy{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:1px;line-height:1.35;min-width:0}
 #avcard .av-otb .wy b{color:var(--no);font-size:13.5px}#avcard .av-otb .wy small{font-size:12px}#avcard .av-otb .wy .avc{color:var(--ink);font-size:12px}
 #avcard .av-otb .need{display:flex;align-items:center;justify-content:flex-end;gap:4px}#avcard .av-otb .need .av-num{width:58px;height:30px}
+#avcard .av-none{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,var(--card));font-size:13.5px;line-height:1.6}#avcard .av-none span{color:var(--mute);font-size:13px}
+#avcard .av-lh{padding:8px 14px;font-size:12px;font-weight:700;color:var(--mute);background:color-mix(in srgb,var(--ink) 4%,var(--card));border-top:1px solid var(--line)}#avcard .av-lh:first-child{border-top:0}
 #avcard .av-multi{font-size:12.5px;color:var(--mute);line-height:1.6}
 #avpop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,94vw);background:var(--card);color:var(--ink);border-radius:18px;padding:18px;z-index:1201;display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 #avpopbd{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1200}
@@ -18264,6 +18266,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-15', items: [
+    { tab: 'stock', t: '자동 품절 목록에 재고 품목이 전부 보여요', d: '카페24 옵션과 아직 안 이어진 품목도 목록 아래에 따로 모여 보여요 · 주문서 옵션 글자(예: 허브 단위=100g)로도 찾아서 더 많은 옵션이 이어져요', q: '자동 품절' },
     { tab: 'stock', t: '재고가 떨어지면 저절로 품절해요', d: '재고 관리 › 판매 위 [자동 품절]을 눌러요 · 총재고가 옵션 한 개 양(+ 여유)보다 적으면 그 옵션만 카페24에서 품절, 입고해서 다시 넘으면 재판매해요 · 시간은 1분 단위로 오전/오후 · 처음엔 꺼져 있고 관리자가 켜요', q: '자동 품절' }] },
   { id: '2026-12-13', items: [
     { tab: 'stock', t: '현재 재고에서 입고일별로 남은 양이 보여요', d: '품목 이름 아래 \'N번 입고\'를 누르면 들어온 날 · 들어온 양 · 남은 양 · 지난 날이 펼쳐져요 · 위 [전체 펼치기]로 한꺼번에 · 먼저 들어온 것부터 나간다고 계산해요 · 품절 품목은 최근 입고 3번을 \'다 나감\'으로 보여 줘요', q: '입고일' },
@@ -20853,21 +20856,34 @@ const avTpVal = g => { const q = k => +g.querySelector(`[data-k="${k}"]`).value;
 function avModel() {
   const D = avDoc(), out = new Map(), multi = []; if (!saleL) return { D, items: [], multi };
   let kf; try { kf = sumKeyFn(); } catch (e) { return { D, items: [], multi }; }
+  const om = avOptMap();
   saleL.forEach(p => { if (!p.display) return; p.v.forEach(v => { if (v.display === false) return;
-    const r = kf.keyOf(p.name, p.opt ? v.name : '', 1).filter(([k, a]) => k && a > 0), ks = [...new Set(r.map(z => z[0]))];
+    let r = [], ks = [];   // 주문서엔 옵션이 '허브 단위=100g'처럼 와서, 정리한 주문에 나온 옵션 글자를 먼저 써 봐요
+    for (const op of avOptCands(om, p, v)) { const kg = String(op || p.name).match(/(\d+(?:\.\d+)?)\s*kg\b/i), r2 = kf.keyOf(p.name, op, 1).map(([k, a]) => [k, !a && k && kg && kf.byKey.get(k) && stkIsW(kf.byKey.get(k).unit) ? Number(kg[1]) * 1000 : a]).filter(([k, a]) => k && a > 0), k2 = [...new Set(r2.map(z => z[0]))]; if (k2.length === 1) { r = r2; ks = k2; break; } if (k2.length > 1 && !ks.length) { r = r2; ks = k2; } }
     if (ks.length !== 1) { if (ks.length > 1) multi.push(p.name + (p.opt ? ' · ' + v.name : '')); return; }
     const k = ks[0], nd = avR(r.reduce((a, z) => a + z[1], 0)); if (!out.has(k)) out.set(k, []); out.get(k).push({ p, v, nd, code: v.code }); }); });
-  const items = []; kf.byKey.forEach((x, key) => { const os = out.get(key); if (!os || !os.length) return;
+  const items = []; kf.byKey.forEach((x, key) => { if (!x.rec) return; const os = out.get(key) || [];   // 재고에 넣은 품목은 옵션이 안 이어져도 늘 목록에 보여요
     const one = new Set(os.map(o => o.p.no)).size === 1; os.sort((a, b) => a.nd - b.nd || a.p.name.localeCompare(b.p.name, 'ko'));
     const c = avCfg(D, key), cur = x.cur;
     os.forEach(o => { o.lab = one || !o.p.opt ? (o.p.opt ? o.v.name : o.p.name) : o.v.name; o.sub = one ? '' : o.p.name;
       o.need = c.mode === 'own' && c.th[o.code] != null ? Number(c.th[o.code]) : avR(o.nd + (Number(c.m) || 0));
       o.st = !c.on || c.off[o.code] ? 'm' : cur === null || cur === undefined ? 'u' : cur < o.need - 1e-9 ? 'x' : cur - o.nd < o.need - 1e-9 ? 'w' : 'on';
       o.k = o.st === 'on' || o.st === 'w' ? Math.floor(avR(cur - o.need + o.nd) / o.nd + 1e-9) : 0; });
-    const ss = os.map(o => o.st).filter(s => s !== 'm'); const st = !ss.length ? 'm' : ss.includes('u') ? 'u' : ss.includes('x') ? 'x' : ss.includes('w') ? 'w' : 'on';
+    const ss = os.map(o => o.st).filter(s => s !== 'm'); const st = !os.length ? 'n' : !ss.length ? 'm' : ss.includes('u') ? 'u' : ss.includes('x') ? 'x' : ss.includes('w') ? 'w' : 'on';
     items.push({ key, x, name: (x.rec && x.rec.name) || key, cur, c, os, st }); });
   return { D, items, multi };
 }
+// 정리한 주문(upl)에서 상품마다 옵션 글자 모으기: 값('100g') → 주문서 글자('허브 단위=100g')
+const avOv = op => String(op || '').split(/,\s*(?=[^,=]+=)/).map(z => (z.includes('=') ? z.slice(z.indexOf('=') + 1) : z).trim()).filter(Boolean).join(' / ');
+const avNz = t => String(t || '').replace(/\s+/g, '');
+let avOmSig = '', avOm = null;
+function avOptMap() { const sig = uplRev + '|' + Object.keys(upl).length; if (avOm && sig === avOmSig) return avOm;
+  const m = new Map(); Object.keys(upl).sort().forEach(d => ['am', 'pm'].forEach(sl => { const b = upl[d] && upl[d][sl]; ((b && b.rows) || []).forEach(x => { if (!x.p || !x.op) return; const pn = avNz(x.p); if (!m.has(pn)) m.set(pn, { v: new Map(), lab: new Set() }); const e = m.get(pn);
+    e.v.set(avNz(avOv(x.op)), x.op); String(x.op).split(/,\s*(?=[^,=]+=)/).forEach(z => { if (z.includes('=')) e.lab.add(z.slice(0, z.indexOf('=')).trim()); }); }); }));
+  avOmSig = sig; avOm = m; return m; }
+function avOptCands(om, p, v) { if (!p.opt) return ['']; const e = om.get(avNz(p.name)), c = [];
+  if (e) { const f = e.v.get(avNz(v.name)); if (f) c.push(f); }
+  c.push(v.name); if (e) e.lab.forEach(l => c.push(l + '=' + v.name)); return [...new Set(c)]; }
 function avTabSet(t) { avTab = t; try { localStorage.setItem('h5_av_t', t); } catch (e) {} avApply(); }
 function avApply() { const sec = $('v-stock'); if (!sec) return; const nv = $('avnav'), hid = nv && saleOpen() && getComputedStyle(nv).display === 'none';   // 탭 화면 구성에서 자동 품절을 끄면 판매 관리만 보여요
   sec.classList.toggle('av-on', avTab === 'auto' && !hid);
@@ -20888,8 +20904,8 @@ function avRender(force) {
   else h += '<p class="av-note">카페24에 연결된 관리자 기기에서 사이트가 열려 있을 때 1분마다 확인해서 바꿔요.</p>';
   if (!saleL) { box.innerHTML = h + `<div class="av-empty">${saleBusy ? '카페24 상품을 불러오는 중이에요…' : '판매 관리에서 카페24 상품을 먼저 불러와 주세요.'}</div>`; return; }
   if (!items.length) { box.innerHTML = h + '<div class="av-empty">재고 품목과 이어지는 카페24 옵션이 없어요.</div>'; return; }
-  const cnt = c => items.filter(i => i.st === c).length, vis = items.filter(i => !avFlt || i.st === avFlt);
-  if (!avSel || !items.some(i => i.key === avSel)) avSel = (items.find(i => i.st === 'x') || items[0]).key;
+  const cnt = c => items.filter(i => i.st === c).length, vis = items.filter(i => !avFlt || i.st === avFlt).sort((a, b) => (a.st === 'n') - (b.st === 'n'));
+  if (!avSel || !items.some(i => i.key === avSel)) avSel = (items.find(i => i.st === 'x') || items.find(i => i.os.length) || items[0]).key;
   const it = items.find(i => i.key === avSel), U = avU(it.x), c = it.c, own = c.own, fmt = v => stkShow(it.x.unit, v), tmc = own ? { close: 'time', ct: c.ct, open: 'time', ot: c.ot } : T;
   box.classList.toggle('pd', avPd);
   const wy = o => { const cl = D.closed[o.code], sell = o.p.selling && o.v.selling;
@@ -20900,10 +20916,10 @@ function avRender(force) {
     else if (o.st === 'x' && !sell) b = cl ? '자동 품절 중 · 입고하면 재판매' : '카페24: 품절';
     return a + (b ? `<small class="avc">${b}</small>` : ''); };
   h += `<div class="av-md${D.on ? '' : ' av-dim'}"><div class="av-lsw"><div class="av-flt" role="group" aria-label="상태로 거르기">${[['on', '판매 중'], ['w', '곧 품절'], ['x', '품절']].map(([k, t]) => `<button type="button" class="${k}${avFlt === k ? ' sel' : ''}" data-avflt="${k}" aria-pressed="${avFlt === k}"><i></i>${t} <b>${cnt(k)}</b></button>`).join('')}</div>
-<div class="av-ls">${vis.length ? vis.map(i => `<button type="button" class="av-li${i.key === avSel ? ' on' : ''}${i.c.on ? '' : ' off'}" data-avsel="${esc(i.key)}"><b>${esc(i.name)}</b><span class="q${i.cur === null ? ' u' : i.cur <= 0 ? ' x' : ''}">${i.cur === null ? '재고 미입력' : stkShow(i.x.unit, i.cur)}</span></button>`).join('') : '<div class="av-empty">이 상태인 품목이 없어요</div>'}</div>${multi.length ? `<p class="av-multi">재고 품목 여러 개를 같이 쓰는 상품은 자동으로 안 바꿔요: ${esc(multi.slice(0, 6).join(', '))}${multi.length > 6 ? ' 외 ' + (multi.length - 6) + '개' : ''}</p>` : ''}</div>
+<div class="av-ls">${vis.length ? vis.map((i, n) => (i.st === 'n' && (!n || vis[n - 1].st !== 'n') ? `<div class="av-lh">카페24 옵션과 안 이어진 품목 ${vis.filter(z => z.st === 'n').length}</div>` : '') + `<button type="button" class="av-li${i.key === avSel ? ' on' : ''}${i.c.on && i.os.length ? '' : ' off'}" data-avsel="${esc(i.key)}"><b>${esc(i.name)}</b><span class="q${i.cur === null ? ' u' : i.cur <= 0 ? ' x' : ''}">${i.cur === null ? '재고 미입력' : stkShow(i.x.unit, i.cur)}</span></button>`).join('') : '<div class="av-empty">이 상태인 품목이 없어요</div>'}</div>${multi.length ? `<p class="av-multi">재고 품목 여러 개를 같이 쓰는 상품은 자동으로 안 바꿔요: ${esc(multi.slice(0, 6).join(', '))}${multi.length > 6 ? ' 외 ' + (multi.length - 6) + '개' : ''}</p>` : ''}</div>
 <div class="av-dt"><button type="button" class="av-back" data-avact="back">‹ 품목 목록</button>
-<div class="av-tt"><b>${esc(it.name)}</b><span class="mut">총재고 <b>${it.cur === null ? '미입력' : fmt(it.cur)}</b>${c.mode === 'tot' ? ' · 여유 ' + fmt(Number(c.m) || 0) : ''}</span><span class="sp"></span><button type="button" class="sw${c.on ? ' on' : ''}" data-avact="ion" aria-label="이 품목 자동" aria-pressed="${c.on}"${dis}></button></div>
-<div class="av-rule"><div class="av-rr"><b>품절 기준</b><div class="av-seg"><button type="button" class="${c.mode === 'tot' ? 'on' : ''}" data-avmode="tot"${dis}>총재고로 맞추기</button><button type="button" class="${c.mode === 'own' ? 'on' : ''}" data-avmode="own"${dis}>옵션마다 따로</button></div></div>
+<div class="av-tt"><b>${esc(it.name)}</b><span class="mut">총재고 <b>${it.cur === null ? '미입력' : fmt(it.cur)}</b>${c.mode === 'tot' && it.os.length ? ' · 여유 ' + fmt(Number(c.m) || 0) : ''}</span><span class="sp"></span>${!it.os.length ? '' : `<button type="button" class="sw${c.on ? ' on' : ''}" data-avact="ion" aria-label="이 품목 자동" aria-pressed="${c.on}"${dis}></button>`}</div>
+${!it.os.length ? `<div class="av-none"><b>이 품목과 이어진 카페24 옵션을 아직 못 찾았어요</b><span>카페24 상품 이름 · 옵션이 주문 정리에서 이 품목으로 모이면 저절로 이어져요. 진열 안 한 상품이나 세트(재고 품목 여러 개)는 이어지지 않아요.</span></div>` : `<div class="av-rule"><div class="av-rr"><b>품절 기준</b><div class="av-seg"><button type="button" class="${c.mode === 'tot' ? 'on' : ''}" data-avmode="tot"${dis}>총재고로 맞추기</button><button type="button" class="${c.mode === 'own' ? 'on' : ''}" data-avmode="own"${dis}>옵션마다 따로</button></div></div>
 ${c.mode === 'tot' ? `<div class="av-rr"><b>여유</b><input class="av-num" id="av-mg" inputmode="decimal" value="${avR((Number(c.m) || 0) / U.f)}" aria-label="여유"${dis}><span>${esc(U.u)}</span><span class="mut">남겨 둘 양 (0이면 딱 맞게)</span></div>` : '<div class="av-rr"><b></b><span class="mut">아래 표 \'있어야 할 양\' 칸에 옵션마다 적어요</span></div>'}
 <div class="av-rr"><b>시간</b><div class="av-seg"><button type="button" class="${own ? '' : 'on'}" data-avown="0"${dis}>기본 시간</button><button type="button" class="${own ? 'on' : ''}" data-avown="1"${dis}>따로 정하기</button></div></div>
 ${own ? `<div class="av-rr"><b class="sub">품절</b>${avTp('ct', c.ct, '이 품목 품절 시간', dis)}</div><div class="av-rr"><b class="sub">재판매</b>${avTp('ot', c.ot, '이 품목 재판매 시간', dis)}</div>` : ''}</div>
@@ -20911,7 +20927,7 @@ ${own ? `<div class="av-rr"><b class="sub">품절</b>${avTp('ct', c.ct, '이 품
 ${it.os.map(o => `<div class="r${o.st === 'x' ? ' xr' : o.st === 'w' ? ' wr' : ''}"><div class="nm"><b>${esc(o.lab)}</b> <span class="st ${o.st}">${{ on: '판매 중', w: '곧 품절', x: '품절', m: '자동 끔', u: '재고 미입력' }[o.st]}</span>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</div><div class="rt nd" style="color:var(--mute);font-size:12.5px">${fmt(o.nd)}</div>
 <div class="rt">${c.mode === 'own' ? `<span class="need"><input class="av-num" inputmode="decimal" data-avth="${esc(o.code)}" value="${avR(o.need / U.f)}" aria-label="${esc(o.lab)} 있어야 할 양"${dis}><span style="color:var(--mute);font-size:12.5px">${esc(U.u)}</span></span>` : `<b>${fmt(o.need)}</b>`}</div>
 <div class="wy">${wy(o)}</div><button type="button" class="sw sm${c.off[o.code] ? '' : ' on'}" data-avopt="${esc(o.code)}" aria-label="${esc(o.lab)} 자동"${dis}></button></div>`).join('')}</div>
-<p class="av-note" style="margin:0">${c.mode === 'tot' ? `총재고 하나로 옵션을 다 맞춰요. 총재고가 <b>옵션 한 개 양${c.m ? ' + 여유 ' + fmt(Number(c.m)) : ''}</b>보다 적으면 그 옵션만 품절돼요. 입고해서 다시 넘으면 저절로 재판매해요.` : '옵션마다 적은 양보다 총재고가 적으면 그 옵션만 품절돼요.'} 카페24에서 손으로 품절해 둔 옵션은 자동으로 다시 열지 않아요.</p></div></div>`;
+<p class="av-note" style="margin:0">${c.mode === 'tot' ? `총재고 하나로 옵션을 다 맞춰요. 총재고가 <b>옵션 한 개 양${c.m ? ' + 여유 ' + fmt(Number(c.m)) : ''}</b>보다 적으면 그 옵션만 품절돼요. 입고해서 다시 넘으면 저절로 재판매해요.` : '옵션마다 적은 양보다 총재고가 적으면 그 옵션만 품절돼요.'} 카페24에서 손으로 품절해 둔 옵션은 자동으로 다시 열지 않아요.</p>`}</div></div>`;
   box.innerHTML = h;
 }
 async function avItSet(key, patch) { if (!saleAdm()) return; const D = avDoc(); D.it[key] = Object.assign(avCfg(D, key), patch); await avWrite(D); avRender(); avRunSoon(); }
