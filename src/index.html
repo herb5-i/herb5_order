@@ -17657,6 +17657,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-15', items: [
+    { tab: 'stock', t: '자동 품절이 카페24 옵션을 더 잘 찾아요', d: '지금까지 들어온 카페24 주문(최대 3년)의 옵션 글자로 짝을 찾아요 · 예: 카페24 \'크기지정 X [랜덤]\' → 재고 \'애플민트 보통잎\' · 띄어쓰기 · / · 괄호 차이는 무시해요 · 고객 관리나 분석에서 주문을 받아 둔 기기일수록 더 많이 이어져요', q: '자동 품절' },
     { tab: 'stock', t: '자동 품절에 카페24 옵션을 직접 이어요', d: '이름이 달라 저절로 못 찾은 품목은 [＋ 카페24 옵션 이어 붙이기]로 상품 · 옵션을 골라 이어요 · 한 개 양은 저절로 채워져요 · 잇기만으로는 카페24가 안 바뀌고, 자동 품절이 켜져 있을 때부터 같이 맞춰요', q: '자동 품절' },
     { tab: 'stock', t: '자동 품절 목록에 재고 품목이 전부 보여요', d: '카페24 옵션과 아직 안 이어진 품목도 목록 아래에 따로 모여 보여요 · 주문서 옵션 글자(예: 허브 단위=100g)로도 찾아서 더 많은 옵션이 이어져요', q: '자동 품절' },
     { tab: 'stock', t: '재고가 떨어지면 저절로 품절해요', d: '재고 관리 › 판매 위 [자동 품절]을 눌러요 · 총재고가 옵션 한 개 양(+ 여유)보다 적으면 그 옵션만 카페24에서 품절, 입고해서 다시 넘으면 재판매해요 · 시간은 1분 단위로 오전/오후 · 처음엔 꺼져 있고 관리자가 켜요', q: '자동 품절' }] },
@@ -20267,13 +20268,19 @@ function avModel() {
 // 정리한 주문(upl)에서 상품마다 옵션 글자 모으기: 값('100g') → 주문서 글자('허브 단위=100g')
 const avOv = op => String(op || '').split(/,\s*(?=[^,=]+=)/).map(z => (z.includes('=') ? z.slice(z.indexOf('=') + 1) : z).trim()).filter(Boolean).join(' / ');
 const avNz = t => String(t || '').replace(/\s+/g, '');
-let avOmSig = '', avOm = null;
-function avOptMap() { const sig = uplRev + '|' + Object.keys(upl).length; if (avOm && sig === avOmSig) return avOm;
-  const m = new Map(); Object.keys(upl).sort().forEach(d => ['am', 'pm'].forEach(sl => { const b = upl[d] && upl[d][sl]; ((b && b.rows) || []).forEach(x => { if (!x.p || !x.op) return; const pn = avNz(x.p); if (!m.has(pn)) m.set(pn, { v: new Map(), lab: new Set() }); const e = m.get(pn);
-    e.v.set(avNz(avOv(x.op)), x.op); String(x.op).split(/,\s*(?=[^,=]+=)/).forEach(z => { if (z.includes('=')) e.lab.add(z.slice(0, z.indexOf('=')).trim()); }); }); }));
+const avNk = t => String(t || '').toLowerCase().replace(/[\s\/,=:·\-_\[\]\(\)\{\}<>【】「」]+/g, '');   // 옵션 글자 비교용: 띄어쓰기 · / · = · 괄호 차이는 무시
+let avOmSig = '', avOm = null, avCrmT = 0;
+// 주문서 옵션 글자 모으기: 정리한 주문(upl) + 카페24 3년치 주문(고객 관리 · 분석이 이 기기에 받아 둔 crmMem)
+// 상품 이름마다 {v: 옵션 값(비교용) → 주문서 글자 묶음, lab: 옵션 이름 '허브 단위' 같은 것}
+function avOptMap() { if (!crmReady && Date.now() - avCrmT > 60e3) { avCrmT = Date.now(); crmInit().then(() => { avOm = null; avRender(); avRunSoon(); }).catch(() => {}); }
+  const sig = uplRev + '|' + Object.keys(upl).length + '|' + crmMem.size + '|' + [...crmMem.values()].reduce((a, v) => a + (v.at || 0), 0); if (avOm && sig === avOmSig) return avOm;
+  const m = new Map(), add = (p, op) => { if (!p || !op) return; const pn = avNz(p); if (!m.has(pn)) m.set(pn, { v: new Map(), lab: new Set() }); const e = m.get(pn), k = avNk(avOv(op));
+    if (!e.v.has(k)) e.v.set(k, new Set()); e.v.get(k).add(op); String(op).split(/,\s*(?=[^,=]+=)/).forEach(z => { if (z.includes('=')) e.lab.add(z.slice(0, z.indexOf('=')).trim()); }); };
+  Object.keys(upl).sort().forEach(d => ['am', 'pm'].forEach(sl => { const b = upl[d] && upl[d][sl]; ((b && b.rows) || []).forEach(x => add(x.p, x.op)); }));
+  crmMem.forEach(M => { (M.o || []).forEach(o => (o.it || []).concat(o.cx || []).forEach(x => add(String(x[0] || '').trim(), String(x[1] || '').trim()))); (M.cx || []).forEach(o => (o.cx || []).forEach(x => add(String(x[0] || '').trim(), String(x[1] || '').trim()))); });
   avOmSig = sig; avOm = m; return m; }
 function avOptCands(om, p, v) { if (!p.opt) return ['']; const e = om.get(avNz(p.name)), c = [];
-  if (e) { const f = e.v.get(avNz(v.name)); if (f) c.push(f); }
+  if (e) { const f = e.v.get(avNk(v.name)); if (f) f.forEach(x => c.push(x)); }
   c.push(v.name); if (e) e.lab.forEach(l => c.push(l + '=' + v.name)); return [...new Set(c)]; }
 function avTabSet(t) { avTab = t; try { localStorage.setItem('h5_av_t', t); } catch (e) {} avApply(); }
 function avApply() { const sec = $('v-stock'); if (!sec) return; const nv = $('avnav'), hid = nv && saleOpen() && getComputedStyle(nv).display === 'none';   // 탭 화면 구성에서 자동 품절을 끄면 판매 관리만 보여요
