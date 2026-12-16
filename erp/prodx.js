@@ -98,6 +98,11 @@
   // ---------- 그리기 ----------
   const root = document.createElement('section'); root.className = 'px'; root.setAttribute('aria-label', '품목 · 거래처 분석');
   const st = document.createElement('style'); st.textContent = `
+.px-flc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}.px-flc>b{font-size:15px;font-weight:800;margin-right:4px}
+.px-fl>h4{font-size:14px;color:#4B5768}
+.px-g7{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}.px-g7>.px-card{margin-top:0!important}
+@container (max-width:760px){.px-g7{grid-template-columns:minmax(0,1fr)}}
+
 #erp-px{container-type:inline-size}
 .px{background:#fff;border-radius:22px;border:1px solid #DCE6F1;padding:20px 22px 22px;color:#1C2633;font:inherit;line-height:1.45;box-sizing:border-box}
 .px *{box-sizing:border-box}.px button{font:inherit;cursor:pointer;color:inherit}
@@ -225,10 +230,15 @@ ${rest.length ? `<button type="button" class="px-more" data-px="rest" aria-expan
     const out = [];
     // ⑨ 앞 · 뒤 절반
     const ch = X.L.filter(o => o.h1 || o.h2).map(o => ({ o, d: o.h2 - o.h1 })).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 5);
-    out.push(`<div class="px-card"><h4><span class="px-n">9</span>늘거나 준 곳 <small>${md(C.P.a)}~ 앞 절반 → ${md(C.mid)}~ 뒤 절반</small></h4>${C.nd < 4 ? '<p class="px-mu">기간이 짧아 비교하지 않아요 (4일 이상 골라 주세요)</p>' : ch.length ? ch.map(({ o, d }) => `<div class="px-ln"><span>${esc(C.B[o.b])}</span><b class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : '−'}${fmtV(Math.abs(d), t)}${o.h1 ? ` (${d >= 0 ? '+' : '−'}${Math.abs(Math.round(d / o.h1 * 100))}%)` : ''}</b></div>`).join('') : '<p class="px-mu">달라진 곳이 없어요</p>'}</div>`);
+    const flow = [];
+    flow.push(`<div class="px-card"><h4><span class="px-n">9</span>늘거나 준 곳 <small>${md(C.P.a)}~ 앞 절반 → ${md(C.mid)}~ 뒤 절반</small></h4>${C.nd < 4 ? '<p class="px-mu">기간이 짧아 비교하지 않아요 (4일 이상 골라 주세요)</p>' : ch.length ? ch.map(({ o, d }) => `<div class="px-ln"><span>${esc(C.B[o.b])}</span><b class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : '−'}${fmtV(Math.abs(d), t)}${o.h1 ? ` (${d >= 0 ? '+' : '−'}${Math.abs(Math.round(d / o.h1 * 100))}%)` : ''}</b></div>`).join('') : '<p class="px-mu">달라진 곳이 없어요</p>'}</div>`);
     // ⑩ ⑪
-    out.push(`<div class="px-card"><h4><span class="px-n">10</span>연락해 볼 곳 <small>늘 사다가 끊긴 곳</small></h4>${X.lost.length ? X.lost.slice(0, 5).map(c => `<div class="px-ln"><span>${esc(C.B[c.b])}<br><small class="px-mu">보통 ${Math.round(c.g)}일마다 · 마지막 ${md(c.last)}</small></span><b class="dn">${c.since}일째 없음</b></div>`).join('') : '<p class="px-mu">끊긴 거래처가 없어요 👍</p>'}
+    flow.push(`<div class="px-card"><h4><span class="px-n">10</span>연락해 볼 곳 <small>늘 사다가 끊긴 곳</small></h4>${X.lost.length ? X.lost.slice(0, 5).map(c => `<div class="px-ln"><span>${esc(C.B[c.b])}<br><small class="px-mu">보통 ${Math.round(c.g)}일마다 · 마지막 ${md(c.last)}</small></span><b class="dn">${c.since}일째 없음</b></div>`).join('') : '<p class="px-mu">끊긴 거래처가 없어요 👍</p>'}
 <h4 style="margin-top:12px"><span class="px-n">11</span>다음 주문 예상</h4>${X.nexts.length ? X.nexts.map(c => `<div class="px-ln"><span>${esc(C.B[c.b])} <small class="px-mu">${Math.round(c.g)}일마다</small></span><b>${md(c.next)}(${WD[dp(c.next).getDay()]})</b></div>`).join('') : '<p class="px-mu">주문이 3번 이상인 곳이 없어 짐작하기 어려워요</p>'}</div>`);
+    {   // 거래처 흐름 ⑨⑩⑪ 한 칸 · 칩으로 바꿔 봐요 (사용자 요청 2026-12-16 '탭 안에서 합치기')
+      const k = S.fl || 0, body = flow[k].replace(/^<div class="px-card">/, '').replace(/<\/div>$/, '');
+      out.push(`<div class="px-card px-fl"><div class="px-flc" role="group" aria-label="거래처 흐름"><b>거래처 흐름</b>${['늘거나 준 곳', '끊긴 곳 · 다음 주문'].map((x, j) => `<button type="button" class="px-chip" data-px="fl" data-k="${j}" aria-pressed="${j === k}">${x}</button>`).join('')}</div>${body}</div>`);
+    }
     // ⑫ ⑬
     const W = [1, 2, 3, 4, 5, 6], mx = Math.max(1, ...W.map(k => X.wd[k])), pk = W.reduce((a, k) => X.wd[k] > X.wd[a] ? k : a, 1);
     const yo = X.lastY ? Math.round((X.tot - X.lastY) / X.lastY * 100) : null;
@@ -240,8 +250,6 @@ ${rest.length ? `<button type="button" class="px-more" data-px="rest" aria-expan
     out.push(`<div class="px-card"><h4><span class="px-n">14</span>거래처마다 단가 <small>보통 ${PU(t) > 1 ? PU(t) : 1}${t.u}에 ${X.med ? nf(X.med) + '원' : '—'}</small></h4>${low.length ? low.slice(0, 4).map(({ o, u }) => `<div class="px-ln"><span>${esc(C.B[o.b])}</span><b class="dn">${nf(u)}원 (${Math.round((u - X.med) / X.med * 100)}%)</b></div>`).join('') + '<p class="px-mu">보통보다 15% 넘게 싸게 준 곳이에요</p>' : '<p class="px-mu">모두 비슷한 값에 팔았어요</p>'}
 <h4 style="margin-top:12px"><span class="px-n">15</span>0원으로 적힌 줄</h4>${X.zero.length ? X.zero.slice(0, 4).map(z => `<div class="px-ln"><span>${esc(C.B[z.b])} · ${md(z.d)}</span><b class="dn">${nf(z.q)}${t.u} 0원</b></div>`).join('') : '<p class="px-mu">없어요 👍</p>'}
 <h4 style="margin-top:12px"><span class="px-n">16</span>많이 가져가는데 입금이 늦은 곳</h4>${lateL.length ? lateL.map(({ o, l }) => `<div class="px-ln"><span>${esc(C.B[o.b])} <small class="px-mu">${pc(o.v, X.tot)}% 가져감</small></span><b>미수 ${won(l.mi)}원</b></div>`).join('') : '<p class="px-mu">없어요</p>'}</div>`);
-    // ⑧
-    out.push(`<div class="px-card"><h4><span class="px-n">8</span>같이 사는 품목 <small>${t.n}을(를) 산 ${X.bset.size}곳 중</small></h4>${X.cos.length ? X.cos.map(c => `<div class="px-ln"><span>${esc(C.I[c.i].n)}</span><b>${c.n}곳 · ${c.p}%</b></div>`).join('') + '<p class="px-mu">묶어서 권하기 좋아요</p>' : '<p class="px-mu">같이 산 품목이 없어요</p>'}</div>`);
     // ⑰ ⑱
     const sh = S.d.ship && S.d.ship[t.n], rate = sh && sh[0] ? Math.round(sh[1] / sh[0] * 1000) / 10 : null;
     const down = X.L.filter(o => o.h1 && o.h2 < o.h1).sort((x, y) => (y.h1 - y.h2) - (x.h1 - x.h2)).slice(0, 3);
@@ -249,7 +257,8 @@ ${rest.length ? `<button type="button" class="px-more" data-px="rest" aria-expan
 <h4 style="margin-top:12px"><span class="px-n">18</span>다음 주 필요량 <small>최근 ${X.wk}주 평균</small></h4>${X.need.length ? `<div class="px-big">약 ${nf(X.need.reduce((s, x) => s + x.q, 0))}${t.u}</div>${X.need.length > 1 ? X.need.map(x => `<div class="px-ln"><span>${esc(t.o[x.o] || '')}</span><b>${nf(x.q)}${t.u}</b></div>`).join('') : ''}` : '<p class="px-mu">최근 4주 주문이 없어요</p>'}</div>`);
     return out.join('');
   }
-  function heat(C) {
+  function coBox(C, t, X) { return `<div class="px-card"><h4><span class="px-n">8</span>같이 사는 품목 <small>${t.n}을(를) 산 ${X.bset.size}곳 중</small></h4>${X.cos.length ? X.cos.map(c => `<div class="px-ln"><span>${esc(C.I[c.i].n)}</span><b>${c.n}곳 · ${c.p}%</b></div>`).join('') + '<p class="px-mu">묶어서 권하기 좋아요</p>' : '<p class="px-mu">같이 산 품목이 없어요</p>'}</div>`; }   // ⑧ 같이 사는 품목 → ⑦ 옆으로
+  function heat(C, t, X) {
     const items = C.it.filter(t => t.nn).sort((x, y) => y.v - x.v).slice(0, S.hmAll ? 99 : 10);
     const bt = {}; C.R.forEach(r => { bt[r[1]] = (bt[r[1]] || 0) + val(r, S.m); });
     const bz = Object.keys(bt).map(Number).sort((x, y) => bt[y] - bt[x]).slice(0, S.hmAll ? 99 : 12);
@@ -260,7 +269,7 @@ ${rest.length ? `<button type="button" class="px-more" data-px="rest" aria-expan
     return `<div class="px-hm"><div class="px-h"><h2 style="font-size:18px"><span class="px-n">6</span> 거래처 × 품목 표</h2><span class="px-sub">${MT[S.m][0]} · 진할수록 많이 · 칸을 누르면 위에 그 품목이, 거래처 이름을 누르면 아래에 권할 품목이 나와요</span>${nb > 12 || ni > 10 ? `<button type="button" class="px-btn" data-px="hm" style="margin-left:auto" aria-expanded="${S.hmAll}">${S.hmAll ? '줄여 보기' : `전부 보기 (${nb}곳 · ${ni}품목)`}</button>` : ''}</div>
 <div class="px-hmw" style="margin-top:10px"><table class="px-hmt"><thead><tr><th scope="col">거래처</th>${items.map(t => `<th scope="col"><button type="button" data-px="it" data-i="${t.i}" aria-pressed="${t.i === S.item}">${esc(t.n)}</button></th>`).join('')}</tr></thead><tbody>
 ${bz.map(b => `<tr><th scope="row"><button type="button" data-px="biz" data-b="${b}" aria-pressed="${b === S.biz}">${esc(C.B[b])}${late(b) ? '<span class="px-tag t-mi">미수</span>' : ''}</button></th>${items.map(t => { const v = cell[b + ':' + t.i] || 0, [bg, fg] = col(v); return `<td class="${t.i === S.item ? 'cur' : ''}"><button type="button" data-px="cell" data-i="${t.i}" data-b="${b}" style="background:${bg};color:${fg}" aria-label="${esc(C.B[b])} · ${esc(t.n)} ${v ? fmtV(v, t) : '없음'}">${v ? (S.m === 'a' ? won(v) : nf(v)) : '·'}</button></td>`; }).join('')}</tr>`).join('')}
-</tbody></table></div><p class="px-leg"><span>적게</span><i></i><span>많이</span></p>${recBox(C)}</div>`;
+</tbody></table></div><p class="px-leg"><span>적게</span><i></i><span>많이</span></p><div class="px-g7">${recBox(C)}${t && X && X.L.length ? coBox(C, t, X) : ''}</div></div>`;
   }
   function recBox(C) {   // ⑦ 비슷한 거래처가 사는데 이 거래처는 안 사는 품목
     if (S.biz == null) return `<div class="px-card px-rec"><h4><span class="px-n">7</span>권할 품목</h4><p class="px-mu">위 표에서 거래처 이름을 누르면, 비슷한 곳은 사는데 그 거래처는 안 사는 품목을 알려 드려요</p></div>`;
@@ -292,7 +301,7 @@ ${bz.map(b => `<tr><th scope="row"><button type="button" data-px="biz" data-b="$
 ${t.o.length > 1 ? `<div class="px-chips" role="group" aria-label="옵션"><span class="px-n" style="align-self:center">2</span><button type="button" class="px-chip" data-px="opt" data-o="-1" aria-pressed="${S.opt < 0}">옵션 전체</button>${t.o.map((o, k) => `<button type="button" class="px-chip" data-px="opt" data-o="${k}" aria-pressed="${S.opt === k}">${esc(o)}</button>`).join('')}</div>` : ''}
 ${X.L.length ? shareCard(C, t, X) + `<div class="px-cards">${cards(C, t, X)}</div>` : '<p class="px-mu">이 옵션은 고른 기간에 판매가 없어요</p>'}</div>`;
     const act = document.activeElement, keep = act && root.contains(act) && act.dataset ? (act.dataset.px || '') + '|' + (act.dataset.i || '') + '|' + (act.dataset.b || '') + '|' + (act.dataset.k || '') + '|' + (act.dataset.o || '') : null;
-    root.innerHTML = head + `<div class="px-g">${side}${main}</div>` + heat(C);
+    root.innerHTML = head + `<div class="px-g">${side}${main}</div>` + heat(C, t, X);
     if (keep) { const [p, i, b, k, o] = keep.split('|'); const sel = `[data-px="${p}"]` + (i ? `[data-i="${i}"]` : '') + (b ? `[data-b="${b}"]` : '') + (k ? `[data-k="${k}"]` : '') + (o ? `[data-o="${o}"]` : ''); const f = root.querySelector(sel); if (f) f.focus({ preventScroll: true }); }
   }
   function listOnly() { const C = calc(), L = root.querySelector('.px-list'); if (!L) return; L.innerHTML = itemList(C); L.classList.toggle('short', !(S.all || S.q)); const mb = root.querySelector('.px-more.mob'); if (mb) mb.hidden = !!S.q; }
@@ -333,6 +342,7 @@ ${X.L.length ? shareCard(C, t, X) + `<div class="px-cards">${cards(C, t, X)}</di
     if (k === 'it') { S.item = +b.dataset.i; S.opt = -1; S.rest = false; render(); if (b.closest('.px-hm, .px-rec')) { const m = root.querySelector('.px-top'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
     else if (k === 'cell') { S.item = +b.dataset.i; S.biz = +b.dataset.b; S.opt = -1; render(); const m = root.querySelector('.px-top'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     else if (k === 'biz') { S.biz = S.biz === +b.dataset.b ? null : +b.dataset.b; render(); }
+    else if (k === 'fl') { S.fl = +b.dataset.k; render(); }
     else if (k === 'm') { S.m = b.dataset.k; render(); }
     else if (k === 'opt') { S.opt = +b.dataset.o; render(); }
     else if (k === 'rest') { S.rest = !S.rest; render(); }

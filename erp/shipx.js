@@ -171,6 +171,14 @@
 <p class="sx-mu sm">${d != null && d < -5 ? '작년보다 낮아요 · 작년 이맘때도 모자랐는지 아래에서 보세요' : d != null && d > 5 ? '작년보다 잘 보내고 있어요' : '작년과 비슷해요'}</p><div class="sx-bl">${show.map(x => `<div class="sx-lr"><span class="t">${esc(D.items[x.i].n)}</span><span class="v">${rf(x.b)} → <b style="color:${rc(x.a)}">${rf(x.a)}</b></span><b class="${x.d >= 0 ? 'up' : 'dn'}">${ppf(Math.round(x.d * 10) / 10)}</b></div>`).join('')}</div>${more('ly', L.length, 6)}`);
   }
 
+  const MG = {};   // 합친 칸: 칩으로 바꿔 보는 칸 · 나란히 놓는 칸 (사용자 요청 2026-12-16 '탭 안에서 합치기')
+  function grp(id, title, sub, parts, tabs) {
+    const k = Math.min(MG[id] || 0, parts.length - 1);
+    if (parts.length === 1 && !tabs) return `<section class="sx-mg one" style="--mc:${MGC[id] || '#2F6FA8'}">${parts[0][1]}</section>`;
+    const chips = tabs ? `<div class="sx-mgc" role="group" aria-label="${title}">${parts.map((x, j) => `<button type="button" data-sx="mg" data-g="${id}" data-k="${j}" aria-pressed="${j === k}">${x[0]}</button>`).join('')}</div>` : '';
+    return `<section class="sx-mg" style="--mc:${MGC[id] || '#2F6FA8'}"><div class="sx-mgh"><h3>${title}</h3>${sub ? `<small>${sub}</small>` : ''}${chips}</div>${tabs ? `<div class="sx-mgt">${parts[k][1]}</div>` : `<div class="sx-mgb">${parts.map(x => x[1]).join('')}</div>`}</section>`;
+  }
+  const MGC = { b: '#2F6FA8', c: '#C07A2C', d: '#2E8A5C', f: '#7A5AB8', e: '#B5476B' };
   function render() {
     if (S.err) { root.innerHTML = `<div class="sx-card"><p class="sx-warn">출고율 자료를 못 읽었어요 (${esc(S.err)})</p><button class="sx-btn" data-sx="re">다시 읽기</button></div>`; return; }
     if (!S.d) { root.innerHTML = '<div class="sx-card"><p class="sx-mu">출고율 자료를 읽고 있어요…</p></div>'; return; }
@@ -178,7 +186,12 @@
     const ae = document.activeElement, keep = ae && root.contains(ae) && ae.dataset && ae.dataset.sx ? [ae.dataset.sx, ae.dataset.k || ae.dataset.n || ''] : null;
     const head = `<div class="sx-hd"><h2>출고율 한눈에 보기</h2>${S.d.sample ? '<span class="sx-smp" title="진짜 주마다 발주 · 출고 기록을 받으면 바꿔 넣어요">예시 자료</span>' : ''}<span class="sx-tools"><button class="sx-btn" data-sx="xl">${ico.xl}<span>엑셀</span></button><button class="sx-btn" data-sx="img">${ico.img}<span>이미지</span></button></span></div>
 <div class="sx-fm"><b>${wLab(wi)} 주</b>${isPart(wi) ? `<small>${md(TODAY)}(수)까지</small>` : ''}<span class="sx-mu">${P.ok ? '위 달력에서 고른 주를 따라가요' : '고른 주는 자료가 없어서 이번 주를 보여 드려요'} · 단위: 꽃 송이 · 생잎 g · 자스민잎 잎 · 전체는 금액으로 셈</span></div><p class="sx-msg" role="status">${esc(S.msg)}</p>`;
-    root.innerHTML = head + tiles(wi) + trend(wi) + `<div class="sx-g2">${lost(wi)}${biz(wi)}</div><div class="sx-g2">${wday(wi)}${lastyr(wi)}</div><div class="sx-g2">${always(wi)}${subst(wi)}</div>` + nextw() + soldout(wi);
+    root.innerHTML = head + tiles(wi)
+      + grp('b', '출고율 흐름', '①④⑨', [['주마다', trend(wi)], ['요일별', wday(wi)], ['작년 같은 주', lastyr(wi)]], 1)
+      + grp('c', '품목별 · 놓친 돈 · 늘 모자람', '②⑥', [['', lost(wi)], ['', always(wi)]])
+      + grp('d', '거래처별', '③', [['', biz(wi)]])
+      + grp('f', '다음 주', '⑤', [['', nextw()]])
+      + grp('e', '대신 보내기 · 품절 안내', '⑧⑦', [['', subst(wi)], ['', soldout(wi)]]);
     if (keep) { const f = root.querySelector(`[data-sx="${keep[0]}"]` + (keep[1] ? `[data-k="${keep[1]}"],[data-sx="${keep[0]}"][data-n="${keep[1]}"]` : '')); if (f && !f.disabled) f.focus({ preventScroll: true }); }
   }
 
@@ -222,6 +235,7 @@
   // ---------- 누르기 · 적기 ----------
   root.addEventListener('click', async e => {
     const b = e.target.closest('[data-sx]'); if (!b || b.tagName === 'INPUT' || b.tagName === 'TEXTAREA') return; const k = b.dataset.sx;
+    if (k === 'mg') { MG[b.dataset.g] = +b.dataset.k; render(); return; }
     if (k === 'more') { S.more[b.dataset.k] = !S.more[b.dataset.k]; render(); }
     else if (k === 'xl') csv();
     else if (k === 'img') image();
@@ -250,6 +264,15 @@
 
   // ---------- 모양 ----------
   const st = document.createElement('style'); st.textContent = `
+.sx-mg{border:1px solid #DCE6F1;border-top:4px solid var(--mc);border-radius:18px;padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:12px;background:#fff}
+.sx-mgh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.sx-mgh h3{margin:0;font-size:17px;font-weight:800}.sx-mgh small{font-size:12.5px;color:#4B5768;font-weight:500}
+.sx-mgc{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.sx-mgc button{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid #C6D6E6;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#1C2633;white-space:nowrap;cursor:pointer}
+.sx-mgc button[aria-pressed=true]{background:var(--mc);border-color:var(--mc);color:#fff}
+.sx-mg .sx-card{border:0;border-radius:0;padding:0;background:none}
+.sx-mg.one{padding:14px 16px}.sx-mgb:has(>.wide){grid-template-columns:minmax(0,1fr)}.sx-mgb:has(>.wide)>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:14px}
+.sx-mgb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 0}.sx-mgb>*{min-width:0}.sx-mgb>*+*{border-left:1px solid #E3EAF2;padding-left:20px;margin-left:20px}
+@container (max-width:760px){.sx-mgb{grid-template-columns:minmax(0,1fr)}.sx-mgb>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:14px}.sx-mgc{margin-left:0;width:100%}.sx-mg{padding:12px}}
+
 #erp-sx{container-type:inline-size}
 .sx{background:#fff;border-radius:22px;border:1px solid #DCE6F1;padding:20px 22px 22px;color:#1C2633;font:inherit;line-height:1.45;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
 .sx *{box-sizing:border-box}.sx button{font:inherit;cursor:pointer;color:inherit}

@@ -241,6 +241,14 @@ ${pS ? `<p class="ax-mu">작년 성수기는 <b>${fmd(pS)} ~ ${fmd(new Date(pE.g
   }
 
   const rangeM = () => range().M;
+  const MG = {};   // 합친 칸: 칩으로 바꿔 보는 칸 · 나란히 놓는 칸 (사용자 요청 2026-12-16 '탭 안에서 합치기')
+  function grp(id, title, sub, parts, tabs) {
+    const k = Math.min(MG[id] || 0, parts.length - 1);
+    if (parts.length === 1 && !tabs) return `<section class="ax-mg one" style="--mc:${MGC[id] || '#2F6FA8'}">${parts[0][1]}</section>`;
+    const chips = tabs ? `<div class="ax-mgc" role="group" aria-label="${title}">${parts.map((x, j) => `<button type="button" data-ax="mg" data-g="${id}" data-k="${j}" aria-pressed="${j === k}">${x[0]}</button>`).join('')}</div>` : '';
+    return `<section class="ax-mg" style="--mc:${MGC[id] || '#2F6FA8'}"><div class="ax-mgh"><h3>${title}</h3>${sub ? `<small>${sub}</small>` : ''}${chips}</div>${tabs ? `<div class="ax-mgt">${parts[k][1]}</div>` : `<div class="ax-mgb">${parts.map(x => x[1]).join('')}</div>`}</section>`;
+  }
+  const MGC = { b: '#2F6FA8', c: '#C07A2C', d: '#2E8A5C', f: '#7A5AB8', e: '#B5476B' };
   function render() {
     if (!S.d) { root.innerHTML = `<div class="ax-hd"><h2>한눈에 보기</h2></div><p class="ax-mu" style="margin-top:8px">${S.err ? '자료를 불러오지 못했어요: ' + esc(S.err) + ' <button type="button" class="ax-btn" data-ax="re">다시 해 보기</button>' : '자료를 불러오는 중…'}</p>`; return; }
     const R = range(), M = R.M;
@@ -252,7 +260,12 @@ ${pS ? `<p class="ax-mu">작년 성수기는 <b>${fmd(pS)} ~ ${fmd(new Date(pE.g
 <div class="ax-fm" role="group" aria-label="자세히 볼 달"><span>자세히 볼 달</span><button type="button" class="ax-arr" data-ax="fmv" data-d="-1" aria-label="앞 달" ${i ? '' : 'disabled'}>‹</button><b>${ymL(F)}${isPart(F) ? ` <small>${CUT()}일까지</small>` : ''}</b><button type="button" class="ax-arr" data-ax="fmv" data-d="1" aria-label="다음 달" ${i < M.length - 1 ? '' : 'disabled'}>›</button><span class="ax-mu sm">아래 막대 · 달 이름을 눌러도 바뀌어요</span></div>
 <p class="ax-msg" role="status">${esc(S.msg)}</p>`;
     const keep = (() => { const a = document.activeElement; return a && root.contains(a) && a.dataset && a.dataset.ax ? [a.dataset.ax, a.dataset.k || '', a.dataset.d || ''] : null; })();
-    root.innerHTML = head + tiles(F, M) + `<div class="ax-g2">${cum(F)}${goal(F)}</div><div class="ax-g2">${why(F)}${conc(M)}</div>${flow(F, M)}<div class="ax-g2">${cash(F, M)}${mix(F, M)}</div><div class="ax-g2">${heat(F, M)}${weeks(M)}</div>`;
+    root.innerHTML = head + tiles(F, M)
+      + grp('b', '이번 달 · 예상과 목표', '①②', [['', cum(F)], ['', goal(F)]])
+      + grp('c', '왜 바뀌었나 · 거래처 변화', '④⑥', [['왜 바뀌었나', why(F)], ['새 · 끊긴 거래처', flow(F, M)]], 1)
+      + grp('d', '매출 구성', '⑤⑧ 거래처 몰림 · 품목 묶음', [['', conc(M)], ['', mix(F, M)]])
+      + grp('f', '매출 vs 들어온 돈', '⑦', [['', cash(F, M)]])
+      + grp('e', '언제 잘 팔리나', '③⑨', [['요일 · 날짜', heat(F, M)], ['주마다 작년과', weeks(M)]], 1);
     if (keep) { const f = root.querySelector(`[data-ax="${keep[0]}"]` + (keep[1] ? `[data-k="${keep[1]}"]` : '') + (keep[2] ? `[data-d="${keep[2]}"]` : '')); if (f && !f.disabled) f.focus({ preventScroll: true }); }
   }
 
@@ -301,6 +314,7 @@ ${pS ? `<p class="ax-mu">작년 성수기는 <b>${fmd(pS)} ~ ${fmd(new Date(pE.g
   }
   root.addEventListener('click', e => {
     const b = e.target.closest('[data-ax]'); if (!b || b.tagName === 'INPUT') return; const k = b.dataset.ax;
+    if (k === 'mg') { MG[b.dataset.g] = +b.dataset.k; render(); return; }
     if (k === 'fm') { S.fm = b.dataset.k; S.day = null; render(); }
     else if (k === 'fmv') { const M = rangeM(), i = M.indexOf(S.fm) + +b.dataset.d; if (M[i]) { S.fm = M[i]; S.day = null; render(); } }
     else if (k === 'cmp') { S.cmp = b.dataset.k; render(); }
@@ -319,6 +333,15 @@ ${pS ? `<p class="ax-mu">작년 성수기는 <b>${fmd(pS)} ~ ${fmd(new Date(pE.g
 
   // ---------- 모양 ----------
   const st = document.createElement('style'); st.textContent = `
+.ax-mg{border:1px solid #DCE6F1;border-top:4px solid var(--mc);border-radius:18px;padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:12px;background:#fff}
+.ax-mgh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ax-mgh h3{margin:0;font-size:17px;font-weight:800}.ax-mgh small{font-size:12.5px;color:#4B5768;font-weight:500}
+.ax-mgc{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.ax-mgc button{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid #C6D6E6;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#1C2633;white-space:nowrap;cursor:pointer}
+.ax-mgc button[aria-pressed=true]{background:var(--mc);border-color:var(--mc);color:#fff}
+.ax-mg .ax-card{border:0;border-radius:0;padding:0;background:none}
+.ax-mg.one{padding:14px 16px}.ax-mgb:has(>.wide){grid-template-columns:minmax(0,1fr)}.ax-mgb:has(>.wide)>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:14px}
+.ax-mgb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 0}.ax-mgb>*{min-width:0}.ax-mgb>*+*{border-left:1px solid #E3EAF2;padding-left:20px;margin-left:20px}
+@container (max-width:760px){.ax-mgb{grid-template-columns:minmax(0,1fr)}.ax-mgb>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:14px}.ax-mgc{margin-left:0;width:100%}.ax-mg{padding:12px}}
+
 #erp-ax{container-type:inline-size}
 .ax{background:#fff;border-radius:22px;border:1px solid #DCE6F1;padding:20px 22px 22px;color:#1C2633;font:inherit;line-height:1.45;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
 .ax *{box-sizing:border-box}.ax button{font:inherit;cursor:pointer;color:inherit}
