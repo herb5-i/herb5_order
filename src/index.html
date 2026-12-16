@@ -2161,7 +2161,7 @@ html.dark #avcard .sw{background:#4a544f}
 #avcard .av-rule{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,var(--card))}
 #avcard .av-rr{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;font-size:13.5px}#avcard .av-rr>b{width:72px}#avcard .av-rr>b.sub{font-weight:600;color:var(--mute);text-align:right;padding-right:4px}#avcard .av-rr .mut{color:var(--mute);font-size:12.5px}
 #avcard .av-otb{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-:is(#pucard,[data-pume]) .pu-box{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 10px;background:var(--card)}
+:is(#pucard,[data-pume]) .pu-tx small.pu-err{display:block;color:var(--no);font-weight:600;margin-top:3px;line-height:1.45}:is(#pucard,[data-pume]) .pu-box{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 10px;background:var(--card)}
 #pucard .pc-top{display:flex;align-items:center;gap:10px;padding:2px 2px 8px}#pucard .pc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}#pucard .pc-tx b{font-size:14px}#pucard .pc-tx small{font-size:12px;color:var(--mute);line-height:1.45}
 #pucard .pc-sw{width:46px;height:26px;border-radius:99px;border:0;background:#c3cbc5;position:relative;flex:none;cursor:pointer;padding:0}html.dark #pucard .pc-sw{background:#4a544f}#pucard .pc-sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}#pucard .pc-sw.on{background:var(--acc)}#pucard .pc-sw.on::after{left:23px}#pucard .pc-sw.sm{width:38px;height:22px}#pucard .pc-sw.sm::after{width:16px;height:16px}#pucard .pc-sw.sm.on::after{left:19px}
 #pucard .pc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,var(--card));font-size:13px;margin:0 0 10px}#pucard .pc-bar select{height:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 6px;font-size:13px}#pucard .pc-bar small{flex:1 1 100%;color:var(--mute);font-size:12px}#pucard .pc-ql{white-space:nowrap;font-weight:600}
@@ -17687,6 +17687,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-16', items: [
+    { tab: 'stock', t: '이 기기로 받기가 어디서 멈췄는지 보여 줘요', d: '[이 기기로 받기]를 누르면 지금 하는 단계(알림 허용 → 준비 → 알림 번호)가 칸에 보이고, 안 되면 이유와 고치는 방법이 빨간 글로 남아요 · 삼성 인터넷은 주소창 옆 자물쇠 › 권한 › 알림을 허용으로 바꿔요' },
     { tab: 'stock', t: '누구나 이 기기 알림을 켜고 끌 수 있어요', d: '재고 › 판매 › 자동 품절 맨 위와 ? 기능 설명 › 내 설정에 📲 상태창 알림 칸이 다시 보여요 · [이 기기로 받기] · [시험 알림] · [끄기]를 직접 눌러요' },
     { tab: 'rules', t: '상태창 알림을 탭마다 켜고 끌 수 있어요', d: '규칙 관리 › 설정 › 🔔 상태창 알림 (서버관리자만) · 홈 · 정리 · 재고 · 이슈 · 고객 · AI 비서마다 알림을 켜고 끄고, 받는 사람(서버관리자 · 관리자 · 게스트)을 골라요 · 밤에 쉬는 시간도 정해요' },
     { tab: 'home', t: '이제 여러 가지 일을 상태창으로 알려 줘요', d: '오늘 예약 · 할 일 알림 시간 · 저녁 6시 남은 할 일 · 주문 불러옴 · 오후 마감 · 안 보낸 카톡 주문 · 품절 · 새 취소 · 반품 · 택배 사고 · 거래처 알림 · 연락 약속 · 개선 메모까지 휴대폰 상태창으로 와요 · 알림을 누르면 그 화면이 열려요' },
@@ -20540,7 +20541,11 @@ setInterval(() => { try { avAlRender(); avAlBuzz(false); pushAvSend(false); } ca
 // 기기마다 [이 기기로 받기] → 알림 허용 → Firebase 알림 번호(FCM 토큰)를 공용 stock/pushtok {kind, name:'__pushtok', vk: 알림 열쇠(공개 VAPID 키), t: {k…: {tok, by, at, ua}}}에 · 이 기기 번호 id는 h5_push_id
 // 보내기는 worker /push: 자동 품절이 일어나면 바로(avRun) · 확인 안 했으면 사이트를 연 관리자 기기에서 30분마다 · 워커 크론이 1시간마다(밤 10시~아침 7시 쉼) · 누르면 #h5go=avsold
 const PUSH_ID = 'pushtok', PUSH_LS = 'h5_push_id';
-let pushBusy = false, pushAvAt = 0, pushVkEd = false;
+let pushBusy = false, pushAvAt = 0, pushVkEd = false, pushStep = '', pushErr = '';
+// 이 기기로 받기가 멈춘 곳을 보여 줘요 (사용자 요청 2026-12-16 '다른 휴대폰(삼성 인터넷)에서 안 돼 · 아무 일도 없어요'): 단계마다 글 · 오래 걸리면 끊고 이유
+const pushWait = (p, ms, why) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(why)), ms))]);
+const pushErrKo = m => /[가-힣]/.test(m) ? m : (/push service|AbortError|Registration failed|token-subscribe|network/i.test(m) ? '이 브라우저가 알림 서버에 연결하지 못했어요 · 크롬으로 열어서 해 보세요' : /permission|blocked|denied/i.test(m) ? '알림을 막아 뒀어요 · 주소창 옆 자물쇠(ⓘ) › 권한 › 알림을 허용해 주세요' : /unsupported|not supported/i.test(m) ? '이 브라우저는 상태창 알림을 못 받아요 · 크롬으로 열어 주세요' : '알 수 없는 문제가 생겼어요') + ' (' + m.slice(0, 80) + ')';
+const pushStepSet = t => { pushStep = t; try { puRender(); } catch (e) {} };
 const pushDoc = () => { const d = stock[PUSH_ID]; return d && d.kind === 'pushtok' ? d : { t: {} }; };
 const pushMyId = () => { try { return localStorage.getItem(PUSH_LS) || ''; } catch (e) { return ''; } };
 const pushIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -20553,11 +20558,12 @@ function pushBox(me) { if (!window.h5Fb || !stockDb || !(me ? pushLoggedIn() : h
   if (!P.vk) { st = adm ? '알림 열쇠를 먼저 넣어 주세요 (한 번만)' : '관리자가 알림 열쇠를 넣으면 쓸 수 있어요'; }
   else if (pushIos() && !pushStandalone()) st = '아이폰은 Safari 공유 › <b>홈 화면에 추가</b> 한 아이콘으로 열어야 받을 수 있어요';
   else if (!sup) st = '이 브라우저는 상태창 알림을 못 받아요 (크롬 · 삼성 인터넷 · 홈 화면 아이콘으로 열어 주세요)';
-  else if ('Notification' in window && Notification.permission === 'denied') st = '이 기기에서 알림을 막아 뒀어요 · 휴대폰 설정 › 알림에서 허용해 주세요';
+  else if ('Notification' in window && Notification.permission === 'denied') st = '이 기기에서 알림을 막아 뒀어요 · 주소창 옆 자물쇠(ⓘ) › 권한 › 알림을 허용으로 바꾸거나, 휴대폰 설정 › 애플리케이션 › 이 브라우저 › 알림을 켜 주세요';
+  else if (pushBusy && pushStep) st = '⏳ ' + pushStep;
   else if (on) { st = '이 기기에서 받는 중이에요'; btn = `<button type="button" class="btn" data-push="test"${pushBusy ? ' disabled' : ''}>시험 알림</button><button type="button" class="btn" data-push="off"${pushBusy ? ' disabled' : ''}>끄기</button>`; }
   else { st = '이 기기는 아직 안 받아요'; btn = `<button type="button" class="btn pri" data-push="on"${pushBusy ? ' disabled' : ''}>이 기기로 받기</button>`; }
   const vk = adm && (!P.vk || pushVkEd) ? `<div class="pu-vk"><input id="pu-vk" placeholder="웹 푸시 인증서의 키 쌍 붙여 넣기" value="${esc(P.vk || '')}" aria-label="알림 열쇠" autocomplete="off" spellcheck="false"><button type="button" class="btn pri" data-push="vk">저장</button>${P.vk ? '<button type="button" class="btn" data-push="vkx">닫기</button>' : ''}</div>` : '';
-  return `<div class="pu-box${on ? ' on' : ''}"><div class="pu-r"><span class="pu-ic" aria-hidden="true">📲</span><div class="pu-tx"><span class="pu-hd"><b>상태창 알림</b>${adm && P.vk && !pushVkEd ? '<button type="button" class="pu-kb" data-push="vke" aria-label="알림 열쇠 바꾸기" title="알림 열쇠 바꾸기">🔑</button>' : ''}</span><small>${st}${n ? ` · <span class="nw">받는 기기 ${n}대</span>` : ''}</small></div><div class="pu-b">${btn}${adm && P.vk && n ? `<button type="button" class="btn" data-push="all"${pushBusy ? ' disabled' : ''} title="받는 기기 모두에 시험 알림 보내기">전체 시험</button>` : ''}</div></div>${vk}${adm ? pushList(P) : ''}</div>`; }
+  return `<div class="pu-box${on ? ' on' : ''}"><div class="pu-r"><span class="pu-ic" aria-hidden="true">📲</span><div class="pu-tx"><span class="pu-hd"><b>상태창 알림</b>${adm && P.vk && !pushVkEd ? '<button type="button" class="pu-kb" data-push="vke" aria-label="알림 열쇠 바꾸기" title="알림 열쇠 바꾸기">🔑</button>' : ''}</span><small>${st}${n ? ` · <span class="nw">받는 기기 ${n}대</span>` : ''}</small>${pushErr && !on && !pushBusy && !('Notification' in window && Notification.permission === 'denied') ? `<small class="pu-err">⚠ ${esc(pushErr)}</small>` : ''}</div><div class="pu-b">${btn}${adm && P.vk && n ? `<button type="button" class="btn" data-push="all"${pushBusy ? ' disabled' : ''} title="받는 기기 모두에 시험 알림 보내기">전체 시험</button>` : ''}</div></div>${vk}${adm ? pushList(P) : ''}</div>`; }
 // 받는 기기 목록 (서버관리자): 누가 · 어떤 기기 · 언제 · ✕ 빼기(confirmTap)
 const pushWho = b => { const m = String(b || '').split('@')[0]; return m || '이름 없음'; };
 function pushList(P) { const L = Object.entries(P.t || {}).filter(([, x]) => x && x.tok).sort((a, b) => String(b[1].at || '').localeCompare(String(a[1].at || ''))); if (!L.length) return '';
@@ -20565,12 +20571,17 @@ function pushList(P) { const L = Object.entries(P.t || {}).filter(([, x]) => x &
   return `<details class="pu-ls"><summary>받는 기기 ${L.length}대 보기</summary><ul>${L.map(([id, x]) => `<li><span class="pu-ln"><b>${esc(pushWho(x.by))}</b>${id === me ? ' <em>이 기기</em>' : ''}<small>${esc(x.ua || '기기')} · ${dt(x.at)}</small></span><button type="button" class="pu-x" data-push="rm" data-pushid="${esc(id)}" aria-label="이 기기 빼기" title="이 기기 빼기">✕</button></li>`).join('')}</ul></details>`; }
 async function pushHash(t) { const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))); return 'k' + [...b].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join(''); }
 async function pushOn(quiet) { const P = pushDoc(); if (!P.vk) return quiet || shareToast('관리자가 알림 열쇠를 먼저 넣어야 해요');
-  const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission(); if (perm !== 'granted') return quiet || shareToast('알림을 허용해야 받을 수 있어요 · 휴대폰 설정 › 알림에서 허용해 주세요');
-  const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); try { await reg.update(); } catch (e) {} await navigator.serviceWorker.ready;
-  const tok = await firebase.messaging().getToken({ vapidKey: P.vk, serviceWorkerRegistration: reg }); if (!tok) throw new Error('알림 번호를 못 받았어요');
+  if (!quiet) pushStepSet('알림 허용을 묻고 있어요 · 위나 아래에 뜬 창에서 [허용]을 눌러 주세요');
+  let perm = Notification.permission; if (perm !== 'granted') { const q = Notification.requestPermission(); perm = await pushWait(q && q.then ? q : new Promise(ok => Notification.requestPermission(ok)), 60e3, '알림 허용 창이 안 떴어요 · 주소창 옆 자물쇠(ⓘ) › 권한 › 알림을 허용으로 바꾼 뒤 다시 눌러 주세요'); }
+  if (perm !== 'granted') { if (!quiet) pushErr = perm === 'denied' ? '알림을 막아 뒀어요 · 휴대폰 설정 › 애플리케이션 › 이 브라우저 › 알림, 그리고 주소창 옆 자물쇠 › 권한 › 알림을 허용해 주세요' : '알림 허용을 안 눌렀어요 · 다시 눌러 [허용]을 골라 주세요'; return quiet || shareToast(pushErr); }
+  if (!quiet) pushStepSet('알림 받을 준비를 하고 있어요 (1/2)');
+  const reg = await pushWait(navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }), 20e3, '알림 준비 파일을 못 불러왔어요 · 인터넷을 확인하고 새로 고침한 뒤 다시 눌러 주세요'); try { await pushWait(reg.update(), 8e3, ''); } catch (e) {}
+  await pushWait(navigator.serviceWorker.ready, 20e3, '알림 준비가 끝나지 않았어요 · 사이트를 닫았다가 다시 열고 눌러 주세요');
+  if (!quiet) pushStepSet('알림 번호를 받고 있어요 (2/2)');
+  const tok = await pushWait(firebase.messaging().getToken({ vapidKey: P.vk, serviceWorkerRegistration: reg }), 30e3, '알림 번호를 못 받았어요 · 이 브라우저가 알림 서버에 연결하지 못했어요 · 크롬으로 열어서 해 보세요'); if (!tok) throw new Error('알림 번호를 못 받았어요');
   const id = await pushHash(tok), r = pushRole(); const had = (pushDoc().t || {})[id]; if (!(quiet && had && had.tok === tok && had.r === r)) await stockDb.doc('stock/' + PUSH_ID).set({ kind: 'pushtok', name: '__pushtok', t: { [id]: { tok, by: saleMe(), r, at: new Date().toISOString(), ua: pushUa() } } }, { merge: true });
   const old = pushMyId(); if (old && old !== id && (pushDoc().t || {})[old]) { try { await stockDb.doc('stock/' + PUSH_ID).update({ ['t.' + old]: firebase.firestore.FieldValue.delete() }); } catch (e) {} }   // 번호가 바뀌면 예전 번호는 빼요
-  try { localStorage.setItem(PUSH_LS, id); } catch (e) {} if (!quiet) shareToast('이 기기에서 상태창 알림을 받아요 · [시험 알림]으로 확인해 보세요'); }
+  try { localStorage.setItem(PUSH_LS, id); } catch (e) {} pushErr = ''; if (!quiet) shareToast('이 기기에서 상태창 알림을 받아요 · [시험 알림]으로 확인해 보세요'); }
 // 사이트에 등록된 사람은 누구나 저절로 받아요 (사용자 요청 2026-12-16): 로그인 · 알림 열쇠 있음 · 이 기기가 받을 수 있으면
 //  알림이 이미 허용 = 조용히 번호 저장 · 아직 안 물어봄 = 화면을 처음 누를 때 한 번 허용 창(하루 한 번까지, h5_push_ask) · 막음 = 그대로 · 서버관리자가 ✕로 뺀 기기는 h5_push_off로 다시 안 넣어요
 let pushAutoDone = false, pushAutoRun = false;
@@ -20584,7 +20595,7 @@ async function pushAuto() { if (pushAutoDone || pushAutoRun || !pushCanAuto()) r
   if (Notification.permission === 'granted') { pushAutoRun = true; try { await pushOn(true); pushAutoDone = true; } catch (e) {} finally { pushAutoRun = false; } return; }
   if (pushLs('h5_push_ask') === tdToday()) return;   // 오늘은 이미 물어봤어요
   if (id && (P.t || {})[id]) return; }
-document.addEventListener('click', () => { if (pushAutoDone || pushAutoRun || !pushCanAuto() || Notification.permission !== 'default' || pushLs('h5_push_off') === '1' || pushLs('h5_push_ask') === tdToday()) return;
+document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-push]')) return; if (pushAutoDone || pushAutoRun || !pushCanAuto() || Notification.permission !== 'default' || pushLs('h5_push_off') === '1' || pushLs('h5_push_ask') === tdToday()) return;
   pushLs('h5_push_ask', tdToday()); pushAutoRun = true; Notification.requestPermission().then(p => { pushAutoRun = false; if (p === 'granted') pushAuto(); else pushAutoDone = true; }).catch(() => { pushAutoRun = false; }); }, true);   // 휴대폰은 손가락을 뗄 때(click)라야 허용 창이 떠요
 setInterval(() => { try { pushAuto(); } catch (e) {} }, 15e3); setTimeout(() => { try { pushAuto(); } catch (e) {} }, 4000);
 async function pushOff() { const id = pushMyId(); pushLs('h5_push_off', '1'); if (id) await stockDb.doc('stock/' + PUSH_ID).update({ ['t.' + id]: firebase.firestore.FieldValue.delete() });
@@ -20602,10 +20613,10 @@ document.addEventListener('click', async e => { const b = e.target.closest && e.
     catch (er) { const m = String((er && er.message) || er); shareToast(/알 수 없는 알림/.test(m) ? '중계 서버(Cloudflare)에 새 worker.js를 붙여 넣어야 보낼 수 있어요' : '전체 시험 알림: ' + m); } finally { pushBusy = false; puRender(); } return; }
   if (k === 'rm') { if (!hpIsSuper() || pushBusy) return; const id = b.dataset.pushid; if (!confirmTap(b, 'pushrm' + id, '한 번 더 누르면 이 기기에 알림을 안 보내요')) return;
     pushBusy = true; try { await stockDb.doc('stock/' + PUSH_ID).update({ ['t.' + id]: firebase.firestore.FieldValue.delete() }); if (id === pushMyId()) { pushLs('h5_push_off', '1'); pushLs(PUSH_LS, null); } shareToast('이 기기를 받는 목록에서 뺐어요'); } catch (er) { shareToast('빼지 못했어요: ' + ((er && er.message) || er)); } finally { pushBusy = false; puRender(); } return; }
-  if (pushBusy) return; const vkv = (($('pu-vk') || {}).value || ''); pushBusy = true; puRender();
+  if (pushBusy) return shareToast('지금 하고 있어요 · 잠깐만 기다려 주세요'); const vkv = (($('pu-vk') || {}).value || ''); pushBusy = true; pushErr = ''; pushStep = k === 'on' ? '시작하고 있어요' : ''; puRender();
   try { if (k === 'on') { pushLs('h5_push_off', null); await pushOn(); } else if (k === 'off') await pushOff(); else if (k === 'test') await pushTest(); else if (k === 'vk') await pushVk(vkv); }
-  catch (er) { shareToast('상태창 알림: ' + ((er && er.message) || er)); }
-  finally { pushBusy = false; puRender(); } });
+  catch (er) { const m = pushErrKo(String((er && (er.message || er.code)) || er)); if (k === 'on') pushErr = m; shareToast('상태창 알림: ' + m); }
+  finally { pushBusy = false; pushStep = ''; puRender(); } });
 // ---------- 상태창 알림 설정 (규칙 관리 › 설정 · 서버관리자만, 사용자 요청 2026-12-16 미리보기 '상태창 알림 설정') ----------
 // stock/pushtok.cfg {on, q: [쉬기 시작 시, 끝 시], tab: {탭: {on, who: [서버관리자, 관리자, 게스트]}}, off: {알림: true|false}} · 중계 서버(worker)가 이 설정대로 보내요
 const PU_TABS = [['home', '🏠', '홈', [['rsv', '오늘 예약', '날짜 지정 택배 · 카톡 주문 · 농장 택배 · 발주 입고 · 거래처 알림 · 날짜로 적은 할 일', '아침 8시'], ['todo', '할 일 알림 시간', '알림 시간이 지났는데 안 한 할 일', '그 시간'], ['eve', '저녁 6시 남은 할 일', '오늘 안 끝낸 할 일이 남아 있으면', '저녁 6시'], ['load', '주문을 불러왔어요', '오전 · 오후 주문을 불러오면 몇 건인지', '바로']]],
