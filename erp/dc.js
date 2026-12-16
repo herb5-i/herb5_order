@@ -95,7 +95,9 @@
   }
   function same(n, v) {
     if (v.t != null) return n.nodeType === 3;
-    return n.nodeType === 1 && n.localName === v.tag;
+    if (n.nodeType !== 1 || n.localName !== v.tag) return false;
+    var k = v.a['data-keep'] != null ? String(v.a['data-keep']) : null;   /* data-keep 칸은 같은 칸끼리만 이어 써요 (다른 탭 칸을 물려받지 않게) */
+    return n.getAttribute('data-keep') === k;
   }
   function patchKids(el, list) {
     var i = 0, n = el.firstChild;
