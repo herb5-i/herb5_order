@@ -7546,7 +7546,7 @@ function instGuide() {
   m._url = url; m.classList.remove('hidden');
 }
 document.addEventListener('click', async e => { if (!e.target.closest || !e.target.closest('#inst-copy')) return; const u = $('instModal')._url; try { await navigator.clipboard.writeText(u); shareToast('주소를 복사했어요'); } catch (er) { prompt('주소를 복사해 주세요', u); } });
-if ('serviceWorker' in navigator && location.protocol === 'https:' && document.querySelector('link[rel="manifest"]')) { try { if (window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
+if ('serviceWorker' in navigator && location.protocol === 'https:' && document.querySelector('link[rel="manifest"]')) { try { if (window.top === window.self) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}); } catch (e) {} }
 document.addEventListener('click', async e => {
   if (!e.target.closest) return;
   if (e.target.closest('#hm-inst')) { if (instEvt) { const ev = instEvt; instEvt = null; try { await ev.prompt(); const r = await ev.userChoice; if (r && r.outcome !== 'accepted') instEvt = null; } catch (er) { instGuide(); } instShow(); } else instGuide(); return; }
@@ -20541,7 +20541,7 @@ function pushBox() { if (!window.h5Fb || !stockDb) return ''; const P = pushDoc(
 async function pushHash(t) { const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))); return 'k' + [...b].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join(''); }
 async function pushOn() { const P = pushDoc(); if (!P.vk) return shareToast('관리자가 알림 열쇠를 먼저 넣어야 해요');
   const perm = await Notification.requestPermission(); if (perm !== 'granted') return shareToast('알림을 허용해야 받을 수 있어요 · 휴대폰 설정 › 알림에서 허용해 주세요');
-  const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+  const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); try { await reg.update(); } catch (e) {} await navigator.serviceWorker.ready;
   const tok = await firebase.messaging().getToken({ vapidKey: P.vk, serviceWorkerRegistration: reg }); if (!tok) throw new Error('알림 번호를 못 받았어요');
   const id = await pushHash(tok); await stockDb.doc('stock/' + PUSH_ID).set({ kind: 'pushtok', name: '__pushtok', t: { [id]: { tok, by: saleMe(), at: new Date().toISOString(), ua: pushUa() } } }, { merge: true });
   try { localStorage.setItem(PUSH_LS, id); } catch (e) {} shareToast('이 기기에서 상태창 알림을 받아요 · [시험 알림]으로 확인해 보세요'); }
