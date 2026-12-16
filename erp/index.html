@@ -16,7 +16,7 @@ body{word-break:keep-all;-webkit-text-size-adjust:100%}
 button{cursor:pointer}
 /* 휴대폰 화면: 시제품은 390 × 844 고정 칸이라 화면 크기에 맞춰요 */
 body.ph{background:#F3F7FB}
-/* 홈 맨 위 개선 메모 칸 (../tools/farm_memo.js · 허브다섯메 ERP 메모는 따로 모여요) */
+/* 홈 맨 위 개선 메모 칸 (memo.js · ERP 전용 워커 herb5-erp에 따로 모여요) */
 #erp-memo .h5m{margin:0;border-radius:20px;border-color:#DCE6F1}
 body.ph #erp-memo{padding:0}
 body.ph #erp-memo .h5m{border-radius:16px}
@@ -25,8 +25,7 @@ body.ph #erp-memo .h5m{border-radius:16px}
 <body>
 <div id="app"><div id="ld">허브다섯메 ERP를 여는 중이에요…</div></div>
 <script src="dc.js?v=4"></script>
-<script>window.H5MEMO = { site: 'erp', notes: 'fb_notes_erp.json', slot: '#erp-memo', name: '허브다섯메 ERP' };</script>
-<script src="../tools/farm_memo.js?v=1" defer></script>
+<script src="memo.js?v=1" defer></script>
 <script>
 (function () {
   'use strict';
