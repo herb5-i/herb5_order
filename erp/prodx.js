@@ -99,22 +99,22 @@
   const root = document.createElement('section'); root.className = 'px'; root.setAttribute('aria-label', '품목 · 거래처 분석');
   const st = document.createElement('style'); st.textContent = `
 .px-rxw{container-type:inline-size;min-width:0}
-.px-rx{display:grid;grid-template-columns:216px minmax(0,1fr);gap:0;border:1px solid #DCE6F1;border-radius:18px;background:#fff;min-width:0}
-.px-rail{display:grid;gap:4px;align-content:start;padding:12px 10px;border-right:1px solid #E3EAF2;position:sticky;top:12px;align-self:start}
+.px-rx{display:grid;grid-template-columns:fit-content(300px) minmax(0,1fr);gap:0;border:1px solid #DCE6F1;border-radius:18px;background:#fff;min-width:0}
+.px-rail{display:grid;gap:4px;align-content:start;padding:12px 10px;position:sticky;top:12px;align-self:start}
 .px-rail button{font:inherit;font-size:14.5px;text-align:left;border:0;border-radius:12px;background:none;color:#1C2633;min-height:44px;padding:6px 10px 6px 12px;display:flex;align-items:center;gap:9px;cursor:pointer;line-height:1.3}
 .px-rail button svg{width:19px;height:19px;flex:none;color:#8693A3}
 .px-rail button b{font-weight:600;flex:1;min-width:0;white-space:nowrap}
-.px-rail button em{font-style:normal;font-size:12px;font-weight:800;background:#EEF3F8;color:#4B5768;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.px-rail button em{font-style:normal;flex:none;font-size:12px;font-weight:800;background:#EEF3F8;color:#4B5768;border-radius:99px;padding:1px 8px;white-space:nowrap}
 .px-rail button em.w{background:#FFF1E6;color:#8A3110}
 .px-rail button:hover:not(.on){background:#F5F8FB}
 .px-rail button.on{background:#EAF3FC;color:#2F6FA8}.px-rail button.on b{font-weight:800}.px-rail button.on svg{color:#2F6FA8}
 .px-rail button:focus-visible{outline:2px solid #2F6FA8;outline-offset:1px}
-.px-rp{min-width:0;padding:16px 18px 18px;container-type:inline-size}
+.px-rp{min-width:0;padding:16px 18px 18px;container-type:inline-size;border-left:1px solid #E3EAF2}
 .px-rp .px-card{border:0;border-radius:0;padding:0;background:none;box-shadow:none}
 .px-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 0}.px-two>*{min-width:0}.px-two>*+*{border-left:1px solid #E3EAF2;padding-left:20px;margin-left:20px}
 .px-two:has(>.wide){grid-template-columns:minmax(0,1fr)}.px-two:has(>.wide)>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:16px}
 @container (max-width:640px){.px-two{grid-template-columns:minmax(0,1fr)}.px-two>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:16px}}
-@container (max-width:700px){.px-rx{grid-template-columns:minmax(0,1fr)}.px-rail{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 10px;border-right:0;border-bottom:1px solid #E3EAF2}.px-rail::-webkit-scrollbar{display:none}.px-rail button{flex:none;min-height:40px;border:1px solid #C6D6E6;border-radius:99px;padding:0 12px;font-size:14px;white-space:nowrap}.px-rail button.on{border-color:#2F6FA8}.px-rail button b{flex:none}.px-rp{padding:14px 12px 16px}}
+@container (max-width:700px){.px-rx{grid-template-columns:minmax(0,1fr)}.px-rail{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 10px;border-right:0;border-bottom:1px solid #E3EAF2}.px-rail::-webkit-scrollbar{display:none}.px-rail button{flex:none;min-height:40px;border:1px solid #C6D6E6;border-radius:99px;padding:0 12px;font-size:14px;white-space:nowrap}.px-rail button.on{border-color:#2F6FA8}.px-rail button b{flex:none}.px-rp{padding:14px 12px 16px;border-left:0}}
 .px-rp .px-card h4:first-child{font-size:16px}
 
 #erp-px{container-type:inline-size}

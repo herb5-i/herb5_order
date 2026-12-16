@@ -351,22 +351,22 @@ ${pS ? `<p class="ax-mu">작년 성수기는 <b>${fmd(pS)} ~ ${fmd(new Date(pE.g
   // ---------- 모양 ----------
   const st = document.createElement('style'); st.textContent = `
 .ax-rxw{container-type:inline-size;min-width:0}
-.ax-rx{display:grid;grid-template-columns:216px minmax(0,1fr);gap:0;border:1px solid #DCE6F1;border-radius:18px;background:#fff;min-width:0}
-.ax-rail{display:grid;gap:4px;align-content:start;padding:12px 10px;border-right:1px solid #E3EAF2;position:sticky;top:12px;align-self:start}
+.ax-rx{display:grid;grid-template-columns:fit-content(300px) minmax(0,1fr);gap:0;border:1px solid #DCE6F1;border-radius:18px;background:#fff;min-width:0}
+.ax-rail{display:grid;gap:4px;align-content:start;padding:12px 10px;position:sticky;top:12px;align-self:start}
 .ax-rail button{font:inherit;font-size:14.5px;text-align:left;border:0;border-radius:12px;background:none;color:#1C2633;min-height:44px;padding:6px 10px 6px 12px;display:flex;align-items:center;gap:9px;cursor:pointer;line-height:1.3}
 .ax-rail button svg{width:19px;height:19px;flex:none;color:#8693A3}
 .ax-rail button b{font-weight:600;flex:1;min-width:0;white-space:nowrap}
-.ax-rail button em{font-style:normal;font-size:12px;font-weight:800;background:#EEF3F8;color:#4B5768;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.ax-rail button em{font-style:normal;flex:none;font-size:12px;font-weight:800;background:#EEF3F8;color:#4B5768;border-radius:99px;padding:1px 8px;white-space:nowrap}
 .ax-rail button em.w{background:#FFF1E6;color:#8A3110}
 .ax-rail button:hover:not(.on){background:#F5F8FB}
 .ax-rail button.on{background:#EAF3FC;color:#2F6FA8}.ax-rail button.on b{font-weight:800}.ax-rail button.on svg{color:#2F6FA8}
 .ax-rail button:focus-visible{outline:2px solid #2F6FA8;outline-offset:1px}
-.ax-rp{min-width:0;padding:16px 18px 18px;container-type:inline-size}
+.ax-rp{min-width:0;padding:16px 18px 18px;container-type:inline-size;border-left:1px solid #E3EAF2}
 .ax-rp .ax-card{border:0;border-radius:0;padding:0;background:none;box-shadow:none}
 .ax-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 0}.ax-two>*{min-width:0}.ax-two>*+*{border-left:1px solid #E3EAF2;padding-left:20px;margin-left:20px}
 .ax-two:has(>.wide){grid-template-columns:minmax(0,1fr)}.ax-two:has(>.wide)>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:16px}
 @container (max-width:640px){.ax-two{grid-template-columns:minmax(0,1fr)}.ax-two>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:16px}}
-@container (max-width:700px){.ax-rx{grid-template-columns:minmax(0,1fr)}.ax-rail{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 10px;border-right:0;border-bottom:1px solid #E3EAF2}.ax-rail::-webkit-scrollbar{display:none}.ax-rail button{flex:none;min-height:40px;border:1px solid #C6D6E6;border-radius:99px;padding:0 12px;font-size:14px;white-space:nowrap}.ax-rail button.on{border-color:#2F6FA8}.ax-rail button b{flex:none}.ax-rp{padding:14px 12px 16px}}
+@container (max-width:700px){.ax-rx{grid-template-columns:minmax(0,1fr)}.ax-rail{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 10px;border-right:0;border-bottom:1px solid #E3EAF2}.ax-rail::-webkit-scrollbar{display:none}.ax-rail button{flex:none;min-height:40px;border:1px solid #C6D6E6;border-radius:99px;padding:0 12px;font-size:14px;white-space:nowrap}.ax-rail button.on{border-color:#2F6FA8}.ax-rail button b{flex:none}.ax-rp{padding:14px 12px 16px;border-left:0}}
 
 #erp-ax{container-type:inline-size}
 .ax{background:#fff;border-radius:22px;border:1px solid #DCE6F1;padding:20px 22px 22px;color:#1C2633;font:inherit;line-height:1.45;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
@@ -461,6 +461,8 @@ ${pS ? `<p class="ax-mu">작년 성수기는 <b>${fmd(pS)} ~ ${fmd(new Date(pE.g
 @container (max-width:760px){.ax{padding:14px 12px 16px}.ax-g2{grid-template-columns:minmax(0,1fr)}.ax-fd{grid-template-columns:minmax(0,1fr)}.ax-tools{margin-left:0}.ax-hd h2{font-size:20px}.ax-fm .ax-mu{flex-basis:100%}}
 @container (max-width:420px){.ax-tile{padding:12px}.ax-tile b{font-size:19px}.ax-tile em{font-size:11.5px}.ax-card{padding:12px}.ax-bars{height:160px;gap:2px}.ax-wr{grid-template-columns:minmax(0,7.5em) minmax(40px,1fr) auto}.ax-gt b{font-size:24px}.ax-hm td{min-width:0;font-size:11px;padding:5px 1px}.ax-hm .lf{display:none}.ax-hm .ls{display:inline}.ax-hm tbody th button{padding:4px 3px}.ax-big{font-size:22px}}
 @container (max-width:340px){.ax-tiles{gap:8px}.ax-tile b{font-size:17px}.ax-btn span{display:none}.ax-btn{padding:0 10px}}
+
+@container (max-width:420px){.ax-gm{padding-bottom:13px}.ax-gm span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap}.ax-gm:nth-child(even):not(.on) span{visibility:hidden}.ax-gs{height:76px}}
 `;
 
   // ---------- 자료 · 붙이기 ----------
