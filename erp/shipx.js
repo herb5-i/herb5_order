@@ -171,14 +171,29 @@
 <p class="sx-mu sm">${d != null && d < -5 ? '작년보다 낮아요 · 작년 이맘때도 모자랐는지 아래에서 보세요' : d != null && d > 5 ? '작년보다 잘 보내고 있어요' : '작년과 비슷해요'}</p><div class="sx-bl">${show.map(x => `<div class="sx-lr"><span class="t">${esc(D.items[x.i].n)}</span><span class="v">${rf(x.b)} → <b style="color:${rc(x.a)}">${rf(x.a)}</b></span><b class="${x.d >= 0 ? 'up' : 'dn'}">${ppf(Math.round(x.d * 10) / 10)}</b></div>`).join('')}</div>${more('ly', L.length, 6)}`);
   }
 
-  const MG = {};   // 합친 칸: 칩으로 바꿔 보는 칸 · 나란히 놓는 칸 (사용자 요청 2026-12-16 '탭 안에서 합치기')
-  function grp(id, title, sub, parts, tabs) {
-    const k = Math.min(MG[id] || 0, parts.length - 1);
-    if (parts.length === 1 && !tabs) return `<section class="sx-mg one" style="--mc:${MGC[id] || '#2F6FA8'}">${parts[0][1]}</section>`;
-    const chips = tabs ? `<div class="sx-mgc" role="group" aria-label="${title}">${parts.map((x, j) => `<button type="button" data-sx="mg" data-g="${id}" data-k="${j}" aria-pressed="${j === k}">${x[0]}</button>`).join('')}</div>` : '';
-    return `<section class="sx-mg" style="--mc:${MGC[id] || '#2F6FA8'}"><div class="sx-mgh"><h3>${title}</h3>${sub ? `<small>${sub}</small>` : ''}${chips}</div>${tabs ? `<div class="sx-mgt">${parts[k][1]}</div>` : `<div class="sx-mgb">${parts.map(x => x[1]).join('')}</div>`}</section>`;
+  // ---------- 한 칸 + 왼쪽 탭 (허브아이 정리 › 결과 · 내려받기처럼 · 사용자 요청 2026-12-16 '허브아이처럼 묶기') ----------
+  const RI = {
+    trend: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg>',
+    users: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20c-.4-2-1.5-3.6-3-4.5"/></svg>',
+    coin: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.6 0-2.7.8-2.7 2s1.1 1.7 2.8 2 2.8.9 2.8 2.1-1.2 2-2.8 2c-1.2 0-2.2-.5-2.8-1.3M12 6.5V8M12 16v1.5"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    truck: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+    pie: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v8.5h8.5A8.5 8.5 0 1 1 12 3.5z"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z"/></svg>',
+    swap: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>',
+    box: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 7.5 8.5-4 8.5 4v9l-8.5 4-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/></svg>',
+    target: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>',
+    wallet: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></svg>',
+    link: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6.5a5 5 0 0 0 0 10H9M15 7h2.5a5 5 0 0 1 0 10H15M8 12h8"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+  };
+  const RK = id => 'erp_rx_' + id, rxGet = id => { try { return localStorage.getItem(RK(id)) || ''; } catch (e) { return ''; } };
+  function rail(id, title, L) {   // L: [[키, 이름, 아이콘, 꼬리표, () => 안 내용, 꼬리표 색]]
+    let k = rxGet(id); if (!L.some(x => x[0] === k)) k = L[0][0];
+    const cur = L.find(x => x[0] === k);
+    return `<div class="sx-rxw"><section class="sx-rx" aria-label="${title}"><div class="sx-rail" role="tablist" aria-label="${title}">${L.map(x => `<button type="button" role="tab" data-sx="rx" data-g="${id}" data-k="${x[0]}" aria-selected="${x[0] === k}" class="${x[0] === k ? 'on' : ''}">${RI[x[2]] || ''}<b>${x[1]}</b>${x[3] != null && x[3] !== '' ? `<em class="${x[5] || ''}">${x[3]}</em>` : ''}</button>`).join('')}</div><div class="sx-rp" role="tabpanel">${cur[4]()}</div></section></div>`;
   }
-  const MGC = { b: '#2F6FA8', c: '#C07A2C', d: '#2E8A5C', f: '#7A5AB8', e: '#B5476B' };
+  const two = (...h) => `<div class="sx-two">${h.join('')}</div>`;
   function render() {
     if (S.err) { root.innerHTML = `<div class="sx-card"><p class="sx-warn">출고율 자료를 못 읽었어요 (${esc(S.err)})</p><button class="sx-btn" data-sx="re">다시 읽기</button></div>`; return; }
     if (!S.d) { root.innerHTML = '<div class="sx-card"><p class="sx-mu">출고율 자료를 읽고 있어요…</p></div>'; return; }
@@ -186,12 +201,13 @@
     const ae = document.activeElement, keep = ae && root.contains(ae) && ae.dataset && ae.dataset.sx ? [ae.dataset.sx, ae.dataset.k || ae.dataset.n || ''] : null;
     const head = `<div class="sx-hd"><h2>출고율 한눈에 보기</h2>${S.d.sample ? '<span class="sx-smp" title="진짜 주마다 발주 · 출고 기록을 받으면 바꿔 넣어요">예시 자료</span>' : ''}<span class="sx-tools"><button class="sx-btn" data-sx="xl">${ico.xl}<span>엑셀</span></button><button class="sx-btn" data-sx="img">${ico.img}<span>이미지</span></button></span></div>
 <div class="sx-fm"><b>${wLab(wi)} 주</b>${isPart(wi) ? `<small>${md(TODAY)}(수)까지</small>` : ''}<span class="sx-mu">${P.ok ? '위 달력에서 고른 주를 따라가요' : '고른 주는 자료가 없어서 이번 주를 보여 드려요'} · 단위: 꽃 송이 · 생잎 g · 자스민잎 잎 · 전체는 금액으로 셈</span></div><p class="sx-msg" role="status">${esc(S.msg)}</p>`;
-    root.innerHTML = head + tiles(wi)
-      + grp('b', '출고율 흐름', '①④⑨', [['주마다', trend(wi)], ['요일별', wday(wi)], ['작년 같은 주', lastyr(wi)]], 1)
-      + grp('c', '품목별 · 놓친 돈 · 늘 모자람', '②⑥', [['', lost(wi)], ['', always(wi)]])
-      + grp('d', '거래처별', '③', [['', biz(wi)]])
-      + grp('f', '다음 주', '⑤', [['', nextw()]])
-      + grp('e', '대신 보내기 · 품절 안내', '⑧⑦', [['', subst(wi)], ['', soldout(wi)]]);
+    root.innerHTML = head + tiles(wi) + rail('ship', '출고율 한눈에 보기', [
+      ['tr', '주마다 흐름', 'trend', '', () => trend(wi)],
+      ['wd', '요일 · 작년', 'cal', '', () => two(wday(wi), lastyr(wi))],
+      ['ls', '놓친 돈 · 모자람', 'coin', (() => { const v = missed(wi).reduce((t, x) => t + Math.max(0, x.v), 0); return v ? won(v) : ''; })(), () => two(lost(wi), always(wi))],
+      ['bz', '거래처별', 'users', '', () => biz(wi)],
+      ['nx', '다음 주 예상', 'truck', (() => { const q = fcCalc(fcRows()).q; return q ? '⚠ ' + q : ''; })(), () => nextw(), 'w'],
+      ['so', '품절 안내 · 대신', 'swap', '', () => two(soldout(wi), subst(wi))]]);
     if (keep) { const f = root.querySelector(`[data-sx="${keep[0]}"]` + (keep[1] ? `[data-k="${keep[1]}"],[data-sx="${keep[0]}"][data-n="${keep[1]}"]` : '')); if (f && !f.disabled) f.focus({ preventScroll: true }); }
   }
 
@@ -235,7 +251,7 @@
   // ---------- 누르기 · 적기 ----------
   root.addEventListener('click', async e => {
     const b = e.target.closest('[data-sx]'); if (!b || b.tagName === 'INPUT' || b.tagName === 'TEXTAREA') return; const k = b.dataset.sx;
-    if (k === 'mg') { MG[b.dataset.g] = +b.dataset.k; render(); return; }
+    if (k === 'rx') { try { localStorage.setItem(RK(b.dataset.g), b.dataset.k); } catch (x) {} render(); const r = root.querySelector('.sx-rx'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ block: 'start' }); const f = root.querySelector(`[data-sx="rx"][data-k="${b.dataset.k}"]`); if (f) f.focus({ preventScroll: true }); return; }
     if (k === 'more') { S.more[b.dataset.k] = !S.more[b.dataset.k]; render(); }
     else if (k === 'xl') csv();
     else if (k === 'img') image();
@@ -264,14 +280,23 @@
 
   // ---------- 모양 ----------
   const st = document.createElement('style'); st.textContent = `
-.sx-mg{border:1px solid #DCE6F1;border-top:4px solid var(--mc);border-radius:18px;padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:12px;background:#fff}
-.sx-mgh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.sx-mgh h3{margin:0;font-size:17px;font-weight:800}.sx-mgh small{font-size:12.5px;color:#4B5768;font-weight:500}
-.sx-mgc{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.sx-mgc button{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid #C6D6E6;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#1C2633;white-space:nowrap;cursor:pointer}
-.sx-mgc button[aria-pressed=true]{background:var(--mc);border-color:var(--mc);color:#fff}
-.sx-mg .sx-card{border:0;border-radius:0;padding:0;background:none}
-.sx-mg.one{padding:14px 16px}.sx-mgb:has(>.wide){grid-template-columns:minmax(0,1fr)}.sx-mgb:has(>.wide)>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:14px}
-.sx-mgb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 0}.sx-mgb>*{min-width:0}.sx-mgb>*+*{border-left:1px solid #E3EAF2;padding-left:20px;margin-left:20px}
-@container (max-width:760px){.sx-mgb{grid-template-columns:minmax(0,1fr)}.sx-mgb>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:14px}.sx-mgc{margin-left:0;width:100%}.sx-mg{padding:12px}}
+.sx-rxw{container-type:inline-size;min-width:0}
+.sx-rx{display:grid;grid-template-columns:216px minmax(0,1fr);gap:0;border:1px solid #DCE6F1;border-radius:18px;background:#fff;min-width:0}
+.sx-rail{display:grid;gap:4px;align-content:start;padding:12px 10px;border-right:1px solid #E3EAF2;position:sticky;top:12px;align-self:start}
+.sx-rail button{font:inherit;font-size:14.5px;text-align:left;border:0;border-radius:12px;background:none;color:#1C2633;min-height:44px;padding:6px 10px 6px 12px;display:flex;align-items:center;gap:9px;cursor:pointer;line-height:1.3}
+.sx-rail button svg{width:19px;height:19px;flex:none;color:#8693A3}
+.sx-rail button b{font-weight:600;flex:1;min-width:0;white-space:nowrap}
+.sx-rail button em{font-style:normal;font-size:12px;font-weight:800;background:#EEF3F8;color:#4B5768;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.sx-rail button em.w{background:#FFF1E6;color:#8A3110}
+.sx-rail button:hover:not(.on){background:#F5F8FB}
+.sx-rail button.on{background:#EAF3FC;color:#2F6FA8}.sx-rail button.on b{font-weight:800}.sx-rail button.on svg{color:#2F6FA8}
+.sx-rail button:focus-visible{outline:2px solid #2F6FA8;outline-offset:1px}
+.sx-rp{min-width:0;padding:16px 18px 18px;container-type:inline-size}
+.sx-rp .sx-card{border:0;border-radius:0;padding:0;background:none;box-shadow:none}
+.sx-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 0}.sx-two>*{min-width:0}.sx-two>*+*{border-left:1px solid #E3EAF2;padding-left:20px;margin-left:20px}
+.sx-two:has(>.wide){grid-template-columns:minmax(0,1fr)}.sx-two:has(>.wide)>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:16px}
+@container (max-width:640px){.sx-two{grid-template-columns:minmax(0,1fr)}.sx-two>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:16px}}
+@container (max-width:700px){.sx-rx{grid-template-columns:minmax(0,1fr)}.sx-rail{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 10px;border-right:0;border-bottom:1px solid #E3EAF2}.sx-rail::-webkit-scrollbar{display:none}.sx-rail button{flex:none;min-height:40px;border:1px solid #C6D6E6;border-radius:99px;padding:0 12px;font-size:14px;white-space:nowrap}.sx-rail button.on{border-color:#2F6FA8}.sx-rail button b{flex:none}.sx-rp{padding:14px 12px 16px}}
 
 #erp-sx{container-type:inline-size}
 .sx{background:#fff;border-radius:22px;border:1px solid #DCE6F1;padding:20px 22px 22px;color:#1C2633;font:inherit;line-height:1.45;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}

@@ -241,14 +241,29 @@ ${pS ? `<p class="ax-mu">작년 성수기는 <b>${fmd(pS)} ~ ${fmd(new Date(pE.g
   }
 
   const rangeM = () => range().M;
-  const MG = {};   // 합친 칸: 칩으로 바꿔 보는 칸 · 나란히 놓는 칸 (사용자 요청 2026-12-16 '탭 안에서 합치기')
-  function grp(id, title, sub, parts, tabs) {
-    const k = Math.min(MG[id] || 0, parts.length - 1);
-    if (parts.length === 1 && !tabs) return `<section class="ax-mg one" style="--mc:${MGC[id] || '#2F6FA8'}">${parts[0][1]}</section>`;
-    const chips = tabs ? `<div class="ax-mgc" role="group" aria-label="${title}">${parts.map((x, j) => `<button type="button" data-ax="mg" data-g="${id}" data-k="${j}" aria-pressed="${j === k}">${x[0]}</button>`).join('')}</div>` : '';
-    return `<section class="ax-mg" style="--mc:${MGC[id] || '#2F6FA8'}"><div class="ax-mgh"><h3>${title}</h3>${sub ? `<small>${sub}</small>` : ''}${chips}</div>${tabs ? `<div class="ax-mgt">${parts[k][1]}</div>` : `<div class="ax-mgb">${parts.map(x => x[1]).join('')}</div>`}</section>`;
+  // ---------- 한 칸 + 왼쪽 탭 (허브아이 정리 › 결과 · 내려받기처럼 · 사용자 요청 2026-12-16 '허브아이처럼 묶기') ----------
+  const RI = {
+    trend: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg>',
+    users: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20c-.4-2-1.5-3.6-3-4.5"/></svg>',
+    coin: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.6 0-2.7.8-2.7 2s1.1 1.7 2.8 2 2.8.9 2.8 2.1-1.2 2-2.8 2c-1.2 0-2.2-.5-2.8-1.3M12 6.5V8M12 16v1.5"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    truck: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+    pie: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v8.5h8.5A8.5 8.5 0 1 1 12 3.5z"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z"/></svg>',
+    swap: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>',
+    box: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 7.5 8.5-4 8.5 4v9l-8.5 4-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/></svg>',
+    target: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>',
+    wallet: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></svg>',
+    link: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6.5a5 5 0 0 0 0 10H9M15 7h2.5a5 5 0 0 1 0 10H15M8 12h8"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+  };
+  const RK = id => 'erp_rx_' + id, rxGet = id => { try { return localStorage.getItem(RK(id)) || ''; } catch (e) { return ''; } };
+  function rail(id, title, L) {   // L: [[키, 이름, 아이콘, 꼬리표, () => 안 내용, 꼬리표 색]]
+    let k = rxGet(id); if (!L.some(x => x[0] === k)) k = L[0][0];
+    const cur = L.find(x => x[0] === k);
+    return `<div class="ax-rxw"><section class="ax-rx" aria-label="${title}"><div class="ax-rail" role="tablist" aria-label="${title}">${L.map(x => `<button type="button" role="tab" data-ax="rx" data-g="${id}" data-k="${x[0]}" aria-selected="${x[0] === k}" class="${x[0] === k ? 'on' : ''}">${RI[x[2]] || ''}<b>${x[1]}</b>${x[3] != null && x[3] !== '' ? `<em class="${x[5] || ''}">${x[3]}</em>` : ''}</button>`).join('')}</div><div class="ax-rp" role="tabpanel">${cur[4]()}</div></section></div>`;
   }
-  const MGC = { b: '#2F6FA8', c: '#C07A2C', d: '#2E8A5C', f: '#7A5AB8', e: '#B5476B' };
+  const two = (...h) => `<div class="ax-two">${h.join('')}</div>`;
   function render() {
     if (!S.d) { root.innerHTML = `<div class="ax-hd"><h2>한눈에 보기</h2></div><p class="ax-mu" style="margin-top:8px">${S.err ? '자료를 불러오지 못했어요: ' + esc(S.err) + ' <button type="button" class="ax-btn" data-ax="re">다시 해 보기</button>' : '자료를 불러오는 중…'}</p>`; return; }
     const R = range(), M = R.M;
@@ -260,12 +275,14 @@ ${pS ? `<p class="ax-mu">작년 성수기는 <b>${fmd(pS)} ~ ${fmd(new Date(pE.g
 <div class="ax-fm" role="group" aria-label="자세히 볼 달"><span>자세히 볼 달</span><button type="button" class="ax-arr" data-ax="fmv" data-d="-1" aria-label="앞 달" ${i ? '' : 'disabled'}>‹</button><b>${ymL(F)}${isPart(F) ? ` <small>${CUT()}일까지</small>` : ''}</b><button type="button" class="ax-arr" data-ax="fmv" data-d="1" aria-label="다음 달" ${i < M.length - 1 ? '' : 'disabled'}>›</button><span class="ax-mu sm">아래 막대 · 달 이름을 눌러도 바뀌어요</span></div>
 <p class="ax-msg" role="status">${esc(S.msg)}</p>`;
     const keep = (() => { const a = document.activeElement; return a && root.contains(a) && a.dataset && a.dataset.ax ? [a.dataset.ax, a.dataset.k || '', a.dataset.d || ''] : null; })();
-    root.innerHTML = head + tiles(F, M)
-      + grp('b', '이번 달 · 예상과 목표', '①②', [['', cum(F)], ['', goal(F)]])
-      + grp('c', '왜 바뀌었나 · 거래처 변화', '④⑥', [['왜 바뀌었나', why(F)], ['새 · 끊긴 거래처', flow(F, M)]], 1)
-      + grp('d', '매출 구성', '⑤⑧ 거래처 몰림 · 품목 묶음', [['', conc(M)], ['', mix(F, M)]])
-      + grp('f', '매출 vs 들어온 돈', '⑦', [['', cash(F, M)]])
-      + grp('e', '언제 잘 팔리나', '③⑨', [['요일 · 날짜', heat(F, M)], ['주마다 작년과', weeks(M)]], 1);
+    root.innerHTML = head + tiles(F, M) + rail('ana', '매출 한눈에 보기', [
+      ['mo', '이번 달 · 목표', 'target', '', () => two(cum(F), goal(F))],
+      ['why', '왜 바뀌었나', 'trend', '', () => why(F)],
+      ['flow', '거래처 변화', 'users', '', () => flow(F, M)],
+      ['mix', '매출 구성', 'pie', '', () => two(conc(M), mix(F, M))],
+      ['cash', '매출 vs 입금', 'wallet', '', () => cash(F, M)],
+      ['when', '언제 잘 팔리나', 'cal', '', () => heat(F, M)],
+      ['wk', '주마다 작년과', 'chart', '', () => weeks(M)]]);
     if (keep) { const f = root.querySelector(`[data-ax="${keep[0]}"]` + (keep[1] ? `[data-k="${keep[1]}"]` : '') + (keep[2] ? `[data-d="${keep[2]}"]` : '')); if (f && !f.disabled) f.focus({ preventScroll: true }); }
   }
 
@@ -314,7 +331,7 @@ ${pS ? `<p class="ax-mu">작년 성수기는 <b>${fmd(pS)} ~ ${fmd(new Date(pE.g
   }
   root.addEventListener('click', e => {
     const b = e.target.closest('[data-ax]'); if (!b || b.tagName === 'INPUT') return; const k = b.dataset.ax;
-    if (k === 'mg') { MG[b.dataset.g] = +b.dataset.k; render(); return; }
+    if (k === 'rx') { try { localStorage.setItem(RK(b.dataset.g), b.dataset.k); } catch (x) {} render(); const r = root.querySelector('.ax-rx'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ block: 'start' }); const f = root.querySelector(`[data-ax="rx"][data-k="${b.dataset.k}"]`); if (f) f.focus({ preventScroll: true }); return; }
     if (k === 'fm') { S.fm = b.dataset.k; S.day = null; render(); }
     else if (k === 'fmv') { const M = rangeM(), i = M.indexOf(S.fm) + +b.dataset.d; if (M[i]) { S.fm = M[i]; S.day = null; render(); } }
     else if (k === 'cmp') { S.cmp = b.dataset.k; render(); }
@@ -333,14 +350,23 @@ ${pS ? `<p class="ax-mu">작년 성수기는 <b>${fmd(pS)} ~ ${fmd(new Date(pE.g
 
   // ---------- 모양 ----------
   const st = document.createElement('style'); st.textContent = `
-.ax-mg{border:1px solid #DCE6F1;border-top:4px solid var(--mc);border-radius:18px;padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:12px;background:#fff}
-.ax-mgh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ax-mgh h3{margin:0;font-size:17px;font-weight:800}.ax-mgh small{font-size:12.5px;color:#4B5768;font-weight:500}
-.ax-mgc{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.ax-mgc button{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid #C6D6E6;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#1C2633;white-space:nowrap;cursor:pointer}
-.ax-mgc button[aria-pressed=true]{background:var(--mc);border-color:var(--mc);color:#fff}
-.ax-mg .ax-card{border:0;border-radius:0;padding:0;background:none}
-.ax-mg.one{padding:14px 16px}.ax-mgb:has(>.wide){grid-template-columns:minmax(0,1fr)}.ax-mgb:has(>.wide)>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:14px}
-.ax-mgb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 0}.ax-mgb>*{min-width:0}.ax-mgb>*+*{border-left:1px solid #E3EAF2;padding-left:20px;margin-left:20px}
-@container (max-width:760px){.ax-mgb{grid-template-columns:minmax(0,1fr)}.ax-mgb>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:14px}.ax-mgc{margin-left:0;width:100%}.ax-mg{padding:12px}}
+.ax-rxw{container-type:inline-size;min-width:0}
+.ax-rx{display:grid;grid-template-columns:216px minmax(0,1fr);gap:0;border:1px solid #DCE6F1;border-radius:18px;background:#fff;min-width:0}
+.ax-rail{display:grid;gap:4px;align-content:start;padding:12px 10px;border-right:1px solid #E3EAF2;position:sticky;top:12px;align-self:start}
+.ax-rail button{font:inherit;font-size:14.5px;text-align:left;border:0;border-radius:12px;background:none;color:#1C2633;min-height:44px;padding:6px 10px 6px 12px;display:flex;align-items:center;gap:9px;cursor:pointer;line-height:1.3}
+.ax-rail button svg{width:19px;height:19px;flex:none;color:#8693A3}
+.ax-rail button b{font-weight:600;flex:1;min-width:0;white-space:nowrap}
+.ax-rail button em{font-style:normal;font-size:12px;font-weight:800;background:#EEF3F8;color:#4B5768;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.ax-rail button em.w{background:#FFF1E6;color:#8A3110}
+.ax-rail button:hover:not(.on){background:#F5F8FB}
+.ax-rail button.on{background:#EAF3FC;color:#2F6FA8}.ax-rail button.on b{font-weight:800}.ax-rail button.on svg{color:#2F6FA8}
+.ax-rail button:focus-visible{outline:2px solid #2F6FA8;outline-offset:1px}
+.ax-rp{min-width:0;padding:16px 18px 18px;container-type:inline-size}
+.ax-rp .ax-card{border:0;border-radius:0;padding:0;background:none;box-shadow:none}
+.ax-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 0}.ax-two>*{min-width:0}.ax-two>*+*{border-left:1px solid #E3EAF2;padding-left:20px;margin-left:20px}
+.ax-two:has(>.wide){grid-template-columns:minmax(0,1fr)}.ax-two:has(>.wide)>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:16px}
+@container (max-width:640px){.ax-two{grid-template-columns:minmax(0,1fr)}.ax-two>*+*{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #E3EAF2;padding-top:16px}}
+@container (max-width:700px){.ax-rx{grid-template-columns:minmax(0,1fr)}.ax-rail{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 10px;border-right:0;border-bottom:1px solid #E3EAF2}.ax-rail::-webkit-scrollbar{display:none}.ax-rail button{flex:none;min-height:40px;border:1px solid #C6D6E6;border-radius:99px;padding:0 12px;font-size:14px;white-space:nowrap}.ax-rail button.on{border-color:#2F6FA8}.ax-rail button b{flex:none}.ax-rp{padding:14px 12px 16px}}
 
 #erp-ax{container-type:inline-size}
 .ax{background:#fff;border-radius:22px;border:1px solid #DCE6F1;padding:20px 22px 22px;color:#1C2633;font:inherit;line-height:1.45;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
