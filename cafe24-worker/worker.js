@@ -1167,6 +1167,12 @@ async function pushAv(env, o) {   // 확인 안 한 자동 품절 알림을 보�
 async function pushRoute(env, b, who) {
   if (b.k === 'test') { const T = await fsGet(env, 'pushtok'), id = String(b.id || ''), x = (T.t || {})[id]; if (!x || !x.tok) throw fail(400, 'push_none', '이 기기 알림 번호가 아직 저장되지 않았어요');
     return pushTo(env, [[id, x]], { title: '🌿 허브아이 알림 시험', body: '이렇게 상태창으로 알려 드려요 · 자동 품절이 생기면 이 모양으로 와요', tag: 'test', go: 'avsold' }); }
+  if (b.k === 'testall') {   // 전체 시험 알림: 서버관리자만 (사용자 요청 2026-12-16)
+    if (who.lvl !== 'super') throw fail(403, 'super', '서버관리자만 보낼 수 있어요');
+    const last = Number((await env.TOKENS.get('push:testall')) || 0); if (Date.now() - last < 60e3) throw fail(429, 'push_wait', '방금 보냈어요 · 1분 뒤에 다시 보내 주세요');
+    const T = await fsGet(env, 'pushtok'), toks = Object.entries(T.t || {}).filter(([id, x]) => /^k[a-z0-9]{6,40}$/.test(id) && x && x.tok); if (!toks.length) throw fail(400, 'push_none', '알림을 받는 기기가 아직 없어요');
+    await env.TOKENS.put('push:testall', String(Date.now()), { expirationTtl: 3600 });
+    return pushTo(env, toks, { title: '🌿 허브아이 알림 시험', body: '모든 기기에 보낸 시험 알림이에요 · 이 알림이 보이면 잘 받고 있어요', tag: 'testall', go: '' }); }
   if (b.k === 'avsold') return pushAv(env, {});
   throw fail(400, 'push_k', '알 수 없는 알림이에요');
 }
