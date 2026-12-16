@@ -27,10 +27,11 @@ body.ph{background:#F3F7FB}
 <div id="app"><div id="ld">허브다섯메 ERP를 여는 중이에요…</div></div>
 <script src="dc.js?v=4"></script>
 <script src="memo.js?v=2" defer></script>
+<script src="prodx.js?v=2" defer></script>
 <script>
 (function () {
   'use strict';
-  var V = '6', host = document.getElementById('app'), cache = {}, cur = null, mode = '';
+  var V = '7', host = document.getElementById('app'), cache = {}, cur = null, mode = '';
   var mq = window.matchMedia('(max-width: 899px)');
 
   function load(f) {
@@ -63,7 +64,7 @@ body.ph{background:#F3F7FB}
       headSet(app);
       document.body.classList.toggle('ph', m === 'phone');
       host.innerHTML = '';
-      cur = app; app.mount(host); window.__tab = function () { return cur && cur.inst && cur.inst.state && cur.inst.state.tab || 'home'; }; window.__go = function (t) { if (cur) cur.inst.setState({ tab: t, form: false }); };   /* 점검용: 칸 바로 열기 */ window.scrollTo(0, 0);
+      cur = app; app.mount(host); window.__set = function (o) { if (cur) cur.inst.setState(o); }; window.__st = function () { return cur && cur.inst && cur.inst.state || {}; }; window.__tab = function () { return cur && cur.inst && cur.inst.state && cur.inst.state.tab || 'home'; }; window.__go = function (t) { if (cur) cur.inst.setState({ tab: t, form: false }); };   /* 점검용: 칸 바로 열기 */ window.scrollTo(0, 0);
     }).catch(function (e) {
       host.innerHTML = '<div id="ld">화면을 불러오지 못했어요. 새로 고침해 주세요. (' + String(e && e.message || e) + ')</div>';
     });
