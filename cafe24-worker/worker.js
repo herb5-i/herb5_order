@@ -87,7 +87,8 @@ export default {
     ctx.waitUntil((async () => {
       try { const t = JSON.parse((await env.TOKENS.get('tok')) || 'null'); if (t && (daily || kst(t.expires_at) - Date.now() < 70 * 60e3)) await refresh(env); } catch (e) {}
       if (daily) { try { await holdDue(env); } catch (e) {} }
-      try { await pushAv(env, { cron: true }); } catch (e) {}   // 확인 안 한 자동 품절 알림은 1시간마다 다시 (밤 10시~아침 7시는 쉬어요)
+      try { await pushAv(env, { cron: true }); } catch (e) {}   // 확인 안 한 자동 품절 알림은 1시간마다 다시 (밤에 쉬는 시간은 설정대로)
+      try { await pushCron(env); } catch (e) {}   // 사이트가 꺼져 있어도: 할 일 시간 · 저녁 6시 남은 일 · 아침 8시 오늘 예약 · 안 보낸 카톡 주문 · 거래처 알림
     })());
   }
 };
@@ -1155,10 +1156,10 @@ async function pushTo(env, toks, msg) {   // 휴대폰마다 보내요 · 없어
 }
 async function pushAv(env, o) {   // 확인 안 한 자동 품절 알림을 보내요 · 새 알림이면 바로, 같은 알림이면 25분(크론은 55분)에 한 번
   if (!env.FIREBASE_SA) return { sent: 0, why: 'sa' };
-  const T = await fsGet(env, 'pushtok'), toks = Object.entries(T.t || {}).filter(([id, x]) => /^k[a-z0-9]{6,40}$/.test(id) && x && x.tok); if (!toks.length) return { sent: 0, why: 'notok' };
+  const T = await fsGet(env, 'pushtok'), toks = pushToks(T, 'avsold'); if (!toks.length) return { sent: 0, why: 'notok' }; if (pushQuiet(pushCfg(T))) return { sent: 0, why: 'quiet' };
   const A = await fsGet(env, 'autosold'), L = (A.al || []).filter(a => a && !a.ack); if (!L.length) return { sent: 0, why: 'none' };
   const sig = L.map(a => a.id).join(','), last = JSON.parse((await env.TOKENS.get('push:av')) || '{}'), h = new Date(Date.now() + 9 * 3600e3).getUTCHours(), fresh = sig !== last.sig && L.some(a => !String(last.sig || '').split(',').includes(a.id));
-  if (!fresh) { if (Date.now() - (last.at || 0) < (o.cron ? 55 : 25) * 60e3) return { sent: 0, why: 'wait' }; if (o.cron && (h >= 22 || h < 7)) return { sent: 0, why: 'night' }; }
+  if (!fresh) { if (Date.now() - (last.at || 0) < (o.cron ? 55 : 25) * 60e3) return { sent: 0, why: 'wait' }; }
   const nm = L.slice(0, 4).map(a => a.n + ' ' + (a.o || []).join('·')).join(', ') + (L.length > 4 ? ' 외 ' + (L.length - 4) + '건' : '');
   await env.TOKENS.put('push:av', JSON.stringify({ sig, at: Date.now() }));
   const r = await pushTo(env, toks, { title: '🚫 자동 품절 ' + L.length + '건 · 확인해 주세요', body: nm, tag: 'avsold', go: 'avsold' });
@@ -1173,6 +1174,52 @@ async function pushRoute(env, b, who) {
     const T = await fsGet(env, 'pushtok'), toks = Object.entries(T.t || {}).filter(([id, x]) => /^k[a-z0-9]{6,40}$/.test(id) && x && x.tok); if (!toks.length) throw fail(400, 'push_none', '알림을 받는 기기가 아직 없어요');
     await env.TOKENS.put('push:testall', String(Date.now()), { expirationTtl: 3600 });
     return pushTo(env, toks, { title: '🌿 허브아이 알림 시험', body: '모든 기기에 보낸 시험 알림이에요 · 이 알림이 보이면 잘 받고 있어요', tag: 'testall', go: '' }); }
+  if (b.k === 'ev') return pushEvs(env, Array.isArray(b.ev) ? b.ev : []);   // 사이트가 찾은 알림 (같은 알림은 한 번만)
   if (b.k === 'avsold') return pushAv(env, {});
   throw fail(400, 'push_k', '알 수 없는 알림이에요');
 }
+
+// ---------- 상태창 알림 종류 · 설정 (사용자 요청 2026-12-16) ----------
+// 설정 = stock/pushtok.cfg {on, q: [쉬기 시작 시, 끝 시], tab: {탭: {on, who: [서버관리자, 관리자, 게스트]}}, off: {알림: true}} · 기기마다 t.id.r = 등급
+// 같은 알림은 KV pe:id 로 한 번만 (사이트 · 크론이 같은 id를 써요)
+const PUSH_EV = { rsv: 'home', todo: 'home', eve: 'home', load: 'home', pm: 'run', kt: 'run', nsw: 'run', avsold: 'stock', out: 'stock', po: 'stock', claim: 'issue', parcel: 'issue', bz: 'crm', call: 'crm', fb: 'ai', fbnote: 'ai' };
+const PUSH_WHO0 = { home: [1, 1, 1], run: [1, 1, 0], stock: [1, 1, 1], issue: [1, 1, 0], crm: [1, 1, 0], ai: [1, 1, 0] }, PUSH_RI = { super: 0, admin: 1, guest: 2 };
+function pushCfg(T) { const c = (T && T.cfg) || {}; return { on: c.on !== false, q: Array.isArray(c.q) && c.q.length === 2 ? c.q.map(Number) : [22, 7], tab: c.tab || {}, off: c.off || {} }; }
+function pushQuiet(C) { const [s, e] = C.q; if (!(s >= 0) || !(e >= 0) || s === e) return false; const h = new Date(Date.now() + 9 * 3600e3).getUTCHours(); return s < e ? h >= s && h < e : h >= s || h < e; }
+function pushToks(T, code) { const C = pushCfg(T), tab = PUSH_EV[code]; if (!tab || !C.on || C.off[code] === true) return []; const tb = C.tab[tab] || {}; if (tb.on === false) return [];
+  const who = Array.isArray(tb.who) && tb.who.length === 3 ? tb.who : PUSH_WHO0[tab];
+  return Object.entries(T.t || {}).filter(([id, x]) => /^k[a-z0-9]{6,40}$/.test(id) && x && x.tok && who[PUSH_RI[x.r] === undefined ? 1 : PUSH_RI[x.r]]); }
+async function pushEvs(env, evs, T) { if (!env.FIREBASE_SA) return { sent: 0, why: 'sa' }; T = T || await fsGet(env, 'pushtok'); if (pushQuiet(pushCfg(T))) return { sent: 0, quiet: 1 };
+  let sent = 0, skip = 0;
+  for (const e of evs.slice(0, 4)) { const id = String((e && e.id) || '').slice(0, 120), c = String((e && e.c) || ''); if (!id || !PUSH_EV[c]) { skip++; continue; }
+    const toks = pushToks(T, c); if (!toks.length) { skip++; continue; }
+    const k = 'pe:' + id; if (await env.TOKENS.get(k)) { skip++; continue; } await env.TOKENS.put(k, '1', { expirationTtl: 3 * 86400 });
+    const r = await pushTo(env, toks, { title: String(e.t || '허브아이').slice(0, 80), body: String(e.b || '').slice(0, 180), tag: c + (e.tag ? '|' + String(e.tag).slice(0, 30) : ''), go: /^[a-z]{1,12}$/.test(e.go || '') ? e.go : c }); sent += r.ok; }
+  return { sent, skip }; }
+// 크론(10분마다): 사이트가 꺼져 있어도 시간 맞춰 보내야 하는 것만 · 손님 이름은 안 보내요
+async function pushCron(env) { if (!env.FIREBASE_SA) return; const T = await fsGet(env, 'pushtok'), C = pushCfg(T); if (!C.on || pushQuiet(C) || !Object.keys(T.t || {}).length) return;
+  const now = new Date(Date.now() + 9 * 3600e3), D = now.toISOString().slice(0, 10), hm = now.toISOString().slice(11, 16), h = now.getUTCHours(), dow = now.getUTCDay(), dom = now.getUTCDate(), last = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).getUTCDate();
+  const want = c => pushToks(T, c).length > 0, ev = [];
+  const tdOn = v => v.rep === 'date' ? (Array.isArray(v.ds) && v.ds.length ? v.ds.includes(D) : !!v.date && D >= v.date && D <= (v.end || v.date)) : v.rep === 'weekly' ? (v.wk || []).map(Number).includes(dow) : v.rep === 'monthly' ? Math.min(Number(v.md) || 1, last) === dom : true;
+  const bzDue = (a, tm) => { if (!a || a.on === false) return false; let hit; if (a.rep === 'weekly') hit = (a.wd || []).map(Number).includes(dow); else if (a.rep === 'monthly') hit = Number(a.md) === dom || (Number(a.md) > last && dom === last); else hit = !!a.date && a.date <= D && !a.ok;
+    if (!hit || a.ok === D) return false; return !(tm && a.time && a.time > hm); };
+  let X = null, BZ = null; const td = async () => X || (X = await fsGet(env, 'todo')), bz = async () => BZ || (BZ = await fsGet(env, 'bizcare'));
+  if (want('todo') || want('eve')) { const x = await td(), dm = (x.dmap || {})[D] || {}, F = (x.fixed || []).filter(v => v && v.id && tdOn(v));
+    if (want('todo')) F.filter(v => v.time && v.time <= hm && !dm['f:' + v.id]).forEach(v => ev.push({ id: 'todo|' + D + '|' + v.id, c: 'todo', t: '⏰ 할 시간이에요', b: String(v.t || '할 일') + ' · ' + v.time + ' 알림', go: 'todo' }));
+    if (want('eve') && h >= 18) { const rest = F.filter(v => !dm['f:' + v.id]); if (rest.length) ev.push({ id: 'eve|' + D, c: 'eve', t: '📝 To Do ' + rest.length + '개가 남았어요', b: rest.slice(0, 3).map(v => v.t).join(' · ') + (rest.length > 3 ? ' 외' : ''), go: 'todo' }); } }
+  if (h >= 8 && (want('rsv') || want('kt'))) { const K = ((await fsGet(env, 'kakaoorders')).orders || []).filter(o => o);
+    if (want('kt')) { const m = K.filter(o => o.st === 'saved' && o.day < D); if (m.length) ev.push({ id: 'kt|' + D, c: 'kt', t: '💬 안 보낸 카톡 주문 ' + m.length + '건', b: '배송일이 지났어요 · 정리에서 확인해 주세요', go: 'kt' }); }
+    if (want('rsv')) { const P = [], x = await td(), b = await bz();
+      const kt = K.filter(o => o.day === D && !o.farm).length; if (kt) P.push('카톡 주문 택배 ' + kt + '건');
+      try { const fm = ((await fsGet(env, 'farm0')).list || []).filter(f => f && !f.undo && f.day === D).length; if (fm) P.push('농장 택배 ' + fm + '곳'); } catch (e) {}
+      try { const po = ((await fsGet(env, 'order0')).jobs || []).filter(j => j && j.due === D && j.st !== 'cancel').length; if (po) P.push('발주 입고 ' + po + '건'); } catch (e) {}
+      try { const hd = (await holdKv(env)).filter(z => z.day <= D).length; if (hd) P.push('날짜 지정 택배 ' + hd + '건'); } catch (e) {}
+      const al = (b.al || []).filter(a => bzDue(a, false) || (a && a.ok === D)).length; if (al) P.push('거래처 알림 ' + al + '건');
+      const tdd = (x.fixed || []).filter(v => v && v.rep === 'date' && tdOn(v)).length; if (tdd) P.push('날짜로 적은 할 일 ' + tdd + '개');
+      if (P.length) ev.push({ id: 'rsv|' + D, c: 'rsv', t: '📅 오늘 예약 · ' + (now.getUTCMonth() + 1) + '/' + dom, b: P.join(' · '), go: 'rsv' }); } }
+  if (want('bz')) { const b = await bz(), due = (b.al || []).filter(a => a && a.id && bzDue(a, true)); if (due.length) { const B = (await fsGet(env, 'kakaobiz')).list || [];
+    const nm = id => ((Array.isArray(B) ? B : []).find(z => z && z.id === id) || {}).name || '거래처';
+    due.forEach(a => ev.push({ id: 'bz|' + D + '|' + a.id, c: 'bz', t: '🔔 거래처 알림 · ' + nm(a.biz), b: String(a.t || '') + (a.time ? ' · ' + a.time : ''), go: 'bz' })); } }
+  if (ev.length) await pushEvs(env, ev, T);
+}
+
