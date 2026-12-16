@@ -30,7 +30,7 @@ body.ph #erp-memo .h5m{border-radius:16px}
 <script>
 (function () {
   'use strict';
-  var V = '4', host = document.getElementById('app'), cache = {}, cur = null, mode = '';
+  var V = '5', host = document.getElementById('app'), cache = {}, cur = null, mode = '';
   var mq = window.matchMedia('(max-width: 899px)');
 
   function load(f) {
@@ -63,7 +63,7 @@ body.ph #erp-memo .h5m{border-radius:16px}
       headSet(app);
       document.body.classList.toggle('ph', m === 'phone');
       host.innerHTML = '';
-      cur = app; app.mount(host); window.scrollTo(0, 0);
+      cur = app; app.mount(host); window.__go = function (t) { if (cur) cur.inst.setState({ tab: t, form: false }); };   /* 점검용: 칸 바로 열기 */ window.scrollTo(0, 0);
     }).catch(function (e) {
       host.innerHTML = '<div id="ld">화면을 불러오지 못했어요. 새로 고침해 주세요. (' + String(e && e.message || e) + ')</div>';
     });
