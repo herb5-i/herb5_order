@@ -38,7 +38,7 @@ export default {
       if (url.pathname === '/exchange' && req.method === 'POST') { needAdmin(who); const { code } = await req.json(); return json(await exchange(env, code), cors); }
       if (url.pathname === '/orders') return json(await orders(env, url.searchParams), cors);
       if (url.pathname === '/bytrack') return json(await byTrack(env, url.searchParams), cors);
-      const fbSite = url.searchParams.get('site') === 'farm' ? 'farm' : 'hi';   // 개선 메모: 허브아이(hi) · 허브다섯메(farm) 따로 모아요
+      const fbSite = ({ farm: 'farm', erp: 'erp' })[url.searchParams.get('site')] || 'hi';   // 개선 메모: 허브아이(hi) · 허브다섯메(farm) · 허브다섯메 ERP(erp) 따로 모아요
       if (url.pathname === '/fb' && req.method === 'POST') return json(await fbAdd(env, await req.json(), who, fbSite), cors);
       if (url.pathname === '/fb') return json(await fbList(env, fbSite), cors);
       if (url.pathname === '/fb/cm' && req.method === 'POST') return json(await fbCm(env, await req.json(), who, fbSite), cors);   // 개선 메모에 이어서 의견 달기
@@ -291,7 +291,7 @@ async function crm(env, q) {
 // ---------- 개선 메모 (홈 화면 고정 칸): 직원이 적은 불편한 점 · 바라는 점. KV 'fb'에 모아 둬요 ----------
 const FB_ST = { new: '새 메모', seen: '확인함', done: '반영함' };
 // 허브아이 메모는 KV 'fb', 허브다섯메 메모는 KV 'fbfarm'에 따로 모아요 (번호도 따로 세요)
-const fbKey = site => site === 'farm' ? 'fbfarm' : 'fb';
+const fbKey = site => site === 'farm' ? 'fbfarm' : site === 'erp' ? 'fberp' : 'fb';   // ERP 메모는 KV 'fberp'
 const fbGet = async (env, site) => JSON.parse((await env.TOKENS.get(fbKey(site))) || '[]');
 const fbPut = (env, site, L) => env.TOKENS.put(fbKey(site), JSON.stringify(L));
 const fbKst = iso => new Date(new Date(iso).getTime() + 9 * 3600e3).toISOString().replace('T', ' ').slice(0, 16);
@@ -327,9 +327,10 @@ async function fbRead(env, k) {
   const key = await env.TOKENS.get('fbkey'), head = { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
   if (!key || !k || k !== key) return new Response('주소가 맞지 않아요', { status: 403, headers: head });
   const one = x => `#${x.no} [${FB_ST[x.st] || x.st}] ${fbKst(x.at)} · ${x.by}${x.voice ? ' · 음성' : ''}\n${x.text}\n` + (x.cm || []).map(c => `  └ 이어서 의견 · ${fbKst(c.at)} · ${c.by}${c.voice ? ' · 음성' : ''}\n    ${c.t}\n`).join('');
-  const L = (await fbGet(env, 'hi')).slice().reverse(), n = L.filter(x => x.st === 'new').length, F = (await fbGet(env, 'farm')).slice().reverse();
+  const L = (await fbGet(env, 'hi')).slice().reverse(), n = L.filter(x => x.st === 'new').length, F = (await fbGet(env, 'farm')).slice().reverse(), E = (await fbGet(env, 'erp')).slice().reverse();
   const txt = `허브아이 사이트 개선 메모 · 총 ${L.length}건 · 새 메모 ${n}건 · ${fbKst(new Date().toISOString())} 기준 (한국 시간)\n\n` + L.map(one).join('\n') +
-    `\n\n==================== 허브다섯메 사이트 개선 메모 · 총 ${F.length}건 (번호는 허브아이와 따로 세요 · 처리 내용은 fb_notes_farm.json) ====================\n\n` + (F.length ? F.map(one).join('\n') : '아직 메모가 없어요\n');
+    `\n\n==================== 허브다섯메 사이트 개선 메모 · 총 ${F.length}건 (번호는 허브아이와 따로 세요 · 처리 내용은 fb_notes_farm.json) ====================\n\n` + (F.length ? F.map(one).join('\n') : '아직 메모가 없어요\n') +
+    `\n\n==================== 허브다섯메 ERP 개선 메모 · 총 ${E.length}건 (번호는 따로 세요 · 처리 내용은 fb_notes_erp.json) ====================\n\n` + (E.length ? E.map(one).join('\n') : '아직 메모가 없어요\n');
   return new Response(txt, { headers: head });
 }
 

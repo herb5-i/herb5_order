@@ -91,7 +91,7 @@
     var had = el.__on || {}; el.__on = v.on;
     for (k in v.on) if (!had[k]) el.addEventListener(k, fire);
     for (k in had) if (!v.on[k]) el.removeEventListener(k, fire);
-    patchKids(el, v.c);
+    if (!('data-keep' in v.a)) patchKids(el, v.c);   /* data-keep 칸 안은 바깥 코드(개선 메모 등)가 채워요 — 건드리지 않아요 */
   }
   function same(n, v) {
     if (v.t != null) return n.nodeType === 3;

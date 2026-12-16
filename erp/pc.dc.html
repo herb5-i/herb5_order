@@ -44,7 +44,7 @@ a{color:#2F6FA8}a:hover{color:#1D4F7C}
 <button class="nv" onClick="{{go.notice}}" aria-current="{{nv.notice.cur}}" style="background:{{nv.notice.bg}};color:{{nv.notice.fg}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/></svg><span>공지사항</span></button>
 </nav>
 <main style="flex:999 1 560px;min-width:0;padding:24px 28px 48px 8px;box-sizing:border-box;max-width:1240px">
-<sc-if value="{{scr.home}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:18px">
+<sc-if value="{{scr.home}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:18px"><div id="erp-memo" data-keep="memo"></div>
 <div class="cd" style="display:flex;flex-wrap:wrap;align-items:center;gap:20px">
 <div style="min-width:0"><div style="font-size:14px;color:#4B5768">2026년 12월 16일 수요일</div><h1 class="g" style="margin:4px 0 0;font-size:32px">오늘 정원은 이래요</h1></div>
 <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap">

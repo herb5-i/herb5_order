@@ -4,7 +4,8 @@
 // - 메모는 카페24 중계 서버에 허브아이 메모와 따로 모여요 (/fb?site=farm). 처리 내용은 저장소 맨 위 fb_notes_farm.json.
 (function () {
   if (window.__h5memo) return; window.__h5memo = 1;
-  const FBV = '10.12.2', ROOT = '../', SITE = 'farm';
+  const CFG = window.H5MEMO || {};   // 허브다섯메 ERP(erp/)는 window.H5MEMO = {site:'erp', notes, slot, name}로 따로 써요
+  const FBV = '10.12.2', ROOT = '../', SITE = CFG.site || 'farm', NOTES = CFG.notes || 'fb_notes_farm.json', NAME = CFG.name || '허브다섯메';
   const ST = [['memo', '메모됨'], ['doing', '처리중'], ['done', '반영함'], ['hold', '반영 안 됨']], SL = Object.fromEntries(ST);
   const S = { phase: 'off', user: null, role: 'guest', worker: '', list: null, notes: {}, notesAt: 0, F: null, openN: new Set(), openCm: new Set(), voice: false, rec: null, err: '' };
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -100,7 +101,7 @@ html.dark .h5m-s.memo b{color:#f08a7e}html.dark .h5m-s.doing b{color:#e0a050}htm
       $list.innerHTML = `<div class="h5m-gate"><b>${S.phase === 'login' ? '허브아이에 로그인한 사람만 메모를 남길 수 있어요' : '이 계정은 허브아이 직원 목록에 없어요'}</b>
 <span>${S.phase === 'login' ? '이 기기에서 허브아이에 한 번 로그인해 두면 여기서 바로 써요. 새 창에서 로그인하면 이 칸도 저절로 바뀌어요.' : '사장님께 허브아이 계정을 만들어 달라고 해 주세요.'}</span>
 <div class="h5m-row"><a class="h5m-go" href="${ROOT}shop/" target="_blank" rel="noopener">허브아이 로그인하러 가기</a><button type="button" class="h5m-sb" data-h5m="re">다시 확인</button></div></div>`; return; }
-    if (S.phase === 'oldworker') { $list.innerHTML = '<p class="h5m-foot">카페24 중계 서버를 새로 올려야 허브다섯메 메모를 남길 수 있어요 (사장님이 Cloudflare에 새 worker.js를 붙여 넣으면 돼요)</p>'; return; }
+    if (S.phase === 'oldworker') { $list.innerHTML = '<p class="h5m-foot">카페24 중계 서버를 새로 올려야 ' + NAME + ' 메모를 남길 수 있어요 (사장님이 Cloudflare에 새 worker.js를 붙여 넣으면 돼요)</p>'; return; }
     if (S.phase === 'noworker') { $list.innerHTML = '<p class="h5m-foot">허브아이 [연결 설정]에 카페24 중계 서버 주소가 있어야 메모가 모여요</p>'; return; }
     if (!S.list) { $list.innerHTML = '<p class="h5m-foot">메모 불러오는 중…</p>'; return; }
     const ALL = S.list.slice().reverse(), cnt = {}; ALL.forEach(x => { const k = stat(x); cnt[k] = (cnt[k] || 0) + 1; });
@@ -123,7 +124,7 @@ html.dark .h5m-s.memo b{color:#f08a7e}html.dark .h5m-s.doing b{color:#e0a050}htm
     const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.message || ('중계 서버 오류 ' + r.status)); return d;
   }
   async function loadNotes(force) { if (!force && Date.now() - S.notesAt < 60e3) return; S.notesAt = Date.now();
-    try { const r = await fetch(ROOT + 'fb_notes_farm.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { S.notes = await r.json(); render(); } } catch (e) {} }
+    try { const r = await fetch(ROOT + NOTES + '?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { S.notes = await r.json(); render(); } } catch (e) {} }
   async function loadList() { if (S.phase !== 'ready' && S.phase !== 'oldworker') return;
     try { const d = await call('/fb'); if (d.site !== SITE) { S.phase = 'oldworker'; S.list = null; } else { S.phase = 'ready'; S.list = d.list || []; } }   // 예전 중계 서버는 허브다섯메 메모를 따로 못 모아요 → 쓰지 않게 막아요
     catch (e) { if (!S.list) { S.phase = 'error'; S.err = e.message || e; } } render(); }
@@ -207,6 +208,7 @@ html.dark .h5m-s.memo b{color:#f08a7e}html.dark .h5m-s.doing b{color:#e0a050}htm
 
   // ---------- 첫 화면에 붙이기: PC는 대시보드 맨 위, 휴대폰은 첫 탭(대시보드 · 홈)일 때 맨 위 ----------
   function place() {
+    if (CFG.slot) { const sl = document.querySelector(CFG.slot); if (sl) { if (el.parentNode !== sl) sl.appendChild(el); return true; } if (el.parentNode) el.parentNode.removeChild(el); return false; }
     const dash = document.querySelector('.admin-body > .dash');
     if (dash) { if (el.nextSibling !== dash) dash.parentNode.insertBefore(el, dash); return true; }
     const tabs = document.querySelector('.m-tabs'), mb = document.querySelector('.m-body'), first = tabs && tabs.querySelector('button');
