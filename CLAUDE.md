@@ -21,7 +21,7 @@ GitHub Pages로 열려요: https://herb5-i.github.io/herb5_order/
 | `src/audit_all.js` | 화면 점검 (모바일 · PC 폭마다 넘침 · 글자 잘림 · 오류) |
 | `src/test/` | 점검용 가짜 데이터 (실제 고객 정보 아님) |
 | `src/build_shared.py`, `rules_live.json`, `weather_doc.json` | 예전 "공용 html 파일" 만들기 (지금은 거의 안 써요) |
-| `index.html`, `manifest.webmanifest`, `sw.js`, `logo-hi.png`, `icon-*.png` (맨 위) | **첫 화면** (로고 두 개). 이건 직접 고쳐요. 카페24 연결에서 돌아온 주소(`?code=`)는 `shop/`으로 넘겨요 |
+| `index.html`, `manifest.webmanifest`, `sw.js`, `logo-hi.png`, `icon-*.png` (맨 위) | **첫 화면**. 이건 직접 고쳐요. 2026-12-16 미리보기 '첫 화면 카드 디자인 변형'에서 C(가로 줄 목록)를 골랐어요: 한 칸 안에 줄 3개 .rows > .row(로고 칸 · 이름 · 설명 · 오른쪽 › 동그라미) · 잠긴 농장 줄은 회색 + '잠겨 있어요'(휴대폰은 자물쇠만) · 이 기기에서 마지막으로 누른 곳에 '지난번에 연 곳' 꼬리표(localStorage h5_land_last). 카페24 연결에서 돌아온 주소(`?code=`)는 `shop/`으로 넘겨요 |
 | `shop/` | **허브아이 완성본. 직접 고치지 말고 빌드로만 만들어요.** |
 | `farm/`, `sync_farm.sh` | 허브다섯메 농장 사이트 (herbfive-farm 저장소에서 가져온 완성본) |
 | `tools/farm_theme.py`, `tools/farm_memo.js` | 허브다섯메에 허브아이 디자인 · **개선 메모 칸**(첫 화면 맨 위 고정)을 덧붙여요. `sync_farm.sh`가 저절로 불러요. 메모 칸은 `tools/farm_memo.js`를 고치고 `python3 tools/farm_theme.py` (farm/ 파일 직접 X) |
