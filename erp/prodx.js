@@ -16,7 +16,7 @@
   const DAY = 864e5, dp = s => new Date(s + 'T00:00:00'), ds = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const md = s => { const d = dp(s); return (d.getMonth() + 1) + '/' + d.getDate(); };
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
-  const MT = { q: ['개수', '많이 가져간 순'], a: ['금액', '돈을 많이 낸 순'], n: ['횟수', '자주 주문한 순'] };
+  const MT = { q: ['수량', '많이 가져간 순'], a: ['금액', '돈을 많이 낸 순'], n: ['횟수', '자주 주문한 순'] };
   const SH = ['#2F6FA8', '#4E8DC6', '#7FB0DD', '#A9CBEA', '#CFE1F2'];   // 몫 막대 색 (진한 → 연한), 나머지는 회색
 
   // ---------- 찾기 (허브아이 h5Match와 같은 방식: 띄어쓰기 무시 · 가운데 글자 · 초성 · 치는 중간 · 다른 표기) ----------
@@ -43,6 +43,7 @@
     if (a < D.from) a = D.from; if (b > D.to) b = D.to; if (b < a) b = a;
     return { a, b };
   }
+  const PU = t => t && t.u === 'g' ? 100 : t && t.u === '잎' ? 100 : 1;   // 단가는 g · 잎이면 100g · 100잎마다
   const val = (r, m) => m === 'a' ? r[5] : m === 'n' ? 1 : r[4];
 
   // ---------- 계산 ----------
@@ -61,7 +62,7 @@
     const D = S.d, ii = S.item, P = C.P;
     const R = C.R.filter(r => r[2] === ii && (S.opt < 0 || r[3] === S.opt));
     const by = {}; R.forEach(r => { const o = by[r[1]] || (by[r[1]] = { b: r[1], q: 0, a: 0, n: 0, h1: 0, h2: 0, pr: {}, z: [] }); o.q += r[4]; o.a += r[5]; o.n++; if (r[0] < C.mid) o.h1 += val(r, S.m); else o.h2 += val(r, S.m);
-      if (r[5] > 0) { const u = Math.round(r[5] / r[4]); o.pr[u] = (o.pr[u] || 0) + r[4]; } else o.z.push(r); });
+      if (r[5] > 0) { const u = Math.round(r[5] / r[4] * PU(C.I[ii])); o.pr[u] = (o.pr[u] || 0) + r[4]; } else o.z.push(r); });
     const L = Object.values(by).map(o => Object.assign(o, { v: S.m === 'a' ? o.a : S.m === 'n' ? o.n : o.q })).sort((x, y) => y.v - x.v);
     const tot = L.reduce((t, o) => t + o.v, 0), totQ = L.reduce((t, o) => t + o.q, 0), totA = L.reduce((t, o) => t + o.a, 0);
     // ⑩ ⑪ 주문 간격 (자료 전체 · 기간 끝 기준)
@@ -204,16 +205,17 @@
 
   function itemList(C) {
     const L = C.it.filter(t => t.nn).map(t => ({ t, h: hit(t.n, S.q) })).filter(x => x.h);
-    if (S.q) L.sort((x, y) => x.h[0] - y.h[0] || y.t.v - x.t.v); else L.sort((x, y) => y.t.v - x.t.v);
-    const mx = Math.max(1, ...L.map(x => x.t.v));
+    const ov = t => S.m === 'q' ? t.a : t.v;   // 수량은 팩 · g · 잎이 섞여서 순서 · 막대는 금액으로 (사용자 요청 2026-12-16 생잎은 g)
+    if (S.q) L.sort((x, y) => x.h[0] - y.h[0] || ov(y.t) - ov(x.t)); else L.sort((x, y) => ov(y.t) - ov(x.t));
+    const mx = Math.max(1, ...L.map(x => ov(x.t)));
     if (!L.length) return '<p class="px-none">찾는 품목이 없어요</p>';
-    return L.map(({ t }) => `<button type="button" class="px-it" data-px="it" data-i="${t.i}" aria-pressed="${t.i === S.item}"><b>${hl(t.n, S.q)}</b><span class="v">${fmtV(t.v, t)}</span><span class="s"><span class="px-bar"><i style="width:${Math.max(3, t.v / mx * 100)}%"></i></span>${t.top >= .5 ? `<span class="px-tag t-warn" title="${esc(S.d.biz[t.topBiz])}이(가) ${Math.round(t.top * 100)}%를 가져가요">⚠ 한 곳 ${Math.round(t.top * 100)}%</span>` : ''}${t.tr == null ? '' : t.tr >= 15 ? `<span class="px-tag t-up">↑${t.tr}%</span>` : t.tr <= -15 ? `<span class="px-tag t-dn">↓${-t.tr}%</span>` : ''}</span></button>`).join('');
+    return L.map(({ t }) => `<button type="button" class="px-it" data-px="it" data-i="${t.i}" aria-pressed="${t.i === S.item}"><b>${hl(t.n, S.q)}</b><span class="v">${fmtV(t.v, t)}</span><span class="s"><span class="px-bar"><i style="width:${Math.max(3, ov(t) / mx * 100)}%"></i></span>${t.top >= .5 ? `<span class="px-tag t-warn" title="${esc(S.d.biz[t.topBiz])}이(가) ${Math.round(t.top * 100)}%를 가져가요">⚠ 한 곳 ${Math.round(t.top * 100)}%</span>` : ''}${t.tr == null ? '' : t.tr >= 15 ? `<span class="px-tag t-up">↑${t.tr}%</span>` : t.tr <= -15 ? `<span class="px-tag t-dn">↓${-t.tr}%</span>` : ''}</span></button>`).join('');
   }
   function shareCard(C, t, X) {
     const top = X.L.slice(0, 5), rest = X.L.slice(5), rv = rest.reduce((s, o) => s + o.v, 0);
     const seg = top.map((o, k) => `<i style="width:${pc(o.v, X.tot)}%;background:${SH[k]}" title="${esc(C.B[o.b])} ${pc(o.v, X.tot)}%"></i>`).join('') + (rv ? `<i style="width:${pc(rv, X.tot)}%;background:#C9D2DC" title="나머지 ${pc(rv, X.tot)}%"></i>` : '');
     const row = (o, k, sub) => { const tr = o.h1 && C.nd >= 4 ? Math.round((o.h2 - o.h1) / o.h1 * 100) : null, lt = late(o.b);
-      return `<div class="px-sr"><span class="dot" style="background:${sub ? '#C9D2DC' : SH[k]}"></span><span class="nm"><b>${esc(C.B[o.b])}</b>${tr == null ? (o.h1 ? '' : o.h2 && C.nd >= 4 ? '<span class="px-tag t-up">새로</span>' : '') : tr >= 20 ? `<span class="px-tag t-up">↑${tr}%</span>` : tr <= -20 ? `<span class="px-tag t-dn">↓${-tr}%</span>` : ''}${lt ? `<span class="px-tag t-mi" title="미수 ${nf(lt.mi)}원 · 마지막 입금 ${lt.last ? lt.last.replace('-', '/') : '없음'}">미수 ${won(lt.mi)} · 입금 ${lt.last ? '늦음' : '없음'}</span>` : ''}</span><span class="q">${nf(o.q)}${t.u} · ${won(o.a)}원</span><span class="p">${pc(o.v, X.tot)}%</span><span class="x"><span>${o.n}번 주문</span><span>1${t.u} ${Object.keys(o.pr).map(u => nf(u)).join(' · ') || '—'}원</span></span></div>`; };
+      return `<div class="px-sr"><span class="dot" style="background:${sub ? '#C9D2DC' : SH[k]}"></span><span class="nm"><b>${esc(C.B[o.b])}</b>${tr == null ? (o.h1 ? '' : o.h2 && C.nd >= 4 ? '<span class="px-tag t-up">새로</span>' : '') : tr >= 20 ? `<span class="px-tag t-up">↑${tr}%</span>` : tr <= -20 ? `<span class="px-tag t-dn">↓${-tr}%</span>` : ''}${lt ? `<span class="px-tag t-mi" title="미수 ${nf(lt.mi)}원 · 마지막 입금 ${lt.last ? lt.last.replace('-', '/') : '없음'}">미수 ${won(lt.mi)} · 입금 ${lt.last ? '늦음' : '없음'}</span>` : ''}</span><span class="q">${nf(o.q)}${t.u} · ${won(o.a)}원</span><span class="p">${pc(o.v, X.tot)}%</span><span class="x"><span>${o.n}번 주문</span><span>${PU(t)}${t.u} ${Object.keys(o.pr).map(u => nf(u)).join(' · ') || '—'}원</span></span></div>`; };
     return `<div class="px-card"><h4><span class="px-n">1</span>누가 얼마나 가져갔나 <small>${MT[S.m][0]} 기준 · ${X.L.length}곳</small></h4>
 <div class="px-stack" role="img" aria-label="거래처 몫 막대">${seg}</div>
 <div class="px-sh">${top.map((o, k) => row(o, k)).join('')}${rest.length ? (S.rest ? rest.map(o => row(o, 5, 1)).join('') : `<div class="px-sr"><span class="dot" style="background:#C9D2DC"></span><span class="nm"><b>그 밖의 ${rest.length}곳</b></span><span class="q">${nf(rest.reduce((s, o) => s + o.q, 0))}${t.u}</span><span class="p">${pc(rv, X.tot)}%</span></div>`) : ''}</div>
@@ -235,7 +237,7 @@ ${rest.length ? `<button type="button" class="px-more" data-px="rest" aria-expan
     // ⑭ ⑮ ⑯
     const low = X.L.filter(o => Object.keys(o.pr).some(u => X.med && +u < X.med * .85)).map(o => ({ o, u: Math.min(...Object.keys(o.pr).map(Number)) }));
     const lateL = X.L.map(o => ({ o, l: late(o.b) })).filter(x => x.l).sort((x, y) => y.l.mi - x.l.mi).slice(0, 4);
-    out.push(`<div class="px-card"><h4><span class="px-n">14</span>거래처마다 단가 <small>보통 1${t.u} ${X.med ? nf(X.med) + '원' : '—'}</small></h4>${low.length ? low.slice(0, 4).map(({ o, u }) => `<div class="px-ln"><span>${esc(C.B[o.b])}</span><b class="dn">${nf(u)}원 (${Math.round((u - X.med) / X.med * 100)}%)</b></div>`).join('') + '<p class="px-mu">보통보다 15% 넘게 싸게 준 곳이에요</p>' : '<p class="px-mu">모두 비슷한 값에 팔았어요</p>'}
+    out.push(`<div class="px-card"><h4><span class="px-n">14</span>거래처마다 단가 <small>보통 ${PU(t) > 1 ? PU(t) : 1}${t.u}에 ${X.med ? nf(X.med) + '원' : '—'}</small></h4>${low.length ? low.slice(0, 4).map(({ o, u }) => `<div class="px-ln"><span>${esc(C.B[o.b])}</span><b class="dn">${nf(u)}원 (${Math.round((u - X.med) / X.med * 100)}%)</b></div>`).join('') + '<p class="px-mu">보통보다 15% 넘게 싸게 준 곳이에요</p>' : '<p class="px-mu">모두 비슷한 값에 팔았어요</p>'}
 <h4 style="margin-top:12px"><span class="px-n">15</span>0원으로 적힌 줄</h4>${X.zero.length ? X.zero.slice(0, 4).map(z => `<div class="px-ln"><span>${esc(C.B[z.b])} · ${md(z.d)}</span><b class="dn">${nf(z.q)}${t.u} 0원</b></div>`).join('') : '<p class="px-mu">없어요 👍</p>'}
 <h4 style="margin-top:12px"><span class="px-n">16</span>많이 가져가는데 입금이 늦은 곳</h4>${lateL.length ? lateL.map(({ o, l }) => `<div class="px-ln"><span>${esc(C.B[o.b])} <small class="px-mu">${pc(o.v, X.tot)}% 가져감</small></span><b>미수 ${won(l.mi)}원</b></div>`).join('') : '<p class="px-mu">없어요</p>'}</div>`);
     // ⑧
@@ -243,7 +245,7 @@ ${rest.length ? `<button type="button" class="px-more" data-px="rest" aria-expan
     // ⑰ ⑱
     const sh = S.d.ship && S.d.ship[t.n], rate = sh && sh[0] ? Math.round(sh[1] / sh[0] * 1000) / 10 : null;
     const down = X.L.filter(o => o.h1 && o.h2 < o.h1).sort((x, y) => (y.h1 - y.h2) - (x.h1 - x.h2)).slice(0, 3);
-    out.push(`<div class="px-card"><h4><span class="px-n">17</span>출고율 <small>${esc(S.d.shipWeek || '이번 주')}</small></h4>${rate == null ? '<p class="px-mu">이번 주 발주 · 출고 자료가 없는 품목이에요</p>' : `<div class="px-big">${rate}%</div><div class="px-rate"><i style="width:${Math.min(100, rate)}%;background:${rate >= 80 ? '#2F6FA8' : rate >= 50 ? '#E0A35E' : '#D06A4F'}"></i></div><p class="px-mu">발주 ${nf(sh[0])} · 보냄 ${nf(sh[1])} · 남은 양 ${nf(sh[0] - sh[1])}</p>${rate < 80 && down.length ? `<p class="px-mu" style="margin-top:6px"><b style="color:#1C2633">더 권해 볼 곳</b> · 요즘 덜 가져간 ${down.map(o => esc(C.B[o.b])).join(' · ')}</p>` : ''}`}
+    out.push(`<div class="px-card"><h4><span class="px-n">17</span>출고율 <small>${esc(S.d.shipWeek || '이번 주')}</small></h4>${rate == null ? '<p class="px-mu">이번 주 발주 · 출고 자료가 없는 품목이에요</p>' : `<div class="px-big">${rate}%</div><div class="px-rate"><i style="width:${Math.min(100, rate)}%;background:${rate >= 80 ? '#2F6FA8' : rate >= 50 ? '#E0A35E' : '#D06A4F'}"></i></div><p class="px-mu">발주 ${nf(sh[0])}${t.u === '팩' ? '' : t.u} · 보냄 ${nf(sh[1])}${t.u === '팩' ? '' : t.u} · 남은 양 ${nf(sh[0] - sh[1])}${t.u === '팩' ? '' : t.u}</p>${rate < 80 && down.length ? `<p class="px-mu" style="margin-top:6px"><b style="color:#1C2633">더 권해 볼 곳</b> · 요즘 덜 가져간 ${down.map(o => esc(C.B[o.b])).join(' · ')}</p>` : ''}`}
 <h4 style="margin-top:12px"><span class="px-n">18</span>다음 주 필요량 <small>최근 ${X.wk}주 평균</small></h4>${X.need.length ? `<div class="px-big">약 ${nf(X.need.reduce((s, x) => s + x.q, 0))}${t.u}</div>${X.need.length > 1 ? X.need.map(x => `<div class="px-ln"><span>${esc(t.o[x.o] || '')}</span><b>${nf(x.q)}${t.u}</b></div>`).join('') : ''}` : '<p class="px-mu">최근 4주 주문이 없어요</p>'}</div>`);
     return out.join('');
   }
@@ -274,7 +276,7 @@ ${bz.map(b => `<tr><th scope="row"><button type="button" data-px="biz" data-b="$
     if (!S.d) { root.innerHTML = `<div class="px-h"><h2>품목 · 거래처 분석</h2></div><p class="px-mu" style="margin-top:8px">${S.err ? '자료를 불러오지 못했어요: ' + esc(S.err) + ' <button type="button" class="px-btn" data-px="re">다시 해 보기</button>' : '자료를 불러오는 중…'}</p>`; return; }
     const C = calc();
     const has = C.it.filter(t => t.nn);
-    if (S.item == null || !C.it[S.item] || !C.it[S.item].nn) S.item = has.length ? has.slice().sort((x, y) => y.v - x.v)[0].i : null;
+    if (S.item == null || !C.it[S.item] || !C.it[S.item].nn) S.item = has.length ? has.slice().sort((x, y) => (S.m === 'q' ? y.a - x.a : y.v - x.v))[0].i : null;
     const t = S.item != null ? C.it[S.item] : null;
     if (t && (S.opt >= t.o.length)) S.opt = -1;
     const X = t ? detail(C) : null;
@@ -284,8 +286,8 @@ ${bz.map(b => `<tr><th scope="row"><button type="button" data-px="biz" data-b="$
 <p class="px-msg" role="status">${esc(S.msg)}</p>`;
     if (!has.length) { root.innerHTML = head + '<p class="px-mu" style="margin-top:12px">고른 기간에 판매 자료가 없어요. 위 달력에서 다른 기간을 골라 주세요.</p>'; return; }
     const side = `<div class="px-side"><label class="px-q"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">품목 찾기</span>${IC.s}<input type="search" data-px="q" placeholder="품목 찾기 (예: 로즈 · ㄹㅈㅁㄹ)" value="${esc(S.q)}" autocomplete="off"></label>
-<div class="px-list${S.all || S.q ? '' : ' short'}" role="group" aria-label="품목 목록 · ${MT[S.m][1]}">${itemList(C)}</div>${has.length > 5 && !S.q ? `<button type="button" class="px-more mob" data-px="all">${S.all ? '접기 ▴' : `품목 ${has.length}개 다 보기 ▾`}</button>` : ''}
-<p class="px-mu" style="padding:0 6px"><span class="px-tag t-warn">⚠ 한 곳 N%</span> 한 거래처가 절반 넘게 가져가는 품목 <span class="px-n" style="height:18px;min-width:18px;font-size:11px">5</span> · ↑↓ 앞 절반보다 뒤 절반</p></div>`;
+<div class="px-list${S.all || S.q ? '' : ' short'}" role="group" aria-label="품목 목록 · ${S.m === 'q' ? '금액 순' : MT[S.m][1]}">${itemList(C)}</div>${has.length > 5 && !S.q ? `<button type="button" class="px-more mob" data-px="all">${S.all ? '접기 ▴' : `품목 ${has.length}개 다 보기 ▾`}</button>` : ''}
+<p class="px-mu" style="padding:0 6px"><span class="px-tag t-warn">⚠ 한 곳 N%</span> 한 거래처가 절반 넘게 가져가는 품목 <span class="px-n" style="height:18px;min-width:18px;font-size:11px">5</span> · ↑↓ 앞 절반보다 뒤 절반${S.m === 'q' ? ' · 수량으로 볼 때 목록은 금액 순이에요 (꽃은 팩, 생잎은 g, 자스민잎은 잎이라서)' : ''}</p></div>`;
     const main = !t ? '' : `<div class="px-main"><div class="px-top"><h3>${esc(t.n)}</h3><div class="px-kpi"><span><b>${nf(X.totQ)}</b>${t.u}</span><span><b>${won(X.totA)}</b>원</span><span><b>${X.L.length}</b>곳</span><span><b>${X.R.length}</b>번 주문</span></div></div>
 ${t.o.length > 1 ? `<div class="px-chips" role="group" aria-label="옵션"><span class="px-n" style="align-self:center">2</span><button type="button" class="px-chip" data-px="opt" data-o="-1" aria-pressed="${S.opt < 0}">옵션 전체</button>${t.o.map((o, k) => `<button type="button" class="px-chip" data-px="opt" data-o="${k}" aria-pressed="${S.opt === k}">${esc(o)}</button>`).join('')}</div>` : ''}
 ${X.L.length ? shareCard(C, t, X) + `<div class="px-cards">${cards(C, t, X)}</div>` : '<p class="px-mu">이 옵션은 고른 기간에 판매가 없어요</p>'}</div>`;
