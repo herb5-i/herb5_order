@@ -16,20 +16,21 @@ body{word-break:keep-all;-webkit-text-size-adjust:100%}
 button{cursor:pointer}
 /* 휴대폰 화면: 시제품은 390 × 844 고정 칸이라 화면 크기에 맞춰요 */
 body.ph{background:#F3F7FB}
-/* 홈 맨 위 개선 메모 칸 (memo.js · ERP 전용 워커 herb5-erp에 따로 모여요) */
-#erp-memo .h5m{margin:0;border-radius:20px;border-color:#DCE6F1}
-body.ph #erp-memo{padding:0}
-body.ph #erp-memo .h5m{border-radius:16px}
+/* 개선 메모 (memo.js · ERP 전용 워커 herb5-erp · 탭마다 따로): 넓은 PC(≥1520px)는 오른쪽 빈 칸에 붙어서 내려도 따라와요, 좁으면 오른쪽 아래 [메모] 버튼 → 옆 창 */
+#erp-side{display:none}
+@media (min-width:1520px){#erp-side{display:block;flex:0 0 380px;align-self:flex-start;position:sticky;top:0;padding:24px 24px 24px 0;box-sizing:border-box;max-height:100vh;overflow:auto;scrollbar-width:none}#erp-side::-webkit-scrollbar{display:none}}
+@media (min-width:1700px){#erp-side{flex-basis:440px}}
+#erp-side .h5m{margin:0;border-radius:20px;border-color:#DCE6F1}
 </style>
 </head>
 <body>
 <div id="app"><div id="ld">허브다섯메 ERP를 여는 중이에요…</div></div>
 <script src="dc.js?v=4"></script>
-<script src="memo.js?v=1" defer></script>
+<script src="memo.js?v=2" defer></script>
 <script>
 (function () {
   'use strict';
-  var V = '5', host = document.getElementById('app'), cache = {}, cur = null, mode = '';
+  var V = '6', host = document.getElementById('app'), cache = {}, cur = null, mode = '';
   var mq = window.matchMedia('(max-width: 899px)');
 
   function load(f) {
@@ -62,7 +63,7 @@ body.ph #erp-memo .h5m{border-radius:16px}
       headSet(app);
       document.body.classList.toggle('ph', m === 'phone');
       host.innerHTML = '';
-      cur = app; app.mount(host); window.__go = function (t) { if (cur) cur.inst.setState({ tab: t, form: false }); };   /* 점검용: 칸 바로 열기 */ window.scrollTo(0, 0);
+      cur = app; app.mount(host); window.__tab = function () { return cur && cur.inst && cur.inst.state && cur.inst.state.tab || 'home'; }; window.__go = function (t) { if (cur) cur.inst.setState({ tab: t, form: false }); };   /* 점검용: 칸 바로 열기 */ window.scrollTo(0, 0);
     }).catch(function (e) {
       host.innerHTML = '<div id="ld">화면을 불러오지 못했어요. 새로 고침해 주세요. (' + String(e && e.message || e) + ')</div>';
     });

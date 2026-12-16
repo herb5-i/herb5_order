@@ -6,6 +6,7 @@
 // 배포: Claude가 Cloudflare API로 올려요 (이름 herb5-erp · KV herb5-erp-memo)
 const ORIGINS = ['https://herb5-i.github.io'];
 const MAX = 500;
+const TABN = { home: '오늘', sale: '판매', order: '발주', data: '판매데이터', prod: '제품통계', pay: '결제', recv: '미수금명세서', ana: '매출분석', ship: '출고율', user: '사용자', notice: '공지사항', more: '더보기' };   // 메모는 탭마다 따로 (예전 메모 = 오늘)
 
 export default {
   async fetch(req, env) {
@@ -29,7 +30,7 @@ export default {
       if (p === '/memo') {
         const text = String(b.text || '').trim().slice(0, 1000); if (!text) return json({ message: '메모를 적어 주세요' }, 400);
         const no = L.reduce((m, x) => Math.max(m, x.no || 0), 0) + 1;
-        L.push({ id: 'e' + Date.now().toString(36), no, text, by, at: now, st: 'new', voice: !!b.voice, dev });
+        L.push({ id: 'e' + Date.now().toString(36), no, text, by, at: now, st: 'new', voice: !!b.voice, tab: TABN[b.tab] ? b.tab : 'home', dev });
         const out = L.slice(-MAX); await put(env, out); return json({ ok: true, no, list: view(out, dev) });
       }
       const x = L.find(v => v.id === b.id); if (!x) return json({ message: '메모를 찾지 못했어요' }, 404);
@@ -57,6 +58,6 @@ async function read(env, k) {
   if (!key) { const b = new Uint8Array(18); crypto.getRandomValues(b); key = [...b].map(v => v.toString(16).padStart(2, '0')).join(''); await env.MEMO.put('readkey', key); }
   if (!k || k !== key) return new Response('주소가 맞지 않아요', { status: 403, headers: head });
   const L = (await get(env)).slice().reverse();
-  const one = x => `#${x.no} ${kst(x.at)} · ${x.by}${x.voice ? ' · 음성' : ''}\n${x.text}\n` + (x.cm || []).map(c => `  └ 이어서 의견 · ${kst(c.at)} · ${c.by}\n    ${c.t}\n`).join('');
+  const one = x => `#${x.no} [${TABN[x.tab] || '오늘'} 탭] ${kst(x.at)} · ${x.by}${x.voice ? ' · 음성' : ''}\n${x.text}\n` + (x.cm || []).map(c => `  └ 이어서 의견 · ${kst(c.at)} · ${c.by}\n    ${c.t}\n`).join('');
   return new Response(`허브다섯메 ERP 개선 메모 · 총 ${L.length}건 · ${kst(new Date().toISOString())} 기준 (한국 시간 · 처리 내용은 fb_notes_erp.json)\n\n` + (L.length ? L.map(one).join('\n') : '아직 메모가 없어요\n'), { headers: head });
 }

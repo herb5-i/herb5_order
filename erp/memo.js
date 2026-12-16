@@ -1,10 +1,15 @@
-// 허브다섯메 ERP 홈 맨 위 '개선 메모' 칸 (허브아이 메모 칸과 같은 모양 · 같은 동작)
+// 허브다섯메 ERP '개선 메모' 칸 (허브아이 메모 칸과 같은 모양 · 같은 동작)
+// - 탭마다 따로 모여요(메모 tab = 지금 보는 탭 · 예전 메모는 '오늘'). 넓은 PC(≥1520px)는 오른쪽 빈 칸 #erp-side에 붙어 내려도 따라오고, 좁으면 오른쪽 아래 [메모] 버튼 → 옆 창
 // - 허브아이와 따로예요: 메모는 ERP 전용 Cloudflare 워커(erp-worker/worker.js · herb5-erp)에 모여요. 허브아이 로그인도 필요 없어요.
 // - 이름은 이 기기에 기억해요(erp_memo_name) · 지우기는 적은 기기에서만(기기 번호 erp_memo_dev)
 // - 처리 내용은 저장소 맨 위 fb_notes_erp.json, 사진은 fb_img/erp-번호-1.png
 (function () {
   if (window.__h5memo) return; window.__h5memo = 1;
-  const ROOT = '../', API = 'https://herb5-erp.lemontea9605.workers.dev', NOTES = 'fb_notes_erp.json', SLOT = '#erp-memo';
+  const ROOT = '../', API = 'https://herb5-erp.lemontea9605.workers.dev', NOTES = 'fb_notes_erp.json', SLOT = '#erp-side';
+  const TABN = { home: '오늘', sale: '판매', order: '발주', data: '판매데이터', prod: '제품통계', pay: '결제', recv: '미수금명세서', ana: '매출분석', ship: '출고율', user: '사용자', notice: '공지사항', more: '더보기' };
+  const curTab = () => { let t = 'home'; try { t = (window.__tab && window.__tab()) || 'home'; } catch (e) {} return TABN[t] ? t : 'home'; };
+  const tabOf = x => (x && TABN[x.tab]) ? x.tab : 'home';
+  let TAB = 'home';
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } };
   let DEV = ls('erp_memo_dev'); if (!DEV) { DEV = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); ls('erp_memo_dev', DEV); }
   const ST = [['memo', '메모됨'], ['doing', '처리중'], ['done', '반영함'], ['hold', '반영 안 됨']], SL = Object.fromEntries(ST);
@@ -83,18 +88,34 @@ html.dark .h5m-s.memo b{color:#f08a7e}html.dark .h5m-s.doing b{color:#e0a050}htm
 .h5m-gate b{font-size:15px}.h5m-gate span{font-size:13px;color:var(--mu)}
 .h5m-gate .h5m-row{display:flex;gap:8px;flex-wrap:wrap}
 .h5m-gate a.h5m-go{display:inline-flex;align-items:center;text-decoration:none}
+.h5m-tn{font-size:12px;font-weight:700;color:#1d4f7c;background:#e3edf7;border-radius:99px;padding:2px 9px}
+#erp-side .h5m-t,.erp-mdw .h5m-t{grid-template-columns:repeat(2,minmax(0,1fr))}
+#erp-side .h5m-nm,.erp-mdw .h5m-nm{flex:1 1 90px}
+.erp-mbtn{position:fixed;right:16px;bottom:22px;z-index:60;height:48px;padding:0 16px 0 13px;border-radius:999px;border:0;background:#2F6FA8;color:#fff;font:700 15px/1 "IBM Plex Sans KR","Noto Sans KR",-apple-system,sans-serif;display:flex;align-items:center;gap:7px;box-shadow:0 10px 24px -10px rgba(20,60,110,.6);cursor:pointer}
+.erp-mbtn svg{width:20px;height:20px}.erp-mbtn[hidden]{display:none}
+.erp-mbtn b{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#fff;color:#2F6FA8;font-size:12px;display:grid;place-items:center}.erp-mbtn b:empty{display:none}
+body.ph .erp-mbtn{bottom:calc(86px + env(safe-area-inset-bottom));right:12px;height:44px;font-size:14px}
+.erp-mbtn:focus-visible,.erp-mdx:focus-visible{outline:3px solid #9cc2e6;outline-offset:2px}
+.erp-mbd{position:fixed;inset:0;z-index:70;background:rgba(20,30,45,.35)}.erp-mbd[hidden]{display:none}
+.erp-mdw{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(440px,92vw);background:#F3F7FB;box-shadow:-12px 0 32px -16px rgba(20,40,70,.45);display:flex;flex-direction:column}.erp-mdw[hidden]{display:none}
+.erp-mdh{display:flex;align-items:center;gap:8px;padding:6px 8px 0 18px;font:800 17px/1.3 "IBM Plex Sans KR","Noto Sans KR",-apple-system,sans-serif;color:#1C2633}
+.erp-mdh span{flex:1}
+.erp-mdx{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:#33465C;display:grid;place-items:center;cursor:pointer}.erp-mdx svg{width:20px;height:20px}
+.erp-mdb{flex:1;overflow:auto;padding:0 14px calc(18px + env(safe-area-inset-bottom))}
+.erp-mdb .h5m{margin:0;border-radius:18px;border-color:#DCE6F1}
 .h5m-ph{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);display:grid;place-items:center;padding:16px}
 .h5m-ph img{max-width:100%;max-height:90vh;border-radius:12px;background:#fff}
 `;
 
   // ---------- 칸 만들기 ----------
   const el = document.createElement('section'); el.className = 'h5m'; el.setAttribute('aria-label', '개선 메모');
-  el.innerHTML = `<div class="h5m-wt"><span class="h5m-lb">개선 메모 <button type="button" class="h5m-i" aria-label="설명 보기" aria-expanded="false">!</button><small class="h5m-tip" hidden>불편한 점 · 고칠 점 · 바라는 기능을 적어 주세요. 모두 같이 봐요</small></span><span class="h5m-pin" title="첫 화면에 고정된 칸이에요"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3-1-5Z"/><path d="M12 14v6"/></svg></span></div>
+  el.innerHTML = `<div class="h5m-wt"><span class="h5m-lb">개선 메모 <span class="h5m-tn"></span><button type="button" class="h5m-i" aria-label="설명 보기" aria-expanded="false">!</button><small class="h5m-tip" hidden>불편한 점 · 고칠 점 · 바라는 기능을 적어 주세요. 모두 같이 봐요</small></span><span class="h5m-pin" title="탭마다 따로 모여요"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3-1-5Z"/><path d="M12 14v6"/></svg></span></div>
 <form class="h5m-f" autocomplete="off" hidden><textarea rows="2" maxlength="1000" placeholder="예: 점검 화면에서 사진 올리기가 불편해요 · 마이크를 누르고 말해도 돼요" aria-label="개선 메모"></textarea>
 <div class="h5m-b"><input class="h5m-nm" maxlength="20" placeholder="이름" aria-label="적는 사람 이름" autocomplete="name"><button type="button" class="h5m-mic" title="말로 적기" aria-label="말로 적기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button type="submit" class="h5m-go">남기기</button><span class="h5m-msg" role="status"></span></div></form>
 <div class="h5m-list"></div>`;
   const $nm = el.querySelector('.h5m-nm'); $nm.value = ls('erp_memo_name'); $nm.addEventListener('change', () => ls('erp_memo_name', $nm.value.trim()));
   const $f = el.querySelector('.h5m-f'), $t = $f.querySelector('textarea'), $mic = el.querySelector('.h5m-mic'), $go = $f.querySelector('.h5m-go'), $msg = el.querySelector('.h5m-msg'), $list = el.querySelector('.h5m-list');
+  const $tn = el.querySelector('.h5m-tn');
   const say = (t, c) => { $msg.className = 'h5m-msg' + (c ? ' ' + c : ''); $msg.textContent = t || ''; };
 
   function render() {
@@ -108,7 +129,8 @@ html.dark .h5m-s.memo b{color:#f08a7e}html.dark .h5m-s.doing b{color:#e0a050}htm
     if (S.phase === 'oldworker') { $list.innerHTML = '<p class="h5m-foot">카페24 중계 서버를 새로 올려야 허브다섯메 메모를 남길 수 있어요 (사장님이 Cloudflare에 새 worker.js를 붙여 넣으면 돼요)</p>'; return; }
     if (S.phase === 'noworker') { $list.innerHTML = '<p class="h5m-foot">허브아이 [연결 설정]에 카페24 중계 서버 주소가 있어야 메모가 모여요</p>'; return; }
     if (!S.list) { $list.innerHTML = '<p class="h5m-foot">메모 불러오는 중…</p>'; return; }
-    const ALL = S.list.slice().reverse(), cnt = {}; ALL.forEach(x => { const k = stat(x); cnt[k] = (cnt[k] || 0) + 1; });
+    $tn.textContent = TABN[TAB] + ' 탭'; $t.placeholder = TABN[TAB] + ' 화면에서 불편한 점 · 바라는 점을 적어 주세요 · 마이크를 누르고 말해도 돼요';
+    const ALL = S.list.filter(x => tabOf(x) === TAB).reverse(), cnt = {}; ALL.forEach(x => { const k = stat(x); cnt[k] = (cnt[k] || 0) + 1; });
     const L = S.F ? ALL.filter(x => stat(x) === S.F) : [];
     const noteH = x => { const n = S.notes[String(x.no)]; if (!n || !n.t) return '<div class="h5m-note none"><b>처리 내용</b><span>아직 처리 전이에요</span></div>';
       const open = S.openN.has(x.no), I = [].concat(n.img || []).filter(Boolean);
@@ -118,7 +140,8 @@ html.dark .h5m-s.memo b{color:#f08a7e}html.dark .h5m-s.doing b{color:#e0a050}htm
         ? `<form class="h5m-cf" data-id="${esc(x.id)}" autocomplete="off"><textarea rows="2" maxlength="1000" placeholder="처리 내용에 이어서 의견을 적어 주세요 (예: 사진은 잘 올라가요, 순서가 반대예요)" aria-label="이어서 의견"></textarea><div class="h5m-cb"><button type="button" class="h5m-sb" data-h5m="cx" data-id="${esc(x.id)}">닫기</button><button type="submit" class="h5m-go">의견 남기기</button></div></form>`
         : `<button type="button" class="h5m-cmo" data-h5m="co" data-id="${esc(x.id)}">＋ 이어서 의견 더하기${C.length ? ' · ' + C.length + '개' : ''}</button>`}</div>`; };
     const tiles = `<div class="h5m-t" role="group" aria-label="메모 상태로 보기">${ST.map(([k, l]) => `<button type="button" class="h5m-s ${k}${S.F === k ? ' on' : ''}" data-h5m="f" data-k="${k}" aria-pressed="${S.F === k}"><b>${cnt[k] || 0}</b><span>${l}</span></button>`).join('')}</div>`;
-    $list.innerHTML = !ALL.length ? '<p class="h5m-foot">아직 메모가 없어요. 첫 메모를 남겨 보세요</p>' : tiles + (!S.F ? '' : !L.length ? '<p class="h5m-foot">이 상태인 메모가 없어요</p>' : L.map(x => `<div class="h5m-it"><div class="h5m-top"><span class="h5m-chip ${stat(x)}">${SL[stat(x)]}</span></div><p>${esc(x.text)}</p><small><b>#${x.no}</b><span>${esc(x.by)}</span><span>${tm(x.at)}</span>${x.voice ? '<span>음성</span>' : ''}${mine(x) ? `<button type="button" class="h5m-del" data-h5m="del" data-id="${esc(x.id)}" title="메모 지우기" aria-label="메모 #${x.no} 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>` : ''}</small>${noteH(x)}${cmH(x)}</div>`).join(''));
+    if ($bn) $bn.textContent = cnt.memo ? String(cnt.memo) : '';
+    $list.innerHTML = !ALL.length ? '<p class="h5m-foot">아직 이 탭에 남긴 메모가 없어요. 첫 메모를 남겨 보세요</p>' : tiles + (!S.F ? '' : !L.length ? '<p class="h5m-foot">이 상태인 메모가 없어요</p>' : L.map(x => `<div class="h5m-it"><div class="h5m-top"><span class="h5m-chip ${stat(x)}">${SL[stat(x)]}</span></div><p>${esc(x.text)}</p><small><b>#${x.no}</b><span>${esc(x.by)}</span><span>${tm(x.at)}</span>${x.voice ? '<span>음성</span>' : ''}${mine(x) ? `<button type="button" class="h5m-del" data-h5m="del" data-id="${esc(x.id)}" title="메모 지우기" aria-label="메모 #${x.no} 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>` : ''}</small>${noteH(x)}${cmH(x)}</div>`).join(''));
   }
 
   // ---------- 서버 (ERP 전용 워커) ----------
@@ -161,7 +184,7 @@ html.dark .h5m-s.memo b{color:#f08a7e}html.dark .h5m-s.doing b{color:#e0a050}htm
     if (!$nm.value.trim()) { say('이름을 적어 주세요 (이 기기에 기억해 둬요)', 'err'); $nm.focus(); return; } ls('erp_memo_name', $nm.value.trim());
     if (S.rec) { S.rec.want = false; try { S.rec.r.stop(); } catch (er) {} }
     $go.disabled = true;
-    try { const d = await call('/memo', { text: t, voice: S.voice }); S.list = d.list || S.list; $t.value = ''; S.voice = false; S.F = 'memo'; say('#' + d.no + ' 메모를 남겼어요', 'ok'); render(); }
+    try { const d = await call('/memo', { text: t, voice: S.voice, tab: TAB }); S.list = d.list || S.list; $t.value = ''; S.voice = false; S.F = 'memo'; say('#' + d.no + ' 메모를 남겼어요', 'ok'); render(); }
     catch (er) { say('남기지 못했어요: ' + (er.message || er), 'err'); }
     finally { $go.disabled = false; }
   });
@@ -187,17 +210,33 @@ html.dark .h5m-s.memo b{color:#f08a7e}html.dark .h5m-s.doing b{color:#e0a050}htm
     try { run(); } catch (er) { say('음성 인식을 시작하지 못했어요', 'err'); return; }
     S.rec = st; $mic.classList.add('on'); $mic.setAttribute('aria-pressed', 'true'); $mic.title = '그만 듣기'; say('듣고 있어요… 다 말하면 마이크를 한 번 더 눌러 주세요'); });
 
-  // ---------- 첫 화면에 붙이기: PC는 대시보드 맨 위, 휴대폰은 첫 탭(대시보드 · 홈)일 때 맨 위 ----------
-  function place() {   // 홈 맨 위 빈 칸(#erp-memo · dc.js가 안 건드려요)에 붙여요. 다른 칸이면 빠져요
-    const sl = document.querySelector(SLOT); if (sl) { if (el.parentNode !== sl) sl.appendChild(el); return true; }
-    if (el.parentNode) el.parentNode.removeChild(el); return false;
+  // ---------- 붙이기: 넓은 PC = 오른쪽 칸 #erp-side(내려도 따라와요) · 좁으면 [메모] 버튼 → 옆 창 ----------
+  const ICN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg>';
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'erp-mbtn'; btn.hidden = true; btn.setAttribute('aria-haspopup', 'dialog');
+  btn.innerHTML = ICN + '<span>메모</span><b></b>'; const $bn = btn.querySelector('b');
+  const bd = document.createElement('div'); bd.className = 'erp-mbd'; bd.hidden = true;
+  const dw = document.createElement('div'); dw.className = 'erp-mdw'; dw.hidden = true; dw.setAttribute('role', 'dialog'); dw.setAttribute('aria-modal', 'true'); dw.setAttribute('aria-label', '개선 메모');
+  dw.innerHTML = '<div class="erp-mdh"><span></span><button type="button" class="erp-mdx" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="erp-mdb"></div>';
+  const $db = dw.querySelector('.erp-mdb');
+  const dwSet = on => { dw.hidden = bd.hidden = !on; if (on) { place(); const f = dw.querySelector('textarea'); setTimeout(() => (f && !f.closest('[hidden]') ? f : dw.querySelector('.erp-mdx')).focus(), 30); } else if (btn.isConnected && !btn.hidden) btn.focus(); };
+  btn.addEventListener('click', () => dwSet(dw.hidden)); bd.addEventListener('click', () => dwSet(false)); dw.querySelector('.erp-mdx').addEventListener('click', () => dwSet(false));
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && !dw.hidden) { e.stopImmediatePropagation(); e.preventDefault(); dwSet(false); } }, true);
+  function place() {
+    const t = curTab(); if (t !== TAB) { TAB = t; S.openCm.clear(); render(); }
+    const sl = document.querySelector(SLOT), wide = !!(sl && getComputedStyle(sl).display !== 'none');
+    if (!btn.isConnected) document.body.append(btn, bd, dw);
+    btn.hidden = wide; btn.setAttribute('aria-label', TABN[TAB] + ' 탭 개선 메모 열기');
+    if (wide) { if (!dw.hidden) dwSet(false); if (el.parentNode !== sl) sl.appendChild(el); }
+    else if (el.parentNode !== $db) $db.appendChild(el);
+    return true;
   }
   let q = 0; const tick = () => { q = 0; if (place()) start(); };
+  window.addEventListener('resize', () => { if (!q) q = requestAnimationFrame(tick); });
   const st = document.createElement('style'); st.textContent = css;
   const boot = () => { document.head.appendChild(st); new MutationObserver(() => { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true }); tick(); };
   if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
   // 1분마다 새 메모, 10분마다 처리 내용 (보고 있을 때만)
-  setInterval(() => { if (!document.hidden && el.isConnected) loadList(); }, 60e3);
+  setInterval(() => { if (!document.hidden) loadList(); }, 60e3);
   setInterval(() => { if (!document.hidden && el.isConnected) loadNotes(true); }, 10 * 60e3);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && el.isConnected) { loadNotes(); loadList(); } });
 })();
