@@ -1,14 +1,13 @@
 // 탭별 "기능 후보" — 나중에 추가할 기능을 골라 저장
-//   ☁ Cloudflare(공유 키가 있을 때) — 누가 어디서 열든 한곳에 모여요. 기능 후보 JSON만 보내요(거래처 데이터 X)
+//   ☁ Cloudflare — 누가 어디서 열든 저장하면 한곳에 모여요(공유 키 없음). 기능 후보 JSON만 보내요(거래처 데이터 X)
 //   + 로컬 서버로 열면 이 앱 폴더의 wishlist.json에도 (예전 그대로)
 //   + 언제나 이 브라우저(localStorage)에도 — 클라우드가 안 되면 여기 두었다가, 다시 연결되면 합쳐서 올려요
-//   공유 키: 패널 아래 🔑 버튼, 또는 주소 끝에 #wishkey=키 (기기마다 한 번, 저장 후 주소에서 지워요)
 (() => {
   const W = window.WISH; if (!W) return;
   const LS = 'wish-' + W.app;
   const OFF = !/^https?:$/.test(location.protocol);   // HTML 파일 하나로 열었을 때 (서버 없음) → /api/wishlist는 안 씀
   const CLOUD = String(window.WISH_CLOUD || 'https://wish-store.lemontea9605.workers.dev').replace(/\/+$/, '');
-  const KEY_LS = 'wish-cloud-key', BASE_LS = LS + ':cloud', PEND_LS = LS + ':pend';
+  const BASE_LS = LS + ':cloud', PEND_LS = LS + ':pend';
   let saved = { tabs: {} };      // 서버에 저장된 것
   let draft = { tabs: {} };      // 패널에서 고치는 중인 것
   let view = 'tab', open = false;
@@ -29,10 +28,7 @@
   // ---------- 클라우드 저장 ----------
   const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
-  const key = () => { try { return localStorage.getItem(KEY_LS) || ''; } catch (e) { return ''; } };
-  const hashKey = () => { try { const m = location.hash.match(/[#&]wishkey=([^&]+)/); if (!m) return false; localStorage.setItem(KEY_LS, decodeURIComponent(m[1])); localStorage.removeItem(BASE_LS); const h = location.hash.replace(/[#&]?wishkey=[^&]+/, ''); history.replaceState(null, '', location.pathname + location.search + (h && h !== '#' ? h : '#/home')); return true; } catch (e) { return false; } };
-  hashKey();
-  let cloud = 'off';   // on 연결됨 · off 키 없음 · bad 키 틀림 · down 연결 안 됨
+  let cloud = 'wait';   // wait 확인 중 · on 연결됨 · down 연결 안 됨
   const hasAny = d => !!(d && d.tabs && Object.keys(d.tabs).length);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -66,13 +62,12 @@
   const core = d => d && d.tabs ? Object.fromEntries(Object.entries(d.tabs).map(([k, v]) => [k, { picked: v.picked || [], notes: v.notes || {}, memo: v.memo || '' }])) : {};
   const mergeDocs = (base, mine, theirs) => { const out = build({ tabs: merge3(core(base), core(mine), core(theirs)) }); return out; };
   function call(method, body) {
-    return fetch(CLOUD + '/wish/' + W.app, { method, cache: 'no-store', headers: Object.assign({ 'X-Wish-Key': key() }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined })
+    return fetch(CLOUD + '/wish/' + W.app, { method, cache: 'no-store', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined })
       .then(r => r.json().catch(() => ({})).then(j => { j._s = r.status; return j; }));
   }
-  const fail = j => { cloud = j && j._s === 401 ? 'bad' : 'down'; return false; };
+  const fail = () => { cloud = 'down'; return false; };
   // 서버에 올리기 — 다른 사람이 먼저 저장했으면(409) 합쳐서 다시. 성공하면 합친 문서를 돌려줘요
   function push(doc, n = 0) {
-    if (!key()) { cloud = 'off'; return Promise.resolve(false); }
     const base = lsGet(BASE_LS) || { rev: 0, data: null };
     return call('PUT', { base: base.rev, data: doc }).then(j => {
       if (j._s === 200) { cloud = 'on'; lsSet(BASE_LS, { rev: j.rev, data: doc }); lsSet(PEND_LS, null); return doc; }
@@ -82,7 +77,6 @@
   }
   // 서버 것 받아 오기 — 내 쪽에 못 올린 변경이 있으면 합쳐서 올려요
   function pull() {
-    if (!key()) { cloud = 'off'; return Promise.resolve(null); }
     return call('GET').then(j => {
       if (j._s !== 200) return fail(j) || null;
       cloud = 'on';
@@ -104,7 +98,7 @@
     if (open) { draft = dirty() ? { tabs: core(mergeDocs(was, draft, doc)) } : clone(saved); paint(); }
     badge();
   }
-  const cloudMsg = () => ({ on: '☁ 클라우드에 모여요', off: '🔑 공유 키를 넣으면 클라우드에 모여요', bad: '🔑 공유 키가 맞지 않아요 — 이 브라우저에만', down: '클라우드 연결 안 됨 — 이 브라우저에만' })[cloud];
+  const cloudMsg = () => ({ wait: '클라우드 확인 중', on: '☁ 클라우드에 모여요', down: '클라우드 연결 안 됨 — 이 브라우저에만 (눌러서 다시 연결)' })[cloud];
   let pulling = null;
   const refresh = () => pulling || (pulling = pull().then(d => { pulling = null; if (d) adopt(d); else if (open) paint(); }, () => { pulling = null; }));
 
@@ -181,7 +175,7 @@
   }
   function paint() {
     const r = cur(), T = W.tabs[r], p = picked(draft, r), all = total(draft), hot = T.hot || 3, pt = picked(draft, route() || Object.keys(W.tabs)[0]).length;
-    const at = (saved.savedAt ? `저장됨 ${saved.savedAt.slice(5, 16).replace('T', ' ')}` : '아직 저장 안 함') + (cloud === 'on' ? '' : ' · 이\u00a0기기만');
+    const at = (saved.savedAt ? `저장됨 ${saved.savedAt.slice(5, 16).replace('T', ' ')}` : '아직 저장 안 함') + (cloud === 'down' ? ' · 이\u00a0기기만' : '');
     let body;
     if (view !== 'all') {
       body = `<div class="wp-q"><button data-w="all">추천 ${hot}개만</button><button data-w="none">모두 해제</button></div>
@@ -197,7 +191,7 @@
       <small>${esc(W.title)} · ${isSp() && T.sub ? esc(T.sub) : '나중에 넣을 기능을 골라 저장해 두세요'}</small>
       <div class="wp-seg"><button class="${view === 'tab' ? 'on' : ''}" data-w="v" data-v="tab">이 탭 (${pt})</button>${SP.map(k => `<button class="${view === k ? 'on' : ''}" data-w="v" data-v="${k}">${esc(W.tabs[k].name)} (${picked(draft, k).length})</button>`).join('')}<button class="${view === 'all' ? 'on' : ''}" data-w="v" data-v="all">전체 탭 (${all})</button></div></div>
       <div class="wp-b">${body}</div>
-      <div class="wp-f"><span class="${dirty() ? 'dirty' : ''}">${dirty() ? '저장 안 한 변경 있음' : at}</span><button class="wp-io" data-w="exp" title="고른 기능을 파일(.json)로 받기">내보내기</button><button class="wp-io" data-w="imp" title="내보낸 파일 불러오기">불러오기</button><button class="wp-io wp-key ${cloud === 'on' ? '' : 'bad'}" data-w="key" title="${esc(cloudMsg())} (눌러서 공유 키 넣기)" aria-label="공유 키 · ${esc(cloudMsg())}">${cloud === 'on' ? '☁' : '🔑'}</button><button data-w="save" ${dirty() ? '' : 'disabled'}>저장</button></div>`;
+      <div class="wp-f"><span class="${dirty() ? 'dirty' : ''}">${dirty() ? '저장 안 한 변경 있음' : at}</span><button class="wp-io" data-w="exp" title="고른 기능을 파일(.json)로 받기">내보내기</button><button class="wp-io" data-w="imp" title="내보낸 파일 불러오기">불러오기</button><button class="wp-io wp-key ${cloud === 'down' ? 'bad' : ''}" data-w="sync" title="${esc(cloudMsg())}" aria-label="${esc(cloudMsg())}">${cloud === 'down' ? '⚠' : '☁'}</button><button data-w="save" ${dirty() ? '' : 'disabled'}>저장</button></div>`;
   }
   function setOpen(on) {
     if (on && !open) draft = clone(saved);
@@ -212,7 +206,7 @@
     const sv = pulling ? pulling.then(() => push(lsGet(LS))) : push(out);
     sv.then(doc => {
       if (doc) { if (!same(core(doc), core(saved))) adopt(doc); else { saved = doc; lsSet(LS, doc); } paint(); flash(same(core(doc), core(out)) ? '☁ 클라우드에 저장했어요.' : '☁ 다른 곳에서 고친 것과 합쳐서 저장했어요.'); return; }
-      paint(); flash(cloud === 'off' ? '이 브라우저에 저장했어요. 🔑 공유 키를 넣으면 클라우드에 모여요.' : '이 브라우저에 저장했어요. 클라우드에 다시 연결되면 합쳐서 올려요.');
+      paint(); flash('이 브라우저에 저장했어요. 클라우드에 다시 연결되면 합쳐서 올려요.');
     });
   }
   function flash(t) { const s = pan.querySelector('.wp-f span'); if (s) { s.textContent = t; s.className = ''; } }
@@ -227,7 +221,7 @@
     if (w === 'pl') { const k = r + ':' + el.dataset.i; if (openNote.has(k)) openNote.delete(k); else openNote.add(k); paint(); const ta = pan.querySelector(`.wp-nt[data-i="${el.dataset.i}"]`); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
     if (w === 'none') { tabOf(r).picked = []; paint(); }
     if (w === 'save') save();
-    if (w === 'key') { const k = prompt('공유 키를 넣어 주세요 (비우면 이 브라우저에만 저장해요)', key()); if (k === null) return; try { k.trim() ? localStorage.setItem(KEY_LS, k.trim()) : localStorage.removeItem(KEY_LS); } catch (e) { } lsSet(BASE_LS, null); refresh(); }
+    if (w === 'sync') { flash('클라우드에서 다시 받는 중…'); refresh().then(() => flash(cloud === 'on' ? '☁ 클라우드와 맞췄어요.' : '아직 클라우드에 닿지 않아요. 이 브라우저에 저장돼 있어요.')); }
     if (w === 'exp') { if (dirty() && !confirm('저장 안 한 변경은 빼고 내보낼까요? (먼저 저장하면 같이 나가요)')) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' })); a.download = 'wishlist-' + W.app + '.json'; document.body.appendChild(a); a.click(); a.remove(); flash('파일로 내보냈어요.'); }
     if (w === 'imp') { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.onchange = () => { const f = inp.files[0]; if (!f) return; f.text().then(t => { const j = JSON.parse(t); if (!j || !j.tabs || (j.app && j.app !== W.app)) throw 0; draft = { tabs: {} }; Object.entries(j.tabs).forEach(([k, v]) => { if (W.tabs[k]) draft.tabs[k] = { picked: v.picked || [], memo: v.memo || '', notes: v.notes || {} }; }); paint(); flash('불러왔어요. 저장을 눌러 확정하세요.'); }).catch(() => alert('이 앱의 기능 후보 파일이 아니에요.')); }; inp.click(); }
     if (w === 'go') { if (el.dataset.r[0] === '_') { view = el.dataset.r; paint(); } else { view = 'tab'; location.hash = '#/' + el.dataset.r; } }
@@ -239,13 +233,13 @@
   const foot = () => { const f = pan.querySelector('.wp-f'); f.querySelector('span').className = dirty() ? 'dirty' : ''; f.querySelector('span').textContent = dirty() ? '저장 안 한 변경 있음' : '변경 없음'; f.querySelector('button').disabled = !dirty(); };
   pan.addEventListener('input', e => { if (e.target.dataset.w === 'nt') { const t = tabOf(cur()), i = +e.target.dataset.i; t.notes[i] = e.target.value; if (e.target.value.trim() && !t.picked.includes(i)) { t.picked.push(i); const row = e.target.closest('.wp-row'); row.classList.add('ck'); row.querySelector('input').checked = true; } return foot(); } if (e.target.dataset.w === 'memo') { tabOf(cur()).memo = e.target.value; const f = pan.querySelector('.wp-f'); f.querySelector('span').className = dirty() ? 'dirty' : ''; f.querySelector('span').textContent = dirty() ? '저장 안 한 변경 있음' : '변경 없음'; f.querySelector('button').disabled = !dirty(); } });
   addEventListener('keydown', e => { if (e.key === 'Escape' && open) { if (e.target.dataset && e.target.dataset.w === 'nt') { openNote.delete(cur() + ':' + e.target.dataset.i); return paint(); } setOpen(false); } });
-  addEventListener('hashchange', () => { if (hashKey()) { dispatchEvent(new HashChangeEvent('hashchange')); return refresh(); } badge(); if (open) { if (isSp()) view = 'tab'; paint(); } });
+  addEventListener('hashchange', () => { badge(); if (open) { if (isSp()) view = 'tab'; paint(); } });
   new MutationObserver(badge).observe(document.getElementById('root') || document.body, { childList: true });
 
   try { saved = JSON.parse(localStorage.getItem(LS)) || saved; } catch (e) { }
   badge();
   // 처음 열 때: 로컬 서버 wishlist.json(있으면) → 클라우드 차례로 받아요
-  const fileFirst = OFF ? Promise.resolve() : fetch('/api/wishlist', { cache: 'no-store' }).then(r => r.json()).then(j => { if (j && j.tabs && !lsGet(PEND_LS) && (!hasAny(saved) || !key())) { saved = j; lsSet(LS, j); } badge(); }).catch(() => { });
+  const fileFirst = OFF ? Promise.resolve() : fetch('/api/wishlist', { cache: 'no-store' }).then(r => r.json()).then(j => { if (j && j.tabs && !lsGet(PEND_LS) && !hasAny(saved)) { saved = j; lsSet(LS, j); } badge(); }).catch(() => { });
   fileFirst.then(refresh);
   addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   addEventListener('online', refresh);

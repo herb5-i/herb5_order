@@ -4,14 +4,15 @@
 // 거래처 데이터는 받지 않아요(아래 검사에서 크기 · 모양을 막고, 앱도 후보 JSON만 보내요).
 //
 // 주소
-//   GET  /health                     → {ok:true}  (키 없이 · 살아 있는지만)
-//   GET  /wish/:app                  → {app, rev, at, by, data}   (키 필요)
-//   PUT  /wish/:app  {base, data, by} → {app, rev, at}            (키 필요)
+//   GET  /health                     → {ok:true}
+//   GET  /wish/:app                  → {app, rev, at, by, data}
+//   PUT  /wish/:app  {base, data, by} → {app, rev, at}   (허용한 곳에서 연 앱만)
 //        base(마지막으로 받은 rev)가 지금 rev와 다르면 409 + 지금 값 → 앱이 합쳐서 다시 보내요
-//   GET  /wish/:app/days             → 날마다 남긴 백업 날짜 목록 (키 필요)
-//   GET  /wish/:app/day/:YYYY-MM-DD  → 그날 백업 (키 필요)
+//   GET  /wish/:app/days             → 날마다 남긴 백업 날짜 목록 
+//   GET  /wish/:app/day/:YYYY-MM-DD  → 그날 백업
 //
-// 키: 요청 머리 X-Wish-Key (Secret WISH_KEY와 같아야 해요)
+// 공유 키 없음(허브아이 ERP 메모처럼): 저장은 ALLOWED_ORIGINS에서 연 앱만 · 한 IP 1분에 30번까지(LIMIT) · 크기 검사
+// 주소를 아는 사람은 읽을 수 있어요 — 그래서 기능 후보 JSON만 저장하고 거래처 데이터는 받지 않아요
 // KV(WISH): 'cur:<app>' = 지금 값 · 'day:<app>:<YYYY-MM-DD>' = 그날 처음 저장 직전 값(30일)
 // KV 쓰기 아끼기: 바뀐 게 없으면 안 쓰고, 앱은 고친 뒤 2초 모아서 한 번만 보내요(무료 요금제 하루 1,000번)
 
@@ -47,10 +48,6 @@ async function route(req, env) {
   const app = m[1];
   if (!APPS.includes(app)) return json({ error: 'bad_app', apps: APPS }, 400);
 
-  if (!env.WISH_KEY) return json({ error: 'no_server_key', msg: 'Secret WISH_KEY가 아직 없어요' }, 500);
-  if (!(await keyOk(req.headers.get('X-Wish-Key') || '', env.WISH_KEY))) {
-    return json({ error: 'bad_key' }, 401);
-  }
 
   if (m[2] === 'days' && req.method === 'GET') {
     const list = await env.WISH.list({ prefix: `day:${app}:` });
@@ -68,6 +65,11 @@ async function route(req, env) {
   }
 
   if (req.method === 'PUT' || req.method === 'POST') {
+    if (!originOk(req, env)) return json({ error: 'origin', msg: '허용한 곳에서 연 앱만 저장할 수 있어요' }, 403);
+    if (env.LIMIT) {
+      const { success } = await env.LIMIT.limit({ key: req.headers.get('CF-Connecting-IP') || 'x' });
+      if (!success) return json({ error: 'rate', msg: '잠깐 뒤에 다시 저장해 주세요' }, 429);
+    }
     const len = Number(req.headers.get('Content-Length') || 0);
     if (len > MAX_BYTES) return json({ error: 'too_big' }, 413);
     const text = await req.text();
@@ -120,33 +122,24 @@ function json(obj, status = 200, extra = {}) {
 }
 
 // 허용할 출처: ALLOWED_ORIGINS(쉼표로 구분). 'null'을 넣으면 파일로 연 HTML(file://)도 돼요.
-function corsHeaders(req, env) {
+function originOk(req, env) {
   const origin = req.headers.get('Origin') || '';
   const list = String(env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
-  const ok = list.includes('*') || list.includes(origin) ||
-    list.some(o => o.endsWith(':*') && origin.startsWith(o.slice(0, -1)));
+  return !!origin && (list.includes('*') || list.includes(origin) ||
+    list.some(o => o.endsWith(':*') && origin.startsWith(o.slice(0, -1))));
+}
+
+function corsHeaders(req, env) {
+  const origin = req.headers.get('Origin') || '';
+  const ok = originOk(req, env);
   const h = {
     'Access-Control-Allow-Methods': 'GET, PUT, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Wish-Key',
+    'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin',
   };
   if (ok && origin) h['Access-Control-Allow-Origin'] = origin;
   return h;
-}
-
-// 키 비교: 길이 · 내용이 달라도 걸리는 시간이 같게(해시끼리 비교)
-async function keyOk(given, real) {
-  if (!given) return false;
-  const enc = new TextEncoder();
-  const [a, b] = await Promise.all([
-    crypto.subtle.digest('SHA-256', enc.encode(given)),
-    crypto.subtle.digest('SHA-256', enc.encode(real)),
-  ]);
-  const x = new Uint8Array(a), y = new Uint8Array(b);
-  let d = 0;
-  for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i];
-  return d === 0;
 }
 
 // 후보 JSON 모양 검사: 너무 깊거나 · 너무 많거나 · 너무 긴 글은 막아요

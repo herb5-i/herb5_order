@@ -11,6 +11,9 @@
     // 앱을 여는 주소(쉼표로 구분). "null" = 파일로 연 공유 HTML(file://)
     // 로컬 서버 포트가 바뀌어도 되게 http://localhost:* 처럼 끝에 :* 를 쓸 수 있어요
     "ALLOWED_ORIGINS": "null,http://localhost:*,http://127.0.0.1:*"
-  }
-  // 공유 키는 여기 적지 말고 `npx wrangler secret put WISH_KEY` 로 넣어요
+  },
+  // 저장은 한 IP가 1분에 30번까지 (공유 키 없이 쓰니 막 쓰기 방지)
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }
+  ]
 }
