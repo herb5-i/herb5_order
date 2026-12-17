@@ -1,0 +1,16 @@
+{
+  // 기능 후보 저장 워커 — 배포 순서는 ../README.md
+  "name": "wish-store",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [
+    // `npx wrangler kv namespace create WISH` 로 받은 id를 넣어요
+    { "binding": "WISH", "id": "여기에_KV_ID" }
+  ],
+  "vars": {
+    // 앱을 여는 주소(쉼표로 구분). "null" = 파일로 연 공유 HTML(file://)
+    // 로컬 서버 포트가 바뀌어도 되게 http://localhost:* 처럼 끝에 :* 를 쓸 수 있어요
+    "ALLOWED_ORIGINS": "null,http://localhost:*,http://127.0.0.1:*"
+  }
+  // 공유 키는 여기 적지 말고 `npx wrangler secret put WISH_KEY` 로 넣어요
+}
