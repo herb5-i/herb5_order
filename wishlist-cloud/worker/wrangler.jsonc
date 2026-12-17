@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   "kv_namespaces": [
     // `npx wrangler kv namespace create WISH` 로 받은 id를 넣어요
-    { "binding": "WISH", "id": "여기에_KV_ID" }
+    { "binding": "WISH", "id": "38bf5117ad6d4493a7f114045ae30570" }
   ],
   "vars": {
     // 앱을 여는 주소(쉼표로 구분). "null" = 파일로 연 공유 HTML(file://)

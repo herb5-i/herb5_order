@@ -24,7 +24,14 @@ client/wish-cloud.js       앱 쪽 저장 칸 (wishlist.js보다 먼저 불러�
 - 백업: 그날 처음 저장할 때 바뀌기 전 값을 `day:<앱>:<날짜>`로 30일 남겨요. 잘못 지웠으면 `GET /wish/<앱>/days` → `/wish/<앱>/day/2026-12-17`로 꺼내서 불러오기 하면 돼요.
 - 무료 요금제 KV 쓰기 하루 1,000번: 고친 뒤 2초 모아서 한 번만 보내고, 바뀐 게 없으면 쓰지 않아요. 다른 사람 변경 확인은 1분마다 '읽기'만 해요.
 
-## 배포 순서 (직접 하실 것)
+## 지금 상태 (2026-12-17, Claude가 올림)
+
+- 워커 `wish-store` → https://wish-store.lemontea9605.workers.dev
+- KV `wish-store` (id `38bf5117ad6d4493a7f114045ae30570`, `wrangler.jsonc`에 넣어 둠)
+- 공유 키 `WISH_KEY`는 Secret으로만 넣었어요 — 키는 대화로만 받았어요(여기 적지 않아요)
+- 고친 뒤 다시 올릴 때는 아래 5번 `npx wrangler deploy`만 하면 돼요
+
+## 배포 순서 (처음부터 직접 할 때)
 
 PC에 Node.js가 있으면 돼요. `worker` 폴더에서:
 
@@ -74,7 +81,7 @@ wishlist.js 안에서 바꿀 곳은 세 군데예요:
 // 1) 맨 위 — 앱마다 app만 다르게
 const WISH = WishCloud.create({
   app: 'herb-order',                                 // ERP는 'sengif-erp'
-  url: 'https://wish-store.<계정>.workers.dev',
+  url: 'https://wish-store.lemontea9605.workers.dev',
   lsKey: '지금 wishlist.js가 쓰는 localStorage 이름',  // 예전 브라우저 저장분을 그대로 이어받아요
   localApi: '/api/wishlist',                         // 파일로 열면 저절로 건너뛰어요
 });
