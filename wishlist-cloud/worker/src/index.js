@@ -11,6 +11,9 @@
 //   GET  /wish/:app/days             → 날마다 남긴 백업 날짜 목록 
 //   GET  /wish/:app/day/:YYYY-MM-DD  → 그날 백업
 //
+// 앱 화면(비밀 주소): GET /v/<SITE_TOKEN>/ = 두 앱 나란히 보기 · /order = 주문앱 · /erp = ERP
+//   SITE_TOKEN은 Secret(코드 · 저장소에 안 적어요). 틀리면 404. 페이지 HTML은 KV 'page:side|order|erp'
+//   올리기: PUT /v/<SITE_TOKEN>/_up/<side|order|erp> (HTML 본문) — 실제 거래처 데이터라 저장소엔 안 올려요
 // 공유 키 없음(허브아이 ERP 메모처럼): 저장은 ALLOWED_ORIGINS에서 연 앱만 · 한 IP 1분에 30번까지(LIMIT) · 크기 검사
 // 주소를 아는 사람은 읽을 수 있어요 — 그래서 기능 후보 JSON만 저장하고 거래처 데이터는 받지 않아요
 // KV(WISH): 'cur:<app>' = 지금 값 · 'day:<app>:<YYYY-MM-DD>' = 그날 처음 저장 직전 값(30일)
@@ -42,6 +45,7 @@ async function route(req, env) {
   const p = url.pathname.replace(/\/+$/, '');
 
   if (p === '/health' || p === '') return json({ ok: true, apps: APPS });
+  if (p.startsWith('/v/')) return site(req, env, url);
 
   const m = p.match(/^\/wish\/([a-z0-9-]+)(?:\/(days|day)(?:\/(\d{4}-\d{2}-\d{2}))?)?$/);
   if (!m) return json({ error: 'not_found' }, 404);
@@ -122,8 +126,42 @@ function json(obj, status = 200, extra = {}) {
 }
 
 // 허용할 출처: ALLOWED_ORIGINS(쉼표로 구분). 'null'을 넣으면 파일로 연 HTML(file://)도 돼요.
+const PAGES = ['side', 'order', 'erp'];
+async function site(req, env, url) {
+  const nf = () => new Response('not found', { status: 404 });
+  const m = url.pathname.match(/^\/v\/([^/]+)(\/.*)?$/);
+  if (!m || !env.SITE_TOKEN || !(await same(m[1], env.SITE_TOKEN))) return nf();
+  const rest = m[2] || '';
+  if (!rest) return new Response(null, { status: 302, headers: { Location: url.pathname + '/' } });
+  const up = rest.match(/^\/_up\/(side|order|erp)$/);
+  if (up && req.method === 'PUT') {
+    const html = await req.text();
+    if (!/^\s*<!doctype html/i.test(html)) return json({ error: 'not_html' }, 400);
+    await env.WISH.put('page:' + up[1], html);
+    return json({ ok: true, page: up[1], bytes: html.length });
+  }
+  const name = rest === '/' ? 'side' : rest.replace(/^\/|\/$/g, '');
+  if (req.method !== 'GET' || !PAGES.includes(name)) return nf();
+  const html = await env.WISH.get('page:' + name);
+  if (!html) return nf();
+  return new Response(html, { headers: {
+    'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'SAMEORIGIN',
+  } });
+}
+
+// 길이 · 내용이 달라도 걸리는 시간이 같게 비교
+async function same(a, b) {
+  const enc = new TextEncoder();
+  const [x, y] = await Promise.all([a, b].map(v => crypto.subtle.digest('SHA-256', enc.encode(v))));
+  const p = new Uint8Array(x), q = new Uint8Array(y); let d = 0;
+  for (let i = 0; i < p.length; i++) d |= p[i] ^ q[i];
+  return d === 0;
+}
+
 function originOk(req, env) {
   const origin = req.headers.get('Origin') || '';
+  if (origin && origin === new URL(req.url).origin) return true;   // 이 워커가 보여 준 앱 화면
   const list = String(env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
   return !!origin && (list.includes('*') || list.includes(origin) ||
     list.some(o => o.endsWith(':*') && origin.startsWith(o.slice(0, -1))));

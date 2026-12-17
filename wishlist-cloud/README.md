@@ -34,6 +34,19 @@ worker/src/index.js        워커 코드
 - **공유 키 없음**(2026-12-17 사용자 요청 · 허브아이 ERP 메모처럼): 저장은 허용한 곳(파일로 연 HTML · localhost)에서 연 앱만, 한 IP가 1분에 30번까지
 - 고친 뒤 다시 올릴 때는 아래 5번 `npx wrangler deploy`만 하면 돼요
 
+## 앱 화면 인터넷 주소 (2026-12-17 사용자 요청)
+
+- 주소는 `https://wish-store.lemontea9605.workers.dev/v/<비밀 글자>/` 꼴이에요. 비밀 글자는 Secret `SITE_TOKEN`에만 있고 여기엔 안 적어요(사용자에게 대화로만).
+  - `/v/<비밀>/` = 두 앱 나란히 보기 · `/v/<비밀>/order` = 주문앱만 · `/v/<비밀>/erp` = ERP만
+  - 비밀 글자가 틀리면 404. 검색에 안 나오게 noindex. 휴대폰(≤820px)은 위아래로 나란히.
+- 실제 거래처 데이터(휴대폰 번호 · 주소 포함)가 그대로 들어 있어요(사용자가 '그대로 올리기'를 골랐어요). 주소를 받은 사람은 다 볼 수 있어요.
+- 페이지 HTML은 KV `page:side|order|erp`에 있어요(저장소엔 안 올려요). 앱을 고쳤으면:
+  ```bash
+  curl -X PUT --data-binary @나란히보기.html https://wish-store.lemontea9605.workers.dev/v/<비밀>/_up/side
+  ```
+  (`order` · `erp`도 같은 방법, 각 앱 HTML 하나짜리 파일)
+- 주소를 바꾸고 싶으면 Secret `SITE_TOKEN`을 새 글자로 바꾸면 예전 주소는 바로 막혀요.
+
 ## 배포 순서 (처음부터 직접 할 때)
 
 PC에 Node.js가 있으면 돼요. `worker` 폴더에서:
