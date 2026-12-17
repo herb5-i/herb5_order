@@ -1,13 +1,16 @@
 # 기능 후보 → Cloudflare 저장
 
 herb-order(거래처용 주문앱)와 sengif-erp(사무실용 ERP) 데모의 **＋ 기능 후보** 패널에서 고른 기능 · 메모만 Cloudflare에 모아요.
-거래처 데이터는 올리지 않아요. 앱은 후보 JSON만 보내고, 워커도 크기 · 모양 검사로 큰 데이터를 막아요.
+거래처 데이터는 올리지 않아요. 패널이 저장하는 후보 JSON만 보내고, 워커도 크기 · 모양 검사로 큰 데이터를 막아요.
 
 ```
-worker/wrangler.jsonc      워커 설정 (KV id만 넣으면 돼요)
+client/wishlist.js         바뀐 기능 후보 패널 — 두 앱의 js/wishlist.js를 이걸로 바꾸면 끝 (두 앱 같은 파일)
+worker/wrangler.jsonc      워커 설정
 worker/src/index.js        워커 코드
-client/wish-cloud.js       앱 쪽 저장 칸 (wishlist.js보다 먼저 불러와요)
 ```
+
+공유 HTML(나란히 보기)을 다시 만들 때도 이 wishlist.js가 들어가면 돼요. 저장 주소는 파일 안에 들어 있어요
+(`https://wish-store.lemontea9605.workers.dev`, 바꾸려면 wishlist.js보다 먼저 `window.WISH_CLOUD = '주소'`).
 
 ## 어떻게 움직여요
 
@@ -65,46 +68,17 @@ PC에 Node.js가 있으면 돼요. `worker` 폴더에서:
 
 처음 연결하면 **그 브라우저에 있던 후보(없으면 로컬 서버의 wishlist.json)를 한 번 올려요.** 두 곳에 따로 쌓인 게 있으면, 한 곳에서 먼저 연결한 뒤 다른 곳은 '불러오기'(합치기)로 넣으면 둘 다 살아요.
 
-## wishlist.js에 붙이기
+## 패널에서 달라진 것
 
-`wish-cloud.js`를 `wishlist.js` 바로 앞에 불러와요(공유 HTML 하나로 만들 때도 이 파일 내용을 그 앞에 그대로 넣어요).
-
-```html
-<script src="js/wish-cloud.js"></script>
-<script src="js/wish-ideas.js"></script>
-<script src="js/wishlist.js"></script>
-```
-
-wishlist.js 안에서 바꿀 곳은 세 군데예요:
-
-```js
-// 1) 맨 위 — 앱마다 app만 다르게
-const WISH = WishCloud.create({
-  app: 'herb-order',                                 // ERP는 'sengif-erp'
-  url: 'https://wish-store.lemontea9605.workers.dev',
-  lsKey: '지금 wishlist.js가 쓰는 localStorage 이름',  // 예전 브라우저 저장분을 그대로 이어받아요
-  localApi: '/api/wishlist',                         // 파일로 열면 저절로 건너뛰어요
-});
-
-// 2) 불러오기 — 예전 fetch('/api/wishlist') / localStorage 읽기 자리
-state = (await WISH.load()) || 빈_상태;
-WISH.onRemote(d => { state = d; 패널_다시_그리기(); });  // 다른 사람이 고친 게 들어오면
-
-// 3) 저장하기 — 예전 저장 함수 안을 이 한 줄로
-WISH.save(state);
-
-// (패널 머리에 상태 배지) ☁ 클라우드 저장 · 💾 이 브라우저에만 · 🔑 키 넣기
-패널머리.appendChild(WISH.badge());
-
-// 내보내기 · 불러오기 버튼은 그대로 두거나 이걸로
-WISH.exportFile();                 // wishlist-herb-order.json 내려받기
-await WISH.importFile(file);       // 지금 것과 합치기 ('replace'를 두 번째로 주면 바꾸기)
-```
+- 아래 줄에 **🔑 / ☁ 버튼**이 생겼어요. 🔑 = 아직 이 기기에만 저장 중(키 없음 · 키 틀림 · 연결 안 됨), ☁ = 클라우드에 모이는 중. 누르면 공유 키를 넣어요.
+- 저장하면 '☁ 클라우드에 저장했어요' / '다른 곳에서 고친 것과 합쳐서 저장했어요' / '이 브라우저에 저장했어요…'가 떠요.
+- 패널을 열 때 · 창으로 돌아올 때 · 인터넷이 다시 될 때 클라우드에서 새로 받아요. 패널에서 고치는 중이었으면 고친 것과 합쳐요.
+- 처음 키를 넣은 브라우저에 예전에 고른 것이 있으면 클라우드 것과 합쳐서 올려요(지워지지 않아요).
+- 내보내기 · 불러오기는 그대로예요.
+- 알아 둘 것: Cloudflare 저장은 바뀐 내용이 다른 지역에 퍼지는 데 길게는 1분쯤 걸려요. 두 사람이 1분 안에 거의 동시에 저장하면 드물게 한쪽 것이 빠질 수 있어요(이럴 땐 다시 체크하고 저장하면 돼요). 날마다 백업도 남아요.
 
 ## 확인한 것
 
-- 워커: 키 없음 · 틀린 키(401), 없는 앱(400), 너무 긴 메모(400), CORS(`null` · `localhost:아무 포트` 허용, 다른 사이트 막음)
-- 두 브라우저가 동시에 체크 · 메모를 고쳐도 둘 다 살아남는지, 연결 끊긴 동안 고친 뒤 다시 열면 합쳐지는지, 브라우저에 있던 예전 후보가 처음 한 번 올라가는지, 바뀐 게 없으면 KV에 안 쓰는지
-- `wrangler deploy --dry-run` 통과
-
-실제 Cloudflare에 올린 상태와, 진짜 wishlist.js에 붙인 상태는 아직 확인하지 못했어요.
+- 가짜 저장 서버 + 브라우저 두 개로 17가지: 키 없을 때 이 기기에만 · 틀린 키 🔑 · #wishkey로 키 넣기 · 예전 것 처음 올리기 · 다른 브라우저에서 보이기 · 동시에 고친 것 합치기(체크 · 빼기 · 메모) · 연결 끊긴 동안 고친 것 나중에 합치기 · 두 앱 연동 · 홈 화면 칸과 요청 메모 · 바뀐 것 없으면 저장 안 하기
+- 진짜 Cloudflare에서: 공유 HTML(파일로 엶) 안의 주문앱 · ERP가 각각 따로 저장되는 것 → 확인 후 시험 데이터는 지웠어요
+- 휴대폰 폭 320 · 360 · 390에서 아래 줄이 넘치지 않는지
