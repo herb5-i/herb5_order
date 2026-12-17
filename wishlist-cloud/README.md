@@ -45,6 +45,7 @@ worker/src/index.js        워커 코드
   curl -X PUT --data-binary @나란히보기.html https://wish-store.lemontea9605.workers.dev/v/<비밀>/_up/side
   ```
   (`order` · `erp`도 같은 방법, 각 앱 HTML 하나짜리 파일)
+- 나란히 보기는 앱을 srcdoc로 열어요. srcdoc 안 링크(#/order)는 바깥 페이지 주소로 열려서 나란히 보기가 안에 또 열렸어요(2026-12-17 '주문 탭을 누르면 ERP가 떠요') → `load()`가 앱 `<head>`에 HASHFIX 스크립트를 넣어 `#` 링크는 앱 안에서 주소 뒤만 바꿔요. blob 주소로 여는 건 파일로 열 때 저장소(localStorage)가 막혀서 안 돼요.
 - 주소를 바꾸고 싶으면 Secret `SITE_TOKEN`을 새 글자로 바꾸면 예전 주소는 바로 막혀요.
 
 ## 배포 순서 (처음부터 직접 할 때)
