@@ -1,0 +1,33 @@
+// 미리보기 모양 만드는 도우미 — 후보마다 이걸로 예시 칸을 적어요 (예시 이름 · 숫자는 모두 지어낸 것)
+//   후보 하나 = [칸, 칸, ...] 또는 { ti: 제목, at: 'float' | 'theme:dark|big|mon', t: 보일 탭, dot: 점 찍을 탭, wide: 1, p: [칸...] }
+window.WPVH = {
+  note: (x, tone, ic, b, ti) => ({ k: 'note', x, tone, ic, b, ti }),
+  kpi: (...v) => ({ k: 'kpi', v }),
+  list: (r, o) => ({ k: 'list', r, ...(o || {}) }),
+  bars: (r, u, h) => ({ k: 'bars', r, u, h }),
+  cols: (r, o) => ({ k: 'cols', r, ...(o || {}) }),
+  line: (v, o) => ({ k: 'line', v, ...(o || {}) }),
+  donut: (r, c) => ({ k: 'donut', r, c }),
+  table: (c, r, o) => ({ k: 'table', c, r, ...(o || {}) }),
+  chips: (c, on, h) => ({ k: 'chips', c, on, h }),
+  btns: (...b) => ({ k: 'btns', b }),
+  form: (f, b) => ({ k: 'form', f, b }),
+  toggles: r => ({ k: 'toggles', r }),
+  steps: (s, at) => ({ k: 'steps', s, at }),
+  cal: o => ({ k: 'cal', ...o }),
+  push: (ti, x, ap, tm) => ({ k: 'push', ti, x, ap, tm }),
+  timer: (x, sec, s) => ({ k: 'timer', x, sec, s }),
+  heat: (rows, cols, v, h) => ({ k: 'heat', rows, cols, v, h }),
+  search: (ph, q, r) => ({ k: 'search', ph, q, r }),
+  prog: (l, p, s, t, goal) => ({ k: 'prog', l, p, s, t, goal }),
+  kv: r => ({ k: 'kv', r }),
+  tiles: r => ({ k: 'tiles', r }),
+  img: (n, x, nav) => ({ k: 'img', n, x, nav }),
+  qr: (ti, x) => ({ k: 'qr', ti, x }),
+  keys: r => ({ k: 'keys', r }),
+  diff: r => ({ k: 'diff', r }),
+  text: x => ({ k: 'text', x }),
+  flow: (r, at) => ({ k: 'flow', r, at }),
+  // 다음 시간(초) — 오늘 h시 m분까지, 지났으면 내일
+  until: (h, m) => { const n = new Date(), t = new Date(n); t.setHours(h, m || 0, 0, 0); if (t <= n) t.setDate(t.getDate() + 1); return Math.round((t - n) / 1000); },
+};
