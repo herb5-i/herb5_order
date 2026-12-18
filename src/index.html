@@ -4078,6 +4078,26 @@ html.dark .csd-s.need{background:#2e2512;color:#f2a600}html.dark .csd-s.human{ba
 .csd-seg button.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
 .csd-seg button.rec::after{content:"AI 추천";position:absolute;top:-8px;right:4px;font-size:10px;font-weight:800;background:#b86b00;color:#fff;border-radius:6px;padding:0 5px;line-height:15px}
 .csd-seg button:disabled{cursor:default}
+.csd-av.call{background:#2f6fd0}
+.csd-ring{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#eaf2ff;border:2px solid #2f6fd0;animation:csdring 1.2s ease-in-out infinite}html.dark .csd-ring{background:#142338}
+@keyframes csdring{50%{box-shadow:0 0 0 5px rgba(47,111,208,.18)}}@media(prefers-reduced-motion:reduce){.csd-ring{animation:none}}
+.csd-ri{font-size:24px;flex:none}.csd-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--mute)}.csd-rt>b{font-size:15.5px;color:var(--ink)}.csd-rt b{color:var(--ink)}
+.csd-ring .btn{flex:none}
+@media(max-width:430px){.csd-ring{flex-wrap:wrap;gap:6px 10px}.csd-ring .btn{flex:1 1 100%}.csd-rt>b{font-size:14.5px}}
+.csd-call{align-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--mute);text-align:center}.csd-call b{color:var(--ink);font-size:14px}
+.csd-call.ring{border:2px solid #2f6fd0}.csd-call.miss b{color:var(--bad,#b3261e)}
+.csd-cus h5{margin:12px 0 6px;font-size:13px;color:var(--mute)}.csd-cus h5 small{font-weight:400}
+.csd-auto{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--acc);background:var(--acc2);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.csd-ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.csd-ch b{font-size:16px}.csd-ch small{color:var(--mute)}
+.csd-gb{font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap;background:var(--acc2);color:var(--acc)}.csd-gb.g-vip{background:#f3e8ff;color:#7b3fc4}html.dark .csd-gb.g-vip{background:#2b1d3d;color:#c9a2ff}
+.csd-st4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}.csd-st4 span{display:flex;flex-direction:column;background:var(--bg);border-radius:10px;padding:6px 9px;font-size:12px;color:var(--mute)}.csd-st4 b{font-size:14px;color:var(--ink)}
+.csd-note{margin:8px 0 0;font-size:13px;background:var(--warnbg,#fff5e5);border-radius:10px;padding:6px 9px}.csd-note.pr{background:#eaf2ff}html.dark .csd-note.pr{background:#142338}
+.csd-now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px}.csd-now small,.csd-now em{grid-column:2;color:var(--mute);font-size:12.5px;font-style:normal}.csd-now em{color:#2f6fd0;font-weight:700}html.dark .csd-now em{color:#79a8ff}
+.csd-mute{margin:0;font-size:13px;color:var(--mute)}
+.csd-ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.csd-ol li{display:grid;grid-template-columns:42px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}.csd-ol li:last-child{border-bottom:0}
+.csd-ol time{color:var(--mute);font-size:12px}.csd-ol span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.csd-ol em{font-style:normal;white-space:nowrap}.csd-ol i{font-style:normal;font-size:11.5px;color:var(--mute);white-space:nowrap}.csd-ol i.on{color:#2f6fd0;font-weight:800}
+.csd-nf{display:flex;flex-direction:column;gap:2px;background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;padding:10px;font-size:13px;color:var(--mute)}.csd-nf b{color:var(--ink);font-size:14px}
+.csd-fq{display:flex;gap:6px}.csd-fq input{flex:1;min-width:0}
 .csd-lock{font-size:13px;color:#b86b00;background:#fff5e5;border-radius:10px;padding:8px 10px;margin:10px 0 0}html.dark .csd-lock{background:#2e2512;color:#f2a600}
 .csd-tl{list-style:none;margin:0;padding:0;font-size:13px}.csd-tl li{display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}.csd-tl li:last-child{border-bottom:0}.csd-tl time{color:var(--mute);white-space:nowrap}
 .crm-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.crm-tabs::-webkit-scrollbar{display:none}
@@ -13659,13 +13679,33 @@ function tblCrm() {
 // 손님용 AI 상담사(쇼핑몰 · 톡톡 · 문자)를 연결하면 상담이 여기에 모여요. 지금은 연결 전이라 [예시 보기]로 모양만 볼 수 있어요.
 // 설정은 공용 규칙 rules.csai {on, auto, dayMax, notify, within, photo, ch:{mall,talk,sms}} — 관리자만 고쳐요.
 let csdEx = false, csdSel = 0, csdF = 'open', csdCh = 'all', csdMob = 'list', csdSet = false, csdDec = {};
-const CSD_CH = { mall: '쇼핑몰', talk: '톡톡', sms: '문자' }, CSD_ST = { need: '확인 필요', human: '상담원 요청', doing: '처리 중', done: '처리 완료' };
+const CSD_CH = { call: '전화', sms: '문자', mall: '쇼핑몰', talk: '톡톡' }, CSD_ST = { need: '확인 필요', human: '상담원 요청', doing: '처리 중', done: '처리 완료' };
 const CSD_ACT = ['재배송', '환불', '교환', '반품 받기', '취소 승인', '답만 하기'];
 const CSD_DEF = { on: false, auto: 'take', dayMax: 200, notify: 'bell', within: '받은 날', photo: true, ch: { mall: true, talk: false, sms: false } };
 const csdCfg = () => Object.assign({}, CSD_DEF, rules.csai || {}, { ch: Object.assign({}, CSD_DEF.ch, (rules.csai || {}).ch || {}) });
 const csdAdm = () => !document.body.classList.contains('is-guest');
 let CSD_EX = null;
+// 휴대폰 상담(사용자 요청 2026-12-18 미리보기): 전화 · 문자가 오면 그 번호로 카페24 주문을 찾아 손님 · 주문 기록을 옆 칸에 띄워요 (cus · ords · now · iss — 지금은 예시)
 function csdExData() { if (CSD_EX) return CSD_EX; return CSD_EX = [
+  { id: 11, ch: 'call', ring: 1, name: '정*희', p4: '5678', tel: '010-****-5678', st: 'need', kind: '걸려 온 전화', tm: '지금',
+    cus: { g: 'vip', since: '2024년 3월', cnt: 14, tot: '412,300원', cyc: '보통 3주마다', last: '12/16(수)', memo: '애플민트는 늘 큰 잎으로 · 오후에만 통화 돼요', prom: '' },
+    now: [['20261216-0000812', '애플민트 100g × 2 · 로즈마리 100g × 1', '배송중', '한진 예시 512-3344-7788', '내일 12/19(토) 도착 예정']],
+    ords: [['12/16', '애플민트 100g × 2 외 1', '24,700원', '배송중'], ['11/25', '식용꽃 혼합 30송이 × 1', '13,900원', '배송완료'], ['11/04', '애플민트 100g × 2', '15,800원', '배송완료'], ['10/14', '타임 50g × 1 외 2', '21,400원', '배송완료'], ['09/22', '애플민트 200g × 1', '14,900원', '배송완료']],
+    iss: [['10/15', '택배 사고 · 재배송함']], items: '', ord: '', pay: '', ost: '', trk: '',
+    sum: '지금 전화가 오고 있어요. 이틀 전 주문(애플민트 · 로즈마리)이 배송중이라 도착 날짜를 물어볼 가능성이 커요.', rec: '답만 하기', why: ['배송중인 주문 1건 · 내일 도착 예정', '평소 3주마다 사는 단골 · 14번째 주문', '10월에 택배 사고가 한 번 있었어요'], draft: '',
+    msgs: [['call', '📞 걸려 오는 중…', '지금', 'ring']], log: [['지금', '전화 옴 (번호로 손님 찾음 · 14번 주문한 단골)']], ai: false },
+  { id: 12, ch: 'sms', name: '김*수', p4: '1234', tel: '010-****-1234', st: 'need', kind: '문자 문의', tm: '10:42',
+    cus: { g: 'reg', since: '2025년 8월', cnt: 6, tot: '98,400원', cyc: '보통 한 달마다', last: '11/30(월)', memo: '', prom: '12/20(일) 식용꽃 재입고 알려 드리기로 함' },
+    now: [],
+    ords: [['11/30', '식용꽃 혼합 30송이 × 1', '13,900원', '배송완료'], ['10/28', '식용꽃 혼합 30송이 × 2', '25,800원', '배송완료'], ['09/30', '비올라 50송이 × 1', '12,900원', '배송완료']],
+    iss: [], items: '', ord: '', pay: '', ost: '', trk: '',
+    sum: '식용꽃이 언제 다시 들어오는지 물어봤어요. 지난번에 재입고 때 알려 드리기로 약속한 손님이에요.', rec: '답만 하기', why: ['진행 중인 주문은 없어요', '12/20 재입고 알림 약속이 있어요', '식용꽃만 6번 산 손님'],
+    draft: '[허브아이] 안녕하세요 🌿 식용꽃 혼합은 12/20(일)에 다시 들어와요. 들어오면 바로 문자 드릴게요!',
+    msgs: [['call', '📞 못 받은 전화', '10:31', 'miss'], ['c', '안녕하세요 식용꽃 언제 다시 들어와요?', '10:42']], log: [['10:31', '못 받은 전화'], ['10:42', '손님 문자']], ai: false },
+  { id: 13, ch: 'sms', name: '모르는 번호', p4: '9988', tel: '010-****-9988', st: 'need', kind: '문자 문의', tm: '09:15', cus: null, now: [], ords: [], iss: [], items: '', ord: '', pay: '', ost: '', trk: '',
+    sum: '카페24에서 이 번호로 한 주문을 못 찾았어요. 받는 분 번호가 다르거나 처음 연락한 손님일 수 있어요.', rec: '답만 하기', why: ['이 번호로 찾은 주문이 없어요', '주문번호를 물어보면 찾을 수 있어요'],
+    draft: '[허브아이] 안녕하세요 🌿 주문하신 분 성함이나 주문번호를 알려 주시면 바로 확인해 드릴게요.',
+    msgs: [['c', '어제 주문했는데 오늘 보내주시나요?', '09:15']], log: [['09:15', '손님 문자 · 이 번호로 찾은 주문 없음']], ai: false },
   { id: 1, ch: 'talk', name: '김*수', p4: '1234', st: 'need', kind: '택배 사고', tm: '14:03', ord: '20261130-0000123', items: '식용꽃 혼합 30송이 × 1', pay: '11/30(월) 10:12 · 카드 · 13,900원', ost: '배송완료 · 12/1(화) 11:40 도착', trk: '예시 123-4567-8901', pics: 2,
     sum: '꽃잎 끝이 갈색으로 시들어서 왔대요. 사진 2장 있어요. 받은 날 바로 알렸어요.', rec: '재배송', why: ['받은 날 바로 알렸어요 (도착 2시간 뒤)', '사진 2장으로 시든 게 보여요', '지난 주문 6번 · 처음 문의'],
     draft: '안녕하세요, 허브아이예요 🌿\n받으신 식용꽃 상태가 좋지 않았다니 정말 죄송해요.\n확인해 보니 다시 보내 드릴게요. 내일 발송해서 모레 받으실 수 있어요.\n불편을 드려 죄송합니다 🙏',
@@ -13690,7 +13730,7 @@ function csdRender() {
   if (!F.find(c => c.id === csdSel)) csdSel = F.length ? F[0].id : 0;
   const cnt = k => L.filter(c => k === 'open' ? c.st !== 'done' : k === 'all' || c.st === k).length;
   const pills = [['open', '확인할 것'], ['need', '확인 필요'], ['human', '상담원 요청'], ['done', '처리 완료'], ['all', '전체']].map(([k, l]) => `<button type="button" class="csd-pill${csdF === k ? ' on' : ''}" data-csdf="${k}">${l} <b>${cnt(k)}</b></button>`).join('')
-    + '<span class="csd-sp"></span>' + [['all', '모든 채널'], ['mall', '쇼핑몰'], ['talk', '톡톡'], ['sms', '문자']].map(([k, l]) => `<button type="button" class="csd-pill${csdCh === k ? ' on' : ''}" data-csdc="${k}">${l}</button>`).join('');
+    + '<span class="csd-sp"></span>' + [['all', '모든 채널'], ['call', '전화'], ['sms', '문자'], ['mall', '쇼핑몰'], ['talk', '톡톡']].map(([k, l]) => `<button type="button" class="csd-pill${csdCh === k ? ' on' : ''}" data-csdc="${k}">${l}</button>`).join('');
   const chOn = Object.keys(CSD_CH).filter(k => cfg.ch[k]).map(k => CSD_CH[k]).join(' · ') || '없음';
   const head = `<div class="csd-top"><p class="csd-st">${cfg.on ? '🟢 손님 AI 상담 켜짐' : '⚪ 손님 AI 상담 꺼짐 · 아직 연결 전'} · 채널 ${esc(chOn)} · 하루 ${esc(cfg.dayMax)}번</p><span class="csd-sp"></span>
     <button type="button" class="btn sm${csdEx ? ' on' : ''}" data-csdex="1" aria-pressed="${csdEx}">${csdEx ? '예시 끄기' : '예시 보기'}</button>${adm ? `<button type="button" class="btn sm" data-csdset="1" aria-expanded="${csdSet}">⚙ 설정</button>` : ''}</div>`;
@@ -13705,29 +13745,43 @@ function csdRender() {
     <div class="csd-acts"><button type="button" class="btn sm" data-csdset="1">닫기</button><button type="button" class="btn sm pri" data-csdsave="1">저장</button></div><p class="msg" id="cs-msg"></p></div>` : '';
   if (!L.length) { box.innerHTML = head + set + `<div class="csd-empty"><b>아직 손님 상담이 없어요</b><p>손님용 AI 상담사(쇼핑몰 · 톡톡 · 문자)를 연결하면 상담이 여기에 모여요.<br>AI가 주문을 확인하고 접수한 취소 · 반품 · 교환 · 택배 사고를 여기서 보고 정해요.</p><button type="button" class="btn sm" data-csdex="1">예시로 미리 보기</button></div>`; return; }
   const c = L.find(x => x.id === csdSel), mob = matchMedia('(max-width:760px)').matches;
-  const list = `<div class="csd-box csd-list${mob && csdMob !== 'list' ? ' hidden' : ''}" aria-label="상담 목록">${F.length ? F.map(x => `<button type="button" class="csd-it${x.id === csdSel ? ' on' : ''}" data-csdsel="${x.id}"><span class="csd-av ${x.ch}">${CSD_CH[x.ch]}</span><span class="csd-t"><span class="csd-r1"><b>${esc(x.name)}</b><span class="csd-s ${x.st}">${CSD_ST[x.st]}</span><span class="csd-tm">${x.tm}</span></span><span class="csd-kind">${esc(x.kind)}</span><span class="csd-r2">${esc((x.msgs.filter(m => m[0] === 'c').slice(-1)[0] || ['', ''])[1])}</span></span></button>`).join('') : '<p class="csd-none">여기에 해당하는 상담이 없어요</p>'}</div>`;
+  const list = `<div class="csd-box csd-list${mob && csdMob !== 'list' ? ' hidden' : ''}" aria-label="상담 목록">${F.length ? F.map(x => `<button type="button" class="csd-it${x.id === csdSel ? ' on' : ''}" data-csdsel="${x.id}"><span class="csd-av ${x.ch}">${CSD_CH[x.ch]}</span><span class="csd-t"><span class="csd-r1"><b>${esc(x.name)}</b><span class="csd-s ${x.st}">${CSD_ST[x.st]}</span><span class="csd-tm">${x.tm}</span></span><span class="csd-kind">${esc(x.kind)}${x.cus ? ' · ' + CSD_G[x.cus.g][0] + ' 주문 ' + x.cus.cnt + '번' : x.tel ? ' · 처음 연락' : ''}</span><span class="csd-r2">${esc(x.ring ? '📞 지금 전화가 오고 있어요' : ((x.msgs.filter(m => m[0] === 'c' || m[0] === 'call').slice(-1)[0] || ['', ''])[1]))}</span></span></button>`).join('') : '<p class="csd-none">여기에 해당하는 상담이 없어요</p>'}</div>`;
   if (!c) { box.innerHTML = head + set + pillsWrap(pills) + `<div class="csd-grid">${list}</div>`; return; }
   const d = csdDec[c.id] || { act: c.rec, day: isoDate(new Date(Date.now() + 864e5)), amt: '', memo: '', reply: c.draft }, dis = adm ? '' : 'disabled', hideR = mob && csdMob === 'list' ? ' hidden' : '';
-  const thread = `<div class="csd-box csd-th${hideR}"><div class="csd-thh"><button type="button" class="csd-back" data-csdback="1" aria-label="목록으로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="csd-av ${c.ch}">${CSD_CH[c.ch]}</span><span class="csd-who"><b>${esc(c.name)}</b> <small>전화 뒤 ${c.p4} · ${CSD_CH[c.ch]}</small></span><span class="csd-s ${c.st}">${CSD_ST[c.st]}</span></div>
-    <div class="csd-msgs" id="csd-msgs">${c.msgs.map(m => m[0] === 'sys' ? `<div class="csd-sys">${esc(m[1])} · ${m[2]}</div>` : `<div class="csd-by${m[0] === 'c' ? '' : ' r'}">${m[0] === 'c' ? '손님' : m[0] === 'staff' ? '직원' : 'AI'} · ${m[2]}</div><div class="csd-m ${m[0]}">${esc(m[1])}${m[3] ? '<span class="csd-pics">' + '<i></i>'.repeat(c.pics || 1) + '</span>' : ''}</div>`).join('')}</div>
+  const thread = `<div class="csd-box csd-th${hideR}"><div class="csd-thh"><button type="button" class="csd-back" data-csdback="1" aria-label="목록으로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="csd-av ${c.ch}">${CSD_CH[c.ch]}</span><span class="csd-who"><b>${esc(c.name)}</b> <small>${c.tel ? '<span class="nw">' + esc(c.tel) + '</span>' : '전화 뒤 ' + c.p4} · ${CSD_CH[c.ch]}</small></span><span class="csd-s ${c.st}">${CSD_ST[c.st]}</span></div>
+    <div class="csd-msgs" id="csd-msgs">${c.msgs.map(m => m[0] === 'call' ? `<div class="csd-call ${m[3]}"><b>${esc(m[1])}</b><span>${m[2]}${m[3] === 'ring' ? ' · 옆 칸에 이 번호로 찾은 주문이 떠 있어요' : m[3] === 'miss' ? ' · 다시 걸어 주세요' : ''}</span></div>` : m[0] === 'sys' ? `<div class="csd-sys">${esc(m[1])} · ${m[2]}</div>` : `<div class="csd-by${m[0] === 'c' ? '' : ' r'}">${m[0] === 'c' ? '손님' : m[0] === 'staff' ? '직원' : 'AI'} · ${m[2]}</div><div class="csd-m ${m[0]}">${esc(m[1])}${m[3] ? '<span class="csd-pics">' + '<i></i>'.repeat(c.pics || 1) + '</span>' : ''}</div>`).join('')}</div>
     <div class="csd-reply"><div class="csd-aisw"><button type="button" class="csd-sw" data-csdai="1" role="switch" aria-checked="${c.ai}" aria-label="AI 자동 답" ${dis}></button><span>${c.ai ? 'AI가 손님에게 자동으로 답해요' : 'AI 멈춤 · 직원이 답해요'}</span></div>
     <div class="csd-rrow"><textarea id="csd-rp" rows="1" placeholder="${adm ? '손님에게 직접 답 보내기' : '게스트는 보기만 할 수 있어요'}" ${dis}></textarea><button type="button" class="btn pri" data-csdsend="1" ${dis}>보내기</button></div></div></div>`;
   const det = `<div class="csd-det${hideR}">
-    <div class="csd-box csd-p"><h4>🧾 손님 · 주문</h4><dl class="csd-kv"><dt>손님</dt><dd>${esc(c.name)} · 전화 뒤 ${c.p4}</dd><dt>주문</dt><dd>${esc(c.ord)}</dd><dt>상품</dt><dd>${esc(c.items)}</dd><dt>결제</dt><dd>${esc(c.pay)}</dd><dt>배송</dt><dd>${esc(c.ost)}</dd><dt>송장</dt><dd>${esc(c.trk)}</dd></dl></div>
+    ${c.tel ? csdCusCard(c) : ''}<div class="csd-box csd-p${c.tel ? ' hidden' : ''}"><h4>🧾 손님 · 주문</h4><dl class="csd-kv"><dt>손님</dt><dd>${esc(c.name)} · 전화 뒤 ${c.p4}</dd><dt>주문</dt><dd>${esc(c.ord)}</dd><dt>상품</dt><dd>${esc(c.items)}</dd><dt>결제</dt><dd>${esc(c.pay)}</dd><dt>배송</dt><dd>${esc(c.ost)}</dd><dt>송장</dt><dd>${esc(c.trk)}</dd></dl></div>
     <div class="csd-box csd-p"><h4>🤖 AI 요약 · 추천</h4><div class="csd-sum"><b>${esc(c.kind)}</b> · ${esc(c.sum)}<br><b>AI 추천: ${esc(c.rec)}</b><ul>${c.why.map(w => '<li>' + esc(w) + '</li>').join('')}</ul></div></div>
     <div class="csd-box csd-p"><h4>✅ 처리 정하기${adm ? '' : ' <span class="csd-s done">보기만</span>'}</h4>
-      <div class="csd-seg" role="radiogroup" aria-label="처리">${CSD_ACT.map(a => `<button type="button" role="radio" aria-checked="${d.act === a}" class="${d.act === a ? 'on' : ''}${a === c.rec && a !== '답만 하기' ? ' rec' : ''}" data-csdact="${a}" ${dis}>${a}</button>`).join('')}</div>
+      ${c.tel ? '' : `<div class="csd-seg" role="radiogroup" aria-label="처리">${CSD_ACT.map(a => `<button type="button" role="radio" aria-checked="${d.act === a}" class="${d.act === a ? 'on' : ''}${a === c.rec && a !== '답만 하기' ? ' rec' : ''}" data-csdact="${a}" ${dis}>${a}</button>`).join('')}</div>`}
       ${d.act === '재배송' ? `<div class="csd-g2"><label class="f">보낼 날<input type="date" id="csd-day" value="${d.day}" ${dis}></label><label class="f">보낼 상품<input id="csd-item" value="${esc(c.items)}" ${dis}></label></div>` : ''}
       ${d.act === '환불' ? `<div class="csd-g2"><label class="f">환불 금액<input id="csd-amt" inputmode="numeric" placeholder="예: 13900" value="${esc(d.amt)}" ${dis}></label><label class="f">방법<select ${dis}><option>결제한 방법으로</option><option>적립금</option></select></label></div>` : ''}
       ${d.act === '교환' ? `<label class="f">무엇으로 바꿔 드릴까요<input placeholder="예: 로즈마리 100g (큰 잎)" ${dis}></label>` : ''}
-      <label class="f">손님에게 보낼 답장 <small>(AI 초안 · 고칠 수 있어요)</small><textarea id="csd-rep" rows="4" ${dis}>${esc(d.reply)}</textarea></label>
+      <label class="f">${c.tel ? '문자로 보낼 답장' : '손님에게 보낼 답장'} <small>(AI 초안 · 고칠 수 있어요)</small><textarea id="csd-rep" rows="4" ${dis}>${esc(d.reply)}</textarea></label>
       <label class="f">직원 메모 <small>(손님에게 안 보여요)</small><textarea id="csd-memo" rows="2" placeholder="예: 내일 첫 상자로 재배송" ${dis}>${esc(d.memo)}</textarea></label>
       ${adm ? `<div class="csd-acts"><button type="button" class="btn" data-csdsave2="1">저장</button><button type="button" class="btn pri" data-csddone="1" title="정한 처리를 반영하고 답장을 보내요">처리 완료</button></div>` : '<p class="csd-lock">게스트는 보기만 할 수 있어요. 처리는 관리자가 정해요.</p>'}</div>
     <div class="csd-box csd-p"><h4>🕘 기록</h4><ul class="csd-tl">${c.log.map(([t, x]) => `<li><time>${t}</time><span>${esc(x)}</span></li>`).join('')}</ul></div></div>`;
-  box.innerHTML = head + set + pillsWrap(pills) + (csdEx ? '<p class="csd-exn">예시예요 · 진짜 손님 · 주문이 아니라 눌러도 카페24에 반영되지 않아요</p>' : '') + `<div class="csd-grid">${list}${thread}${det}</div>`;
+  const rg = L.find(x => x.ring), ring = rg ? `<div class="csd-ring"><span class="csd-ri" aria-hidden="true">📞</span><span class="csd-rt"><b>지금 전화가 오고 있어요 · <span class="nw">${esc(rg.tel)}</span></b><span>${rg.cus ? `${CSD_G[rg.cus.g][1]} <b>${esc(rg.name)}</b> · 주문 ${rg.cus.cnt}번 · 마지막 ${esc(rg.cus.last)}` : '이 번호로 찾은 주문이 없어요'}${rg.now && rg.now[0] ? ' · 진행 중: ' + esc(rg.now[0][1].split(' · ')[0]) + ' ' + esc(rg.now[0][2]) : ''}</span></span>${rg.id === csdSel && !mob ? '' : `<button type="button" class="btn sm pri" data-csdsel="${rg.id}">상담 열기</button>`}</div>` : '';
+  box.innerHTML = head + set + ring + pillsWrap(pills) + (csdEx ? '<p class="csd-exn">예시예요 · 진짜 손님 · 주문이 아니라 눌러도 카페24에 반영되지 않아요</p>' : '') + `<div class="csd-grid">${list}${thread}${det}</div>`;
   const ms = $('csd-msgs'); if (ms) ms.scrollTop = ms.scrollHeight;
   function pillsWrap(p) { return `<div class="csd-flt">${p}</div>`; }
 }
+const CSD_G = { vip: ['💎 VIP', '💎'], reg: ['🌿 단골', '🌿'], nor: ['🌱 일반', '🌱'], new: ['🐣 새 손님', '🐣'] };
+function csdCusCard(c) { const u = c.cus;
+  if (!u) return `<div class="csd-box csd-p csd-cus"><h4>🔎 이 번호로 찾은 손님</h4><div class="csd-nf"><b>카페24에서 이 번호로 한 주문이 없어요</b><span>${esc(c.tel)} · 처음 연락했거나 받는 분 번호가 달라요</span></div>
+    <label class="f">주문번호 · 이름으로 찾기<span class="csd-fq"><input placeholder="예: 20261217-0000123 또는 홍길동"><button type="button" class="btn sm">찾기</button></span></label></div>`;
+  const now = (c.now || []).map(o => `<div class="csd-now"><span class="csd-s doing">${esc(o[2])}</span><b>${esc(o[1])}</b><small>${esc(o[0])} · ${esc(o[3])}</small><em>🚚 ${esc(o[4])}</em></div>`).join('');
+  return `<div class="csd-box csd-p csd-cus"><h4>🔎 이 번호로 찾은 손님 <span class="csd-auto">카페24에서 저절로</span></h4>
+    <div class="csd-ch"><span class="csd-gb g-${u.g}">${CSD_G[u.g][0]}</span><b>${esc(c.name)}</b><small>${esc(c.tel)}</small></div>
+    <div class="csd-st4"><span><b>${u.cnt}번</b>주문</span><span><b>${esc(u.tot)}</b>모두 산 금액</span><span><b>${esc(u.last)}</b>마지막 주문</span><span><b>${esc(u.cyc)}</b>사는 주기</span></div>
+    ${u.memo ? `<p class="csd-note">📝 ${esc(u.memo)}</p>` : ''}${u.prom ? `<p class="csd-note pr">📞 약속: ${esc(u.prom)}</p>` : ''}
+    <h5>진행 중인 주문</h5>${now || '<p class="csd-mute">지금 진행 중인 주문은 없어요</p>'}
+    <h5>최근 주문 <small>${u.since}부터</small></h5><ul class="csd-ol">${c.ords.map(o => `<li><time>${esc(o[0])}</time><span>${esc(o[1])}</span><em>${esc(o[2])}</em><i class="${o[3] === '배송중' ? 'on' : ''}">${esc(o[3])}</i></li>`).join('')}</ul>
+    ${c.iss && c.iss.length ? `<h5>지난 사고 · 이슈</h5><ul class="csd-ol">${c.iss.map(o => `<li><time>${esc(o[0])}</time><span>${esc(o[1])}</span></li>`).join('')}</ul>` : ''}
+    <div class="csd-acts"><button type="button" class="btn sm">고객 관리에서 보기</button><button type="button" class="btn sm">주문 자세히</button></div></div>`; }
 function csdKeep() { const c = csdData().find(x => x.id === csdSel); if (!c) return; const d = csdDec[c.id] || { act: c.rec, reply: c.draft }; const g = id => $(id) ? $(id).value : undefined;
   csdDec[c.id] = Object.assign({}, d, { day: g('csd-day') ?? d.day, amt: g('csd-amt') ?? d.amt, memo: g('csd-memo') ?? d.memo, reply: g('csd-rep') ?? d.reply }); }
 const csdNow = () => new Date().toTimeString().slice(0, 5);
