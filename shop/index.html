@@ -3493,6 +3493,7 @@ html.dark .hw-tg.off{background:rgba(232,121,138,.15);color:#e8798a}
 .nt-stage{position:sticky;top:0}.nt-cvw{display:flex;justify-content:center;background:repeating-conic-gradient(#eef0f2 0 25%,#f7f8f9 0 50%) 0 0/20px 20px;border-radius:10px;padding:10px}
 .nt-cv{max-width:100%;max-height:62vh;width:auto;height:auto;display:block;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.1);cursor:grab;touch-action:none}.nt-cv.drag{cursor:grabbing}
 .nt-hint{font-size:12.5px;color:var(--mute);margin:8px 0 0;text-align:center}
+.nt-mon{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--mute)}.nt-mon.hidden{display:none}
 .nt-post{margin-top:10px;display:grid;gap:8px}.nt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nt-row label{display:flex;align-items:center;gap:6px;font-size:13px}.nt-row select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line2,#dadde1);border-radius:9px;background:var(--card);color:var(--ink);max-width:220px}
 .nt-mk{font-size:12px;color:var(--mute)}.nt-mk a{text-decoration:none;color:var(--ink)}.nt-chk input{width:16px;height:16px}
 .nt-lb{font-size:12px;font-weight:700;color:var(--mute);margin:14px 0 6px;display:flex;align-items:center;gap:6px}.nt-lb:first-child{margin-top:0}.nt-lb span{font-weight:400}.nt-lb .sp{flex:1}
@@ -11877,7 +11878,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('hcNot')
 const $n = id => document.getElementById('nt-' + id);
 const wrapEl = document.createElement('div'); wrapEl.className = 'modal hidden'; wrapEl.id = 'ntEd'; wrapEl.setAttribute('role', 'dialog'); wrapEl.setAttribute('aria-modal', 'true'); wrapEl.setAttribute('aria-label', '공지 이미지 만들기');
 wrapEl.innerHTML = `<div class="mbox ntbox"><div class="hmf-h"><b>공지 이미지 만들기</b><span class="msg" id="nt-when"></span><button class="ibtn ibtn-acc nt-save" type="button" id="nt-save" aria-label="공지 설정 저장" title="설정 저장"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3"/><rect x="7" y="13" width="10" height="7" rx="1"/></svg></button><button class="ibtn" type="button" id="nt-x" aria-label="닫기">✕</button></div>
- <div class="nt-wrap"><div class="nt-stage"><div class="nt-cvw"><canvas id="nt-cv" class="nt-cv" width="1080" height="1350"></canvas></div><p class="nt-hint">그림 · 제목 · 안내글 · 달력 · 글 상자를 하나씩 따로 끌어서 옮길 수 있어요 · <button class="btn sm" id="nt-rpos" type="button">위치 처음대로</button></p>
+ <div class="nt-wrap"><div class="nt-stage"><div class="nt-mon hidden" id="nt-mon"><span>달력</span><div class="seg nt-seg"><button type="button" data-ntmon="0" class="on" aria-pressed="true">한 칸으로</button><button type="button" data-ntmon="1" aria-pressed="false">월별로 따로</button></div></div><div class="nt-cvw"><canvas id="nt-cv" class="nt-cv" width="1080" height="1350"></canvas></div><p class="nt-hint">그림 · 제목 · 안내글 · 달력 · 글 상자를 하나씩 따로 끌어서 옮길 수 있어요 · <button class="btn sm" id="nt-rpos" type="button">위치 처음대로</button></p>
   <div class="nt-post"><div class="nt-row"><label>카페24 게시판 <select id="nt-b"><option value="">불러오는 중…</option></select></label><label class="nt-chk"><input type="checkbox" id="nt-fix" checked> 공지로 고정</label></div>
    <div class="nt-row"><button class="btn pri" type="button" id="nt-up">카페24 공지로 올리기</button><button class="btn" type="button" id="nt-dl">이미지 내려받기</button><button class="btn" type="button" id="nt-cp">문구 복사</button></div>
    <div class="nt-row nt-mk"><span>스마트스토어 · 쿠팡은 내려받은 이미지를 직접 올려요</span><a class="btn sm" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener">스마트스토어센터</a><a class="btn sm" href="https://wing.coupang.com/" target="_blank" rel="noopener">쿠팡 윙</a></div>
@@ -11888,7 +11889,9 @@ wrapEl.innerHTML = `<div class="mbox ntbox"><div class="hmf-h"><b>공지 이미�
   <div class="nt-lb">색</div><div class="nt-cols"><label><input type="color" id="nt-c-bg">배경</label><label><input type="color" id="nt-c-moon">장식</label><label><input type="color" id="nt-c-band">쉬는 날 · 강조</label><label><input type="color" id="nt-c-cut">마감 날</label><label><input type="color" id="nt-c-res">재개 날</label><label><input type="color" id="nt-c-ink">달력 글씨</label></div></div></div></div>`;
 document.body.appendChild(wrapEl);
 
-let S={cut:'',time:'13:00',resume:'',ps:[]},HOL={};
+let S={cut:'',time:'13:00',resume:'',ps:[]},HOL={},MON=false;
+const ntRel=()=>{const o=[];(S.ps.length?S.ps:[S]).forEach(p=>{for(let d=p.cut;d&&d<=p.resume;d=hcAdd(d,1))if(!o.includes(d))o.push(d);});return o.sort();};
+const ntMonths=()=>{const o=[];ntRel().forEach(d=>{const k=d.slice(0,7);if(!o.includes(k))o.push(k);});return o;};
 const isOff=d=>S.ps.some(p=>d>p.cut&&d<p.resume),isCutD=d=>S.ps.some(p=>p.cut===d),isResD=d=>S.ps.some(p=>p.resume===d)&&!isCutD(d);
 const THEMES={
  c_chuseok:{n:'추석',style:'classic',name:'추석 연휴',bg:'#fbf8f2',moon:'#e86a50',band:'#e26b55',cut:'#ec8a3c',res:'#ec8a3c',ink:'#5b3d2e',art:{cargo:'bojagi',sky:'moon',skyc:'#f6dc8e'}},
@@ -12014,6 +12017,9 @@ function fitTxt(x,t,X,Y,mw){const tw=x.measureText(t).width;if(tw>mw){x.save();x
 function drawClassic(){const cv=$n('cv');cv.width=W;cv.height=H;const x=cv.getContext('2d'),land=W/H>1.1;BOX={};let m=Math.min(W,H)/1080*(H/W>1.5?1.4:1);
  x.fillStyle=C.bg;x.fillRect(0,0,W,H);
  const sun=d=>add(d,-new Date(d+'T00:00').getDay()),weeks=[];for(let d=sun(S.cut);d<=sun(S.resume)&&weeks.length<6;d=add(d,7))weeks.push(Array.from({length:7},(_,i)=>add(d,i)));
+ // 달력 월별로 따로 (MON, 2026-12-18): 한 장 안에 달마다 달력 칸을 나눠요 · 그 달이 아닌 날은 비워요
+ const mos=ntMonths(),rel=ntRel(),blk=MON&&mos.length>1?mos.map(mo=>{const ds=rel.filter(d=>d.slice(0,7)===mo),a=ds[0],z=ds[ds.length-1],ws=[];for(let d=sun(a);d<=sun(z)&&ws.length<6;d=add(d,7))ws.push(Array.from({length:7},(_,i)=>add(d,i)));return{mo,ws};}):[{mo:'',ws:weeks}];
+ const R=blk.reduce((n,b)=>n+b.ws.length,0),bx=m0=>blk.length>1?blk.length*48*m0+(blk.length-1)*(26*m0+60*m0):0;
  const P=k=>POS[k]||[0,0];
  const F={sub:()=>`${wt('sub')} ${V.sub.s*m}px ${SOFT}`,t1:()=>`${wt('t1')} ${V.t1.s*m}px ${ROUND}`,t2:()=>`${wt('t2')} ${V.t2.s*m}px ${SOFT}`,note:()=>`${wt('note')} ${V.note.s*m}px ${SOFT}`,noteB:()=>`${wt('noteB',700)} ${V.noteB.s*m}px ${SOFT}`};
  const LH={sub:1.45,t1:1.18,t2:1.35,note:1.6,noteB:1.5};
@@ -12021,30 +12027,33 @@ function drawClassic(){const cv=$n('cv');cv.width=W;cv.height=H;const x=cv.getCo
  let as,cw,cellW,hdH,rowH,calH,lay;
  for(let pass=0;pass<3;pass++){
   const pad=50*m;as=(land?.7:.92)*m;const artH=ART.h*as;
-  if(land){cw=W*.47;cellW=cw/7;hdH=56*m;rowH=Math.min(130*m,(H-2*pad-hdH-(V.noteB.t.trim()?80*m:0))/Math.max(1,weeks.length));calH=hdH+weeks.length*rowH;
+  if(land){cw=W*.47;cellW=cw/7;hdH=56*m;rowH=Math.min(130*m,(H-2*pad-hdH-bx(m)-(V.noteB.t.trim()?80*m:0))/Math.max(1,R));calH=hdH+R*rowH+bx(m);
    const lt=artH+24*m+hOf('sub')+hOf('t1')+hOf('t2')+14*m+hOf('note'),rt=calH+(L('noteB').length?24*m+hOf('noteB'):0);
    if(Math.max(lt,rt)>H-2*pad&&pass<2){m*=(H-2*pad)/Math.max(lt,rt);continue;}
    lay={lx:W*.26,ly:(H-lt)/2,cx0:W*.5,cy:(H-rt)/2};break;}
-  cw=Math.min(W-2*pad,W*.88);cellW=cw/7;hdH=60*m;rowH=112*m;calH=hdH+weeks.length*rowH;
+  cw=Math.min(W-2*pad,W*.88);cellW=cw/7;hdH=60*m;rowH=(blk.length>1?96:112)*m;calH=hdH+R*rowH+bx(m);
   const fb=L('noteB').length?hOf('noteB'):0,need=artH+28*m+hOf('sub')+hOf('t1')+hOf('t2')+16*m+hOf('note')+44*m+calH+(fb?30*m+fb:0),avail=H-2*pad;
   if(need>avail&&pass<2){m*=avail/need;continue;}
-  let ex=Math.max(0,avail-need);if(ex>0&&weeks.length){const g=Math.min(ex*.45/weeks.length,44*m);rowH+=g;calH+=g*weeks.length;ex-=g*weeks.length;}lay={top:pad+ex*.4,ex};break;}
+  let ex=Math.max(0,avail-need);if(ex>0&&R){const g=Math.min(ex*.45/R,44*m);rowH+=g;calH+=g*R;ex-=g*R;}lay={top:pad+ex*.4,ex};break;}
  const hb=(k,cx,y,lim,col)=>{const ls=L(k);if(!ls.length)return 0;const [dx,dy]=P(k);x.font=F[k]();let mw=0;ls.forEach(l=>mw=Math.max(mw,x.measureText(l).width));const f=Math.min(1,lim/mw),lh=V[k].s*m*LH[k];
   x.save();x.translate(cx+dx,y+dy);x.scale(f,f);x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';ls.forEach((l,i)=>x.fillText(l,0,lh*(i+.5)));x.restore();BOX[k]=[cx+dx-mw*f/2,y+dy,mw*f,ls.length*lh*f];return ls.length*lh;};
  const rich=(cx,y,lim)=>{const ls=L('note');if(!ls.length)return 0;const [dx,dy]=P('note'),segs=richLines(x,V.note.t),nf=F.note(),bf=`800 ${V.note.s*m}px ${SOFT}`,lh=V.note.s*m*LH.note;let mw=0;segs.forEach(sg=>{let w=0;sg.forEach(([t,b])=>{x.font=b?bf:nf;w+=x.measureText(t).width});mw=Math.max(mw,w)});const f=Math.min(1,lim/(mw||1));
   x.save();x.translate(cx+dx,y+dy);x.scale(f,f);x.textBaseline='middle';segs.forEach((sg,i)=>drawRich(x,sg,0,lh*(i+.5),nf,bf,V.note.c,C.band));x.restore();BOX.note=[cx+dx-mw*f/2,y+dy,mw*f,ls.length*lh*f];return ls.length*lh;};
  const art=(cx,y)=>{const [dx,dy]=P('art'),X=cx+dx-(ART.l+ART.w/2)*as,Y=y+dy-ART.t*as;fart(x,X,Y,as);BOX.art=[cx+dx-ART.w*as/2,y+dy,ART.w*as,ART.h*as];return ART.h*as;};
- const cal=(c0,y0)=>{const [dx,dy]=P('cal');c0+=dx;y0+=dy;x.save();x.textAlign='center';x.textBaseline='middle';
-  weeks.forEach((wk,r)=>wk.forEach((d,c)=>{if(isOff(d)){x.fillStyle=C.band;x.globalAlpha=.14;x.fillRect(c0+c*cellW,y0+hdH+r*rowH,cellW,rowH);x.globalAlpha=1;}}));
+ const cal=(c0,y0)=>{const [dx,dy]=P('cal');c0+=dx;y0+=dy;const Y0=y0;x.save();x.textAlign='center';x.textBaseline='middle';
+  blk.forEach((b,bi)=>{const weeks=b.ws,inM=d=>!b.mo||d.slice(0,7)===b.mo,bH=hdH+weeks.length*rowH;
+  if(blk.length>1){if(bi)y0+=26*m;x.save();x.textAlign='left';x.fillStyle=C.ink;x.font=`800 ${34*m}px ${ROUND}`;x.fillText((+b.mo.slice(5))+'월',c0+4*m,y0+24*m);x.restore();y0+=48*m;}
+  weeks.forEach((wk,r)=>wk.forEach((d,c)=>{if(inM(d)&&isOff(d)){x.fillStyle=C.band;x.globalAlpha=.14;x.fillRect(c0+c*cellW,y0+hdH+r*rowH,cellW,rowH);x.globalAlpha=1;}}));
   x.fillStyle=C.ink;x.globalAlpha=.05;x.fillRect(c0,y0,cw,hdH);x.globalAlpha=1;
-  x.strokeStyle=C.ink;x.globalAlpha=.16;x.lineWidth=1.6*m;x.beginPath();for(let c=1;c<7;c++){x.moveTo(c0+c*cellW,y0);x.lineTo(c0+c*cellW,y0+calH);}for(let r=0;r<weeks.length;r++){x.moveTo(c0,y0+hdH+r*rowH);x.lineTo(c0+cw,y0+hdH+r*rowH);}x.stroke();x.globalAlpha=.3;x.lineWidth=2.2*m;x.strokeRect(c0,y0,cw,calH);x.globalAlpha=1;
+  x.strokeStyle=C.ink;x.globalAlpha=.16;x.lineWidth=1.6*m;x.beginPath();for(let c=1;c<7;c++){x.moveTo(c0+c*cellW,y0);x.lineTo(c0+c*cellW,y0+bH);}for(let r=0;r<weeks.length;r++){x.moveTo(c0,y0+hdH+r*rowH);x.lineTo(c0+cw,y0+hdH+r*rowH);}x.stroke();x.globalAlpha=.3;x.lineWidth=2.2*m;x.strokeRect(c0,y0,cw,bH);x.globalAlpha=1;
   x.font=`500 ${27*m}px ${SOFT}`;['일','월','화','수','목','금','토'].forEach((w,i)=>{x.fillStyle=i===0||i===6?C.band:C.ink;x.fillText(w,c0+cellW*(i+.5),y0+hdH/2);});
-  weeks.forEach((wk,r)=>wk.forEach((d,c)=>{const X=c0+cellW*(c+.5),top=y0+hdH+r*rowH,ny=top+rowH*.36,ly=top+rowH*.76,iC=isCutD(d),iR=isResD(d),hol=KR_HOL[d]||HOL[d];
-   if(iC||iR)hcirc(x,X,ny,Math.min(30*m,cellW*.3),iC?C.cut:C.res,m);
-   x.font=`500 ${33*m}px ${SOFT}`;x.fillStyle=iC?C.cut:iR?C.res:(c===0||c===6||hol)?C.band:C.ink;x.fillText(String(+d.slice(8)),X,ny);
-   if(iC||iR){const lv=iC?V.lab1:V.lab2;x.fillStyle=lv.c;x.font=`${wt(iC?'lab1':'lab2',700)} ${lv.s*m}px ${SOFT}`;lv.t.split('\n').forEach((l,li)=>fitTxt(x,l,X,ly+li*lv.s*m*1.05,cellW-8*m));}
-   else if(hol){x.fillStyle=C.band;x.font=`500 ${21*m}px ${SOFT}`;fitTxt(x,String(hol).replace(/ 연휴$/,''),X,ly,cellW-8*m);}}));
-  x.restore();BOX.cal=[c0,y0,cw,calH];return calH;};
+  const ck=Math.min(1,rowH/(104*m));weeks.forEach((wk,r)=>wk.forEach((d,c)=>{if(!inM(d))return;const X=c0+cellW*(c+.5),top=y0+hdH+r*rowH,ny=top+rowH*(ck<1?.34:.36),ly=top+rowH*(ck<1?.8:.76),iC=isCutD(d),iR=isResD(d),hol=KR_HOL[d]||HOL[d];
+   if(iC||iR)hcirc(x,X,ny,Math.min(30*m*ck,cellW*.3),iC?C.cut:C.res,m);
+   x.font=`500 ${33*m*ck}px ${SOFT}`;x.fillStyle=iC?C.cut:iR?C.res:(c===0||c===6||hol)?C.band:C.ink;x.fillText(String(+d.slice(8)),X,ny);
+   if(iC||iR){const lv=iC?V.lab1:V.lab2;x.fillStyle=lv.c;x.font=`${wt(iC?'lab1':'lab2',700)} ${lv.s*m*ck}px ${SOFT}`;lv.t.split('\n').forEach((l,li)=>fitTxt(x,l,X,ly+li*lv.s*m*ck*1.05,cellW-8*m));}
+   else if(hol){x.fillStyle=C.band;x.font=`500 ${21*m*ck}px ${SOFT}`;fitTxt(x,String(hol).replace(/ 연휴$/,''),X,ly,cellW-8*m);}}));
+  y0+=bH;});
+  x.restore();BOX.cal=[c0,Y0,cw,calH];return calH;};
  if(land){let y=lay.ly;y+=art(lay.lx,y)+24*m;const lim=W*.44;y+=hb('sub',lay.lx,y,lim,V.sub.c);y+=hb('t1',lay.lx,y,lim,V.t1.c);y+=hb('t2',lay.lx,y,lim,V.t2.c)+14*m;rich(lay.lx,y,lim);
   let cy=lay.cy;cy+=cal(lay.cx0,cy);if(L('noteB').length)hb('noteB',lay.cx0+cw/2,cy+24*m,cw,V.noteB.c);}
  else{const cx=W/2,lim=W*.9;let y=lay.top;y+=art(cx,y)+28*m;y+=hb('sub',cx,y,lim,V.sub.c);y+=hb('t1',cx,y,lim,V.t1.c);y+=hb('t2',cx,y,lim,V.t2.c);y+=16*m;y+=rich(cx,y,lim);y+=44*m+lay.ex*.2;
@@ -12123,26 +12132,27 @@ function ntSetup(arg) {
   ntCut = ps[0].cut; S = { cut: ps[0].cut, time: ps[0].time, resume: ps.reduce((m, p) => p.resume > m ? p.resume : m, ps[0].resume), ps }; HOL = {};
   for (let d = hcAdd(S.cut, -10); d <= hcAdd(S.resume, 10); d = hcAdd(d, 1)) if (KR_HOL[d]) HOL[d] = KR_HOL[d];
   const names = Object.keys(HOL).filter(d => isOff(d)).map(d => HOL[d]), y = S.cut.slice(0, 4), t = pickTheme(names, S.cut);
-  V = {}; POS = {}; extra = 0; [W, H] = [1080, 1350]; $n('size').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.ntz === '1080x1350'));
+  V = {}; POS = {}; extra = 0; MON = false; [W, H] = [1080, 1350]; $n('size').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.ntz === '1080x1350'));
   $n('when').textContent = S.ps.length > 1 ? '휴무 ' + S.ps.length + '건 묶음 · ' + ymd(S.cut) + ' ~ ' + ymd(S.resume) : ymd(S.cut) + ' ' + S.time + ' 마감 · ' + ymd(S.resume) + ' 재개'; $n('msg').textContent = ''; $n('msg').className = 'msg';
   const can = document.body.classList.contains('fbmode') && !!c.worker; $n('up').disabled = !can; $n('b').disabled = !can;
   if (!can) $n('b').innerHTML = '<option value="">웹 버전에서 로그인하면 올릴 수 있어요</option>';
   else (async () => { try { if (!hcBoards) hcBoards = (await c24Call('/boards')).boards || []; const L = hcBoards.filter(b => b.use !== 'F'); const pick = (L.find(b => /공지/.test(b.name)) || L.find(b => +b.no === 1) || L[0] || {}).no;
       $n('b').innerHTML = L.map(b => `<option value="${b.no}" ${+b.no === +pick ? 'selected' : ''}>${esc(b.name)} (${b.no}번)</option>`).join('') || '<option value="">게시판이 없어요</option>'; }
     catch (er) { $n('b').innerHTML = '<option value="">불러오지 못했어요</option>'; $n('msg').className = 'msg err'; $n('msg').textContent = er.code === 'not_found' ? 'Cloudflare 중계 서버 코드를 최신으로 바꿔 주세요' : (er.message || er.code); } })();
-  setTheme(t);
+  monUi(); setTheme(t);
   const dr = (c.ntDraft || {})[ntKey()]; if (dr) { try { ntApply(dr); $n('msg').className = 'msg ok'; $n('msg').textContent = '저장해 둔 공지 설정을 불러왔어요'; } catch (er) { setTheme(t); } }
   try { Promise.all([document.fonts.load('900 40px Jua'), document.fonts.load('40px "Gowun Dodum"')]).then(draw, () => {}); } catch (e) {}
 }
+function monUi() { const el = $n('mon'); if (!el) return; el.classList.toggle('hidden', ntMonths().length < 2); el.querySelectorAll('[data-ntmon]').forEach(b => { const on = (b.dataset.ntmon === '1') === MON; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
 const ntKey = () => S.ps.map(p => p.cut + '_' + p.time + '_' + p.resume).join('|');
 const ntCopy = o => JSON.parse(JSON.stringify(o));
-function ntApply(d) { th = THEMES[d.th] ? d.th : th; C = Object.assign({}, C, d.C); V = ntCopy(d.V); POS = ntCopy(d.POS || {}); [W, H] = [d.W || 1080, d.H || 1350];
+function ntApply(d) { th = THEMES[d.th] ? d.th : th; MON = !!d.MON; monUi(); C = Object.assign({}, C, d.C); V = ntCopy(d.V); POS = ntCopy(d.POS || {}); [W, H] = [d.W || 1080, d.H || 1350];
   extra = Object.keys(V).filter(k => k.startsWith('box')).reduce((m, k) => Math.max(m, +k.slice(3) || 0), 0); prep();
   $n('size').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.ntz === W + 'x' + H));
   ['bg', 'moon', 'band', 'cut', 'res', 'ink'].forEach(x => { if (C[x]) $n('c-' + x).value = C[x]; }); fieldsUi(); themesUi(); draw(); }
 async function ntSave(btn) { const c = c24Cfg(), all = Object.assign({}, c.ntDraft || {}), t = isoDate(new Date());
   Object.keys(all).forEach(k => { const last = k.split('|').map(x => x.split('_')[2] || '').sort().pop(); if (last && last < t) delete all[k]; });
-  all[ntKey()] = { th, W, H, C: ntCopy(C), V: ntCopy(V), POS: ntCopy(POS), at: new Date().toISOString() };
+  all[ntKey()] = { th, W, H, MON, C: ntCopy(C), V: ntCopy(V), POS: ntCopy(POS), at: new Date().toISOString() };
   const ks = Object.keys(all).sort((a, b) => (all[b].at || '').localeCompare(all[a].at || '')); ks.slice(20).forEach(k => delete all[k]);
   btn.disabled = true; const ok = await hcSaveCfg(Object.assign({}, c, { ntDraft: all })); btn.disabled = false;
   const msg = $n('msg'); if (ok) { msg.className = 'msg ok'; msg.textContent = '공지 설정을 저장했어요. 다음에 이 휴무 공지를 열면 그대로 불러와요.'; btn.classList.add('done'); setTimeout(() => btn.classList.remove('done'), 1600); } }
@@ -12152,6 +12162,7 @@ document.addEventListener('click', async e => {
   if (!e.target.closest('.ntbox')) return;
   if (e.target.closest('#nt-x')) { if (wrapEl.contains(e.target)) wrapEl.classList.add('hidden'); else { const sn = $('ship-nbox'); if (sn) { sn.classList.add('hidden'); const b = $('ldnbtn'); if (b) b.setAttribute('aria-expanded', 'false'); } } return; }
   const sv = e.target.closest('#nt-save'); if (sv) { ntSave(sv); return; }
+  const mb = e.target.closest('[data-ntmon]'); if (mb) { MON = mb.dataset.ntmon === '1'; POS.cal = [0, 0]; monUi(); draw(); return; }
   if (e.target.closest('#nt-dl')) { $n('cv').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = '배송휴무공지_' + S.cut + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png'); return; }
   if (e.target.closest('#nt-cp')) { const b = e.target.closest('#nt-cp'); try { await navigator.clipboard.writeText(ntText()); b.textContent = '복사했어요'; } catch (er) { b.textContent = '복사하지 못했어요'; } setTimeout(() => b.textContent = '문구 복사', 1500); return; }
   const upB = e.target.closest('#nt-up'); if (!upB) return;
