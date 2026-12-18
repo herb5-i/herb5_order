@@ -107,9 +107,23 @@
   #wishBtn{position:fixed;right:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#1B2232;color:#fff;font:inherit;font-size:14.5px;font-weight:700;padding:12px 18px;cursor:pointer;box-shadow:0 8px 24px rgba(15,25,45,.3)}
   #wishBtn i{font-style:normal;background:#F2B705;color:#3A2A00;border-radius:999px;padding:1px 8px;font-size:12.5px}
   #wishBtn i.z{background:#3A445A;color:#C9D3E3}
-  #wishDim{position:fixed;inset:0;background:rgba(15,25,45,.35);z-index:95;display:none}
-  #wishPanel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:#fff;z-index:96;display:none;flex-direction:column;box-shadow:-10px 0 40px rgba(15,25,45,.25);color:#1A2333;font-size:15px;word-break:keep-all}
-  .wish-on #wishDim{display:block} .wish-on #wishPanel{display:flex}
+  #wishDim{display:none!important}
+  #wishPanel{position:fixed;top:0;right:0;bottom:0;width:var(--wishW,420px);background:#fff;z-index:96;display:none;flex-direction:column;box-shadow:-6px 0 24px rgba(15,25,45,.16);border-left:1px solid #DCE3EE;color:#1A2333;font-size:15px;word-break:keep-all;container-type:inline-size}
+  .wish-on #wishPanel{display:flex} .wish-on #wishBtn{display:none!important}
+  /* 옆 창: 앱 화면을 왼쪽으로 밀어 두고 그대로 쓰기 */
+  html.wish-side body{margin-right:var(--wishW)!important}
+  html.wish-side :is(.bnav,.ov){right:var(--wishW)!important}
+  html.wish-side :is(.obar,.ow .ocur:not(.ocur-empty)){right:calc(var(--wishW) + 12px)!important}
+  html.wish-side .toast{left:calc((100% - var(--wishW)) / 2)!important}
+  /* 좁은 화면: 아래에서 올라오는 창 · 앱 화면은 그 위에서 그대로 */
+  html.wish-sheet #wishPanel{top:auto;left:0;width:auto;height:var(--wishH);border-left:0;border-top:1px solid #DCE3EE;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(15,25,45,.18)}
+  html.wish-sheet body{padding-bottom:var(--wishH)!important}
+  html.wish-sheet .bnav{bottom:var(--wishH)!important}
+  html.wish-sheet :is(.obar,.ow .ocur:not(.ocur-empty)){bottom:calc(var(--wishH) + 12px)!important}
+  html.wish-sheet .toast{bottom:calc(var(--wishH) + 16px)!important}
+  html.wish-sheet .ov{bottom:var(--wishH)!important}
+  html.wish-sheet .wp-h{padding:12px 16px 10px} html.wish-sheet .wp-h small{display:none} html.wish-sheet .wp-seg{margin-top:8px}
+  html.wish-sheet .wp-b{padding:10px 16px} html.wish-sheet .wp-f{padding:8px 14px}
   .wp-h{padding:18px 20px 12px;border-bottom:1px solid #E3EAF3}
   .wp-h .t{display:flex;align-items:center;gap:8px}
   .wp-h h3{margin:0;font-size:19px}
@@ -160,7 +174,8 @@
   .wp-f .wp-key{flex:none;width:36px;padding:7px 0;text-align:center}
   .wp-f .wp-key.bad{border-color:#E3A27A;background:#FFF4EC}
   @media (max-width:720px){ #wishBtn{bottom:84px;right:12px;padding:10px 14px;font-size:13.5px} }
-  @media (max-width:420px){ .wp-f{gap:6px;padding:10px 14px} .wp-f span{font-size:12px} .wp-f .wp-io{padding:7px 8px} .wp-f .wp-key{width:32px} .wp-f button[data-w=save]{padding:11px 16px} }`;
+  @container (max-width:420px){ .wp-f{gap:6px;padding:10px 14px} .wp-f span{font-size:12px} .wp-f .wp-io{padding:7px 8px} .wp-f .wp-key{width:32px} .wp-f button[data-w=save]{padding:11px 16px} }
+  @container (max-width:380px){ .wp-f{flex-wrap:wrap;row-gap:6px} .wp-f span{flex:1 0 100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wp-f button[data-w=save]{padding:9px 16px} .wp-h{padding:14px 14px 10px} .wp-b{padding:10px 12px} }`;
   document.head.appendChild(css);
 
   const btn = document.createElement('button'); btn.id = 'wishBtn'; btn.type = 'button';
@@ -193,9 +208,19 @@
       <div class="wp-b">${body}</div>
       <div class="wp-f"><span class="${dirty() ? 'dirty' : ''}">${dirty() ? '저장 안 한 변경 있음' : at}</span><button class="wp-io" data-w="exp" title="고른 기능을 파일(.json)로 받기">내보내기</button><button class="wp-io" data-w="imp" title="내보낸 파일 불러오기">불러오기</button><button class="wp-io wp-key ${cloud === 'down' ? 'bad' : ''}" data-w="sync" title="${esc(cloudMsg())}" aria-label="${esc(cloudMsg())}">${cloud === 'down' ? '⚠' : '☁'}</button><button data-w="save" ${dirty() ? '' : 'disabled'}>저장</button></div>`;
   }
+  // 옆 창 / 아래 창 크기 — 앱 화면 폭으로 정해요 (나란히 보기에서는 앱 칸 폭)
+  // 넓으면 앱 화면을 왼쪽으로 밀고(wish-side), 앱이 좁아질 만큼이면 밀지 않고 오른쪽 위에 띄워요(앱 모양이 안 깨지게)
+  function lay() {
+    const de = document.documentElement, w = innerWidth, pw = Math.round(Math.min(420, Math.max(300, w * .38)));
+    const wide = open && w >= 600, side = wide && w - pw >= 820, sheet = open && !wide;
+    de.classList.toggle('wish-side', side); de.classList.toggle('wish-float', wide && !side); de.classList.toggle('wish-sheet', sheet);
+    de.style.setProperty('--wishW', pw + 'px');
+    de.style.setProperty('--wishH', Math.round(Math.min(innerHeight * .55, Math.max(300, innerHeight * .5))) + 'px');
+  }
+  addEventListener('resize', () => { if (open) lay(); });
   function setOpen(on) {
     if (on && !open) draft = clone(saved);
-    open = on; if (!on) openNote.clear(); document.body.classList.toggle('wish-on', on); if (on) { view = 'tab'; paint(); refresh(); }
+    open = on; if (!on) openNote.clear(); document.body.classList.toggle('wish-on', on); lay(); if (on) { view = 'tab'; paint(); refresh(); }
   }
   const tabOf = r => { const t = (draft.tabs[r] = draft.tabs[r] || { picked: [], memo: '' }); t.notes = t.notes || {}; return t; };
   function save() {
@@ -232,7 +257,8 @@
   });
   const foot = () => { const f = pan.querySelector('.wp-f'); f.querySelector('span').className = dirty() ? 'dirty' : ''; f.querySelector('span').textContent = dirty() ? '저장 안 한 변경 있음' : '변경 없음'; f.querySelector('button').disabled = !dirty(); };
   pan.addEventListener('input', e => { if (e.target.dataset.w === 'nt') { const t = tabOf(cur()), i = +e.target.dataset.i; t.notes[i] = e.target.value; if (e.target.value.trim() && !t.picked.includes(i)) { t.picked.push(i); const row = e.target.closest('.wp-row'); row.classList.add('ck'); row.querySelector('input').checked = true; } return foot(); } if (e.target.dataset.w === 'memo') { tabOf(cur()).memo = e.target.value; const f = pan.querySelector('.wp-f'); f.querySelector('span').className = dirty() ? 'dirty' : ''; f.querySelector('span').textContent = dirty() ? '저장 안 한 변경 있음' : '변경 없음'; f.querySelector('button').disabled = !dirty(); } });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && open) { if (e.target.dataset && e.target.dataset.w === 'nt') { openNote.delete(cur() + ':' + e.target.dataset.i); return paint(); } setOpen(false); } });
+  // Esc: 기능 후보 창 안에서 누를 때만 닫아요 (앱 화면의 창을 닫는 Esc와 겹치지 않게)
+  addEventListener('keydown', e => { if (e.key === 'Escape' && open && pan.contains(e.target)) { if (e.target.dataset && e.target.dataset.w === 'nt') { openNote.delete(cur() + ':' + e.target.dataset.i); return paint(); } if (!dirty() || confirm('저장하지 않은 선택이 있어요. 닫을까요?')) setOpen(false); } });
   addEventListener('hashchange', () => { badge(); if (open) { if (isSp()) view = 'tab'; paint(); } });
   new MutationObserver(badge).observe(document.getElementById('root') || document.body, { childList: true });
 
