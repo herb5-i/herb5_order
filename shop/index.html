@@ -12019,7 +12019,7 @@ function drawClassic(){const cv=$n('cv');cv.width=W;cv.height=H;const x=cv.getCo
  const sun=d=>add(d,-new Date(d+'T00:00').getDay()),weeks=[];for(let d=sun(S.cut);d<=sun(S.resume)&&weeks.length<6;d=add(d,7))weeks.push(Array.from({length:7},(_,i)=>add(d,i)));
  // 달력 월별로 따로 (MON, 2026-12-18): 한 장 안에 달마다 달력 칸을 나눠요 · 그 달이 아닌 날은 비워요
  const mos=ntMonths(),rel=ntRel(),blk=MON&&mos.length>1?mos.map(mo=>{const ds=rel.filter(d=>d.slice(0,7)===mo),a=ds[0],z=ds[ds.length-1],ws=[];for(let d=sun(a);d<=sun(z)&&ws.length<6;d=add(d,7))ws.push(Array.from({length:7},(_,i)=>add(d,i)));return{mo,ws};}):[{mo:'',ws:weeks}];
- const R=blk.reduce((n,b)=>n+b.ws.length,0),bx=m0=>blk.length>1?blk.length*48*m0+(blk.length-1)*(26*m0+60*m0):0;
+ const R=blk.reduce((n,b)=>n+b.ws.length,0),bx=m0=>blk.length>1?blk.length*66*m0+(blk.length-1)*(26*m0+60*m0):0;
  const P=k=>POS[k]||[0,0];
  const F={sub:()=>`${wt('sub')} ${V.sub.s*m}px ${SOFT}`,t1:()=>`${wt('t1')} ${V.t1.s*m}px ${ROUND}`,t2:()=>`${wt('t2')} ${V.t2.s*m}px ${SOFT}`,note:()=>`${wt('note')} ${V.note.s*m}px ${SOFT}`,noteB:()=>`${wt('noteB',700)} ${V.noteB.s*m}px ${SOFT}`};
  const LH={sub:1.45,t1:1.18,t2:1.35,note:1.6,noteB:1.5};
@@ -12042,7 +12042,7 @@ function drawClassic(){const cv=$n('cv');cv.width=W;cv.height=H;const x=cv.getCo
  const art=(cx,y)=>{const [dx,dy]=P('art'),X=cx+dx-(ART.l+ART.w/2)*as,Y=y+dy-ART.t*as;fart(x,X,Y,as);BOX.art=[cx+dx-ART.w*as/2,y+dy,ART.w*as,ART.h*as];return ART.h*as;};
  const cal=(c0,y0)=>{const [dx,dy]=P('cal');c0+=dx;y0+=dy;const Y0=y0;x.save();x.textAlign='center';x.textBaseline='middle';
   blk.forEach((b,bi)=>{const weeks=b.ws,inM=d=>!b.mo||d.slice(0,7)===b.mo,bH=hdH+weeks.length*rowH;
-  if(blk.length>1){if(bi)y0+=26*m;x.save();x.textAlign='left';x.fillStyle=C.ink;x.font=`800 ${34*m}px ${ROUND}`;x.fillText((+b.mo.slice(5))+'월',c0+4*m,y0+24*m);x.restore();y0+=48*m;}
+  if(blk.length>1){if(bi)y0+=26*m;x.save();x.textAlign='center';x.fillStyle=C.moon;x.font=`900 ${46*m}px ${ROUND}`;const mt=(+b.mo.slice(5))+'월',mx=c0+cw/2,my=y0+30*m;x.lineWidth=3*m;x.strokeStyle=C.moon;x.strokeText(mt,mx,my);x.fillText(mt,mx,my);x.restore();y0+=66*m;}
   weeks.forEach((wk,r)=>wk.forEach((d,c)=>{if(inM(d)&&isOff(d)){x.fillStyle=C.band;x.globalAlpha=.14;x.fillRect(c0+c*cellW,y0+hdH+r*rowH,cellW,rowH);x.globalAlpha=1;}}));
   x.fillStyle=C.ink;x.globalAlpha=.05;x.fillRect(c0,y0,cw,hdH);x.globalAlpha=1;
   x.strokeStyle=C.ink;x.globalAlpha=.16;x.lineWidth=1.6*m;x.beginPath();for(let c=1;c<7;c++){x.moveTo(c0+c*cellW,y0);x.lineTo(c0+c*cellW,y0+bH);}for(let r=0;r<weeks.length;r++){x.moveTo(c0,y0+hdH+r*rowH);x.lineTo(c0+cw,y0+hdH+r*rowH);}x.stroke();x.globalAlpha=.3;x.lineWidth=2.2*m;x.strokeRect(c0,y0,cw,bH);x.globalAlpha=1;
