@@ -2383,7 +2383,7 @@ button.cx-tile{cursor:pointer}.cx-tile.on{border-color:var(--acc);box-shadow:ins
 @media(max-width:1100px){#hcmp .cx-det.open{display:none}.cx-fl .cx-det.open{position:fixed;top:0;right:0;bottom:0;width:min(88%,420px);z-index:1001;border-radius:14px 0 0 14px;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.2);padding-top:calc(12px + env(safe-area-inset-top))}
  .cx-fl .cx-ov.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1000}}
 .cx-fl{--cx-lo:#e7f0fa;--cx-hi:#fdecec;--cx-loT:#1864ab;--cx-hiT:#c92a2a}html.dark .cx-fl{--cx-lo:#1a2a3c;--cx-hi:#3a1f1f;--cx-loT:#74b0f0;--cx-hiT:#ff6b6b}
-.subtabs:not([data-subfor=hist]):not([data-subfor=market]):not([data-subfor=stock]):not([data-subfor=crm]):not([data-subfor=ana]):not([data-subfor=sum]):not([data-subfor=issue]) [data-subgo] span{display:none}.subtabs[data-subfor=run] .mn-anc span,.subtabs[data-subfor=rules] .mn-anc span{display:none}
+.subtabs:not([data-subfor=hist]):not([data-subfor=market]):not([data-subfor=stock]):not([data-subfor=crm]):not([data-subfor=ana]):not([data-subfor=sum]):not([data-subfor=issue]):not([data-subfor=ai]) [data-subgo] span{display:none}.subtabs[data-subfor=run] .mn-anc span,.subtabs[data-subfor=rules] .mn-anc span{display:none}
 .hm-noti{padding:13px 14px!important}.hm-noti .ntc{position:absolute;top:-6px;right:-6px}
 .fold-c{position:relative}.fold-c > .sh{cursor:pointer}.fold-c > .sh:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}.foldt{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer}
 .foldt svg{width:20px;height:20px;transition:transform .2s;transform:rotate(180deg)}.fold-c.folded .foldt svg{transform:none}.fold-c.folded .foldt{color:var(--acc);border-color:var(--acc)}
@@ -10686,7 +10686,7 @@ const MN_NAV = ['run', 'stock', 'crm', 'hist', 'ana', 'market'];   // 하위 메
 const mnIcSvg = k => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${MN_IC[k]}"/></svg>`;
 const mnIcUrl = k => 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'><path d='${MN_IC[k]}'/></svg>`) + '")';
 const mnCfg = () => { const m = (typeof rules !== 'undefined' && rules && rules.menu) || {}; return { order: Array.isArray(m.order) ? m.order : [], tabs: m.tabs || {}, subs: m.subs || {}, sord: m.sord || {}, cust: Array.isArray(m.cust) ? m.cust.filter(k => /^c\d+$/.test(k)) : [] }; };
-const MN_OWN = ['sum', 'issue'];   // 하위 메뉴가 없던 메뉴: 칸을 넣으면 화면 위에 칸 줄이 생기고 맨 앞 칸 = 원래 화면
+const MN_OWN = ['sum', 'issue', 'ai'];   // 하위 메뉴가 없던 메뉴: 칸을 넣으면 화면 위에 칸 줄이 생기고 맨 앞 칸 = 원래 화면
 const mnIsC = t => /^c\d+$/.test(t);   // 새로 만든 메뉴 (c1, c2 …)
 const mnDest = c => MN_NAV.concat(MN_OWN, (c || mnCfg()).cust);   // 하위 메뉴를 둘 수 있는 메뉴
 const mnAllT = c => MN_TABS.concat((c || mnCfg()).cust);   // 순서를 바꿀 수 있는 메뉴
@@ -10698,7 +10698,8 @@ function mnInit() { if (mnBtns) return; mnBtns = [];
   ['run', 'stock', 'crm', 'hist', 'ana', 'market'].forEach(t => { const nav = document.querySelector(`.subtabs[data-subfor="${t}"]`); if (!nav) return;
     nav.querySelectorAll(':scope > [data-subgo]').forEach(b => { b.dataset.mhome = t; const sp = b.querySelector('span'), sv = b.querySelector('svg'); mnBtns.push({ id: t + ':' + b.dataset.subgo, home: t, k: b.dataset.subgo, b, n0: sp ? sp.innerHTML : '', t0: String((sp || b).textContent || '').replace(/\s+/g, ' ').trim(), svg0: sv ? sv.outerHTML : '', ti0: b.getAttribute('title'), al0: b.getAttribute('aria-label') }); }); });
   document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => { const tn = [...b.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim()); b.dataset.n0 = tn ? tn.nodeValue.trim() : String(b.textContent || '').trim(); }); }
-const mnTo = (c, id) => { const s = c.subs[id], h = id.split(':')[0]; return s && mnDest(c).includes(s.to) ? s.to : h; };
+const MN_TO0 = { 'crm:ai': 'ai' };   // 처음부터 옮겨 둔 칸 (사용자 요청 2026-12-20: AI 고객상담 = AI 비서 탭 안) · 메뉴 꾸미기에서 다른 곳으로 옮기면 그걸 따라요
+const mnTo = (c, id) => { const s = c.subs[id], h = id.split(':')[0]; if (s && s.to !== undefined) return mnDest(c).includes(s.to) ? s.to : h; return MN_TO0[id] && mnDest(c).includes(MN_TO0[id]) ? MN_TO0[id] : h; };
 function mnList(T, c) { if (!mnBtns) return []; c = c || mnCfg(); const ids = mnBtns.filter(x => mnTo(c, x.id) === T).map(x => x.id), ord = (c.sord[T] || []).filter(id => ids.includes(id)); ids.forEach(id => { if (!ord.includes(id)) ord.push(id); }); return ord; }
 const mnTabName = (t, c) => { c = c || mnCfg(); const b = document.querySelector(`.navs .tabs .tab[data-t="${t}"]`); return (c.tabs[t] && c.tabs[t].n) || (b && b.dataset.n0) || (mnPT0 && mnPT0[t]) || (mnIsC(t) ? '새 메뉴' : t); };
 const mnSubName = (x, c) => { c = c || mnCfg(); return (c.subs[x.id] && c.subs[x.id].n) || x.t0; };
@@ -10733,13 +10734,13 @@ function mnApply() { mnInit(); const c = mnCfg(); if (!mnPT0) mnPT0 = Object.ass
   else { const on = document.querySelector('.navs .tabs .tab.on:not([data-t=stat])'); if (on && $('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[on.dataset.t] || ''; } }
 // 보고 있는 화면의 하위 메뉴 줄 = 그 하위 메뉴가 있는 메뉴(옮겨 간 곳)의 목록
 function mnNav(S) { const own = MN_OWN.includes(S); if (!mnBtns || !(own || MN_NAV.includes(S))) return; const sec = $('v-' + S); if (!sec || sec.classList.contains('hidden')) return; const nav = own ? mnOwnBar(S) : sec.querySelector(`.subtabs[data-subfor="${S}"]`); if (!nav) return;
-  const c = mnCfg(), cur = own ? '' : sec.dataset.cur, O = own ? S : mnTo(c, S + ':' + cur), ids = mnList(O, c), anc = MN_OWN.includes(O) && ids.length ? mnAnc(O, c) : null;
+  const c = mnCfg(), cur = own ? '' : sec.dataset.cur, O = own ? S : mnTo(c, S + ':' + cur), ids = mnList(O, c).filter(id => !MN_OWN.includes(O) || mnCanSee(id)), anc = MN_OWN.includes(O) && ids.length ? mnAnc(O, c) : null;
   [...nav.querySelectorAll(':scope > [data-mhome], :scope > [data-mown]')].forEach(b => { if (b !== anc && !ids.includes(b.dataset.mhome + ':' + b.dataset.subgo)) mnPark().appendChild(b); });
   if (anc) { if (nav.firstElementChild !== anc) nav.prepend(anc); anc.classList.toggle('on', own); anc.setAttribute('aria-selected', own); }
   ids.forEach(id => { const x = mnBtns.find(y => y.id === id); if (!x) return; if (nav.lastElementChild !== x.b) nav.appendChild(x.b); const on = x.home === S && x.k === cur; x.b.classList.toggle('on', on); x.b.setAttribute('aria-selected', on); });
   if (own) nav.hidden = !ids.length;
   document.querySelectorAll('.navs .tabs .tab[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === O));
-  if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[O] || ''; try { stMark(O); } catch (e) {} try { if (O === 'sum') sumOstRender(); } catch (e) {} try { subFitWatch(nav); subFit(nav); } catch (e) {} }
+  if ($('pagetitle')) $('pagetitle').textContent = PAGE_TITLE[O] || ''; try { stMark(O); } catch (e) {} try { if (O === 'sum') sumOstRender(); } catch (e) {} try { subFitWatch(nav); subFit(nav); } catch (e) {} if (S === 'ai') try { aiFit(); } catch (e) {} }
 // 하위 메뉴 줄 맞추기 (사용자 요청 2026-12-05: 칸을 옮겨 넣어 많아지면 좁은 화면에서 이름이 겹쳐 안 보였어요)
 // 이름이 칸에 안 들어가면 아이콘 위 · 이름 아래(sf-col) → 그래도 안 들어가거나 칸이 너무 좁으면 옆으로 밀어 보기(sf-scr) — 이름은 늘 보여요
 // 하위 메뉴가 하나뿐이면 줄을 숨겨요 (사용자 요청 2026-12-12 '이거 없애줘': 정리에 주문 정리 하나만 남은 초록 줄)
