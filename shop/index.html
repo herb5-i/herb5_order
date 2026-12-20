@@ -4383,7 +4383,7 @@ html.dark .bz-own2 button.on.hi{background:#1f3a2c;border-color:#5cc08b}html.dar
 .bz .ibtn{flex:none}
 .bz-bb{flex:none;display:flex;align-items:center;gap:6px;margin-left:auto}
 .bz-al,.bz-is{flex-wrap:wrap}.bz-alt,.bz-it{min-width:170px}
-.bz-form{display:flex;flex-direction:column;gap:9px}.ob-form{margin-top:10px;border:1.5px solid var(--acc);border-radius:14px;padding:12px;background:var(--card)}.ob-form .bz-fh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ob-form .bz-fh small{font-size:11.5px;color:var(--mute)}.ob-form .bz-btns{display:flex;gap:6px;justify-content:flex-end;align-items:center}.ob-form .bz-btns .sp{flex:1}.ob-form .ob-msg:empty{display:none}.ob-form textarea{min-height:60px}.fm-bzadd{margin:8px 0 2px;align-self:flex-start;color:#8a5a12;border-color:#c9a36a;font-weight:700;background:#fffaf0}html.dark .fm-bzadd{color:#e0b46a;border-color:#7a5a2a;background:#2b2418}#fm-res .ob-form{border-color:#8a5a12}.ob-form{container-type:inline-size}@container (max-width:340px){.ob-form .bz-own2{grid-template-columns:1fr}.ob-form .bz-2,.ob-form .bz-2.zip{grid-template-columns:minmax(0,1fr)}}#rxbox .rx-rail .rx-mg{display:none}.ktm-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:12px}.ktm-seg.one{display:none}.ktm-seg button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;border-radius:11px;padding:9px 8px;font:inherit;font-size:14px;color:var(--mute);cursor:pointer;min-width:0}.ktm-seg button b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ktm-seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}.ktm-seg button.on.hi{color:#2f7d55}.ktm-seg button.on.h5{color:#8a5a12}html.dark .ktm-seg button.on.hi{color:#5cc08b}html.dark .ktm-seg button.on.h5{color:#d9a75a}.ktm-n{font-size:11.5px;font-weight:800;min-width:18px;padding:0 5px;border-radius:9px;background:#fff1c2;color:#8a5a12}.ktm-n:empty{display:none}@media(max-width:480px){.ktm-l{display:none}}@media(max-width:400px){.ktm-seg button{gap:5px;padding:8px 4px;font-size:13.5px}.ktm-seg button i{display:none}}
+.bz-form{display:flex;flex-direction:column;gap:9px}.ob-form{margin-top:10px;border:1.5px solid var(--acc);border-radius:14px;padding:12px;background:var(--card)}.ob-form .bz-fh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ob-form .bz-fh small{font-size:11.5px;color:var(--mute)}.ob-form .bz-btns{display:flex;gap:6px;justify-content:flex-end;align-items:center}.ob-form .bz-btns .sp{flex:1}.ob-form .ob-msg:empty{display:none}.ob-form textarea{min-height:60px}.fm-bzadd{margin:8px 0 2px;align-self:flex-start;color:#8a5a12;border-color:#c9a36a;font-weight:700;background:#fffaf0}html.dark .fm-bzadd{color:#e0b46a;border-color:#7a5a2a;background:#2b2418}#fm-res .ob-form{border-color:#8a5a12}.ob-form{container-type:inline-size}@container (max-width:340px){.ob-form .bz-own2{grid-template-columns:1fr}.ob-form .bz-2,.ob-form .bz-2.zip{grid-template-columns:minmax(0,1fr)}}#rxbox .rx-rail .rx-mg{display:none}.ktm-h{display:flex;align-items:center;gap:8px;padding:9px 12px;margin-bottom:10px;border-radius:12px;font-size:14.5px;flex-wrap:wrap}.ktm-h[hidden]{display:none}.ktm-h b{white-space:nowrap}.ktm-h small{color:var(--mute);font-size:12px;flex:1;min-width:0}.ktm-h.hi{background:#eaf6ef;color:#2f7d55}.ktm-h.h5{background:#fbf3e4;color:#8a5a12}html.dark .ktm-h.hi{background:#1b2c23;color:#5cc08b}html.dark .ktm-h.h5{background:#2b2418;color:#d9a75a}.rx-p[data-rxp=k]:not([hidden])+.rx-p[data-rxp=f]:not([hidden]){margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}.ktm-n{font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:9px;background:#fff1c2;color:#8a5a12;margin-left:auto}.ktm-n:empty{display:none}@media(max-width:480px){.ktm-h small{display:none}}
 .bz-sub{background:rgba(47,125,85,.05);border:1px solid rgba(47,125,85,.25);border-radius:12px;padding:12px;margin-bottom:8px}
 .bz-fh b{font-size:16px}
 .bz-form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute);min-width:0}
@@ -19936,11 +19936,13 @@ const RX_LAY = { n: 'nship', s: 'svc', k: 'kt', f: 'farm' };
 let rxCur = (() => { try { return localStorage.getItem('h5_rx_t') || 't'; } catch (e) { return 't'; } })();
 function rxGo(k, save = true) {
   const box = $('rxbox'); if (!box) return; const bt = box.querySelector(`[data-rx="${k}"]`); if (!bt || bt.classList.contains('rx-off') || (getComputedStyle(bt).display === 'none' && !bt.classList.contains('rx-mg'))) k = 't';
-  if (k === 'k' || k === 'f') { if (!document.querySelector('.ktm-seg')) try { rxSync(); } catch (e) {} ktmSet(k); }
+  const kf = k === 'k' || k === 'f'; if (kf && !document.querySelector('.ktm-h')) try { rxSync(); } catch (e) {}
   rxCur = k; box.querySelectorAll('[data-rx]').forEach(b => { const on = b.dataset.rx === k || (k === 'f' && b.dataset.rx === 'k'); b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
-  box.querySelectorAll('[data-rxp]').forEach(p => { p.hidden = p.dataset.rxp !== k; });
+  box.querySelectorAll('[data-rxp]').forEach(p => { p.hidden = kf ? !((p.dataset.rxp === 'k' || p.dataset.rxp === 'f') && !p.classList.contains('ktm-off')) : p.dataset.rxp !== k; });
+  if (kf) { const pk = box.querySelector('[data-rxp="k"]'), pf = box.querySelector('[data-rxp="f"]'); if (pk && pf && pk.nextElementSibling !== pf) pk.after(pf); }
   if (save) try { localStorage.setItem('h5_rx_t', k); } catch (e) {}
-  if (k === 'f') try { fmRender(); } catch (e) {}
+  if (kf) try { fmRender(); } catch (e) {}
+  if (k === 'f' && save) { const h = box.querySelector('[data-rxp="f"] > .ktm-h'); if (h) setTimeout(() => h.scrollIntoView({ block: 'start', behavior: 'smooth' }), 30); }
   const on = box.querySelector(`[data-rx="${k === 'f' ? 'k' : k}"]`), rl = on && on.parentElement; if (rl && rl.scrollWidth > rl.clientWidth) rl.scrollLeft = Math.max(0, on.offsetLeft - rl.clientWidth / 2 + on.offsetWidth / 2);
 }
 function rxReveal(el) {   // 숨은 탭 안의 칸으로 가야 하면(검색 · 카톡 숫자 등) 그 탭을 열고 칸을 펼쳐요
@@ -19960,17 +19962,15 @@ function rxSync() {
   let nF = 0; try { nF = fmParseAll().length; } catch (e) {} set('f', nF); set('k', nK + nF); try { ktmSeg(nK, nF, off); } catch (e) {}
   const cur = box.querySelector(`[data-rx="${rxCur}"]`); if (!cur || cur.classList.contains('rx-off') || (getComputedStyle(cur).display === 'none' && !cur.classList.contains('rx-mg'))) rxGo('t', false);
 }
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#rxbox [data-rx]'); if (b) rxGo(b.dataset.rx === 'k' && !ktmClick ? ktmLast() : b.dataset.rx); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#rxbox [data-rx]'); if (b) rxGo(b.dataset.rx); });
 // 카톡 주문 + 농장 택배 = 한 칸 (사용자 요청 2026-12-20 미리보기 '3개 합쳐서'): 왼쪽 탭은 [카톡 · 농장] 하나 · 안에서 [허브아이 카톡 주문 | 허브다섯메 농장 택배] 고르기 · 화면 · 기능은 예전 두 칸 그대로
-let ktmClick = false; const ktmLast = () => { try { return localStorage.getItem('h5_ktm') === 'f' ? 'f' : 'k'; } catch (e) { return 'k'; } };
-function ktmSet(k) { try { localStorage.setItem('h5_ktm', k); } catch (e) {} document.querySelectorAll('.ktm-seg [data-ktm]').forEach(b => { const on = b.dataset.ktm === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }); }
+// 두 칸을 위아래로 이어서 한 화면에 (사용자 요청 2026-12-20 '두 개로 나누지 말고 합쳐') · 칸마다 머리 줄 .ktm-h(어느 쪽 · 건수) · 꺼진 쪽(탭 화면 구성)은 .ktm-off로 숨김
 function ktmSeg(nK, nF, off) { const box = $('rxbox'); if (!box) return; const kO = off.includes('kt'), fO = off.includes('farm'), kb = box.querySelector('[data-rx="k"]'); if (kb) kb.classList.toggle('rx-off', kO && fO);
-  ['k', 'f'].forEach(p => { const pn = box.querySelector(`[data-rxp="${p}"]`); if (!pn) return; let sg = pn.querySelector(':scope > .ktm-seg');
-    if (!sg) { sg = document.createElement('div'); sg.className = 'ktm-seg'; sg.setAttribute('role', 'tablist'); sg.setAttribute('aria-label', '어느 쪽 주문'); sg.innerHTML = `<button type="button" role="tab" data-ktm="k" class="hi"><i aria-hidden="true">🌿</i><b>허브아이 <span class="ktm-l">카톡 주문</span></b><span class="ktm-n" data-ktmn="k"></span></button><button type="button" role="tab" data-ktm="f" class="h5"><i aria-hidden="true">🌾</i><b>허브다섯메 <span class="ktm-l">농장 택배</span></b><span class="ktm-n" data-ktmn="f"></span></button>`; pn.prepend(sg); }
-    sg.querySelector('[data-ktm="k"]').hidden = kO; sg.querySelector('[data-ktm="f"]').hidden = fO; sg.classList.toggle('one', kO || fO);
-    sg.querySelectorAll('[data-ktmn]').forEach(n => { const v = n.dataset.ktmn === 'k' ? nK : nF; n.textContent = v ? String(v) : ''; }); });
-  ktmSet(rxCur === 'f' ? 'f' : rxCur === 'k' ? 'k' : ktmLast()); if (kO && !fO && rxCur === 'k') rxGo('f', false); else if (fO && !kO && rxCur === 'f') rxGo('k', false); }
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.ktm-seg [data-ktm]'); if (!b) return; rxGo(b.dataset.ktm); });
+  const T = { k: ['hi', '🌿', '허브아이', '카톡 주문', '업체를 고르고 상품을 적어요'], f: ['h5', '🌾', '허브다섯메', '농장 택배', '농장 카톡 글을 붙여 넣어요'] };
+  ['k', 'f'].forEach(p => { const pn = box.querySelector(`[data-rxp="${p}"]`); if (!pn) return; let h = pn.querySelector(':scope > .ktm-h'); const t = T[p];
+    if (!h) { h = document.createElement('div'); h.className = 'ktm-h ' + t[0]; h.innerHTML = `<i aria-hidden="true">${t[1]}</i><b>${t[2]} <span>${t[3]}</span></b><small>${t[4]}</small><span class="ktm-n"></span>`; pn.prepend(h); }
+    const o = p === 'k' ? kO : fO; pn.classList.toggle('ktm-off', o); h.hidden = kO || fO; const n = p === 'k' ? nK : nF; h.querySelector('.ktm-n').textContent = n ? n + '건' : ''; });
+  if (rxCur === 'k' || rxCur === 'f') ['k', 'f'].forEach(p => { const pn = box.querySelector(`[data-rxp="${p}"]`); if (pn) pn.hidden = pn.classList.contains('ktm-off'); }); }
 // 새 거래처 등록 = 한 모양 (고객 관리 › 거래처 칸과 같은 칸: 업체명 · 어느 쪽 · 받는 분 · 전화 · 우편번호 · 주소 · 메모) · 카톡 주문(+ · 연필)과 농장 택배(거래처에 없어요)에서 그 자리에 열려요
 let obCtx = null;
 function obFormHtml(b, pre, ctx) { const v = b || pre || {}, on = b ? bzOwn(b) : (pre && pre.own) || ['hi'];
