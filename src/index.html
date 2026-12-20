@@ -4299,7 +4299,7 @@ html.dark .bz-own2 button.on.hi{background:#1f3a2c;border-color:#5cc08b}html.dar
 .bz .ibtn{flex:none}
 .bz-bb{flex:none;display:flex;align-items:center;gap:6px;margin-left:auto}
 .bz-al,.bz-is{flex-wrap:wrap}.bz-alt,.bz-it{min-width:170px}
-.bz-form{display:flex;flex-direction:column;gap:9px}
+.bz-form{display:flex;flex-direction:column;gap:9px}.ob-form{margin-top:10px;border:1.5px solid var(--acc);border-radius:14px;padding:12px;background:var(--card)}.ob-form .bz-fh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ob-form .bz-fh small{font-size:11.5px;color:var(--mute)}.ob-form .bz-btns{display:flex;gap:6px;justify-content:flex-end;align-items:center}.ob-form .bz-btns .sp{flex:1}.ob-form .ob-msg:empty{display:none}.ob-form textarea{min-height:60px}.fm-bzadd{margin:8px 0 2px;align-self:flex-start;color:#8a5a12;border-color:#c9a36a;font-weight:700;background:#fffaf0}html.dark .fm-bzadd{color:#e0b46a;border-color:#7a5a2a;background:#2b2418}#fm-res .ob-form{border-color:#8a5a12}.ob-form{container-type:inline-size}@container (max-width:340px){.ob-form .bz-own2{grid-template-columns:1fr}.ob-form .bz-2,.ob-form .bz-2.zip{grid-template-columns:minmax(0,1fr)}}#rxbox .rx-rail .rx-mg{display:none}.ktm-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:12px}.ktm-seg.one{display:none}.ktm-seg button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;border-radius:11px;padding:9px 8px;font:inherit;font-size:14px;color:var(--mute);cursor:pointer;min-width:0}.ktm-seg button b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ktm-seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}.ktm-seg button.on.hi{color:#2f7d55}.ktm-seg button.on.h5{color:#8a5a12}html.dark .ktm-seg button.on.hi{color:#5cc08b}html.dark .ktm-seg button.on.h5{color:#d9a75a}.ktm-n{font-size:11.5px;font-weight:800;min-width:18px;padding:0 5px;border-radius:9px;background:#fff1c2;color:#8a5a12}.ktm-n:empty{display:none}@media(max-width:480px){.ktm-l{display:none}}@media(max-width:400px){.ktm-seg button{gap:5px;padding:8px 4px;font-size:13.5px}.ktm-seg button i{display:none}}
 .bz-sub{background:rgba(47,125,85,.05);border:1px solid rgba(47,125,85,.25);border-radius:12px;padding:12px;margin-bottom:8px}
 .bz-fh b{font-size:16px}
 .bz-form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute);min-width:0}
@@ -5224,8 +5224,8 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
           <button type="button" role="tab" class="on" data-rx="t" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg><b>주문 표</b><span class="rxn" id="rxn-t"></span></button>
           <button type="button" role="tab" data-rx="n" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg><b>배송 불가</b><span class="rxn r" id="rxn-n"></span></button>
           <button type="button" role="tab" data-rx="s" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M12 9v11M3.5 13h17M12 9c-1.5-3.5-6-4-6-1.5S9 9 12 9Zm0 0c1.5-3.5 6-4 6-1.5S15 9 12 9Z"/></svg><b>서비스</b><span class="rxn v" id="rxn-s"></span></button>
-          <button type="button" role="tab" data-rx="k" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.7 0 2.4 1.6 4.5 4 5.7l-.8 3.1 3.5-2.2c.6.1 1.2.1 1.8.1 4.7 0 8.5-3 8.5-6.7S16.7 4.5 12 4.5Z"/></svg><b>카톡 주문</b><span class="rxn y" id="rxn-k"></span></button>
-          <button type="button" role="tab" class="rx-fm" data-rx="f" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 14c-3.5 0-6-2.2-6-5.5 3.5 0 6 2.2 6 5.5Zm0 0c3.5 0 6-2.2 6-5.5-3.5 0-6 2.2-6 5.5Z"/><path d="M12 9.5C10 8.3 9.5 6 12 3c2.5 3 2 5.3 0 6.5Z"/></svg><b>농장 택배</b><span class="rxn f" id="rxn-f"></span></button>
+          <button type="button" role="tab" data-rx="k" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.7 0 2.4 1.6 4.5 4 5.7l-.8 3.1 3.5-2.2c.6.1 1.2.1 1.8.1 4.7 0 8.5-3 8.5-6.7S16.7 4.5 12 4.5Z"/></svg><b>카톡 · 농장</b><span class="rxn y" id="rxn-k"></span></button>
+          <button type="button" role="tab" class="rx-fm rx-mg" data-rx="f" tabindex="-1" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 14c-3.5 0-6-2.2-6-5.5 3.5 0 6 2.2 6 5.5Zm0 0c3.5 0 6-2.2 6-5.5-3.5 0-6 2.2-6 5.5Z"/><path d="M12 9.5C10 8.3 9.5 6 12 3c2.5 3 2 5.3 0 6.5Z"/></svg><b>농장 택배</b><span class="rxn f" id="rxn-f"></span></button>
         </div>
         <div class="rx-body">
           <div class="rx-p" data-rxp="t">
@@ -5278,6 +5278,7 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
         <p class="ktsm">업체 정보는 공용 저장소에 저장돼서 로그인한 모든 기기에서 같이 보여요.</p>
         <div class="ktbtns"><button class="btn pri sm" type="submit">업체 저장</button><button class="btn sm" type="button" id="ktb-cancel">취소</button><button class="btn sm hidden" type="button" id="ktb-del">업체 지우기</button></div>
       </form>
+      <div id="ktbf2"></div>
       </div>
       <div class="ktbox"><h4 class="ktbh">상품</h4>
       <details class="ktpaste"><summary>카톡 대화 붙여 넣기</summary>
@@ -19301,12 +19302,13 @@ $('ktitems').addEventListener('focusout', e => { if (e.target.matches('.ktcb inp
 const RX_LAY = { n: 'nship', s: 'svc', k: 'kt', f: 'farm' };
 let rxCur = (() => { try { return localStorage.getItem('h5_rx_t') || 't'; } catch (e) { return 't'; } })();
 function rxGo(k, save = true) {
-  const box = $('rxbox'); if (!box) return; const bt = box.querySelector(`[data-rx="${k}"]`); if (!bt || bt.classList.contains('rx-off') || getComputedStyle(bt).display === 'none') k = 't';
-  rxCur = k; box.querySelectorAll('[data-rx]').forEach(b => { const on = b.dataset.rx === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+  const box = $('rxbox'); if (!box) return; const bt = box.querySelector(`[data-rx="${k}"]`); if (!bt || bt.classList.contains('rx-off') || (getComputedStyle(bt).display === 'none' && !bt.classList.contains('rx-mg'))) k = 't';
+  if (k === 'k' || k === 'f') { if (!document.querySelector('.ktm-seg')) try { rxSync(); } catch (e) {} ktmSet(k); }
+  rxCur = k; box.querySelectorAll('[data-rx]').forEach(b => { const on = b.dataset.rx === k || (k === 'f' && b.dataset.rx === 'k'); b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   box.querySelectorAll('[data-rxp]').forEach(p => { p.hidden = p.dataset.rxp !== k; });
   if (save) try { localStorage.setItem('h5_rx_t', k); } catch (e) {}
   if (k === 'f') try { fmRender(); } catch (e) {}
-  const on = box.querySelector(`[data-rx="${k}"]`), rl = on && on.parentElement; if (rl && rl.scrollWidth > rl.clientWidth) rl.scrollLeft = Math.max(0, on.offsetLeft - rl.clientWidth / 2 + on.offsetWidth / 2);
+  const on = box.querySelector(`[data-rx="${k === 'f' ? 'k' : k}"]`), rl = on && on.parentElement; if (rl && rl.scrollWidth > rl.clientWidth) rl.scrollLeft = Math.max(0, on.offsetLeft - rl.clientWidth / 2 + on.offsetWidth / 2);
 }
 function rxReveal(el) {   // 숨은 탭 안의 칸으로 가야 하면(검색 · 카톡 숫자 등) 그 탭을 열고 칸을 펼쳐요
   const p = el && el.closest && el.closest('[data-rxp]'); if (!p) return; const box = $('rxbox'); if (box && box.classList.contains('folded')) try { foldSet(box, false); } catch (e) {}
@@ -19322,10 +19324,48 @@ function rxSync() {
   let nN = 0; try { if (result && nsOn()) nN = nsOrders().length; } catch (e) {} set('n', nN);
   let nS = 0; try { nS = svcIn && svcIn.size || 0; } catch (e) {} set('s', nS);
   let nK = 0; try { nK = ktOn().length; } catch (e) {} set('k', nK);
-  let nF = 0; try { nF = fmParseAll().length; } catch (e) {} set('f', nF);
-  const cur = box.querySelector(`[data-rx="${rxCur}"]`); if (!cur || cur.classList.contains('rx-off') || getComputedStyle(cur).display === 'none') rxGo('t', false);
+  let nF = 0; try { nF = fmParseAll().length; } catch (e) {} set('f', nF); set('k', nK + nF); try { ktmSeg(nK, nF, off); } catch (e) {}
+  const cur = box.querySelector(`[data-rx="${rxCur}"]`); if (!cur || cur.classList.contains('rx-off') || (getComputedStyle(cur).display === 'none' && !cur.classList.contains('rx-mg'))) rxGo('t', false);
 }
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#rxbox [data-rx]'); if (b) rxGo(b.dataset.rx); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#rxbox [data-rx]'); if (b) rxGo(b.dataset.rx === 'k' && !ktmClick ? ktmLast() : b.dataset.rx); });
+// 카톡 주문 + 농장 택배 = 한 칸 (사용자 요청 2026-12-20 미리보기 '3개 합쳐서'): 왼쪽 탭은 [카톡 · 농장] 하나 · 안에서 [허브아이 카톡 주문 | 허브다섯메 농장 택배] 고르기 · 화면 · 기능은 예전 두 칸 그대로
+let ktmClick = false; const ktmLast = () => { try { return localStorage.getItem('h5_ktm') === 'f' ? 'f' : 'k'; } catch (e) { return 'k'; } };
+function ktmSet(k) { try { localStorage.setItem('h5_ktm', k); } catch (e) {} document.querySelectorAll('.ktm-seg [data-ktm]').forEach(b => { const on = b.dataset.ktm === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }); }
+function ktmSeg(nK, nF, off) { const box = $('rxbox'); if (!box) return; const kO = off.includes('kt'), fO = off.includes('farm'), kb = box.querySelector('[data-rx="k"]'); if (kb) kb.classList.toggle('rx-off', kO && fO);
+  ['k', 'f'].forEach(p => { const pn = box.querySelector(`[data-rxp="${p}"]`); if (!pn) return; let sg = pn.querySelector(':scope > .ktm-seg');
+    if (!sg) { sg = document.createElement('div'); sg.className = 'ktm-seg'; sg.setAttribute('role', 'tablist'); sg.setAttribute('aria-label', '어느 쪽 주문'); sg.innerHTML = `<button type="button" role="tab" data-ktm="k" class="hi"><i aria-hidden="true">🌿</i><b>허브아이 <span class="ktm-l">카톡 주문</span></b><span class="ktm-n" data-ktmn="k"></span></button><button type="button" role="tab" data-ktm="f" class="h5"><i aria-hidden="true">🌾</i><b>허브다섯메 <span class="ktm-l">농장 택배</span></b><span class="ktm-n" data-ktmn="f"></span></button>`; pn.prepend(sg); }
+    sg.querySelector('[data-ktm="k"]').hidden = kO; sg.querySelector('[data-ktm="f"]').hidden = fO; sg.classList.toggle('one', kO || fO);
+    sg.querySelectorAll('[data-ktmn]').forEach(n => { const v = n.dataset.ktmn === 'k' ? nK : nF; n.textContent = v ? String(v) : ''; }); });
+  ktmSet(rxCur === 'f' ? 'f' : rxCur === 'k' ? 'k' : ktmLast()); if (kO && !fO && rxCur === 'k') rxGo('f', false); else if (fO && !kO && rxCur === 'f') rxGo('k', false); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.ktm-seg [data-ktm]'); if (!b) return; rxGo(b.dataset.ktm); });
+// 새 거래처 등록 = 한 모양 (고객 관리 › 거래처 칸과 같은 칸: 업체명 · 어느 쪽 · 받는 분 · 전화 · 우편번호 · 주소 · 메모) · 카톡 주문(+ · 연필)과 농장 택배(거래처에 없어요)에서 그 자리에 열려요
+let obCtx = null;
+function obFormHtml(b, pre, ctx) { const v = b || pre || {}, on = b ? bzOwn(b) : (pre && pre.own) || ['hi'];
+  return `<form class="bz-card bz-form ob-form" data-obctx="${esc(ctx)}" autocomplete="off"><div class="bz-fh"><b>${b ? '거래처 고치기' : '새 거래처 등록'}</b><small>고객 관리 › 거래처에도 같이 들어가요</small></div>
+  <label>업체명<input name="name" required maxlength="40" value="${esc(v.name || '')}" placeholder="예: 라온 식당"></label>
+  <div class="bz-ownp"><span class="lb">어느 쪽 거래처예요?</span><div class="bz-own2">${Object.entries(BZ_OWN).map(([k, [e, n]]) => `<button type="button" class="${k}${on.includes(k) ? ' on' : ''}" data-bzown="${k}" aria-pressed="${on.includes(k)}"><i aria-hidden="true">${e}</i><b>${n}</b><span class="ck" aria-hidden="true"></span></button>`).join('')}</div><p class="bz-ownm" hidden>하나는 골라 주세요</p></div>
+  <div class="bz-2"><label>받는 분<input name="rcv" maxlength="30" value="${esc(v.rcv || '')}" placeholder="비우면 업체명"></label><label>전화<input name="phone" inputmode="tel" maxlength="20" value="${esc(v.phone || '')}" placeholder="010-0000-0000"></label></div>
+  <div class="bz-2 zip"><label>우편번호<input name="zip" inputmode="numeric" maxlength="7" value="${esc(v.zip || '')}"></label><label>주소<input name="addr" maxlength="120" value="${esc(v.addr || '')}" placeholder="받는 주소 (엑셀에 꼭 필요)"></label></div>
+  <label>업체 메모<textarea name="memo" rows="2" maxlength="600" placeholder="예: 월요일 오전 배송만 받아요 · 뒷문으로">${esc(v.memo || '')}</textarea></label>
+  <p class="msg ob-msg"></p><div class="bz-btns">${b ? `<button type="button" class="btn ob-del" data-obdel="${esc(b.id)}" title="거래처 지우기" aria-label="거래처 지우기">🗑</button><span class="sp"></span>` : ''}<button type="button" class="btn" data-obx="1">취소</button><button class="btn pri">저장</button></div></form>`; }
+function obOpen(ctx, b, pre) { obCtx = { ctx, id: b ? b.id : null };
+  if (ctx === 'kt') { $('ktbf').classList.add('hidden'); const w = $('ktbf2'); w.innerHTML = obFormHtml(b, pre, ctx); const f = w.querySelector('input[name=' + (b || (pre && pre.name) ? 'rcv' : 'name') + ']'); if (f) f.focus(); }
+  else fmRender(); }
+function obClose() { const c = obCtx; obCtx = null; if (!c) return; if (c.ctx === 'kt') $('ktbf2').innerHTML = ''; else { fmBzAdd = null; try { document.activeElement.blur(); } catch (e) {} fmRender(); } }
+document.addEventListener('click', async e => { const t = e.target.closest && e.target.closest('.ob-form [data-bzown],.ob-form [data-obx],.ob-form [data-obdel],[data-fmbzadd]'); if (!t) return;
+  if (t.dataset.fmbzadd !== undefined) { fmBzAdd = +t.dataset.fmbzadd; const P = fmParse(fmBzAdd); obCtx = { ctx: 'fm:' + fmBzAdd, id: null }; fmRender(); const f = document.querySelector(`#fm-res .ob-form input[name=rcv]`); if (f) f.focus(); return; }
+  if (t.dataset.bzown) { t.classList.toggle('on'); t.setAttribute('aria-pressed', t.classList.contains('on')); const f = t.closest('form'), q = f.querySelector('.bz-ownm'); if (q) q.hidden = !!f.querySelector('[data-bzown].on'); return; }
+  if (t.dataset.obx) { obClose(); return; }
+  if (t.dataset.obdel) { const id = t.dataset.obdel; if (!confirmTap(t, 'ob' + id, '한 번 더 누르면 거래처가 지워져요 (주문 기록은 남아요)')) return; try { await ktWriteBiz(L => { const i = L.findIndex(b => b.id === id); if (i >= 0) L.splice(i, 1); }); } catch (er) { ktErr(er); return; } obClose(); ktRenderBiz(); shareToast('거래처를 지웠어요'); } });
+document.addEventListener('submit', async e => { const f = e.target.closest && e.target.closest('.ob-form'); if (!f) return; e.preventDefault(); const m = f.querySelector('.ob-msg'), bad = x => { m.className = 'msg err ob-msg'; m.textContent = x; };
+  const v = {}; new FormData(f).forEach((x, k) => { v[k] = String(x).trim(); }); const own = [...f.querySelectorAll('[data-bzown].on')].map(x => x.dataset.bzown), id = obCtx && obCtx.id, ctx = f.dataset.obctx;
+  if (!v.name) return bad('업체명을 적어 주세요'); if (!own.length) { f.querySelector('.bz-ownm').hidden = false; return bad('허브아이 · 허브다섯메 중 하나는 골라 주세요'); }
+  if (ktBiz.some(b => b.name === v.name && b.id !== id)) return bad('같은 이름의 거래처가 이미 있어요 · 위에서 골라 주세요');
+  if (ctx === 'kt' && !v.addr) return bad('카톡 주문은 엑셀에 들어가서 주소가 꼭 있어야 해요');
+  let nid = id; try { await ktWriteBiz(L => { const o = id && L.find(x => x.id === id), val = { name: v.name, rcv: v.rcv, phone: v.phone, zip: v.zip, addr: v.addr, memo: v.memo, own }; if (o) Object.assign(o, val); else { nid = 'b' + Date.now(); L.push(Object.assign({ id: nid }, val)); } }); } catch (er) { return bad(er.message || '저장하지 못했어요'); }
+  obCtx = null; if (ctx === 'kt') { $('ktbf2').innerHTML = ''; ktRenderBiz(nid); } else { const bi = +ctx.split(':')[1]; fmBiz[bi] = nid; fmBzAdd = null; try { document.activeElement.blur(); } catch (e) {} fmRender(); try { ktRenderBiz(); } catch (e) {} }
+  try { bzRender(); } catch (er) {} shareToast(id ? '거래처를 고쳤어요' : `‘${v.name}’ 거래처를 넣었어요`); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && obCtx && document.querySelector('.ob-form')) { e.preventDefault(); obClose(); } }, true);
 ['renderNs', 'renderSvc', 'layApply'].forEach(n => { const f = window[n]; if (typeof f !== 'function') return; window[n] = function () { const r = f.apply(this, arguments); try { rxSync(); } catch (e) {} return r; }; });
 try { rxGo(rxCur, false); } catch (e) {}
 document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('#rxbox [data-rx]'); if (!b || !/^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(e.key)) return; e.preventDefault();
@@ -19399,8 +19439,8 @@ function ktRenderList() {
 function ktRender() { ktRenderBiz(); ktRenderItems(); ktRenderDays(); ktRenderList(); ktLists(); if (!$('ktnote').value && !ktEditId) $('ktnote').value = rules.defaultNote || ''; }
 function ktBizForm(b) { ktBizEd = b ? b.id : null; $('ktbf').classList.remove('hidden'); $('ktb-del').classList.toggle('hidden', !b);
   [['name', 'name'], ['rcv', 'rcv'], ['phone', 'phone'], ['zip', 'zip'], ['addr', 'addr']].forEach(([f, k]) => $('ktb-' + f).value = b ? (b[k] || '') : ''); $('ktb-name').focus(); }
-$('ktbizadd').onclick = () => ktBizForm(null);
-$('ktbized').onclick = () => { const b = ktCurBiz(); if (b) ktBizForm(b); };
+$('ktbizadd').onclick = () => obOpen('kt', null, { own: ['hi'] });
+$('ktbized').onclick = () => { const b = ktCurBiz(); if (b) obOpen('kt', b); };
 $('ktb-cancel').onclick = () => $('ktbf').classList.add('hidden');
 $('ktbf').onsubmit = async e => { e.preventDefault(); const g = f => $('ktb-' + f).value.trim(), name = g('name'), addr = g('addr'); if (!name || !addr) return;
   const v = { name, rcv: g('rcv'), phone: g('phone'), zip: g('zip'), addr }, id = ktBizEd || 'b' + Date.now();
@@ -19468,14 +19508,15 @@ function fmRender() { const res = $('fm-res'); if (!res) return; fmLogRender(); 
   if (!G.length) { res.innerHTML = '<div class="fm-sh"><div><h2>확인하고 반영</h2><p>카톡 글을 붙여 넣으면 여기에 나와요</p></div></div><p class="fm-none">위 칸에 카톡 글을 붙여 넣어 주세요</p><p class="msg" id="fm-msg"></p>'; return; }
   const nIt = G.reduce((s, P) => s + P.items.length, 0), many = G.length > 1, toTx = many ? '받는 곳' : esc((fmCurBiz(G[0]) || {}).name || G[0].to);
   res.innerHTML = `<div class="fm-sh"><div><h2>확인하고 반영</h2><p>잘못 읽었으면 고쳐요</p></div></div>` + G.map(P => { const b = fmCurBiz(P);
-    return `<div class="fm-grp" data-fmg="${P.b}"><div class="fm-who"><span class="no" aria-label="${P.b + 1}번 칸">${P.b + 1}</span><div class="w"><b>${esc(b ? b.name : P.to)}</b>${b ? '<small><span class="fm-ok">✓ 거래처에 있어요</span> · 주소 · 전화는 거래처 정보 그대로</small>' : '<small><span class="fm-bad">⚠ 거래처에 없어요</span> · 엑셀에 넣으려면 거래처를 고르거나 고객 관리 › 거래처에서 추가해요</small>'}</div>
+    return `<div class="fm-grp" data-fmg="${P.b}"><div class="fm-who"><span class="no" aria-label="${P.b + 1}번 칸">${P.b + 1}</span><div class="w"><b>${esc(b ? b.name : P.to)}</b>${b ? '<small><span class="fm-ok">✓ 거래처에 있어요</span> · 주소 · 전화는 거래처 정보 그대로</small>' : '<small><span class="fm-bad">⚠ 거래처에 없어요</span> · 아래에서 새로 등록하거나 오른쪽에서 골라요</small>'}</div>
       <select data-fmbiz="${P.b}" aria-label="${P.b + 1}번 받는 곳 (거래처)"><option value="">${b ? '다른 거래처 고르기' : '거래처 고르기'}</option>${bzOpts('h5', b && b.id)}</select></div>
+    ${!b ? (fmBzAdd === P.b ? obFormHtml(null, { name: P.to, own: ['h5'] }, 'fm:' + P.b) : `<button type="button" class="btn sm fm-bzadd" data-fmbzadd="${P.b}">＋ ‘${esc(P.to)}’ 새 거래처로 등록</button>`) : ''}
     ${P.items.length ? P.items.map(it => fmItemHtml(it, C)).join('') : '<p class="fm-none">둘째 줄부터 품목 · 수량을 적어 주세요 (예: 혼합 10)</p>'}</div>`; }).join('')
     + (nIt ? `<div class="fm-row"><span class="lb">배송일</span><input type="date" id="fm-day" value="${esc(fmDay)}" aria-label="배송일"></div>
     <div class="fm-chk"><label class="${fmCk.s ? 'on' : ''}"><input type="checkbox" data-fmck="s"${fmCk.s ? ' checked' : ''}><span><b>재고에서 빼기</b><small>[반영]을 누르면 재고에서 저절로 빠져요 · 재고 기록엔 '농장 택배 · ${toTx}'</small></span></label>
       <label class="${fmCk.x ? 'on' : ''}"><input type="checkbox" data-fmck="x"${fmCk.x ? ' checked' : ''}><span><b>엑셀 주문정리에 넣기</b><small>배송일 엑셀 주문정리 맨 위에 들어가요 (카톡 주문처럼 · 집계엔 안 들어가요) · 안 고르면 오른쪽 [농장 택배 엑셀]로 따로 내려받아요</small></span></label></div>
     <button type="button" class="btn pri" id="fm-go">반영${many ? ` <span class="nw">(${G.length}곳 · ${nIt}줄)</span>` : ''}</button><p class="fm-note">두 칸 다 안 고르면 기록만 남아요${many ? ' · 기록은 받는 곳마다 따로 남아서 되돌리기도 따로 돼요' : ''}</p>` : '') + '<p class="msg" id="fm-msg"></p>'; }
-let fmCalM = null;
+let fmCalM = null, fmBzAdd = null;
 function fmCalHtml(L, tot) {   // 농장 택배 기록 작은 달력 (사용자 요청 2026-12-11 · 미리보기 2번): 기록 있는 날에 점 · 누르면 그날 기록 · 그날 엑셀
   const today = fmToday(), has = {}; L.forEach(r => { if (!r.undo && r.day) has[r.day] = (has[r.day] || 0) + 1; });
   if (!fmCalM) { const d = new Date((fmDlDay || today) + 'T00:00:00'); fmCalM = new Date(d.getFullYear(), d.getMonth(), 1); }
