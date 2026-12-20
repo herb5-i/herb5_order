@@ -4083,7 +4083,7 @@ html.dark .csd-s.need{background:#2e2512;color:#f2a600}html.dark .csd-s.human{ba
 @keyframes csdring{50%{box-shadow:0 0 0 5px rgba(47,111,208,.18)}}@media(prefers-reduced-motion:reduce){.csd-ring{animation:none}}
 .csd-ri{font-size:24px;flex:none}.csd-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--mute)}.csd-rt>b{font-size:15.5px;color:var(--ink)}.csd-rt b{color:var(--ink)}
 .csd-ring .btn{flex:none}
-.csd-phh{display:flex;align-items:flex-start;gap:10px}.csd-pht{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding-top:7px}.csd-phh small{color:var(--mute)}.csd-x{flex:none}.csd-x{margin-left:auto;border:0;background:none;color:var(--mute);font-size:18px;width:36px;height:36px;border-radius:10px;cursor:pointer}.csd-x:hover{background:var(--bg)}
+.csd-rps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}@media(max-width:520px){.csd-rps{grid-template-columns:1fr}}.csd-rpc{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer;color:inherit;font:inherit}.csd-rpc.on{border-color:var(--acc);background:var(--acc2)}.csd-rph{display:flex;align-items:center;gap:8px;margin-bottom:4px}.csd-rph b{font-size:14px}.csd-rph i{font-style:normal;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--bg);color:var(--mute)}.csd-rph i.svc{background:#FFF1DB;color:#A15C00}.dark .csd-rph i.svc{background:#3A2A10;color:#F2B45A}.csd-rpc ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.55;color:var(--txt2,inherit)}.csd-how{margin:0;font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:8px}.csd-how>span{flex:1;min-width:0}.csd-hl{flex:none;white-space:nowrap}.csd-how.no{color:#C2410C}.dark .csd-how.no{color:#F0A060}.csd-hl{border:0;background:none;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;padding:2px 4px}.csd-phh{display:flex;align-items:flex-start;gap:10px}.csd-pht{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding-top:7px}.csd-phh small{color:var(--mute)}.csd-x{flex:none}.csd-x{margin-left:auto;border:0;background:none;color:var(--mute);font-size:18px;width:36px;height:36px;border-radius:10px;cursor:pointer}.csd-x:hover{background:var(--bg)}
 .csd-pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .csd-pc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;font:inherit;cursor:pointer;min-height:44px}.csd-pc.on{border-color:var(--acc);background:var(--acc2);box-shadow:0 0 0 1px var(--acc) inset}
 .csd-pci{font-size:22px}.csd-pc b{font-size:15px}.csd-pc small{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:12.5px}.csd-pc i{font-style:normal;white-space:nowrap}
@@ -13698,7 +13698,7 @@ function tblCrm() {
 // 손님용 AI 상담사(쇼핑몰 · 톡톡 · 문자)를 연결하면 상담이 여기에 모여요. 지금은 연결 전이라 [예시 보기]로 모양만 볼 수 있어요.
 // 설정은 공용 규칙 rules.csai {on, auto, dayMax, notify, within, photo, ch:{mall,talk,sms}} — 관리자만 고쳐요.
 let csdEx = false, csdSel = 0, csdF = 'open', csdCh = 'all', csdMob = 'list', csdSet = false, csdDec = {};
-let csdPhO = false, csdPh = (() => { try { return localStorage.getItem('h5_csd_ph') || ''; } catch (e) { return ''; } })();   // 휴대폰 연결 (사용자 요청 2026-12-20 미리보기: 갤럭시 · 아이폰 둘 다 만들고 하나 고르기) · 지금은 이 기기에만 기억
+let csdPhO = false, csdPh = (() => { try { return localStorage.getItem('h5_csd_ph') || ''; } catch (e) { return ''; } })(), csdRp = (() => { try { return localStorage.getItem('h5_csd_rp') || 'app'; } catch (e) { return 'app'; } })();   // 휴대폰 연결 (사용자 요청 2026-12-20 미리보기: 갤럭시 · 아이폰 둘 다 만들고 하나 고르기) · 지금은 이 기기에만 기억
 const CSD_CH = { call: '전화', sms: '문자', mall: '쇼핑몰', talk: '톡톡' }, CSD_ST = { need: '확인 필요', human: '상담원 요청', doing: '처리 중', done: '처리 완료' };
 const CSD_ACT = ['재배송', '환불', '교환', '반품 받기', '취소 승인', '답만 하기'];
 const CSD_DEF = { on: false, auto: 'take', dayMax: 200, notify: 'bell', within: '받은 날', photo: true, ch: { mall: true, talk: false, sms: false } };
@@ -13771,7 +13771,7 @@ function csdRender() {
   const thread = `<div class="csd-box csd-th${hideR}"><div class="csd-thh"><button type="button" class="csd-back" data-csdback="1" aria-label="목록으로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="csd-av ${c.ch}">${CSD_CH[c.ch]}</span><span class="csd-who"><b>${esc(c.name)}</b> <small>${c.tel ? '<span class="nw">' + esc(c.tel) + '</span>' : '전화 뒤 ' + c.p4} · ${CSD_CH[c.ch]}</small></span><span class="csd-s ${c.st}">${CSD_ST[c.st]}</span></div>
     <div class="csd-msgs" id="csd-msgs">${c.msgs.map(m => m[0] === 'call' ? `<div class="csd-call ${m[3]}"><b>${esc(m[1])}</b><span>${m[2]}${m[3] === 'ring' ? ' · 옆 칸에 이 번호로 찾은 주문이 떠 있어요' : m[3] === 'miss' ? ' · 다시 걸어 주세요' : ''}</span></div>` : m[0] === 'sys' ? `<div class="csd-sys">${esc(m[1])} · ${m[2]}</div>` : `<div class="csd-by${m[0] === 'c' ? '' : ' r'}">${m[0] === 'c' ? '손님' : m[0] === 'staff' ? '직원' : 'AI'} · ${m[2]}</div><div class="csd-m ${m[0]}">${esc(m[1])}${m[3] ? '<span class="csd-pics">' + '<i></i>'.repeat(c.pics || 1) + '</span>' : ''}</div>`).join('')}</div>
     <div class="csd-reply"><div class="csd-aisw"><button type="button" class="csd-sw" data-csdai="1" role="switch" aria-checked="${c.ai}" aria-label="AI 자동 답" ${dis}></button><span>${c.ai ? 'AI가 손님에게 자동으로 답해요' : 'AI 멈춤 · 직원이 답해요'}</span></div>
-    <div class="csd-rrow"><textarea id="csd-rp" rows="1" placeholder="${adm ? '손님에게 직접 답 보내기' : '게스트는 보기만 할 수 있어요'}" ${dis}></textarea><button type="button" class="btn pri" data-csdsend="1" ${dis}>보내기</button></div></div></div>`;
+    <div class="csd-rrow"><textarea id="csd-rp" rows="1" placeholder="${adm ? '손님에게 직접 답 보내기' : '게스트는 보기만 할 수 있어요'}" ${dis}></textarea><button type="button" class="btn pri" data-csdsend="1" ${dis}>보내기</button></div>${c.tel ? (() => { const h = csdHow(); return `<p class="csd-how${h ? '' : ' no'}"><span>${h ? h.t : '📱 휴대폰 연결에서 가게 휴대폰을 골라야 문자가 나가요'}</span><button type="button" class="csd-hl" data-csdph="1">${h ? '바꾸기' : '고르기'}</button></p>`; })() : ''}</div></div>`;
   const det = `<div class="csd-det${hideR}">
     ${c.tel ? csdCusCard(c) : ''}<div class="csd-box csd-p${c.tel ? ' hidden' : ''}"><h4>🧾 손님 · 주문</h4><dl class="csd-kv"><dt>손님</dt><dd>${esc(c.name)} · 전화 뒤 ${c.p4}</dd><dt>주문</dt><dd>${esc(c.ord)}</dd><dt>상품</dt><dd>${esc(c.items)}</dd><dt>결제</dt><dd>${esc(c.pay)}</dd><dt>배송</dt><dd>${esc(c.ost)}</dd><dt>송장</dt><dd>${esc(c.trk)}</dd></dl></div>
     <div class="csd-box csd-p"><h4>🤖 AI 요약 · 추천</h4><div class="csd-sum"><b>${esc(c.kind)}</b> · ${esc(c.sum)}<br><b>AI 추천: ${esc(c.rec)}</b><ul>${c.why.map(w => '<li>' + esc(w) + '</li>').join('')}</ul></div></div>
@@ -13843,12 +13843,18 @@ document.addEventListener('click', async e => { const t = e.target.closest && e.
   else if (t.dataset.csdpaste) { let v = ''; try { v = await navigator.clipboard.readText(); } catch (er) {} const i = $('csd-fq'); if (!v) { shareToast('복사한 번호를 못 읽었어요 · 칸을 길게 눌러 붙여 넣어 주세요'); if (i) i.focus(); return; } csdQ = v.trim().slice(0, 40); csdPk = ''; if (i) i.value = csdQ; $('csd-fr').innerHTML = csdFindRes(); } });
 // 📱 휴대폰 연결 칸 (미리보기 · 아직 진짜 연결 전): 갤럭시 = 전화 · 문자 알림 앱이 번호를 보내요 / 아이폰 = 단축어로 낱말 들어간 문자만 · 전화는 번호 붙여 넣기
 const CSD_PH = {
-  and: { n: '갤럭시 (안드로이드)', ic: '🤖', can: [['ok', '전화', '오면 저절로 떠요 · 누구인지 · 진행 중인 주문까지'], ['ok', '문자', '모든 문자가 저절로 들어와요'], ['ok', '답장', '사이트에서 써 두고 휴대폰에서 보내요']],
-    st: [['앱 깔기', '가게 갤럭시 휴대폰에 <b>매크로드로이드(MacroDroid)</b> 앱을 깔아요 · 무료'], ['연결 받기', '아래 [연결 파일 받기]를 휴대폰에서 눌러 앱으로 열어요 · 전화 · 문자 두 개가 한 번에 들어가요'], ['허용하기', '앱이 묻는 <b>전화 · 문자 · 알림 권한</b>을 허용해요'], ['시험', '다른 휴대폰으로 가게에 전화를 걸어 봐요 · 여기 위에 파란 칸이 뜨면 끝이에요']],
+  and: { n: '갤럭시 (안드로이드)', ic: '🤖', can: [['ok', '전화', '오면 저절로 떠요 · 누구인지 · 진행 중인 주문까지'], ['ok', '문자', '모든 문자가 저절로 들어와요'], ['ok', '답장', '사이트에서 [보내기]만 누르면 <b>가게 휴대폰이 저절로 문자를 보내요</b> · 손님에겐 가게 번호로 가요']],
+    st: [['앱 깔기', '가게 갤럭시 휴대폰에 <b>매크로드로이드(MacroDroid)</b> 앱을 깔아요 · 무료'], ['연결 받기', '아래 [연결 파일 받기]를 휴대폰에서 눌러 앱으로 열어요 · 전화 · 문자 받기 · 답장 보내기 세 개가 한 번에 들어가요'], ['허용하기', '앱이 묻는 <b>전화 · 문자 · 알림 권한</b>을 허용해요'], ['시험', '다른 휴대폰으로 가게에 전화를 걸어 봐요 · 여기 위에 파란 칸이 뜨면 끝이에요']],
     btn: '연결 파일 받기', tip: '휴대폰은 늘 켜 두고 와이파이나 데이터가 켜져 있어야 해요. 배터리 절약에서 이 앱은 빼 주세요.' },
-  ios: { n: '아이폰', ic: '🍎', can: [['no', '전화', '아이폰은 전화 온 걸 알려 주지 않아요 → 아래 <b>번호로 손님 찾기</b>에 붙여 넣어요'], ['half', '문자', '<b>고른 낱말이 들어간 문자만</b> 저절로 들어와요'], ['ok', '답장', '사이트에서 써 두고 휴대폰에서 보내요']],
+  ios: { n: '아이폰', ic: '🍎', can: [['no', '전화', '아이폰은 전화 온 걸 알려 주지 않아요 → 아래 <b>번호로 손님 찾기</b>에 붙여 넣어요'], ['half', '문자', '<b>고른 낱말이 들어간 문자만</b> 저절로 들어와요'], ['half', '답장', '아이폰은 사이트가 대신 보내게 할 수 없어요 → 아래에서 <b>보내는 방법</b>을 골라요']],
     st: [['단축어 받기', '아래 [단축어 받기]를 아이폰에서 눌러 <b>단축어</b> 앱에 넣어요 · 아이폰 기본 앱'], ['자동화 만들기', '단축어 › 자동화 › ＋ › <b>메시지</b> › 아래 낱말을 넣고 › <b>바로 실행</b>을 골라요'], ['낱말 고르기', '손님 문자에 자주 나오는 낱말이에요 · 하나라도 들어 있으면 넘어와요'], ['시험', '다른 휴대폰으로 "배송 언제 와요?" 문자를 보내 봐요 · 여기 목록에 뜨면 끝이에요']],
     btn: '단축어 받기', tip: '"바로 실행"을 안 고르면 문자마다 알림을 눌러야 해요. 아이폰 iOS 17 이상이 필요해요.' } };
+const CSD_RP = { app: { ic: '📲', n: '메시지 앱으로', tag: '무료', d: ['[보내기]를 누르면 아이폰 <b>메시지 앱</b>에 번호 · 답장이 채워져 열려요', '메시지 앱에서 <b>보내기를 한 번</b> 눌러요', 'PC에서 쓰면 아이폰에 알림이 가요 · 알림을 누르면 열려요'] },
+  svc: { ic: '⚡', n: '문자 서비스로', tag: '자동', d: ['[보내기]만 누르면 <b>저절로</b> 보내져요 · 휴대폰을 안 만져도 돼요', '손님에겐 <b>가게 번호</b>로 가요 (가게 번호를 문자 서비스에 등록 · 통신사 서류 한 장)', '한 통에 <b>10~30원쯤</b> 들어요 · 긴 글은 조금 더'] } };
+function csdRpBox() { return `<h5>답장 보내는 방법</h5><div class="csd-rps">${Object.keys(CSD_RP).map(id => { const x = CSD_RP[id]; return `<button type="button" class="csd-rpc${csdRp === id ? ' on' : ''}" data-csdrp="${id}" aria-pressed="${csdRp === id}"><span class="csd-rph"><b>${x.ic} ${x.n}</b><i class="${id}">${x.tag}</i></span><ul>${x.d.map(t => '<li>' + t + '</li>').join('')}</ul></button>`; }).join('')}</div>`; }
+function csdHow() { if (csdPh === 'and') return { t: '📱 가게 갤럭시가 저절로 보내요', auto: 1 }; if (csdPh === 'ios') return csdRp === 'svc' ? { t: '⚡ 문자 서비스로 저절로 보내요 · 가게 번호로', auto: 1 } : { t: '📲 아이폰 메시지 앱이 열려요 · 보내기 한 번', auto: 0 }; return null; }
+function csdSent(c, v) { const h = csdHow(); if (!c.tel) return; setTimeout(() => { c.msgs.push(['sys', h ? (h.auto ? (csdPh === 'and' ? '가게 휴대폰에서 문자 보냄 ✓' : '문자 서비스로 보냄 ✓') : '아이폰 메시지 앱을 열었어요') + (csdEx ? ' (예시)' : '') : '휴대폰 연결 전이라 문자는 안 갔어요', csdNow()]); csdRender(); }, h && h.auto ? 900 : 200);
+  if (h && !h.auto) shareToast('메시지 앱이 열려요 · 보내기를 한 번 눌러 주세요' + (csdEx ? ' (예시라 안 열려요)' : '')); }
 const CSD_KW = ['주문', '배송', '언제', '도착', '취소', '환불', '교환', '반품', '입금', '허브', '꽃', '택배'];
 function csdPhBox() { if (!csdPhO) return ''; const k = csdPh, P = CSD_PH[k];
   const card = (id, x) => `<button type="button" class="csd-pc${k === id ? ' on' : ''}" data-csdphk="${id}" aria-pressed="${k === id}"><span class="csd-pci" aria-hidden="true">${x.ic}</span><b>${x.n}</b><small>${x.can.map(c => `<i class="c-${c[0]}">${c[0] === 'ok' ? '✓' : c[0] === 'half' ? '△' : '✕'} ${c[1]}</i>`).join('')}</small></button>`;
@@ -13856,11 +13862,12 @@ function csdPhBox() { if (!csdPhO) return ''; const k = csdPh, P = CSD_PH[k];
     <div class="csd-pcs">${card('and', CSD_PH.and)}${card('ios', CSD_PH.ios)}</div>
     ${P ? `<div class="csd-phd"><h5>${P.ic} ${P.n}이면 이렇게 돼요</h5><ul class="csd-can">${P.can.map(c => `<li class="c-${c[0]}"><b>${c[0] === 'ok' ? '✓' : c[0] === 'half' ? '△' : '✕'} ${c[1]}</b><span>${c[2]}</span></li>`).join('')}</ul>
       <h5>연결하는 방법</h5><ol class="csd-stp">${P.st.map((x, i) => `<li><em>${i + 1}</em><span><b class="t">${x[0]}</b>${x[1]}${k === 'ios' && i === 2 ? `<span class="csd-kw">${CSD_KW.map(w => `<i>${w}</i>`).join('')}</span>` : ''}</span></li>`).join('')}</ol>
-      <p class="csd-tip">💡 ${P.tip}</p>
+      ${k === 'ios' ? csdRpBox() : ''}<p class="csd-tip">💡 ${P.tip}</p>
       <div class="csd-acts"><span class="csd-phs">⚪ 아직 연결 전 · 미리보기예요</span><button type="button" class="btn sm" data-csdphtry="1">시험 화면 보기</button><button type="button" class="btn sm pri" data-csdphget="1">${P.btn}</button></div></div>`
     : '<p class="csd-mute">위에서 가게 휴대폰을 골라 주세요</p>'}</div>`; }
-document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-csdph],[data-csdphk],[data-csdphtry],[data-csdphget]'); if (!t || !t.closest('#crm-ai')) return;
-  if (t.dataset.csdph) { csdPhO = !csdPhO; csdRender(); }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-csdph],[data-csdphk],[data-csdphtry],[data-csdphget],[data-csdrp]'); if (!t || !t.closest('#crm-ai')) return;
+  if (t.dataset.csdrp) { csdRp = t.dataset.csdrp; try { localStorage.setItem('h5_csd_rp', csdRp); } catch (er) {} csdRender(); return; }
+  if (t.dataset.csdph) { csdPhO = !csdPhO; csdRender(); if (csdPhO && t.classList.contains('csd-hl')) { const b = $('csd-phb'); if (b) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }
   else if (t.dataset.csdphk) { csdPh = csdPh === t.dataset.csdphk ? '' : t.dataset.csdphk; try { localStorage.setItem('h5_csd_ph', csdPh); } catch (er) {} csdRender(); }
   else if (t.dataset.csdphget) shareToast('미리보기예요 · "진행"하면 진짜 ' + (csdPh === 'and' ? '연결 파일' : '단축어') + '을 만들어 드려요');
   else if (t.dataset.csdphtry) { csdEx = true; csdPhO = false; csdF = 'open'; csdCh = 'all'; csdSel = csdPh === 'and' ? 11 : 12; csdMob = 'thread'; csdRender(); const b = $('crm-ai'); if (b) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); shareToast(csdPh === 'and' ? '갤럭시면 전화가 오면 이렇게 떠요 (예시)' : '아이폰이면 문자가 오면 이렇게 떠요 (예시)'); } });
@@ -13888,11 +13895,11 @@ document.addEventListener('click', e => {
   else if (t.dataset.csdact) { csdKeep(); csdDec[csdSel].act = t.dataset.csdact; csdRender(); }
   else if (!c) return;
   else if (t.dataset.csdai) { c.ai = !c.ai; c.log.push([csdNow(), c.ai ? 'AI 자동 답 다시 켬' : 'AI 멈춤 · 직원이 답하기']); csdRender(); }
-  else if (t.dataset.csdsend) { csdKeep(); const v = ($('csd-rp').value || '').trim(); if (!v) return; c.msgs.push(['staff', v, csdNow()]); c.ai = false; c.log.push([csdNow(), '직원이 직접 답함 (AI 멈춤)']); if (c.st !== 'done') c.st = 'doing'; csdRender(); }
+  else if (t.dataset.csdsend) { csdKeep(); const v = ($('csd-rp').value || '').trim(); if (!v) return; c.msgs.push(['staff', v, csdNow()]); c.ai = false; c.log.push([csdNow(), '직원이 직접 답함 (AI 멈춤)']); if (c.st !== 'done') c.st = 'doing'; csdRender(); csdSent(c, v); }
   else if (t.dataset.csdsave2) { csdKeep(); if (c.st !== 'done') c.st = 'doing'; c.log.push([csdNow(), '관리자 저장 · ' + csdDec[c.id].act]); shareToast('저장했어요 · 아직 안 보냈어요'); csdRender(); }
   else if (t.dataset.csddone) { csdKeep(); const d = csdDec[c.id], c24 = ['재배송', '환불', '취소 승인', '교환', '반품 받기'].includes(d.act);
     if (c24 && !confirmTap(t, 'csd' + c.id, '한 번 더 누르면 카페24에 반영돼요')) return;
-    if (d.reply && d.reply.trim()) c.msgs.push(['staff', d.reply.trim(), csdNow()]); c.st = 'done'; c.log.push([csdNow(), '처리 완료 · ' + d.act + (csdEx ? ' (예시라 카페24에는 반영 안 함)' : '')]); shareToast(d.act + ' 처리 완료' + (csdEx ? ' (예시)' : '')); csdRender(); }
+    const rp = d.reply && d.reply.trim(); if (rp) c.msgs.push(['staff', rp, csdNow()]); c.st = 'done'; if (rp) setTimeout(() => csdSent(c, rp), 0); c.log.push([csdNow(), '처리 완료 · ' + d.act + (csdEx ? ' (예시라 카페24에는 반영 안 함)' : '')]); shareToast(d.act + ' 처리 완료' + (csdEx ? ' (예시)' : '')); csdRender(); }
 });
 let csdMq = matchMedia('(max-width:760px)').matches;
 addEventListener('resize', () => { const m = matchMedia('(max-width:760px)').matches; if (csdOn() && m !== csdMq) { csdKeep(); csdRender(); } csdMq = m; });   // 휴대폰 ↔ PC 폭이 바뀔 때만 다시 그려요 (휴대폰 자판이 올라와도 쓰던 글은 그대로)
