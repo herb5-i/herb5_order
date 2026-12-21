@@ -1905,7 +1905,7 @@ html.dark .sg-tile.st-low{background:rgba(216,97,60,.14)!important}html.dark .sg
 .ph-cta .hidden{display:none!important}
 .hm-bakcta svg,.hm-inst svg{width:17px;height:17px}.brand .mark{cursor:pointer}.brand .mark:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:12px}.instbox .hmf-h .msg{margin-left:6px}.inst-open{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.inst-open .btn{text-decoration:none}.inst-ol{margin:6px 0 10px;padding-left:20px;line-height:1.7;font-size:14px}.inst-ol li{margin:4px 0;overflow-wrap:anywhere}
 .hm-bakcta .bk-s{font-size:11.5px;font-weight:600;color:var(--mute);background:rgba(60,70,40,.07);border-radius:99px;padding:3px 8px;margin-left:2px}
-.hm-bakcta.due .bk-s{color:#b44a64;background:#fbe5e9}
+body.fbmode:not(.is-super) #hm-bakgo{display:none!important}.hm-bakcta.due .bk-s{color:#b44a64;background:#fbe5e9}
 .hm-bakcta.due{box-shadow:0 0 0 1px rgba(214,96,120,.28),0 6px 14px -8px rgba(180,74,100,.4)}
 html.dark .hm-alert{background:linear-gradient(160deg,#2b211d,#241c18)!important}html.dark .hm-al{background:rgba(255,255,255,.04);border-color:rgba(216,97,60,.25)}
 html.dark .hm-bak{background:linear-gradient(160deg,#1c262b,#182024)!important}
@@ -6321,7 +6321,7 @@ const h5TabOff = () => { const b = document.body.classList; if (!b.contains('fbm
 function h5TabApply() { const off = h5TabOff(); H5_ROLE_TABS.forEach(([t]) => document.body.classList.toggle('toff-' + t, off.includes(t))); try { stSync(); } catch (e) {}
   document.querySelectorAll('header.top .navs .tabs').forEach(n => n.style.setProperty('--ntab', [...n.querySelectorAll('.tab')].filter(b => !off.includes(b.dataset.t) && !b.classList.contains('menu-empty') && !b.classList.contains('st-kid') && !b.classList.contains('st-none')).length));
   const cur = document.querySelector('.tab.on:not([data-t=stat])'); if (cur && off.includes(cur.dataset.t)) { const h = document.querySelector('.tab[data-t=home]'); if (h) h.click(); } }
-let h5SupLast = null; new MutationObserver(() => { try { h5TabApply(); const sp = document.body.classList.contains('is-super'); if (sp !== h5SupLast) { h5SupLast = sp; if (typeof layRender === 'function') layRender(); } } catch (e) {} }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+let h5SupLast = null; new MutationObserver(() => { try { h5TabApply(); const sp = document.body.classList.contains('is-super'); if (sp !== h5SupLast) { h5SupLast = sp; if (typeof layRender === 'function') layRender(); if (typeof renderBakNote === 'function') renderBakNote(); } } catch (e) {} }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   if (b.dataset.t === 'stat') { stGo(); return; }
   if (h5TabOff().includes(b.dataset.t)) { const h = document.querySelector('.tab[data-t=home]'); if (h && h !== b) h.click(); return; }
@@ -8163,14 +8163,15 @@ async function fullBackup(from, to) {
   try { await stockWrite(BAK_ID, { kind: 'backup', name: '__backup', at: new Date().toISOString(), by: who, days: Object.keys(hist).length }); } catch (e) {}
 }
 function bakCanSee() { const b = document.body.classList; return !b.contains('fbmode') || b.contains('is-admin'); }
+function bakSup() { const b = document.body.classList; return !b.contains('fbmode') || b.contains('is-super'); }   // [지금 백업] 버튼 · 백업 할 일은 서버관리자만 (사용자 요청 2026-12-21)
 function renderBakNote() {
   const box = $('hm-bak'); if (!box) return;
   const last = stock[BAK_ID] && stock[BAK_ID].at, ageD = last ? Math.floor((Date.now() - new Date(last)) / 864e5) : null;
-  const need = bakCanSee() && Object.keys(hist).length && (ageD === null || ageD >= 7);
+  const need = bakSup() && Object.keys(hist).length && (ageD === null || ageD >= 7);
   box.classList.add('hidden'); box.innerHTML = '';
   const cta = $('hm-bakgo'), sh = $('ph-share'), can = bakCanSee();
   if (sh) sh.classList.toggle('hidden', can);
-  if (cta && !cta.disabled) { cta.classList.toggle('hidden', !can); cta.classList.toggle('due', !!need); cta.title = '주문 기록 · 재고 · 이슈 · 규칙을 파일 하나로 내려받아요 (일주일에 한 번)';
+  if (cta && !cta.disabled) { cta.classList.toggle('hidden', !bakSup()); cta.classList.toggle('due', !!need); cta.title = '주문 기록 · 재고 · 이슈 · 규칙을 파일 하나로 내려받아요 (일주일에 한 번)';
     cta.querySelector('.bk-t').textContent = '지금 백업'; cta.querySelector('.bk-s').textContent = ageD === null ? '아직 안 함' : ageD === 0 ? '오늘 함' : ageD + '일 전'; }
   return;
   box.innerHTML = need ? `<i class="hm-bakic"></i><div class="hm-bakt"><b>${ageD === null ? '아직 백업한 적이 없어요' : '마지막 백업 ' + ageD + '일 전'}</b><span>주문 기록 · 재고 · 이슈 · 규칙을 파일 하나로 내려받아 두면 안심이에요 (일주일에 한 번)</span></div><button class="hm-bakbtn" type="button" id="hm-bakgo">지금 백업</button>` : '';
@@ -18074,7 +18075,7 @@ function tdAuto() { const L = [], now = new Date(), today = isoDate(now), U = up
   try { let cold = null, cd = ''; for (const k of [0, 1]) { const d = isoDate(new Date(Date.now() + k * 864e5)), r = hcCold(d); if (r) { cold = r; cd = k ? '내일' : '오늘'; break; } }
     L.push({ id: 'cold', t: '보냉 · 보온 포장', go: 'wx', show: !!cold, sub: cold ? cd + ' 아침 ' + (cold.r || '') + ' ' + cold.t + '도' : '' }); } catch (e) {}
   try { const a = stock[BAK_ID] && stock[BAK_ID].at, age = a ? Math.floor((Date.now() - new Date(a)) / 864e5) : null;
-    L.push({ id: 'backup', t: '백업', go: 'backup', show: bakCanSee() && (age === null || age >= 7 || age === 0), auto: age === 0, sub: age === 0 ? '오늘 했어요' : age === null ? '아직 안 했어요' : age + '일 전에 했어요' }); } catch (e) {}
+    L.push({ id: 'backup', t: '백업', go: 'backup', show: bakSup() && (age === null || age >= 7 || age === 0), auto: age === 0, sub: age === 0 ? '오늘 했어요' : age === null ? '아직 안 했어요' : age + '일 전에 했어요' }); } catch (e) {}
   try { const N = fbnNew(); L.push({ id: 'memo', t: '개선 메모 처리 내용 확인', go: 'memo', show: N.length > 0, bd: N.length + '건', sub: '새로 올라온 처리 내용이 있어요' }); } catch (e) {}
   return L; }
 const TD_AUTO_NAME = { am: '오전 주문 불러오기', pm: '오후 주문 불러오기', stock: '재고 입력', soldout: '품절 품목 확인', hold: '날짜 지정 택배', rkt: '카톡 주문 택배', rfm: '농장 택배', rpo: '발주 입고', rbz: '거래처 알림', rtd: '날짜로 적은 할 일', call: '손님 연락 약속', inv: '송장 등록', cold: '보냉 · 보온 포장', backup: '백업', memo: '개선 메모 처리 내용 확인' };
@@ -18542,6 +18543,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-21', items: [
+    { tab: 'home', t: '[지금 백업] 버튼은 서버관리자에게만 보여요', d: '홈 맨 위 [지금 백업] 버튼과 To Do의 백업 할 일은 서버관리자만 봐요 · 관리자는 규칙 관리 › 백업에서 그대로 할 수 있어요' },
     { tab: 'home', t: 'PC 카톡을 사이트 옆에 나란히 붙여요', d: '노란 [PC 카톡] 버튼을 누르면 이 컴퓨터의 진짜 PC 카카오톡을 크롬 오른쪽에 붙여요 · 대화방을 열면 그 옆에(사이트 50 · 카톡 23 · 대화방 27) · 노란 경계선을 끌어 폭을 바꿔요 · 다시 누르면 카톡은 원래 자리로 돌아가고 사이트가 넓어져요 · Windows PC + 크롬 확장 프로그램 + 도우미 프로그램이 필요해요(없으면 버튼을 눌렀을 때 설치 안내가 떠요)', q: 'PC 카톡' }
   ] },
   { id: '2026-12-20', items: [
