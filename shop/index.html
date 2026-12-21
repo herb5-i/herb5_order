@@ -4673,14 +4673,6 @@ html.dark .calc-disp{background:rgba(255,255,255,.05)}
 .sgx-ht2 td.x{white-space:nowrap;text-align:right}.sgx-ht2 td.x .ibtn{width:28px;height:28px}.sgx-del{color:var(--mute)}.sgx-del:hover{color:#d23}
 .sgx-rcb .rc-band{margin:0}
 /* 기능 설명서 · 바뀐 기능 알림 (2026-12-13) */
-/* PC 카톡 나란히 보기 (확장 프로그램 herb5-kakao + Windows 도우미) — 확장 프로그램이 있을 때만 보여요 */
-.pckt-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:99px;border:1px solid #e6c800;background:#FEE500;color:#3a3000;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.07)}.pckt-btn svg{width:17px;height:17px;flex:none}
-.pckt-btn:hover{filter:brightness(.97)}.pckt-btn[aria-pressed=true]{background:#3a3000;color:#FEE500;border-color:#3a3000}
-.themebtn.pckt-ic{background:#FEE500;border-color:#e6c800;color:#3a3000}.themebtn.pckt-ic:hover{color:#3a3000;filter:brightness(.97)}.themebtn.pckt-ic[aria-pressed=true]{background:#3a3000;border-color:#3a3000;color:#FEE500}
-html.dark .themebtn.pckt-ic:not([aria-pressed=true]){background:#FEE500;border-color:#e6c800;color:#3a3000}html.dark .themebtn.pckt-ic[aria-pressed=true],html.dark .pckt-btn[aria-pressed=true]{background:#2a2400;border-color:#FEE500;color:#FEE500}.pckt-btn.hidden,.pckt-ic.hidden{display:none!important}@media(max-width:560px){.themebtn.pckt-ic:not([aria-pressed=true]){display:none!important}}
-[data-pkt].pkt-wait{animation:pktw 1s ease-in-out infinite}@keyframes pktw{50%{opacity:.55}}@media(prefers-reduced-motion:reduce){[data-pkt].pkt-wait{animation:none;opacity:.7}}
-.pkth-i{width:30px;height:30px;border-radius:9px;background:#FEE500;color:#3a3000;display:grid;place-items:center;flex:none}.pkth-i svg{width:18px;height:18px}
-#pkth .wn-top b{font-size:17px}#pkth .wn-t>span b{color:var(--ink)}#pkth .wn-b a.btn{text-decoration:none;white-space:nowrap}
 .h5help.hidden{display:none!important}.h5help svg{width:16px;height:16px}
 .hp{position:fixed;inset:0;z-index:1300}.hp.hidden,.hpwn.hidden{display:none}
 .hp-bd,.wn-bd{position:absolute;inset:0;background:rgba(20,24,20,.38)}
@@ -5311,7 +5303,6 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="navs">
       <span class="sync" id="syncbadge" title=""></span>
       <span class="acct" id="acct" tabindex="0" title="계정" hidden></span>
-      <button class="themebtn pckt-ic hidden" id="pckt2" data-pkt type="button" aria-pressed="false" aria-label="PC 카톡" title="PC 카카오톡을 사이트 옆에 붙여요"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.6 4.6 4.1 5.9L6.3 20l3.6-2.3c.7.1 1.4.2 2.1.2 5 0 9-3.1 9-7s-4-7-9-7Z" fill="currentColor"/></svg></button>
       <button class="themebtn h5help" id="h5help" type="button" title="기능 설명서 (모든 기능 설명)" aria-label="기능 설명서"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button>
       <button class="themebtn" id="themebtn" type="button" title="화면 밝기: 누를 때마다 자동 → 다크 → 라이트"></button>
       <nav class="tabs" aria-label="화면">
@@ -5334,7 +5325,6 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
   <div class="tabbar" id="tabbar"><div class="tb-dt"><span id="tb-date"></span><b id="tb-time"></b></div></div>
   <div class="pagehead"><p class="hello" id="hello"></p><h2 id="pagetitle">홈</h2>
     <div class="ph-cta" id="phcta">
-      <button class="pckt-btn hidden" id="pckt" data-pkt type="button" aria-pressed="false" title="PC 카카오톡을 사이트 옆에 붙여요"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.6 4.6 4.1 5.9L6.3 20l3.6-2.3c.7.1 1.4.2 2.1.2 5 0 9-3.1 9-7s-4-7-9-7Z" fill="currentColor"/></svg><span>PC 카톡</span></button>
       <button class="hm-ghost hm-share hidden" id="ph-share" type="button" data-share="today" data-sharevia="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12-4 4m4-4 4 4M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>오늘 요약 보내기</button>
       <button class="hm-ghost hm-bakcta hidden" type="button" id="hm-bakgo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 15.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bk-t">지금 백업</span><small class="bk-s"></small></button>
       <button class="hm-ghost hm-noti" type="button" id="hm-notib" aria-expanded="false" aria-controls="ntdrawer" title="알림" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b class="ntc hidden" id="hm-notic">0</b></button>
@@ -6014,16 +6004,6 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
   <div class="hpt-b" id="hpt-b" aria-live="polite"><div class="hpt-h"><span class="hpt-n"></span><b></b></div><span></span></div>
   <div class="hpt-f" id="hpt-f"><span class="hpt-cnt"><b id="hpt-c"></b><small id="hpt-ct"></small></span><button type="button" class="btn sm" id="hpt-p">이전</button><button type="button" class="btn sm pri" id="hpt-n">다음</button><button type="button" class="hpt-x" id="hpt-x">그만 보기</button></div>
 </div>
-<div class="hpwn hidden" id="pkth"><div class="wn-bd" data-pktx></div><div class="wn-box" role="dialog" aria-modal="true" aria-labelledby="pkth-t">
-  <div class="wn-top"><span class="pkth-i" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.6 4.6 4.1 5.9L6.3 20l3.6-2.3c.7.1 1.4.2 2.1.2 5 0 9-3.1 9-7s-4-7-9-7Z" fill="currentColor"/></svg></span><b id="pkth-t">PC 카톡 도우미 프로그램을 설치해 주세요</b><button type="button" class="hai-ib iczno" data-pktx title="닫기" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <p class="wn-s" id="pkth-s">PC 카카오톡 창을 옮기는 일은 Windows 도우미 프로그램이 해요. 처음 한 번만 설치하면 돼요. (Windows PC만)</p>
-  <ol class="wn-l">
-    <li><span class="wn-n">1</span><span class="wn-t"><span class="wn-h"><b>도우미 프로그램 받기</b></span><span>아래 [도우미 프로그램 받기] → 압축 풀기 → <b>Herb5Kakao.exe</b> 두 번 누르기 → [설치하기]</span><span>'Windows의 PC 보호' 파란 창이 뜨면 [추가 정보] → [실행]을 눌러요. 서명(인증서)이 없는 프로그램이라 떠요.</span></span></li>
-    <li><span class="wn-n">2</span><span class="wn-t"><span class="wn-h"><b>크롬 확장 프로그램 (이미 했으면 건너뛰기)</b></span><span>[확장 프로그램 받기] → 압축 풀기 → 크롬 주소창에 chrome://extensions → 오른쪽 위 개발자 모드 켜기 → [압축해제된 확장 프로그램을 로드합니다] → 풀린 herb5-kakao 폴더 → <b>이 화면 새로 고침(F5)</b></span></span></li>
-    <li><span class="wn-n">3</span><span class="wn-t"><span class="wn-h"><b>사이트에서 [PC 카톡] 다시 누르기</b></span><span>카톡이 꺼져 있으면 켜고, 크롬 옆에 나란히 붙여요. 카톡 내용은 읽지 않고 창 자리 · 크기만 바꿔요.</span></span></li>
-  </ol>
-  <div class="wn-f"><small>지우기: Windows 설정 → 앱 → '허브아이 PC 카톡 도우미'</small><div class="wn-b"><a class="btn" href="../ext/herb5-kakao.zip" download>확장 프로그램 받기</a><a class="btn pri" href="../ext/herb5-kakao-helper.zip" download>도우미 프로그램 받기</a></div></div>
-</div></div>
 <div class="hpwn hidden" id="hpwn"><div class="wn-bd"></div><div class="wn-box" role="dialog" aria-modal="true" aria-labelledby="wn-tt">
   <div class="wn-top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><b id="wn-tt">허브아이가 새로 바뀌었어요</b><button type="button" class="ibtn iczno wn-x" aria-label="닫기" title="닫기 (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <p class="wn-s"></p><ol class="wn-l"></ol>
@@ -18544,7 +18524,6 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 const H5_NEWS = [
   { id: '2026-12-21', items: [
     { tab: 'home', t: '[지금 백업] 버튼은 서버관리자에게만 보여요', d: '홈 맨 위 [지금 백업] 버튼과 To Do의 백업 할 일은 서버관리자만 봐요 · 관리자는 규칙 관리 › 백업에서 그대로 할 수 있어요' },
-    { tab: 'home', t: 'PC 카톡을 사이트 옆에 나란히 붙여요', d: '노란 [PC 카톡] 버튼을 누르면 이 컴퓨터의 진짜 PC 카카오톡을 크롬 오른쪽에 붙여요 · 대화방을 열면 그 옆에(사이트 50 · 카톡 23 · 대화방 27) · 노란 경계선을 끌어 폭을 바꿔요 · 다시 누르면 카톡은 원래 자리로 돌아가고 사이트가 넓어져요 · Windows PC + 크롬 확장 프로그램 + 도우미 프로그램이 필요해요(없으면 버튼을 눌렀을 때 설치 안내가 떠요)', q: 'PC 카톡' }
   ] },
   { id: '2026-12-20', items: [
     { tab: 'run', t: '카톡 주문 · 농장 택배를 한 칸에서 해요', d: '정리 › 결과 · 내려받기 왼쪽 [카톡 · 농장] 하나로 합쳤어요 · 카톡 글을 붙여 넣으면 허브아이 · 허브다섯메 거래처 모두 받는 곳 · 품목을 읽어요 · 예전 적는 칸(업체 · 상품 · 배송일)은 없앴고 비고 칸만 남았어요(엑셀 비고에 그대로)' },
@@ -18682,7 +18661,6 @@ const HP_TOUR = {
     ['#todo', 'To Do (할 일)', '[매일] [사이트] [메모] 칸을 누르면 목록이 열려요. 동그라미를 누르면 했어요로 바뀌어요'],
     ['.ho-st', '주문 처리 현황', '카페24 주문 상태별 건수예요. 칸을 누르면 주문 목록이 열려요'],
     ['header.top .navs .tabs', '메뉴', '여기서 정리 · 집계 · 재고 · 이슈 · 고객 화면으로 가요'],
-    ['#pckt2', 'PC 카톡', '누르면 PC 카카오톡을 크롬 옆에 나란히 붙여요. 다시 누르면 원래대로 돌아가요'],
     ['#h5help', '? 기능 설명서', '모르는 기능이 있으면 눌러 보세요. 모든 기능 설명을 찾아볼 수 있어요']],
   ai: [['nav.subtabs[data-subfor=ai]', 'AI 비서 작은 메뉴', '[AI 비서]와 [AI 고객상담]을 오가요'],
     ['#csd-fq', '번호로 손님 찾기', '전화번호나 끝 4자리를 붙여 넣으면 그 손님 주문 기록이 바로 나와요'],
@@ -21746,60 +21724,6 @@ document.addEventListener('click', ev => { const b = ev.target.closest && ev.tar
   let tm = null; new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(scanLive, 250); }).observe(document.body, { childList: true, subtree: true });
 })();
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
-/* ───── PC 카톡 나란히 보기 (pkt*) ─────
-   사이트 [PC 카톡] → 확장 프로그램 herb5-kakao(site.js → bg.js) → Windows 도우미 Herb5Kakao.exe(Native Messaging)가
-   크롬 | PC 카톡 메인 | 대화방을 나란히 맞춰요. 사이트는 켜고 끄라는 말만 보내고, 카톡 내용은 오가지 않아요. */
-let pktSt = { on: false }, pktT = 0, pktAsk = 0;
-const pktHas = () => !!document.documentElement.dataset.h5kt;
-const pktWin = () => /Windows NT/.test(navigator.userAgent) && !/Mobile|Android/.test(navigator.userAgent);   // Windows PC면 확장 프로그램이 없어도 버튼을 보여 주고, 누르면 무엇이 빠졌는지 안내해요
-function pktSync() {
-  const has = pktHas() || pktWin(), on = !!pktSt.on, w = !!pktSt.wait;
-  document.querySelectorAll('[data-pkt]').forEach(b => {
-    b.classList.toggle('hidden', !has);
-    b.setAttribute('aria-pressed', String(on));
-    b.classList.toggle('pkt-wait', w || (pktT && !on));
-    b.title = on ? 'PC 카톡 나란히 보기 끄기 (사이트를 다시 넓게)' : 'PC 카카오톡을 사이트 옆에 붙여요';
-  });
-}
-function pktHelp(why) {
-  const m = $('pkth'); if (!m) return;
-  const s = $('pkth-s');
-  if (s) s.textContent = why === 'ext' ? '이 크롬에 \'허브아이 PC 카톡 도우미\' 확장 프로그램이 아직 없어요. 아래 ①②를 하고, 확장 프로그램을 넣은 뒤 이 화면을 새로 고침(F5) 해 주세요. (Windows PC만)' : why === 'forbid' ? '도우미 프로그램이 이 확장 프로그램을 몰라요. 새 도우미 프로그램을 받아 [다시 설치하기]를 눌러 주세요.' : 'PC 카카오톡 창을 옮기는 일은 Windows 도우미 프로그램이 해요. 처음 한 번만 설치하면 돼요. (Windows PC만)';
-  m.classList.remove('hidden');
-  const b = m.querySelector('.wn-b .pri'); if (b) b.focus();
-}
-const pktClose = () => { const m = $('pkth'); if (m) m.classList.add('hidden'); };
-const PKT_ERR = {
-  nokakao: 'PC 카카오톡을 찾지 못했어요. 카카오톡을 켜 두고 다시 누르거나, Herb5Kakao.exe를 열어 [카카오톡 위치 직접 고르기]를 해 주세요',
-  nowin: '카톡 창이 30초 안에 뜨지 않았어요. 카톡 로그인을 확인하고 다시 눌러 주세요',
-  nobr: '크롬 창을 찾지 못했어요. 이 창을 한 번 누른 뒤 다시 눌러 주세요',
-  gone: 'PC 카톡 도우미가 멈췄어요. 카톡 창은 그대로예요. 다시 눌러 주세요',
-  ext: '확장 프로그램이 새로 바뀌었어요. 이 화면을 새로 고침(F5) 해 주세요'
-};
-document.addEventListener('click', e => {
-  const x = e.target.closest && e.target.closest('[data-pktx]'); if (x) { e.preventDefault(); return pktClose(); }
-  const b = e.target.closest && e.target.closest('[data-pkt]'); if (!b) return;
-  e.preventDefault();
-  if (!pktHas()) return pktHelp('ext');
-  pktAsk = Date.now();
-  window.postMessage({ h5x: 'kakao', act: 'toggle' }, location.origin);
-  clearTimeout(pktT);
-  pktT = setTimeout(() => { pktT = 0; pktSync(); if (!pktSt.on && !pktSt.wait) shareToast('PC 카톡 도우미가 대답하지 않아요. 잠깐 뒤 다시 눌러 주세요'); }, 9000);
-  pktSync();
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = $('pkth'); if (m && !m.classList.contains('hidden')) { e.stopPropagation(); pktClose(); } } }, true);
-window.addEventListener('message', e => {
-  if (e.source !== window || !e.data || typeof e.data !== 'object') return;
-  const d = e.data;
-  if (d.h5x === 'kakaohi') return pktSync();
-  if (d.h5x !== 'kakaost') return;
-  const mine = Date.now() - pktAsk < 60e3;
-  if (d.wait === false || d.on || d.err) { clearTimeout(pktT); pktT = 0; }
-  pktSt = d; pktSync();
-  if (d.err) { if (!mine) return; if (d.err === 'nohost' || d.err === 'forbid') return pktHelp(d.err); return shareToast(PKT_ERR[d.err] || d.msg || 'PC 카톡 나란히 보기에서 문제가 생겼어요'); }
-  if (d.msg && (mine || d.on)) shareToast(d.msg);
-});
-pktSync(); setTimeout(pktSync, 1500);
 </script>
 <div class="ntback hidden" id="ntback"></div><aside class="ntdrawer" id="ntdrawer" role="dialog" aria-modal="true" aria-label="알림" aria-hidden="true"><div class="ntd-h"><b>알림</b><span id="ntd-n"></span><button class="ibtn" type="button" id="ntd-x" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="ntd-b" id="hm-nt"></div></aside>
 <div class="sdback hidden" id="stkdback"></div><aside class="sdrawer" id="stkdrawer" role="dialog" aria-modal="true" aria-label="재고 수정" aria-hidden="true"><div class="sd-h"><b id="stkd-t">재고 수정</b><button class="ibtn" type="button" id="stkd-x" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sd-b" id="stkd-b"></div></aside>
