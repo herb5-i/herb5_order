@@ -91,15 +91,27 @@ namespace Herb5Kakao
         bool IsK(IntPtr h) => kpids.Contains(W.Pid(h)) && W.TopLevel(h) && W.Cls(h).StartsWith(S.cls, StringComparison.OrdinalIgnoreCase);
         bool IsMainT(IntPtr h) { var t = W.Title(h); return S.mainTitles.Any(x => string.Equals(t, x, StringComparison.OrdinalIgnoreCase)); }
 
+        // 카톡 메인 창: 제목이 '카카오톡'인 카톡 창 중 가장 큰 것 (작은 숨은 창 · 알림 창은 빼요)
         IntPtr FindMain(bool visibleOnly)
         {
-            IntPtr hidden = IntPtr.Zero;
+            IntPtr best = IntPtr.Zero, hidden = IntPtr.Zero; long area = 0;
             foreach (var h in W.TopWindows())
             {
-                if (!IsK(h) || !IsMainT(h)) continue;
-                if (W.IsWindowVisible(h)) return h;
-                if (hidden == IntPtr.Zero) hidden = h;
+                if (!kpids.Contains(W.Pid(h)) || !W.TopLevel(h) || !IsMainT(h)) continue;
+                if (!W.IsWindowVisible(h) || W.IsIconic(h)) { if (hidden == IntPtr.Zero && W.Cls(h).StartsWith(S.cls, StringComparison.OrdinalIgnoreCase)) hidden = h; if (W.IsIconic(h) && W.IsWindowVisible(h) && best == IntPtr.Zero) best = h; continue; }
+                var r = W.Vis(h); long a = (long)r.W * r.H;
+                if (r.W < 200 || r.H < 250) continue;
+                if (a > area) { area = a; best = h; }
             }
+            if (best == IntPtr.Zero)   // 제목이 다르면: 대화방이 아닌 카톡 창 중 큰 것
+                foreach (var h in W.TopWindows())
+                {
+                    if (!IsK(h) || !W.IsWindowVisible(h) || W.IsIconic(h) || W.HasChild(h, S.chatChild)) continue;
+                    var r = W.Vis(h); long a = (long)r.W * r.H;
+                    if (r.W < 280 || r.H < 400) continue;
+                    if (a > area) { area = a; best = h; }
+                }
+            if (best != IntPtr.Zero) return best;
             return visibleOnly ? IntPtr.Zero : hidden;
         }
 
@@ -140,6 +152,7 @@ namespace Herb5Kakao
         {
             if (On) { State(""); return; }
             br = FindBrowser(title, m);
+            Program.Log($"켜기 요청 제목길이={title.Length} 크롬={(br != IntPtr.Zero)}");
             if (br == IntPtr.Zero) { State("", "nobr"); return; }
             bpid = W.Pid(br);
             RefreshPids();
@@ -149,6 +162,7 @@ namespace Herb5Kakao
                 var hiddenMain = FindMain(false);
                 if (hiddenMain != IntPtr.Zero) { W.ShowWindow(hiddenMain, W.SW_SHOWNOACTIVATE); km = FindMain(true); }
             }
+            Program.Log($"카톡 프로그램 {kpids.Count}개 · 메인 창 {(km != IntPtr.Zero ? W.Cls(km) + " " + W.Vis(km) : "못 찾음")}");
             if (km == IntPtr.Zero)
             {
                 var path = KakaoPath();
@@ -169,7 +183,7 @@ namespace Herb5Kakao
             km = FindMain(true);
             if (km != IntPtr.Zero && W.Vis(km).W > 100) { tWait.Stop(); Begin(); return; }
             if (waitN == 3) { var h = FindMain(false); if (h != IntPtr.Zero) W.ShowWindow(h, W.SW_SHOWNOACTIVATE); }
-            if (waitN > 100) { tWait.Stop(); State("", "nowin"); }   // 30초
+            if (waitN > 100) { tWait.Stop(); Program.Log("카톡 창을 30초 동안 못 찾음"); State("", "nowin"); }   // 30초
         }
 
         void Begin()
@@ -415,6 +429,7 @@ namespace Herb5Kakao
                 W.Place(km, RECT.XYWH(G.L + siteW, G.T, mainW, G.H));
                 if (chat) W.Place(kc, RECT.XYWH(G.L + siteW + mainW, G.T, chatW, G.H));
                 expBr = W.Vis(br); expKm = W.Vis(km); expKc = chat ? W.Vis(kc) : default(RECT);
+                Program.Log($"나란히 G={G} 크롬={expBr} 메인={expKm} 대화방={(chat ? expKc.ToString() : "-")}");
             }
             finally { sizing--; }
             PlaceSplit();

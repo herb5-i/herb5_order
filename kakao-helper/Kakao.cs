@@ -121,6 +121,26 @@ namespace Herb5Kakao
             foreach (var c in Candidates(S)) b.AppendLine("  " + (File.Exists(c) ? "✓ " : "✗ ") + c);
             b.AppendLine("켜져 있는 'kakao' 프로그램:");
             try { foreach (var p in Process.GetProcesses()) { try { if (p.ProcessName.IndexOf("kakao", StringComparison.OrdinalIgnoreCase) >= 0) b.AppendLine("  " + p.ProcessName + " (" + p.Id + ")"); } catch { } p.Dispose(); } } catch { }
+            var pids = Pids(S);
+            b.AppendLine("카톡 창 (제목은 '카카오톡'인지만 · 대화방 이름은 안 적어요):");
+            int n = 0;
+            foreach (var h in W.TopWindows())
+            {
+                if (!pids.Contains(W.Pid(h))) continue;
+                var t = W.Title(h); bool vis = W.IsWindowVisible(h);
+                if (!vis && t == "") continue;
+                var r = W.Vis(h);
+                bool mainT = S.mainTitles.Any(x => string.Equals(t, x, StringComparison.OrdinalIgnoreCase));
+                b.AppendLine($"  {W.Cls(h)} · {(vis ? "보임" : "숨음")}{(W.IsIconic(h) ? " · 내림" : "")} · {r.W}x{r.H} @{r.L},{r.T} · 제목 {(mainT ? "카카오톡" : t == "" ? "(없음)" : "다른 글 " + t.Length + "자")} · {(W.TopLevel(h) ? "맨 위" : "딸림")} · {string.Join(",", W.ChildClasses(h).Take(6))}");
+                if (++n >= 25) break;
+            }
+            b.AppendLine("크롬 창: " + W.TopWindows().Count(h => W.IsWindowVisible(h) && W.Cls(h) == "Chrome_WidgetWin_1" && W.Title(h) != "") + "개");
+            try
+            {
+                var lf = Path.Combine(Program.Dir, "log.txt");
+                if (File.Exists(lf)) { b.AppendLine("최근 기록:"); foreach (var l in File.ReadAllLines(lf).Reverse().Take(30).Reverse()) b.AppendLine("  " + l); }
+            }
+            catch { }
             return b.ToString();
         }
     }
