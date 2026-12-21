@@ -24,14 +24,17 @@ namespace Herb5Kakao
         readonly Action<object> send;
         public Settings S = Settings.Load();
         public bool On;
-        IntPtr br, km, kc;                 // 크롬 · 카톡 메인 · 붙어 있는 대화방
+        IntPtr br, km;                     // 크롬 · 카톡 메인
+        readonly List<IntPtr> kcs = new List<IntPtr>();   // 카톡 아래에 붙어 있는 대화방 (왼쪽 → 오른쪽, 오른쪽이 가장 최근)
         uint bpid;
         HashSet<uint> kpids = new HashSet<uint>();
         WINDOWPLACEMENT brPl, kmPl;
         bool kmWasMin;
         readonly Dictionary<IntPtr, RECT> chatOrig = new Dictionary<IntPtr, RECT>();
-        RECT G;                            // 세 창을 합친 자리
-        RECT expBr, expKm, expKc;          // 도우미가 마지막으로 놓은 자리
+        readonly Dictionary<IntPtr, RECT> exp = new Dictionary<IntPtr, RECT>();   // 도우미가 마지막으로 놓은 자리 (카톡 창마다)
+        RECT G;                            // 사이트 + 카톡 칸을 합친 자리
+        RECT expBr, expKm;
+        int colL;                          // 카톡 칸 왼쪽 끝
         bool hid;                          // 크롬이 작업 표시줄로 내려갔거나 전체 화면(F11)
         bool full;
         int sizing;                        // 도우미가 창을 옮기는 중 (그동안의 움직임은 무시)
@@ -55,7 +58,7 @@ namespace Herb5Kakao
             tPend.Tick += (s, e) => CheckPend();
             for (int i = 0; i < 2; i++)
             {
-                var x = new Splitter(i) { Clamp = ClampSplit, Done = SplitDone, Reset = SplitReset };
+                var x = new Splitter(i, i == 1) { Clamp = ClampSplit, Done = SplitDone, Reset = SplitReset };
                 sp[i] = x; var _ = x.Handle;
             }
         }
@@ -68,7 +71,7 @@ namespace Herb5Kakao
             else if (t == "off") Off("");
             else if (t == "toggle") { if (On || tWait.Enabled) Off(""); else Start(Str(m, "title"), m); }
             else if (t == "get") State("");
-            else if (t == "reset") { S.a = 50; S.b = 23; S.Save(); Layout(); State("처음 비율(50 · 23 · 27)로 돌렸어요"); }
+            else if (t == "reset") { S.a = 50; S.k = 50; S.Save(); Layout(); State("처음 비율(사이트 절반 · 카톡 절반)로 돌렸어요"); }
             else if (t == "diag") Diag();
         }
 
@@ -77,13 +80,17 @@ namespace Herb5Kakao
 
         void State(string msg, string err = "")
         {
-            var d = new Dictionary<string, object> { { "t", "st" }, { "on", On }, { "chat", On && Alive(kc) }, { "wait", tWait.Enabled }, { "a", Math.Round(S.a) }, { "b", Math.Round(S.b) } };
+            Prune();
+            var d = new Dictionary<string, object> { { "t", "st" }, { "on", On }, { "chat", On && kcs.Count > 0 }, { "n", On ? kcs.Count : 0 }, { "wait", tWait.Enabled }, { "a", Math.Round(S.a) }, { "b", Math.Round(100 - S.a) } };
             if (msg != "") d["msg"] = msg;
             if (err != "") d["err"] = err;
             send(d);
         }
 
         static bool Alive(IntPtr h) => h != IntPtr.Zero && W.IsWindow(h);
+        void Prune() { kcs.RemoveAll(h => !Alive(h)); }
+        IEnumerable<IntPtr> KWins() { if (Alive(km)) yield return km; foreach (var h in kcs) if (Alive(h)) yield return h; }
+        bool IsMine(IntPtr h) => h == km || kcs.Contains(h);
 
         // ───────── 카톡 찾기 ─────────
         void RefreshPids() { kpids = Kakao.Pids(S); }
@@ -117,12 +124,13 @@ namespace Herb5Kakao
 
         bool IsChat(IntPtr h)
         {
-            if (h == km || !W.IsWindowVisible(h) || !IsK(h) || IsMainT(h)) return false;
+            if (h == km || kcs.Contains(h) || !W.IsWindowVisible(h) || !IsK(h) || IsMainT(h)) return false;
             var r = W.Vis(h); if (r.W < 150 || r.H < 150) return false;
             return W.HasChild(h, S.chatChild);
         }
 
-        IntPtr FindChat() { foreach (var h in W.TopWindows()) if (IsChat(h) && !W.IsIconic(h)) return h; return IntPtr.Zero; }
+        // 열려 있는 대화방 (앞에 있는 것부터 S.maxChat개 · 가장 최근 방이 오른쪽)
+        List<IntPtr> FindChats() { var l = W.TopWindows().Where(h => IsChat(h) && !W.IsIconic(h)).Take(S.maxChat).ToList(); l.Reverse(); return l; }
 
         string KakaoPath() => Kakao.Find(S);
 
@@ -206,15 +214,13 @@ namespace Herb5Kakao
                 if (G.R > mi.rcWork.R) G = RECT.XYWH(Math.Max(mi.rcWork.L, mi.rcWork.R - G.W), G.T, Math.Min(G.W, mi.rcWork.W), G.H);
             }
             On = true; hid = false; full = false;
-            chatOrig.Clear();
-            kc = IntPtr.Zero;
-            var c = FindChat();
-            if (c != IntPtr.Zero) { chatOrig[c] = W.Vis(c); kc = c; }
+            chatOrig.Clear(); exp.Clear(); kcs.Clear();
+            foreach (var c in FindChats()) { chatOrig[c] = W.Vis(c); kcs.Add(c); }
             Hook();
             Layout();
             Front(br);
-            Program.Log($"켬 G={G} 배율={s} 대화방={(kc != IntPtr.Zero)}");
-            State(kc != IntPtr.Zero ? "카톡과 열려 있던 대화방을 옆에 붙였어요" : "카톡을 옆에 붙였어요. 대화방을 열면 오른쪽에 붙어요");
+            Program.Log($"켬 G={G} 배율={s} 대화방={kcs.Count}");
+            State(kcs.Count > 0 ? "카톡과 열려 있던 대화방을 옆에 붙였어요" : "카톡을 옆에 붙였어요. 대화방을 열면 카톡 아래에 붙어요");
         }
 
         // ───────── 끄기 ─────────
@@ -228,12 +234,12 @@ namespace Herb5Kakao
             sizing++;
             try
             {
-                if (Alive(kc) && chatOrig.TryGetValue(kc, out RECT o)) { W.Place(kc, o); if (S.offFold) W.ShowWindow(kc, W.SW_SHOWMINNOACTIVE); }
+                foreach (var c in kcs) if (Alive(c) && chatOrig.TryGetValue(c, out RECT o)) { W.Place(c, o); if (S.offFold) W.ShowWindow(c, W.SW_SHOWMINNOACTIVE); }
                 if (Alive(km)) { W.SetPl(km, kmPl); if (S.offFold || kmWasMin) W.ShowWindow(km, W.SW_SHOWMINNOACTIVE); }
                 if (Alive(br)) { W.SetPl(br, brPl); W.SetForegroundWindow(br); }
             }
             finally { sizing--; }
-            kc = IntPtr.Zero;
+            kcs.Clear(); exp.Clear();
             Orig.Clear();
             Program.Log("끔 " + why);
             State(why != "" ? why : (S.offFold ? "카톡은 원래 자리 · 크기로 돌려놓고 작업 표시줄로 접었어요" : "카톡을 원래 자리 · 크기로 돌려놨어요"));
@@ -254,6 +260,8 @@ namespace Herb5Kakao
 
         void Unhook() { foreach (var h in hooks) if (h != IntPtr.Zero) W.UnhookWinEvent(h); hooks.Clear(); tFollow.Stop(); tSnap.Stop(); tPend.Stop(); pend.Clear(); }
 
+        void ShowK(int cmd) { sizing++; try { foreach (var h in KWins()) W.ShowWindow(h, cmd); } finally { sizing--; } }
+
         void OnEvent(IntPtr hook, uint ev, IntPtr h, int idObject, int idChild, uint thread, uint time)
         {
             if (!On || idObject != 0 || idChild != 0 || h == IntPtr.Zero) return;
@@ -262,38 +270,38 @@ namespace Herb5Kakao
                 switch (ev)
                 {
                     case W.EVENT_SYSTEM_FOREGROUND:
-                        if (h == br || h == km || h == kc) { if (!hid) Front(h); }
+                        if (h == br || IsMine(h)) { if (!hid) Front(h); }
                         else if (kpids.Contains(W.Pid(h)) && W.TopLevel(h) && !IsMainT(h)) { Queue(h); }
                         else if (W.Pid(h) != bpid && !kpids.Contains(W.Pid(h))) foreach (var x in sp) x.Off();
                         break;
                     case W.EVENT_OBJECT_SHOW:
-                        if (h != km && h != kc && kpids.Contains(W.Pid(h)) && W.TopLevel(h)) Queue(h);
+                        if (!IsMine(h) && kpids.Contains(W.Pid(h)) && W.TopLevel(h)) Queue(h);
                         break;
                     case W.EVENT_OBJECT_HIDE:
                     case W.EVENT_OBJECT_DESTROY:
-                        if (hid && (h == km || h == kc) && ev == W.EVENT_OBJECT_HIDE) break;   // 크롬을 내려서 도우미가 카톡을 내렸을 때 카톡이 트레이로 숨는 경우 — 크롬이 돌아오면 다시 보여요
-                        if (h == kc) { kc = IntPtr.Zero; Layout(); State("대화방을 닫아서 사이트를 넓혔어요"); }
+                        if (hid && IsMine(h) && ev == W.EVENT_OBJECT_HIDE) break;   // 크롬을 내려서 도우미가 카톡을 내렸을 때 카톡이 트레이로 숨는 경우 — 크롬이 돌아오면 다시 보여요
+                        if (kcs.Contains(h)) { kcs.Remove(h); exp.Remove(h); chatOrig.Remove(h); Layout(); State(kcs.Count > 0 ? "대화방을 닫았어요" : "대화방을 다 닫아서 카톡을 길게 폈어요"); }
                         else if (h == km) Off("카톡 창을 닫아서 나란히 보기를 끝냈어요");
                         else if (h == br) Off("크롬 창이 닫혀서 나란히 보기를 끝냈어요");
                         break;
                     case W.EVENT_SYSTEM_MINIMIZESTART:
-                        if (h == br) { hid = true; foreach (var x in sp) x.Off(); sizing++; if (Alive(km)) W.ShowWindow(km, W.SW_SHOWMINNOACTIVE); if (Alive(kc)) W.ShowWindow(kc, W.SW_SHOWMINNOACTIVE); sizing--; }
+                        if (h == br) { hid = true; foreach (var x in sp) x.Off(); ShowK(W.SW_SHOWMINNOACTIVE); }
                         break;
                     case W.EVENT_SYSTEM_MINIMIZEEND:
-                        if (h == br) { hid = false; sizing++; if (Alive(km)) W.ShowWindow(km, W.SW_SHOWNOACTIVATE); if (Alive(kc)) W.ShowWindow(kc, W.SW_SHOWNOACTIVATE); sizing--; tFollow.Stop(); tFollow.Start(); }
-                        else if ((h == km || h == kc) && !hid) { tSnap.Stop(); tSnap.Start(); }
+                        if (h == br) { hid = false; ShowK(W.SW_SHOWNOACTIVATE); tFollow.Stop(); tFollow.Start(); }
+                        else if (IsMine(h) && !hid) { tSnap.Stop(); tSnap.Start(); }
                         break;
                     case W.EVENT_SYSTEM_MOVESIZESTART:
                         if (h == br) { brMoving = true; brUser = true; }
                         break;
                     case W.EVENT_SYSTEM_MOVESIZEEND:
                         if (h == br) { brMoving = false; tFollow.Stop(); tFollow.Start(); break; }
-                        if (h == km || h == kc) { tSnap.Stop(); tSnap.Start(); }
+                        if (IsMine(h)) { tSnap.Stop(); tSnap.Start(); }
                         break;
                     case W.EVENT_OBJECT_LOCATIONCHANGE:
                         if (sizing > 0) break;
                         if (h == br) { tFollow.Stop(); tFollow.Start(); }
-                        else if (h == km || h == kc) { tSnap.Stop(); tSnap.Start(); }
+                        else if (IsMine(h)) { tSnap.Stop(); tSnap.Start(); }
                         break;
                 }
             }
@@ -301,7 +309,7 @@ namespace Herb5Kakao
         }
 
         // 새로 뜬 카톡 창은 글 쓰는 칸이 생길 때까지 몇 번 살펴봐요 (대화방인지 알아보려고)
-        void Queue(IntPtr h) { if (h == kc) return; pend[h] = 0; if (!tPend.Enabled) tPend.Start(); }
+        void Queue(IntPtr h) { if (IsMine(h)) return; pend[h] = 0; if (!tPend.Enabled) tPend.Start(); }
 
         void CheckPend()
         {
@@ -314,14 +322,17 @@ namespace Herb5Kakao
             if (pend.Count == 0) tPend.Stop();
         }
 
+        // 새 대화방은 카톡 아래 오른쪽에 · 자리가 다 찼으면 가장 오래된 방은 원래 자리로 돌려놓고 닫아요
         void DockChat(IntPtr h)
         {
-            if (!On || h == kc) return;
+            if (!On || IsMine(h)) return;
+            Prune();
             if (!chatOrig.ContainsKey(h)) chatOrig[h] = W.Vis(h);
-            var prev = kc;
-            kc = h;
-            if (Alive(prev))
+            kcs.Add(h);
+            bool moved = false;
+            while (kcs.Count > S.maxChat)
             {
+                var prev = kcs[0]; kcs.RemoveAt(0); exp.Remove(prev); moved = true;
                 sizing++;
                 try
                 {
@@ -334,10 +345,10 @@ namespace Herb5Kakao
             }
             Layout();
             Front(h);
-            State(Alive(prev) ? "다른 대화방으로 바꿨어요" : "대화방을 오른쪽에 붙였어요");
+            State(moved ? "가장 오래된 대화방을 닫고 새 방을 붙였어요" : "대화방을 카톡 아래에 붙였어요");
         }
 
-        // 크롬이 움직이면 카톡이 따라가요 · 크롬을 최대화하면 세 창을 화면 가득 · 전체 화면(F11)이면 카톡은 잠깐 내려가요
+        // 크롬이 움직이면 카톡이 따라가요 · 크롬을 최대화하면 화면 가득 · 전체 화면(F11)이면 카톡은 잠깐 내려가요
         void Follow()
         {
             if (!On || !Alive(br) || W.IsIconic(br)) return;
@@ -350,12 +361,12 @@ namespace Herb5Kakao
             var r = W.Vis(br);
             if (r.Near(mi.rcMonitor, 1) && !r.Near(expBr))
             {
-                if (!full) { full = true; hid = true; foreach (var x in sp) x.Off(); sizing++; if (Alive(km)) W.ShowWindow(km, W.SW_SHOWMINNOACTIVE); if (Alive(kc)) W.ShowWindow(kc, W.SW_SHOWMINNOACTIVE); sizing--; }
+                if (!full) { full = true; hid = true; foreach (var x in sp) x.Off(); ShowK(W.SW_SHOWMINNOACTIVE); }
                 return;
             }
             if (full)
             {
-                full = false; hid = false; sizing++; if (Alive(km)) W.ShowWindow(km, W.SW_SHOWNOACTIVATE); if (Alive(kc)) W.ShowWindow(kc, W.SW_SHOWNOACTIVATE); sizing--;
+                full = false; hid = false; ShowK(W.SW_SHOWNOACTIVATE);
                 if (r.Near(expBr)) { Layout(); return; }
             }
             if (r.Near(expBr)) { if (!brMoving) { brUser = false; } return; }
@@ -369,8 +380,9 @@ namespace Herb5Kakao
             int kw = Math.Max(0, G.W - expBr.W);         // 카톡 칸 폭(px)은 그대로 두고 크롬 쪽만 바뀐 만큼
             if (user)
             {   // 크롬을 끌고 있는 동안엔 크롬은 건드리지 않고 카톡만 따라와요 (놓으면 한 번 더 맞춰요)
+                int dx = r.R - expBr.R, dy = r.T - expBr.T;
                 sizing++;
-                try { int x = r.R; if (Alive(km)) { W.Place(km, RECT.XYWH(x, r.T, expKm.W, r.H)); x += expKm.W; } if (Alive(kc)) W.Place(kc, RECT.XYWH(x, r.T, expKc.W, r.H)); }
+                try { foreach (var h in KWins()) if (exp.TryGetValue(h, out RECT e)) W.Place(h, RECT.XYWH(e.L + dx, e.T + dy, e.W, e.H)); }
                 finally { sizing--; }
                 foreach (var sx in sp) sx.Off();
                 tFollow.Start(); return;
@@ -381,13 +393,7 @@ namespace Herb5Kakao
             if (G.W > wk.W) G = RECT.XYWH(G.L, G.T, wk.W, G.H);
             if (G.R > wk.R) G = RECT.XYWH(wk.R - G.W, G.T, G.W, G.H);
             if (G.L < wk.L) G = RECT.XYWH(wk.L, G.T, G.W, G.H);
-           
-            if (G.W > 0)
-            {
-                int mw = expKm.W > 0 ? expKm.W : (int)(G.W * S.b / 100);
-                S.b = mw * 100.0 / G.W;
-                if (Alive(kc)) S.a = r.W * 100.0 / G.W;
-            }
+            if (G.W > 0) S.a = Math.Max(10, Math.Min(90, (G.W - kw) * 100.0 / G.W));
             Layout();
         }
 
@@ -395,41 +401,59 @@ namespace Herb5Kakao
         void Snap()
         {
             if (!On || hid) return;
-            bool off = (Alive(km) && !W.IsIconic(km) && !W.Vis(km).Near(expKm)) || (Alive(kc) && !W.IsIconic(kc) && !W.Vis(kc).Near(expKc));
+            bool off = KWins().Any(h => !W.IsIconic(h) && exp.TryGetValue(h, out RECT e) && !W.Vis(h).Near(e));
             if (!off) return;
-            // 카톡이 스스로 크기를 또 바꾸면(최소 폭 등) 계속 맞추다 깜빡이지 않게, 3초 안에 3번 넘으면 그 자리를 받아들여요
+            // 카톡이 스스로 크기를 또 바꾸면(최소 크기 등) 계속 맞추다 깜빡이지 않게, 3초 안에 3번 넘으면 그 자리를 받아들여요
             var now = DateTime.Now;
             if ((now - snapAt).TotalSeconds > 3) { snapAt = now; snapN = 0; }
-            if (++snapN > 3) { if (Alive(km)) expKm = W.Vis(km); if (Alive(kc)) expKc = W.Vis(kc); PlaceSplit(); Program.Log("카톡 자리 받아들임"); return; }
+            if (++snapN > 3) { foreach (var h in KWins()) exp[h] = W.Vis(h); expKm = exp.TryGetValue(km, out RECT m) ? m : expKm; PlaceSplit(); Program.Log("카톡 자리 받아들임"); return; }
             Layout();
         }
 
         // ───────── 자리 계산 ─────────
+        // 왼쪽 = 사이트 · 오른쪽 칸 위 = 카톡 메인 · 오른쪽 칸 아래 = 대화방 (2개면 나란히)
         public void Layout()
         {
             if (!On || hid || !Alive(br) || !Alive(km)) return;
+            Prune();
             double s = W.Scale(br);
-            int Wd = G.W, siteMin = (int)(S.siteMin * s), paneMin = (int)(S.paneMin * s);
-            bool chat = Alive(kc);
-            int mainW = (int)Math.Round(Wd * S.b / 100.0);
-            int chatW = chat ? (int)Math.Round(Wd * (100 - S.a - S.b) / 100.0) : 0;
-            mainW = Math.Max(mainW, paneMin); if (chat) chatW = Math.Max(chatW, paneMin);
+            int siteMin = (int)(S.siteMin * s), paneMin = (int)(S.paneMin * s), hMin = (int)(180 * s);
+            int n = kcs.Count;
+            int colW = Math.Max(paneMin, (int)Math.Round(G.W * (100 - S.a) / 100.0));
+            int mainH = n == 0 ? G.H : Math.Max(hMin, Math.Min(G.H - hMin, (int)Math.Round(G.H * S.k / 100.0)));
             sizing++;
             try
             {
-                Unmax(km); if (chat) Unmax(kc);
-                // 1) 카톡 창에 원하는 폭을 주고 실제 폭을 읽어요 (카톡은 더 좁아지지 않는 최소 폭이 있어요)
-                W.Place(km, RECT.XYWH(G.R - mainW - chatW, G.T, mainW, G.H));
-                int am = W.Vis(km).W; if (am < mainW - 2 || am > mainW + 2) mainW = am;
-                if (chat) { W.Place(kc, RECT.XYWH(G.R - chatW, G.T, chatW, G.H)); int ac = W.Vis(kc).W; if (ac < chatW - 2 || ac > chatW + 2) chatW = ac; }
-                int siteW = Wd - mainW - chatW;
+                Unmax(km); foreach (var c in kcs) Unmax(c);
+                // 1) 원하는 크기를 주고 실제 크기를 읽어요 (카톡 창은 더 작아지지 않는 최소 크기가 있어요)
+                int x0 = G.R - colW;
+                W.Place(km, RECT.XYWH(x0, G.T, colW, mainH));
+                var am = W.Vis(km); colW = Math.Max(colW, am.W); if (n > 0) mainH = Math.Max(mainH, Math.Min(am.H, G.H - hMin));
+                var cw = new int[n];
+                int sum = 0;
+                for (int i = 0; i < n; i++)
+                {
+                    int want = colW / n;
+                    W.Place(kcs[i], RECT.XYWH(x0 + sum, G.T + mainH, want, G.H - mainH));
+                    cw[i] = Math.Max(want, W.Vis(kcs[i]).W); sum += cw[i];
+                }
+                if (sum > colW) colW = sum;
+                int siteW = G.W - colW;
                 if (siteW < siteMin) siteW = siteMin;    // 화면이 좁으면 카톡이 오른쪽으로 조금 넘칠 수 있어요
-                // 2) 최종 자리
+                // 2) 최종 자리 (대화방 폭은 남는 만큼 고르게)
+                colL = G.L + siteW;
                 W.Place(br, RECT.XYWH(G.L, G.T, siteW, G.H));
-                W.Place(km, RECT.XYWH(G.L + siteW, G.T, mainW, G.H));
-                if (chat) W.Place(kc, RECT.XYWH(G.L + siteW + mainW, G.T, chatW, G.H));
-                expBr = W.Vis(br); expKm = W.Vis(km); expKc = chat ? W.Vis(kc) : default(RECT);
-                Program.Log($"나란히 G={G} 크롬={expBr} 메인={expKm} 대화방={(chat ? expKc.ToString() : "-")}");
+                W.Place(km, RECT.XYWH(colL, G.T, colW, mainH));
+                int x = colL;
+                for (int i = 0; i < n; i++)
+                {
+                    int w = i == n - 1 ? colL + colW - x : Math.Max(cw[i], colW / n);
+                    W.Place(kcs[i], RECT.XYWH(x, G.T + mainH, w, G.H - mainH));
+                    x += w;
+                }
+                expBr = W.Vis(br); expKm = W.Vis(km);
+                exp.Clear(); exp[km] = expKm; foreach (var c in kcs) exp[c] = W.Vis(c);
+                Program.Log($"나란히 G={G} 크롬={expBr} 메인={expKm} 대화방={string.Join(" / ", kcs.Select(c => exp[c].ToString()))}");
             }
             finally { sizing--; }
             PlaceSplit();
@@ -450,8 +474,8 @@ namespace Herb5Kakao
             var fg = W.GetForegroundWindow(); uint fp = fg == IntPtr.Zero ? 0 : W.Pid(fg);
             bool show = fp == bpid || kpids.Contains(fp) || fp == (uint)Process.GetCurrentProcess().Id;
             if (!show) { foreach (var x in sp) x.Off(); return; }
-            sp[0].Put(expBr.R, G.T, G.H, w);
-            if (Alive(kc)) sp[1].Put(expKm.R, G.T, G.H, w); else sp[1].Off();
+            sp[0].Put(expBr.R - w / 2, G.T, w, G.H);
+            if (kcs.Count > 0) { int l = expBr.R + w / 2 + 2; sp[1].Put(l, expKm.B - w / 2, Math.Max(40, G.R - l), w); } else sp[1].Off();
         }
 
         void Front(IntPtr fg)
@@ -460,38 +484,33 @@ namespace Herb5Kakao
             sizing++;
             try
             {
-                foreach (var h in new[] { kc, km, br })
+                foreach (var h in kcs.AsEnumerable().Reverse().Concat(new[] { km, br }))
                     if (h != fg && Alive(h) && !W.IsIconic(h)) W.SetWindowPos(h, fg, 0, 0, 0, 0, W.SWP_NOMOVE | W.SWP_NOSIZE | W.SWP_NOACTIVATE);
             }
             finally { sizing--; }
             PlaceSplit();
         }
 
-        // ───────── 경계선 끌기 ─────────
-        int ClampSplit(int idx, int x)
+        // ───────── 경계선 끌기 ─────────  0 = 사이트 | 카톡 (좌우),  1 = 카톡 메인 / 대화방 (위아래)
+        int ClampSplit(int idx, int v)
         {
             double s = W.Scale(br);
-            int siteMin = (int)(S.siteMin * s), paneMin = (int)(S.paneMin * s);
-            if (idx == 0) { int max = (Alive(kc) ? expKm.R : G.R) - paneMin; return Math.Max(G.L + siteMin, Math.Min(max, x)); }
-            return Math.Max(expBr.R + paneMin, Math.Min(G.R - paneMin, x));
+            int siteMin = (int)(S.siteMin * s), paneMin = (int)(S.paneMin * s), hMin = (int)(180 * s);
+            if (idx == 0) return Math.Max(G.L + siteMin, Math.Min(G.R - paneMin, v));
+            return Math.Max(G.T + hMin, Math.Min(G.B - hMin, v));
         }
 
-        void SplitDone(int idx, int x)
+        void SplitDone(int idx, int v)
         {
-            if (G.W <= 0) return;
-            double P(int px) => px * 100.0 / G.W;
-            if (idx == 0)
-            {
-                if (Alive(kc)) { S.a = P(x - G.L); S.b = P(expKm.R - x); }
-                else { double c = Math.Max(10, 100 - S.a - S.b); S.b = P(G.R - x); S.a = 100 - S.b - c; if (S.a < 10) S.a = Math.Max(10, 100 - S.b - 10); }
-            }
-            else { S.a = P(expBr.R - G.L); S.b = P(x - expBr.R); }
+            if (G.W <= 0 || G.H <= 0) return;
+            if (idx == 0) S.a = (v - G.L) * 100.0 / G.W;
+            else S.k = (v - G.T) * 100.0 / G.H;
             S.Fix(); S.Save();
             Layout();
             State("");
         }
 
-        void SplitReset(int idx) { S.a = 50; S.b = 23; S.Save(); Layout(); State("처음 비율(50 · 23 · 27)로 돌렸어요"); }
+        void SplitReset(int idx) { if (idx == 0) S.a = 50; else S.k = 50; S.Save(); Layout(); State(idx == 0 ? "사이트 · 카톡을 반반으로 돌렸어요" : "카톡 · 대화방을 위아래 반반으로 돌렸어요"); }
 
         // ───────── 진단 (확장 프로그램 작은 창 [진단]) — 대화방 이름 · 내용은 보내지 않아요 ─────────
         void Diag()
@@ -505,13 +524,13 @@ namespace Herb5Kakao
                 l.Add(new Dictionary<string, object> {
                     { "cls", W.Cls(h) }, { "vis", W.IsWindowVisible(h) }, { "min", W.IsIconic(h) }, { "w", r.W }, { "h", r.H },
                     { "main", IsMainT(h) }, { "chat", W.IsWindowVisible(h) && W.HasChild(h, S.chatChild) }, { "kids", string.Join(",", W.ChildClasses(h)) },
-                    { "me", h == km ? "main" : h == kc ? "chat" : "" } });
+                    { "me", h == km ? "main" : kcs.Contains(h) ? "chat" : "" } });
                 if (l.Count >= 30) break;
             }
             var fg = W.GetForegroundWindow();
             send(new Dictionary<string, object> {
                 { "t", "diag" }, { "ver", Program.VER }, { "on", On }, { "kakao", KakaoPath() != "" }, { "running", kpids.Count }, { "wins", l },
-                { "fgCls", fg == IntPtr.Zero ? "" : W.Cls(fg) }, { "scale", W.Scale(fg) }, { "a", S.a }, { "b", S.b }, { "G", G.ToString() } });
+                { "fgCls", fg == IntPtr.Zero ? "" : W.Cls(fg) }, { "scale", W.Scale(fg) }, { "a", S.a }, { "k", S.k }, { "G", G.ToString() } });
         }
     }
 }

@@ -13,7 +13,7 @@ namespace Herb5Kakao
 {
     static class Program
     {
-        public const string VER = "0.1.2";
+        public const string VER = "0.2.0";
         public const string HOST = "com.herb5.kakao";
         public const string EXT_ID = "gmbaaoffklnochjhibalnkgbmkgbiljl";
         public static readonly string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Herb5Kakao");
