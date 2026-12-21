@@ -86,11 +86,7 @@ namespace Herb5Kakao
         static bool Alive(IntPtr h) => h != IntPtr.Zero && W.IsWindow(h);
 
         // ───────── 카톡 찾기 ─────────
-        void RefreshPids()
-        {
-            kpids.Clear();
-            try { foreach (var p in Process.GetProcessesByName(S.proc)) { kpids.Add((uint)p.Id); p.Dispose(); } } catch { }
-        }
+        void RefreshPids() { kpids = Kakao.Pids(S); }
 
         bool IsK(IntPtr h) => kpids.Contains(W.Pid(h)) && W.TopLevel(h) && W.Cls(h).StartsWith(S.cls, StringComparison.OrdinalIgnoreCase);
         bool IsMainT(IntPtr h) { var t = W.Title(h); return S.mainTitles.Any(x => string.Equals(t, x, StringComparison.OrdinalIgnoreCase)); }
@@ -116,35 +112,7 @@ namespace Herb5Kakao
 
         IntPtr FindChat() { foreach (var h in W.TopWindows()) if (IsChat(h) && !W.IsIconic(h)) return h; return IntPtr.Zero; }
 
-        string KakaoPath()
-        {
-            if (!string.IsNullOrEmpty(S.kakaoPath) && File.Exists(S.kakaoPath)) return S.kakaoPath;
-            try { foreach (var p in Process.GetProcessesByName(S.proc)) { try { var f = p.MainModule.FileName; if (File.Exists(f)) return f; } catch { } } } catch { }
-            var c = new List<string>();
-            string pf86 = Environment.GetEnvironmentVariable("ProgramFiles(x86)") ?? "", pf = Environment.GetEnvironmentVariable("ProgramFiles") ?? "", la = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            foreach (var root in new[] { pf86, pf, la }) if (root != "") c.Add(Path.Combine(root, "Kakao", "KakaoTalk", "KakaoTalk.exe"));
-            try
-            {
-                foreach (var hive in new[] { Registry.CurrentUser, Registry.LocalMachine })
-                    foreach (var sub in new[] { @"Software\Microsoft\Windows\CurrentVersion\Uninstall", @"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall" })
-                        using (var k = hive.OpenSubKey(sub))
-                        {
-                            if (k == null) continue;
-                            foreach (var n in k.GetSubKeyNames())
-                                using (var e = k.OpenSubKey(n))
-                                {
-                                    var dn = e?.GetValue("DisplayName") as string ?? "";
-                                    if (dn.IndexOf("카카오톡", StringComparison.OrdinalIgnoreCase) < 0 && dn.IndexOf("KakaoTalk", StringComparison.OrdinalIgnoreCase) < 0) continue;
-                                    var loc = e.GetValue("InstallLocation") as string;
-                                    if (!string.IsNullOrEmpty(loc)) c.Insert(0, Path.Combine(loc.Trim('"'), "KakaoTalk.exe"));
-                                    var ic = (e.GetValue("DisplayIcon") as string ?? "").Split(',')[0].Trim('"');
-                                    if (ic.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) c.Insert(0, Path.Combine(Path.GetDirectoryName(ic) ?? "", "KakaoTalk.exe"));
-                                }
-                        }
-            }
-            catch { }
-            return c.FirstOrDefault(File.Exists) ?? "";
-        }
+        string KakaoPath() => Kakao.Find(S);
 
         // ───────── 크롬 창 찾기 ─────────
         IntPtr FindBrowser(string title, Dictionary<string, object> m)

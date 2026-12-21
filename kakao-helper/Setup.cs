@@ -75,7 +75,7 @@ namespace Herb5Kakao
     public class SetupForm : Form
     {
         readonly Label st = new Label();
-        readonly Button bIn = new Button(), bUn = new Button(), bX = new Button(), bExt = new Button();
+        readonly Button bIn = new Button(), bUn = new Button(), bX = new Button(), bExt = new Button(), bPick = new Button(), bDiag = new Button();
 
         public SetupForm()
         {
@@ -103,12 +103,31 @@ namespace Herb5Kakao
             var row = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight, WrapContents = true, Margin = new Padding(0) };
             foreach (var (b, t) in new[] { (bIn, "설치하기"), (bExt, "확장 프로그램 받기"), (bUn, "지우기"), (bX, "닫기") })
             { b.Text = t; b.AutoSize = true; b.Padding = new Padding(10, 4, 10, 4); b.Margin = new Padding(0, 0, 8, 0); b.FlatStyle = FlatStyle.System; row.Controls.Add(b); }
-            p.Controls.AddRange(new Control[] { h, d, st, row });
+            var row2 = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight, WrapContents = true, Margin = new Padding(0, 8, 0, 0) };
+            foreach (var (b, t) in new[] { (bPick, "카카오톡 위치 직접 고르기"), (bDiag, "진단 복사") })
+            { b.Text = t; b.AutoSize = true; b.Padding = new Padding(10, 4, 10, 4); b.Margin = new Padding(0, 0, 8, 0); b.FlatStyle = FlatStyle.System; row2.Controls.Add(b); }
+            p.Controls.AddRange(new Control[] { h, d, st, row, row2 });
             Controls.Add(p);
             AcceptButton = bIn; CancelButton = bX;
             bIn.Click += (s, e) => { var r = Setup.Install(); if (r != "") MessageBox.Show(r, Text); Refresh2(r == "" ? "설치했어요 ✓ 이제 크롬 확장 프로그램을 넣고 사이트에서 [PC 카톡]을 눌러 보세요." : ""); };
             bUn.Click += (s, e) => { if (Setup.Installed()) { Setup.Uninstall(true); if (!Setup.Installed()) Close(); } };
             bX.Click += (s, e) => Close();
+            bPick.Click += (s, e) =>
+            {   // 못 찾으면 사장님이 KakaoTalk.exe를 직접 골라요 → set.json에 기억
+                using (var f = new OpenFileDialog { Title = "카카오톡 프로그램(KakaoTalk.exe)을 골라 주세요", Filter = "카카오톡 (KakaoTalk.exe)|KakaoTalk.exe|프로그램 (*.exe)|*.exe", CheckFileExists = true })
+                {
+                    try { var pf = Environment.GetEnvironmentVariable("ProgramFiles(x86)"); if (!string.IsNullOrEmpty(pf) && Directory.Exists(pf)) f.InitialDirectory = pf; } catch { }
+                    if (f.ShowDialog(this) != DialogResult.OK) return;
+                    var S = Settings.Load(); S.kakaoPath = f.FileName; S.Save();
+                    Refresh2("카카오톡 위치를 기억했어요 ✓");
+                }
+            };
+            bDiag.Click += (s, e) =>
+            {
+                var t = Kakao.Report(Settings.Load());
+                try { Clipboard.SetText(t); MessageBox.Show("진단 글을 복사했어요. 대화 창에 붙여 넣어(Ctrl+V) 보내 주세요.\n(대화 내용 · 친구 이름은 들어가지 않아요)\n\n" + t, Text); }
+                catch { MessageBox.Show(t, Text); }
+            };
             bExt.Click += (s, e) => { try { Process.Start("https://herb5-i.github.io/herb5_order/ext/herb5-kakao.zip"); } catch { } };
             Refresh2("");
         }
@@ -125,10 +144,12 @@ namespace Herb5Kakao
 
         static string FindKakaoText()
         {
-            try { if (Process.GetProcessesByName("KakaoTalk").Length > 0) return "● 카카오톡이 켜져 있어요"; } catch { }
-            string pf86 = Environment.GetEnvironmentVariable("ProgramFiles(x86)") ?? "", pf = Environment.GetEnvironmentVariable("ProgramFiles") ?? "";
-            foreach (var root in new[] { pf86, pf }) if (root != "" && File.Exists(Path.Combine(root, "Kakao", "KakaoTalk", "KakaoTalk.exe"))) return "● 카카오톡을 찾았어요 (꺼져 있으면 [PC 카톡]을 누를 때 켜요)";
-            return "● 카카오톡을 아직 못 찾았어요. PC 카카오톡을 설치하고 한 번 켜 두세요.";
+            var S = Settings.Load();
+            bool run = Kakao.Pids(S).Count > 0;
+            var f = Kakao.Find(S);
+            if (run) return "● 카카오톡이 켜져 있어요" + (f != "" ? "" : " (위치는 못 읽었어요)");
+            if (f != "") return "● 카카오톡을 찾았어요 (꺼져 있으면 [PC 카톡]을 누를 때 켜요)\n   " + f;
+            return "● 카카오톡을 아직 못 찾았어요. 카카오톡을 한 번 켜 두거나 [카카오톡 위치 직접 고르기]를 눌러 주세요.";
         }
     }
 }
