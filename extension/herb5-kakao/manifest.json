@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "허브아이 PC 카톡 도우미",
+  "version": "0.1.0",
+  "description": "허브아이 사이트의 [PC 카톡] 버튼을 누르면, 이 컴퓨터의 PC 카카오톡 창을 크롬 옆에 나란히 붙여요. (Windows 도우미 프로그램이 함께 필요해요)",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvi7iSwroAjFue1MFQ/AMiNprCiDSbdKHibq69/Ji65M78qZ3TiF2iEMGOtgBsGurtajtFtfIHTxLMAhUdxXU2fON9+LO6iIUn7AVqSHNY+++GDZbKIFt55t0076BMrTXsNA4qoh8E0OWjPzFTJql/yiQyvFx1k4SYsCu0+9USnWEZozJbvcetObMdnUkXlqjX8y2xMI+jKZ45SxLSJWMRDTS6+qfj1Lz94TlZzZrK2AINdIEZIh+jrC806ZD7vXFi0wmiJYON+Ud/MhAFeCVP2NVPW+SRmqLHMlY+N7RYvlOtYIAMHkvKOi+4NEVpIjWKc6GD38r70rZ65ZyDHyL5QIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "허브아이 PC 카톡 도우미",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://herb5-i.github.io/herb5_order/*"
+      ],
+      "js": [
+        "site.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

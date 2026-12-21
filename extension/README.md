@@ -83,3 +83,30 @@
 - 옵션 읽는 길 (0.1.2): 화면 속 자료 → 네이버 화면이 받아 오는 옵션 자료를 옆에서 같이 받기(`hook.js`, MAIN world · fetch/XHR 응답에 optionCombinations가 있으면 `html[data-h5biz-opt]`에 적고 postMessage) → 옵션 칸 눌러 펼쳐 글자 읽기 → 상품 자료 직접 묻기.
 - 잘 안 되면 작은 창 맨 위 **[📋 진단 복사]**를 눌러 대화에 붙여 넣어 주세요 (도우미가 열어 본 화면마다 읽은 옵션 · 못 읽은 이유 · 화면 모양만, 손님 정보 없음 · 최근 80개).
 - 상품 화면은 옵션이 보일 때까지 1.5초마다 8번까지 기다려요. 3번째부터는 스마트스토어 상품 자료(`/i/v2/channels/…/products/…`)를 직접 물어봐요.
+
+---
+
+# 허브아이 PC 카톡 도우미 (크롬 확장 프로그램 · `herb5-kakao` + Windows 도우미 `kakao-helper/`)
+
+사이트 노란 **[PC 카톡]** 버튼을 누르면, 이 컴퓨터에 깔린 **진짜 PC 카카오톡** 창을 크롬 옆에 나란히 붙여요. (Windows PC 크롬만)
+사이트 50% · 카톡 메인 23% · 대화방 27%. 카톡 프로그램은 고치지 않고 **창 자리 · 크기만** 바꿔요. 메시지 · 로그인 정보는 읽지 않아요.
+
+## 넣는 법 (처음 한 번)
+
+1. 도우미 프로그램: https://herb5-i.github.io/herb5_order/ext/herb5-kakao-helper.zip → 압축 풀기 → `Herb5Kakao.exe` 두 번 → [설치하기]
+   ('Windows의 PC 보호' 창이 뜨면 [추가 정보] → [실행] · 관리자 권한 필요 없음 · `%LOCALAPPDATA%\Herb5Kakao`에 들어가요)
+2. 확장 프로그램: https://herb5-i.github.io/herb5_order/ext/herb5-kakao.zip → 압축 풀기 → `chrome://extensions` → 개발자 모드 → **압축해제된 확장 프로그램을 로드합니다**
+3. 사이트에서 [PC 카톡]
+
+## 어떻게 움직여요?
+
+- 사이트 버튼(`[data-pkt]` #pckt · #pckt2, `html[data-h5kt]`일 때만) → postMessage `{h5x:'kakao', act:'toggle'}` → site.js → bg.js → `chrome.runtime.connectNative('com.herb5.kakao')` → Herb5Kakao.exe
+- 도우미 → `{t:'st', on, chat, wait, msg, err}` → bg.js가 사이트 탭 모두에 → 사이트 `{h5x:'kakaost'}` (err: nohost · forbid → 설치 안내 창 #pkth, nokakao · nowin · nobr · gone → 알림)
+- 도우미(C# .NET Framework 4.8 · Win32): 크롬 창 찾기(앞에 있는 창 · 제목) → 카톡 메인 찾기/켜기(창 이름표 `EVA_Window…` + 제목 '카카오톡') → 원래 자리 기억 → 나란히 · SetWinEventHook으로 크롬 이동 · 크기 · 최소화 · 최대화 · 전체 화면 따라가기 · 새 대화방(글 칸 `RICHEDIT50W`가 있는 카톡 창)은 오른쪽에 붙이고 전에 붙은 방은 닫기 · 노란 경계선 창(끌기 · 두 번 누르면 50 · 23 · 27) · 끝내면 원래 자리로 돌리고 작업 표시줄로 접기
+- 확장 프로그램 번호는 manifest `key`로 고정: `gmbaaoffklnochjhibalnkgbmkgbiljl` (도우미 `Program.EXT_ID`와 같아야 해요)
+- 설정 `%LOCALAPPDATA%\Herb5Kakao\set.json` (비율 a · b, 카톡 창 알아보는 이름표 — 카톡이 업데이트되면 여기만 고쳐도 돼요), 기록 `log.txt`
+- 작은 창 [진단] = 카톡 창 이름표 · 크기 목록을 복사(대화방 이름 · 내용은 안 보내요)
+
+## 고치면
+
+`sh kakao-helper/build.sh` (dotnet SDK 8 필요) → `ext/herb5-kakao-helper.zip` · `ext/herb5-kakao.zip`이 새로 만들어져요. 버전(`Program.VER` · csproj · manifest)을 올리고 **두 zip을 대화에 꼭 보내기**.
