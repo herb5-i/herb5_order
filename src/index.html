@@ -5772,7 +5772,7 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
   <p class="wn-s" id="pkth-s">PC 카카오톡 창을 옮기는 일은 Windows 도우미 프로그램이 해요. 처음 한 번만 설치하면 돼요. (Windows PC만)</p>
   <ol class="wn-l">
     <li><span class="wn-n">1</span><span class="wn-t"><span class="wn-h"><b>도우미 프로그램 받기</b></span><span>아래 [도우미 프로그램 받기] → 압축 풀기 → <b>Herb5Kakao.exe</b> 두 번 누르기 → [설치하기]</span><span>'Windows의 PC 보호' 파란 창이 뜨면 [추가 정보] → [실행]을 눌러요. 서명(인증서)이 없는 프로그램이라 떠요.</span></span></li>
-    <li><span class="wn-n">2</span><span class="wn-t"><span class="wn-h"><b>크롬 확장 프로그램 (이미 했으면 건너뛰기)</b></span><span>[확장 프로그램 받기] → 압축 풀기 → 크롬 주소창에 chrome://extensions → 오른쪽 위 개발자 모드 켜기 → [압축해제된 확장 프로그램을 로드합니다] → 풀린 herb5-kakao 폴더</span></span></li>
+    <li><span class="wn-n">2</span><span class="wn-t"><span class="wn-h"><b>크롬 확장 프로그램 (이미 했으면 건너뛰기)</b></span><span>[확장 프로그램 받기] → 압축 풀기 → 크롬 주소창에 chrome://extensions → 오른쪽 위 개발자 모드 켜기 → [압축해제된 확장 프로그램을 로드합니다] → 풀린 herb5-kakao 폴더 → <b>이 화면 새로 고침(F5)</b></span></span></li>
     <li><span class="wn-n">3</span><span class="wn-t"><span class="wn-h"><b>사이트에서 [PC 카톡] 다시 누르기</b></span><span>카톡이 꺼져 있으면 켜고, 크롬 옆에 나란히 붙여요. 카톡 내용은 읽지 않고 창 자리 · 크기만 바꿔요.</span></span></li>
   </ol>
   <div class="wn-f"><small>지우기: Windows 설정 → 앱 → '허브아이 PC 카톡 도우미'</small><div class="wn-b"><a class="btn" href="../ext/herb5-kakao.zip" download>확장 프로그램 받기</a><a class="btn pri" href="../ext/herb5-kakao-helper.zip" download>도우미 프로그램 받기</a></div></div>
@@ -17909,7 +17909,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-21', items: [
-    { tab: 'home', t: 'PC 카톡을 사이트 옆에 나란히 붙여요', d: '노란 [PC 카톡] 버튼을 누르면 이 컴퓨터의 진짜 PC 카카오톡을 크롬 오른쪽에 붙여요 · 대화방을 열면 그 옆에(사이트 50 · 카톡 23 · 대화방 27) · 노란 경계선을 끌어 폭을 바꿔요 · 다시 누르면 카톡은 원래 자리로 돌아가고 사이트가 넓어져요 · Windows PC + 크롬 확장 프로그램 + 도우미 프로그램이 필요해요', q: 'PC 카톡' }
+    { tab: 'home', t: 'PC 카톡을 사이트 옆에 나란히 붙여요', d: '노란 [PC 카톡] 버튼을 누르면 이 컴퓨터의 진짜 PC 카카오톡을 크롬 오른쪽에 붙여요 · 대화방을 열면 그 옆에(사이트 50 · 카톡 23 · 대화방 27) · 노란 경계선을 끌어 폭을 바꿔요 · 다시 누르면 카톡은 원래 자리로 돌아가고 사이트가 넓어져요 · Windows PC + 크롬 확장 프로그램 + 도우미 프로그램이 필요해요(없으면 버튼을 눌렀을 때 설치 안내가 떠요)', q: 'PC 카톡' }
   ] },
   { id: '2026-12-20', items: [
     { tab: 'run', t: '카톡 주문 · 농장 택배를 한 칸에서 해요', d: '정리 › 결과 · 내려받기 왼쪽 [카톡 · 농장] 하나로 합쳤어요 · 카톡 글을 붙여 넣으면 허브아이 · 허브다섯메 거래처 모두 받는 곳 · 품목을 읽어요 · 예전 적는 칸(업체 · 상품 · 배송일)은 없앴고 비고 칸만 남았어요(엑셀 비고에 그대로)' },
@@ -21113,8 +21113,9 @@ window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); 
    크롬 | PC 카톡 메인 | 대화방을 나란히 맞춰요. 사이트는 켜고 끄라는 말만 보내고, 카톡 내용은 오가지 않아요. */
 let pktSt = { on: false }, pktT = 0, pktAsk = 0;
 const pktHas = () => !!document.documentElement.dataset.h5kt;
+const pktWin = () => /Windows NT/.test(navigator.userAgent) && !/Mobile|Android/.test(navigator.userAgent);   // Windows PC면 확장 프로그램이 없어도 버튼을 보여 주고, 누르면 무엇이 빠졌는지 안내해요
 function pktSync() {
-  const has = pktHas(), on = !!pktSt.on, w = !!pktSt.wait;
+  const has = pktHas() || pktWin(), on = !!pktSt.on, w = !!pktSt.wait;
   document.querySelectorAll('[data-pkt]').forEach(b => {
     b.classList.toggle('hidden', !has);
     b.setAttribute('aria-pressed', String(on));
@@ -21125,7 +21126,7 @@ function pktSync() {
 function pktHelp(why) {
   const m = $('pkth'); if (!m) return;
   const s = $('pkth-s');
-  if (s) s.textContent = why === 'forbid' ? '도우미 프로그램이 이 확장 프로그램을 몰라요. 새 도우미 프로그램을 받아 [다시 설치하기]를 눌러 주세요.' : 'PC 카카오톡 창을 옮기는 일은 Windows 도우미 프로그램이 해요. 처음 한 번만 설치하면 돼요. (Windows PC만)';
+  if (s) s.textContent = why === 'ext' ? '이 크롬에 \'허브아이 PC 카톡 도우미\' 확장 프로그램이 아직 없어요. 아래 ①②를 하고, 확장 프로그램을 넣은 뒤 이 화면을 새로 고침(F5) 해 주세요. (Windows PC만)' : why === 'forbid' ? '도우미 프로그램이 이 확장 프로그램을 몰라요. 새 도우미 프로그램을 받아 [다시 설치하기]를 눌러 주세요.' : 'PC 카카오톡 창을 옮기는 일은 Windows 도우미 프로그램이 해요. 처음 한 번만 설치하면 돼요. (Windows PC만)';
   m.classList.remove('hidden');
   const b = m.querySelector('.wn-b .pri'); if (b) b.focus();
 }
@@ -21141,7 +21142,7 @@ document.addEventListener('click', e => {
   const x = e.target.closest && e.target.closest('[data-pktx]'); if (x) { e.preventDefault(); return pktClose(); }
   const b = e.target.closest && e.target.closest('[data-pkt]'); if (!b) return;
   e.preventDefault();
-  if (!pktHas()) return pktHelp('');
+  if (!pktHas()) return pktHelp('ext');
   pktAsk = Date.now();
   window.postMessage({ h5x: 'kakao', act: 'toggle' }, location.origin);
   clearTimeout(pktT);
