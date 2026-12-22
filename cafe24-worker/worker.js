@@ -29,11 +29,15 @@ export default {
         const r = await crm(env, url.searchParams); return json({ next: r.next, orders: r.orders.map(o => Object.assign({ d: o.d, c: o.c, a: o.a, r: o.r, mk: o.market_id || '', it: o.it }, url.searchParams.get('dbg') ? { pay: o.pay, dc: o.dc, sh: o.sh, raw: o.raw } : {})) }, cors); }   // dbg=1: 가격 확인용 (결제 금액 · 할인 · 품목 가격 나눠 보기, 손님 정보 없음)
       if (req.method === 'GET' && url.pathname === '/naver/start') return naverStart(env, url);   // 네이버로 로그인: 네이버 창으로 보내요
       if (req.method === 'GET' && url.pathname === '/naver/cb') return naverCb(env, url);         // 네이버에서 돌아오면 Firebase 출입증을 만들어 사이트로 돌려보내요
-      if (url.pathname === '/ph/in') return phIn(env, url, req);   // 가게 갤럭시 휴대폰이 전화 · 문자가 오면 여기로 알려요 (연결 열쇠가 맞을 때만 · 받기만)
+      if (url.pathname === '/ph/in') return phIn(env, url, req);
+      if (url.pathname === '/ph/gw/in' && req.method === 'POST') return gwIn(env, url, req);   // SMS Gateway 앱이 문자가 오면 여기로 알려요 (연결할 때 만든 비밀 값이 맞을 때만)   // 가게 갤럭시 휴대폰이 전화 · 문자가 오면 여기로 알려요 (연결 열쇠가 맞을 때만 · 받기만)
       const who = await checkUser(req, env);                       // 로그인한 사람인지 확인
       if (url.pathname === '/ph/key' && req.method === 'POST') { needAdmin(who); return json(await phKey(env, url, who), cors); }   // 휴대폰 연결 열쇠 새로 만들기 (관리자 · 만들 때 한 번만 보여 줘요)
       if (url.pathname === '/ph/off' && req.method === 'POST') { needAdmin(who); await env.TOKENS.delete('ph:key'); return json({ ok: true }, cors); }   // 연결 끊기 (열쇠 지움)
       if (url.pathname === '/ph/clear' && req.method === 'POST') { needAdmin(who); await env.TOKENS.delete('ph:list'); return json({ ok: true }, cors); }   // 받은 전화 · 문자 기록 지우기
+      if (url.pathname === '/ph/gw/set' && req.method === 'POST') { needAdmin(who); return json(await gwSet(env, url, await req.json(), who), cors); }   // SMS Gateway 앱 아이디 · 비밀번호 넣기 (관리자 · KV에만)
+      if (url.pathname === '/ph/gw/off' && req.method === 'POST') { needAdmin(who); return json(await gwOff(env, url), cors); }
+      if (url.pathname === '/ph/gw/state' && req.method === 'POST') { needAdmin(who); return json(await gwState(env, await req.json()), cors); }   // 보낸 문자가 실제로 나갔는지 (10개까지)
       if (url.pathname === '/ph/hook' && req.method === 'POST') { needAdmin(who); return json(await phHook(env, await req.json(), who), cors); }   // 문자 보내기: 가게 휴대폰(매크로드로이드) 웹훅 주소 넣기 · 빼기 (관리자)
       if (url.pathname === '/ph/send' && req.method === 'POST') { needAdmin(who); return json(await phSend(env, await req.json(), who), cors); }   // 문자 보내기: 가게 휴대폰에 '이 번호로 이 문자 보내'라고 알려요 (관리자 · 한 번에 10명 · 번호 · 내용은 저장 안 해요)
       if (url.pathname === '/ph/list') { if (who.lvl === 'guest') throw fail(403, 'role', '전화 · 문자 기록은 관리자만 볼 수 있어요'); return json(await phList(env), cors); }
@@ -137,8 +141,10 @@ async function phIn(env, url, req) { const txt = (t, st) => new Response(t, { st
   const t = q.t === 'call' ? 'call' : q.t === 'sms' ? 'sms' : ''; if (!t) return txt('bad', 400);
   const n = String(q.n || '').replace(/[^0-9+]/g, '').replace(/^\+82/, '0').slice(0, 16), m = t === 'sms' ? String(q.m || '').slice(0, 500) : '';
   if (n.length < 3 || /^\[|^\{/.test(String(q.n || ''))) return txt('bad', 400);   // 번호 자리에 글자가 그대로 오면(자동화 앱 설정이 덜 됨) 안 받아요
+  const r = await phAdd(env, t, n, m); return r === 'full' ? txt('full', 429) : txt('ok'); }
+async function phAdd(env, t, n, m) { const txt = x => x;
   const D = JSON.parse((await env.TOKENS.get('ph:list')) || '{}'), day = kstDay(), cut = Date.now() - PH_DAYS * 864e5; if (D.day !== day) { D.day = day; D.cnt = 0; }
-  if ((D.cnt || 0) >= PH_DAYMAX) return txt('full', 429);
+  if ((D.cnt || 0) >= PH_DAYMAX) return 'full';
   const L = (D.items || []).filter(x => Date.parse(x.at) > cut), last = L[0];
   if (last && last.t === t && last.n === n && last.m === m && Date.now() - Date.parse(last.at) < 20000) return txt('ok');   // 같은 알림이 두 번 오면 한 번만
   L.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t, n, m, at: new Date().toISOString() });
@@ -146,25 +152,51 @@ async function phIn(env, url, req) { const txt = (t, st) => new Response(t, { st
 // 문자 보내기 (사용자 요청 2026-12-22 '단체문자도 MacroDroid로'): 매크로드로이드 웹훅 주소(https://trigger.macrodroid.com/기기번호/herb5send)로 num · msg를 넘기면 휴대폰이 문자를 보내요.
 // 웹훅 주소는 KV 'ph:hook'에만(코드 · 대화 X) · 받는 번호 · 문자 내용은 어디에도 저장 안 해요 · 하루 PH_SENDMAX건까지(KV 'ph:sent' {day, n})
 const PH_SENDMAX = 400, PH_HOOK_RE = /^https:\/\/trigger\.macrodroid\.com\/[^\s\/?#]{4,120}(\/[^\s\/?#]{1,120}){1,4}$/;   // 기기 번호 / 매크로 이름표(한글 · 대문자도 받아요)
+// ── SMS Gateway for Android(sms-gate.app · 무료 앱 · 클라우드 방식)로 문자 보내기 · 받기 (사용자 요청 2026-12-22 'SMS Gateway로 바꿔줘' — 사진 문자 MMS가 돼요)
+// 앱 아이디 · 비밀번호는 KV 'ph:gw' {u, p, wh(받기 비밀 값), at, by}에만 — 코드 · 대화 · 응답에 안 남겨요. 전화 알림은 이 앱에 없어서 매크로드로이드 /ph/in 그대로.
+const GW = 'https://api.sms-gate.app/3rdparty/v1', gwAuth = G => ({ Authorization: 'Basic ' + btoa(unescape(encodeURIComponent(G.u + ':' + G.p))), 'Content-Type': 'application/json' });
+const gwGet = async env => JSON.parse((await env.TOKENS.get('ph:gw')) || 'null');
+async function gwHooksDel(G, origin) { try { const r = await fetch(GW + '/webhooks', { headers: gwAuth(G) }); if (!r.ok) return; const L = await r.json(); for (const h of (Array.isArray(L) ? L : []).filter(h => String(h.url || '').startsWith(origin + '/ph/gw/in')).slice(0, 8)) await fetch(GW + '/webhooks/' + encodeURIComponent(h.id), { method: 'DELETE', headers: gwAuth(G) }); } catch (e) {} }
+async function gwSet(env, url, b, who) { const u = String((b && b.user) || '').trim(), p = String((b && b.pass) || '').trim(); if (!u || !p || u.length > 80 || p.length > 120) throw fail(400, 'gw', '앱에 보이는 아이디와 비밀번호를 둘 다 넣어 주세요');
+  const a = new Uint8Array(20); crypto.getRandomValues(a); const G = { u, p, wh: [...a].map(x => x.toString(16).padStart(2, '0')).join(''), at: new Date().toISOString(), by: who.email.split('@')[0] };
+  const r = await fetch(GW + '/devices', { headers: gwAuth(G) }); if (r.status === 401 || r.status === 403) throw fail(400, 'gw', '아이디나 비밀번호가 달라요 · 앱 화면의 Cloud Server 칸을 다시 봐 주세요'); if (!r.ok) throw fail(502, 'gw', 'SMS Gateway 서버가 답하지 않아요 (' + r.status + ') · 잠시 뒤 다시 해 주세요');
+  const dev = await r.json().catch(() => []); await gwHooksDel(G, url.origin);
+  const h = await fetch(GW + '/webhooks', { method: 'POST', headers: gwAuth(G), body: JSON.stringify({ url: url.origin + '/ph/gw/in?k=' + G.wh, event: 'sms:received' }) });
+  await env.TOKENS.put('ph:gw', JSON.stringify(G)); return { ok: true, devices: Array.isArray(dev) ? dev.length : 0, recv: h.ok }; }
+async function gwOff(env, url) { const G = await gwGet(env); if (G) await gwHooksDel(G, url.origin); await env.TOKENS.delete('ph:gw'); return { ok: true }; }
+async function gwIn(env, url, req) { const G = await gwGet(env), k = url.searchParams.get('k') || ''; if (!G || !k || k.length !== G.wh.length || k !== G.wh) return new Response('no', { status: 403 });
+  let b = {}; try { b = await req.json(); } catch (e) {} const P = b.payload || {};
+  if (b.event === 'sms:received') { const n = String(P.sender || P.phoneNumber || '').replace(/[^0-9+]/g, '').replace(/^\+82/, '0').slice(0, 16), m = String(P.message || '').slice(0, 500); if (n.length >= 3) await phAdd(env, 'sms', n, m); }
+  return new Response('ok'); }
+async function gwState(env, b) { const G = await gwGet(env); if (!G) throw fail(400, 'gw', '문자 보내기 연결이 없어요'); const ids = (Array.isArray(b && b.ids) ? b.ids : []).slice(0, 10).map(String).filter(x => /^[\w-]{6,64}$/.test(x)), out = {};
+  for (const id of ids) { try { const r = await fetch(GW + '/messages/' + id, { headers: gwAuth(G) }); if (!r.ok) { out[id] = r.status === 404 ? 'Failed' : 'Unknown'; continue; } const d = await r.json(); out[id] = String(d.state || 'Unknown'); const rc = (d.recipients || [])[0]; if (rc && rc.error) out[id + ':e'] = String(rc.error).slice(0, 80); } catch (e) { out[id] = 'Unknown'; } }
+  return { st: out }; }
+async function gwSend(env, G, L, img, S) { const out = [], ids = []; let ok = 0; const att = img && typeof img.d === 'string' && img.d.length < 1400000 && /^image\/(jpeg|png)$/.test(img.t || '') ? [{ contentType: img.t, name: img.t === 'image/png' ? 'photo.png' : 'photo.jpg', data: img.d }] : null;
+  for (const x of L) { if (!/^0(1\d|50\d)\d{7,8}$/.test(x.n) || (!x.m.trim() && !att)) { out.push('bad'); ids.push(''); continue; }
+    const body = Object.assign({ phoneNumbers: ['+82' + x.n.slice(1)], ttl: 180, withDeliveryReport: false }, att ? { mmsMessage: Object.assign({ attachments: att }, x.m.trim() ? { text: x.m } : {}) } : { textMessage: { text: x.m } });
+    try { const r = await fetch(GW + '/messages', { method: 'POST', headers: gwAuth(G), body: JSON.stringify(body) }); if (r.ok) { const d = await r.json().catch(() => ({})); out.push('q'); ids.push(String(d.id || '')); ok++; } else { out.push('fail'); ids.push(''); } } catch (e) { out.push('fail'); ids.push(''); } }
+  if (ok) { S.n = (S.n || 0) + ok; await env.TOKENS.put('ph:sent', JSON.stringify(S)); }
+  return { res: out, ids, today: S.n || 0, max: PH_SENDMAX, gw: true, mms: !!att }; }
 async function phHook(env, b, who) { const u = String((b && b.url) || '').replace(/\s+/g, '').replace(/^http:/i, 'https:').replace(/[?#].*$/, '').replace(/\/+$/, '');
   if (!u) { await env.TOKENS.delete('ph:hook'); return { ok: true, hook: false }; }
   if (!/^https:\/\/trigger\.macrodroid\.com\//.test(u)) throw fail(400, 'hook', '매크로드로이드 웹훅 주소가 아니에요 (https://trigger.macrodroid.com/… 로 시작해요)');
   if (/^https:\/\/trigger\.macrodroid\.com\/[^\s\/?#]+$/.test(u)) throw fail(400, 'hook', '주소 끝에 매크로 이름표가 빠졌어요 · 맨 끝에 /herb5send 를 붙여 주세요');
   if (!PH_HOOK_RE.test(u)) throw fail(400, 'hook', '주소 모양이 달라요 (글자 ' + u.length + '개 · / ' + (u.split('/').length - 3) + '칸) · https://trigger.macrodroid.com/기기번호/herb5send 처럼 생겨야 해요');
   await env.TOKENS.put('ph:hook', JSON.stringify({ u, at: new Date().toISOString(), by: who.email.split('@')[0] })); return { ok: true, hook: true }; }
-async function phSend(env, b, who) { const H = JSON.parse((await env.TOKENS.get('ph:hook')) || 'null'); if (!H) throw fail(400, 'hook', '문자 보내기 연결이 아직 없어요 (설정 › 휴대폰 연결)');
+async function phSend(env, b, who) { const G = await gwGet(env), H = G ? null : JSON.parse((await env.TOKENS.get('ph:hook')) || 'null'); if (!G && !H) throw fail(400, 'hook', '문자 보내기 연결이 아직 없어요 (설정 › 휴대폰 연결)');
   const L = (Array.isArray(b && b.list) ? b.list : []).slice(0, 10).map(x => ({ n: String((x && x.n) || '').replace(/\D/g, ''), m: String((x && x.m) || '').slice(0, 1000) }));
   if (!L.length) throw fail(400, 'send', '보낼 번호가 없어요');
   const S = JSON.parse((await env.TOKENS.get('ph:sent')) || '{}'), day = kstDay(); if (S.day !== day) { S.day = day; S.n = 0; }
   if ((S.n || 0) + L.length > PH_SENDMAX) throw fail(429, 'send', '오늘 보낼 수 있는 양(' + PH_SENDMAX + '건)을 넘어요 · 오늘 ' + (S.n || 0) + '건 보냄');
+  if (G) return gwSend(env, G, L, b && b.img, S);
   const out = []; let ok = 0;
   for (const x of L) { if (!/^0(1\d|50\d)\d{7,8}$/.test(x.n) || !x.m.trim()) { out.push('bad'); continue; }
     try { const r = await fetch(encodeURI(H.u) + '?num=' + encodeURIComponent(x.n) + '&msg=' + encodeURIComponent(x.m)); if (r.ok) { out.push('ok'); ok++; } else out.push('fail'); } catch (e) { out.push('fail'); }
     await new Promise(r => setTimeout(r, 250)); }
   if (ok) { S.n = (S.n || 0) + ok; await env.TOKENS.put('ph:sent', JSON.stringify(S)); }
   return { res: out, today: S.n || 0, max: PH_SENDMAX }; }
-async function phList(env) { const [k, l, pg, hk, sn] = await Promise.all([env.TOKENS.get('ph:key'), env.TOKENS.get('ph:list'), env.TOKENS.get('ph:ping'), env.TOKENS.get('ph:hook'), env.TOKENS.get('ph:sent')]), K = JSON.parse(k || 'null'), D = JSON.parse(l || '{}'), cut = Date.now() - PH_DAYS * 864e5, HK = JSON.parse(hk || 'null'), SN = JSON.parse(sn || '{}');
-  return { hook: !!HK, hookAt: HK ? HK.at : '', sentToday: SN.day === kstDay() ? SN.n || 0 : 0, sendMax: PH_SENDMAX, on: !!K, keyAt: K ? K.at : '', keyBy: K ? K.by : '', ping: pg || '', days: PH_DAYS, items: (D.items || []).filter(x => Date.parse(x.at) > cut) }; }
+async function phList(env) { const [k, l, pg, hk, sn, gw] = await Promise.all([env.TOKENS.get('ph:key'), env.TOKENS.get('ph:list'), env.TOKENS.get('ph:ping'), env.TOKENS.get('ph:hook'), env.TOKENS.get('ph:sent'), env.TOKENS.get('ph:gw')]), GWK = JSON.parse(gw || 'null'), K = JSON.parse(k || 'null'), D = JSON.parse(l || '{}'), cut = Date.now() - PH_DAYS * 864e5, HK = JSON.parse(hk || 'null'), SN = JSON.parse(sn || '{}');
+  return { gw: !!GWK, gwAt: GWK ? GWK.at : '', hook: !!HK || !!GWK, hookAt: HK ? HK.at : '', sentToday: SN.day === kstDay() ? SN.n || 0 : 0, sendMax: PH_SENDMAX, on: !!K, keyAt: K ? K.at : '', keyBy: K ? K.by : '', ping: pg || '', days: PH_DAYS, items: (D.items || []).filter(x => Date.parse(x.at) > cut) }; }
 
 // ---------- 네이버로 로그인 (네이버 → 이 서버 → Firebase 출입증(custom token) → 사이트) ----------
 // 네이버 비밀번호는 우리가 못 봐요. 네이버가 알려 준 '이메일'로 누구인지 알아보고, 계정 목록(members)에 그 이메일로 올라가요.
