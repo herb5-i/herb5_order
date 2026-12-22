@@ -13,7 +13,9 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
   await p.evaluate(() => { document.body.classList.add('fbmode', 'is-admin'); });
   await p.click('.tab[data-t=run]'); await p.evaluate(r => window.__rows = r, require(require('path').join(__dirname, 'test', 'anon.json')).orig); await p.setInputFiles('#file', { name: 'a.csv', buffer: Buffer.from('x') }); await p.waitForTimeout(500);
   const issues = [], widths = {}; let shotN = 0;
-  const check = async (name, scope) => { await p.waitForTimeout(220); const r = await p.evaluate(([W, scope]) => { const out = [];
+  // 열리는 움직임(옆 창이 미끄러져 들어오기 등)이 끝난 뒤에 재요 — 도중에 재면 OUT으로 잘못 잡혀요 (2026-12-22 · 끝없이 도는 깜빡임은 안 기다려요 · 최대 1.5초)
+  const settle = () => p.evaluate(() => Promise.race([new Promise(r => setTimeout(r, 1500)), Promise.all(document.getAnimations().filter(a => { if (a.playState !== 'running' && a.playState !== 'pending') return false; const t = a.effect && a.effect.getComputedTiming && a.effect.getComputedTiming(); return !t || (isFinite(t.endTime) && t.endTime < 1500); }).map(a => a.finished.catch(() => {})))])).catch(() => {});
+  const check = async (name, scope) => { await p.waitForTimeout(220); await settle(); const r = await p.evaluate(([W, scope]) => { const out = [];
     if (document.documentElement.scrollWidth > W + 1) out.push('PAGE 가로 스크롤 ' + document.documentElement.scrollWidth);
     const root = scope ? document.querySelectorAll(scope) : document.querySelectorAll('section:not(.hidden), header.top, .tabbar, .pagehead, .modal:not(.hidden), .crm-drawer, #acbox');
     root.forEach(R => R.querySelectorAll('*').forEach(e => { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return; if (!e.offsetParent && cs.position !== 'fixed') return; const r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
