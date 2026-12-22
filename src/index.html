@@ -4030,6 +4030,95 @@ html{scrollbar-gutter:stable}
 .csd-pill{min-height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .csd-pill b{font-weight:800;color:var(--mute)}
 .csd-pill.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}.csd-pill.on b{color:inherit}
+.bsm{display:grid;gap:10px;min-width:0}
+.bsm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.bsm-h{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}.bsm-sub{margin:2px 0 0;font-size:14px;color:var(--mute)}.bsm-sub b{color:var(--ink)}
+.bsm-note{margin:0;font-size:13px;color:var(--warn,#b86b00);background:var(--warnbg,#fff5e5);border-radius:10px;padding:7px 12px}
+.bsm-seg{display:inline-flex;flex-wrap:wrap;max-width:100%;background:var(--soft);border-radius:20px;padding:3px;gap:2px}.bsm-top>*{min-width:0}
+.bsm-seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);min-height:36px;padding:0 16px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.bsm-seg button b{font-weight:600;color:var(--mute);margin-left:4px}.bsm-seg button.on{background:var(--card);font-weight:700;box-shadow:0 0 0 1px var(--line2)}.bsm-seg button.on b{color:inherit}
+.bsm-grid{display:grid;grid-template-columns:minmax(300px,5fr) minmax(0,7fr);gap:12px;align-items:start}
+.bsm-rt{display:grid;gap:12px;min-width:0}
+.bsm-l{padding:12px;min-width:0}
+.bsm-bts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.bsm-bt{font:inherit;text-align:left;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 12px;display:grid;gap:1px;cursor:pointer;min-width:104px}
+.bsm-bt b{font-size:14px}.bsm-bt span{font-size:12px;color:var(--mute)}.bsm-bt em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}
+.bsm-bt.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.bsm-bt.done em{color:var(--acc)}
+.bsm-rh,.bsm-r{display:grid;grid-template-columns:30px minmax(64px,1fr) 124px 56px;gap:8px;align-items:center;padding:0 6px}
+.bsm-rh{font-size:12px;color:var(--mute);height:28px;border-bottom:1px solid var(--line2)}
+.bsm-rows{max-height:430px;overflow:auto}
+.bsm-r{min-height:34px;font-size:14px;border-bottom:1px solid var(--line)}
+.bsm-r .no,.bsm-rh .no{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
+.bsm-r .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsm-r .tel{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.bsm-r .stt,.bsm-rh .stt{text-align:right;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.bsm-r .stt.ok{color:var(--acc);font-weight:700}.bsm-r .stt.fail,.bsm-r .stt.bad{color:var(--bad,#b3261e);font-weight:700}
+.bsm-r.bad .tel{color:var(--bad,#b3261e)}
+.bsm-mk{font-style:normal;font-weight:800;font-size:16px;line-height:1;display:inline-block;width:20px;text-align:center}.bsm-mk.ok{color:#2f9e44}.bsm-mk.no{color:var(--bad,#b3261e)}html.dark .bsm-mk.ok{color:#51cf66}
+.bsm-sf{display:block;width:max-content;font-style:normal;font-size:11px;font-weight:600;color:var(--mute);border:1px solid var(--line2);border-radius:99px;padding:0 6px;margin:1px 0 3px;white-space:nowrap}
+.bsm-sfn{margin:10px 0 0;font-size:13px;color:var(--mute);background:var(--soft);border-radius:10px;padding:7px 12px}.bsm-sfn b{color:var(--bad,#b3261e)}
+.bsm-c h4 small,.bsm-g h4 small{font-weight:400;color:var(--mute);margin-left:6px;font-size:12.5px}
+.bsm-tps{display:grid;gap:8px;margin:8px 0 12px}
+.bsm-tp{border:1px solid var(--line2);background:var(--soft);border-radius:16px;min-width:0;overflow:hidden}
+.bsm-tp.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--card)}
+.bsm-tph{font:inherit;width:100%;text-align:left;border:0;background:none;color:var(--ink);min-height:46px;padding:8px 12px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.bsm-tph>svg{flex:none;color:var(--mute);margin-left:auto}.bsm-tp.open .bsm-tph>svg{transform:rotate(180deg)}
+.bsm-tn{font-size:14px;font-weight:700;flex:none}.bsm-tp.on .bsm-tn{color:var(--acc)}
+.bsm-sn{flex:1;min-width:0;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsm-use{font-style:normal;font-size:11px;font-weight:600;color:var(--acc);border:1px solid currentColor;border-radius:99px;padding:0 7px;white-space:nowrap}
+.bsm-zoom{font:inherit;display:grid;gap:6px;width:100%;text-align:left;border:0;border-top:1px dashed var(--line2);background:none;color:var(--ink);padding:12px;cursor:zoom-in}
+.bsm-zm{font-size:12px;color:var(--mute)}
+.bsm-zoom .bsm-pimg{max-height:200px}
+.bsm-ph{display:grid;gap:6px;justify-items:start;max-width:340px}
+.bsm-bub{display:block;background:var(--acc2);border-radius:16px 16px 16px 4px;padding:9px 11px;font-size:13.5px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.bsm-big{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.bsm-bigb{width:min(420px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:24px;overflow:hidden}
+.bsm-bigh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:14px 12px 12px 18px;border-bottom:1px solid var(--line2)}
+.bsm-bigh b{font-size:16px}.bsm-bigh span{grid-column:1;font-size:12.5px;color:var(--mute)}.bsm-bigh .csd-x{grid-column:2;grid-row:1/span 2}
+.bsm-bigm{overflow:auto;padding:16px 16px 22px;background:var(--soft);display:grid;gap:10px;justify-items:start}
+.bsm-bigt{justify-self:center;font-size:12px;color:var(--mute)}
+.bsm-big .bsm-ph{max-width:100%;width:100%}.bsm-big .bsm-bub{font-size:16px;line-height:1.55;padding:12px 14px;border-radius:20px 20px 20px 6px;max-width:92%;background:var(--card)}
+.bsm-big .bsm-pimg{max-height:none;width:92%;border-radius:18px}
+.bsm-pimg{width:100%;max-height:120px;object-fit:cover;border-radius:12px;display:block}
+.bsm-pic{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.bsm-pic img{width:52px;height:52px;object-fit:cover;border-radius:10px;display:block}
+.bsm-th{position:relative;display:inline-block;margin:6px 8px 0 0}
+.bsm-thx{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:2px solid var(--card);background:var(--ink);color:var(--card);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.bsm-thx::after{content:"";position:absolute;inset:-10px}
+.bsm-thx:disabled{opacity:.4;cursor:not-allowed}
+.bsm-mute{font-size:13px;color:var(--mute)}.bsm-kind{margin-left:auto;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.bsm-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}.bsm-bar i{display:block;height:100%;background:var(--act,var(--acc));transform-origin:left;transition:transform .12s linear}
+.bsm-cnt{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;margin-bottom:10px}.bsm-cnt b{font-variant-numeric:tabular-nums}.bsm-cnt span{white-space:nowrap}.bsm-cnt .bf b{color:var(--bad,#b3261e)}.bsm-cnt .all{margin-left:auto;color:var(--mute)}
+.bsm-fh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);color:var(--bad,#b3261e)}.bsm-fh span{display:flex;gap:6px}
+.bsm-fl{max-height:200px;overflow:auto;margin-top:6px}
+.bsm-fr{display:grid;grid-template-columns:minmax(0,90px) 126px minmax(0,1fr);gap:8px;font-size:13.5px;min-height:30px;align-items:center;border-bottom:1px solid var(--line)}
+.bsm-fr .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bsm-fr .tel{font-variant-numeric:tabular-nums;white-space:nowrap}.bsm-fr .why{color:var(--mute);font-size:12.5px}
+.bsm-nf{margin:12px 0 0}
+.bsm-tn{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bsm-dt{font-style:normal;font-size:11px;font-weight:600;color:var(--warn,#b86b00);background:var(--warnbg,#fff5e5);border-radius:99px;padding:0 7px;white-space:nowrap}
+.bsm-sv{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
+.bsm-c input#bsm-nm{width:100%;max-width:260px}
+.bsm-man{display:grid;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line2)}.bsm-man textarea{width:100%;font-variant-numeric:tabular-nums}.bsm-l .bsm-nf{margin:0 0 10px}
+.bsm-acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.bsm-acts .btn{min-height:42px;white-space:nowrap}
+@container (max-width:860px){.bsm-grid{grid-template-columns:minmax(0,1fr)}.bsm-rows{max-height:300px}}
+@container (max-width:560px){.bsm-seg button{padding:0 10px;font-size:13px}.bsm-seg button b{margin-left:2px}.bsm-sn{display:none}.bsm-rh,.bsm-r{grid-template-columns:24px minmax(0,1fr) 104px 30px;gap:6px}.bsm-r .tel{font-size:13.5px}.bsm-fr{grid-template-columns:minmax(0,1fr) 112px}.bsm-fr .why{grid-column:1/-1;padding-bottom:4px}.bsm-kind{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){.bsm-bar i{transition:none}}
+.csd-lay{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
+.csd-main{min-width:0;display:grid;gap:10px;container-type:inline-size}
+.csd-main>*{margin-top:0;margin-bottom:0}
+.csd-rail{position:sticky;top:12px;background:var(--soft);border-radius:20px;padding:6px 8px 10px;display:grid;gap:2px}
+.csd-rg{display:grid;gap:2px}
+.csd-rh{margin:0;font-size:12px;font-weight:600;color:var(--mute);padding:10px 10px 4px}
+.csd-rb{font:inherit;font-size:14.5px;text-align:left;border:0;border-radius:12px;background:none;color:var(--ink);min-height:40px;padding:4px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.csd-rb>span{flex:1;min-width:0;display:grid;font-weight:500}.csd-rb small{font-size:12px;color:var(--mute);font-weight:400}
+.csd-rb>b{flex:none;min-width:24px;text-align:right;font-weight:600;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.csd-rb:hover:not(.on){background:var(--card)}
+.csd-rs{display:grid;gap:2px;margin:2px 0 6px 10px;padding-left:8px;border-left:2px solid var(--line2)}
+.csd-rs .csd-rb{min-height:36px;font-size:14px}
+.csd-ro{margin-top:8px;padding-top:8px;border-top:1px solid var(--line2)}
+.csd-roh svg,.csd-rch svg{flex:none;color:var(--mute)}.csd-ro.open .csd-roh svg,.csd-rch.open svg{transform:rotate(180deg)}.csd-rch.on svg{color:inherit}
+.csd-rb.on{background:var(--card);color:var(--acc)}.csd-rb.on>span{font-weight:700}.csd-rb.on>b{color:inherit}
+@media(min-width:761px){@container (max-width:1000px){.csd-lay .csd-grid{grid-template-columns:250px minmax(0,1fr)}.csd-lay .csd-det{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}}
+@media(max-width:999px){.csd-lay{grid-template-columns:minmax(0,1fr)}.csd-rail{position:static;padding:10px;gap:8px}.csd-rg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.csd-rh{padding:0;width:100%;flex:none}
+  .csd-rb{min-height:36px;padding:0 12px;border-radius:99px;background:var(--card);font-size:13.5px}.csd-rs{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin:0;padding:8px 0 0;border-left:0;border-top:1px dashed var(--line2)}.csd-rs .csd-rb{font-size:13.5px}.csd-ro{margin-top:0}.csd-rg>.csd-rh{order:0}.csd-rg>.csd-rb{order:1}.csd-rg>.csd-rs{order:2}.csd-rb>span{display:flex;gap:5px;align-items:baseline}.csd-rb>b{min-width:0}}
 .csd-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 350px;gap:12px;align-items:start}
 @media(max-width:1240px){.csd-grid{grid-template-columns:250px minmax(0,1fr)}.csd-det{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 @media(max-width:760px){.csd-grid{grid-template-columns:minmax(0,1fr)}.csd-det{display:flex!important;grid-template-columns:none;align-items:stretch}.csd-g2{grid-template-columns:minmax(0,1fr)}}
@@ -13700,7 +13789,8 @@ function tblCrm() {
 // ---------- 고객 관리 › AI 고객상담 (사용자 요청 2026-12-01: 화면만 먼저 · 설정은 ⚙에서 나중에 고쳐요) ----------
 // 손님용 AI 상담사(쇼핑몰 · 톡톡 · 문자)를 연결하면 상담이 여기에 모여요. 지금은 연결 전이라 [예시 보기]로 모양만 볼 수 있어요.
 // 설정은 공용 규칙 rules.csai {on, auto, dayMax, notify, within, photo, ch:{mall,talk,sms}} — 관리자만 고쳐요.
-let csdEx = false, csdSel = 0, csdF = 'open', csdCh = 'all', csdMob = 'list', csdSet = false, csdDec = {};
+let csdEx = false, csdSel = 0, csdF = 'open', csdCh = 'all', csdMob = 'list', csdSet = false, csdDec = {}, csdRo = false, csdChO = true;   // csdRo: 옆 메뉴 [설정] 펼침 · csdCh 'phone' = 전화 + 문자 묶음
+const csdChOk = c => csdCh === 'all' || (csdCh === 'phone' ? c.ch === 'call' || c.ch === 'sms' : c.ch === csdCh);
 let csdPhO = false, csdPh = (() => { try { return localStorage.getItem('h5_csd_ph') || ''; } catch (e) { return ''; } })();   // 휴대폰 연결 (사용자 요청 2026-12-20 미리보기: 갤럭시 · 아이폰 둘 다 만들고 하나 고르기) · 지금은 이 기기에만 기억
 const CSD_CH = { call: '전화', sms: '문자', mall: '쇼핑몰', talk: '톡톡' }, CSD_ST = { need: '확인 필요', human: '상담원 요청', doing: '처리 중', done: '처리 완료' };
 const CSD_ACT = ['재배송', '환불', '교환', '반품 받기', '취소 승인', '답만 하기'];
@@ -13749,14 +13839,22 @@ const csdOn = () => { const v = $('v-crm'); return !!v && v.dataset.cur === 'ai'
 function csdBadge() { const b = $('csd-n'); if (b) { const n = csdOpenN(); b.textContent = n || ''; } }   // [AI 고객상담] 칸 옆 숫자 = 확인할 상담
 function csdRender() {
   const box = $('crm-ai'); if (!box) return; csdBadge(); const L = csdData(), adm = csdAdm(), cfg = csdCfg();
-  const F = L.filter(c => (csdF === 'open' ? c.st !== 'done' : csdF === 'all' || c.st === csdF) && (csdCh === 'all' || c.ch === csdCh));
+  const F = L.filter(c => (csdF === 'open' ? c.st !== 'done' : csdF === 'all' || c.st === csdF) && csdChOk(c));
   if (!F.find(c => c.id === csdSel)) csdSel = F.length ? F[0].id : 0;
-  const cnt = k => L.filter(c => k === 'open' ? c.st !== 'done' : k === 'all' || c.st === k).length;
+  const cnt = k => L.filter(c => csdChOk(c) && (k === 'open' ? c.st !== 'done' : k === 'all' || c.st === k)).length;
   const pills = [['open', '확인할 것'], ['need', '확인 필요'], ['human', '상담원 요청'], ['done', '처리 완료'], ['all', '전체']].map(([k, l]) => `<button type="button" class="csd-pill${csdF === k ? ' on' : ''}" data-csdf="${k}">${l} <b>${cnt(k)}</b></button>`).join('')
     + '<span class="csd-sp"></span>' + [['all', '모든 채널'], ['call', '전화'], ['sms', '문자'], ['mall', '쇼핑몰'], ['talk', '톡톡']].map(([k, l]) => `<button type="button" class="csd-pill${csdCh === k ? ' on' : ''}" data-csdc="${k}">${l}</button>`).join('');
   const chOn = Object.keys(CSD_CH).filter(k => cfg.ch[k]).map(k => CSD_CH[k]).join(' · ') || '없음';
   const head = `<div class="csd-top"><p class="csd-st">${cfg.on ? '🟢 손님 AI 상담 켜짐' : '⚪ 손님 AI 상담 꺼짐 · 아직 연결 전'} · 채널 ${esc(chOn)} · 하루 ${esc(cfg.dayMax)}번</p><span class="csd-sp"></span>
-    <button type="button" class="btn sm${csdEx ? ' on' : ''}" data-csdex="1" aria-pressed="${csdEx}">${csdEx ? '예시 끄기' : '예시 보기'}</button><button type="button" class="btn sm${csdPhO ? ' on' : ''}" data-csdph="1" aria-expanded="${csdPhO}">📱 휴대폰 연결${csdPh ? ' · ' + (csdPh === 'and' ? '갤럭시' : '아이폰') : ''}</button><button type="button" class="btn sm${csdKtO ? ' on' : ''}" data-csdkt="1" aria-expanded="${csdKtO}">💬 PC 카톡</button>${adm ? `<button type="button" class="btn sm" data-csdset="1" aria-expanded="${csdSet}">⚙ 설정</button>` : ''}</div>`;
+</div>`;
+  const rb = (attr, l, on, n, sub) => `<button type="button" class="csd-rb${on ? ' on' : ''}" ${attr}><span>${l}${sub ? `<small>${sub}</small>` : ''}</span>${n === '' || n == null ? '' : `<b>${n}</b>`}</button>`;
+  const chN = k => L.filter(c => c.st !== 'done' && (k === 'all' || (k === 'phone' ? c.ch === 'call' || c.ch === 'sms' : c.ch === k))).length;
+  const stBtns = `<div class="csd-rs" role="group" aria-label="상담 진행 상태">${[['open', '확인할 것'], ['need', '확인 필요'], ['human', '상담원 요청'], ['done', '처리 완료'], ['all', '전체']].map(([k, l]) => rb(`data-csdf="${k}" aria-pressed="${csdF === k}"`, l, csdF === k, cnt(k))).join('')}</div>`;
+  const CHV = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const roOn = csdRo || csdPhO || csdKtO || csdSet;
+  const rail = `<nav class="csd-rail" aria-label="상담 메뉴"><div class="csd-rg"><p class="csd-rh">채널</p>${[['all', '모든 채널'], ['phone', '전화 · 문자'], ['mall', '쇼핑몰'], ['talk', '톡톡']].map(([k, l]) => `<button type="button" class="csd-rb csd-rch${csdCh === k ? ' on' : ''}${csdCh === k && csdChO ? ' open' : ''}" data-csdc="${k}" aria-pressed="${csdCh === k}" aria-expanded="${csdCh === k && csdChO}"><span>${l}</span>${chN(k) ? `<b>${chN(k)}</b>` : ''}${CHV}</button>` + (csdCh === k && csdChO ? stBtns : '')).join('')}<button type="button" class="csd-rb csd-rbk${csdCh === 'bulk' ? ' on' : ''}" data-csdc="bulk" aria-pressed="${csdCh === 'bulk'}"><span>단체문자</span></button></div>
+    <div class="csd-rg csd-ro${roOn ? ' open' : ''}"><button type="button" class="csd-rb csd-roh" data-csdro="1" aria-expanded="${roOn}"><span>설정</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${roOn ? `<div class="csd-rs">${rb(`data-csdph="1" aria-expanded="${csdPhO}"`, '휴대폰 연결', csdPhO, '', csdPh ? (csdPh === 'and' ? '갤럭시' : '아이폰') : '아직 안 골랐어요')}${rb(`data-csdkt="1" aria-expanded="${csdKtO}"`, 'PC 카톡', csdKtO, '')}${adm ? rb(`data-csdset="1" aria-expanded="${csdSet}"`, 'AI 상담 설정', csdSet, '') : ''}${rb(`data-csdex="1" aria-pressed="${csdEx}"`, csdEx ? '예시 끄기' : '예시 보기', csdEx, '')}</div>` : ''}</div></nav>`;
+  const lay = inner => `<div class="csd-lay">${rail}<div class="csd-main">${inner}</div></div>`;
   const set = csdSet && adm ? `<div class="csd-set" id="csd-set"><b>손님 AI 상담 설정</b> <small>나중에 언제든 고칠 수 있어요 · 모든 기기에 같이 적용</small>
     <label class="csd-chk"><input type="checkbox" id="cs-on" ${cfg.on ? 'checked' : ''}> 손님 AI 상담 켜기 <small>(연결이 끝나야 실제로 동작해요)</small></label>
     <div class="csd-row"><span>채널</span>${Object.keys(CSD_CH).map(k => `<label class="csd-chk"><input type="checkbox" data-csch="${k}" ${cfg.ch[k] ? 'checked' : ''}> ${CSD_CH[k]}</label>`).join('')}</div>
@@ -13766,10 +13864,11 @@ function csdRender() {
     <label class="f">반품 · 교환은 언제까지 알려야 하나요<input id="cs-within" value="${esc(cfg.within)}" placeholder="예: 받은 날"></label></div>
     <label class="csd-chk"><input type="checkbox" id="cs-photo" ${cfg.photo ? 'checked' : ''}> 택배 사고 · 반품은 사진 꼭 받기</label>
     <div class="csd-acts"><button type="button" class="btn sm" data-csdset="1">닫기</button><button type="button" class="btn sm pri" data-csdsave="1">저장</button></div><p class="msg" id="cs-msg"></p></div>` : '';
-  if (!L.length) { box.innerHTML = head + set + csdPhBox() + csdKtBox() + csdFindBar() + `<div class="csd-empty"><b>아직 손님 상담이 없어요</b><p>손님용 AI 상담사(쇼핑몰 · 톡톡 · 문자)를 연결하면 상담이 여기에 모여요.<br>AI가 주문을 확인하고 접수한 취소 · 반품 · 교환 · 택배 사고를 여기서 보고 정해요.</p><button type="button" class="btn sm" data-csdex="1">예시로 미리 보기</button></div>`; return; }
+  if (csdCh === 'bulk') { box.innerHTML = head + lay(set + csdPhBox() + csdKtBox() + bsmHtml()); return; }
+  if (!L.length) { box.innerHTML = head + lay(set + csdPhBox() + csdKtBox() + csdFindBar() + `<div class="csd-empty"><b>아직 손님 상담이 없어요</b><p>손님용 AI 상담사(쇼핑몰 · 톡톡 · 문자)를 연결하면 상담이 여기에 모여요.<br>AI가 주문을 확인하고 접수한 취소 · 반품 · 교환 · 택배 사고를 여기서 보고 정해요.</p><button type="button" class="btn sm" data-csdex="1">예시로 미리 보기</button></div>`); return; }
   const c = L.find(x => x.id === csdSel), mob = matchMedia('(max-width:760px)').matches;
   const list = `<div class="csd-box csd-list${mob && csdMob !== 'list' ? ' hidden' : ''}" aria-label="상담 목록">${F.length ? F.map(x => `<button type="button" class="csd-it${x.id === csdSel ? ' on' : ''}" data-csdsel="${x.id}"><span class="csd-av ${x.ch}">${CSD_CH[x.ch]}</span><span class="csd-t"><span class="csd-r1"><b>${esc(x.name)}</b><span class="csd-s ${x.st}">${CSD_ST[x.st]}</span><span class="csd-tm">${x.tm}</span></span><span class="csd-kind">${esc(x.kind)}${x.cus ? ' · ' + CSD_G[x.cus.g][0] + ' 주문 ' + x.cus.cnt + '번' : x.tel ? ' · 처음 연락' : ''}</span><span class="csd-r2">${esc(x.ring ? '📞 지금 전화가 오고 있어요' : ((x.msgs.filter(m => m[0] === 'c' || m[0] === 'call').slice(-1)[0] || ['', ''])[1]))}</span></span></button>`).join('') : '<p class="csd-none">여기에 해당하는 상담이 없어요</p>'}</div>`;
-  if (!c) { box.innerHTML = head + set + csdPhBox() + csdKtBox() + csdFindBar() + pillsWrap(pills) + `<div class="csd-grid">${list}</div>`; return; }
+  if (!c) { box.innerHTML = head + lay(set + csdPhBox() + csdKtBox() + csdFindBar() + `<div class="csd-grid">${list}</div>`); return; }
   const d = csdDec[c.id] || { act: c.rec, day: isoDate(new Date(Date.now() + 864e5)), amt: '', memo: '', reply: c.draft }, dis = adm ? '' : 'disabled', hideR = mob && csdMob === 'list' ? ' hidden' : '';
   const thread = `<div class="csd-box csd-th${hideR}"><div class="csd-thh"><button type="button" class="csd-back" data-csdback="1" aria-label="목록으로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="csd-av ${c.ch}">${CSD_CH[c.ch]}</span><span class="csd-who"><b>${esc(c.name)}</b> <small>${c.tel ? '<span class="nw">' + esc(c.tel) + '</span>' : '전화 뒤 ' + c.p4} · ${CSD_CH[c.ch]}</small></span><span class="csd-s ${c.st}">${CSD_ST[c.st]}</span></div>
     <div class="csd-msgs" id="csd-msgs">${c.msgs.map(m => m[0] === 'call' ? `<div class="csd-call ${m[3]}"><b>${esc(m[1])}</b><span>${m[2]}${m[3] === 'ring' ? ' · 옆 칸에 이 번호로 찾은 주문이 떠 있어요' : m[3] === 'miss' ? ' · 다시 걸어 주세요' : ''}</span></div>` : m[0] === 'sys' ? `<div class="csd-sys">${esc(m[1])} · ${m[2]}</div>` : `<div class="csd-by${m[0] === 'c' ? '' : ' r'}">${m[0] === 'c' ? '손님' : m[0] === 'staff' ? '직원' : 'AI'} · ${m[2]}</div><div class="csd-m ${m[0]}">${esc(m[1])}${m[3] ? '<span class="csd-pics">' + '<i></i>'.repeat(c.pics || 1) + '</span>' : ''}</div>`).join('')}</div>
@@ -13788,10 +13887,105 @@ function csdRender() {
       ${adm ? `<div class="csd-acts"><button type="button" class="btn" data-csdsave2="1">저장</button><button type="button" class="btn pri" data-csddone="1" title="정한 처리를 반영하고 답장을 보내요">처리 완료</button></div>` : '<p class="csd-lock">게스트는 보기만 할 수 있어요. 처리는 관리자가 정해요.</p>'}</div>
     <div class="csd-box csd-p"><h4>🕘 기록</h4><ul class="csd-tl">${c.log.map(([t, x]) => `<li><time>${t}</time><span>${esc(x)}</span></li>`).join('')}</ul></div></div>`;
   const rg = L.find(x => x.ring), ring = rg ? `<div class="csd-ring"><span class="csd-ri" aria-hidden="true">📞</span><span class="csd-rt"><b>지금 전화가 오고 있어요 · <span class="nw">${esc(rg.tel)}</span></b><span>${rg.cus ? `${CSD_G[rg.cus.g][1]} <b>${esc(rg.name)}</b> · 주문 ${rg.cus.cnt}번 · 마지막 ${esc(rg.cus.last)}` : '이 번호로 찾은 주문이 없어요'}${rg.now && rg.now[0] ? ' · 진행 중: ' + esc(rg.now[0][1].split(' · ')[0]) + ' ' + esc(rg.now[0][2]) : ''}</span></span>${rg.id === csdSel && !mob ? '' : `<button type="button" class="btn sm pri" data-csdsel="${rg.id}">상담 열기</button>`}</div>` : '';
-  box.innerHTML = head + set + csdPhBox() + csdKtBox() + csdFindBar() + ring + pillsWrap(pills) + (csdEx ? '<p class="csd-exn">예시예요 · 진짜 손님 · 주문이 아니라 눌러도 카페24에 반영되지 않아요</p>' : '') + `<div class="csd-grid">${list}${thread}${det}</div>`;
+  box.innerHTML = head + lay(set + csdPhBox() + csdKtBox() + csdFindBar() + ring + (csdEx ? '<p class="csd-exn">예시예요 · 진짜 손님 · 주문이 아니라 눌러도 카페24에 반영되지 않아요</p>' : '') + `<div class="csd-grid">${list}${thread}${det}</div>`);
   const ms = $('csd-msgs'); if (ms) ms.scrollTop = ms.scrollHeight;
   function pillsWrap(p) { return `<div class="csd-flt">${p}</div>`; }
 }
+/* ===== 단체문자 (AI 고객상담 옆 메뉴 · 사용자 요청 2026-12-22 · 미리보기: 실제 문자는 아직 안 나가요) =====
+   받는 분 = 이 기기에서 그날 불러온 주문 엑셀(srcRows)의 수령인 · 핸드폰만 — 화면에만 쓰고 어디에도 저장하지 않아요 */
+const BSM_N = 50;
+const BSM_TPL = [['발송 안내', '[허브아이] {이름}님, 주문하신 상품을 오늘 보냈어요. 내일 도착 예정이에요. 받으시면 바로 냉장 보관해 주세요.'], ['보관 안내', '[허브아이] {이름}님, 허브 · 식용꽃은 받는 즉시 냉장(2~5도) 보관해 주세요. 이상이 있으면 받은 날 사진과 함께 알려 주세요.'], ['휴무 · 공지', '[허브아이] 안내드려요. ○월 ○일은 쉬어요. 주문은 다음 날부터 차례로 보내 드려요. 감사합니다.']];
+const bsmExMem = {};
+const BSM_PRE = '[Web발신]';   // 보내는 문자 맨 앞에 늘 붙어요 (그 아래 한 줄 띄움)
+const bsmDef = () => BSM_TPL.map(t => ({ n: t[0], t: t[1], p: '' }));
+let bsmS = (() => { try { const a = JSON.parse(localStorage.getItem('h5_bsm_tpl') || 'null'), d = bsmDef(); if (Array.isArray(a)) return d.map((x, i) => a[i] && typeof a[i].t === 'string' ? { n: String(a[i].n || x.n).slice(0, 20), t: a[i].t, p: typeof a[i].p === 'string' ? a[i].p : '' } : x); return d; } catch (e) { return bsmDef(); } })();
+let bsmW = bsmS.map(x => ({ ...x }));
+const bsmDirty = i => bsmW[i].n !== bsmS[i].n || bsmW[i].t !== bsmS[i].t || bsmW[i].p !== bsmS[i].p;
+const bsmFull = i => { const t = (bsmW[i].t || '').replace(/^\s*\[Web발신\]\s*/, ''); return BSM_PRE + '\n\n' + t; };
+let bsmSlot = 'am', bsmTpl = 0, bsmB = 0, bsmRun = null, bsmRes = { am: new Map(), pm: new Map(), me: new Map() }, bsmMan = [], bsmManTxt = '', bsmTpO = true, bsmMem = { am: null, pm: null }, bsmSrcSeen = null;
+const bsmTel = v => { const d = String(v ?? '').replace(/\D/g, ''); if (/^050\d/.test(d) && d.length >= 11 && d.length <= 12) return d.replace(/^(\d{4})(\d{3,4})(\d{4})$/, '$1-$2-$3');   // 안심번호(050x)도 문자를 받아요
+  return d.length >= 10 && d.length <= 11 && /^01[016789]/.test(d) ? d.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3') : ''; };
+const bsmSafe = t => /^050/.test(t || '');
+function bsmFromRows(rows) { if (!rows || !rows.length) return null; const H = rows[0].map(v => String(v ?? '').trim()), nc = H.indexOf('수령인'); if (nc < 0) return null;
+  const pcs = ['핸드폰', '수령인 핸드폰', '휴대전화', '전화번호', '수령지전화'].map(h => H.indexOf(h)).filter(i => i >= 0), oc = H.indexOf('주문번호'), m = new Map(), ords = new Set();
+  rows.slice(1).forEach(r => { if (!r) return; const nm = String(r[nc] ?? '').trim(); if (!nm) return; if (oc >= 0) ords.add(String(r[oc] ?? '')); let raw = '', tel = ''; for (const i of pcs) { const v = String(r[i] ?? '').trim(); if (!v) continue; if (!raw) raw = v; const t = bsmTel(v); if (t) { tel = t; break; } }
+    const k = tel || ('x|' + nm + '|' + raw); if (!m.has(k)) m.set(k, { n: nm, t: tel, raw, k }); });
+  return { list: [...m.values()], ords: ords.size }; }
+function bsmExample(slot) { const N = slot === 'am' ? 64 : 23, fam = '김이박최정강조윤장임한오서신권황안송류홍', list = []; for (let i = 0; i < N; i++) { const bad = i % 29 === 11; list.push({ n: fam[(i * 7 + (slot === 'pm' ? 3 : 0)) % fam.length] + '*' + '수영민지현우진서연호'[(i * 3) % 10], t: bad ? '' : i % 9 === 4 ? '0503-' + String(1000 + ((i * 53) % 9000)) + '-' + String(1000 + ((i * 71) % 9000)) : '010-' + String(1000 + ((i * 37 + (slot === 'pm' ? 500 : 0)) % 9000)).padStart(4, '0') + '-' + String(1000 + ((i * 91) % 9000)), raw: bad ? '02-000-' + (1000 + i) : '', k: slot + i }); } return { list, ords: N + (slot === 'am' ? 6 : 2), ex: true }; }
+function bsmData(slot) { // 방금 불러온 파일은 그 오전 · 오후 칸에 잠깐 기억해요 (메모리에만 · 새로 고치면 사라져요)
+  if (typeof srcRows !== 'undefined' && srcRows && srcRows !== bsmSrcSeen) { bsmSrcSeen = srcRows; const d = bsmFromRows(srcRows); if (d) { const s = (typeof c24Cur !== 'undefined' && c24Cur && c24Cur.slot) || (new Date().getHours() < 12 ? 'am' : 'pm'); bsmMem[s === 'pm' ? 'pm' : 'am'] = d; } }
+  if (slot === 'me') return { list: bsmMan, ords: 0, me: true };
+  if (csdEx) return bsmExMem[slot] || (bsmExMem[slot] = bsmExample(slot)); return bsmMem[slot] || { list: [], ords: 0, none: true }; }
+const bsmBatches = L => { const o = []; for (let i = 0; i < L.length; i += BSM_N) o.push(L.slice(i, i + BSM_N)); return o; };
+const bsmSt = k => bsmRes[bsmSlot].get(k);
+const bsmMark = k => k === 'ok' ? '<i class="bsm-mk ok" role="img" aria-label="보냄" title="보냄">○</i>' : k === 'fail' ? '<i class="bsm-mk no" role="img" aria-label="실패" title="실패">✕</i>' : '대기';
+function bsmKind() { const t = bsmFull(bsmTpl); let b = 0; for (const ch of t) b += ch.charCodeAt(0) > 127 ? 2 : 1; return bsmW[bsmTpl].p ? ['사진 문자 (MMS)', b] : b > 90 ? ['긴 문자 (LMS)', b] : ['짧은 문자 (SMS)', b]; }
+function bsmBubble(i, name) { const t = esc(bsmFull(i).replace(/\{이름\}/g, name || '고객')).replace(/\n/g, '<br>'); return `${bsmW[i].p ? `<img class="bsm-pimg" src="${bsmW[i].p}" alt="넣은 사진">` : ''}<span class="bsm-bub">${t}</span>`; }
+function bsmHtml() { const adm = csdAdm(), D = bsmData(bsmSlot), L = D.list, B = bsmBatches(L); if (bsmB >= B.length) bsmB = 0; const cur = B[bsmB] || [], R = bsmRes[bsmSlot];
+  const cntOf = (arr, s) => arr.filter(x => R.get(x.k) === s).length, okAll = cntOf(L, 'ok'), failAll = L.filter(x => R.get(x.k) === 'fail' || R.get(x.k) === 'bad'), kd = bsmKind(), run = !!bsmRun;
+  const nOf = s => { const d = bsmData(s); return d.list.length; };
+  const seg = `<div class="bsm-seg" role="radiogroup" aria-label="받는 분 고르기">${[['am', '오전'], ['pm', '오후'], ['me', '직접 넣기']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${bsmSlot === k}" class="${bsmSlot === k ? 'on' : ''}" data-bsmslot="${k}" ${run ? 'disabled' : ''}>${l} <b>${nOf(k)}명</b></button>`).join('')}</div>`;
+  const top = `<div class="bsm-top"><div><h3 class="bsm-h">단체문자</h3><p class="bsm-sub">${D.me ? `직접 넣은 번호 <b>${L.length}명</b> <span class="nw">(같은 번호는 한 번만)</span>` : D.none ? '이 기기에서 오늘 주문을 불러오면 받는 분이 여기에 떠요' : `불러온 주문 ${D.ords}건 → 받는 분 <b>${L.length}명</b> <span class="nw">(같은 번호는 한 번만)</span>`}</p></div>${seg}</div>
+    <p class="bsm-note">미리보기예요 · 실제 문자는 아직 안 나가요${D.ex ? ' · 이름과 번호는 예시예요' : ''}</p>`;
+  const man = D.me ? `<div class="bsm-man"><label class="f" for="bsm-man">번호를 치거나 붙여 넣어요 <small>(한 줄에 하나 · 이름을 같이 적어도 돼요 · 쉼표로 이어 적어도 돼요)</small></label><textarea id="bsm-man" rows="4" placeholder="예)\n김*수 010-1234-5678\n01098765432\n0503-1234-5678" ${adm && !run ? '' : 'disabled'}>${esc(bsmManTxt)}</textarea><div class="bsm-acts">${L.length ? `<button type="button" class="btn sm" data-bsmclr="1" ${run ? 'disabled' : ''}>목록 비우기</button>` : ''}<button type="button" class="btn sm pri" data-bsmadd="1" ${adm && !run ? '' : 'disabled'}>목록에 넣기</button></div></div>` : '';
+  if (D.none) return `<div class="bsm" id="bsm">${top}<div class="csd-empty"><b>${bsmSlot === 'am' ? '오전' : '오후'}에 불러온 주문이 없어요</b><p>정리 › 주문 불러오기로 오늘 주문을 불러온 기기에서만 받는 분이 보여요.<br>이름 · 번호는 저장하지 않아서 새로 고치면 다시 불러와야 해요.</p><button type="button" class="btn sm" data-csdex="1">예시로 미리 보기</button></div></div>`;
+  const bt = B.map((b, i) => { const ok = cntOf(b, 'ok'), bad = b.filter(x => R.get(x.k) === 'fail' || R.get(x.k) === 'bad').length, done = ok + bad === b.length; return `<button type="button" class="bsm-bt${i === bsmB ? ' on' : ''}${done ? ' done' : ''}" data-bsmb="${i}" aria-pressed="${i === bsmB}" ${run ? 'disabled' : ''}><b>${i + 1}묶음</b><span>${i * BSM_N + 1}~${i * BSM_N + b.length}번</span><em>${done ? (bad ? `보냄 ${ok} · 실패 ${bad}` : '다 보냈어요') : ok + bad ? `${ok + bad} / ${b.length}` : '아직 안 보냄'}</em></button>`; }).join('');
+  const rows = cur.map((x, i) => { const s = R.get(x.k); return `<div class="bsm-r${x.t ? '' : ' bad'}" data-bsmk="${esc(x.k)}"><span class="no">${bsmB * BSM_N + i + 1}</span><span class="nm">${esc(x.n || '(이름 없음)')}</span><span class="tel">${esc(x.t || x.raw || '번호 없음')}${bsmSafe(x.t) ? '<i class="bsm-sf">안심번호</i>' : ''}</span><span class="stt ${s || (x.t ? '' : 'bad')}">${bsmMark(s === 'ok' ? 'ok' : s === 'fail' || s === 'bad' || !x.t ? 'fail' : '')}</span></div>`; }).join('');
+  const left = `<div class="csd-box bsm-l">${man}${L.length ? '' : '<p class="bsm-mute bsm-nf">아직 넣은 번호가 없어요</p>'}<div class="bsm-bts">${bt}</div><div class="bsm-rh"><span class="no">번호</span><span class="nm">받는 분</span><span class="tel">휴대폰</span><span class="stt">상태</span></div><div class="bsm-rows" id="bsm-rows">${rows}</div></div>`;
+  const tp = `<div class="bsm-tps">${bsmW.map((t, i) => { const on = bsmTpl === i, op = on && bsmTpO; return `<div class="bsm-tp${on ? ' on' : ''}${op ? ' open' : ''}"><button type="button" class="bsm-tph" data-bsmtpl="${i}" aria-expanded="${op}" ${run ? 'disabled' : ''}><span class="bsm-tn"><span id="bsm-tn${i}">${i + 1} · ${esc(t.n)}</span>${on ? '<em class="bsm-use">이걸로 보내요</em>' : ''}${bsmDirty(i) ? '<em class="bsm-dt">저장 안 함</em>' : ''}</span>${op ? '' : `<span class="bsm-sn">${t.p ? '사진 · ' : ''}${esc((t.t || '').replace(/\s+/g, ' ').slice(0, 60))}</span>`}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${op ? `<button type="button" class="bsm-zoom" data-bsmbig="${i}" aria-label="크게 보기" title="누르면 크게 보여요"><span class="bsm-ph" id="bsm-pv${i}">${bsmBubble(i, cur[0] && cur[0].n)}</span><span class="bsm-zm">누르면 크게 보여요</span></button>` : ''}</div>`; }).join('')}</div>`;
+  const comp = `<div class="csd-box csd-p bsm-c"><h4>보낼 문자 <small>미리보기 3개 중에 골라서 고쳐요</small></h4>${tp}
+    <label class="f">미리보기 이름<input id="bsm-nm" maxlength="20" value="${esc(bsmW[bsmTpl].n)}" ${adm && !run ? '' : 'disabled'}></label>
+    <label class="f">내용 <small>(맨 앞에 ${BSM_PRE}과 빈 줄이 늘 붙어요 · {이름}은 받는 분 이름으로 바뀌어요)</small><textarea id="bsm-txt" rows="4" ${adm && !run ? '' : 'disabled'}>${esc(bsmW[bsmTpl].t)}</textarea></label>
+    <div class="bsm-pic"><input type="file" id="bsm-file" accept="image/*" hidden><button type="button" class="btn sm" data-bsmpic="1" ${adm && !run ? '' : 'disabled'}>${bsmW[bsmTpl].p ? '사진 바꾸기' : '사진 넣기'}</button>${bsmW[bsmTpl].p ? `<span class="bsm-th"><img src="${bsmW[bsmTpl].p}" alt="넣은 사진"><button type="button" class="bsm-thx" data-bsmpicx="1" aria-label="사진 빼기" title="사진 빼기" ${run ? 'disabled' : ''}><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>` : '<span class="bsm-mute">사진을 넣으면 사진 문자로 나가요</span>'}<span class="bsm-kind" id="bsm-kind">${kd[0]} · ${kd[1]}바이트</span></div>${(() => { const n = L.filter(x => bsmSafe(x.t)).length; return n ? `<p class="bsm-sfn">안심번호 ${n}명이 있어요 · 글자 문자는 가지만${bsmW[bsmTpl].p ? ' <b>사진은 안 갈 수 있어요</b>' : ' 사진 문자는 안 갈 수 있어요'} · 주문 뒤 시간이 지나면 번호가 없어져요</p>` : ''; })()}
+    ${adm ? `<div class="bsm-sv"><span class="bsm-mute" id="bsm-svn">${bsmDirty(bsmTpl) ? '고친 내용이 아직 저장되지 않았어요' : '저장돼 있어요 · 사진도 같이 저장돼요'}</span><span class="bsm-acts"><button type="button" class="btn sm" data-bsmundo="1" ${run || !bsmDirty(bsmTpl) ? 'disabled' : ''}>되돌리기</button><button type="button" class="btn sm pri" data-bsmsave="1" ${run || !bsmDirty(bsmTpl) ? 'disabled' : ''}>이 미리보기 저장</button></span></div>` : ''}</div>`;
+  const sendable = cur.filter(x => x.t && R.get(x.k) !== 'ok').length, doneN = cur.filter(x => R.get(x.k)).length, pct = cur.length ? Math.round(doneN / cur.length * 100) : 0, okN = cntOf(cur, 'ok'), flN = cur.filter(x => R.get(x.k) === 'fail' || R.get(x.k) === 'bad').length;
+  const prog = `<div class="csd-box csd-p bsm-g"><h4>보내기 · 진행 상황 <small>${bsmB + 1}묶음 · ${cur.length}명</small></h4>
+    <div class="bsm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i id="bsm-bari" style="transform:scaleX(${pct / 100})"></i></div>
+    <div class="bsm-cnt"><span>보냄 <b id="bsm-ok">${okN}</b></span><span class="bf">실패 <b id="bsm-fl">${flN}</b></span><span>남음 <b id="bsm-lf">${cur.length - doneN}</b></span><span class="all">전체 ${okAll} / ${L.length}명 보냄</span></div>
+    ${adm ? `<div class="bsm-acts">${run ? '<button type="button" class="btn" data-bsmstop="1">멈추기</button>' : ''}<button type="button" class="btn pri" data-bsmsend="1" ${run || !sendable ? 'disabled' : ''}>${run ? '보내는 중…' : sendable ? (doneN ? `남은 ${sendable}명에게 보내기` : `${bsmB + 1}묶음 ${sendable}명에게 보내기`) : '이 묶음은 다 보냈어요'}</button></div>` : '<p class="csd-lock">게스트는 보기만 할 수 있어요. 보내기는 관리자가 해요.</p>'}
+    <div id="bsm-fail">${bsmFailHtml(failAll, adm, run)}</div></div>`;
+  return `<div class="bsm" id="bsm">${top}<div class="bsm-grid"><div class="bsm-rt">${prog}${left}</div><div class="bsm-rt">${comp}</div></div></div>`; }
+function bsmFailHtml(F, adm, run) { if (!F.length) return '<p class="bsm-mute bsm-nf">보내지 못한 번호가 없어요</p>'; const R = bsmRes[bsmSlot];
+  return `<div class="bsm-fh"><b>보내지 못한 번호 ${F.length}</b>${adm ? `<span><button type="button" class="btn sm" data-bsmcopy="1">번호 복사</button><button type="button" class="btn sm" data-bsmretry="1" ${run || !F.some(x => x.t) ? 'disabled' : ''}>다시 보내기</button></span>` : ''}</div><div class="bsm-fl">${F.map(x => `<div class="bsm-fr"><span class="nm">${esc(x.n)}</span><span class="tel">${esc(x.t || x.raw || '번호 없음')}</span><span class="why">${R.get(x.k) === 'bad' ? '휴대폰 번호가 아니에요' : '보내기 실패 (받지 못했어요)'}</span></div>`).join('')}</div>`; }
+function bsmDraw() { const b = $('bsm'); if (!b) return csdRender(); const t = document.createElement('template'); t.innerHTML = bsmHtml(); b.replaceWith(t.content.firstElementChild); }
+function bsmStart(list) { if (bsmRun) return; const R = bsmRes[bsmSlot], q = list.filter(x => R.get(x.k) !== 'ok'); if (!q.length) return; let i = 0; bsmRun = { t: 0 }; bsmDraw();
+  const step = () => { if (!bsmRun) return; const x = q[i++]; if (!x) { bsmRun = null; bsmDraw(); shareToast('보내기를 마쳤어요 (미리보기 · 실제로는 안 나갔어요)'); return; }
+    x.tr = (x.tr || 0) + 1; R.set(x.k, !x.t ? 'bad' : (csdEx && x.tr === 1 && parseInt(x.t.slice(-2), 10) % 13 === 5 ? 'fail' : 'ok')); bsmTick(x); bsmRun.t = setTimeout(step, x.t ? 70 : 10); }; step(); }
+function bsmTick(x) { const D = bsmData(bsmSlot), cur = bsmBatches(D.list)[bsmB] || [], R = bsmRes[bsmSlot], s = R.get(x.k), row = [...document.querySelectorAll('#bsm-rows .bsm-r')].find(r => r.dataset.bsmk === String(x.k));
+  if (row) { const c = row.querySelector('.stt'); c.className = 'stt ' + s; c.innerHTML = bsmMark(s === 'ok' ? 'ok' : 'fail'); row.scrollIntoView({ block: 'nearest' }); }
+  const dn = cur.filter(y => R.get(y.k)).length, ok = cur.filter(y => R.get(y.k) === 'ok').length, set = (id, v) => { const e = $(id); if (e) e.textContent = v; }; set('bsm-ok', ok); set('bsm-fl', dn - ok); set('bsm-lf', cur.length - dn);
+  const bar = $('bsm-bari'); if (bar) bar.style.transform = `scaleX(${cur.length ? dn / cur.length : 0})`;
+  if (s !== 'ok') { const f = $('bsm-fail'); if (f) f.innerHTML = bsmFailHtml(D.list.filter(y => R.get(y.k) === 'fail' || R.get(y.k) === 'bad'), csdAdm(), true); } }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-bsmbig],[data-bsmadd],[data-bsmclr],[data-bsmsave],[data-bsmundo],[data-bsmslot],[data-bsmb],[data-bsmtpl],[data-bsmpic],[data-bsmpicx],[data-bsmsend],[data-bsmstop],[data-bsmretry],[data-bsmcopy]'); if (!t || !t.closest('#crm-ai')) return; const d = t.dataset;
+  if (d.bsmslot) { bsmSlot = d.bsmslot; bsmB = 0; bsmDraw(); }
+  else if (d.bsmadd) { const ta = $('bsm-man'), got = bsmParse(ta ? ta.value : ''); if (!got.length) return shareToast('번호를 찾지 못했어요 · 숫자를 확인해 주세요'); const have = new Set(bsmMan.map(x => x.k)); let n = 0; got.forEach(x => { if (!have.has(x.k)) { have.add(x.k); bsmMan.push(x); n++; } }); bsmManTxt = ''; bsmDraw(); shareToast(n ? `${n}명을 넣었어요${got.length - n ? ' · 같은 번호 ' + (got.length - n) + '개는 뺐어요' : ''}` : '이미 들어 있는 번호예요'); }
+  else if (d.bsmclr) { if (!confirmTap(t, 'bsmclr', '한 번 더 누르면 목록을 비워요')) return; bsmMan = []; bsmRes.me.clear(); bsmB = 0; bsmDraw(); }
+  else if (d.bsmb) { bsmB = +d.bsmb; bsmDraw(); }
+  else if (d.bsmtpl) { if (bsmTpl === +d.bsmtpl) bsmTpO = !bsmTpO; else { bsmTpl = +d.bsmtpl; bsmTpO = true; } bsmDraw(); }
+  else if (d.bsmbig) bsmBig(+d.bsmbig);
+  else if (d.bsmpic) { const f = $('bsm-file'); if (f) f.click(); }
+  else if (d.bsmpicx) { bsmW[bsmTpl].p = ''; bsmDraw(); }
+  else if (d.bsmundo) { bsmW[bsmTpl] = { ...bsmS[bsmTpl] }; bsmDraw(); }
+  else if (d.bsmsave) { if (!csdAdm()) return; const w = bsmW[bsmTpl]; w.n = (w.n || '').trim() || BSM_TPL[bsmTpl][0]; w.t = (w.t || '').replace(/^\s*\[Web발신\]\s*/, ''); if (!w.t.trim()) return shareToast('보낼 내용을 적어 주세요'); const next = bsmS.map((x, i) => i === bsmTpl ? { ...w } : x);
+    try { localStorage.setItem('h5_bsm_tpl', JSON.stringify(next)); } catch (er) { return shareToast('저장하지 못했어요 · 사진이 너무 커요. 더 작은 사진으로 해 주세요'); } bsmS = next; bsmDraw(); shareToast(`'${w.n}' 미리보기를 저장했어요${w.p ? ' (사진 포함)' : ''}`); }
+  else if (d.bsmstop) { if (bsmRun) { clearTimeout(bsmRun.t); bsmRun = null; bsmDraw(); shareToast('멈췄어요 · 남은 사람은 [보내기]로 이어서 보내요'); } }
+  else if (d.bsmsend || d.bsmretry) { if (!csdAdm()) return; const D = bsmData(bsmSlot), R = bsmRes[bsmSlot], list = d.bsmretry ? D.list.filter(x => R.get(x.k) === 'fail') : (bsmBatches(D.list)[bsmB] || []); const n = list.filter(x => x.t && R.get(x.k) !== 'ok').length; if (!n && !list.length) return;
+    if (!(bsmW[bsmTpl].t || '').trim()) return shareToast('보낼 내용을 적어 주세요');
+    if (!confirmTap(t, 'bsm' + (d.bsmretry ? 'r' : 's') + bsmSlot + bsmB, `한 번 더 누르면 ${n}명에게 보내요`)) return; if (d.bsmretry) list.forEach(x => R.delete(x.k)); bsmStart(list); }
+  else if (d.bsmcopy) { const D = bsmData(bsmSlot), R = bsmRes[bsmSlot], s = D.list.filter(x => R.get(x.k) === 'fail' || R.get(x.k) === 'bad').map(x => x.n + '\t' + (x.t || x.raw || '')).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => shareToast('보내지 못한 번호를 복사했어요'), () => shareToast('복사하지 못했어요')); } });
+function bsmBig(i) { bsmBigX(); const D = bsmData(bsmSlot), c = (bsmBatches(D.list)[bsmB] || [])[0], o = document.createElement('div'); o.id = 'bsmbig'; o.className = 'bsm-big'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', '문자 크게 보기');
+  o.innerHTML = `<div class="bsm-bigb"><div class="bsm-bigh"><b>${i + 1} · ${esc(bsmW[i].n)}</b><span>받는 분 화면에 이렇게 보여요</span><button type="button" class="csd-x" data-bsmbigx="1" aria-label="닫기">✕</button></div><div class="bsm-bigm"><span class="bsm-bigt">문자 메시지 · 오늘</span><span class="bsm-ph">${bsmBubble(i, c && c.n)}</span></div></div>`;
+  o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-bsmbigx]')) bsmBigX(); }); document.body.appendChild(o); const x = o.querySelector('[data-bsmbigx]'); if (x) x.focus(); }
+function bsmBigX() { const o = $('bsmbig'); if (o) { o.remove(); const z = document.querySelector('#bsm .bsm-zoom'); if (z) z.focus(); } }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('bsmbig')) { e.stopImmediatePropagation(); bsmBigX(); } }, true);
+function bsmSvSync() { const d = bsmDirty(bsmTpl), n = $('bsm-svn'); if (n) n.textContent = d ? '고친 내용이 아직 저장되지 않았어요' : '저장돼 있어요 · 사진도 같이 저장돼요'; document.querySelectorAll('#bsm [data-bsmsave],#bsm [data-bsmundo]').forEach(b => { b.disabled = !d; }); }
+function bsmParse(txt) { const out = [], seen = new Set(); String(txt || '').split(/[\n,;]+/).forEach(line => { line = line.trim(); if (!line) return; const m = line.match(/\+?\d[\d\-\s().]{6,16}\d/); if (!m) return; let raw = m[0].trim(), dg = raw.replace(/\D/g, ''); if (/^82/.test(dg) && raw[0] === '+') dg = '0' + dg.slice(2); const tel = bsmTel(dg), nm = line.replace(m[0], '').replace(/[\t:·|]+/g, ' ').trim().slice(0, 20), k = tel || 'x|' + dg; if (seen.has(k)) return; seen.add(k); out.push({ n: nm, t: tel, raw: tel ? '' : raw, k: 'm' + k }); }); return out; }
+document.addEventListener('input', e => { if (e.target.id === 'bsm-man') { bsmManTxt = e.target.value; return; } if (e.target.id === 'bsm-nm') { bsmW[bsmTpl].n = e.target.value; const tn = $('bsm-tn' + bsmTpl); if (tn) tn.textContent = (bsmTpl + 1) + ' · ' + (e.target.value || BSM_TPL[bsmTpl][0]); bsmSvSync(); return; }
+  if (e.target.id !== 'bsm-txt') return; bsmW[bsmTpl].t = e.target.value; bsmSvSync(); const p = $('bsm-pv' + bsmTpl), D = bsmData(bsmSlot), c = (bsmBatches(D.list)[bsmB] || [])[0]; if (p) p.innerHTML = bsmBubble(bsmTpl, c && c.n); const k = $('bsm-kind'), kd = bsmKind(); if (k) k.textContent = kd[0] + ' · ' + kd[1] + '바이트'; });
+document.addEventListener('change', e => { if (e.target.id !== 'bsm-file') return; const f = e.target.files && e.target.files[0]; if (!f) return; if (!/^image\//.test(f.type)) return shareToast('사진 파일만 넣을 수 있어요');
+  const img = new Image(), u = URL.createObjectURL(f); img.onload = () => { const m = 800, k = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); bsmW[bsmTpl].p = c.toDataURL('image/jpeg', .8); URL.revokeObjectURL(u); bsmDraw(); }; img.onerror = () => { URL.revokeObjectURL(u); shareToast('사진을 읽지 못했어요'); }; img.src = u; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && bsmRun && $('bsm')) { clearTimeout(bsmRun.t); bsmRun = null; bsmDraw(); shareToast('멈췄어요'); } });
+
 const CSD_G = { vip: ['💎 VIP', '💎'], reg: ['🌿 단골', '🌿'], nor: ['🌱 일반', '🌱'], new: ['🐣 새 손님', '🐣'] };
 function csdCusCard(c) { const u = c.cus;
   if (!u) return `<div class="csd-box csd-p csd-cus"><h4>🔎 이 번호로 찾은 손님</h4><div class="csd-nf"><b>카페24에서 이 번호로 한 주문이 없어요</b><span>${esc(c.tel)} · 처음 연락했거나 받는 분 번호가 달라요</span></div>
@@ -13920,6 +14114,7 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
   else if (t.dataset.csdphget) shareToast('미리보기예요 · "진행"하면 진짜 ' + (csdPh === 'and' ? '연결 파일' : '단축어') + '을 만들어 드려요');
   else if (t.dataset.csdphtry) { csdEx = true; csdPhO = false; csdF = 'open'; csdCh = 'all'; csdSel = csdPh === 'and' ? 11 : 12; csdMob = 'thread'; csdRender(); const b = $('crm-ai'); if (b) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); shareToast(csdPh === 'and' ? '갤럭시면 전화가 오면 이렇게 떠요 (예시)' : '아이폰이면 문자가 오면 이렇게 떠요 (예시)'); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && csdPhO && $('csd-phb')) { csdPhO = false; csdRender(); } });
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-csdro]'); if (!t || !t.closest('#crm-ai')) return; const on = csdRo || csdPhO || csdKtO || csdSet; csdRo = !on; if (on) { csdPhO = false; csdKtO = false; csdSet = false; } csdRender(); });
 function csdKeep() { const c = csdData().find(x => x.id === csdSel); if (!c) return; const d = csdDec[c.id] || { act: c.rec, reply: c.draft }; const g = id => $(id) ? $(id).value : undefined;
   csdDec[c.id] = Object.assign({}, d, { day: g('csd-day') ?? d.day, amt: g('csd-amt') ?? d.amt, memo: g('csd-memo') ?? d.memo, reply: g('csd-rep') ?? d.reply }); }
 const csdNow = () => new Date().toTimeString().slice(0, 5);
@@ -13934,7 +14129,7 @@ document.addEventListener('click', e => {
   if (!t.closest('#crm-ai')) return;
   const c = csdData().find(x => x.id === csdSel);
   if (t.dataset.csdf) { csdKeep(); csdF = t.dataset.csdf; csdRender(); }
-  else if (t.dataset.csdc) { csdKeep(); csdCh = t.dataset.csdc; csdRender(); }
+  else if (t.dataset.csdc) { csdKeep(); if (csdCh === t.dataset.csdc) csdChO = !csdChO; else { csdCh = t.dataset.csdc; csdChO = true; } csdRender(); }
   else if (t.dataset.csdex) { csdEx = !csdEx; csdSel = 0; csdMob = 'list'; csdRender(); }
   else if (t.dataset.csdset) { csdSet = !csdSet; csdRender(); }
   else if (t.dataset.csdsave) csdSaveCfg();
@@ -17889,6 +18084,9 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 바뀐 기능 알림 = H5_NEWS (사이트를 바꿀 때마다 맨 앞에 더해요) · 기능 설명서 = docs/ai_guide.md를 읽어 그대로 보여요
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
+  { id: '2026-12-22', items: [
+    { tab: 'ai', t: 'AI 고객상담에 옆 메뉴와 [단체문자]가 생겼어요', d: 'AI 비서 › AI 고객상담 왼쪽에 옆 메뉴가 생겼어요 · 채널(전화 · 문자는 하나로)을 누르면 아래에 상담 진행 상태가 펼쳐지고, 휴대폰 연결 · PC 카톡 · 예시 보기는 [설정] 안에 있어요 · [단체문자]는 그날 불러온 주문의 받는 분에게 50명씩 나눠 보내는 화면이에요(아직 미리보기 · 실제 문자는 안 나가요)', q: 'AI 고객상담' },
+  ] },
   { id: '2026-12-21', items: [
     { tab: 'home', t: '[지금 백업] 버튼은 서버관리자에게만 보여요', d: '홈 맨 위 [지금 백업] 버튼과 To Do의 백업 할 일은 서버관리자만 봐요 · 관리자는 규칙 관리 › 백업에서 그대로 할 수 있어요' },
   ] },
