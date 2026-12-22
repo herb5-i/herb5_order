@@ -145,12 +145,12 @@ async function phIn(env, url, req) { const txt = (t, st) => new Response(t, { st
   D.items = L.slice(0, PH_MAX); D.cnt = (D.cnt || 0) + 1; await env.TOKENS.put('ph:list', JSON.stringify(D)); return txt('ok'); }
 // 문자 보내기 (사용자 요청 2026-12-22 '단체문자도 MacroDroid로'): 매크로드로이드 웹훅 주소(https://trigger.macrodroid.com/기기번호/herb5send)로 num · msg를 넘기면 휴대폰이 문자를 보내요.
 // 웹훅 주소는 KV 'ph:hook'에만(코드 · 대화 X) · 받는 번호 · 문자 내용은 어디에도 저장 안 해요 · 하루 PH_SENDMAX건까지(KV 'ph:sent' {day, n})
-const PH_SENDMAX = 400, PH_HOOK_RE = /^https:\/\/trigger\.macrodroid\.com\/[0-9A-Za-z-]{8,80}\/[^\s\/?#]{1,120}$/;   // 기기 번호 / 매크로 이름표(한글 · 대문자도 받아요)
+const PH_SENDMAX = 400, PH_HOOK_RE = /^https:\/\/trigger\.macrodroid\.com\/[^\s\/?#]{4,120}(\/[^\s\/?#]{1,120}){1,4}$/;   // 기기 번호 / 매크로 이름표(한글 · 대문자도 받아요)
 async function phHook(env, b, who) { const u = String((b && b.url) || '').replace(/\s+/g, '').replace(/^http:/i, 'https:').replace(/[?#].*$/, '').replace(/\/+$/, '');
   if (!u) { await env.TOKENS.delete('ph:hook'); return { ok: true, hook: false }; }
   if (!/^https:\/\/trigger\.macrodroid\.com\//.test(u)) throw fail(400, 'hook', '매크로드로이드 웹훅 주소가 아니에요 (https://trigger.macrodroid.com/… 로 시작해요)');
-  if (/^https:\/\/trigger\.macrodroid\.com\/[0-9A-Za-z-]{8,80}$/.test(u)) throw fail(400, 'hook', '주소 끝에 매크로 이름표가 빠졌어요 · 맨 끝에 /herb5send 를 붙여 주세요');
-  if (!PH_HOOK_RE.test(u)) throw fail(400, 'hook', '주소 모양이 달라요 · https://trigger.macrodroid.com/기기번호/herb5send 처럼 생겨야 해요');
+  if (/^https:\/\/trigger\.macrodroid\.com\/[^\s\/?#]+$/.test(u)) throw fail(400, 'hook', '주소 끝에 매크로 이름표가 빠졌어요 · 맨 끝에 /herb5send 를 붙여 주세요');
+  if (!PH_HOOK_RE.test(u)) throw fail(400, 'hook', '주소 모양이 달라요 (글자 ' + u.length + '개 · / ' + (u.split('/').length - 3) + '칸) · https://trigger.macrodroid.com/기기번호/herb5send 처럼 생겨야 해요');
   await env.TOKENS.put('ph:hook', JSON.stringify({ u, at: new Date().toISOString(), by: who.email.split('@')[0] })); return { ok: true, hook: true }; }
 async function phSend(env, b, who) { const H = JSON.parse((await env.TOKENS.get('ph:hook')) || 'null'); if (!H) throw fail(400, 'hook', '문자 보내기 연결이 아직 없어요 (설정 › 휴대폰 연결)');
   const L = (Array.isArray(b && b.list) ? b.list : []).slice(0, 10).map(x => ({ n: String((x && x.n) || '').replace(/\D/g, ''), m: String((x && x.m) || '').slice(0, 1000) }));
