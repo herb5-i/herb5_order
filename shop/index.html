@@ -15307,17 +15307,22 @@ let sgSort = (() => { try { return localStorage.getItem(SG_SORT) || 'cat'; } cat
 let sgD = {}, sgDirty = new Set(), sgFT = null, sgBusy = false;
 // 입고 · 반송 · 폐기 대기는 예전처럼 공용 저장소(return0.items · waste0.items)에 — 다른 기기 · 홈의 '입고 · 반송 대기'에도 보여요. 조정(±)만 이 기기에 (h5_sg_draft)
 const sgWhyOf = w => { w = String(w || ''); return SG_WHY.slice(0, 3).includes(w) ? { k: w, t: '' } : w ? { k: '기타', t: w === '기타' ? '' : w } : { k: '잎 시듦', t: '' }; };
-function sgSync() { if (sgDirty.size) return; const D = {}, add = (key, t, v, why) => { const o = D[key] = D[key] || {}; if (o[t]) o[t].v = Math.round((o[t].v + v) * 100) / 100; else o[t] = Object.assign({ v }, t === 'in' ? { w: why || '' } : sgWhyOf(why)); };
+// 저장하는 동안(sgFly)과 아직 저장 못 한 것(sgDirty)이 있으면 적은 숫자를 저장본으로 덮지 않아요 — 입고 저장이 화면을 다시 그리면서 폐기 숫자가 사라졌어요 (2026-12-22)
+let sgFly = null, sgSyncLater = false, sgFailed = false;
+function sgSync() { if (sgFly) { sgSyncLater = true; return; } if (sgDirty.size) return; const D = {}, add = (key, t, v, why) => { const o = D[key] = D[key] || {}; if (o[t]) o[t].v = Math.round((o[t].v + v) * 100) / 100; else o[t] = Object.assign({ v }, t === 'in' ? { w: why || '' } : sgWhyOf(why)); };
   (retDoc().items || []).forEach(r => add(r.key, retTy(r), Number(r.v) || 0, r.why)); (wstDoc().items || []).forEach(r => add(r.key, 'wst', Number(r.v) || 0, r.why));
   let A = {}; try { A = JSON.parse(localStorage.getItem(SG_DRAFT) || '{}') || {}; } catch (e) {} Object.entries(A).forEach(([k, o]) => { if (o && o.adj && o.adj.v) (D[k] = D[k] || {}).adj = { v: o.adj.v }; }); sgD = D; }
 const sgSave = () => { const A = {}; Object.entries(sgD).forEach(([k, o]) => { if (o.adj && o.adj.v) A[k] = { adj: o.adj }; }); try { localStorage.setItem(SG_DRAFT, JSON.stringify(A)); } catch (e) {} };
 function sgMark(key, t) { if (t === 'adj') { sgSave(); return; } sgDirty.add(key + '\u0001' + t); clearTimeout(sgFT); sgFT = setTimeout(sgFlush, 700); }
-async function sgFlush() { clearTimeout(sgFT); sgFT = null; if (!sgDirty.size) return; const P = [...sgDirty].map(x => x.split('\u0001')); sgDirty.clear(); const now = new Date().toISOString(), by = retWho(), items = stkCompute().items;
+async function sgFlush() { clearTimeout(sgFT); sgFT = null; while (sgFly) await sgFly; if (!sgDirty.size) return;   // 앞 저장이 끝난 다음에
+  sgFly = Promise.resolve().then(sgFlush1); try { await sgFly; } finally { sgFly = null; } if (sgSyncLater && !sgBusy) { sgSyncLater = false; setTimeout(() => { try { renderStock(); } catch (e) {} }, 0); } }
+async function sgFlush1() { const P = [...sgDirty].map(x => x.split('\u0001')); sgDirty.clear(); const now = new Date().toISOString(), by = retWho(), items = stkCompute().items;
   const mk = (key, t) => { const e = sgD[key] && sgD[key][t]; if (!e || !e.v) return null; const x = items.find(i => i.key === key); return { id: (t === 'wst' ? 'w' : 'r') + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), key, v: e.v, unit: x ? sgUnit(x) : '개', why: t === 'in' ? (e.w || '') : (e.k === '기타' ? (e.t || '').trim() || '기타' : e.k), at: now, by }; };
-  try { const R = P.filter(p => p[1] !== 'wst'), W = P.filter(p => p[1] === 'wst');
-    if (R.length) { const d = JSON.parse(JSON.stringify(retDoc())); d.items = (d.items || []).filter(r => !R.some(p => p[0] === r.key && p[1] === retTy(r))); R.forEach(([k, t]) => { const it = mk(k, t); if (it) d.items.push(Object.assign({ t }, it)); }); await retSave(d); }
-    if (W.length) { const d = JSON.parse(JSON.stringify(wstDoc())); d.items = (d.items || []).filter(r => !W.some(p => p[0] === r.key)); W.forEach(([k]) => { const it = mk(k, 'wst'); if (it) d.items.push(it); }); await wstSave(d); }
-  } catch (e) { const m = $('sgx-msg'); if (m) { m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + ((e && e.message) || e); } } }
+  const R = P.filter(p => p[1] !== 'wst'), W = P.filter(p => p[1] === 'wst'), RI = R.map(([k, t]) => { const it = mk(k, t); return it && Object.assign({ t }, it); }).filter(Boolean), WI = W.map(([k]) => mk(k, 'wst')).filter(Boolean); let left = P;   // 저장할 줄을 먼저 다 만들어 둬요
+  try {
+    if (R.length) { const d = JSON.parse(JSON.stringify(retDoc())); d.items = (d.items || []).filter(r => !R.some(p => p[0] === r.key && p[1] === retTy(r))); d.items.push(...RI); await retSave(d); left = W; }
+    if (W.length) { const d = JSON.parse(JSON.stringify(wstDoc())); d.items = (d.items || []).filter(r => !W.some(p => p[0] === r.key)); d.items.push(...WI); await wstSave(d); } sgFailed = false;
+  } catch (e) { left.forEach(p => sgDirty.add(p.join('\u0001'))); clearTimeout(sgFT); sgFT = setTimeout(sgFlush, 5000); if (!sgFailed) shareToast('⚠ 아직 저장하지 못했어요 · 적은 숫자는 그대로 두고 5초마다 다시 해 볼게요'); sgFailed = true; const m = $('sgx-msg'); if (m) { m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + ((e && e.message) || e); } } }
 const sgUnit = x => x.unit || (x.hasG && !x.hasN ? 'g' : '개');
 const sgSign = (u, v) => (v > 0 ? '+' : v < 0 ? '−' : '') + stkShow(u, Math.abs(v));
 const sgDd = (t, v) => t === 'in' || t === 'adj' ? v : -v;
@@ -15722,7 +15727,7 @@ async function sgSend(btn) { const L = sgList(), m = $('sgx-msg'); if (!L.length
     const done = (k, t) => L.some(e => e.key === k && e.t === t);
     if (retIt.length || (retDoc().items || []).length) { const d = JSON.parse(JSON.stringify(retDoc())); d.items = (d.items || []).filter(r => !done(r.key, retTy(r))); if (retIt.length) d.sent = (d.sent || []).concat([{ id: rid('h'), at: now, day, by, deducted: ded, items: retIt }]).slice(-200); await retSave(d); }
     if (wstIt.length || (wstDoc().items || []).length) { const d = JSON.parse(JSON.stringify(wstDoc())); d.items = (d.items || []).filter(r => !done(r.key, 'wst')); if (wstIt.length) d.sent = (d.sent || []).concat([{ id: rid('h'), at: now, day, by, deducted: ded, items: wstIt }]).slice(-200); await wstSave(d); }
-    sgBusy = false; sgD = {}; sgSave(); renderStock(); shareToast(L.length + '건 완료했어요' + (skip.length ? ' · 재고에 없어서 반영 못 한 품목: ' + [...new Set(skip)].join(', ') : ''));
+    sgBusy = false; clearTimeout(sgFT); sgFT = null; sgDirty.clear(); sgFailed = false; sgD = {}; sgSave(); renderStock(); shareToast(L.length + '건 완료했어요' + (skip.length ? ' · 재고에 없어서 반영 못 한 품목: ' + [...new Set(skip)].join(', ') : ''));
   } catch (er) { sgBusy = false; renderStock(); const m2 = $('sgx-msg'); if (m2) { m2.className = 'msg err'; m2.textContent = '저장하지 못했어요: ' + ((er && er.message) || er); } } }
 function renderStock() {
   const host = $('stklist'); if (!host) return; padPark();
@@ -18837,6 +18842,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-22', items: [
+    { tab: 'stock', t: '입고와 폐기를 같이 적어도 숫자가 안 사라져요', d: '재고 표에 입고 · 반송 · 폐기를 빠르게 이어 적으면 폐기 수량이 사라지던 문제를 고쳤어요. 인터넷이 끊겨 저장이 안 되면 적은 숫자를 그대로 두고 저절로 다시 저장해요', q: '현재 재고' },
     { tab: 'stock', t: '재고에 없는 품목도 발주하면 입고 · 재고에 들어가요', d: '재고 표 [발주] 맨 아래 재고에 없는 품목에 적고 [발주하기]를 누르면, 들어올 날 아침 입고 칸에 뜨고 [완료]하면 재고에 새 품목으로 생겨요. 수량은 20팩 · 2kg처럼 적어 주세요', q: '현재 재고' },
     { tab: 'ai', t: '단체문자를 오전 · 오후 합쳐서 한 번에 보내요', d: '오전 · 오후 인원은 따로 보이고, [전체 N명에게 묶음 순서대로 보내기]를 누르면 1묶음부터 끝까지 이어서 보내요. 이미 보낸 분과 겹치는 번호는 빼요', q: '단체문자' },
     { tab: 'ai', t: '단체문자 내용 칸에 광고 주의 아이콘(⚠)이 생겼어요', d: '누르면 어떤 말이 들어가면 광고가 되는지, 광고 문자에 무엇이 필요한지 바로 보여요', q: '단체문자' },
