@@ -4820,7 +4820,7 @@ html.dark .hpt-f{background:#232b25;color:#e9efe9}html.dark .hpt-b{background:#3
 .px-tag{flex:none;font-size:11px;font-weight:700;color:var(--po);border:1px solid var(--po);border-radius:99px;padding:1px 6px;white-space:nowrap}
 .px-hd{padding:9px 14px;font-size:13px;font-weight:800;color:var(--po);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.px-hd small{font-weight:500;color:var(--mute)}
 .px-foot{padding:8px 14px 10px;border-top:1px dashed var(--line)}
-.px-sd small{font-size:11px;color:var(--mute)}
+.px-sd small{font-size:11px;color:var(--mute)}.px-sd small.px-er{color:var(--bad,#b3261e);font-weight:600}
 .po-wj.px-wj{flex-direction:column;align-items:stretch}
 .px-wh{display:flex;align-items:center;gap:8px;min-width:0}.px-wh>span{flex:1;min-width:0}.px-wh .btn{flex:none}
 .px-wl{display:flex;flex-direction:column;gap:2px;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line)}
@@ -13119,6 +13119,8 @@ function stkCompute() {
   // 재고에 넣은 품목이 가져가지 않은 집계 줄은 '미입력' 타일로 보여줘요
   const alias = stkAliasFn();
   evs.forEach(e => e.uses.forEach(u => { const ak = alias(u), ck = ak || claim(u); u.to = ck; const x = ak ? (items.get(ak) || ensure(ak, ak)) : ck ? items.get(ck) : ensure(u.key, u.n); if (ak && !x) u.to = null; if (!x) return; if (x.group === '기타') x.group = groupOf(u.n); if (u.g !== null) x.hasG = true; else x.hasN = true; }));
+  // 재고에 없는 품목을 발주해 입고 대기에 들어온 것: 완료 전에도 줄이 보이게 (사용자 요청 2026-12-22 · 완료하면 sgSend가 새 재고를 만들어요)
+  ((stock.return0 && stock.return0.items) || []).forEach(r => { if (!r || r.t !== 'in' || !r.key) return; const x = ensure(r.key, r.key); if (x && !x.rec && !x.unit && r.unit) x.unit = r.unit; });
   items.forEach(x => { if (!x.unit) x.unit = x.hasG ? 'g' : '개'; });
   const UR = stkUnitRules(); if (UR.size) items.forEach(x => { const r = UR.get(stkTxt(x.key)); if (r) { if (r.unit) { x.unit = r.unit; x.urule = r; } x.mrule = r; } });
   for (const e of evs) for (const u of e.uses) {
@@ -14720,10 +14722,18 @@ function poRow(x) { const u = sgUnit(x), w = stkIsW(u), sf = poGet('sf', x.key),
 const poExL = () => { const M = poDoc().ex || {}; return Object.keys(M).filter(id => M[id] && typeof M[id] === 'object').map(id => Object.assign({ id }, M[id])).sort((a, b) => (a.o || 0) - (b.o || 0)); };
 const poExOk = e => String(e.n || '').trim() && String(e.v || '').trim();
 const poExTxt = e => { const s = String(e.v || '').trim(); if (!/^\d+(\.\d+)?$/.test(s) || !e.p) return s; const x = stkCompute().items.find(i => i.key === e.p), u = x ? sgUnit(x) : ''; return s + (stkIsW(u) ? 'g' : u); };
-const poExDue = e => e.p ? poItemDue(e.p) : poDue();
+// 재고에 없는 품목 = 새 품목 발주 (사용자 요청 2026-12-22 '입고 · 재고에도 자동으로'): 발주하기 때 보통 품목 줄 {key, v, unit, nw: 1}로 바꿔서 그날 아침 입고 칸 → [완료]하면 재고에 새 품목. 품목 이름 옆 + 로 적은 따로 줄(e.p)은 예전처럼 발주에만
+const poExNew = e => !e.p;
+const poExKey = e => stkK(stkBase(String(e.n || '').trim(), ''));
+function poExQ(e) { const key = poExKey(e), t = String(e.v || '').trim(), x = retItemOf(key), w = x ? null : poJobs().filter(j => j.st === 'wait').flatMap(j => j.items).find(r => !r.ex && r.key === key), unit = x ? sgUnit(x) : w ? w.unit : '';
+  const raw = stkParseQty(t, ''), typed = /[^\d.,\s]/.test(t); if (!raw || !(raw.v > 0)) return { key, err: '수량을 숫자로 적어 주세요 (예: 20팩 · 2kg)' };
+  if (unit && ((raw.w !== stkIsW(unit) && (typed || !stkIsW(unit))) || (typed && !raw.w && raw.u !== unit))) return { key, err: (stkIsW(unit) ? 'kg · g' : unit) + ' 단위로 적어 주세요' };
+  const q = retParse(t, key, unit || undefined); return !q || q.err ? { key, err: (q && q.err) || '수량을 확인해 주세요' } : { key, v: q.v, unit: q.unit, has: !!(x && x.rec) }; }
+const poExBad = () => poExL().filter(e => poExOk(e) && poExNew(e)).map(e => ({ e, q: poExQ(e) })).find(r => r.q.err);
+const poExDue = e => e.p ? poItemDue(e.p) : poItemDue(poExKey(e));
 function poExSet(id, v) { const d = stock[PO_ID] && stock[PO_ID].kind === 'order' ? stock[PO_ID] : (stock[PO_ID] = poDoc()); d.ex = d.ex || {}; d.ex[id] = v; poDirty.ex[id] = v; clearTimeout(poFT); poFT = setTimeout(poFlush, 700); }
-function poExRow(e) { return `<div class="sgx-r po px-ex" data-pxrow="${esc(e.id)}"><input class="px-n" data-pxn="${esc(e.id)}" value="${esc(e.n || '')}" placeholder="${e.p ? esc(e.p) + ' 색지정' : '품목 이름'}" aria-label="따로 발주 품목 이름" autocomplete="off"><input class="px-v" data-pxv="${esc(e.id)}" value="${esc(e.v || '')}" placeholder="${e.p ? '20' : '20팩'}" aria-label="따로 발주 수량 (예: 20 · 20팩 · 3박스)" autocomplete="off"><span class="px-tag">재고 X</span><button type="button" class="px-x" data-pxdel="${esc(e.id)}" aria-label="이 줄 빼기" title="이 줄 빼기">✕</button></div>`; }
-function poFreeBox() { const L = poExL().filter(e => !e.p || !stkCompute().items.some(i => i.key === e.p)); return `<div class="sgx-gb px-free" role="rowgroup"><div class="px-hd">재고에 없는 품목 <small>발주에만 적어요 · 재고 · 입고 칸엔 안 들어가요</small></div>${L.map(poExRow).join('')}<div class="px-foot"><button type="button" class="px-add" data-pxadd="">＋ 품목 적기</button></div></div>`; }
+function poExRow(e) { return `<div class="sgx-r po px-ex" data-pxrow="${esc(e.id)}"><input class="px-n" data-pxn="${esc(e.id)}" value="${esc(e.n || '')}" placeholder="${e.p ? esc(e.p) + ' 색지정' : '품목 이름'}" aria-label="따로 발주 품목 이름" autocomplete="off"><input class="px-v" data-pxv="${esc(e.id)}" value="${esc(e.v || '')}" placeholder="${e.p ? '20' : '20팩'}" aria-label="따로 발주 수량 (예: 20 · 20팩 · 3박스)" autocomplete="off"><span class="px-tag">${poExNew(e) ? '재고 O' : '재고 X'}</span><button type="button" class="px-x" data-pxdel="${esc(e.id)}" aria-label="이 줄 빼기" title="이 줄 빼기">✕</button></div>`; }
+function poFreeBox() { const L = poExL().filter(e => !e.p || !stkCompute().items.some(i => i.key === e.p)); return `<div class="sgx-gb px-free" role="rowgroup"><div class="px-hd">재고에 없는 품목 <small>발주하면 들어올 날 입고 칸에 뜨고, [완료]하면 재고에 새 품목으로 들어가요</small></div>${L.map(poExRow).join('')}<div class="px-foot"><button type="button" class="px-add" data-pxadd="">＋ 품목 적기</button></div></div>`; }
 function poList() { const C = stkCompute().items, P = poDoc().po || {}; return Object.keys(P).map(k => { const v = P[k]; if (!(typeof v === 'number' && v > 0)) return null; const x = C.find(i => i.key === k); return x ? { x, v } : null; }).filter(Boolean); }
 // 품목마다 들어올 날 (사용자 요청 2026-12-08): 공용 order0.due {품목: 'YYYY-MM-DD'} · 없거나 지난 날이면 기본(poDue = 다음 평일 아침) · 들어올 날끼리 묶어 보여요 · 📅 작은 달력(poCal*)
 const PO_IC_CAL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>';
@@ -14734,17 +14744,18 @@ const poDayLab = s => { const [y, m, d] = s.split('-').map(Number), w = '일월�
 const poRel = s => { const k = poK(), t1 = new Date(k); t1.setUTCDate(t1.getUTCDate() + 1); return s === poYmd(k) ? '오늘 ' + poDayLab(s) : s === poYmd(t1) ? '내일 ' + poDayLab(s) : poDayLab(s); };
 function poGroups(L) { const G = {}; L.forEach(r => { const d = poItemDue(r.x.key); (G[d] = G[d] || []).push(r); }); return G; }
 // 발주하기 묶음: 날짜마다 [{key, v, unit} | {key, ex: 1, p, t}] — 따로 줄은 위 품목 바로 뒤
-function poSendGroups() { const L = poList(), X = poExL().filter(poExOk), G = {}, g = d => G[d] = G[d] || [], exIt = e => ({ key: e.n.trim(), ex: 1, p: e.p || '', t: poExTxt(e) });
+function poSendGroups() { const L = poList(), X = poExL().filter(poExOk), G = {}, g = d => G[d] = G[d] || [], exIt = e => { const q = poExNew(e) ? poExQ(e) : null; return q && !q.err ? { key: q.key, v: q.v, unit: q.unit, nw: 1 } : { key: e.n.trim(), ex: 1, p: e.p || '', t: poExTxt(e) }; };
   L.forEach(({ x, v }) => { const d = poItemDue(x.key); g(d).push({ key: x.key, v, unit: sgUnit(x) }); X.filter(e => e.p === x.key).forEach(e => g(d).push(exIt(e))); });
   X.forEach(e => { if (!(e.p && L.some(r => r.x.key === e.p))) g(poExDue(e)).push(exIt(e)); }); return G; }
 function poSideHtml() { const L = poList(), X = poExL().filter(poExOk), has = k => L.some(r => r.x.key === k), G = {}, g = d => G[d] = G[d] || { L: [], F: [] };
   L.forEach(r => g(poItemDue(r.x.key)).L.push(r)); X.forEach(e => { if (!(e.p && has(e.p))) g(poExDue(e)).F.push(e); });
   const ds = Object.keys(G).sort(), n = L.length + X.length, exOf = k => X.filter(e => e.p === k);
   const exLine = e => `<div class="sgx-dr po-dr px-sd"><span class="k">${esc(e.n.trim())}<small>따로 · 재고 X</small></span><b class="po">${esc(poExTxt(e))}</b><span></span></div>`;
-  return `<div class="sgx-dh"><b>발주</b>${n ? `<span class="sgx-tags"><em class="sgx-tg t-po">${n}품목</em>${X.length ? `<em class="sgx-tg t-po">따로 ${X.length}</em>` : ''}${ds.length > 1 ? `<em class="sgx-tg t-po">날짜 ${ds.length}개</em>` : ''}</span>` : '<small>발주량을 적으면 여기 모여요 · 여러 기기에서 같이 보여요</small>'}</div>
-    ${n ? ds.map(d => `<div class="po-g"><button type="button" class="po-cb on" data-pocal="grp:${d}" aria-label="${esc(poDayLab(d))} 묶음 들어올 날 바꾸기">${PO_IC_CAL}<span>${esc(poRel(d))}</span></button><small>아침에 입고 칸으로 · ${G[d].L.length}품목${G[d].F.length || G[d].L.some(r => exOf(r.x.key).length) ? ' + 따로' : ''}</small></div>
-      <div class="sgx-dl">${G[d].L.map(({ x, v }) => `<div class="sgx-dr po-dr"><span class="k">${esc(x.key)}<small>${poCur(x) === null ? '미입력' : esc(stkShow(sgUnit(x), poCur(x)))} → ${esc(stkShow(sgUnit(x), poSum(x)))}</small></span><b class="po">${esc(stkShow(sgUnit(x), v))}</b><button type="button" class="po-cb sm" data-pocal="item:${esc(x.key)}" aria-label="${esc(x.key)} 들어올 날 바꾸기">${PO_IC_CAL}<span>${esc(poDayLab(d).replace(/\(.\)/, ''))}</span></button></div>` + exOf(x.key).map(exLine).join('')).join('')}${G[d].F.map(exLine).join('')}</div>`).join('') + `
-    <p class="po-due">📅 품목 옆 날짜를 누르면 그 품목만, 위 날짜를 누르면 묶음을 한꺼번에 바꿔요 · [발주하기]를 누르면 그날 아침 입고 칸에 저절로 들어가요${X.length ? ' · 따로 적은 줄은 발주 목록 · 복사 글에만 나오고 <b>재고 · 입고 칸에는 안 들어가요</b>' : ''}</p>
+  const X0 = X.filter(e => !poExNew(e)), nwLine = (e, d) => { const q = poExQ(e); return `<div class="sgx-dr po-dr px-sd"><span class="k">${esc(q.key)}<small${q.err ? ' class="px-er"' : ''}>${q.err ? '⚠ ' + esc(q.err) : q.has ? '재고에 있는 품목이에요 · 입고 칸으로' : '새 품목 · 입고 · 재고에 들어가요'}</small></span><b class="po">${esc(q.err ? String(e.v).trim() : stkShow(q.unit, q.v))}</b><button type="button" class="po-cb sm" data-pocal="item:${esc(q.key)}" aria-label="${esc(q.key)} 들어올 날 바꾸기">${PO_IC_CAL}<span>${esc(poDayLab(d).replace(/\(.\)/, ''))}</span></button></div>`; };
+  return `<div class="sgx-dh"><b>발주</b>${n ? `<span class="sgx-tags"><em class="sgx-tg t-po">${n}품목</em>${X0.length ? `<em class="sgx-tg t-po">따로 ${X0.length}</em>` : ''}${ds.length > 1 ? `<em class="sgx-tg t-po">날짜 ${ds.length}개</em>` : ''}</span>` : '<small>발주량을 적으면 여기 모여요 · 여러 기기에서 같이 보여요</small>'}</div>
+    ${n ? ds.map(d => `<div class="po-g"><button type="button" class="po-cb on" data-pocal="grp:${d}" aria-label="${esc(poDayLab(d))} 묶음 들어올 날 바꾸기">${PO_IC_CAL}<span>${esc(poRel(d))}</span></button><small>아침에 입고 칸으로 · ${G[d].L.length + G[d].F.filter(poExNew).length}품목${G[d].F.some(e => !poExNew(e)) || G[d].L.some(r => exOf(r.x.key).length) ? ' + 따로' : ''}</small></div>
+      <div class="sgx-dl">${G[d].L.map(({ x, v }) => `<div class="sgx-dr po-dr"><span class="k">${esc(x.key)}<small>${poCur(x) === null ? '미입력' : esc(stkShow(sgUnit(x), poCur(x)))} → ${esc(stkShow(sgUnit(x), poSum(x)))}</small></span><b class="po">${esc(stkShow(sgUnit(x), v))}</b><button type="button" class="po-cb sm" data-pocal="item:${esc(x.key)}" aria-label="${esc(x.key)} 들어올 날 바꾸기">${PO_IC_CAL}<span>${esc(poDayLab(d).replace(/\(.\)/, ''))}</span></button></div>` + exOf(x.key).map(exLine).join('')).join('')}${G[d].F.map(e => poExNew(e) ? nwLine(e, d) : exLine(e)).join('')}</div>`).join('') + `
+    <p class="po-due">📅 품목 옆 날짜를 누르면 그 품목만, 위 날짜를 누르면 묶음을 한꺼번에 바꿔요 · [발주하기]를 누르면 그날 아침 입고 칸에 저절로 들어가요${X0.length ? ' · 품목 이름 옆 + 로 따로 적은 줄은 발주 목록 · 복사 글에만 나오고 <b>재고 · 입고 칸에는 안 들어가요</b>' : ''}</p>
     <div class="sgx-db"><button type="button" class="btn sm" data-poclr>비우기</button><button type="button" class="btn" data-pocopy>복사</button><button type="button" class="btn pri" data-posend>발주하기</button></div>` : ''}${poWaitHtml()}<p class="msg" id="sgx-msg"></p>`; }
 let poCalEl = null, poCalT = '', poCalM = '', poCalCur = '', poCalBtn = null;
 function poCalShow(btn, target) { poCalT = target; poCalCur = target.startsWith('grp:') ? target.slice(4) : target.startsWith('job:') ? (poEd ? poEd.due : poDue()) : poItemDue(target.slice(5)); poCalM = poCalCur.slice(0, 7); poCalBtn = btn;
@@ -14759,7 +14770,7 @@ function poCalDraw() { const [y, m] = poCalM.split('-').map(Number), first = new
     g += `<button type="button" class="d${w === 0 ? ' su' : w === 6 ? ' sa' : ''}${s === td ? ' td' : ''}${s === poCalCur ? ' on' : ''}" data-poday="${s}"${s < td ? ' disabled' : ''} aria-label="${m}월 ${d}일">${d}</button>`; }
   const prevOk = poCalM > td.slice(0, 7);
   poCalEl.innerHTML = `<div class="h"><button type="button" data-pocmv="-1" aria-label="지난달"${prevOk ? '' : ' disabled'}>‹</button><b>${y}년 ${m}월</b><button type="button" data-pocmv="1" aria-label="다음 달">›</button></div><div class="g">${g}</div><p class="t">${poCalT.startsWith('grp:') ? '이 묶음 품목을 모두 이 날로' : poCalT.startsWith('job:') ? '이 발주 들어올 날을 이 날로' : esc(poCalT.slice(5)) + '만 이 날로'}</p>`; }
-function poCalPick(s) { if (poCalT.startsWith('job:')) { if (poEd) poEd.due = s; poCalEl.hidden = true; poRefreshSide(); return; } if (poCalT.startsWith('grp:')) { const from = poCalT.slice(4); poList().forEach(({ x }) => { if (poItemDue(x.key) === from) poDueSet(x.key, s); }); } else poDueSet(poCalT.slice(5), s);
+function poCalPick(s) { if (poCalT.startsWith('job:')) { if (poEd) poEd.due = s; poCalEl.hidden = true; poRefreshSide(); return; } if (poCalT.startsWith('grp:')) { const from = poCalT.slice(4); poList().forEach(({ x }) => { if (poItemDue(x.key) === from) poDueSet(x.key, s); }); poExL().filter(e => poExOk(e) && poExNew(e)).forEach(e => { const k = poExKey(e); if (poItemDue(k) === from) poDueSet(k, s); }); } else poDueSet(poCalT.slice(5), s);
   poCalEl.hidden = true; poRefreshSide(); shareToast(poDayLab(s) + ' 아침에 들어오는 걸로 바꿨어요'); }
 function poRefreshSide() { const dn = $('sgx-done'); if (dn && sgMode === 'po') { dn.innerHTML = poSideHtml(); dn.classList.toggle('empty', !poList().length && !poExL().some(poExOk) && !poJobs().some(j => j.st === 'wait')); } }
 document.addEventListener('click', e => { const t = e.target; if (!t || !t.closest) return;
@@ -14814,15 +14825,18 @@ const poReady = due => { const k = poK(), td = poYmd(k); return td > due || (td 
 const poDueTxt = due => { const [y, m, d] = due.split('-').map(Number), w = '일월화수목금토'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()], k = poK(), t1 = new Date(k); t1.setUTCDate(t1.getUTCDate() + 1); return (due === poYmd(t1) ? '내일' : m + '/' + d + '(' + w + ')') + ' 아침'; };
 const poJobs = () => (poDoc().jobs || []).filter(j => j && j.items);
 async function poSend(btn) { const G = poSendGroups(), ds = Object.keys(G).sort(), n = ds.reduce((a, d) => a + G[d].length, 0), m = $('sgx-msg'); if (!n) return;
+  { const b = poExBad(); if (b) { shareToast(b.e.n.trim() + ' · ' + b.q.err); return; } }
   if (!confirmTap(btn, 'posend', '발주 ' + n + '품목 · ' + (ds.length > 1 ? '날짜 ' + ds.length + '개로 나눠 ' : poDueTxt(ds[0]) + '에 ') + '입고 대기로 넘어가요 · 한 번 더 누르면 발주해요')) return;
   btn.disabled = true; try { shareToast(await poSendNow()); } catch (e) { if (m) { m.className = 'msg err'; m.textContent = '발주하지 못했어요: ' + ((e && e.message) || e); } } renderStock(); }
 // 발주하기 (화면 버튼 · AI 비서가 같이 써요) → 알림 문구 · 들어올 날마다 발주 하나씩 (2026-12-08) · 따로 줄도 같이 (2026-12-09)
-async function poSendNow() { await poFlush(); const G = poSendGroups(), ds = Object.keys(G).sort(); if (!ds.length) throw new Error('적은 발주량이 없어요');
+async function poSendNow() { await poFlush(); const G = poSendGroups(), ds = Object.keys(G).sort(); if (!ds.length) throw new Error('적은 발주량이 없어요'); { const b = poExBad(); if (b) throw new Error(b.e.n.trim() + ' · ' + b.q.err); }
+  const nwk = ds.flatMap(d0 => G[d0]).filter(r => r.nw).map(r => r.key);
   const now = new Date().toISOString(), by = retWho(), mk = (due, i) => ({ id: 'p' + Date.now().toString(36) + i + Math.random().toString(36).slice(2, 5), at: now, by, due, st: 'wait', items: G[due] });
   const d = poDoc(), jobs = poJobs().concat(ds.map(mk)).slice(-40), po = {}, due = {}, ex = {}; Object.keys(d.po || {}).forEach(k => po[k] = null); Object.keys(d.due || {}).forEach(k => due[k] = null); Object.keys(d.ex || {}).forEach(k => ex[k] = null);
   clearTimeout(poFT); poDirty.po = {}; poDirty.due = {}; poDirty.ex = {};
   const nd = Object.assign({}, d, { jobs, po: {}, due: {}, ex: {}, updatedAt: now }); stock[PO_ID] = nd;
   if (stockDb) await stockDb.doc('stock/' + PO_ID).set({ kind: 'order', name: '__order', jobs, po, due, ex, updatedAt: now, by }, { merge: true }); else await stockWrite(PO_ID, nd);
+  { const Ly = stkLayout(), H = Ly.hidden || []; if (nwk.some(k => H.includes(k))) try { await stockWrite(STK_LAYOUT_ID, Object.assign({ order: [], gorder: [], grp: {} }, Ly, { kind: 'layout', name: '__layout', hidden: H.filter(k => !nwk.includes(k)), updatedAt: now })); } catch (e) {} }   // 예전에 지운 품목을 다시 발주하면 표에 다시 보이게
   return '발주했어요 · ' + (ds.length > 1 ? ds.map(x => poDueTxt(x)).join(' · ') + '에 나눠서' : poDueTxt(ds[0]) + '에') + ' 입고 칸에 들어가요'; }
 async function poCancel(id) { const now = new Date().toISOString(), jobs = poJobs().map(j => j.id === id && j.st === 'wait' ? Object.assign({}, j, { st: 'cancel', doneAt: now }) : j);
   stock[PO_ID] = Object.assign({}, poDoc(), { jobs }); if (stockDb) await stockDb.doc('stock/' + PO_ID).set({ kind: 'order', name: '__order', jobs, updatedAt: now }, { merge: true }); else await stockWrite(PO_ID, stock[PO_ID]); renderStock(); }
@@ -18190,6 +18204,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-22', items: [
+    { tab: 'stock', t: '재고에 없는 품목도 발주하면 입고 · 재고에 들어가요', d: '재고 표 [발주] 맨 아래 재고에 없는 품목에 적고 [발주하기]를 누르면, 들어올 날 아침 입고 칸에 뜨고 [완료]하면 재고에 새 품목으로 생겨요. 수량은 20팩 · 2kg처럼 적어 주세요', q: '현재 재고' },
     { tab: 'ai', t: '단체문자를 오전 · 오후 합쳐서 한 번에 보내요', d: '오전 · 오후 인원은 따로 보이고, [전체 N명에게 묶음 순서대로 보내기]를 누르면 1묶음부터 끝까지 이어서 보내요. 이미 보낸 분과 겹치는 번호는 빼요', q: '단체문자' },
     { tab: 'ai', t: '단체문자 내용 칸에 광고 주의 아이콘(⚠)이 생겼어요', d: '누르면 어떤 말이 들어가면 광고가 되는지, 광고 문자에 무엇이 필요한지 바로 보여요', q: '단체문자' },
     { tab: 'ai', t: '단체문자에 [번호 목록 초기화]가 생겼어요', d: '오전 · 오후 · 직접 넣기 목록을 한 번에 비워요(두 번 눌러요). 잘못 눌렀으면 [지운 목록 되살리기]로 되돌려요', q: '단체문자' },
