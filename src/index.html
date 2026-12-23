@@ -6908,6 +6908,10 @@ async function histSaveUpload(rows, fname, opt) {
     const allRows = []; Object.keys(byDate).forEach(d => byDate[d].forEach(x => allRows.push(Object.assign({ d }, x, dsH.has(x.o) ? { ns: 1 } : {}))));
     if (!old) { srcKeys = keysOf; lastUp = { day: upDay, slot }; }
     const mb = uplMerge(prevU[slot], slot, fid, fname, now, allRows); if (old) mb.files = mb.files.map(f => f.id === fid ? Object.assign({}, f, { old: 1 }) : f);
+    if (opt.sent) {   // 이미 보낸 주문: 표에서는 뺐지만 예전에 불러온 줄은 집계 · 재고에 남겨요
+      const sh = opt.sent[0].map(str), si = ['주문번호', '주문상품명', '옵션'].map(h => sh.indexOf(h)), B = new Set(opt.sent.slice(1).map(r => si.map(j => str(r[j])).join('|'))), have = new Set(mb.rows.map(x => x.k));
+      ((prevU[slot] && prevU[slot].rows) || []).forEach(x => { if (!have.has(x.k) && B.has(String(x.k).replace(/\|\d+$/, ''))) mb.rows.push(Object.assign({}, x, { f: [fid] })); });
+      const mine = mb.rows.filter(x => (x.f || []).includes(fid)); mb.files = mb.files.map(f => f.id === fid ? Object.assign({}, f, { n: new Set(mine.map(x => x.o)).size, lines: mine.length }) : f); }
     if (!old) { mb.ldAt = now; mb.ldBy = (typeof saleMe === 'function' ? saleMe() : ''); mb.ldVia = /카페24/.test(fname) ? '카페24에서 바로 불러오기' : '엑셀 올리기'; }   // 종 알림 '주문을 불러왔어요'에 써요
     await uplWrite(upDay, Object.assign({}, prevU, { [slot]: mb, updatedAt: now }));
     if (old) { try { stkRowCache.clear(); stkEvSig = ''; histCache.clear(); } catch (e) {} renderHist(); return { days: Object.keys(byDate).sort(), orders: new Set(allRows.map(x => x.o)).size, lines: allRows.length }; }
@@ -17276,7 +17280,7 @@ function c24Rows(list, dayIso) {   // 카페24 엑셀과 같은 열 · 같은 �
 }
 // 주문 불러오기. sync=true면 다른 기기가 불러온 것을 이 기기에서도 똑같이 불러와요 (기록 저장 · 공유는 다시 하지 않아요)
 // ---------- 배송준비중 주문만 불러오기 (사용자 요청 2026-12-24 '배송준비중에 뜬 주문만') ----------
-// ① 그 시간대에 결제된 주문(/orders) 중 지금 배송준비중 칸에 있는 품목(/ostorders N20)만 남겨요 ② 이 칸에서 이미 불러온 주문은 발송(배송대기 · 배송중 · 배송완료)된 뒤 다시 불러와도 남겨요(안 그러면 집계 · 재고에서 빠져요)
+// ① 그 시간대에 결제된 주문(/orders) 중 지금 배송준비중 칸에 있는 품목(/ostorders N20)만 남겨요 ② 이미 불러왔던 주문이 발송(배송대기 · 배송중 · 배송완료)됐으면 표 · 엑셀에서는 빼고, 집계 · 재고 기록(upl)에만 남겨요(histSaveUpload opt.sent) — 사용자 요청 2026-12-24 '배송중으로 넘어간 주문도 자꾸 불러와'
 // ③ 배송준비중인데 시간 밖인 주문은 저절로 넣지 않고 c24More로 알려 줘요 → 고르면 같이 불러오기(add) ④ 다른 기기는 불러온 기기의 품목 번호(c24last.codes)와 똑같이 맞춰요
 let c24More = null, c24Got = null;
 const LD_SENT = /^N(21|30|40|50)/, C24_STN = { N00: '입금전', N10: '상품준비중', N22: '배송보류중', N21: '배송대기', N30: '배송중', N40: '배송완료', N50: '구매확정' };
@@ -17294,8 +17298,8 @@ async function c24Pick(day, slot, w, sync, add) {
     const S = new Set(same.codes); return { orders: all.map(o => Object.assign({}, o, { items: (o.items || []).filter(i => S.has(code(i))) })).filter(o => o.items.length) }; }
   const [win, n20] = await Promise.all([c24Fetch(w.from, w.to), c24Call('/ostorders?code=N20')]), ready = new Map((n20.orders || []).map(o => [String(o.order_id), o]));
   const codes = new Set(); ready.forEach(o => (o.items || []).forEach(i => codes.add(code(i))));
-  const mine = new Set(((upl[day] && upl[day][slot] && upl[day][slot].rows) || []).filter(x => !x.ns).map(x => String(x.o))), had = new Set(same ? same.codes : []);
-  const keep = (o, i) => codes.has(code(i)) || (mine.has(String(o.order_id)) && LD_SENT.test(i.order_status || '') && (!had.size || had.has(code(i))));
+  const mine = new Set(((upl[day] && upl[day][slot] && upl[day][slot].rows) || []).filter(x => !x.ns).map(x => String(x.o)));
+  const keep = (o, i) => codes.has(code(i)), sent = [];
   const other = new Set(qkList().map(x => String(x.o))); Object.keys(upl).forEach(d => ['am', 'pm'].forEach(k => { if (d === day && k === slot) return; ((upl[d][k] && upl[d][k].rows) || []).forEach(x => { if (x.o && !x.ns) other.add(String(x.o)); }); }));   // ns = 날짜 지정으로 미뤄 둔 주문 → 풀려서 배송준비중이 되면 다시 보여요
   const inWin = new Set(win.map(o => String(o.order_id))), addS = new Set(add || []), xr = [], out = [];
   // 시간 밖 배송준비중 주문: 고른 것(add)과 이 칸에 이미 넣었던 것만 받아요 (결제한 날마다 한 번씩)
@@ -17303,21 +17307,23 @@ async function c24Pick(day, slot, w, sync, add) {
     if (!t) return; const k = isoDate(new Date(t.getTime())), e = days.get(k) || { f: t, t }; if (t < e.f) e.f = t; if (t > e.t) e.t = t; days.set(k, e); });
   days.forEach(e => xr.push({ f: e.f.toISOString(), t: new Date(e.t.getTime() + 1000).toISOString() })); xr0.forEach(x => { if (!xr.some(y => y.f <= x.f && y.t >= x.t)) xr.push({ f: x.f, t: x.t }); });
   const all = await c24FetchX(xr, win.slice()), skip = {}, orders = [];
-  all.forEach(o => { const id = String(o.order_id), ok = inWin.has(id) || mine.has(id) || addS.has(id); if (!ok) return; if (!mine.has(id) && !addS.has(id) && c24Added(o, day, slot)) { skip.dup = (skip.dup || 0) + 1; return; } const items = (o.items || []).filter(i => keep(o, i));
+  all.forEach(o => { const id = String(o.order_id), ok = inWin.has(id) || mine.has(id) || addS.has(id); if (!ok) return; if (!mine.has(id) && !addS.has(id) && c24Added(o, day, slot)) { skip.dup = (skip.dup || 0) + 1; return; } const items = (o.items || []).filter(i => keep(o, i)), gone = mine.has(id) ? (o.items || []).filter(i => !keep(o, i) && LD_SENT.test(i.order_status || '')) : [];
+    if (gone.length) sent.push(Object.assign({}, o, { items: gone }));
     if (items.length) orders.push(Object.assign({}, o, { items })); else if (inWin.has(id)) { const st = ((o.items || [])[0] || {}).order_status || ''; skip[st] = (skip[st] || 0) + 1; } });
   c24Got = { codes: orders.flatMap(o => o.items.map(code)).filter(Boolean), xs: Object.assign({}, xs, { [slot]: xr }) };
-  return { orders, more: { day, slot, n20: ready.size, skip, out: out.sort((a, b) => String(a.t).localeCompare(String(b.t))) } };
+  return { orders, sent, more: { day, slot, n20: ready.size, skip, kept: sent.length, out: out.sort((a, b) => String(a.t).localeCompare(String(b.t))) } };
 }
-function ldMoreRender() { const el = $('ldmore'); if (!el) return; const M = c24More, on = M && M.day === $('c24day').value && M.slot === c24Slot, sk = on ? Object.entries(M.skip) : []; el.hidden = !on || (!sk.length && !M.out.length); if (el.hidden) { el.innerHTML = ''; return; }
+function ldMoreRender() { const el = $('ldmore'); if (!el) return; const M = c24More, on = M && M.day === $('c24day').value && M.slot === c24Slot, sk = on ? Object.entries(M.skip) : []; el.hidden = !on || (!sk.length && !M.out.length && !M.kept); if (el.hidden) { el.innerHTML = ''; return; }
   const can = M.out.filter(x => x.t), hm = t => { const d = new Date(t); return c24Fmt(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
   const dup = M.skip.dup || 0, sk2 = sk.filter(([k]) => k !== 'dup');
-  el.innerHTML = (sk2.length ? `<p class="ldm-sk">배송준비중이 아니라서 뺐어요 · ${sk2.map(([k, n]) => `<span class="nw">${esc(C24_STN[k] || '다른 상태')} ${n}건</span>`).join(' · ')}</p>` : '') + (dup ? `<p class="ldm-sk">다른 때 이미 불러온 <span class="nw">${dup}건</span>은 뺐어요</p>` : '')
+  el.innerHTML = (sk2.length ? `<p class="ldm-sk">배송준비중이 아니라서 뺐어요 · ${sk2.map(([k, n]) => `<span class="nw">${esc(C24_STN[k] || '다른 상태')} ${n}건</span>`).join(' · ')}</p>` : '') + (dup ? `<p class="ldm-sk">다른 때 이미 불러온 <span class="nw">${dup}건</span>은 뺐어요</p>` : '') + (M.kept ? `<p class="ldm-sk">이미 보낸 <span class="nw">${M.kept}건</span>은 집계 · 재고 기록에만 남아 있어요</p>` : '')
     + (M.out.length ? `<p class="ldm-h">배송준비중인데 이 시간 밖에 결제된 주문 ${M.out.length}건</p><ul class="ldm-l">${M.out.map(x => `<li><label${x.t ? '' : ' class="no"'}><input type="checkbox" data-ldmo="${esc(x.id)}"${x.t && !x.late ? ' checked' : ''}${x.t ? '' : ' disabled'}><span><b>${esc(x.it || '주문')}${x.n > 1 ? ` 외 ${x.n - 1}` : ''}</b><small>${x.t ? hm(x.t) + ' 결제 · ' + (x.late ? '마감 뒤 주문' : '예전 주문') : '결제 시각이 없어서 못 불러와요'} · <span class="nw">${esc(x.id)}</span></small></span></label></li>`).join('')}</ul>${can.length ? '<button type="button" class="btn" id="ldmadd">고른 주문도 같이 불러오기</button>' : ''}` : ''); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#ldmadd'); if (!b) return; const ids = [...document.querySelectorAll('#ldmore [data-ldmo]:checked')].map(x => x.dataset.ldmo); if (!ids.length) { shareToast('같이 불러올 주문을 골라 주세요'); return; } if ($('c24go').disabled) return; b.disabled = true; c24Import(ids); });
 async function c24Load(day, slot, sync, add) {
   const msg = $('c24msg'), c = c24Cfg(), w = c24Window(day, c, slot);
   msg.className = 'msg'; msg.textContent = sync ? '다른 기기에서 불러온 주문을 받는 중…' : '카페24 배송준비중 주문을 가져오는 중…';
   const d = await c24Pick(day, slot, w, sync, add); c24More = sync ? null : d.more; try { ldMoreRender(); } catch (e) {}
+  if (!d.orders.length && !sync && c24Cur && c24Cur.day === day && c24Cur.slot === slot && srcRows && srcRows.length > 1) { userEdits = new Map(); srcKeys = []; edMode = false; srcRows = srcRows.slice(0, 1); runProcess(); }   // 다 보냈으면 표를 비워요 (집계 · 재고 기록은 그대로)
   if (!d.orders.length) { msg.className = 'msg'; msg.textContent = sync ? '이 시간에 결제된 주문이 없어요' : '이 시간에 결제된 배송준비중 주문이 없어요'; return null; }
   const rows = c24Rows(d.orders, day), fname = '카페24_' + day.replace(/-/g, '') + '_' + (slot === 'am' ? '오전' : '오후') + '.api';
   userEdits = new Map(); edMode = false;
@@ -17331,7 +17337,7 @@ async function c24Load(day, slot, sync, add) {
   }
   $('runmsg').textContent = '';
   runProcess();
-  if (!sync) histSaveUpload(srcRows, fname, { slot, day });
+  if (!sync) histSaveUpload(srcRows, fname, { slot, day, sent: d.sent && d.sent.length ? c24Rows(d.sent, day) : null });
   return d.orders.length;
 }
 async function c24Import(add) { add = Array.isArray(add) ? add : null;
@@ -17344,6 +17350,7 @@ async function c24Import(add) { add = Array.isArray(add) ? add : null;
     if (n && document.body.classList.contains('fbmode')) { const at = new Date().toISOString(); c24SyncSeen = at; try { localStorage.setItem('h5_c24seen', at); } catch (e) {} stockWrite(C24LAST, { kind: 'c24last', name: '__c24last', day, slot, n, at, by: retWho(), codes: (c24Got && c24Got.codes) || [], xs: (c24Got && c24Got.xs) || {} }).catch(() => {}); }
   } catch (e) { msg.className = 'msg err'; msg.textContent = e.message; if (e.code === 'not_connected' || e.code === 'expired') c24Status(); }
   finally { btn.disabled = false; }
+  try { Object.keys(hoL).forEach(k => { if (/^N/.test(k)) delete hoL[k]; }); ostLoad(true); } catch (e) {}   // 위 주문 처리 현황 숫자도 지금 것으로 (표와 어긋나지 않게)
 }
 // ---------- 다른 기기에서 불러온 주문 따라가기 ----------
 const C24LAST = 'c24last';
@@ -18306,7 +18313,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-24', items: [
-    { tab: 'run', t: '주문 불러오기는 배송준비중 주문만 가져와요', d: '그 시간에 결제됐어도 상품준비중 · 배송보류중이면 빼고, 몇 건 뺐는지 알려 줘요. 배송준비중인데 시간 밖에 결제된 주문은 아래 목록에서 골라 [고른 주문도 같이 불러오기]를 눌러요', q: '주문 불러오기' },
+    { tab: 'run', t: '주문 불러오기는 배송준비중 주문만 가져와요', d: '그 시간에 결제됐어도 상품준비중 · 배송보류중이거나 이미 배송중이면 빼고, 몇 건 뺐는지 알려 줘요. 배송준비중인데 시간 밖에 결제된 주문은 아래 목록에서 골라 [고른 주문도 같이 불러오기]를 눌러요', q: '주문 불러오기' },
     { tab: 'run', t: '정리 화면에서도 주문 처리 현황이 보여요', d: '주문 불러오기 바로 위에 입금전부터 배송중까지 6칸이 있어요. 칸을 누르면 주문 목록이 열리고, 같은 칸을 다시 누르면 닫혀요', q: '주문 처리 현황' } ] },
   { id: '2026-12-23', items: [
     { tab: 'home', t: '아래에 뜨는 알림이 색으로 구분돼요', d: '작은 동그라미가 펼쳐지며 알림이 떠요. 초록 ✓ 는 끝난 일, 주황 ! 는 한 번 더 확인, 빨강 ✕ 는 안 된 일이에요. 긴 글은 더 오래 보여요', q: 'To Do' },
