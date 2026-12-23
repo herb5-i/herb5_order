@@ -93,6 +93,7 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
   await tab('run'); await ck('#v-run [data-subgo=order]'); await ck('#ktbizadd'); await check('카톡/업체 등록', '#ktcard');
   await p.evaluate(async () => { $('ktb-name').value = '점검식당'; $('ktb-addr').value = '서울 용산구 이태원로 1'; $('ktbf').requestSubmit(); await new Promise(r => setTimeout(r, 200)); document.querySelector('.ktpaste').open = true; $('ktpt').value = '[점검식당] [오전 10:12] 로즈마리 2팩, 애플민트 100g 3개'; $('ktparse').click(); ktDays.push(isoDate(new Date(Date.now() + 7 * 864e5))); await $('ktgo').onclick(); const kb = document.querySelector('[data-ktin]'); if (kb) kb.click(); await new Promise(r => setTimeout(r, 200)); });
   await check('카톡/합치기', '#ktcard'); await p.evaluate(() => scrollTo(0, 0)); await check('카톡/주문정리 표', '#out');
+  await p.evaluate(() => { rxGo('x', false); xsD.regs.push({ r: '제주, 강릉, 울릉, 경기 광주', t: '!!!배편이라 서둘러 주세요 · 도착하면 바로 냉장고에 넣어 주세요!!!' }, { r: '', t: '' }); xsRender(); }); await check('정리/엑셀 설정', '#rxbox'); await p.evaluate(() => { xsD = null; rxGo('t', false); });
   // 폭 변화
   const wv = Object.entries(widths).filter(([, a]) => a.length > 1 && Math.max(...a) - Math.min(...a) > 2).map(([k, a]) => k + ' ' + a.join('/'));
   total += issues.length + wv.length + errs.length;
