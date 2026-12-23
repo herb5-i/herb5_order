@@ -5156,22 +5156,13 @@ html.dark .so-card{--so-amb:#f2b553;--so-amb2:rgba(242,181,83,.13);--so-red:#ff8
 @media(max-width:999px){#shipoff.m-off{display:none!important}}
 @media(max-width:760px){.sof-low{flex-wrap:wrap}.sof-acts{flex-direction:row;flex-wrap:wrap;width:100%}.sof-acts .so-btn{flex:1}}
 
-/* 재고 [완료] 버튼: 한 번 누르면 3초 뒤 반영 · 다시 누르면 취소 (2026-12-23 · 코드 sgDn* · 상태 .dn-cd 기다림 · .dn-busy 반영 중 · .dn-ok 완료) */
-#sgx-send.dn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:44px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-#sgx-send.dn .dn-l{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;pointer-events:none}
-#sgx-send.dn .dn-fx{position:absolute;pointer-events:none}
-#sgx-send.dn:is(.dn-busy,.dn-ok,.dn-cd){opacity:1!important;filter:none!important}
-#sgx-send.dn:is(.dn-busy,.dn-ok){cursor:default}
-#sgx-send.dn-cd{background:#39443e!important;border-color:transparent!important;color:#fff!important}
+/* 재고 [완료] 버튼: 한 번 누르면 3초 뒤 반영 · 다시 누르면 취소 (2026-12-23 · 코드 sgDn* · .dn-cd 기다림 · .dn-busy 반영 중) — 움직임 없음(사용자 요청 2026-12-24 '이 버튼에 모션 없애줘' · 색과 글자만 바뀌어요) */
+#sgx-send.dn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;white-space:nowrap;animation:none!important;transition:none!important;transform:none!important;scale:none!important;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#sgx-send.dn:is(.dn-busy,.dn-cd){opacity:1!important;filter:none!important}
+#sgx-send.dn-busy{cursor:default}
+#sgx-send.dn-cd{background:#39443e!important;border-color:transparent!important;color:#fff!important;font-size:13.5px}
 html.dark #sgx-send.dn-cd{background:#4b5850!important}
-#sgx-send.dn-cd .dn-fx{inset:0;background:rgba(255,255,255,.2);transform-origin:left;animation:dnDrain 3s linear forwards;animation-delay:var(--dnt,0ms)}
-#sgx-send.dn-cd .dn-t{font-size:13.5px}
-#sgx-send.dn-ok{animation:dnPop .42s cubic-bezier(.3,1.5,.5,1);animation-delay:var(--dnt,0ms)}
-.dn-ck{opacity:0;width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dnCk .34s ease-out forwards;animation-delay:calc(var(--dnt,0ms) + 140ms)}
-.dn-sp{width:16px;height:16px;flex:none;box-sizing:border-box;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:dnSpin .7s linear infinite}
-@keyframes dnCk{from{opacity:1}to{stroke-dashoffset:0;opacity:1}}@keyframes dnSpin{to{transform:rotate(360deg)}}@keyframes dnPop{0%{transform:scale(.95)}55%{transform:scale(1.04)}100%{transform:none}}@keyframes dnDrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-@media(max-width:360px){#sgx-send.dn{padding-left:8px;padding-right:8px;font-size:13.5px;letter-spacing:-.3px}#sgx-send.dn-cd .dn-t{font-size:12.5px}}
-@media(prefers-reduced-motion:reduce){#sgx-send.dn-ok,.dn-ck{animation-duration:.01s!important;animation-delay:0s!important}.dn-sp{animation-duration:1.6s}}
+@media(max-width:360px){#sgx-send.dn{padding-left:8px;padding-right:8px;font-size:13.5px;letter-spacing:-.3px}#sgx-send.dn-cd{font-size:12px;letter-spacing:-.4px}}
 </style>
 </head>
 <body>
@@ -14924,13 +14915,13 @@ function sgDoneHtml() { const L = sgList(), c = { in: 0, ret: 0, wst: 0, adj: 0 
     <label class="sgx-ded"><input type="checkbox" id="sgx-ded"${sgDed ? ' checked' : ''}> 완료할 때 재고에도 반영 <small>(조정은 늘 반영)</small></label>
     <div class="sgx-db"><button type="button" class="btn sm" data-sgclr${L.length ? '' : ' disabled'}>비우기</button>${sgDnBtn(L)}</div><p class="msg" id="sgx-msg"></p>`; }
 // 재고 [완료] = 한 번 누르면 3초 뒤 반영 · 그 사이 다시 누르면 취소 (사용자 요청 2026-12-23 미리보기 '완료 버튼 5가지'에서 5번 — 이 버튼만 confirmTap 두 번 누르기 대신 이렇게 해요)
-// 상태 sgDn: '' 보통 · cd 기다리는 중(누르면 취소) · busy 반영하는 중 · ok 완료했어요(1.7초). 다시 그려져도 움직임이 이어지게 지난 시간을 --dnt로 넘겨요
-let sgDn = '', sgDnAt = 0, sgCdT = null, sgDnOkT = null, sgCdSig = '';
+// 상태 sgDn: '' 보통 · cd 기다리는 중(누르면 취소) · busy 반영하는 중. 움직임 · 끝난 뒤 버튼의 '완료했어요'는 없어요(사용자 요청 2026-12-24 · 끝난 건 아래 알림 창으로만)
+let sgDn = '', sgCdT = null, sgCdSig = '';
 const SG_DN_CD = 3000, sgDnSig = () => JSON.stringify(sgList().map(e => [e.key, e.t, e.v, e.why || '']));
 function sgDnBtn(L) { const n = L.length, st = sgDn || (sgBusy ? 'busy' : '');
-  const lab = st === 'ok' ? '<svg class="dn-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg><span class="dn-t">완료했어요</span>' : st === 'busy' ? '<i class="dn-sp" aria-hidden="true"></i><span class="dn-t">반영하는 중…</span>' : st === 'cd' ? '<span class="dn-t">곧 반영해요 · 누르면 취소</span>' : `<span class="dn-t">${n ? n + '건 완료' : '완료'}</span>`;
-  return `<button type="button" class="btn pri dn${st ? ' dn-' + st : ''}" id="sgx-send" style="--dnt:-${st ? Math.max(0, Date.now() - sgDnAt) : 0}ms"${(n && !st) || st === 'cd' ? '' : ' disabled'}><i class="dn-fx" aria-hidden="true"></i><span class="dn-l">${lab}</span></button>`; }
-function sgDnSet(st) { sgDn = st; sgDnAt = Date.now(); clearTimeout(sgDnOkT); if (st === 'ok') sgDnOkT = setTimeout(() => { sgDn = ''; try { renderStock(); } catch (e) {} }, 1700); }
+  const lab = st === 'busy' ? '반영하는 중…' : st === 'cd' ? '3초 뒤 반영 · 누르면 취소' : n ? n + '건 완료' : '완료';
+  return `<button type="button" class="btn pri dn${st ? ' dn-' + st : ''}" id="sgx-send"${(n && !st) || st === 'cd' ? '' : ' disabled'}>${lab}</button>`; }
+function sgDnSet(st) { sgDn = st; }
 function sgDnStop(msg) { clearTimeout(sgCdT); sgCdT = null; if (sgDn === 'cd') { sgDnSet(''); renderStock(); if (msg) shareToast(msg); } }
 async function sgDnTap(btn) { if (sgDn === 'cd') return sgDnStop('취소했어요 · 아무것도 바뀌지 않았어요'); if (sgDn || sgBusy) return;
   if (!(await sgSend(btn, 'check'))) return; sgCdSig = sgDnSig(); sgDnSet('cd'); renderStock();
@@ -15131,7 +15122,7 @@ async function sgSend(btn, force) { const L = sgList(), m = $('sgx-msg'); if (!L
     const done = (k, t) => L.some(e => e.key === k && e.t === t);
     if (retIt.length || (retDoc().items || []).length) { const d = JSON.parse(JSON.stringify(retDoc())); d.items = (d.items || []).filter(r => !done(r.key, retTy(r))); if (retIt.length) d.sent = (d.sent || []).concat([{ id: rid('h'), at: now, day, by, deducted: ded, items: retIt }]).slice(-200); await retSave(d); }
     if (wstIt.length || (wstDoc().items || []).length) { const d = JSON.parse(JSON.stringify(wstDoc())); d.items = (d.items || []).filter(r => !done(r.key, 'wst')); if (wstIt.length) d.sent = (d.sent || []).concat([{ id: rid('h'), at: now, day, by, deducted: ded, items: wstIt }]).slice(-200); await wstSave(d); }
-    { const w = 750 - (Date.now() - sgDnAt); if (w > 0) await new Promise(r => setTimeout(r, w)); sgDnSet('ok'); }   // 반영 표시가 너무 빨리 지나가지 않게
+    sgDnSet('');
     sgBusy = false; clearTimeout(sgFT); sgFT = null; sgDirty.clear(); sgFailed = false; sgD = {}; sgSave(); renderStock(); shareToast(L.length + '건 완료했어요' + (skip.length ? ' · 재고에 없어서 반영 못 한 품목: ' + [...new Set(skip)].join(', ') : ''));
   } catch (er) { sgBusy = false; sgDnSet(''); renderStock(); const m2 = $('sgx-msg'); if (m2) { m2.className = 'msg err'; m2.textContent = '저장하지 못했어요: ' + ((er && er.message) || er); } } }
 function renderStock() {
@@ -18255,7 +18246,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 const H5_NEWS = [
   { id: '2026-12-23', items: [
     { tab: 'home', t: '아래에 뜨는 알림이 색으로 구분돼요', d: '작은 동그라미가 펼쳐지며 알림이 떠요. 초록 ✓ 는 끝난 일, 주황 ! 는 한 번 더 확인, 빨강 ✕ 는 안 된 일이에요. 긴 글은 더 오래 보여요', q: 'To Do' },
-    { tab: 'stock', t: '재고 [완료]는 한 번만 눌러요', d: '완료를 한 번 누르면 버튼이 어두워지며 3초를 세고, 그 뒤에 반영돼요. 잘못 눌렀으면 3초 안에 버튼을 다시 누르면 취소돼요. 끝나면 버튼에 ✓ 완료했어요가 떠요', q: '현재 재고' },
+    { tab: 'stock', t: '재고 [완료]는 한 번만 눌러요', d: '완료를 한 번 누르면 버튼이 어두워지며 3초를 세고, 그 뒤에 반영돼요. 잘못 눌렀으면 3초 안에 버튼을 다시 누르면 취소돼요. 끝나면 아래에 알림이 떠요', q: '현재 재고' },
     { tab: 'stock', t: '휴대폰에서 재고 제목 줄이 옆으로 밀리던 것을 고쳤어요', d: '입고 · 폐기를 적어 두면 생기는 「입고 · 반송 대기」 꼬리표 때문에 화면이 옆으로 밀렸어요. 이제 꼬리표가 아랫줄로 내려가요', q: '현재 재고' } ] },
   { id: '2026-12-22', items: [
     { tab: 'stock', t: '입고와 폐기를 같이 적어도 숫자가 안 사라져요', d: '재고 표에 입고 · 반송 · 폐기를 빠르게 이어 적으면 폐기 수량이 사라지던 문제를 고쳤어요. 인터넷이 끊겨 저장이 안 되면 적은 숫자를 그대로 두고 저절로 다시 저장해요', q: '현재 재고' },
