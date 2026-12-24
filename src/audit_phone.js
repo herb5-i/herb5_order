@@ -18,6 +18,7 @@ await go('품목별','home',['[data-mbost=N20]','[data-mbinc=i]']);
   await go('달력 정리','run:order','[data-mbcal=run]');
   await go('달력 집계','sum','[data-mbcal=sum]');
   await go('달력 이슈','issue','[data-mbcal=iss]');
+  for(const [n,q] of [['취소','[data-iccat=claim]'],['택배','[data-iccat=parcel]'],['품목','[data-iccat=item]']]){await p.evaluate(()=>{h5Mb.close();h5Mb.go('issue')});await p.waitForTimeout(200);await p.evaluate(q=>document.querySelector('#mb-il '+q).click(),q);await p.waitForTimeout(400);if(!await p.evaluate(()=>document.querySelector('#issModal').classList.contains('iss-m')))(R['이슈 창 '+n]=[]).push('안 열림');await check('휴대폰 이슈 창 '+n,'#issModal');await p.evaluate(()=>{const b=document.querySelector('#issModal [data-ipm]')||document.querySelector('#issModal [data-rwt]');b&&b.click()});await p.waitForTimeout(150);await check('휴대폰 이슈 창 '+n+' 고름','#issModal');await p.evaluate(()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})));await p.waitForTimeout(80);}
   await go('오프라인','sum','[data-mbshop]');
   await go('오프라인 기록','sum','[data-mbsx=sales]');
   await go('기간','home',['[data-mbost=ALL]','[data-mbsx=dates]']);

@@ -7323,13 +7323,13 @@ function issCardHtml(k, arr, full) {   // 상품 이슈 카드: 무슨 일 → �
   const nm = (w && w.receiver) || (cat === 'claim' ? claimWho(x) : '') || (o && o.payer) || '';
   const P = cat === 'claim' ? issClaimParse(x.text) : { st: '', ch: '', qty: '', why: '', rest: [] }, chN = P.ch || (o && o.order_place_name) || '';
   const why = cat === 'claim' ? [P.why, ...P.rest].filter(Boolean) : notes.map(v => v.text);
-  const ps = ipMap()[ipK(x.day, cat, it)], pill = ps && ps.m ? `<span class="ic-st done">${ps.m === '환불' ? '💳 환불함' : '🚚 재배송' + (ps.re ? ' ' + esc(ps.re) : '')}</span>` : '<span class="ic-st wait">처리 전</span>';
+  const ps = ipMap()[ipK(x.day, cat, it)], pill = ps && ps.m ? `<span class="ic-st done">${ps.m === '환불' ? '<i class="rw-e">💳 </i>환불함' : '<i class="rw-e">🚚 </i>재배송' + (ps.re ? '<i class="rw-e"> ' + esc(ps.re) + '</i>' : '')}</span>` : '<span class="ic-st wait">처리 전</span>';
   const head = `<div class="ic-top"><div class="ic-tl"><div class="ic-t1">${tag}<b${cat === 'parcel' ? ' class="nw"' : ''}>${esc(it)}</b>${P.qty ? `<span class="ic-qty">${esc(P.qty)}</span>` : ''}</div><div class="ic-t2">${chN ? `<span class="ic-ch ${issChCls(chN)}">${esc(chN)}</span>` : ''}${P.st ? `<span class="nw">${esc(P.st)}</span>` : ''}<span class="nw">${mon}${tm(x)}</span></div></div>${pill}</div>`;
   const whyH = why.length ? `<div class="ic-why"><small>${cat === 'parcel' ? '메모' : '사유'}</small>${why.map(t => `<p class="iss-ctx">${esc(t).replace(/\n/g, '<br>')}</p>`).join('')}</div>` : '';
   const tel = w && w.phone ? `<a class="nw" href="tel:${esc(String(w.phone).replace(/[^0-9+]/g, ''))}">${esc(w.phone)}</a>` : pv('');
   const cust = !oid ? '' : `<div><h4>손님</h4><div class="ic-who"><b>${nm ? esc(nm) : w && w.busy ? wait : '-'}</b>${n ? `<em class="iss-nth">${n === 1 ? '첫 주문' : n + '번째 주문'}</em>` : ''}</div>${w && w.off ? '' : `<div class="ic-ln">${ISS_IC.tel}<span>${tel}</span></div><div class="ic-ln">${ISS_IC.pin}<span>${w && w.address ? esc(w.address) : pv('')}</span></div>`}</div>`;
   const pay = o && o.payment != null ? `<div><span class="ic-amt">${issWon(o.payment)}</span> <span class="iss-kvw">${esc((o.payment_method_name || []).join(', '))}</span></div>` : cm && cm.err ? `<div class="iss-kvw">${esc(cm.err)}</div>` : (cm && cm.busy) || (!cm && on) ? `<div>${wait}</div>` : '';
-  const ordH = `<div><h4>주문</h4>${pay}${oid ? `<div class="ic-oid"><span class="nw">${esc(oid)}</span><button type="button" class="ic-cp" data-isscopy="${esc(oid)}" title="주문번호 복사" aria-label="주문번호 복사">${ISS_IC.copy}</button></div>` : cat === 'parcel' ? '<div class="iss-kvw">눌러서 [카페24에서 찾기]로 주문을 찾아요</div>' : ''}${trk ? `<div class="ic-ln">${ISS_IC.box}<span>${shipCo ? esc(shipCo) + ' ' : ''}<span class="nw">${esc(wbFmt(trk))}</span></span></div>` : ''}${pos ? `<div class="iss-kvw">${esc(pos)}</div>` : ''}</div>`;
+  const ordH = `<div><h4>주문</h4>${pay}${oid ? `<div class="ic-oid"><span class="nw">${esc(oid)}</span><button type="button" class="ic-cp" data-isscopy="${esc(oid)}" title="주문번호 복사" aria-label="주문번호 복사">${ISS_IC.copy}</button></div>` : cat === 'parcel' ? '<div class="iss-kvw">눌러서 [카페24에서 찾기]로 주문을 찾아요</div>' : ''}${trk ? `<div class="ic-ln">${ISS_IC.box}<span>${shipCo ? esc(shipCo) + ' ' : ''}<span class="nw">${esc(wbFmt(trk))}</span></span></div>` : ''}${pos ? `<div class="iss-kvw">${esc(pos)}</div>` : ''}${full && cat === 'claim' && !trk && x.ctype === '취소' && x.oid ? '<div class="iss-kvw ph-w">송장 전 취소 (아직 안 나감)</div>' : ''}</div>`;
   const mini = full ? '' : `<div class="ic-ml">${nm ? `<span>${ISS_IC.user}<b>${esc(nm)}</b></span>` : ''}${oid && w && (w.phone || w.busy) ? `<span>${ISS_IC.tel}${w.phone ? `<span class="nw">${esc(w.phone)}</span>` : wait}</span>` : ''}${trk ? `<span>${ISS_IC.box}<span class="nw">${esc(wbFmt(trk))}</span></span>` : ''}</div>`;
   return open + head + whyH + (cat === 'claim' && !full ? rwLines(x.day, cat, it) : '') + `<div class="ic-two${cust ? '' : ' one'}">${cust}${ordH}</div>` + mini + (phH || img ? `<div class="ic-pad iss-cft">${phH}${img}</div>` : '') + '</div>';
 }
@@ -7377,9 +7377,10 @@ function issKSeg(on) {   // 새 이슈 적기: 맨 위 [품목 이슈 | 택배 �
   b.querySelectorAll('[data-isskseg]').forEach(x => { const o = x.dataset.isskseg === issCat; x.classList.toggle('on', o); x.setAttribute('aria-selected', o); });
   const PC = issCat === 'parcel'; $('iss-mt').textContent = PC ? '택배 사고 적기' : '새 이슈 적기';
   $('iss-item').placeholder = PC ? '송장번호 · 송장 사진을 붙이면 자동으로 적어요' : '품목 (예: 로즈마리)'; $('iss-text').placeholder = PC ? '어떤 일이었는지 적어 주세요 (예: 상자 밑부분이 깨져서 옴)' : '어떤 이슈였는지 적어 주세요 (예: 잎 끝 갈변 · 3팩 교환)'; }
+const issWhyTx = t => { const P = issClaimParse(t); return [P.why, ...P.rest].filter(Boolean).join('\n') || '적힌 사유가 없어요'; };   // 휴대폰 처리 창: 쇼핑몰 · 주문번호 · 옵션은 위와 주문 칸에 있어서 사유만
 function renderIssList() {
   const arr = issModalItem ? issOfDay(issDay).filter(x => x.item === issModalItem).reverse() : [];
-  $('iss-list').innerHTML = arr.map(x => `<div class="iss-note ${issEditId === x.id ? 'editing' : ''}"><p>${x.cat === 'claim' ? `<b class="iss-who" style="display:block">${esc(claimWho(x) || '이름 모름')}</b>${claimPosLine(x) ? `<b class="iss-pos">${esc(claimPosLine(x))}</b>` : ''}<span style="display:block;height:6px"></span>` : ''}${esc(x.text).replace(/\n/g, '<br>')}</p>${x.cat === 'claim' && claimOid(x) ? `<div class="iss-cord" data-cord="${esc(claimOid(x))}|${esc(x.oic || '')}">${claimOrdHtml(claimOid(x), x.oic || '')}</div>` : ''}${x.ph && x.ph.length ? `<div class="iss-phs">${photoThumbs(x.ph)}</div>` : ''}<div class="iss-nf"><small>${esc(hhmm(x.at))}${x.by ? ' · ' + esc(x.by) : ''}</small><span><button class="ibtn sm" type="button" data-issedit="${x.id}" title="고치기" aria-label="고치기">${IC.edit}</button><button class="ibtn sm" type="button" data-issdel="${x.id}" title="지우기" aria-label="지우기">${IC.trash}</button></span></div></div>`).join('');
+  $('iss-list').innerHTML = arr.map(x => `<div class="iss-note ${issEditId === x.id ? 'editing' : ''}"><p>${x.cat === 'claim' ? `<b class="iss-who" style="display:block">${esc(claimWho(x) || '이름 모름')}</b>${claimPosLine(x) ? `<b class="iss-pos">${esc(claimPosLine(x))}</b>` : ''}<span class="iss-gap" style="display:block;height:6px"></span>` : ''}<span class="iss-raw">${esc(x.text).replace(/\n/g, '<br>')}</span>${x.cat === 'claim' ? `<span class="iss-why">${esc(issWhyTx(x.text)).replace(/\n/g, '<br>')}</span>` : ''}</p>${x.cat === 'claim' && claimOid(x) ? `<div class="iss-cord" data-cord="${esc(claimOid(x))}|${esc(x.oic || '')}">${claimOrdHtml(claimOid(x), x.oic || '')}</div>` : ''}${x.ph && x.ph.length ? `<div class="iss-phs">${photoThumbs(x.ph)}</div>` : ''}<div class="iss-nf"><small>${esc(hhmm(x.at))}${x.by ? ' · ' + esc(x.by) : ''}</small><span><button class="ibtn sm" type="button" data-issedit="${x.id}" title="고치기" aria-label="고치기">${IC.edit}</button><button class="ibtn sm" type="button" data-issdel="${x.id}" title="지우기" aria-label="지우기">${IC.trash}</button></span></div></div>`).join('');
   $('iss-list').classList.toggle('hidden', !arr.length); photoFill($('iss-list'));
   const PC = issCat === 'parcel'; $('iss-pimg').classList.toggle('hidden', !(PC && arr.length)); $('iss-pdir').classList.toggle('hidden', !(PC && arr.length));
   try { renderIssOrd(); } catch (e) {}
@@ -7431,7 +7432,7 @@ function renderIssOrd() {
   const box = $('iss-ord'); if (!box) return; const it = issModalItem;
   if (issCat !== 'parcel' || !it || issTrackNo(it).length < 8) { box.classList.add('hidden'); box.innerHTML = ''; return; }
   box.classList.remove('hidden'); const o = issOrdOf(it), st = issOrdTry.get(issTrackNo(it));
-  const again = `<button class="btn sm" type="button" id="iss-ordgo">${o ? '다시 찾기' : '카페24에서 찾기'}</button>`;
+  const again = `<button class="btn sm" type="button" id="iss-ordgo">${o ? '<i class="ph-w">주문 </i>다시 찾기' : '카페24에서 찾기'}</button>`;
   if (o) {   // 취소 · 반품 · 교환 카드와 같은 모양 (카페24 주문 화면처럼 표 · 결제 정보 · 결제수단)
     box.innerHTML = `<div class="iss-oh"><b>카페24 주문</b><span>이미지 저장 때 같이 들어가요 · 주문 ${esc(o.order_id)}${o.order_place_name ? ' · ' + esc(o.order_place_name) : ''}</span>${again}</div><div class="iss-cord" data-cord="${esc(o.order_id)}|">${claimOrdHtml(o.order_id, '')}</div>`; }
   else if (st === 'busy') box.innerHTML = '<div class="iss-oh"><b>카페24 주문</b><span>송장번호로 찾는 중…</span></div>';
@@ -7597,6 +7598,7 @@ function renderIssProc(force) { const box = $('iss-proc'); if (!box) return;
       <small class="ip-hint">${D.src === 'c24' && num ? '카페24에 이미 있는 송장이라 [저장]하면 여기에만 적어 둬요' : ipAdm() ? '직접 적은 송장은 [저장]하면 카페24 주문에 올리고 관리자 메모에도 남겨요' : '직접 적은 송장을 카페24에 올리는 건 관리자만 할 수 있어요 (지금은 여기에만 적어 둬요)'}</small>
       ${ipAsk ? `<div class="td-ask"><b>카페24 주문 ${esc(oid)}에 송장 ${esc(num)}을 올릴까요?</b><small>카페24 송장 칸에 올리고 관리자 메모에도 남겨요.</small><div class="td-da"><button type="button" class="btn iczno" data-ipno="1">취소</button><button type="button" class="btn pri iczno" data-ipyes="1"${ipPosting ? ' disabled' : ''}>${ipPosting ? '올리는 중…' : '올리기'}</button></div></div>` : ''}
       ${ipErr ? `<p class="msg err">${esc(ipErr)}</p>` : ''}</div>`;
+  if (!ipAsk && (reOn ? !!oid : D.m !== (s.m || ''))) h += '<button type="button" class="btn pri ip-sv" data-ipsv="1">저장</button>';   // 휴대폰만 보여요 (맨 아래 [저장]과 같은 일)
   if (box._h !== h || !box.innerHTML) { box.innerHTML = h; box._h = h; } box.classList.remove('hidden'); }
 async function ipFind() { const oid = ipOid(); if (!oid) return; ipBusy = true; ipErr = ''; renderIssProc(true);
   const L = [], add = (no, c, tag) => { no = String(no || '').replace(/[^0-9A-Za-z]/g, ''); if (no.length < 8 || L.some(x => x.no === no)) return; L.push({ no, c: c || '', tag }); };
@@ -7613,8 +7615,8 @@ async function ipSave() { const k = ipK(), s = ipMap()[k] || {}, D = ipDr, who =
       else if (ipAdm()) { if (num.length < 8) { ipErr = '송장번호를 확인해 주세요'; renderIssProc(true); return false; } ipAsk = true; ipErr = ''; renderIssProc(true); return false; }
       else await ipWrite(k, { m: '재배송', re: num, via: 'local', at, by: who });
     } else await ipWrite(k, D.m ? Object.assign({}, s, { m: D.m, at, by: who }) : null);
-    ipKey = ''; renderIssProc(true); renderIssue(); if (m) { m.className = 'msg ok'; m.textContent = '처리를 저장했어요'; } return true;
-  } catch (e) { if (m) { m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + (e.message || e); } return false; } }
+    ipKey = ''; renderIssProc(true); renderIssue(); if (m) { m.className = 'msg ok'; m.textContent = '처리를 저장했어요'; } if (document.body.classList.contains('mbx-on')) shareToast('처리를 저장했어요'); return true;
+  } catch (e) { if (m) { m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + (e.message || e); } if (document.body.classList.contains('mbx-on')) shareToast('저장하지 못했어요: ' + (e.message || e)); return false; } }
 async function ipPost() { const k = ipK(), num = ipTrk().replace(/[^0-9A-Za-z]/g, ''), oid = ipOid(); ipPosting = true; ipErr = ''; renderIssProc(true);
   try { const d = await c24Call('/reship', { method: 'POST', body: JSON.stringify({ order_id: oid, tracking_no: num, shipping_company_code: String(c24Cfg().carrier || ''), kind: issCat === 'parcel' ? '택배사고' : '반품·교환' }) });
     await ipWrite(k, { m: '재배송', re: (d.carrier ? d.carrier + ' ' : '') + num, via: d.shipOk ? 'up' : 'memo', at: new Date().toISOString(), by: saleMe() });
@@ -7622,6 +7624,7 @@ async function ipPost() { const k = ipK(), num = ipTrk().replace(/[^0-9A-Za-z]/g
   catch (e) { ipPosting = false; ipErr = /404|찾지 못한 경로|Not Found|not_found/i.test(String(e.code || '') + String(e.message || e)) ? '새 worker.js를 Cloudflare에 붙여 넣어 배포해야 올릴 수 있어요' : String(e.message || e); renderIssProc(true); } }
 document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('#iss-proc')) return; let b;
   if ((b = e.target.closest('[data-ipm]'))) { ipDr.trk = ipTrk(); ipDr.m = ipDr.m === b.dataset.ipm ? '' : b.dataset.ipm; ipAsk = false; ipErr = ''; renderIssProc(true); if (ipDr.m === '재배송') setTimeout(() => { const i = $('iss-trk'); if (i && !i.value) i.focus(); }, 30); return; }
+  if (e.target.closest('[data-ipsv]')) { if (ipDr.m === '재배송' && !(ipMap()[ipK()] || {}).re && !ipTrk().replace(/[^0-9A-Za-z]/g, '') && !ipChanged()) { ipErr = '재배송 송장번호를 적어 주세요'; renderIssProc(true); return; } $('iss-form').requestSubmit(); return; }
   if (e.target.closest('[data-ipfind]')) { ipDr.trk = ipTrk(); ipFind(); return; }
   if ((b = e.target.closest('[data-ipuse]'))) { ipDr.trk = b.dataset.ipuse; ipDr.c = b.dataset.ipc || ''; ipDr.src = 'c24'; ipAsk = false; renderIssProc(true); return; }
   if (e.target.closest('[data-ipno]')) { ipAsk = false; renderIssProc(true); return; }
@@ -7644,13 +7647,13 @@ function rwState(r) { const sent = (r.t === 'wst' ? wstDoc().sent : retDoc().sen
   if (sent.some(h => String(h.at || '') >= String(r.at || '') && (h.items || []).some(i => (i.key === r.key || i.key === stkNow(r.key)) && (r.t === 'wst' || retTy(i) === 'ret')))) return 'done';
   return rwPend(stkNow(r.key), r.t) > 0 ? 'wait' : 'gone'; }
 function rwLines(day, cat, it) { if (cat === 'parcel') return ''; const R = rwRecs(day, cat, it); if (!R.length) return '';
-  return `<div class="ic-rw">${R.map(r => { const st = rwState(r); return `<div class="${r.t}"><span>${r.t === 'ret' ? '↩ 반송' : '🗑 폐기'} <span class="nw">${esc(stkShow(r.unit, r.v))}</span>${r.why ? ' · ' + esc(r.why) : ''}</span><em>${st === 'done' ? '✓ 재고 반영됨' : st === 'wait' ? '재고 대기' : '대기에서 빠짐'}</em>${st === 'wait' ? `<button type="button" class="iczno" data-rwundo="${esc(r.id)}" data-rwday="${esc(day)}" data-rwcat="${esc(cat)}" data-rwit="${esc(it)}">빼기</button>` : ''}</div>`; }).join('')}</div>`; }
+  return `<div class="ic-rw">${R.map(r => { const st = rwState(r); return `<div class="${r.t}"><span><i class="rw-e">${r.t === 'ret' ? '↩' : '🗑'} </i>${r.t === 'ret' ? '반송' : '폐기'} <span class="nw">${esc(stkShow(r.unit, r.v))}</span>${r.why ? ' · ' + esc(r.why) : ''}</span><em>${st === 'done' ? '✓ 재고 반영됨' : st === 'wait' ? '재고 대기' : '대기에서 빠짐'}</em>${st === 'wait' ? `<button type="button" class="iczno" data-rwundo="${esc(r.id)}" data-rwday="${esc(day)}" data-rwcat="${esc(cat)}" data-rwit="${esc(it)}">빼기</button>` : ''}</div>`; }).join('')}</div>`; }
 function renderIssRw(force) { const box = $('iss-rw'); if (!box) return;
   if (!rwOn()) { box.classList.add('hidden'); box.innerHTML = ''; box._h = ''; rwDr.k = ''; return; }
   if (!force && box.contains(document.activeElement) && /INPUT|SELECT/.test(document.activeElement.tagName)) return;
   const k = rwK(issDay, issCat || 'item', issModalItem); if (rwDr.k !== k) { const m = rwStockOf(issModalItem); rwDr = { k, t: '', key: m.x ? m.x.key : '', exact: m.exact, q: '', why: '잎 시듦', etc: '', busy: false, err: '' }; }
   const D = rwDr, C = stkCompute().items, x = C.find(i => i.key === D.key), u = x ? sgUnit(x) : '', left = x && x.cur !== null ? Math.round((x.cur - rwPend(x.key, 'ret') - rwPend(x.key, 'wst')) * 1000) / 1000 : null;
-  let h = `<div class="rw-h"><b>재고</b><div class="rw-seg" role="group" aria-label="반송 · 폐기">${[['ret', '↩ 반송'], ['wst', '🗑 폐기']].map(([t, n]) => `<button type="button" class="${t}${D.t === t ? ' on' : ''} iczno" data-rwt="${t}" aria-pressed="${D.t === t}">${n}</button>`).join('')}</div></div>`;
+  let h = `<div class="rw-h"><b>재고</b><div class="rw-seg" role="group" aria-label="반송 · 폐기">${[['ret', '<i class="rw-e">↩ </i>반송'], ['wst', '<i class="rw-e">🗑 </i>폐기']].map(([t, n]) => `<button type="button" class="${t}${D.t === t ? ' on' : ''} iczno" data-rwt="${t}" aria-pressed="${D.t === t}">${n}</button>`).join('')}</div></div>`;
   h += rwLines(issDay, issCat || 'item', issModalItem);
   if (D.t) { const nm = D.t === 'ret' ? '반송' : '폐기';
     h += `<div class="rw-f"><label for="rw-k">품목</label><div class="rw-r">${C.length ? `<select id="rw-k" aria-label="재고 품목">${D.key ? '' : '<option value="">재고 품목 고르기</option>'}${C.map(i => `<option value="${esc(i.key)}"${i.key === D.key ? ' selected' : ''}>${esc(i.key)}</option>`).join('')}</select>` : '<small>재고 품목이 없어요</small>'}${x ? `<small>지금 ${left === null ? '재고 미입력' : esc(stkShow(u, left))}${rwPend(x.key, 'ret') + rwPend(x.key, 'wst') > 0 ? ' (대기 뺀 값)' : ''}</small>` : ''}</div>
@@ -18719,6 +18722,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-25', items: [
+    { tab: 'issue', t: '휴대폰 이슈 처리 창을 새로 정리했어요', d: '이슈를 누르면 환불 · 재배송이 맨 위에 있고, 고르면 바로 아래에 저장 버튼이 나와요. 여러 번 나오던 사유 · 이름 · 송장번호는 한 번만 보여요', q: '이슈 관리' },
     { tab: 'issue', t: '휴대폰의 빨간 숫자가 어디 것인지 보여요', d: '[전체]를 누르면 이슈 관리 줄에 같은 숫자가 떠요. 이슈 화면을 열면 숫자가 지워지고, 그 뒤로는 새로 들어온 이슈만 세요. 처리 전 표시는 그대로예요', q: '이슈 관리' },
     { tab: 'run', t: '배송 불가 주문이 있을 때 줄이 어긋나던 것을 고쳤어요', d: '배송 불가 주문이 있으면 경고의 줄 번호가 다른 분을 가리키고, 수령인별 표에서 다른 분이 빠지기도 했어요. 이제 주문정리와 수령인별이 늘 같은 순서이고, 배송 불가 줄은 두 표 모두 맨 위에 있어요', q: '결과 · 내려받기' },
     { tab: 'run', t: '주문정리 표도 엑셀 모양이 됐어요', d: '컴퓨터에서 주문상품명, 옵션, 수량, 수령인, 예보기온, 주소, 비고, 주문번호 순으로 보여요. 칸을 누르거나 끌어서 고르고 Ctrl+C로 복사할 수 있어요. 내려받는 엑셀의 칸 순서는 그대로예요', q: '결과 · 내려받기' },
@@ -22752,6 +22756,39 @@ body.mbx-on[data-mbk=ord] #mb-pg{touch-action:pan-y;overflow-x:hidden}
 .n-tabs.st{position:relative}.n-tabs.st .on{border-color:transparent!important}.n-tu{position:absolute;left:0;bottom:0;width:0;height:3px;border-radius:3px;background:var(--gr);pointer-events:none}
 #mb-ol{position:relative}.swp #mb-ol{will-change:transform}.swp,.swp *{user-select:none;-webkit-user-select:none}.n-swp{position:absolute;top:0;width:100%;pointer-events:none}
 body.mbx-on.mbx-on .n-dts label{min-width:0}body.mbx-on.mbx-on .n-dts input{width:100%;min-width:0}@media (max-width:359px){body.mbx-on.mbx-on .n-dts{grid-template-columns:minmax(0,1fr);flex-direction:column}}
+/* 이슈 처리 창 (휴대폰만 · 사용자 요청 2026-12-25): 무엇 → 처리 → 사유 → 손님 · 주문 → 재고 → 더 적기 · 같은 내용은 한 번만 */
+.iss-why,.ip-sv{display:none}.rw-e,.ph-w{font-style:normal}.ph-w{display:none}body.mbx-on #issModal.iss-m .ph-w{display:inline}
+body.mbx-on #issModal.iss-m .iss-mbox{display:flex;flex-direction:column;gap:14px;padding-left:18px!important;padding-right:18px!important}
+body.mbx-on #issModal.iss-m .iss-mbox>*{flex:none;margin:0}
+body.mbx-on #issModal.iss-m .iss-mh{order:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+body.mbx-on #issModal.iss-m .iss-mh>div:first-child{display:contents}
+body.mbx-on #issModal.iss-m .iss-mhb{grid-column:2;grid-row:1}
+body.mbx-on #issModal.iss-m .iss-mh h2{grid-column:1/-1;grid-row:2;margin:0!important;overflow-wrap:anywhere}
+body.mbx-on #issModal.iss-m p.iss-dk{margin:0;color:var(--mute)!important;font-weight:600}
+body.mbx-on #issModal.iss-m .iss-det:not(.hidden),body.mbx-on #issModal.iss-m .iss-card.iss-full{display:contents}
+body.mbx-on #issModal.iss-m .ic-top{order:2;flex:none;margin-top:-8px;padding:0;border:0;background:none;align-items:center}
+body.mbx-on #issModal.iss-m .ic-tl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+body.mbx-on #issModal.iss-m .ic-t1>b,body.mbx-on #issModal.iss-m .k-i .ic-top,body.mbx-on #issModal.iss-m .iss-full .ic-why,body.mbx-on #issModal.iss-m .iss-note :is(.iss-who,.iss-pos,.iss-gap,.iss-why~.iss-raw),body.mbx-on #issModal.iss-m .iss-note .iss-raw:has(~.iss-why),body.mbx-on #issModal.iss-m .k-p .ic-two.one,body.mbx-on #issModal.iss-m .rw-e{display:none!important}
+body.mbx-on #issModal.iss-m .iss-why{display:block}
+body.mbx-on #issModal.iss-m :is(.ic-t1,.ic-t2){display:contents;font-size:13.5px}body.mbx-on #issModal.iss-m .ic-t2>.nw{font-size:13.5px}body.mbx-on #issModal.iss-m .ic-t2>.nw:last-child{display:none}
+body.mbx-on #issModal.iss-m .iss-proc:not(.hidden){order:3;padding:0;border:0}
+body.mbx-on #issModal.iss-m :is(.ip-h,.rw-h){flex-wrap:nowrap}
+body.mbx-on #issModal.iss-m :is(.ip-h,.rw-h)>b{flex:none;color:var(--mute);font-weight:600}
+body.mbx-on #issModal.iss-m :is(.ip-seg,.rw-seg){flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.mbx-on #issModal.iss-m :is(.ip-seg,.rw-seg) button{min-width:0;height:48px;padding:0;border-radius:14px;font-size:15.5px}
+body.mbx-on #issModal.iss-m .ip-seg button.on{background:var(--gr);border-color:var(--gr);color:#fff}
+body.mbx-on #issModal.iss-m .ip-sv{display:flex;align-items:center;justify-content:center;width:100%;height:48px}
+body.mbx-on #issModal.iss-m .ip-row{flex-wrap:wrap}body.mbx-on #issModal.iss-m .ip-row>*{flex:1 1 100%;width:100%;min-height:46px}body.mbx-on #issModal.iss-m .ip-row .btn{background:var(--fld)!important;justify-content:center}
+body.mbx-on #issModal.iss-m .iss-list{order:4;display:flex;flex-direction:column;gap:8px;max-height:none;overflow:visible}body.mbx-on #issModal.iss-m .iss-list.hidden{display:none}
+body.mbx-on #issModal.iss-m .iss-note{margin:0;border:0;background:var(--fld)}body.mbx-on #issModal.iss-m .iss-note p{font-size:15.5px}
+body.mbx-on #issModal.iss-m .ic-two{order:5;flex:none;margin:0;border-color:var(--line)}body.mbx-on #issModal.iss-m .ic-two>div+div{border-color:var(--line)}
+body.mbx-on #issModal.iss-m .iss-kvw{font-size:14px}
+body.mbx-on #issModal.iss-m :is(.ic-two,.ic-two>div){grid-template-columns:minmax(0,1fr)}body.mbx-on #issModal.iss-m .ic-two{overflow-wrap:anywhere}body.mbx-on #issModal.iss-m .ic-two>div+div{border-left:0;border-top:1px solid var(--line)}body.mbx-on #issModal.iss-m .ic-ln>span{min-width:0}body.mbx-on #issModal.iss-m .ip-ok{margin:0}
+body.mbx-on #issModal.iss-m .iss-ord{order:6;border:0;background:var(--fld)}
+body.mbx-on #issModal.iss-m .iss-oh span{flex:1 0 100%}body.mbx-on #issModal.iss-m .iss-oh .btn{flex:1 0 100%;min-height:44px;justify-content:center}
+body.mbx-on #issModal.iss-m .iss-ord:has(.iss-cord){padding:0;background:none}body.mbx-on #issModal.iss-m .iss-ord:has(.iss-cord) .iss-oh>:is(b,span){display:none}body.mbx-on #issModal.iss-m .iss-ord:has(.iss-cord) .btn{background:var(--fld)!important}
+body.mbx-on #issModal.iss-m .iss-rw:not(.hidden){order:7;padding:0;border:0}
+body.mbx-on #issModal.iss-m .iss-form{order:8}body.mbx-on #issModal.iss-m .iss-form textarea{height:74px;min-height:74px}
 </style>
 <script id="mbx-js">
 {
