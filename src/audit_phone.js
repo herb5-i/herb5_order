@@ -44,6 +44,7 @@ await go('품목별','home',['[data-mbost=N20]','[data-mbinc=i]']);
   await p.evaluate(()=>document.querySelector('[data-incv=item]')?.click());
   await go('바꾼 기록','stock:sale','[data-mbact=salelog]');
   await p.evaluate(()=>document.querySelector('[data-mbback]')?.click());
+  for (const V of ['1.1', '1.0', '']) { await p.evaluate(() => h5Mb.close()); await p.evaluate(() => h5Mb.go('crm:ai')); await p.waitForTimeout(200); await p.evaluate(V => { phSt = Object.assign(phSt, { app: { name: '아주 긴 이름의 가게 갤럭시 노트 20 울트라', seen: new Date().toISOString(), v: V, off: V === '1.0', bad: V === '1.0' ? 'sms,call' : '' }, hook: true, sentToday: 123, at: Date.now(), items: [{ id: 1, t: 'sms', n: '01000001234', m: '예시 문자예요 언제 도착하나요? 예시 문자예요 언제 도착하나요?', at: new Date().toISOString() }, { id: 2, t: 'call', n: '0200001234', m: '', at: new Date().toISOString() }] }); csdRo = true; csdPhO = true; csdPh = 'and'; csdRender(); if (!V) { phSt.app = null; phSt.hook = false; csdRender(); } }, V); await p.waitForTimeout(150); await ck('휴대폰 연결 ' + (V || '전')); }   // 문자 앱 연결 칸 (2026-12-25)
   await go('메뉴','home','[data-mbmenu]');
 
 return Object.entries(R); };
