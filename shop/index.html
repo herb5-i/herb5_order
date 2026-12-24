@@ -4233,13 +4233,20 @@ html{scrollbar-gutter:stable}
 .bsm-cl{align-items:center;gap:8px}.bsm-wd{margin-right:auto;font-size:13.5px;font-weight:700;min-width:0}.bsm-wd small{font-weight:400;color:var(--mute);margin-left:4px;font-size:12.5px;white-space:nowrap}
 .bsm-gh{display:flex;align-items:baseline;gap:8px;padding:8px 10px;margin-top:8px;background:var(--soft);border-radius:10px;font-size:14px}.bsm-gh b{font-weight:700}.bsm-gh span{font-size:12.5px;color:var(--mute)}.bsm-gh em,.bsm-r .ad em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}.bsm-gh em{margin-left:4px;font-weight:700}
 .bsm-rows>.bsm-gh:first-child{margin-top:6px}
+.bsm-l.pk .ck{display:flex;align-items:center;gap:5px;align-self:stretch;cursor:pointer;margin:0;font-weight:400}.bsm-l.pk .ck input{width:18px;height:18px;margin:0;flex:none;box-shadow:none;background:none;accent-color:var(--acc);cursor:pointer}.bsm-l.pk .ck i{font-style:normal;white-space:nowrap}.bsm-l.pk .bsm-rh{align-items:center}.bsm-l.pk .bsm-rh>*{line-height:18px}.bsm-l.pk .bsm-r{cursor:pointer}.bsm-l.pk .bsm-r.bad{cursor:default}.bsm-l.pk .bsm-r:has(input:checked){background:var(--acc2)}
+.bsm-l.pk :is(.bsm-rh,.bsm-r){grid-template-columns:50px minmax(56px,1fr) 124px 56px}
+.bsm-pk{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.bsm-pk:not(:empty){margin-top:10px}.bsm-pk .btn{min-height:42px;white-space:nowrap}
 #crm-sms .wa .bsm-rh,#crm-sms .wa .bsm-r{grid-template-columns:26px minmax(52px,70px) 132px minmax(66px,.9fr) minmax(0,2fr) 34px}
+#crm-sms .wa.pk .bsm-rh,#crm-sms .wa.pk .bsm-r{grid-template-columns:50px minmax(52px,70px) 132px minmax(66px,.9fr) minmax(0,2fr) 34px}
 .bsm-r .ex,.bsm-rh .ex{display:contents}.bsm-r .ad{font-size:13.5px;min-width:0}.bsm-r .ad small{color:var(--mute);font-size:12px;white-space:nowrap}.bsm-r .ad em{color:var(--mute);font-size:12.5px}
 .bsm-r .it{font-size:13.5px;line-height:1.45;min-width:0;overflow-wrap:anywhere;padding:5px 0}.bsm-r .it b{font-weight:700}.bsm-r .it .i1{display:block}
 @container (max-width:560px){#crm-sms .bsm-grid{grid-template-columns:minmax(0,1fr)}
 #crm-sms .wa .bsm-rh,#crm-sms .wa .bsm-r{grid-template-columns:24px minmax(0,1fr) 112px 34px}#crm-sms .wa .bsm-rh .ex{display:none}#crm-sms .wa .bsm-r{padding-top:6px;padding-bottom:6px;row-gap:1px}
 #crm-sms .wa .bsm-r .ex{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:start;grid-column:2/-1;grid-row:2;font-size:13px;line-height:1.45}#crm-sms .wa .bsm-r .ad{font-weight:600;font-size:13px}#crm-sms .wa .bsm-r .it{padding:0;font-size:13px;color:var(--mute)}}
 @container (max-width:860px){#crm-sms .bsm-grid{grid-template-columns:minmax(0,1fr)}}
+body.mbx-on .bsm-l.pk .bsm-rh .ck i{display:none}
+@container (max-width:560px){#crm-sms .bsm-l.pk .bsm-rh,#crm-sms .bsm-l.pk .bsm-r{grid-template-columns:44px minmax(0,1fr) 108px 28px}.bsm-l.pk .ck{gap:4px}.bsm-l.pk .bsm-rh .ck i{display:none}.bsm-pk .btn{flex:1 1 auto}}
+@container (max-width:310px){#crm-sms .bsm-l.pk .bsm-rh,#crm-sms .bsm-l.pk .bsm-r{grid-template-columns:24px minmax(0,1fr) 108px 28px}.bsm-l.pk .ck i{display:none}}
 @media(max-width:767px){#crm-sms .bsm-rows{max-height:440px}}
 .bsm-tpn{font:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1.5px dashed var(--line2);border-radius:16px;background:none;color:var(--acc);cursor:pointer}.bsm-tpn:disabled{opacity:.45;cursor:not-allowed}@media(hover:hover){.bsm-tpn:not(:disabled):hover{background:var(--soft)}}
 .bsm-gr{flex:none;display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.bsm-gr.on{border-color:var(--acc);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
@@ -7904,7 +7911,7 @@ function issRowHtml(k, arr) {   // 접힌 카드 한 줄 (사용자 요청 2026-
   if (cat === 'claim') { const P = issClaimParse(x.text); qty = P.qty; ch = P.ch; sum = [P.why || P.rest[0] || '', P.st].filter(Boolean).join(' · '); }
   else sum = (notes[0] ? notes[0].text : '').replace(/\s+/g, ' ');
   if (ph) sum += (sum ? ' · ' : '') + '사진 ' + ph;
-  const ps = cat === 'item' ? null : ipMap()[ipK(x.day, cat, it)], pill = cat === 'item' ? '<span class="ic-st ir-nost" aria-hidden="true"></span>' : ps && ps.m ? `<span class="ic-st done">${ps.m === '환불' ? '환불함' : '재배송'}</span>` : '<span class="ic-st wait">처리 전</span>';
+  const ps = cat === 'item' ? null : ipGet(x), pill = cat === 'item' ? '<span class="ic-st ir-nost" aria-hidden="true"></span>' : ps && ps.m ? `<span class="ic-st done">${ipNm(ps.m)}</span>` : '<span class="ic-st wait">처리 전</span>';
   const last = arr.map(v => v.at || '').sort().pop();
   return `<div class="iss-card ir k-${kk}${issSel === k ? ' sel' : ''}" role="button" tabindex="0" data-isscard="${esc(k)}" data-iccat="${cat}" data-icitem="${esc(it)}" data-icday="${x.day}"><span class="ir-k">${esc(kt)}</span><span class="ir-m"><span class="ir-t"><b>${esc(it)}</b>${qty ? `<span class="ic-qty">${esc(qty)}</span>` : ''}${ch ? `<span class="ic-ch ${issChCls(ch)}">${esc(ch)}</span>` : ''}</span><span class="ir-s">${sum ? esc(sum) : '&nbsp;'}</span></span>${pill}<span class="ir-tm nw">${esc(hhmm(last))}</span><span class="ir-go" aria-hidden="true">›</span></div>`;
 }
@@ -7956,7 +7963,7 @@ function issCardHtml(k, arr, full) {   // 상품 이슈 카드: 무슨 일 → �
   const nm = (w && w.receiver) || (cat === 'claim' ? claimWho(x) : '') || (o && o.payer) || '';
   const P = cat === 'claim' ? issClaimParse(x.text) : { st: '', ch: '', qty: '', why: '', rest: [] }, chN = P.ch || (o && o.order_place_name) || '';
   const why = cat === 'claim' ? [P.why, ...P.rest].filter(Boolean) : notes.map(v => v.text);
-  const ps = ipMap()[ipK(x.day, cat, it)], pill = ps && ps.m ? `<span class="ic-st done">${ps.m === '환불' ? '<i class="rw-e">💳 </i>환불함' : '<i class="rw-e">🚚 </i>재배송' + (ps.re ? '<i class="rw-e"> ' + esc(ps.re) + '</i>' : '')}</span>` : '<span class="ic-st wait">처리 전</span>';
+  const ps = ipGet(x), pill = ps && ps.m ? `<span class="ic-st done">${ps.m === '처리완료' ? '처리완료' : ps.m === '환불' ? '<i class="rw-e">💳 </i>환불함' : '<i class="rw-e">🚚 </i>재배송' + (ps.re ? '<i class="rw-e"> ' + esc(ps.re) + '</i>' : '')}</span>` : '<span class="ic-st wait">처리 전</span>';
   const head = `<div class="ic-top"><div class="ic-tl"><div class="ic-t1">${tag}<b${cat === 'parcel' ? ' class="nw"' : ''}>${esc(it)}</b>${P.qty ? `<span class="ic-qty">${esc(P.qty)}</span>` : ''}</div><div class="ic-t2">${chN ? `<span class="ic-ch ${issChCls(chN)}">${esc(chN)}</span>` : ''}${P.st ? `<span class="nw">${esc(P.st)}</span>` : ''}<span class="nw">${mon}${tm(x)}</span></div></div>${pill}</div>`;
   const whyH = why.length ? `<div class="ic-why"><small>${cat === 'parcel' ? '메모' : '사유'}</small>${why.map(t => `<p class="iss-ctx">${esc(t).replace(/\n/g, '<br>')}</p>`).join('')}</div>` : '';
   const tel = w && w.phone ? `<a class="nw" href="tel:${esc(String(w.phone).replace(/[^0-9+]/g, ''))}">${esc(w.phone)}</a>` : pv('');
@@ -8212,18 +8219,24 @@ const ipOn = () => (issCat === 'claim' || issCat === 'parcel') && !!issModalItem
 const ipK = (day, cat, it) => (day || issDay) + '|' + (cat || issCat) + '|' + (it || issModalItem);
 function ipOid() { if (issCat === 'parcel') { const o = issOrdOf(issModalItem); return o ? String(o.order_id || '') : ''; }
   const x = issOfDay(issDay).find(v => v.item === issModalItem && v.cat === 'claim' && claimOid(v)); return x ? claimOid(x) : ''; }
+// 카페24에서 취소 · 반품 · 교환이 '완료'된 건은 저절로 처리완료 (사용자 요청 2026-12-25) · 카페24 상태 C4x · R4x · E4x · 직접 적은 처리(환불 · 재배송)가 있으면 그게 먼저
+const IP_M = ['환불', '재배송', '처리완료'], ipNm = m => m === '환불' ? '환불함' : m;
+const ipAuto = x => !!x && x.cat === 'claim' && (x.cst ? /^[CRE]4/.test(x.cst) : /^(취소|반품|교환) 완료/.test(x.text || ''));
+const ipGet = x => { const s = ipMap()[ipK(x.day, x.cat || 'item', x.item)]; return s && s.m ? s : ipAuto(x) ? { m: '처리완료', auto: 1 } : s; };
+const ipAutoW = () => { if (issCat !== 'claim') return false; const L = issOfDay(issDay).filter(v => v.item === issModalItem && v.cat === 'claim'); return L.length > 0 && L.every(ipAuto); };   // 지금 연 창
 const ipTrk = () => { const t = $('iss-trk'); return t ? t.value : (ipDr ? ipDr.trk : ''); };
-function ipChanged() { if (!ipOn() || !ipDr) return false; const s = ipMap()[ipK()] || {}; return (ipDr.m || '') !== (s.m || '') || (ipDr.m === '재배송' && !s.re && !!ipTrk().replace(/[^0-9A-Za-z]/g, '')); }
-function ipBadge(day, cat, it) { const s = ipMap()[ipK(day, cat, it)]; if (!s || !s.m) return ''; return `<span class="ip-bd">${s.m === '환불' ? '💳 환불' : '🚚 재배송' + (s.re ? ' ' + esc(s.re) : '')}</span>`; }
+function ipChanged() { if (!ipOn() || !ipDr) return false; const s = ipMap()[ipK()] || {}; return (ipDr.m || '') !== (s.m || (ipAutoW() ? '처리완료' : '')) || (ipDr.m === '재배송' && !s.re && !!ipTrk().replace(/[^0-9A-Za-z]/g, '')); }
+function ipBadge(day, cat, it) { const s = ipMap()[ipK(day, cat, it)]; if (!s || !s.m) return ''; return `<span class="ip-bd">${s.m === '처리완료' ? '✓ 처리완료' : s.m === '환불' ? '💳 환불' : '🚚 재배송' + (s.re ? ' ' + esc(s.re) : '')}</span>`; }
 async function ipWrite(k, v) { const map = Object.assign({}, ipMap()); if (v) map[k] = v; else delete map[k];
   const ks = Object.keys(map); if (ks.length > 600) ks.sort((a, b) => String(map[a].at || '').localeCompare(String(map[b].at || ''))).slice(0, ks.length - 600).forEach(x => delete map[x]);
   await stockWrite(IP_ID, { kind: 'issproc', name: '__issproc', map, updatedAt: new Date().toISOString() }); }
 function renderIssProc(force) { const box = $('iss-proc'); if (!box) return;
   if (!ipOn()) { box.classList.add('hidden'); box.innerHTML = ''; box._h = ''; ipKey = ''; return; }
   if (!force && box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
-  const k = ipK(), s = ipMap()[k] || {}; if (ipKey !== k) { ipKey = k; ipDr = { m: s.m || '', trk: '', c: '', src: '' }; ipFound = null; ipAsk = false; ipErr = ''; }
+  const k = ipK(), s = ipMap()[k] || {}, au = ipAutoW(); if (ipKey !== k || (au && !ipDr.m)) { ipKey = k; ipDr = { m: s.m || (au ? '처리완료' : ''), trk: '', c: '', src: '' }; ipFound = null; ipAsk = false; ipErr = ''; }
   const D = ipDr, oid = ipOid(), reOn = D.m === '재배송' && !s.re, num = D.trk.replace(/[^0-9A-Za-z]/g, '');
-  let h = `<div class="ip-h"><b>처리</b><div class="ip-seg" role="group" aria-label="처리">${['환불', '재배송'].map(m => `<button type="button" class="${D.m === m ? 'on' : ''} iczno" data-ipm="${m}" aria-pressed="${D.m === m}">${m}</button>`).join('')}</div></div>`;
+  let h = `<div class="ip-h"><b>처리</b><div class="ip-seg" role="group" aria-label="처리">${IP_M.map(m => `<button type="button" class="${D.m === m ? 'on' : ''} iczno" data-ipm="${m}" aria-pressed="${D.m === m}">${m}</button>`).join('')}</div></div>`;
+  if (au && !s.m) h += '<p class="ip-ok">✓ 카페24에서 처리가 끝난 주문이에요</p>';
   if (s.re) h += `<p class="ip-ok">✓ 재배송 ${esc(s.re)}${({ up: ' · 카페24에 올렸어요', c24: ' · 카페24 송장', memo: ' · 카페24 관리자 메모에만 남김', local: ' · 여기에만 적어 둠' })[s.via] || ''}</p>`;
   if (reOn) h += !oid ? `<p class="msg">${issCat === 'parcel' ? '위의 [카페24에서 찾기]로 주문을 먼저 찾아야 재배송 송장을 넣을 수 있어요' : '카페24 주문번호를 몰라서 재배송 송장을 넣을 수 없어요'}</p>`
     : `<div class="ip-re"><div class="ip-row"><input type="text" id="iss-trk" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="재배송 송장번호" aria-label="재배송 송장번호" value="${esc(D.trk)}"><button type="button" class="btn sm iczno" data-ipfind="1"${ipBusy ? ' disabled' : ''}>${ipBusy ? '불러오는 중…' : '카페24에서 불러오기'}</button></div>
@@ -8231,7 +8244,7 @@ function renderIssProc(force) { const box = $('iss-proc'); if (!box) return;
       <small class="ip-hint">${D.src === 'c24' && num ? '카페24에 이미 있는 송장이라 [저장]하면 여기에만 적어 둬요' : ipAdm() ? '직접 적은 송장은 [저장]하면 카페24 주문에 올리고 관리자 메모에도 남겨요' : '직접 적은 송장을 카페24에 올리는 건 관리자만 할 수 있어요 (지금은 여기에만 적어 둬요)'}</small>
       ${ipAsk ? `<div class="td-ask"><b>카페24 주문 ${esc(oid)}에 송장 ${esc(num)}을 올릴까요?</b><small>카페24 송장 칸에 올리고 관리자 메모에도 남겨요.</small><div class="td-da"><button type="button" class="btn iczno" data-ipno="1">취소</button><button type="button" class="btn pri iczno" data-ipyes="1"${ipPosting ? ' disabled' : ''}>${ipPosting ? '올리는 중…' : '올리기'}</button></div></div>` : ''}
       ${ipErr ? `<p class="msg err">${esc(ipErr)}</p>` : ''}</div>`;
-  if (!ipAsk && (reOn ? !!oid : D.m !== (s.m || ''))) h += '<button type="button" class="btn pri ip-sv" data-ipsv="1">저장</button>';   // 휴대폰만 보여요 (맨 아래 [저장]과 같은 일)
+  if (!ipAsk && (reOn ? !!oid : D.m !== (s.m || (au ? '처리완료' : '')))) h += '<button type="button" class="btn pri ip-sv" data-ipsv="1">저장</button>';   // 휴대폰만 보여요 (맨 아래 [저장]과 같은 일)
   if (box._h !== h || !box.innerHTML) { box.innerHTML = h; box._h = h; } box.classList.remove('hidden'); }
 async function ipFind() { const oid = ipOid(); if (!oid) return; ipBusy = true; ipErr = ''; renderIssProc(true);
   const L = [], add = (no, c, tag) => { no = String(no || '').replace(/[^0-9A-Za-z]/g, ''); if (no.length < 8 || L.some(x => x.no === no)) return; L.push({ no, c: c || '', tag }); };
@@ -8247,7 +8260,7 @@ async function ipSave() { const k = ipK(), s = ipMap()[k] || {}, D = ipDr, who =
       if (D.src === 'c24' && ipFound && ipFound.some(f => f.no === num)) { await ipWrite(k, { m: '재배송', re: (D.c ? D.c + ' ' : '') + num, via: 'c24', at, by: who }); }
       else if (ipAdm()) { if (num.length < 8) { ipErr = '송장번호를 확인해 주세요'; renderIssProc(true); return false; } ipAsk = true; ipErr = ''; renderIssProc(true); return false; }
       else await ipWrite(k, { m: '재배송', re: num, via: 'local', at, by: who });
-    } else await ipWrite(k, D.m ? Object.assign({}, s, { m: D.m, at, by: who }) : null);
+    } else await ipWrite(k, D.m && !(D.m === '처리완료' && !s.re && ipAutoW()) ? Object.assign({}, s, { m: D.m, at, by: who }) : null);
     ipKey = ''; renderIssProc(true); renderIssue(); if (m) { m.className = 'msg ok'; m.textContent = '처리를 저장했어요'; } if (document.body.classList.contains('mbx-on')) shareToast('처리를 저장했어요'); return true;
   } catch (e) { if (m) { m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + (e.message || e); } if (document.body.classList.contains('mbx-on')) shareToast('저장하지 못했어요: ' + (e.message || e)); return false; } }
 async function ipPost() { const k = ipK(), num = ipTrk().replace(/[^0-9A-Za-z]/g, ''), oid = ipOid(); ipPosting = true; ipErr = ''; renderIssProc(true);
@@ -8256,7 +8269,7 @@ async function ipPost() { const k = ipK(), num = ipTrk().replace(/[^0-9A-Za-z]/g
     ipPosting = false; ipAsk = false; ipKey = ''; renderIssProc(true); renderIssue(); const m = $('iss-msg'); if (m) { m.className = d.shipOk ? 'msg ok' : 'msg err'; m.textContent = d.shipOk ? '카페24에 재배송 송장을 올렸어요' : '카페24 송장 칸에는 못 넣어서 관리자 메모에만 남겼어요' + (d.msg ? ' (' + d.msg + ')' : ''); } }
   catch (e) { ipPosting = false; ipErr = /404|찾지 못한 경로|Not Found|not_found/i.test(String(e.code || '') + String(e.message || e)) ? '새 worker.js를 Cloudflare에 붙여 넣어 배포해야 올릴 수 있어요' : String(e.message || e); renderIssProc(true); } }
 document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('#iss-proc')) return; let b;
-  if ((b = e.target.closest('[data-ipm]'))) { ipDr.trk = ipTrk(); ipDr.m = ipDr.m === b.dataset.ipm ? '' : b.dataset.ipm; ipAsk = false; ipErr = ''; renderIssProc(true); if (ipDr.m === '재배송') setTimeout(() => { const i = $('iss-trk'); if (i && !i.value) i.focus(); }, 30); return; }
+  if ((b = e.target.closest('[data-ipm]'))) { ipDr.trk = ipTrk(); ipDr.m = ipDr.m === b.dataset.ipm ? (ipAutoW() ? '처리완료' : '') : b.dataset.ipm; ipAsk = false; ipErr = ''; renderIssProc(true); if (ipDr.m === '재배송') setTimeout(() => { const i = $('iss-trk'); if (i && !i.value) i.focus(); }, 30); return; }
   if (e.target.closest('[data-ipsv]')) { if (ipDr.m === '재배송' && !(ipMap()[ipK()] || {}).re && !ipTrk().replace(/[^0-9A-Za-z]/g, '') && !ipChanged()) { ipErr = '재배송 송장번호를 적어 주세요'; renderIssProc(true); return; } $('iss-form').requestSubmit(); return; }
   if (e.target.closest('[data-ipfind]')) { ipDr.trk = ipTrk(); ipFind(); return; }
   if ((b = e.target.closest('[data-ipuse]'))) { ipDr.trk = b.dataset.ipuse; ipDr.c = b.dataset.ipc || ''; ipDr.src = 'c24'; ipAsk = false; renderIssProc(true); return; }
@@ -11817,7 +11830,7 @@ function hwCrmCare(D) { const T = D.today, T1 = isoDate(new Date(dOf(T).getTime(
   return { urg: D.list.filter(c => fresh(c) && (c.gs === 'vrisk' || c.gs === 'frisk' || (c.gs === 'biz' && c.next && c.next <= T1))), wk: D.list.filter(c => fresh(c) && (c.gs === 'up' || c.gs === 'second' || (c.gs === 'thx' && c.ago <= 14))) }; }
 const hwIssKind = t => { t = String(t || ''); return /파손|깨|눌|뭉개/.test(t) ? '파손' : /시듦|시들|무름|물러|상함|변색|갈변|곰팡/.test(t) ? '시듦 · 상함' : /누락|빠짐|안 ?옴|미도착/.test(t) ? '누락' : /오배송|잘못|바뀜/.test(t) ? '오배송' : '기타'; };
 const hwClmKind = x => { const c = String(x.ctype || x.text || ''); return /교환/.test(c) ? '교환' : /반품/.test(c) ? '반품' : '취소'; };
-const hwOpenIss = () => { const from = isoDate(new Date(Date.now() - 30 * 864e5)), M = ipMap(); let L = []; try { L = issAllRaw(); } catch (e) {} return L.filter(x => x.day >= from && !M[ipK(x.day, x.cat || 'item', x.item)]); };
+const hwOpenIss = () => { const from = isoDate(new Date(Date.now() - 30 * 864e5)), M = ipMap(); let L = []; try { L = issAllRaw(); } catch (e) {} return L.filter(x => x.day >= from && !M[ipK(x.day, x.cat || 'item', x.item)] && !ipAuto(x)); };
 Object.assign(HW, {
   // ── 시계 · 알림
   hclock(x) { if (hwPv(x)) { const d = new Date(), h = d.getHours(); return `<div class="hm-w hw-hostw"><p class="hello">${esc(helloTxt())}</p><div class="hw-clkt"><span class="hm-ap">${h < 12 ? '오전' : '오후'}</span>${(h % 12) || 12}:${String(d.getMinutes()).padStart(2, '0')}</div></div>`; } return '<div class="hw-host" data-host="hclock"></div>'; },
@@ -11868,7 +11881,7 @@ Object.assign(HW, {
   salelog() { const L = saleLogs().slice(0, 7); return hwW('', hwHead('최근 판매 · 가격 바꾼 기록', 'sale', '열기'), L.length ? hwLi(L.map(x => { const t = saleKst(x.at); return [`${+t.slice(5, 7)}/${+t.slice(8, 10)} ${x.pn || ''}${x.on ? ' · ' + x.on : ''}`, (SALE_K[x.k] || '') + (x.t ? ' ' + x.t : ''), x.k === 'off' || x.k === 'hide' ? 'bad' : x.k === 'on' || x.k === 'show' ? 'good' : '']; })) : hwEmpty('아직 바꾼 상품이 없어요')); },
   saledisp() { const L = saleL || []; return hwW('', hwHead('진열 · 숨김 · 품절', 'sale', ''), saleL ? hwNums([['진열', L.filter(p => p.display).length, 'good'], ['숨김', L.filter(p => !p.display).length], ['품절', L.filter(p => p.display && saleStat(p) === 'off').length, 'bad']]) : hwEmpty('판매 관리에서 한 번 불러와 주세요')); },
   // ── 이슈 관리
-  issopen() { const L = hwOpenIss(); return hwW('hw-sm', hwHead('처리 안 한 이슈', 'issue', ''), hwBig(L.length, '건', '최근 30일 · 환불 · 재배송 안 정함', L.length ? 'warn' : '')); },
+  issopen() { const L = hwOpenIss(); return hwW('hw-sm', hwHead('처리 안 한 이슈', 'issue', ''), hwBig(L.length, '건', '최근 30일 · 처리 전', L.length ? 'warn' : '')); },
   isskind() { const from = isoDate(new Date(Date.now() - 90 * 864e5)); let L = []; try { L = issItems().filter(x => x.day >= from); } catch (e) {} const R = hwCountTop(L, x => hwIssKind(x.text), 4); return hwW('', hwHead('이슈 종류 (3개월)', 'issue', ''), R.length ? hwDonut(R, L.length + '건') : hwEmpty('최근 3개월 이슈가 없어요')); },
   // ── 취소 · 반품
   clmwhy() { const from = isoDate(new Date(Date.now() - 90 * 864e5)), L = hwClaims().filter(x => x.day >= from), R = hwCountTop(L, hwClmKind, 3); return hwW('', hwHead('취소 · 반품 · 교환 (3개월)', 'claim', ''), R.length ? hwDonut(R, L.length + '건') : hwEmpty('최근 3개월 취소 · 반품이 없어요')); },
@@ -14749,19 +14762,19 @@ let bsmW = bsmS.map(x => ({ ...x }));
 const bsmTplPut = L => localStorage.setItem('h5_bsm_tpl', JSON.stringify(L.filter(x => !x.nw)));   // 저장 안 한 새 미리보기(nw)는 빼고 기억해요
 const bsmDirty = i => bsmW[i].n !== bsmS[i].n || bsmW[i].t !== bsmS[i].t || bsmW[i].p !== bsmS[i].p;
 const bsmFull = i => { const t = (bsmW[i].t || '').replace(/^\s*\[Web발신\]\s*/, ''); return BSM_PRE + '\n\n' + t; };
-let bsmSlot = 'day', bsmTpl = 0, bsmB = 0, bsmRun = null, bsmRes = { day: new Map(), me: new Map() }, bsmMan = [], bsmManTxt = '', bsmTpO = true, bsmMem = { am: null, pm: null }, bsmSrcSeen = null;
+let bsmSlot = 'day', bsmTpl = 0, bsmB = 0, bsmRun = null, bsmRes = { day: new Map(), ns: new Map(), me: new Map() }, bsmSel = { day: new Set(), ns: new Set(), me: new Set() }, bsmTplBy = {}, bsmMan = [], bsmManTxt = '', bsmTpO = true, bsmMem = { am: null, pm: null }, bsmSrcSeen = null;
 const bsmTel = v => { const d = String(v ?? '').replace(/\D/g, ''); if (/^050\d/.test(d) && d.length >= 11 && d.length <= 12) return d.replace(/^(\d{4})(\d{3,4})(\d{4})$/, '$1-$2-$3');   // 안심번호(050x)도 문자를 받아요
   return d.length >= 10 && d.length <= 11 && /^01[016789]/.test(d) ? d.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3') : ''; };
 const bsmSafe = t => /^050/.test(t || '');
-function bsmFromRows(rows) { if (!rows || !rows.length) return null; const H = rows[0].map(v => String(v ?? '').trim()), nc = H.indexOf('수령인'); if (nc < 0) return null;
+function bsmFromRows(rows, keep) { if (!rows || !rows.length) return null; const H = rows[0].map(v => String(v ?? '').trim()), nc = H.indexOf('수령인'); if (nc < 0) return null;
   const pcs = ['핸드폰', '수령인 핸드폰', '휴대전화', '전화번호', '수령지전화'].map(h => H.indexOf(h)).filter(i => i >= 0), oc = H.indexOf('주문번호'), m = new Map(), ords = new Set(), ac = H.indexOf('주소');
   let P = null; try { const S1 = CORE.process(rows, rules, { regions: {}, places: {} }).sheet1, h = S1[0], ix = ['주문상품명', '옵션', '수량'].map(k => h.indexOf(k)); if (ix[0] >= 0) P = S1.slice(1).map(r => ix.map(i => i < 0 ? '' : r[i])); } catch (e) { P = null; }   // 품목 이름은 주문 표와 같게 (빈 줄을 뺀 순서가 같아요)
-  rows.slice(1).filter(r => r && r.some(v => String(v ?? '').trim() !== '')).forEach((r, ri) => { const nm = String(r[nc] ?? '').trim(); if (!nm) return; if (oc >= 0) ords.add(String(r[oc] ?? '')); let raw = '', tel = ''; for (const i of pcs) { const v = String(r[i] ?? '').trim(); if (!v) continue; if (!raw) raw = v; const t = bsmTel(v); if (t) { tel = t; break; } }
+  rows.slice(1).filter(r => r && r.some(v => String(v ?? '').trim() !== '')).forEach((r, ri) => { const nm = String(r[nc] ?? '').trim(); if (!nm || (keep && !keep(oc >= 0 ? String(r[oc] ?? '').trim() : ''))) return; if (oc >= 0) ords.add(String(r[oc] ?? '')); let raw = '', tel = ''; for (const i of pcs) { const v = String(r[i] ?? '').trim(); if (!v) continue; if (!raw) raw = v; const t = bsmTel(v); if (t) { tel = t; break; } }
     const k = tel || ('x|' + nm + '|' + raw); if (!m.has(k)) m.set(k, Object.assign({ n: nm, t: tel, raw, k, it: [], os: [] }, bsmAddr(ac < 0 ? '' : r[ac]))); const e = m.get(k), p = P && P[ri], on = oc >= 0 ? String(r[oc] ?? '').trim() : ''; if (on && !e.os.includes(on)) e.os.push(on);
     if (ac >= 0) { const A = bsmAddr(r[ac]), s = A.sd + ' ' + A.ad; if (!e.as) e.as = [s]; else if (!e.as.includes(s)) e.as.push(s); }
     if (p && String(p[0] ?? '').trim()) { const nmO = [String(p[0]).trim(), String(p[1] ?? '').trim()], hit = e.it.find(x => x[0] === nmO[0] && x[1] === nmO[1]), q = Number(p[2]) || 0; if (hit) hit[2] += q; else e.it.push([nmO[0], nmO[1], q]); } });
   const od = x => { const i = BSM_SD.findIndex(y => y[0] === x.sd); return i < 0 ? 99 : i; };   // 같은 지역끼리 붙여요 (보내는 순서도 이 순서)
-  return { list: [...m.values()].sort((a, b) => od(a) - od(b) || String(a.ad).localeCompare(String(b.ad), 'ko')), ords: ords.size }; }
+  return { list: [...m.values()].sort((a, b) => od(a) - od(b) || String(a.ad).localeCompare(String(b.ad), 'ko')), ords: ords.size, src: rows }; }
 // 간단한 주소 (사용자 요청 2026-12-24): 시 · 도로 묶고 줄에는 시 · 군 · 구까지만 — 길 · 동 · 호수는 안 보여요 · 화면에만 쓰고 저장하지 않아요
 const BSM_SD = [['서울', /^서울/], ['인천', /^인천/], ['경기', /^경기/], ['강원', /^강원/], ['세종', /^세종/], ['대전', /^대전/], ['충북', /^충(북|청북)/], ['충남', /^충(남|청남)/], ['대구', /^대구/], ['경북', /^경(북|상북)/], ['부산', /^부산/], ['울산', /^울산/], ['경남', /^경(남|상남)/], ['전북', /^전(북|라북)/], ['광주', /^광주(광역시)?$/], ['전남', /^전(남|라남)/], ['제주', /^제주/]];
 function bsmAddr(v) { const T = String(v ?? '').replace(/^[\s\d()[\]\-]+/, '').split(/\s+/).filter(Boolean); if (!T.length) return { sd: '', ad: '', pk: '', rg: '' };
@@ -14778,14 +14791,21 @@ const bsmIt = L => bsmItL(L).map(x => `<span class="i1">${esc(x.t)}${x.q > 1 ? `
 function bsmExample(slot) { const N = slot === 'am' ? 64 : 23, fam = '김이박최정강조윤장임한오서신권황안송류홍', list = []; for (let i = 0; i < N; i++) { const bad = i % 29 === 11; list.push({ n: fam[(i * 7 + (slot === 'pm' ? 3 : 0)) % fam.length] + '*' + '수영민지현우진서연호'[(i * 3) % 10], t: bad ? '' : i % 9 === 4 ? '0503-' + String(1000 + ((i * 53) % 9000)) + '-' + String(1000 + ((i * 71) % 9000)) : '010-' + String(1000 + ((i * 37 + (slot === 'pm' ? 500 : 0)) % 9000)).padStart(4, '0') + '-' + String(1000 + ((i * 91) % 9000)), raw: bad ? '02-000-' + (1000 + i) : '', k: slot + i }); } return { list, ords: N + (slot === 'am' ? 6 : 2), ex: true }; }
 // 번호 목록 순서 (사용자 요청 2026-12-24): 영하인 지역 먼저 · 최저가 낮은 순 → 영상인 지역 · 최고가 높은 순 → 예보 없는 곳 · 같은 지역 안 세부 예보도 같은 순서 · 보내는 동안은 순서를 안 바꿔요
 let bsmOrd = null;
+// 배송 불가 따로 (사용자 요청 2026-12-25): 정리 › 배송 불가 칸의 주문을 [배송 불가] 목록으로 · 엑셀에서 뺀 주문은 [오전 + 오후] 목록에서 빠져요 · 주문번호만 메모리에 둬요
+const bsmNsW = new WeakMap(); let bsmNsC = [];
+function bsmNsSync() { if (bsmRun || !srcRows || !result) return; try { nsCheck(); const c = [srcRows, result, nsOut, nsOut.size]; if (c.every((v, i) => v === bsmNsC[i])) return; bsmNsC = c; const out = new Set(nsOn() ? nsOut : []), all = new Set(nsOrders().map(x => x.o)); out.forEach(o => all.add(o)); bsmNsW.set(srcRows, { all, out }); } catch (e) {} }
+function bsmPart(M, ns) { const N = M.src && bsmNsW.get(M.src); if (!N || !N.all.size) return ns ? { list: [], ords: 0 } : M;
+  const sig = [...N.all].join() + '|' + [...N.out].join(); if (M.sig !== sig) { M.sig = sig; M.day = N.out.size ? bsmFromRows(M.src, o => !N.out.has(o)) : M; M.ns = bsmFromRows(M.src, o => N.all.has(o)); M.ns.list.forEach(x => { x.inx = x.os.some(o => !N.out.has(o)); }); } return ns ? M.ns : M.day; }
 function bsmSort(A) { if (!bsmRun || !bsmOrd) { const C = wxCtx(), M = new Map(); bsmOrd = x => { const k = x.sd + '|' + x.rg + '|' + x.pk; if (!M.has(k)) { const t = x.sd || x.rg ? bsmTemp(x, C) : {}, f = v => { if (!v) return [2, 0]; const [lo, hi] = v.split('/').map(parseFloat); return lo < 0 ? [0, lo] : [1, -hi]; }, i = BSM_SD.findIndex(y => y[0] === x.sd); M.set(k, [...f(t.r), i < 0 ? 99 : i, ...f(t.p || t.r)]); } return M.get(k); }; }
   return A.map(x => [bsmOrd(x), x]).sort(([a, x], [b, y]) => { for (let i = 0; i < 5; i++) if (a[i] !== b[i]) return a[i] - b[i]; return String(x.ad).localeCompare(String(y.ad), 'ko'); }).map(z => z[1]); }
-function bsmData(slot) { // 방금 불러온 파일은 그 오전 · 오후 칸에 잠깐 기억해요 (메모리에만 · 새로 고치면 사라져요)
-  if (typeof srcRows !== 'undefined' && srcRows && srcRows !== bsmSrcSeen) { bsmSrcSeen = srcRows; const d = bsmFromRows(srcRows); if (d) { const s = (typeof c24Cur !== 'undefined' && c24Cur && c24Cur.slot) || (new Date().getHours() < 12 ? 'am' : 'pm'); bsmMem[s === 'pm' ? 'pm' : 'am'] = d; bsmCut.day = null; } }
+function bsmData(slot, ns) { // 방금 불러온 파일은 그 오전 · 오후 칸에 잠깐 기억해요 (메모리에만 · 새로 고치면 사라져요)
+  if (typeof srcRows !== 'undefined' && srcRows && srcRows !== bsmSrcSeen) { bsmSrcSeen = srcRows; const d = bsmFromRows(srcRows); if (d) { const s = (typeof c24Cur !== 'undefined' && c24Cur && c24Cur.slot) || (new Date().getHours() < 12 ? 'am' : 'pm'); const me = s === 'pm' ? 'pm' : 'am', ot = me === 'pm' ? 'am' : 'pm'; d.dd = (typeof c24Cur !== 'undefined' && c24Cur && c24Cur.day) || isoDate(new Date());
+    if (bsmMem[ot] && bsmMem[ot].dd && bsmMem[ot].dd !== d.dd || bsmMem[me] && bsmMem[me].dd && bsmMem[me].dd !== d.dd) { if (bsmMem[ot] && bsmMem[ot].dd !== d.dd) bsmMem[ot] = null; ['day', 'ns'].forEach(k => { bsmRes[k] = new Map(); bsmSel[k].clear(); }); }   // 날이 바뀌면 어제 목록 · 보냄 표시는 비워요
+    bsmMem[me] = d; bsmCut.day = null; } }
   if (slot === 'me') return { list: bsmMan, ords: 0, me: true };
-  if (slot === 'day') { const A = bsmData('am'), P = bsmData('pm'), has = new Set(A.list.map(x => x.k)), pm = P.list.filter(x => !has.has(x.k)); A.list.forEach(x => { x.sl = 'am'; }); pm.forEach(x => { x.sl = 'pm'; });   // 오전 + 오후를 한 목록으로 (사용자 요청 2026-12-22) · 같은 번호는 오전 것 하나만
+  if (slot === 'day' || slot === 'ns') { bsmNsSync(); const A = bsmData('am', slot === 'ns'), P = bsmData('pm', slot === 'ns'), has = new Set(A.list.map(x => x.k)), pm = P.list.filter(x => !has.has(x.k)); A.list.forEach(x => { x.sl = 'am'; }); pm.forEach(x => { x.sl = 'pm'; });   // 오전 + 오후를 한 목록으로 (사용자 요청 2026-12-22) · 같은 번호는 오전 것 하나만
     return { list: bsmSort(A.list).concat(bsmSort(pm)), ords: A.ords + P.ords, na: A.list.length, np: P.list.length, dup: P.list.length - pm.length, ex: A.ex || P.ex, none: !!(A.none && P.none) }; }
-  if (csdEx) return bsmExMem[slot] || (bsmExMem[slot] = bsmExample(slot)); return bsmMem[slot] || { list: [], ords: 0, none: true }; }
+  if (csdEx) return ns ? { list: [], ords: 0 } : bsmExMem[slot] || (bsmExMem[slot] = bsmExample(slot)); return bsmMem[slot] ? bsmPart(bsmMem[slot], ns) : { list: [], ords: 0, none: true }; }
 const bsmBatches = L => { const o = []; for (let i = 0; i < L.length; i += BSM_N) o.push(L.slice(i, i + BSM_N)); return o; };
 const bsmSt = k => bsmRes[bsmSlot].get(k);
 const bsmMark = k => k === 'ok' ? '<i class="bsm-mk ok" role="img" aria-label="보냄" title="보냄">○</i>' : k === 'fail' ? '<i class="bsm-mk no" role="img" aria-label="실패" title="실패">✕</i>' : '대기';
@@ -14796,7 +14816,7 @@ let bsmAf = false;   // 설정 칸 펼침
 let bsmTrk = { at: 0, busy: false, err: '', m: new Map() };
 const bsmHasTrk = t => String(t || '').includes('{송장번호}');
 function bsmTrkOf(x) { const o = []; ((x && x.os) || []).forEach(id => { let L = bsmTrk.m.get(id); if (!L && typeof invLast !== 'undefined' && invLast) L = invLast.out.filter(v => v.order === id && v.track).map(v => String(v.track)); (L || []).forEach(v => { if (!o.includes(v)) o.push(v); }); }); return o; }
-const bsmTrkIds = () => bsmData('day').list.flatMap(x => x.os || []).filter(v => /^\d{8}-\d{7}$/.test(v)).sort();
+const bsmTrkIds = () => bsmData('day').list.concat(bsmData('ns').list).flatMap(x => x.os || []).filter(v => /^\d{8}-\d{7}$/.test(v)).sort();
 const bsmTrkOld = ms => Date.now() - bsmTrk.at > ms || bsmTrk.sig !== bsmTrkIds().join();   // 시간이 지났거나 주문을 더 불러왔으면 새로
 async function bsmTrkLoad(force) { if (bsmTrk.busy || !csdAdm() || (!force && !bsmTrkOld(300e3))) return; const ids = bsmTrkIds(), sig = ids.join(); if (!ids.length) { Object.assign(bsmTrk, { at: Date.now(), sig, err: '' }); return bsmTrkSync(); }
   if (!ostOnSafe()) { Object.assign(bsmTrk, { at: Date.now(), sig }); bsmTrk.err = '카페24에 연결된 사이트에서만 불러와요'; return bsmTrkSync(); }
@@ -14830,20 +14850,23 @@ function bsmKind() { const t = bsmFull(bsmTpl), L = bsmData(bsmSlot).list, C = b
 function bsmBubble(i, x) { const t = esc(bsmFill(bsmFull(i), x)).replace(/\n/g, '<br>'); return `${bsmW[i].p ? `<img class="bsm-pimg" src="${bsmW[i].p}" alt="넣은 사진">` : ''}<span class="bsm-bub">${t}</span>`; }
 function bsmHtml() { const adm = csdAdm(), D = bsmData(bsmSlot), L = D.list, B = bsmBatches(L); if (bsmB >= B.length) bsmB = 0; const cur = B[bsmB] || [], R = bsmRes[bsmSlot];
   const cntOf = (arr, s) => arr.filter(x => R.get(x.k) === s).length, okAll = cntOf(L, 'ok'), failAll = L.filter(x => R.get(x.k) === 'fail' || R.get(x.k) === 'bad'), kd = bsmKind(), run = !!bsmRun;
-  const dy = D.me ? bsmData('day') : D, btn = (k, h) => `<button type="button" role="radio" aria-checked="${bsmSlot === k}" class="${bsmSlot === k ? 'on' : ''}" data-bsmslot="${k}" ${run ? 'disabled' : ''}>${h}</button>`;
-  const seg = `<div class="bsm-seg" role="radiogroup" aria-label="받는 분 고르기">${btn('day', `<span class="nw">오전 <b>${dy.na}명</b></span> <i>+</i> <span class="nw">오후 <b>${dy.np}명</b></span>`)}${btn('me', `직접 넣기 <b>${bsmMan.length}명</b>`)}</div>`;
-  const top = `<div class="bsm-top"><div><h3 class="bsm-h">단체문자</h3><p class="bsm-sub">${D.me ? `직접 넣은 번호 <b>${L.length}명</b> <span class="nw">(같은 번호는 한 번만)</span>` : D.none ? '이 기기에서 오늘 주문을 불러오면 받는 분이 여기에 떠요' : `불러온 주문 ${D.ords}건 → 받는 분 <b>${L.length}명</b> <span class="nw">(같은 번호는 한 번만${D.dup ? ` · 오전과 겹친 ${D.dup}명 뺌` : ''})</span>`}</p></div>${seg}</div>
-    <p class="bsm-note">${D.ex ? '예시예요 · 실제 문자는 안 나가요 · 이름과 번호는 예시예요' : phSt.hook ? '🟢 가게 갤럭시가 진짜 문자를 보내요 · 오늘 ' + (phSt.sentToday || 0) + ' / ' + (phSt.sendMax || 400) + '건' + (phPicOk() ? ' · 사진을 넣으면 사진 문자로 가요' : ' · 사진은 못 보내요(글만)') : '⚪ 문자 보내기 연결 전이에요' + (adm ? ' <button type="button" class="bsm-lk iczno" data-bsmgo="1">휴대폰 연결하기</button>' : '')}</p>`;
+  const dy = bsmSlot === 'day' ? D : bsmData('day'), btn = (k, h) => `<button type="button" role="radio" aria-checked="${bsmSlot === k}" class="${bsmSlot === k ? 'on' : ''}" data-bsmslot="${k}" ${run ? 'disabled' : ''}>${h}</button>`;
+  const NS = bsmSlot === 'ns' ? D : bsmData('ns'), nsIn = bsmSlot === 'ns' ? L.filter(x => x.inx).length : 0;
+  const seg = `<div class="bsm-seg" role="radiogroup" aria-label="받는 분 고르기">${btn('day', `<span class="nw">오전 <b>${dy.na}명</b></span> <i>+</i> <span class="nw">오후 <b>${dy.np}명</b></span>`)}${btn('ns', `배송 불가 <b>${NS.list.length}명</b>`)}${btn('me', `직접 넣기 <b>${bsmMan.length}명</b>`)}</div>`;
+  const top = `<div class="bsm-top"><div><h3 class="bsm-h">단체문자</h3><p class="bsm-sub">${D.me ? `직접 넣은 번호 <b>${L.length}명</b> <span class="nw">(같은 번호는 한 번만)</span>` : D.none ? '이 기기에서 오늘 주문을 불러오면 받는 분이 여기에 떠요' : `${bsmSlot === 'ns' ? '배송 불가' : '불러온'} 주문 ${D.ords}건 → 받는 분 <b>${L.length}명</b> <span class="nw">(같은 번호는 한 번만${D.dup ? ` · 오전과 겹친 ${D.dup}명 뺌` : ''})</span>`}</p></div>${seg}</div>
+    <p class="bsm-note">${D.ex ? '예시예요 · 실제 문자는 안 나가요 · 이름과 번호는 예시예요' : phSt.hook ? '🟢 가게 갤럭시가 진짜 문자를 보내요 · 오늘 ' + (phSt.sentToday || 0) + ' / ' + (phSt.sendMax || 400) + '건' + (phPicOk() ? ' · 사진을 넣으면 사진 문자로 가요' : ' · 사진은 못 보내요(글만)') : '⚪ 문자 보내기 연결 전이에요' + (adm ? ' <button type="button" class="bsm-lk iczno" data-bsmgo="1">휴대폰 연결하기</button>' : '')}</p>${nsIn ? `<p class="bsm-note">${nsIn === L.length ? '이 분들은' : `이 중 ${nsIn}명은`} 아직 택배 엑셀에 들어 있어서 [오전 + 오후] 목록에도 있어요 <button type="button" class="bsm-lk iczno" data-bsmnsgo="1">엑셀에서 빼러 가기</button></p>` : ''}`;
   const man = D.me ? `<div class="bsm-man"><label class="f" for="bsm-man">번호를 치거나 붙여 넣어요 <small>(한 줄에 하나 · 이름을 같이 적어도 돼요 · 쉼표로 이어 적어도 돼요)</small></label><textarea id="bsm-man" rows="4" placeholder="예)\n김*수 010-1234-5678\n01098765432\n0503-1234-5678" ${adm && !run ? '' : 'disabled'}>${esc(bsmManTxt)}</textarea><div class="bsm-acts"><button type="button" class="btn sm pri" data-bsmadd="1" ${adm && !run ? '' : 'disabled'}>목록에 넣기</button></div></div>` : '';
   const undo = bsmCut[bsmSlot] ? '<div class="bsm-cl"><button type="button" class="btn sm iczno" data-bsmback="1">지운 목록 되살리기</button></div>' : '';   // 번호 목록 초기화 (사용자 요청 2026-12-22)
   if (D.none && bsmCut[bsmSlot]) return `<div class="bsm" id="bsm">${top}<div class="csd-empty"><b>번호 목록을 비웠어요</b><p>주문을 다시 불러오면 받는 분이 새로 떠요.</p>${undo}</div></div>`;
   if (D.none) return `<div class="bsm" id="bsm">${top}<div class="csd-empty"><b>오늘 불러온 주문이 없어요</b><p>정리 › 주문 불러오기로 오늘 주문을 불러온 기기에서만 받는 분이 보여요.<br>이름 · 번호는 저장하지 않아서 새로 고치면 다시 불러와야 해요.</p></div></div>`;
+  if (bsmSlot === 'ns' && !L.length) return `<div class="bsm" id="bsm">${top}<div class="csd-empty"><b>배송 불가 주문이 없어요</b><p>정리 › 결과 · 내려받기 › 배송 불가에 주문이 모이면 여기에 받는 분이 떠요.</p></div></div>`;
+  const pick = adm && L.length, SL = bsmSel[bsmSlot], ckN = cur.filter(x => x.t && SL.has(x.k)).length, ckT = cur.filter(x => x.t).length;
   const bt = B.map((b, i) => { const ok = cntOf(b, 'ok'), bad = b.filter(x => R.get(x.k) === 'fail' || R.get(x.k) === 'bad').length, done = ok + bad === b.length; return `<button type="button" class="bsm-bt${i === bsmB ? ' on' : ''}${done ? ' done' : ''}" data-bsmb="${i}" aria-pressed="${i === bsmB}" ${run ? 'disabled' : ''}><b>${i + 1}묶음</b><span>${i * BSM_N + 1}~${i * BSM_N + b.length}번</span><em>${done ? (bad ? `보냄 ${ok} · 실패 ${bad}` : '다 보냈어요') : ok + bad ? `${ok + bad} / ${b.length}` : '아직 안 보냄'}</em></button>`; }).join('');
   const wa = !D.me && L.some(x => x.sd || x.ad || (x.it || []).length), WC = wa ? wxCtx() : null, wOn = wa && Object.keys(WC.regions).length;
   const rows = cur.map((x, i) => { const s = R.get(x.k), pv = cur[i - 1], ns = !i || pv.sl !== x.sl, tm = wa ? bsmTemp(x, WC) : null;
     const gh = wa && (ns || pv.sd !== x.sd) ? `<div class="bsm-gh"><b>${esc(x.sd || (x.ad ? '그 밖' : '주소 없음'))}</b><span>${cur.filter(y => y.sl === x.sl && y.sd === x.sd).length}명</span>${tm.r && x.sd ? `<em>${tm.r}</em>` : ''}</div>` : '';
-    return (D.na && D.np && x.sl && ns ? `<div class="bsm-sh">${x.sl === 'am' ? '오전' : '오후'}</div>` : '') + gh + `<div class="bsm-r${x.t ? '' : ' bad'}" data-bsmk="${esc(x.k)}"><span class="no">${bsmB * BSM_N + i + 1}</span><span class="nm">${esc(x.n || '(이름 없음)')}</span><span class="tel">${esc(x.t || x.raw || '번호 없음')}${bsmSafe(x.t) ? '<i class="bsm-sf">안심번호</i>' : ''}</span>${wa ? `<span class="ex"><span class="ad">${esc(x.ad || '')}${x.as && x.as.length > 1 ? ` <small>외 ${x.as.length - 1}곳</small>` : ''}${tm.p && (tm.p !== tm.r || !x.sd) ? ` <em>${tm.p}</em>` : ''}</span><span class="it">${bsmIt(x.it)}</span></span>` : ''}<span class="stt ${s || (x.t ? '' : 'bad')}">${bsmMark(s === 'ok' ? 'ok' : s === 'fail' || s === 'bad' || !x.t ? 'fail' : '')}</span></div>`; }).join('');
-  const left = `<div class="csd-box bsm-l${wa ? ' wa' : ''}">${man}${L.length ? '' : '<p class="bsm-mute bsm-nf">아직 넣은 번호가 없어요</p>'}${L.length ? `<div class="bsm-cl">${wa ? `<span class="bsm-wd">${wOn ? esc(dlabel(dayOff)) + ' 도착 기온 <small>최저 / 최고</small>' : '기온 예보를 아직 못 받았어요'}</span>` : ''}<button type="button" class="btn sm iczno" data-bsmclr="1" ${run ? 'disabled' : ''}>번호 목록 초기화</button></div>` : undo}<div class="bsm-bts">${bt}</div><div class="bsm-rh"><span class="no">번호</span><span class="nm">받는 분</span><span class="tel">휴대폰</span>${wa ? '<span class="ex"><span class="ad">지역</span><span class="it">품목</span></span>' : ''}<span class="stt">상태</span></div><div class="bsm-rows" id="bsm-rows">${rows}</div></div>`;
+    return (D.na && D.np && x.sl && ns ? `<div class="bsm-sh">${x.sl === 'am' ? '오전' : '오후'}</div>` : '') + gh + `<div class="bsm-r${x.t ? '' : ' bad'}" data-bsmk="${esc(x.k)}">${pick ? `<label class="no ck"><input type="checkbox" data-bsmck="${esc(x.k)}" aria-label="${esc(x.n || '이름 없음')} 고르기" ${x.t && SL.has(x.k) ? 'checked' : ''} ${run || !x.t ? 'disabled' : ''}><i>${bsmB * BSM_N + i + 1}</i></label>` : `<span class="no">${bsmB * BSM_N + i + 1}</span>`}<span class="nm">${esc(x.n || '(이름 없음)')}</span><span class="tel">${esc(x.t || x.raw || '번호 없음')}${bsmSafe(x.t) ? '<i class="bsm-sf">안심번호</i>' : ''}</span>${wa ? `<span class="ex"><span class="ad">${esc(x.ad || '')}${x.as && x.as.length > 1 ? ` <small>외 ${x.as.length - 1}곳</small>` : ''}${tm.p && (tm.p !== tm.r || !x.sd) ? ` <em>${tm.p}</em>` : ''}</span><span class="it">${bsmIt(x.it)}</span></span>` : ''}<span class="stt ${s || (x.t ? '' : 'bad')}">${bsmMark(s === 'ok' ? 'ok' : s === 'fail' || s === 'bad' || !x.t ? 'fail' : '')}</span></div>`; }).join('');
+  const left = `<div class="csd-box bsm-l${wa ? ' wa' : ''}${pick ? ' pk' : ''}">${man}${L.length ? '' : '<p class="bsm-mute bsm-nf">아직 넣은 번호가 없어요</p>'}${L.length ? `<div class="bsm-cl">${wa ? `<span class="bsm-wd">${wOn ? esc(dlabel(dayOff)) + ' 도착 기온 <small>최저 / 최고</small>' : '기온 예보를 아직 못 받았어요'}</span>` : ''}${bsmSlot === 'ns' ? '' : `<button type="button" class="btn sm iczno" data-bsmclr="1" ${run ? 'disabled' : ''}>번호 목록 초기화</button>`}</div>` : undo}<div class="bsm-bts">${bt}</div><div class="bsm-rh">${pick ? `<label class="no ck"><input type="checkbox" id="bsm-ckall" data-some="${ckN && ckN < ckT ? 1 : ''}" aria-label="${B.length > 1 ? '이 묶음 ' : ''}모두 고르기" title="${B.length > 1 ? '이 묶음 ' : ''}모두 고르기" ${ckN && ckN === ckT ? 'checked' : ''} ${run || !ckT ? 'disabled' : ''}><i>번호</i></label>` : '<span class="no">번호</span>'}<span class="nm">받는 분</span><span class="tel">휴대폰</span>${wa ? '<span class="ex"><span class="ad">지역</span><span class="it">품목</span></span>' : ''}<span class="stt">상태</span></div><div class="bsm-rows" id="bsm-rows">${rows}</div>${pick ? `<div class="bsm-pk" id="bsm-pk">${bsmPkHtml()}</div>` : ''}</div>`;
   const tp = `<div class="bsm-tps">${bsmW.map((t, i) => { const on = bsmTpl === i, op = on && bsmTpO; return `<div class="bsm-tp${on ? ' on' : ''}${op ? ' open' : ''}"><button type="button" class="bsm-tph" data-bsmtpl="${i}" aria-expanded="${op}" ${run ? 'disabled' : ''}><span class="bsm-tn"><span id="bsm-tn${i}">${esc(t.n || BSM_NEW)}</span>${bsmDirty(i) ? '<em class="bsm-dt">저장 안 함</em>' : ''}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${op ? `<div class="bsm-zoom"><span class="bsm-ph" id="bsm-pv${i}">${bsmBubble(i, cur[0])}</span></div>` : ''}</div>`; }).join('')}${adm && bsmW.length < BSM_MAX ? `<button type="button" class="bsm-tpn iczno" data-bsmnew="1" ${run ? 'disabled' : ''}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>미리보기 추가</button>` : ''}</div>`;
   const comp = `<div class="csd-box csd-p bsm-c" aria-label="보낼 문자">${tp}
     <div class="bsm-nmr"><label class="f">미리보기 이름<input id="bsm-nm" maxlength="20" placeholder="${BSM_NEW}" value="${esc(bsmW[bsmTpl].n)}" ${adm && !run ? '' : 'disabled'}></label>${adm && bsmW.length > 1 ? `<button type="button" class="btn sm" data-bsmdel="1" title="이 미리보기 지우기" ${run ? 'disabled' : ''}>지우기</button>` : ''}</div>
@@ -14857,11 +14880,21 @@ function bsmHtml() { const adm = csdAdm(), D = bsmData(bsmSlot), L = D.list, B =
     ${adm ? `<div class="bsm-acts">${run ? `<button type="button" class="btn" data-bsmstop="1" ${bsmRun.stop ? 'disabled' : ''}>${bsmRun.stop ? '멈추는 중…' : '멈추기'}</button>` : ''}<button type="button" class="btn pri" data-bsmsend="1" ${run || !allN ? 'disabled' : ''}>${run ? '보내는 중…' : !allN ? '다 보냈어요' : `${okAll ? '남은 ' : B.length > 1 ? '전체 ' : ''}${allN}명에게 ${B.length > 1 ? '<span class="bsm-ox">묶음 </span>순서대로 ' : ''}보내기`}</button></div>` : '<p class="csd-lock">게스트는 보기만 할 수 있어요. 보내기는 관리자가 해요.</p>'}
     <div id="bsm-fail">${bsmFailHtml(failAll, adm, run)}</div></div>`;
   return `<div class="bsm" id="bsm">${top}<div class="bsm-grid"><div class="bsm-rt">${prog}${left}</div><div class="bsm-rt">${comp}</div></div></div>`; }
+// 골라서 따로 보내기 (사용자 요청 2026-12-25): 번호 칸 체크 → 목록 아래 [고른 N명에게 보내기] · 이미 보낸 분도 골라서 다시 보낼 수 있어요 · 보내면 체크가 풀리고 실패한 분은 남아요
+const bsmPick = () => bsmData(bsmSlot).list.filter(x => x.t && bsmSel[bsmSlot].has(x.k));
+function bsmPkHtml() { const n = bsmPick().length, off = bsmRun ? 'disabled' : ''; return n ? `<button type="button" class="btn" data-bsmunsel="1" ${off}>선택 풀기</button><button type="button" class="btn pri" data-bsmpk="1" ${off}>고른 ${n}명에게 보내기</button>` : ''; }
+function bsmSelSync() { const S = bsmSel[bsmSlot], C = [...document.querySelectorAll('#bsm-rows [data-bsmck]')], A = $('bsm-ckall'), b = $('bsm-pk'); C.forEach(c => { c.checked = !c.closest('.bad') && S.has(c.dataset.bsmck); }); const u = C.filter(c => !c.closest('.bad')), n = u.filter(c => c.checked).length;
+  if (A) { A.checked = n > 0 && n === u.length; A.indeterminate = n > 0 && n < u.length; } if (b) b.innerHTML = bsmPkHtml(); }
+const BSM_NST = ['배송 불가 안내', '[허브아이] {이름}님, 받으시는 곳이 많이 추워서 지금 보내면 가는 길에 상품이 얼 수 있어요. 그래서 배송을 잠시 미뤘어요. 날이 풀리면 바로 보내 드릴게요. 기다리기 어려우시면 답장해 주세요.\n도착일 기온: {최저 기온}\n주문 품목: {품목}'];
+function bsmSetSlot(k) { if (bsmRun) return; bsmTplBy[bsmSlot] = bsmTpl; const from = bsmSlot; bsmSlot = k; bsmB = 0; let t = bsmTplBy[k];   // 목록마다 고른 미리보기를 따로 기억해요 (배송 불가 글이 다른 분께 가지 않게)
+  if (t === undefined || !bsmW[t]) { t = k === 'me' && from === 'day' ? bsmTpl : 0; if (k === 'ns') { t = bsmW.findIndex(x => /배송\s*불가/.test(x.n)); if (t < 0) { t = 0; if (csdAdm() && !bsmTplBy.no && bsmW.length < BSM_MAX) { bsmW.push({ n: BSM_NST[0], t: BSM_NST[1], p: '' }); bsmS.push({ n: '', t: '', p: '', nw: 1 }); t = bsmW.length - 1; } } } }
+  bsmTpl = t; bsmTpO = true; }
 function bsmFailHtml(F, adm, run) { if (!F.length) return ''; const R = bsmRes[bsmSlot];
   return `<div class="bsm-fh"><b>보내지 못한 번호 ${F.length}</b>${adm ? `<span><button type="button" class="btn sm" data-bsmcopy="1">번호 복사</button><button type="button" class="btn sm" data-bsmretry="1" ${run || !F.some(x => x.t) ? 'disabled' : ''}>다시 보내기</button></span>` : ''}</div><div class="bsm-fl">${F.map(x => `<div class="bsm-fr"><span class="nm">${esc(x.n)}</span><span class="tel">${esc(x.t || x.raw || '번호 없음')}</span><span class="why">${R.get(x.k) === 'bad' ? '휴대폰 번호가 아니에요' : '보내기 실패 (받지 못했어요)'}</span></div>`).join('')}</div>`; }
-function bsmRender() { const b = $('crm-sms'); if (!b) return; try { if (!csdEx && b.offsetParent) phLoad(); } catch (e) {} b.innerHTML = '<div class="csd-main">' + bsmHtml() + '</div>'; bsmTrkAuto(); }
+function bsmRender() { const b = $('crm-sms'); if (!b) return; try { if (!csdEx && b.offsetParent) phLoad(); } catch (e) {} b.innerHTML = '<div class="csd-main">' + bsmHtml() + '</div>'; bsmCkFix(); bsmTrkAuto(); }
+const bsmCkFix = () => { const a = $('bsm-ckall'); if (a) a.indeterminate = !!a.dataset.some; };
 function bsmTrkAuto() { if (!bsmRun && $('crm-sms') && $('crm-sms').offsetParent && bsmHasTrk(bsmW[bsmTpl].t) && bsmTrkOld(300e3)) bsmTrkLoad(); }
-function bsmDraw() { const b = $('bsm'); if (!b) return bsmRender(); const t = document.createElement('template'); t.innerHTML = bsmHtml(); b.replaceWith(t.content.firstElementChild); bsmTrkAuto(); }
+function bsmDraw() { const b = $('bsm'); if (!b) return bsmRender(); const t = document.createElement('template'); t.innerHTML = bsmHtml(); const y = ($('bsm-rows') || {}).scrollTop || 0, sg = b.dataset.sg; b.replaceWith(t.content.firstElementChild); const r = $('bsm-rows'); $('bsm').dataset.sg = bsmSlot + bsmB; if (r && y && sg === bsmSlot + bsmB) r.scrollTop = y; bsmCkFix(); bsmTrkAuto(); }
 const phAppPic = () => !!phSt.app && parseFloat(phSt.app.v) >= 1.1, phPicOk = phAppPic;   // 앱 1.1부터 사진 문자를 직접 보내요
 const PH_WHY = { m3: '휴대폰이 사진 문자 서버에 못 이었어요', m4: '통신사가 사진 문자를 안 받았어요', m5: '휴대폰이 사진을 읽지 못했어요', m7: '휴대폰의 사진 문자 설정을 읽지 못했어요', m8: '휴대폰 데이터를 쓸 수 없어요(데이터가 켜져 있는지 봐 주세요)', m2: '휴대폰의 사진 문자 설정이 비어 있어요', m11: '휴대폰 데이터가 꺼져 있어요', big: '사진이 너무 커요', pic: '사진을 읽지 못했어요', r5: '휴대폰이 짧은 시간에 보낼 수 있는 문자 수를 넘었어요', off: '앱에서 문자 보내기가 꺼져 있어요', perm: '앱의 문자 권한이 꺼져 있어요', late: '휴대폰이 늦게 받아서 보내지 않았어요', net: '휴대폰 인터넷이 끊겼어요', r2: '휴대폰이 비행기 모드예요', r4: '휴대폰에 신호가 없어요' }; let phWhy = '', phLim = false;
 const PH_ASK = '휴대폰 화면에 문자를 계속 보낼지 묻는 창이 떠 있어요';
@@ -14886,18 +14919,22 @@ function bsmStart(list) { if (bsmRun) return; if (!csdEx) { if (!phSt.hook) { sh
   const step = () => { if (!bsmRun) return; const x = q[i++]; if (!x) { bsmRun = null; bsmDraw(); shareToast('보내기를 마쳤어요 (미리보기 · 실제로는 안 나갔어요)'); return; }
     x.tr = (x.tr || 0) + 1; R.set(x.k, !x.t ? 'bad' : (csdEx && x.tr === 1 && parseInt(x.t.slice(-2), 10) % 13 === 5 ? 'fail' : 'ok')); bsmTick(x); bsmRun.t = setTimeout(step, x.t ? 70 : 10); }; step(); }
 function bsmTick(x) { const D = bsmData(bsmSlot), at = D.list.indexOf(x); if (at >= 0 && Math.floor(at / BSM_N) !== bsmB) { bsmB = Math.floor(at / BSM_N); bsmDraw(); }   // 한 번에 보내면 지금 보내는 묶음을 따라가요
-  const cur = bsmBatches(D.list)[bsmB] || [], R = bsmRes[bsmSlot], s = R.get(x.k), row = [...document.querySelectorAll('#bsm-rows .bsm-r')].find(r => r.dataset.bsmk === String(x.k));
+  const cur = bsmBatches(D.list)[bsmB] || [], R = bsmRes[bsmSlot], s = R.get(x.k); if (s === 'ok') bsmSel[bsmSlot].delete(x.k); bsmSelSync(); const row = [...document.querySelectorAll('#bsm-rows .bsm-r')].find(r => r.dataset.bsmk === String(x.k));
   if (row) { const c = row.querySelector('.stt'); c.className = 'stt ' + s; c.innerHTML = bsmMark(s === 'ok' ? 'ok' : 'fail'); row.scrollIntoView({ block: 'nearest' }); }
   const dn = cur.filter(y => R.get(y.k)).length, ok = cur.filter(y => R.get(y.k) === 'ok').length, set = (id, v) => { const e = $(id); if (e) e.textContent = v; }; set('bsm-ok', ok); set('bsm-fl', dn - ok); set('bsm-lf', cur.length - dn); set('bsm-all', D.list.filter(y => R.get(y.k) === 'ok').length + ' / ' + D.list.length + '명');
   const bar = $('bsm-bari'); if (bar) bar.style.transform = `scaleX(${cur.length ? dn / cur.length : 0})`;
   if (s !== 'ok') { const f = $('bsm-fail'); if (f) f.innerHTML = bsmFailHtml(D.list.filter(y => R.get(y.k) === 'fail' || R.get(y.k) === 'bad'), csdAdm(), true); } }
-document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-bsmad],[data-bsmadd],[data-bsmclr],[data-bsmback],[data-bsmsave],[data-bsmundo],[data-bsmslot],[data-bsmb],[data-bsmtpl],[data-bsmpic],[data-bsmpicx],[data-bsmsend],[data-bsmstop],[data-bsmretry],[data-bsmcopy],[data-bsmnew],[data-bsmdel],[data-bsmgo],[data-bsmafo],[data-bsmtm],[data-bsmtrk]'); if (!t || !t.closest('#crm-sms')) return; const d = t.dataset;
-  if (d.bsmslot) { bsmSlot = d.bsmslot; bsmB = 0; bsmDraw(); }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-bsmad],[data-bsmadd],[data-bsmclr],[data-bsmback],[data-bsmsave],[data-bsmundo],[data-bsmslot],[data-bsmb],[data-bsmtpl],[data-bsmpic],[data-bsmpicx],[data-bsmsend],[data-bsmstop],[data-bsmretry],[data-bsmcopy],[data-bsmnew],[data-bsmdel],[data-bsmgo],[data-bsmafo],[data-bsmtm],[data-bsmtrk],[data-bsmpk],[data-bsmunsel],[data-bsmnsgo]');
+  if (!t) { const r = e.target.closest && e.target.closest('#bsm-rows .bsm-r'), c = r && r.querySelector('[data-bsmck]'); if (c && !c.disabled && !e.target.closest('label') && !String(getSelection())) c.click(); return; }   // 줄 아무 데나 눌러도 골라져요
+  if (!t.closest('#crm-sms')) return; const d = t.dataset;
+  if (d.bsmslot) { bsmSetSlot(d.bsmslot); bsmDraw(); }
+  else if (d.bsmunsel) { bsmSel[bsmSlot].clear(); bsmSelSync(); }
+  else if (d.bsmnsgo) { mnGo('run', 'order'); rxGo('n'); const c = $('rxbox'); if (c) c.scrollIntoView({ block: 'start' }); }
   else if (d.bsmad) { e.preventDefault(); bsmAd = !bsmAd; $('bsm-ad').hidden = !bsmAd; t.setAttribute('aria-expanded', String(bsmAd)); }   // 다시 그리지 않아요 (적던 글 그대로)
   else if (d.bsmadd) { const ta = $('bsm-man'), got = bsmParse(ta ? ta.value : ''); if (!got.length) return shareToast('번호를 찾지 못했어요 · 숫자를 확인해 주세요'); const have = new Set(bsmMan.map(x => x.k)); let n = 0; got.forEach(x => { if (!have.has(x.k)) { have.add(x.k); bsmMan.push(x); n++; } }); bsmManTxt = ''; bsmCut.me = null; bsmDraw(); shareToast(n ? `${n}명을 넣었어요${got.length - n ? ' · 같은 번호 ' + (got.length - n) + '개는 뺐어요' : ''}` : '이미 들어 있는 번호예요'); }
   else if (d.bsmclr) { if (bsmRun) return; const s = bsmSlot, D = bsmData(s), ok = D.list.filter(x => bsmRes[s].get(x.k) === 'ok').length;
     if (!confirmTap(t, 'bsmclr' + s, `한 번 더 누르면 ${D.list.length}명을 목록에서 지워요` + (ok ? ` · 보냄 표시 ${ok}개도 지워져요` : ''))) return;
-    bsmCut[s] = { d: D, r: bsmRes[s] }; bsmRes[s] = new Map(); if (s === 'me') { bsmMan = []; bsmManTxt = ''; } else { bsmCut[s].m = csdEx ? { am: bsmExMem.am, pm: bsmExMem.pm } : { ...bsmMem }; if (csdEx) bsmExMem.am = bsmExMem.pm = { list: [], ords: 0, none: true }; else bsmMem = { am: null, pm: null }; } bsmB = 0; bsmDraw(); shareToast('번호 목록을 비웠어요'); }
+    bsmCut[s] = { d: D, r: bsmRes[s] }; bsmRes[s] = new Map(); bsmSel[s].clear(); if (s === 'me') { bsmMan = []; bsmManTxt = ''; } else { bsmCut[s].m = csdEx ? { am: bsmExMem.am, pm: bsmExMem.pm } : { ...bsmMem }; if (csdEx) bsmExMem.am = bsmExMem.pm = { list: [], ords: 0, none: true }; else bsmMem = { am: null, pm: null }; } bsmB = 0; bsmDraw(); shareToast('번호 목록을 비웠어요'); }
   else if (d.bsmback) { const s = bsmSlot, c = bsmCut[s]; if (!c || bsmRun) return; bsmCut[s] = null; bsmRes[s] = c.r; if (s === 'me') bsmMan = c.d.list; else if (csdEx) Object.assign(bsmExMem, c.m); else bsmMem = c.m; bsmB = 0; bsmDraw(); shareToast('지운 목록을 되살렸어요'); }
   else if (d.bsmb) { bsmB = +d.bsmb; bsmDraw(); }
   else if (d.bsmtpl) { if (bsmTpl === +d.bsmtpl) bsmTpO = !bsmTpO; else { bsmTpl = +d.bsmtpl; bsmTpO = true; } bsmDraw(); }
@@ -14907,21 +14944,22 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
   else if (d.bsmgo) { mnGo('crm', 'ai'); csdRo = true; csdPhO = true; csdRender(); }
   else if (d.bsmnew) { if (!csdAdm() || bsmRun || bsmW.length >= BSM_MAX) return; bsmW.push({ n: '', t: '', p: '' }); bsmS.push({ n: '', t: '', p: '', nw: 1 }); bsmTpl = bsmW.length - 1; bsmTpO = true; bsmDraw(); const q = $('bsm-nm'); if (q) q.focus(); }
   else if (d.bsmdel) { if (!csdAdm() || bsmRun || bsmW.length < 2) return; const i = bsmTpl, nm = bsmW[i].n || BSM_NEW; if (!confirmTap(t, 'bsmdel' + i, `한 번 더 누르면 '${nm}' 미리보기를 지워요`)) return;
-    const next = bsmS.filter((x, j) => j !== i); if (!bsmS[i].nw) { try { bsmTplPut(next); } catch (er) { return shareToast('지우지 못했어요'); } } bsmS = next; bsmW.splice(i, 1); bsmTpl = Math.min(i, bsmW.length - 1); bsmTpO = true; bsmDraw(); shareToast(`'${nm}' 미리보기를 지웠어요`); }
+    const next = bsmS.filter((x, j) => j !== i); if (!bsmS[i].nw) { try { bsmTplPut(next); } catch (er) { return shareToast('지우지 못했어요'); } } bsmS = next; bsmW.splice(i, 1); bsmTpl = Math.min(i, bsmW.length - 1); bsmTpO = true; bsmTplBy = { no: bsmTplBy.no || /배송\s*불가/.test(nm) }; bsmDraw(); shareToast(`'${nm}' 미리보기를 지웠어요`); }
   else if (d.bsmpic) { const f = $('bsm-file'); if (f) f.click(); }
   else if (d.bsmpicx) { bsmW[bsmTpl].p = ''; bsmDraw(); }
   else if (d.bsmundo) { { const o = bsmS[bsmTpl]; bsmW[bsmTpl] = { n: o.n, t: o.t, p: o.p }; } bsmDraw(); }
   else if (d.bsmsave) { if (!csdAdm()) return; const w = bsmW[bsmTpl]; w.n = (w.n || '').trim() || BSM_NEW; w.t = (w.t || '').replace(/^\s*\[Web발신\]\s*/, ''); if (!w.t.trim()) return shareToast('보낼 내용을 적어 주세요'); const next = bsmS.map((x, i) => i === bsmTpl ? { n: w.n, t: w.t, p: w.p } : x);
     try { bsmTplPut(next); } catch (er) { return shareToast('저장하지 못했어요 · 사진이 너무 커요. 더 작은 사진으로 해 주세요'); } bsmS = next; bsmDraw(); shareToast(`'${w.n}' 미리보기를 저장했어요${w.p ? ' (사진 포함)' : ''}`); }
   else if (d.bsmstop) bsmStop();
-  else if (d.bsmsend || d.bsmretry) { if (!csdAdm()) return; const D = bsmData(bsmSlot), R = bsmRes[bsmSlot], list = d.bsmretry ? D.list.filter(x => R.get(x.k) === 'fail') : D.list;   // 1묶음부터 차례로 끝까지 (사용자 요청 2026-12-22 · 버튼 하나)
-    const n = list.filter(x => x.t && R.get(x.k) !== 'ok').length; if (!n && !list.length) return;
+  else if (d.bsmsend || d.bsmretry || d.bsmpk) { if (!csdAdm() || bsmRun) return; const D = bsmData(bsmSlot), R = bsmRes[bsmSlot], pk = !!d.bsmpk, list = pk ? bsmPick() : d.bsmretry ? D.list.filter(x => R.get(x.k) === 'fail') : D.list;   // 1묶음부터 차례로 끝까지 (사용자 요청 2026-12-22 · 버튼 하나)
+    const todo = x => x.t && (pk || R.get(x.k) !== 'ok'), n = list.filter(todo).length, re = pk ? list.filter(x => R.get(x.k) === 'ok').length : 0; if (!n && !list.length) return;
     if (!(bsmW[bsmTpl].t || '').trim()) return shareToast('보낼 내용을 적어 주세요');
     if (!csdEx && !phSt.hook) return shareToast('문자 보내기 연결이 아직 없어요 · AI 고객상담 › 설정 › 휴대폰 연결에서 이어 주세요');
     let tk = ''; if (bsmHasTrk(bsmW[bsmTpl].t) && !csdEx) { if (bsmTrk.busy) return shareToast('송장번호를 불러오고 있어요 · 끝나면 다시 눌러 주세요');
-      if (bsmSlot === 'day' && bsmTrkOld(180e3)) { shareToast('송장번호를 새로 불러오고 있어요 · 끝나면 다시 눌러 주세요'); bsmTrkLoad(true); return; }   // 보내기 바로 전 송장으로
-      const nt = list.filter(x => x.t && R.get(x.k) !== 'ok' && !bsmTrkOf(x).length).length; if (nt) tk = ` · 송장번호 없는 ${nt}명은 그 줄이 빠져요`; }
-    if (!confirmTap(t, 'bsm' + (d.bsmretry ? 'r' : 's') + bsmSlot, csdEx ? `한 번 더 누르면 ${n}명에게 보내요` : `진짜 문자가 나가요 · 한 번 더 누르면 ${n}명에게 보내요` + (bsmW[bsmTpl].p ? (phPicOk() ? ' (사진 문자로 가요)' : ' (사진은 못 보내요 · 글만 가요)') : '') + tk)) return; if (d.bsmretry) list.forEach(x => R.delete(x.k)); bsmStart(list); }
+      if (bsmSlot !== 'me' && bsmTrkOld(180e3)) { shareToast('송장번호를 새로 불러오고 있어요 · 끝나면 다시 눌러 주세요'); bsmTrkLoad(true); return; }   // 보내기 바로 전 송장으로
+      const nt = list.filter(x => todo(x) && !bsmTrkOf(x).length).length; if (nt) tk = ` · 송장번호 없는 ${nt}명은 그 줄이 빠져요`; }
+    if (re) tk += ` · 이미 보낸 ${re}명에게도 다시 가요`;
+    if (!confirmTap(t, 'bsm' + (pk ? 'p' + list.map(x => x.k).join() : d.bsmretry ? 'r' : 's') + bsmSlot, csdEx ? `한 번 더 누르면 ${n}명에게 보내요` : `진짜 문자가 나가요 · 한 번 더 누르면 ${pk ? '고른 ' : ''}${n}명에게 보내요` + (bsmW[bsmTpl].p ? (phPicOk() ? ' (사진 문자로 가요)' : ' (사진은 못 보내요 · 글만 가요)') : '') + tk)) return; if (d.bsmretry || pk) list.forEach(x => R.delete(x.k)); bsmStart(list); }
   else if (d.bsmcopy) { const D = bsmData(bsmSlot), R = bsmRes[bsmSlot], s = D.list.filter(x => R.get(x.k) === 'fail' || R.get(x.k) === 'bad').map(x => x.n + '\t' + (x.t || x.raw || '')).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => shareToast('보내지 못한 번호를 복사했어요'), () => shareToast('복사하지 못했어요')); } });
 function bsmSvSync() { const d = bsmDirty(bsmTpl), n = $('bsm-svn'); if (n) n.textContent = d ? '고친 내용이 아직 저장되지 않았어요' : ''; document.querySelectorAll('#bsm [data-bsmsave],#bsm [data-bsmundo]').forEach(b => { b.disabled = !d; }); }
 function bsmParse(txt) { const out = [], seen = new Set(); String(txt || '').split(/[\n,;]+/).forEach(line => { line = line.trim(); if (!line) return; const m = line.match(/\+?\d[\d\-\s().]{6,16}\d/); if (!m) return; let raw = m[0].trim(), dg = raw.replace(/\D/g, ''); if (/^82/.test(dg) && raw[0] === '+') dg = '0' + dg.slice(2); const tel = bsmTel(dg), nm = line.replace(m[0], '').replace(/[\t:·|]+/g, ' ').trim().slice(0, 20), k = tel || 'x|' + dg; if (seen.has(k)) return; seen.add(k); out.push({ n: nm, t: tel, raw: tel ? '' : raw, k: 'm' + k }); }); return out; }
@@ -14930,6 +14968,7 @@ document.addEventListener('input', e => { if (e.target.id === 'bsm-man') { bsmMa
 function bsmTxtSync() { bsmSvSync(); const p = $('bsm-pv' + bsmTpl); if (p) p.innerHTML = bsmBubble(bsmTpl, bsmFirst()); const k = $('bsm-kind'), kd = bsmKind(); if (k) k.textContent = kd[0] + ' · ' + kd[1] + '바이트'; document.querySelectorAll('#bsm-af [data-bsmaf]').forEach(c => { c.checked = bsmAfOn(c.dataset.bsmaf, bsmW[bsmTpl].t); });
   const ex = bsmAfEx(), tm = bsmTmOf(bsmW[bsmTpl].t), g = $('bsm-tms'); document.querySelectorAll('#bsm-af [data-bsmex]').forEach(e => { e.textContent = ex[e.dataset.bsmex]; }); if (g) { g.hidden = !tm; g.querySelectorAll('button').forEach(b => { const o = b.dataset.bsmtm === tm; b.classList.toggle('on', o); b.setAttribute('aria-pressed', String(o)); }); }
   const h = bsmHasTrk(bsmW[bsmTpl].t), tr = $('bsm-tkr'); if (tr) { tr.hidden = !h; tr.innerHTML = bsmTrkHtml(); } if (h && bsmTrkOld(300e3)) bsmTrkLoad(); }
+document.addEventListener('change', e => { const t = e.target, S = bsmSel[bsmSlot]; if (t.id !== 'bsm-ckall' && !(t.dataset && t.dataset.bsmck)) return; if (t.id === 'bsm-ckall') (bsmBatches(bsmData(bsmSlot).list)[bsmB] || []).forEach(x => { if (x.t && t.checked) S.add(x.k); else S.delete(x.k); }); else if (t.checked) S.add(t.dataset.bsmck); else S.delete(t.dataset.bsmck); bsmSelSync(); });
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.bsmaf; if (!k || !e.target.closest('#crm-sms')) return; if (!csdAdm() || bsmRun) return bsmTxtSync(); const ta = $('bsm-txt'); bsmW[bsmTpl].t = bsmAfSet(k, e.target.checked, bsmW[bsmTpl].t); if (ta) ta.value = bsmW[bsmTpl].t; bsmTxtSync(); });
 document.addEventListener('change', e => { if (e.target.id !== 'bsm-file') return; const f = e.target.files && e.target.files[0]; if (!f) return; if (!/^image\//.test(f.type)) return shareToast('사진 파일만 넣을 수 있어요');
   const img = new Image(), u = URL.createObjectURL(f); img.onload = () => { const m = 800, k = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); bsmW[bsmTpl].p = c.toDataURL('image/jpeg', .8); URL.revokeObjectURL(u); bsmDraw(); }; img.onerror = () => { URL.revokeObjectURL(u); shareToast('사진을 읽지 못했어요'); }; img.src = u; });
@@ -17744,19 +17783,23 @@ async function claimSync(force) {
   claimBusy = true; claimMsg = ''; issSyncLine();
   let add = 0, upd = 0;
   try {
-    for (let i = 13; i >= 0; i--) {
-      const day = isoDate(new Date(Date.now() - i * 864e5)); claimMsg = fmtDay(day) + ' 확인 중…'; issSyncLine();
+    const days = []; for (let i = 13; i >= 0; i--) days.push(isoDate(new Date(Date.now() - i * 864e5)));
+    // 2주가 지난 처리 전도 카페24에서 끝났는지 봐요 (60일까지 · 한 번에 5일치 · 같은 날은 12시간에 한 번)
+    let old = {}; try { old = JSON.parse(localStorage.getItem('herb5_claimold') || '{}') || {}; } catch (e) {} const lim = isoDate(new Date(Date.now() - 60 * 864e5));
+    const od = [...new Set(issAllRaw().filter(x => x.cat === 'claim' && x.key && x.day < days[0] && x.day >= lim && !(ipGet(x) || {}).m).map(x => x.day))].filter(d => !(Date.now() - old[d] < 12 * 36e5)).sort((a, b) => (old[a] || 0) - (old[b] || 0) || b.localeCompare(a)).slice(0, 5);
+    for (const day of od.concat(days)) { claimMsg = fmtDay(day) + ' 확인 중…'; issSyncLine();
       const d = await c24Call('/claims?day=' + day), list = d.claims || [];
+      if (day < days[0]) { Object.keys(old).forEach(k => { if (k < lim) delete old[k]; }); old[day] = Date.now(); try { localStorage.setItem('herb5_claimold', JSON.stringify(old)); } catch (e) {} }
       if (!list.length) continue;
       const cur = issAllRaw().filter(x => x.day === day && x.key);
       const want = list.map(c => { const key = 'c24:' + c.type + ':' + (c.order_item_code || c.order_id + ':' + c.product_name), ct = CLAIM_T[c.type];
         const text = [[claimStat(c.type, c.status), claimMk(c), '주문 ' + c.order_id].join(' · '), [c.option_value ? '옵션 ' + incOpt(c.option_value) : '', c.quantity ? c.quantity + '개' : ''].filter(Boolean).join(' · '), c.reason ? '사유: ' + c.reason : ''].filter(Boolean).join('\n');
-        return { key, ct, text, item: claimName(c.product_name), oid: String(c.order_id || ''), oic: c.order_item_code || '', trk: c.tracking_no || '' }; });
-      const changed = want.filter(w => { const o = cur.find(x => x.key === w.key); return !o || o.text !== w.text || o.item !== w.item || (o.trk || '') !== w.trk || !o.oid; });
+        return { key, ct, text, item: claimName(c.product_name), oid: String(c.order_id || ''), oic: c.order_item_code || '', trk: c.tracking_no || '', cst: String(c.status || '') }; });
+      const changed = want.filter(w => { const o = cur.find(x => x.key === w.key); return !o || o.text !== w.text || o.item !== w.item || (o.trk || '') !== w.trk || (o.cst || '') !== w.cst || !o.oid; });
       if (!changed.length) continue;
       await issWrite(day, arr => changed.forEach(w => { const o = arr.find(x => x.key === w.key);
-        if (o) { o.text = w.text; o.item = w.item; o.oid = w.oid; o.oic = w.oic; o.trk = w.trk; o.editedAt = new Date().toISOString(); upd++; }
-        else { arr.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), key: w.key, cat: 'claim', ctype: w.ct, item: w.item, text: w.text, oid: w.oid, oic: w.oic, trk: w.trk, at: new Date().toISOString(), by: '카페24 자동' }); add++; } }));
+        if (o) { o.text = w.text; o.item = w.item; o.oid = w.oid; o.oic = w.oic; o.trk = w.trk; o.cst = w.cst; o.editedAt = new Date().toISOString(); upd++; }
+        else { arr.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), key: w.key, cat: 'claim', ctype: w.ct, item: w.item, text: w.text, oid: w.oid, oic: w.oic, trk: w.trk, cst: w.cst, at: new Date().toISOString(), by: '카페24 자동' }); add++; } }));
     }
     try { localStorage.setItem('herb5_claimsync', JSON.stringify({ at: new Date().toISOString() })); } catch (e) {}
     claimMsg = add || upd ? `새로 ${add}건${upd ? ' · 바뀐 것 ' + upd + '건' : ''} 기록했어요` : '새로 들어온 건이 없어요';
@@ -19355,6 +19398,9 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-25', items: [
+    { tab: 'crm', t: '단체문자를 고른 분에게만 보낼 수 있어요', d: '번호 목록 줄마다 체크칸이 생겼어요. 고르면 아래에 [고른 N명에게 보내기]가 나와요. 실패한 분은 골라진 채로 남아서 바로 다시 보낼 수 있어요', q: '단체문자' },
+    { tab: 'run', t: '배송 불가 주문만 따로 단체문자를 보내요', d: '단체문자에 [배송 불가] 목록이 생겼어요. 정리 › 배송 불가 칸의 [단체문자 보내기]로도 열려요. 엑셀에서 뺀 주문은 오전 + 오후 목록에서 빠져요', q: '배송 불가 주문' },
+    { tab: 'issue', t: '카페24에서 끝난 이슈는 저절로 처리완료가 돼요', d: '취소 · 반품 · 교환이 카페24에서 끝나면 처리완료로 바뀌고 처리 전 숫자에서 빠져요. [처리완료] 버튼으로 직접 표시할 수도 있어요', q: '이슈 관리' },
     { tab: 'issue', t: '휴대폰 이슈 처리 창을 새로 정리했어요', d: '이슈를 누르면 환불 · 재배송이 맨 위에 있고, 고르면 바로 아래에 저장 버튼이 나와요. 여러 번 나오던 사유 · 이름 · 송장번호는 한 번만 보여요', q: '이슈 관리' },
     { tab: 'issue', t: '휴대폰의 빨간 숫자가 어디 것인지 보여요', d: '[전체]를 누르면 이슈 관리 줄에 같은 숫자가 떠요. 이슈 화면을 열면 숫자가 지워지고, 그 뒤로는 새로 들어온 이슈만 세요. 처리 전 표시는 그대로예요', q: '이슈 관리' },
     { tab: 'run', t: '배송 불가 주문이 있을 때 줄이 어긋나던 것을 고쳤어요', d: '배송 불가 주문이 있으면 경고의 줄 번호가 다른 분을 가리키고, 수령인별 표에서 다른 분이 빠지기도 했어요. 이제 주문정리와 수령인별이 늘 같은 순서이고, 배송 불가 줄은 두 표 모두 맨 위에 있어요', q: '결과 · 내려받기' },
@@ -19984,16 +20030,16 @@ function haiPlan2(k, a) {
       run: async () => { stmNew(); stmF.co = co; if (b) { ['reg', 'ceo', 'addr', 'biz', 'item', 'tel'].forEach(x => { stmF[x] = b[x] || ''; }); stmF.bid = b.id; } if (last) stmF.prev = String(last.tot || 0);
         stmF.rows = its.map(r => ({ n: r.n, s: r.s, q: String(r.q), p: r.p ? String(r.p) : '', r: '' })).concat([stmRow()]); stmOpen(); return co + ' 거래명세서를 열었어요 · 확인하고 저장해 주세요'; } }; }
   // 이슈 처리: 환불 표시 · 재배송(송장 적는 창까지)
-  if (k === '이슈처리') { const T = '🧾 이슈 처리', how = String(a['방법'] || '').includes('재배송') ? '재배송' : String(a['방법'] || '').includes('환불') ? '환불' : '', oid = String(a['주문번호'] || '').replace(/[^\d-]/g, '');
+  if (k === '이슈처리') { const T = '🧾 이슈 처리', how = String(a['방법'] || '').includes('재배송') ? '재배송' : String(a['방법'] || '').includes('환불') ? '환불' : /완료/.test(String(a['방법'] || '')) ? '처리완료' : '', oid = String(a['주문번호'] || '').replace(/[^\d-]/g, '');
     if (!ipAdm()) return { t: T, err: '이슈 처리는 관리자만 할 수 있어요' };
-    if (!how) return { t: T, err: '[환불]인지 [재배송]인지 알려 주세요' };
+    if (!how) return { t: T, err: '[환불] [재배송] [처리완료] 중에 알려 주세요' };
     if (!/^\d{8}-\d{5,}$/.test(oid)) return { t: T, err: '주문번호를 알려 주세요 (예: 20261201-0000123)' };
     const x = issAllRaw().find(v => v.cat === 'claim' && claimOid(v) === oid) || issAllRaw().find(v => v.cat === 'parcel' && (() => { try { const o = issOrdOf(v.item); return o && String(o.order_id) === oid; } catch (e) { return false; } })());
     if (!x) return { t: T, rows: [['주문번호', oid]], err: '이슈 관리에서 이 주문을 찾지 못했어요 (취소·반품·교환 · 택배사고에 올라온 주문만 돼요)', go: 'issue' };
-    const key = ipK(x.day, x.cat, x.item), cur = ipMap()[key];
-    if (cur && cur.m === how) return { t: T, rows: [['주문번호', oid], ['처리', how]], err: '이미 ' + how + '로 처리돼 있어요', go: 'issue' };
-    return { t: T, rows: [['주문번호', oid], ['이슈', esc(String(x.item || x.text || '').slice(0, 60))], ['처리', how === '환불' ? '💳 환불' : '🚚 재배송']], note: how === '재배송' ? '[진행]을 누르면 그 이슈 창이 [재배송]으로 열려요. 송장번호는 거기서 넣어요' : '환불했다고 표시만 해요 (카페24 환불은 카페24에서 해요)', go: 'issue',
-      run: async () => { if (how === '환불') { await ipWrite(key, { m: '환불', at: new Date().toISOString(), by: saleMe() }); try { renderIssue(); } catch (e) {} return oid + ' 환불로 표시했어요'; }
+    const key = ipK(x.day, x.cat, x.item), cur = ipGet(x);
+    if (cur && cur.m === how) return { t: T, rows: [['주문번호', oid], ['처리', how]], err: how === '처리완료' ? '이미 처리완료예요' : '이미 ' + how + '로 처리돼 있어요', go: 'issue' };
+    return { t: T, rows: [['주문번호', oid], ['이슈', esc(String(x.item || x.text || '').slice(0, 60))], ['처리', how === '처리완료' ? '✓ 처리완료' : how === '환불' ? '💳 환불' : '🚚 재배송']], note: how === '처리완료' ? '처리가 끝났다고 표시만 해요' : how === '재배송' ? '[진행]을 누르면 그 이슈 창이 [재배송]으로 열려요. 송장번호는 거기서 넣어요' : '환불했다고 표시만 해요 (카페24 환불은 카페24에서 해요)', go: 'issue',
+      run: async () => { if (how !== '재배송') { await ipWrite(key, Object.assign({}, ipMap()[key], { m: how, at: new Date().toISOString(), by: saleMe() })); try { renderIssue(); } catch (e) {} return oid + (how === '환불' ? ' 환불로 표시했어요' : ' 처리완료로 표시했어요'); }
         const t = document.querySelector('.tab[data-t="issue"]'); if (t) t.click(); issCat = x.cat; issDay = x.day; issOpenModal(x.item); ipKey = ''; renderIssProc(true); if (ipDr) { ipDr.m = '재배송'; renderIssProc(true); } return oid + ' 재배송 창을 열었어요 · 송장번호를 넣어 주세요'; } }; }
   // To Do 할 일 다 했어요 (체크)
   if (k === '할일완료') { const T = '☑️ To Do 할 일 체크', day = haiDay(a['날짜']) || tdToday(), x = tdDoc();
@@ -20060,8 +20106,8 @@ function haiFind(k, a) { const T0 = '🔎 찾기', q = String(a['말'] || a['이
     if (w === 'iss' && !rest && !cat && !d1) return { t: '⚠️ 이슈 찾기', err: '어떤 이슈를 찾을지 알려 주세요 (예: 이번 주 택배 사고, 바질 반품, 주문번호)' };
     if (rest || cat || d1) issAllRaw().filter(x => (!cat || (x.cat || 'item') === cat) && (!ct || String(x.text || x.item || '').includes(ct)) && (!d1 || x.day >= d1) && (!d2 || x.day <= d2)
       && (!rest || h5Match(String(x.item || ''), rest) >= 0 || haiNz(x.text).includes(haiNz(rest)) || (x.cat === 'claim' && claimOid(x) === haiOid(rest)))).slice(0, lim).forEach(x => {
-      const c2 = x.cat || 'item', pr = (() => { try { return ipMap()[ipK(x.day, c2, x.item)]; } catch (e) { return null; } })(), cp = c2 === 'claim' ? issClaimParse(x.text) : null, oid = c2 === 'claim' ? claimOid(x) : '';
-      add({ k: 'iss', bd: c2 === 'claim' ? (x.ctype || '클레임') : c2 === 'parcel' ? '택배 사고' : '품목 이슈', nm: c2 === 'parcel' ? (x.ord && (x.ord.items || [])[0] && x.ord.items[0].product_name ? esc(String(x.ord.items[0].product_name).slice(0, 40)) : '송장 <span class="nw">' + esc(wbFmt(x.item)) + '</span>') : rest ? hl(String(x.item || '').slice(0, 40)) : esc(String(x.item || '').slice(0, 40)), qc: cp && cp.qty ? cp.qty : '', st: pr && pr.m ? (pr.m === '환불' ? '💳 환불함' : '🚚 재배송') : c2 === 'item' ? '' : '처리 전',
+      const c2 = x.cat || 'item', pr = (() => { try { return ipGet(x); } catch (e) { return null; } })(), cp = c2 === 'claim' ? issClaimParse(x.text) : null, oid = c2 === 'claim' ? claimOid(x) : '';
+      add({ k: 'iss', bd: c2 === 'claim' ? (x.ctype || '클레임') : c2 === 'parcel' ? '택배 사고' : '품목 이슈', nm: c2 === 'parcel' ? (x.ord && (x.ord.items || [])[0] && x.ord.items[0].product_name ? esc(String(x.ord.items[0].product_name).slice(0, 40)) : '송장 <span class="nw">' + esc(wbFmt(x.item)) + '</span>') : rest ? hl(String(x.item || '').slice(0, 40)) : esc(String(x.item || '').slice(0, 40)), qc: cp && cp.qty ? cp.qty : '', st: pr && pr.m ? (pr.m === '처리완료' ? '✓ 처리완료' : pr.m === '환불' ? '💳 환불함' : '🚚 재배송') : c2 === 'item' ? '' : '처리 전',
         ch: cp && cp.ch ? [issChCls(cp.ch), cp.ch] : null, r2: [cp && cp.st, md(x.day) + (x.at && String(x.at).length > 12 ? ' ' + hhmm(x.at) : '')].filter(Boolean).join(' · '),
         ln: [...(oid ? [[ISS_IC.copy, `<span class="nw">${esc(oid)}</span>`]] : []), ...(c2 === 'parcel' && x.ord ? [[ISS_IC.box, `<span class="nw">${esc(wbFmt(x.item))}</span>`]] : []), ...(cp && cp.why ? [[ISS_IC.pin, esc(cp.why.slice(0, 40))]] : c2 !== 'claim' && x.text ? [[ISS_IC.pin, esc(String(x.text).replace(/\s+/g, ' ').slice(0, 40))]] : [])], open: () => { haiTabOpen('issue'); issCat = x.cat || 'item'; issDay = x.day; const d = dOf(x.day); issMonth = new Date(d.getFullYear(), d.getMonth(), 1); try { renderIssue(); } catch (e) {} issOpenModal(x.item); } }); }); }
   // 주문 (카페24 · 주문번호나 주문한 분 · 받는 분 이름 그대로)
@@ -20580,9 +20626,11 @@ function renderNs() {
   box.innerHTML = `<div class="ns-top"><b>${L.length}건</b><span>${nOut ? '엑셀에서 뺀 주문 ' + nOut + '건' : '아직 엑셀에 들어 있어요'}</span></div>
     <div class="ns-list"><div class="ns-r ns-all"><label><input type="checkbox" id="ns-all" ${nP && nP === L.length ? 'checked' : ''}><b>전체 선택</b></label><small>${L.length}건</small></div>
     ${L.map(x => `<div class="ns-r${nsOut.has(x.o) ? ' out' : ''}"><label><input type="checkbox" data-nsp="${esc(x.o)}" ${nsPick.has(x.o) ? 'checked' : ''}><span class="ns-nm"><b>${esc(x.rn || x.o)}</b>${nsOut.has(x.o) ? '<em>엑셀에서 뺌</em>' : ''}<small>${esc(x.area)}${x.t && /-?\d/.test(x.t) ? ' · 최저 ' + esc(String(x.t).match(/-?\d+(?:\.\d+)?/)[0]) + '도' : ''} · ${esc(x.items.join(', ').slice(0, 60))}</small></span></label></div>`).join('')}</div>
-    <div class="ns-act"><button class="btn pri iczno" type="button" id="ns-out">고른 주문 엑셀에서 빼기</button>${nOut ? '<button class="btn sm iczno" type="button" id="ns-in">뺀 주문 다시 넣기</button>' : ''}<button class="btn sm iczno" type="button" id="ns-dl">수령인 · 핸드폰만 내려받기</button><span class="msg" id="ns-msg"></span></div>`;
+    <div class="ns-act"><button class="btn pri iczno" type="button" id="ns-out">고른 주문 엑셀에서 빼기</button>${nOut ? '<button class="btn sm iczno" type="button" id="ns-in">뺀 주문 다시 넣기</button>' : ''}<button class="btn sm iczno" type="button" id="ns-dl">수령인 · 핸드폰만 내려받기</button>${mnCanSee('crm:sms') ? '<button class="btn sm iczno" type="button" id="ns-sms">단체문자 보내기</button>' : ''}<span class="msg" id="ns-msg"></span></div>`;
   const a = $('ns-all'); if (a) a.indeterminate = nP > 0 && nP < L.length;
 }
+// 주문을 불러오면 단체문자 화면을 안 열어도 받는 분 목록을 바로 기억해요 (오후를 불러오면 오전 것이 사라지던 것 · 메모리에만)
+{ const f = renderNs; window.renderNs = function () { const r = f.apply(this, arguments); if (srcRows) setTimeout(() => { try { if (!bsmRun) { bsmNsSync(); if (srcRows !== bsmSrcSeen) bsmData('am'); } } catch (e) {} }, 0); return r; }; }
 document.addEventListener('change', e => {
   if (e.target.id === 'ns-all') { const L = nsOrders(); nsPick = new Set(e.target.checked ? L.map(x => x.o) : []); renderNs(); return; }
   const p = e.target.closest && e.target.closest('[data-nsp]'); if (p) { if (p.checked) nsPick.add(p.dataset.nsp); else nsPick.delete(p.dataset.nsp); const L = nsOrders(), a = $('ns-all'), n = L.filter(x => nsPick.has(x.o)).length; if (a) { a.checked = n > 0 && n === L.length; a.indeterminate = n > 0 && n < L.length; } }
@@ -20592,6 +20640,8 @@ document.addEventListener('click', async e => { if (!e.target.closest) return;
   if (e.target.closest('#ns-out')) { const L = nsOrders().filter(x => nsPick.has(x.o)); if (!L.length) { m.className = 'msg err'; m.textContent = '뺄 주문을 골라 주세요'; return; }
     L.forEach(x => nsOut.add(x.o)); nsSave(); renderNs(); try { renderSheetTabs(); renderSheet(); renderSvc(); } catch (er) {} shareToast('배송 불가 주문 ' + L.length + '건을 엑셀에서 뺐어요'); return; }
   if (e.target.closest('#ns-in')) { nsOut = new Set(); nsSave(); renderNs(); try { renderSheetTabs(); renderSheet(); renderSvc(); } catch (er) {} shareToast('뺀 주문을 엑셀에 다시 넣었어요'); return; }
+  if (e.target.closest('#ns-sms')) { if (bsmRun) return shareToast('문자를 보내는 중이에요 · 끝난 뒤에 눌러 주세요'); const all = nsOrders(), P = all.filter(x => nsPick.has(x.o)); bsmSetSlot('ns'); bsmSel.ns.clear(); if (P.length && P.length < all.length) bsmData('ns').list.forEach(x => { if (x.os.some(o => nsPick.has(o))) bsmSel.ns.add(x.k); });   // 일부만 골랐으면 그분들만 골라 둬요
+    mnGo('crm', 'sms'); bsmRender(); scrollTo(0, 0); return; }
   if (e.target.closest('#ns-dl')) { const all = nsOrders(), L = all.filter(x => nsPick.has(x.o) || nsOut.has(x.o)), use = L.length ? L : all;
     try { if (typeof XLSX === 'undefined') throw new Error('엑셀 도구를 불러오지 못했어요. 새로고침해 주세요');
       const seen = new Set(), rows = [['수령인', '핸드폰']]; use.forEach(x => { const k = x.rn + '|' + x.hp; if (seen.has(k)) return; seen.add(k); rows.push([x.rn, x.hp]); });
@@ -23410,7 +23460,7 @@ body.mbx-on #issModal.iss-m :is(.ic-t1,.ic-t2){display:contents;font-size:13.5px
 body.mbx-on #issModal.iss-m .iss-proc:not(.hidden){order:3;padding:0;border:0}
 body.mbx-on #issModal.iss-m :is(.ip-h,.rw-h){flex-wrap:nowrap}
 body.mbx-on #issModal.iss-m :is(.ip-h,.rw-h)>b{flex:none;color:var(--mute);font-weight:600}
-body.mbx-on #issModal.iss-m :is(.ip-seg,.rw-seg){flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.mbx-on #issModal.iss-m :is(.ip-seg,.rw-seg){flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}body.mbx-on #issModal.iss-m .ip-seg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}@media(max-width:359px){body.mbx-on #issModal.iss-m .ip-seg button{font-size:14px;letter-spacing:-.04em}body.mbx-on #issModal.iss-m .ip-seg{gap:5px}}
 body.mbx-on #issModal.iss-m :is(.ip-seg,.rw-seg) button{min-width:0;height:48px;padding:0;border-radius:14px;font-size:15.5px}
 body.mbx-on #issModal.iss-m .ip-seg button.on{background:var(--gr);border-color:var(--gr);color:#fff}
 body.mbx-on #issModal.iss-m .ip-sv{display:flex;align-items:center;justify-content:center;width:100%;height:48px}
@@ -23559,9 +23609,9 @@ function nToday() { const a = upN('am'), p = upN('pm'), all = uplOrders(isoDate(
   return card(hd('오늘 들어온 주문', more('data-mbgo="sum"', '집계')), `<div class="n-today"><b class="n-big">${nf(all)}<small>건</small></b><div class="n-ap">${c('오전', a, 'am')}${c('오후', p, 'pm')}</div>${T ? `<i class="n-sp"><u style="width:${Math.round((a || 0) / T * 100)}%"></u></i>` : ''}</div>`); }
 const issRows = () => { const M = new Map(); issAllRaw().filter(x => issKFok(x, mbIK)).forEach(x => { const k = issCardKey(x); if (!M.has(k)) M.set(k, []); M.get(k).push(x); }); return [...M.entries()]; };
 const IK = { 취소: ['off', 'r', '취소'], 반품: ['ret', 'o', '반품'], 교환: ['re', 'b', '교환'], parcel: ['truck', 'p', '택배 사고'], item: ['stock', 'g', '품목'] };
-function issD(k, arr) { const x = arr[0], cat = x.cat || 'item', K = IK[cat === 'claim' ? x.ctype : cat] || IK.item, ps = cat === 'item' ? null : ipMap()[ipK(x.day, cat, x.item)]; let s = '', q = '', ch = '';
+function issD(k, arr) { const x = arr[0], cat = x.cat || 'item', K = IK[cat === 'claim' ? x.ctype : cat] || IK.item, ps = cat === 'item' ? null : ipGet(x); let s = '', q = '', ch = '';
   if (cat === 'claim') { const P = issClaimParse(x.text); q = P.qty; ch = P.ch; s = [P.why || P.rest[0] || '', P.st].filter(Boolean).join(' · '); } else s = ((arr.find(v => (v.text || '').trim()) || {}).text || '').replace(/\s+/g, ' ');
-  const ph = arr.flatMap(v => v.ph || []).length; return { k, x, cat, K, s, q, ch, ph, st: cat === 'item' ? '' : ps && ps.m ? (ps.m === '환불' ? '환불함' : '재배송') : '처리 전', at: `data-isscard="${esc(k)}" data-iccat="${cat}" data-icitem="${esc(x.item)}" data-icday="${x.day}"`, tm: hhmm(arr.map(v => v.at || '').sort().pop()) }; }
+  const ph = arr.flatMap(v => v.ph || []).length; return { k, x, cat, K, s, q, ch, ph, st: cat === 'item' ? '' : ps && ps.m ? ipNm(ps.m) : '처리 전', at: `data-isscard="${esc(k)}" data-iccat="${cat}" data-icitem="${esc(x.item)}" data-icday="${x.day}"`, tm: hhmm(arr.map(v => v.at || '').sort().pop()) }; }
 const nIss = () => { const s0 = mbIK; mbIK = 'all'; const L = try_(issRows, []).slice(0, 3).map(a => issD(...a)); mbIK = s0; return card(hd('이슈', more('data-mbgo="issue"')), L.length ? L.map(d => li({ ic: d.K[0], k: d.K[1], t: esc(d.x.item), d: esc([d.K[2], dS(d.x.day), d.s].filter(Boolean).join(' · ')), v: d.st ? esc(d.st) : '', vc: 's' + (d.st === '처리 전' ? ' red' : ''), a: `data-mbiss="${esc(d.x.day)}"` })).join('') : none('적어 둔 이슈가 없어요')); };
 const nRecent = () => { const L = []; Object.keys(upl).forEach(d => ['am', 'pm'].forEach(k => { const e = upl[d] && upl[d][k]; if (e) L.push({ d, k, at: e.at || '', n: new Set((e.rows || []).filter(x => !x.del).map(x => x.o)).size }); })); L.sort((a, b) => String(b.at).localeCompare(String(a.at))); return card(hd('최근 올린 주문', more('data-mbgo="run:order"', '정리')), L.length ? L.slice(0, 4).map(u => li({ ic: 'order', k: u.k === 'am' ? 'o' : 'b', t: esc(dS(u.d)) + (u.k === 'am' ? ' 오전' : ' 오후'), v: u.n + '건', nc: 1, a: `data-mbsum="${u.d}|${u.k}"` })).join('') : none('아직 불러온 주문이 없어요')); };
 const APPI = { c24: 'load', inv: 'truck', sum: 'sum', stock: 'stock', issue: 'issue', claim: 'ret', wx: 'wx', inc: 'order', crm: 'man', market: 'mkt', rules: 'set', hist: 'rec', report: 'bill', days: 'cal', mall: 'shop' };
@@ -23819,7 +23869,7 @@ document.addEventListener('input', () => { mbAk.k = ''; });
 const mbNat = () => { const A = mbAt(); return mbOn() && !mbPg && A.t === 'stock' && A.sub === 'cur' && !mbReal && !mbO1; };
 function mbSheet(ani) { const h = $('mb-ov'); if (!h) return; if (mbSx && mbSx.k === 'shop' && !shopOpen) mbSx = null; const on = mbK || mbRv || mbSx, sh = h.querySelector('.mb-sh'), st = sh ? sh.scrollTop : 0; if (!on) { h.innerHTML = h._h = ''; return; } const bd = mbK ? mbKBody() : mbRv ? mbRvBody() : mbSxB(); if (!ani && sh && h._h === bd) return; h._h = bd; h.innerHTML = `<div class="mb-bd" data-mbx style="${ani ? '' : 'animation:none'}"></div><div class="mb-sh${ani ? '' : ' no'}" role="dialog" aria-modal="true" aria-label="${mbK ? esc(mbK.key) + ' 재고 고치기' : mbRv ? '발주하기' : SXN[mbSx.k]}">${bd}</div>`; if (!ani) h.querySelector('.mb-sh').scrollTop = st; }
 const mbClose = () => { mbK = null; mbRv = false; mbSx = null; mbSheet(); };
-const mbTodoI = () => { try { return issAllRaw().filter(x => (x.cat === 'claim' || x.cat === 'parcel') && x.day >= isoDate(new Date(Date.now() - 30 * 864e5)) && !(ipMap()[ipK(x.day, x.cat, x.item)] || {}).m).map(x => ipK(x.day, x.cat, x.item)); } catch (e) { return []; } };
+const mbTodoI = () => { try { return issAllRaw().filter(x => (x.cat === 'claim' || x.cat === 'parcel') && x.day >= isoDate(new Date(Date.now() - 30 * 864e5)) && !(ipGet(x) || {}).m).map(x => ipK(x.day, x.cat, x.item)); } catch (e) { return []; } };
 function mbBadge() { return mbTodoI().length; }
 /* 빨간 숫자 = 아직 안 본 이슈 (사용자 요청 2026-12-25): [전체] 버튼 + 메뉴의 이슈 줄에 같은 숫자 · 이슈 화면을 열면 본 것으로 (기기마다 h5_iss_seen) · 처리 전 표시는 그대로 */
 const issSeen = () => { try { const L = JSON.parse(localStorage.getItem('h5_iss_seen') || '[]'); return Array.isArray(L) ? L : []; } catch (e) { return []; } };
