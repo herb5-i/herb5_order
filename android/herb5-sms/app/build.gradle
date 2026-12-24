@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+def ks = new Properties(); def kf = rootProject.file('keystore.properties'); if (kf.exists()) kf.withInputStream { ks.load(it) }
+android {
+  namespace 'com.herb5.sms'; compileSdk 35
+  defaultConfig { applicationId 'com.herb5.sms'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0'
+    buildConfigField 'String', 'BASE', '"https://herb5-cafe24.lemontea9605.workers.dev"'
+    buildConfigField 'String', 'FB_APP', "\"${project.findProperty('fbAppId') ?: ''}\"" }
+  buildFeatures { buildConfig true }
+  signingConfigs { if (kf.exists()) rel { storeFile file(ks.f); storePassword ks.p; keyAlias ks.a; keyPassword ks.p } }
+  buildTypes {
+    release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'); if (kf.exists()) signingConfig signingConfigs.rel }
+    debug { buildConfigField 'String', 'BASE', '"http://10.0.2.2:8899"' }
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  lint { checkReleaseBuilds false }
+}
+dependencies { implementation 'com.google.firebase:firebase-messaging:24.1.1' }

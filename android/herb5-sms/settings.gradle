@@ -1,0 +1,5 @@
+// 메이븐 중앙 창고가 가끔 '없음'으로 잘못 답해서 구글이 운영하는 복사본 창고를 써요
+pluginManagement { repositories { google(); maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' } } }
+dependencyResolutionManagement { repositories { google(); maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' } } }
+rootProject.name = 'herb5sms'
+include ':app'
