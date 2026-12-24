@@ -1878,8 +1878,16 @@ html.dark .iss-phbtn{background:rgba(255,255,255,.05);border-color:rgba(255,255,
 .inv-sum .ok{background:#e3efda;color:#3c7550}.inv-sum .bad{background:#fbe5e9;color:#b44a64}.inv-sum .warn{background:#fdf2d6;color:#a8721a}
 .inv-cols{font-size:12.5px;color:var(--mute);margin:4px 0 8px}.inv-cols em{color:#b44a64;font-style:normal}
 .inv-warn{font-size:13px;color:#a8721a;background:#fff8e8;border-radius:12px;padding:9px 12px;margin:6px 0}
-.inv-tbl{max-height:min(60vh,520px)}.inv-tbl td{white-space:nowrap;font-variant-numeric:tabular-nums;padding:8px 10px;font-size:13.5px}.inv-tbl th{padding:8px 10px}.inv-tbl td small{display:block;font-size:12px;color:var(--mute);font-weight:500}.inv-tbl td.ad{white-space:normal;min-width:150px;width:60%}.inv-tbl td.ad i{font-style:normal;color:var(--mute)}.inv-tbl td.no{white-space:normal;min-width:210px;color:#b3402b}html.dark .inv-tbl td.no{color:#ff9a86}
-@container invp (max-width:560px){.inv-tbl thead{display:none}.inv-tbl table,.inv-tbl tbody,.inv-tbl tr,.inv-tbl td{display:block;width:auto}.inv-tbl tr{padding:10px 12px;border-bottom:1px solid var(--line)}.inv-tbl tr:last-child{border-bottom:0}.inv-tbl td,.inv-tbl td.ad,.inv-tbl td.no{padding:1px 0;border:0;min-width:0;width:auto;white-space:normal}.inv-tbl td b+small{display:inline;margin-left:6px}.inv-tbl td:nth-child(3)::before{content:'운송장 ';color:var(--mute)}.inv-tbl td:nth-child(4):not(.no)::before{content:'주문번호 ';color:var(--mute)}}
+.inv-xl{max-height:min(60vh,520px);border-radius:8px;background:#fff}
+.inv-xl table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+.inv-xl :is(th,td){white-space:nowrap;padding:7px 10px;font-size:13px;line-height:1.35;text-align:left;border:0;border-right:1px solid #d5d9e0;border-bottom:1px solid #d5d9e0;font-variant-numeric:tabular-nums;color:#1d2420;background:#fff}
+.inv-xl th{position:sticky;top:0;z-index:2;background:#649fe2;color:#fff;font-weight:700;text-align:center;border-color:#8bb7ea}
+.inv-xl td.c{text-align:center}.inv-xl td.us{background:#eff6ea}.inv-xl th.us{background:#3f7d52;border-color:#6a9d79}.inv-xl td.us i{font-style:normal;font-size:12px;color:#5d6b61;margin-left:4px}
+.inv-xl .fx{position:sticky;left:0;z-index:1}.inv-xl th.fx{z-index:3}.inv-xl tr>:last-child{border-right:0}.inv-xl tbody tr:last-child td{border-bottom:0}
+.inv-xl :is(th,td){cursor:cell}.inv-xl:focus{outline:0}.inv-xl:focus-visible:not(:has(.xla-c)){outline:2px solid var(--acc);outline-offset:1px}@media(hover:hover) and (pointer:fine){.inv-xl table{-webkit-user-select:none;user-select:none}}
+.inv-xl.no th.fx{background:#b3402b;border-color:#c9705f}.inv-xl.no td.fx{background:#fdeeea;text-align:center}
+html.dark .inv-xl{background:#1b211d}html.dark .inv-xl :is(th,td){border-color:#39423c;color:#e6ece7;background:#1b211d}html.dark .inv-xl th{background:#2f5f98;color:#fff}html.dark .inv-xl td.us{background:#22301f}html.dark .inv-xl th.us{background:#2f6240}html.dark .inv-xl td.us i{color:#a9b8ad}html.dark .inv-xl.no th.fx{background:#8a3524}html.dark .inv-xl.no td.fx{background:#3a211c}
+.inv-xl.inv-xl td.xlr-c{background:#dbe9fb}.inv-xl.inv-xl td.xla-c{box-shadow:inset 0 0 0 2px #1f7a45}html.dark .inv-xl.inv-xl td.xlr-c{background:#274364}html.dark .inv-xl.inv-xl td.xla-c{box-shadow:inset 0 0 0 2px #6fd69a}
 .inv-det{margin:8px 0;font-size:13px}.inv-det summary{cursor:pointer;font-weight:600}.inv-det ul{margin:6px 0;padding-left:18px;max-height:180px;overflow:auto}
 .inv-act{justify-content:flex-end;margin-top:10px}
 .inv-api{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line,#e4e7e1);background:linear-gradient(135deg,rgba(64,120,80,.07),rgba(64,120,80,.02))}
@@ -16536,7 +16544,7 @@ function invColumns(rows) { // 머리글 줄과 열 찾기 (이름 + 값 모양)
   const prods = head.map((h, i) => /^(내품명|품목명|상품명)\d*$/.test(h) ? i : -1).filter(i => i >= 0);
   const phone = phones.length ? phones[0] : -1;
   const buyer = head.findIndex(h => /^(주문자|주문자명|주문하신분|주문고객명)$/.test(h));
-  return { hr, head, body, track, order, item, name, phone, phones, addr, prods, buyer };
+  return { hr, head, raw: (rows[hr] || []).map(v => String(v ?? '').trim()), body, track, order, item, name, phone, phones, addr, prods, buyer };
 }
 const invNorm = v => String(v ?? '').replace(/[\s★()\[\]·,./_-]+/g, '').toLowerCase();
 // ---------- 이름이 같은 다른 분 가려내기 (사용자 요청 2026-12-24 · 이름이 같은 두 주문이 같은 송장번호로 한 곳에 간 일) ----------
@@ -16617,7 +16625,7 @@ function invBuild(rows) {
   if (C.name >= 0) C.body.forEach(r => { const t = trk(r), n = dpName(r[C.name]).replace(/\s+/g, ''); if (!t || !n) return; if (!nameT.has(n)) nameT.set(n, new Set()); nameT.get(n).add(t); });
   const cand = o => { const x = S && S.orders.get(o); return { o, name: (x && x.name) || '', by: (x && x.by) || '', p4: x ? [...x.phones][0] || '' : '', rg: x ? dpWords(x.full || x.addr).slice(0, 3).join(' ') : '', pr: x ? [...x.prods] : [] }; };
   const link = (order, item, track, how, r) => { const x = S && S.orders.get(order), key = order + '|' + item + '|' + track; if (seen.has(key)) return; seen.add(key); usedO.add(order);
-    out.push({ order, item, track, how, who: (C.name >= 0 ? String(r[C.name] ?? '') : '') || (x && x.name) || '', addr: adOf(r) || (x && (x.full || x.addr)) || '', hj: !!adOf(r), d: x ? x.d : invRowOf(C, r).d }); };
+    out.push({ order, item, track, how, who: (C.name >= 0 ? String(r[C.name] ?? '') : '') || (x && x.name) || '', addr: adOf(r) || (x && (x.full || x.addr)) || '', hj: !!adOf(r), row: r, d: x ? x.d : invRowOf(C, r).d }); };
   C.body.forEach((r, i) => {
     const track = trk(r); if (!track) return;
     let order = C.order >= 0 ? invTxt(r[C.order]) : '', item = C.item >= 0 ? invTxt(r[C.item]) : '', how = 'order', P = null;
@@ -16626,7 +16634,7 @@ function invBuild(rows) {
     if (!order && invSel.has(track)) { invSel.get(track).forEach(o => { const x = S && S.orders.get(o); link(o, x && x.items.length === 1 ? x.items[0] : '', track, 'pick', r); }); if (!askT.has(track)) { const x = { track, who: C.name >= 0 ? String(r[C.name] ?? '') : '', why: '직접 골랐어요', cands: [], pick: invSel.get(track) }; askT.set(track, x); ask.push(x); } return; }
     if (!order && S) { P = invPick(S, C, r, usedO, (nameT.get(C.name >= 0 ? dpName(r[C.name]).replace(/\s+/g, '') : '') || new Set()).size > 1); if (P && P.x) { order = P.x.o; how = 'name'; if (!item && P.x.items.length === 1) item = P.x.items[0]; } }
     if (!order && P && P.ask) { if (!askT.has(track)) { const x = { track, who: String(r[C.name] ?? ''), why: P.why, far: P.far, cands: P.ask.map(x => cand(x.o)) }; askT.set(track, x); ask.push(x); } return; }
-    if (!order) { bad.push({ line: C.hr + i + 2, track, who: C.name >= 0 ? String(r[C.name] ?? '') : '', addr: adOf(r), why: C.order < 0 && !S ? '주문번호 칸이 없어서, 정리 탭에 그날 원본을 먼저 올려야 맞출 수 있어요' : C.order < 0 ? '이름 · 전화로 맞는 주문을 못 찾았어요' : '맞는 주문을 못 찾았어요' }); return; }
+    if (!order) { bad.push({ line: C.hr + i + 2, row: r, track, who: C.name >= 0 ? String(r[C.name] ?? '') : '', addr: adOf(r), why: C.order < 0 && !S ? '주문번호 칸이 없어서, 정리 탭에 그날 원본을 먼저 올려야 맞출 수 있어요' : C.order < 0 ? '이름 · 전화로 맞는 주문을 못 찾았어요' : '맞는 주문을 못 찾았어요' }); return; }
     link(order, item, track, how, r);
   });
   // 송장번호 하나가 서로 다른 분 주문에 들어갔으면 등록하지 않고 먼저 물어봐요
@@ -16649,8 +16657,16 @@ function invBuild(rows) {
   const aoa = [tpl].concat(out.map(x => tpl.map(h => { const ro = invRole(h); return ro === 'order' ? x.order : ro === 'item' ? x.item : ro === 'carrier' ? String(cfg.carrier || '') : ro === 'track' ? x.track : ''; })));
   return { C, out, bad, multi, missing, aoa, tpl, S, extra, ask, twin, askN: ask.filter(a => !a.pick).length };
 }
-// 송장 연결 · 못 찾음 표: 받는 분 → 주소 → 운송장번호 → 주문번호 (사용자 요청 2026-12-24 '확인하고 넣게'). 내려받는 카페24 파일의 칸 순서는 그대로예요. 주소는 한진 파일에 적힌 것, 없으면 주문서 주소
-const invTblHtml = L => `<div class="tblwrap inv-tbl"><table class="ed"><thead><tr><th>받는 분</th><th>주소</th><th>운송장번호</th><th>주문번호</th></tr></thead><tbody>${L.map(x => `<tr><td><b>${esc(x.who || '이름 없음')}</b>${x.sm ? `<small>${esc(x.sm)}</small>` : ''}</td><td class="ad">${x.addr ? esc(x.addr) : '<i>주소 없음</i>'}${x.asm ? `<small>${esc(x.asm)}</small>` : ''}</td><td>${esc(x.track)}</td><td${x.why ? ' class="no"' : ''}>${esc(x.ord || x.why)}</td></tr>`).join('')}</tbody></table></div>`;
+// 송장 연결 · 못 찾음 표: 올린 택배사 엑셀 그대로 — 칸 이름 · 순서 · 빈칸까지, 주소와 담당자 자리만 서로 바꿔요 (사용자 요청 2026-12-24 '출력자료등록 파일의 엑셀처럼'). 파일에 주문번호가 없으면 맨 앞에 우리가 찾은 주문번호 칸을 붙이고, 못 찾음 표는 파일 줄 번호를 붙여요. 화면에만 보여요
+function invXlHtml(R, no) {
+  const C = R.C, L = no ? R.bad : R.out.slice(0, 200), H = C.raw.slice(); while (H.length && !H[H.length - 1]) H.pop();
+  const O = H.map((_, i) => i), mg = H.findIndex(h => /^(받는|받으시는)분담당자?$/.test(invTxt(h)));   // 주소 칸과 담당자 칸은 자리를 서로 바꿔 보여요 (사용자 요청 2026-12-24)
+  if (mg >= 0 && C.addr > mg) { O[mg] = C.addr; O[C.addr] = mg; }
+  const ord = no ? ['줄', x => x.line] : L.some(x => x.how !== 'order') ? ['주문번호', x => esc(x.order) + (x.how === 'pick' ? ' <i>직접 고름</i>' : '')] : null, add = [];
+  if (C.name < 0 && L.some(x => x.who)) add.push(['받는 분', x => esc(x.who)]); if (C.addr < 0 && L.some(x => x.addr)) add.push(['주문서 주소', x => esc(x.addr)]);
+  const num = H.map((h, i) => { const v = L.map(x => invTxt(x.row[i])).filter(Boolean); return v.length > 0 && v.every(t => /^\d{1,4}$/.test(t)); });
+  return `<div class="tblwrap inv-xl${no ? ' no' : ''}" tabindex="0" role="region" aria-label="${no ? '못 찾은 송장 표' : '송장 연결 표'}"><table><thead><tr>${ord ? `<th class="us fx">${ord[0]}</th>` : ''}${O.map(i => `<th>${esc(H[i])}</th>`).join('')}${add.map(a => `<th class="us">${a[0]}</th>`).join('')}</tr></thead><tbody>${L.map(x => `<tr>${ord ? `<td class="us fx">${ord[1](x)}</td>` : ''}${O.map(i => `<td${num[i] ? ' class="c"' : ''}>${esc(String(x.row[i] ?? '').replace(/\s*\n\s*/g, ' '))}</td>`).join('')}${add.map(a => `<td class="us">${a[1](x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
 function renderInv() {
   const box = $('invout'); if (!box) return; const R = invLast;
   const cfg = invCfg(); $('inv-carrier').value = cfg.carrier || ''; $('inv-carrier').closest('label').classList.toggle('hidden', !(cfg.template || INV_TPL0).some(h => invRole(h) === 'carrier'));
@@ -16663,11 +16679,11 @@ function renderInv() {
   if (!T.some(t => t[0] === invTab)) invTab = 'ok';
   const pane = {
     ok: () => `${!cfg.carrier && R.tpl.some(h => invRole(h) === 'carrier') ? '<p class="inv-warn">배송 업체 번호를 넣어 주세요(⚙). 카페24 배송준비중 → 엑셀 일괄배송 처리의 [배송 업체 번호] 버튼에서 확인할 수 있어요.</p>' : ''}
-      ${R.out.length ? invTblHtml(R.out.slice(0, 200).map(x => ({ who: x.who, sm: x.how === 'name' ? '이름으로 찾음' : x.how === 'pick' ? '직접 고름' : '', addr: x.addr, asm: x.addr && !x.hj ? '주문서 주소' : '', track: x.track, ord: x.order }))) : '<p class="inv-none">주문에 연결된 송장이 없어요</p>'}
+      ${R.out.length ? invXlHtml(R) : '<p class="inv-none">주문에 연결된 송장이 없어요</p>'}
       ${R.out.length > 200 ? `<p class="msg">처음 200줄만 보여요 · 파일에는 ${R.out.length}줄 모두 들어가요</p>` : ''}`,
     ask: () => R.ask.map(a => `<div class="inv-q${a.pick ? ' ok' : ''}"><div class="inv-qh"><b>${esc(a.track)}</b><span>${esc(a.who)}</span></div>${a.pick ? `<p>${a.pick.map(esc).join(' · ')} 주문에 넣어요 <button type="button" class="btn sm" data-invun="${esc(a.track)}">다시 고르기</button></p>` : `<p>${esc(a.why)}. 누구 송장인지 골라 주세요.</p>
       <div class="inv-qs">${a.cands.map(c => `<button type="button" data-invsel="${esc(a.track)}" data-o="${esc(c.o)}"><b>${esc(c.name || a.who)}</b>${c.by && c.by !== c.name ? `<span>주문자 ${esc(c.by)}</span>` : ''}<span>${esc(c.rg || '주소 모름')}</span><span>${c.p4 ? '☎ ' + esc(c.p4) : '전화 모름'}</span><small>${esc(c.pr[0] || '')}${c.pr.length > 1 ? ' 외 ' + (c.pr.length - 1) + '개' : ''} · ${esc(c.o)}</small></button>`).join('')}</div>${a.both ? `<button type="button" class="btn sm" data-invsel="${esc(a.track)}" data-o="${esc(a.cands.map(c => c.o).join(','))}">같은 분이에요 · 모두 넣기</button>` : ''}`}</div>`).join(''),
-    bad: () => `${invTblHtml(R.bad.map(b => ({ who: b.who, sm: '파일 ' + b.line + '번째 줄', addr: b.addr, track: b.track, why: b.why })))}<div class="row inv-badact"><button class="btn sm" type="button" id="invbaddl">못 찾은 송장 ${R.bad.length}건만 내려받기 (엑셀)</button></div>`,
+    bad: () => `<p class="inv-warn r">${esc(R.bad[0].why)}</p>${invXlHtml(R, true)}<div class="row inv-badact"><button class="btn sm" type="button" id="invbaddl">못 찾은 송장 ${R.bad.length}건만 내려받기 (엑셀)</button></div>`,
     multi: () => `<ul class="inv-ul">${R.multi.map(([o, t]) => `<li>${esc(o)} · ${t.map(esc).join(', ')}</li>`).join('')}</ul><p class="msg">파일에는 첫 번째 송장만 넣었어요. 나머지 송장(${R.extra.map(x => esc(x.track)).join(', ')})은 카페24 주문 화면에서 직접 더해 주세요.</p>`,
     miss: () => `<p class="msg">지금 올린 주문 중 송장이 없는 주문이에요</p><ul class="inv-ul">${R.missing.map(o => `<li${R.twin.has(o) ? ' class="tw"' : ''}>${esc(o)}${R.S.orders.get(o) && R.S.orders.get(o).name ? ' · ' + esc(R.S.orders.get(o).name) : ''}${R.twin.has(o) ? '<small>이름이 같은 다른 분 송장만 있어요 · 상자를 확인해 주세요</small>' : ''}</li>`).join('')}</ul>`
   };
@@ -16680,6 +16696,41 @@ function renderInv() {
     <p class="msg" id="invmsg"></p><div id="invapimsg"></div>`;
 }
 let invTab = 'ok';
+// 송장 표를 엑셀처럼: 칸 누르기 · 끌어서 · Shift 누르고 여러 칸 · 머리글 = 그 칸 줄 전체 · 화살표 · Ctrl+C(엑셀에 붙이면 송장번호가 글자 그대로) · Esc. 보기 · 복사만 돼요 (사용자 요청 2026-12-24)
+const xlS = { el: null, a: null, b: null, on: [], drag: false };
+{
+  const rows = () => xlS.el.querySelector('tbody').rows, at = ([r, c]) => rows()[r].cells[c], wrap = () => xlS.el && xlS.el.isConnected;
+  const box = () => { const { a, b } = xlS; return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])]; };
+  const draw = () => { xlS.on.forEach(t => t.classList.remove('xlr-c', 'xla-c')); xlS.on = []; if (!wrap() || !xlS.a) return; const [r1, c1, r2, c2] = box(), R = rows(), one = r1 === r2 && c1 === c2;
+    for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) { const t = R[r].cells[c]; if (!one) t.classList.add('xlr-c'); xlS.on.push(t); } at(xlS.a).classList.add('xla-c'); };
+  const see = p => { const w = xlS.el, t = at(p), fx = t.classList.contains('fx') ? 0 : (w.querySelector('th.fx') || {}).offsetWidth || 0, hd = w.querySelector('thead').offsetHeight;   // 고른 칸이 머리글 · 맨 앞 칸에 가리지 않게
+    if (!t.classList.contains('fx')) { if (t.offsetLeft - fx < w.scrollLeft) w.scrollLeft = t.offsetLeft - fx; else if (t.offsetLeft + t.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollLeft = Math.min(t.offsetLeft - fx, t.offsetLeft + t.offsetWidth - w.clientWidth); }
+    if (t.offsetTop - hd < w.scrollTop) w.scrollTop = t.offsetTop - hd; else if (t.offsetTop + t.offsetHeight > w.scrollTop + w.clientHeight) w.scrollTop = t.offsetTop + t.offsetHeight - w.clientHeight; };
+  const pick = (el, a, b) => { if (xlS.el !== el) { if (xlS.el) xlS.on.forEach(t => t.classList.remove('xlr-c', 'xla-c')); xlS.on = []; } xlS.el = el; xlS.a = a; xlS.b = b; draw(); };
+  const hit = (el, t, shift) => { const td = t.closest('td,th'); if (!td || !el.contains(td)) return false; const c = td.cellIndex, n = el.querySelector('tbody').rows.length, keep = shift && xlS.el === el && xlS.a;
+    if (td.tagName === 'TH') pick(el, [0, keep ? xlS.a[1] : c], [n - 1, c]); else { const p = [td.parentNode.sectionRowIndex, c]; pick(el, keep ? xlS.a : p, p); } return td.tagName; };
+  document.addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest('.inv-xl');
+    if (!el) { if (xlS.a) { xlS.a = xlS.b = null; draw(); } return; }
+    if (e.pointerType !== 'mouse' || e.button) return; const r = el.getBoundingClientRect(); if (e.clientX > r.left + el.clientWidth + 1 || e.clientY > r.top + el.clientHeight + 1) return;   // 스크롤 막대는 그대로
+    const k = hit(el, e.target, e.shiftKey); if (!k) return; e.preventDefault(); el.focus({ preventScroll: true }); xlS.drag = k === 'TD'; });
+  document.addEventListener('pointermove', e => { if (!xlS.drag) return; if (!wrap() || !(e.buttons & 1)) { xlS.drag = false; return; }
+    const w = xlS.el, r = w.getBoundingClientRect(), fx = (w.querySelector('th.fx') || {}).offsetWidth || 0, L = r.left + (w.scrollLeft && xlS.a[1] ? fx : 0) + 3, T = r.top + w.querySelector('thead').offsetHeight + 3, X = r.left + w.clientWidth - 3, B = r.top + w.clientHeight - 3;
+    if (e.clientX > X) w.scrollLeft += 24; else if (e.clientX < L) w.scrollLeft -= 24; if (e.clientY > B) w.scrollTop += 16; else if (e.clientY < T) w.scrollTop -= 16;
+    const h = document.elementFromPoint(Math.max(L, Math.min(X, e.clientX)), Math.max(T, Math.min(B, e.clientY))), td = h && h.closest('td'); if (td && w.contains(td)) { xlS.b = [td.parentNode.sectionRowIndex, td.cellIndex]; draw(); } });
+  ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { xlS.drag = false; }));
+  document.addEventListener('click', e => { const el = e.target.closest('.inv-xl'); if (el && e.pointerType && e.pointerType !== 'mouse') hit(el, e.target, false); });   // 손가락은 밀기와 헷갈리지 않게 톡 눌렀을 때만
+  document.addEventListener('keydown', e => { const el = e.target.closest && e.target.closest('.inv-xl'); if (!el || e.altKey) return; const R = el.querySelector('tbody').rows, nr = R.length - 1, nc = R[0].cells.length - 1, has = xlS.el === el && xlS.a, ct = e.ctrlKey || e.metaKey;
+    if (e.key === 'Escape') { if (has) { xlS.a = xlS.b = null; draw(); } return; }
+    if (ct && /^[aㅁ]$/i.test(e.key)) { e.preventDefault(); pick(el, [0, 0], [nr, nc]); return; }
+    const D = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Enter: [e.shiftKey ? -1 : 1, 0], Home: [0, -9999], End: [0, 9999] }[e.key]; if (!D) return; e.preventDefault();
+    if (!has) { pick(el, [0, 0], [0, 0]); see([0, 0]); return; }
+    const sh = e.shiftKey && e.key !== 'Enter', f = sh ? xlS.b : xlS.a, m = ct ? 9999 : 1, p = [Math.max(0, Math.min(nr, f[0] + D[0] * m)), Math.max(0, Math.min(nc, f[1] + D[1] * m))]; pick(el, sh ? xlS.a : p, p); see(p); });
+  document.addEventListener('copy', e => { if (!wrap() || !xlS.a || document.activeElement !== xlS.el || String(getSelection())) return; const [r1, c1, r2, c2] = box(), R = rows(), hd = xlS.el.querySelector('thead').rows[0].cells;
+    const A = []; for (let r = r1; r <= r2; r++) { const L = []; for (let c = c1; c <= c2; c++) L.push(String((R[r].cells[c].firstChild || {}).textContent || '').trim()); A.push(L); }
+    if (r2 > r1 && r1 === 0 && r2 === R.length - 1) A.unshift(Array.from({ length: c2 - c1 + 1 }, (_, i) => hd[c1 + i].textContent));   // 줄 전체를 고르면 머리글도 같이
+    e.preventDefault(); e.clipboardData.setData('text/plain', A.map(l => l.join('\t')).join('\n')); e.clipboardData.setData('text/html', `<meta charset="utf-8"><table>${A.map(l => `<tr>${l.map(v => `<td style="mso-number-format:'\\@'">${esc(v)}</td>`).join('')}</tr>`).join('')}</table>`);
+    shareToast(`${(r2 - r1 + 1) * (c2 - c1 + 1)}칸을 복사했어요`); });
+}
 document.addEventListener('click', e => {
   const q = e.target.closest('[data-invsel],[data-invun]'); if (q) { if (q.dataset.invun) invSel.delete(q.dataset.invun); else invSel.set(q.dataset.invsel, q.dataset.o.split(',')); renderInvAgain(); try { oneInv(true); } catch (er) {} return; }
   const t = e.target.closest('[data-invtab]'); if (t) { invTab = t.dataset.invtab; renderInv(); const n = document.querySelector(`[data-invtab="${invTab}"]`); if (n) n.focus(); return; }
@@ -18541,6 +18592,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-25', items: [
+    { tab: 'run', t: '송장 연결 표가 한진 엑셀과 같은 모양이 됐어요', d: '올린 파일의 칸이 그대로 다 나오고, 맨 앞에 우리가 찾은 주문번호가 붙어요. 칸을 누르거나 끌어서 고르고 Ctrl+C로 복사할 수 있어요. 못 찾은 송장도 같은 표로 보여요', q: '송장 등록' },
     { tab: 'ai', t: '사진 문자도 허브아이 문자 앱이 보내요', d: '사진이 든 단체문자가 안 가던 것을 고쳤어요. AI 고객상담 › 설정 › 휴대폰 연결에서 새 설치 파일을 받아 그대로 덮어 깔면 돼요. 연결 번호는 다시 안 넣어도 돼요', q: '휴대폰 연결' },
     { tab: 'ai', t: '휴대폰 연결에서 [예전 연결] 칸을 뺐어요', d: '문자와 전화는 이제 허브아이 문자 앱 하나로 해요. SMS Gateway와 매크로드로이드는 가게 휴대폰에서 지워도 돼요', q: '휴대폰 연결' }] },
   { id: '2026-12-24', items: [
