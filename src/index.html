@@ -13449,7 +13449,8 @@ async function stkRename(from, to) {
   const kw = new Set(); C.evs.forEach(e => e.uses.forEach(u => { if (u.to === from) kw.add(stkTxt(u.n + ' ' + u.o)); }));
   const now = new Date().toISOString(), rec = JSON.parse(JSON.stringify(x.rec)); rec.key = to; rec.name = to; rec.updatedAt = now;
   rec.log = (rec.log || []).concat([{ at: now, t: 'rename', d: 0, why: '이름 바꿈: ' + from + ' → ' + to, by: retWho() }]).slice(-300);
-  await stockWrite(x.id, rec);
+  await poRename(from, to);   // 안전재고 · 발주가 먼저 — 여기서 못 하면 이름도 그대로예요
+  try { await stockWrite(x.id, rec); } catch (e) { stock[x.id] = x.rec; try { await poRename(to, from); } catch (er) {} throw e; }
   // 규칙: 기존 키워드 줄의 품목 이름을 새 이름으로 + 지금까지 빠지던 주문 문구를 맨 위에 고정
   rules.stockAlias = (rules.stockAlias || []).map(r => stkK(r.item) === from ? Object.assign({}, r, { item: to }) : r);
   const have = new Set(rules.stockAlias.filter(r => stkK(r.item) === to).flatMap(r => saWords(r.keywords))), add = [...kw].filter(k => !have.has(k));
@@ -14962,6 +14963,17 @@ async function poFlush() { clearTimeout(poFT); poFT = null; const D = poDirty; i
   const body = { kind: 'order', name: '__order', updatedAt: new Date().toISOString(), by: retWho() }; if (Object.keys(D.sf).length) body.sf = D.sf; if (Object.keys(D.po).length) body.po = D.po; if (Object.keys(D.due).length) body.due = D.due; if (Object.keys(D.ex).length) body.ex = D.ex;
   try { if (stockDb) await stockDb.doc('stock/' + PO_ID).set(body, { merge: true }); else { const d = poDoc(); d.updatedAt = body.updatedAt; await stockWrite(PO_ID, d); } }
   catch (e) { const m = $('sgx-msg'); if (m) { m.className = 'msg err'; m.textContent = '발주 칸을 저장하지 못했어요: ' + ((e && e.message) || e); } } }
+// 품목 이름을 바꾸면 안전재고 · 적은 발주량 · 들어올 날 · 따로 발주 줄 · 기다리는 발주도 새 이름으로 (사용자 요청 2026-12-25) · 끝난 발주 기록은 그때 이름 그대로
+function poRenPlan(d, from, to) { const b = {}; ['sf', 'po', 'due'].forEach(k => { const v = (d[k] || {})[from]; if (v !== undefined && v !== null) b[k] = { [to]: v, [from]: null }; });
+  Object.entries(d.ex || {}).forEach(([id, e]) => { if (!e || typeof e !== 'object') return; const c = e.p === from ? { p: to } : !e.p && poExKey(e) === from ? { n: to } : null; if (c) (b.ex = b.ex || {})[id] = Object.assign({}, e, c); });
+  let ch = false; const jobs = (d.jobs || []).map(j => { if (!j || j.st !== 'wait' || !Array.isArray(j.items) || !j.items.some(r => r.ex ? r.p === from : r.key === from)) return j; ch = true; return Object.assign({}, j, { items: poRenIt(j.items, from, to) }); }); if (ch) b.jobs = jobs;
+  return Object.keys(b).length ? b : null; }
+const poRenIt = (L, from, to) => L.map(r => r.ex ? (r.p === from ? Object.assign({}, r, { p: to }) : r) : r.key === from ? Object.assign({}, r, { key: to }) : r);
+async function poRename(from, to) { await poFlush(); const now = new Date().toISOString(); let b = null;
+  if (stockDb) { const ref = stockDb.doc('stock/' + PO_ID); await stockDb.runTransaction(async tx => { const s = await tx.get(ref); b = s.exists ? poRenPlan(s.data(), from, to) : null; if (b) tx.set(ref, Object.assign({ updatedAt: now }, b), { merge: true }); }); }
+  else b = poRenPlan(poDoc(), from, to);
+  if (b) { const d = Object.assign({}, poDoc(), { updatedAt: now }); ['sf', 'po', 'due', 'ex'].forEach(k => { if (b[k]) d[k] = Object.assign({}, d[k], b[k]); }); if (b.jobs) d.jobs = b.jobs; stock[PO_ID] = d; if (!stockDb) await stockWrite(PO_ID, d); }
+  if (poEd) poEd.items = poRenIt(poEd.items, from, to); if (window.h5Mb) h5Mb.ren(from, to); }
 const poCur = x => { const a = sgAdjV(x); return x.cur === null && !a ? null : (x.cur || 0) + a; };   // 재고 칸에서 고친 숫자(완료 전)도 바로 반영 (사용자 요청 2026-12-04)
 const poNeed = x => { const sf = poGet('sf', x.key); if (!sf) return 0; const n = sf - (poCur(x) || 0); return n > 0 ? n : 0; };
 const poSum = x => (poCur(x) || 0) + poGet('po', x.key);
@@ -18688,6 +18700,7 @@ const H5_NEWS = [
   { id: '2026-12-25', items: [
     { tab: 'run', t: '배송 불가 주문이 있을 때 줄이 어긋나던 것을 고쳤어요', d: '배송 불가 주문이 있으면 경고의 줄 번호가 다른 분을 가리키고, 수령인별 표에서 다른 분이 빠지기도 했어요. 이제 주문정리와 수령인별이 늘 같은 순서이고, 배송 불가 줄은 두 표 모두 맨 위에 있어요', q: '결과 · 내려받기' },
     { tab: 'run', t: '주문정리 표도 엑셀 모양이 됐어요', d: '컴퓨터에서 주문상품명, 옵션, 수량, 수령인, 예보기온, 주소, 비고, 주문번호 순으로 보여요. 칸을 누르거나 끌어서 고르고 Ctrl+C로 복사할 수 있어요. 내려받는 엑셀의 칸 순서는 그대로예요', q: '결과 · 내려받기' },
+    { tab: 'stock', t: '이름을 바꿔도 안전재고가 그대로예요', d: '재고 품목 이름을 바꾸면 안전재고 · 적어 둔 발주량 · 들어올 날 · 기다리는 발주도 새 이름으로 따라가요', q: '재고 관리' },
     { tab: 'stock', t: '재고 편집을 표에서 바로 해요', d: '[⋯] › [편집 · 순서 바꾸기]를 누르면 창 없이 재고 표에서 이름 · 메모 · 재고 · 단위를 바로 고쳐요. 점 6개를 끌면 순서가 바뀌고, 새 품목은 맨 아래 줄에 적어요', q: '재고 관리' },
     { tab: 'run', t: '주문 표에서 번호를 눌러 줄을 지워요', d: '컴퓨터에서 맨 앞 번호를 누르면 그 줄이 골라져요. 끌면 이어진 줄, Ctrl을 누르고 누르면 떨어진 줄도 골라져요. 위 휴지통을 두 번 누르면 지워지고, 연필 버튼은 없앴어요', q: '결과 · 내려받기' },
     { tab: 'run', t: '주문 표 칸을 두 번 누르면 바로 고쳐요', d: '컴퓨터에서 칸을 두 번 누르고 고친 뒤 Enter를 누르거나 다른 곳을 누르면 저장돼요. 그만두려면 Esc예요. 내려받는 엑셀에도 들어가고, 빨간 되돌리기 화살표로 처음대로 돌릴 수 있어요', q: '결과 · 내려받기' },
@@ -23192,7 +23205,7 @@ function mbAct(d, b) { if (pAct(d, b)) return true; const R = () => { mbRender()
   switch (d.mbact) { case 'tdedit': tdTab = mbTd; tdEdit = true; tdRender(); mbOne('todo', '', mbTd === 'a' ? '사이트 할 일 고치기' : mbTd === 'm' ? '메모' : '할 일 고치기'); return true; case 'hmedit': hmSetEdit(true); return real("홈 꾸미기");
     case 'sumfile': return real('올린 파일'); case 'auto': avTabSet('auto'); return real('자동 품절'); case 'salere': saleLoad(true); return true; case 'salelog': return real('판매 바꾼 기록', () => { const c = $('salelogcard'); if (c) c.scrollIntoView(); }); case 'crmmap': mbSx = null; mbSheet(); document.querySelector('[data-crmview=map]').click(); return real('지역 지도'); case 'crmedit': return real('등급 기준', () => { const x = $('cg-editb'); if (x) x.click(); }); case 'crmreal': return real('고객 자료 받기'); }
   return false; }
-window.h5Mb = { on: mbOn, go: mbGo, one: mbOne, render: mbRender, tree: mbTree, close: () => { mbClose(); if (mbO1 || mbReal || mbPg) mbLeave(); }, st: () => ({ mbPg, mbSx, mbNK: mbNK(), mbO1, mbReal, mbMenu, mbK, mbRv }) };   // 점검용 · 다른 기능에서 휴대폰 화면 열기
+window.h5Mb = { ren: (a, b) => ['sf', 'q'].forEach(k => { if (mbP[k][a] !== undefined) { mbP[k][b] = mbP[k][a]; delete mbP[k][a]; } }), on: mbOn, go: mbGo, one: mbOne, render: mbRender, tree: mbTree, close: () => { mbClose(); if (mbO1 || mbReal || mbPg) mbLeave(); }, st: () => ({ mbPg, mbSx, mbNK: mbNK(), mbO1, mbReal, mbMenu, mbK, mbRv }) };   // 점검용 · 다른 기능에서 휴대폰 화면 열기
 }
 </script>
 <script id="mbx-mo">
