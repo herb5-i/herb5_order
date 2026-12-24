@@ -774,7 +774,7 @@ html.dark .stot div{background:rgba(143,191,127,.1);border-color:transparent}htm
 .costgrid label span{flex:1;min-width:0}.costgrid input{width:86px;text-align:right;padding:6px 8px;border-radius:10px}.costgrid small{color:var(--mute)}
 .costgrid .co{grid-column:1/-1;background:rgba(233,169,58,.08)}
 html.dark .costgrid label{background:rgba(255,255,240,.03)}
-.edbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.edbar .stabs{margin:0}.edbar .sp{flex:1}.edbar .msg{margin:0;font-size:12.5px}
+.edbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.edbar .stabs{margin:0}.edbar .sp{flex:1}.edbar .msg{margin:0;font-size:12.5px}body:not(.mbx-on) #edstart,body.mbx-on #edrows{display:none}#edrows:not(.on):not(.danger){opacity:.5}
 .rn{white-space:nowrap}#tbl.editing .rn{min-width:52px}
 .rdel{border:0;width:22px;height:22px;border-radius:50%;background:rgba(196,80,109,.1);color:#c4506d;font:600 14px/1 sans-serif;cursor:pointer;margin-right:6px;vertical-align:middle}
 .rdel:hover{background:#c4506d;color:#fff}.rdel.on{background:#e8f1e1;color:#2f6b43}
@@ -5636,6 +5636,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
         <div class="stats" id="stats"></div>
         <div id="warns"></div>
         <div class="edbar"><div class="stabs" id="stabs"></div><span class="sp"></span><span class="msg" id="edmsg"></span>
+          <button class="ibtn" id="edrows" title="고른 줄 지우기" aria-label="고른 줄 지우기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg></button>
           <button class="ibtn" id="edstart" title="표 직접 고치기" aria-label="표 직접 고치기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg></button>
           <button class="ibtn hidden" id="edcancel" title="고친 것 취소" aria-label="고친 것 취소"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           <button class="ibtn ibtn-acc hidden" id="edsave" title="저장 (내려받는 엑셀에도 적용)" aria-label="저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z"/><path d="M8.5 4v5h6V4M8.5 20v-6h7v6"/></svg></button>
@@ -13586,7 +13587,8 @@ const xlS = { el: null, a: null, b: null, on: [], drag: false };   // 표 칸 �
 const XL_FIRST = ['주문상품명', '옵션', '수량', '수령인', '예보기온(최저/최고)', '주소', '비고'];
 const xlOrd = H => { const f = XL_FIRST.map(n => H.indexOf(n)).filter(i => i >= 0); return f.concat(H.map((_, i) => i).filter(i => !f.includes(i))); };
 function xlOut() { const w = $('tbl').parentElement, on = !!$('tbl').tHead && !document.body.classList.contains('mbx-on'); w.classList.toggle('inv-xl', on); w.classList.toggle('xl-t', on);
-  if (on) { w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', '주문 표'); } else ['tabindex', 'role', 'aria-label'].forEach(a => w.removeAttribute(a)); if (xlS.el === w) { xlS.a = xlS.b = null; xlS.on = []; xlS.drag = false; } }
+  if (on) { w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', '주문 표'); } else ['tabindex', 'role', 'aria-label'].forEach(a => w.removeAttribute(a)); if (xlS.el === w) { xlS.a = xlS.b = null; xlS.on = []; xlS.drag = false; }
+  $('edrows').classList.toggle('hidden', !on || edMode || curSheet > 2); $('edrows').classList.remove('on'); }
 function renderSheet() { const back = xlS.hold && xlS.hold(); renderSheet0(); xlOut(); if (back) back(); }   // back = 칸을 고치는 중에 표가 다시 그려져도 이어서 고쳐요
 function renderSheet0() {
   if (curSheet === 4) { if (edMode) { edMode = false; edDraft = new Map(); } qkRender(); return; }
@@ -13607,7 +13609,7 @@ function renderSheet0() {
     const oi = rmap[i] ?? i, dk = (curSheet === 1 ? 'sheet1' : sk) + '|' + oi + '|__del', delDraft = edDraft.get(dk) === true;
     const qo = qoc >= 0 ? String(aoa[i][qoc] ?? '').trim() : '', qon = qo && qkHas(qo), qhint = qo && !qon && qnc >= 0 && QK_HINT.test(String((srcRows[oi] && srcRows[oi][srcRows[0].indexOf('비고')]) ?? aoa[i][qnc] ?? ''));
     const cls = (hl.has(i) ? 'hl' : flagged.has(i) ? 'fl' : '') + (delDraft ? ' deld' : '') + (qon ? ' qkr' : '');
-    h += `<tr class="${cls}"><td class="msg rn fx">${qo && !edMode ? `<button type="button" class="qkb${qon ? ' on' : ''}${qhint ? ' hint' : ''}" data-qk="${esc(qo)}" title="${qon ? '퀵 · 직접 전달 표시됨 · 누르면 빼요' : qhint ? '비고에 퀵 · 직접 전달 같은 말이 있어요 · 누르면 퀵으로 표시해요' : '퀵 · 직접 전달로 표시 (택배 엑셀에서 빠져요)'}" aria-pressed="${!!qon}" aria-label="${qon ? '퀵 표시 빼기' : '퀵으로 표시'}">🛵</button>` : ''}${edMode && oi >= 0 ? `<button class="rdel${delDraft ? ' on' : ''}" data-rdel="${esc(dk)}" title="${delDraft ? '지우기 취소' : '이 줄 지우기'}" aria-label="${delDraft ? '지우기 취소' : '이 줄 지우기'}">${delDraft ? '↺' : '×'}</button>` : ''}<span>${i + 1}</span></td>` + O.map(j => {
+    h += `<tr class="${cls}"${!edMode && oi > 0 ? ` data-xd="${esc(dk)}"` : ''}><td class="msg rn fx">${qo && !edMode ? `<button type="button" class="qkb${qon ? ' on' : ''}${qhint ? ' hint' : ''}" data-qk="${esc(qo)}" title="${qon ? '퀵 · 직접 전달 표시됨 · 누르면 빼요' : qhint ? '비고에 퀵 · 직접 전달 같은 말이 있어요 · 누르면 퀵으로 표시해요' : '퀵 · 직접 전달로 표시 (택배 엑셀에서 빠져요)'}" aria-pressed="${!!qon}" aria-label="${qon ? '퀵 표시 빼기' : '퀵으로 표시'}">🛵</button>` : ''}${edMode && oi >= 0 ? `<button class="rdel${delDraft ? ' on' : ''}" data-rdel="${esc(dk)}" title="${delDraft ? '지우기 취소' : '이 줄 지우기'}" aria-label="${delDraft ? '지우기 취소' : '이 줄 지우기'}">${delDraft ? '↺' : '×'}</button>` : ''}<span>${i + 1}</span></td>` + O.map(j => {
       const v = aoa[i][j]; let ch = false;
       if (curSheet === 0 && changedCol.includes(j) && oi >= 0 && srcRows[oi]) { const o = srcRows[oi][srcRows[0].indexOf(aoa[0][j])]; ch = String(o ?? '') !== String(v ?? ''); }
       const col = curSheet === 0 && colorMap.get(i + ',' + j);
@@ -17349,41 +17351,54 @@ let invTab = 'ok';
   const rows = () => xlS.el.querySelector('tbody').rows, at = ([r, c]) => rows()[r].cells[c], wrap = () => xlS.el && xlS.el.isConnected && xlS.el.matches('.inv-xl');
   const xl = t => { const el = t.closest && !t.closest('.xl-ed') && t.closest('.inv-xl'); return el && !el.querySelector('table.editing') ? el : null; }, c0 = el => el.querySelector('th.rn') || el.matches('.no') ? 1 : 0;   // 표를 고치는 중에는 쉬어요 · c0 = 줄 번호 다음 칸부터
   const box = () => { const { a, b } = xlS; return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])]; };
-  const draw = () => { xlS.on.forEach(t => t.classList.remove('xlr-c', 'xla-c')); xlS.on = []; if (!wrap() || !xlS.a) return; const [r1, c1, r2, c2] = box(), R = rows(), one = r1 === r2 && c1 === c2;
-    for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) { const t = R[r].cells[c]; if (!one) t.classList.add('xlr-c'); xlS.on.push(t); } at(xlS.a).classList.add('xla-c'); };
+  const draw = () => { draw0(); btnOn(); }, draw0 = () => { xlS.on.forEach(t => t.classList.remove('xlr-c', 'xla-c')); xlS.on = []; if (!wrap() || !xlS.a) return; const [r1, c1, r2, c2] = box(), R = rows(), one = r1 === r2 && c1 === c2;
+    for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) { const t = R[r].cells[c]; if (!one) t.classList.add('xlr-c'); xlS.on.push(t); } at(xlS.a).classList.add('xla-c');
+    const L = rowSel(); if (xlS.el.matches('.xl-t')) { L.forEach(r => { [...R[r].cells].forEach(t => { if (!t.classList.contains('xlr-c')) { t.classList.add('xlr-c'); xlS.on.push(t); } }); }); } };
+  const rowSel = () => { if (!wrap() || !xlS.a || !xlS.rm) return []; const [r1, , r2] = box(), S = new Set(xlS.ex); for (let r = r1; r <= r2; r++) S.add(r); return [...S].sort((a, b) => a - b); };   // 번호를 눌러 고른 줄들 (Ctrl로 떨어진 줄도)
+  const btnOn = () => $('edrows').classList.toggle('on', !!(wrap() && xlS.el.matches('.xl-t') && rowSel().length));
   const see = p => { const w = xlS.el, t = at(p), fx = t.classList.contains('fx') ? 0 : (w.querySelector('th.fx') || {}).offsetWidth || 0, hd = w.querySelector('thead').offsetHeight;   // 고른 칸이 머리글 · 맨 앞 칸에 가리지 않게
     if (!t.classList.contains('fx')) { if (t.offsetLeft - fx < w.scrollLeft) w.scrollLeft = t.offsetLeft - fx; else if (t.offsetLeft + t.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollLeft = Math.min(t.offsetLeft - fx, t.offsetLeft + t.offsetWidth - w.clientWidth); }
     if (t.offsetTop - hd < w.scrollTop) w.scrollTop = t.offsetTop - hd; else if (t.offsetTop + t.offsetHeight > w.scrollTop + w.clientHeight) w.scrollTop = t.offsetTop + t.offsetHeight - w.clientHeight; };
-  const pick = (el, a, b) => { if (xlS.el !== el) { if (xlS.el) xlS.on.forEach(t => t.classList.remove('xlr-c', 'xla-c')); xlS.on = []; } xlS.el = el; xlS.a = a; xlS.b = b; draw(); };
-  const hit = (el, t, shift) => { const td = t.closest('td,th'); if (!td || !el.contains(td) || t.closest('button')) return false; const z = c0(el), c = td.cellIndex, m = el.querySelector('thead').rows[0].cells.length - 1, n = el.querySelector('tbody').rows.length, keep = shift && xlS.el === el && xlS.a;
-    if (!n) return false; if (td.tagName === 'TH') pick(el, [0, c < z ? z : keep ? xlS.a[1] : c], [n - 1, c < z ? m : c]); else if (c < z) { const r = td.parentNode.sectionRowIndex; pick(el, [keep ? xlS.a[0] : r, z], [r, m]); return 'ROW'; } else { const p = [td.parentNode.sectionRowIndex, c]; pick(el, keep ? xlS.a : p, p); } return td.tagName; };
+  const pick = (el, a, b, rm, ex) => { if (xlS.el !== el) { if (xlS.el) xlS.on.forEach(t => t.classList.remove('xlr-c', 'xla-c')); xlS.on = []; } xlS.el = el; xlS.a = a; xlS.b = b; xlS.rm = !!rm; xlS.ex = ex || []; draw(); };
+  const hit = (el, t, shift, more) => { const td = t.closest('td,th'); if (!td || !el.contains(td) || t.closest('button')) return false; const z = c0(el), c = td.cellIndex, m = el.querySelector('thead').rows[0].cells.length - 1, n = el.querySelector('tbody').rows.length, keep = shift && xlS.el === el && xlS.a;
+    if (!n) return false; if (td.tagName === 'TH') pick(el, [0, c < z ? z : keep ? xlS.a[1] : c], [n - 1, c < z ? m : c], c < z); else if (c < z) { const r = td.parentNode.sectionRowIndex;
+      if (more) { const S = new Set(xlS.el === el ? rowSel() : []); if (S.has(r)) S.delete(r); else S.add(r); if (!S.size) { xlS.a = xlS.b = null; draw(); return 'TH'; } const k = S.has(r) ? r : Math.max(...S); pick(el, [k, z], [k, m], true, [...S]); return S.has(r) ? 'ROW' : 'TH'; }
+      pick(el, [keep ? xlS.a[0] : r, z], [r, m], true); return 'ROW'; } else { const p = [td.parentNode.sectionRowIndex, c]; pick(el, keep ? xlS.a : p, p); } return td.tagName; };
   document.addEventListener('pointerdown', e => { const el = e.target.closest ? xl(e.target) : null;
-    if (!el) { if (xlS.a) { xlS.a = xlS.b = null; draw(); } return; }
+    if (!el) { if (xlS.a && !(e.target.closest && e.target.closest('#edrows'))) { xlS.a = xlS.b = null; draw(); } return; }
     if (e.pointerType !== 'mouse' || e.button) return; const r = el.getBoundingClientRect(); if (e.clientX > r.left + el.clientWidth + 1 || e.clientY > r.top + el.clientHeight + 1) return;   // 스크롤 막대는 그대로
-    const k = hit(el, e.target, e.shiftKey); if (!k) return; e.preventDefault(); el.focus({ preventScroll: true }); xlS.drag = k !== 'TH' && k; });
+    const k = hit(el, e.target, e.shiftKey, e.ctrlKey || e.metaKey); if (!k) return; e.preventDefault(); el.focus({ preventScroll: true }); xlS.drag = k !== 'TH' && k; });
+  let tap = {};
   document.addEventListener('pointermove', e => { if (!xlS.drag) return; if (!wrap() || !(e.buttons & 1)) { xlS.drag = false; return; }
     const w = xlS.el, r = w.getBoundingClientRect(), fx = (w.querySelector('th.fx') || {}).offsetWidth || 0, L = r.left + (w.scrollLeft && xlS.a[1] ? fx : 0) + 3, T = r.top + w.querySelector('thead').offsetHeight + 3, X = r.left + w.clientWidth - 3, B = r.top + w.clientHeight - 3;
     if (xlS.drag !== 'ROW') { if (e.clientX > X) w.scrollLeft += 24; else if (e.clientX < L) w.scrollLeft -= 24; } if (e.clientY > B) w.scrollTop += 16; else if (e.clientY < T) w.scrollTop -= 16;
     const h = document.elementFromPoint(Math.max(L, Math.min(X, e.clientX)), Math.max(T, Math.min(B, e.clientY))), td = h && h.closest('td'); if (td && w.contains(td)) { xlS.b = [td.parentNode.sectionRowIndex, xlS.drag === 'ROW' ? xlS.b[1] : Math.max(c0(w), td.cellIndex)]; draw(); } });
   ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { xlS.drag = false; }));
-  document.addEventListener('click', e => { const el = xl(e.target); if (el && e.pointerType && e.pointerType !== 'mouse') hit(el, e.target, false); });   // 손가락은 밀기와 헷갈리지 않게 톡 눌렀을 때만
+  document.addEventListener('click', e => { const el = xl(e.target); if (el && e.pointerType && e.pointerType !== 'mouse') { hit(el, e.target, false, true); const td = e.target.closest('td[data-xk]'), k = td && td.dataset.xk; if (k && !edMode && k === tap.k && e.timeStamp - tap.t < 450) edOpen(td); tap = { k, t: e.timeStamp }; } });   // 손가락은 밀기와 헷갈리지 않게 톡 눌렀을 때만
   document.addEventListener('keydown', e => { const el = e.target.closest ? xl(e.target) : null; if (!el || e.target !== el || e.altKey) return; const R = el.querySelector('tbody').rows; if (!R.length) return; const z = c0(el), nr = R.length - 1, nc = R[0].cells.length - 1, has = xlS.el === el && xlS.a, ct = e.ctrlKey || e.metaKey;
     if (e.key === 'Escape') { if (has) { xlS.a = xlS.b = null; draw(); } return; }
+    if (/^(Delete|Backspace)$/.test(e.key) && el.matches('.xl-t') && has && !ct) { e.preventDefault(); rowDel(); return; }
     if (e.key === 'F2') { const t = has && at(xlS.a); if (t && t.dataset.xk && !edMode) { e.preventDefault(); edOpen(t); } return; }
     if (ct && /^[aㅁ]$/i.test(e.key)) { e.preventDefault(); pick(el, [0, z], [nr, nc]); return; }
     const D = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Enter: [e.shiftKey ? -1 : 1, 0], Home: [0, -9999], End: [0, 9999] }[e.key]; if (!D) return; e.preventDefault();
     if (!has) { pick(el, [0, z], [0, z]); see([0, z]); return; }
-    const sh = e.shiftKey && e.key !== 'Enter', f = sh ? xlS.b : xlS.a, m = ct ? 9999 : 1, p = [Math.max(0, Math.min(nr, f[0] + D[0] * m)), Math.max(z, Math.min(nc, f[1] + D[1] * m))]; pick(el, sh ? xlS.a : p, p); see(p); });
+    const sh = e.shiftKey && e.key !== 'Enter', f = sh ? xlS.b : xlS.a, m = ct ? 9999 : 1, p = [Math.max(0, Math.min(nr, f[0] + D[0] * m)), Math.max(z, Math.min(nc, f[1] + D[1] * m))]; pick(el, sh ? xlS.a : p, p, sh && xlS.rm && !D[1], sh ? xlS.ex : null); see(p); });
+  // 번호를 눌러 고른 줄 지우기 (휴지통 · Delete, 두 번 확인) — 연필 ✕와 같은 자리(__del)라 수령인별 · 집계 · 재고 · 기록도 같이 맞아요 (사용자 요청 2026-12-25)
+  const rowDel = () => { if (curSheet > 2 || edMode) return; const w = $('tbl').parentElement, L = xlS.el === w ? rowSel() : []; if (!L.length) { shareToast('지울 줄의 맨 앞 번호를 먼저 눌러 주세요'); return; }
+    const R = w.querySelector('tbody').rows, K = L.map(r => R[r].dataset.xd).filter(Boolean), no = L.length - K.length; if (!K.length) { shareToast(R[L[0]].matches('.ktr') ? '카톡 주문은 왼쪽 카톡 · 농장 칸에서 지워 주세요' : '이 줄은 표에서 지울 수 없어요'); return; }
+    if (!confirmTap($('edrows'), K.join(), `한 번 더 누르면 ${K.length}줄을 지워요 · ${curSheet === 2 ? '집계 표에서만 빠져요' : '주문정리 · 수령인별 · 집계에서 같이 빠져요'}${no ? ' · 카톡 · 서비스 줄은 남아요' : ''}`)) return;
+    K.forEach(k => userEdits.set(k, true)); xlS.a = xlS.b = null; draw(); pend = true; edFlush(); shareToast(`${K.length}줄을 지웠어요`); };
+  $('edrows').addEventListener('click', rowDel);
   // 주문 표 칸 두 번 누르기(F2) = 그 자리에서 고치기 · Enter 아래 칸 · Tab 옆 칸 · Esc 그만 · 다른 곳을 누르면 저장 — 연필로 고친 것과 같은 자리(userEdits)에 적어요 (사용자 요청 2026-12-25)
   let ed = null, pend = false, pT = 0, down = false, sv = Promise.resolve();
   const caret = (td, all) => { const g = document.createRange(), s = getSelection(); g.selectNodeContents(td); if (!all) g.collapse(false); s.removeAllRanges(); s.addRange(g); };
-  const edOpen = (td, txt) => { edEnd(); edFlush(); if (!td.isConnected) return; const k = td.dataset.xk; ed = { td, k, old: td.textContent }; xlS.on.forEach(t => t.classList.remove('xlr-c', 'xla-c')); xlS.on = []; xlS.el = td.closest('.inv-xl'); xlS.a = xlS.b = [td.parentNode.sectionRowIndex, td.cellIndex]; xlS.drag = false;
+  const edOpen = (td, txt) => { edEnd(); edFlush(); if (!td.isConnected) return; const k = td.dataset.xk; ed = { td, k, old: td.textContent }; xlS.on.forEach(t => t.classList.remove('xlr-c', 'xla-c')); xlS.on = []; xlS.el = td.closest('.inv-xl'); xlS.a = xlS.b = [td.parentNode.sectionRowIndex, td.cellIndex]; xlS.rm = xlS.drag = false; btnOn();
     if (txt !== undefined) td.textContent = txt; td.setAttribute('contenteditable', 'plaintext-only'); td.spellcheck = false; td.classList.add('xl-ed'); td.focus({ preventScroll: true }); see(xlS.a); caret(td, txt === undefined && k.endsWith('|수량')); };   // 수량은 통째로 골라 둬요(3을 치면 23이 아니라 3)
   const edEnd = no => { if (!ed) return; const { td, k, old } = ed, txt = edNorm(td.innerText); ed = null; ['contenteditable', 'spellcheck'].forEach(a => td.removeAttribute(a)); td.classList.remove('xl-ed'); td.scrollLeft = 0;
     if (no || txt === edNorm(old)) { td.textContent = old; return; } userEdits.set(k, edVal(k.split('|')[2], txt)); td.textContent = txt; td.classList.add('ed'); pend = true; };
-  const edFlush = () => { clearTimeout(pT); if (!pend) return; pend = false; const w = $('tbl').parentElement, x = w.scrollLeft, y = w.scrollTop, foc = document.activeElement === w, a = xlS.el === w && xlS.a, b = xlS.b, t0 = w.getBoundingClientRect().top; runProcess(); w.scrollLeft = x; w.scrollTop = y;
+  const edFlush = () => { clearTimeout(pT); if (!pend) return; pend = false; const w = $('tbl').parentElement, x = w.scrollLeft, y = w.scrollTop, foc = document.activeElement === w, a = xlS.el === w && xlS.a, b = xlS.b, rm = xlS.rm, ex = xlS.ex, t0 = w.getBoundingClientRect().top; runProcess(); w.scrollLeft = x; w.scrollTop = y;
     { const d = w.getBoundingClientRect().top - t0; if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' }); }   // 위 줄('N칸 고침')이 늘어나도 표는 제자리 — 이어서 누르는 칸이 밀리지 않게
-    if (a && w.matches('.xl-t')) { const R = w.querySelector('tbody').rows, z = c0(w), f = p => [Math.min(p[0], R.length - 1), Math.max(z, Math.min(p[1], R[0].cells.length - 1))]; pick(w, f(a), f(b)); } if (foc) w.focus({ preventScroll: true });
+    if (a && w.matches('.xl-t')) { const R = w.querySelector('tbody').rows, z = c0(w), f = p => [Math.min(p[0], R.length - 1), Math.max(z, Math.min(p[1], R[0].cells.length - 1))]; pick(w, f(a), f(b), rm, (ex || []).filter(r => r < R.length)); } if (foc) w.focus({ preventScroll: true });
     sv = sv.then(edPersist).catch(er => shareToast('고친 칸을 기록에 저장하지 못했어요: ' + (er && (er.message || er.code) || ''))); };
   const edLater = () => { clearTimeout(pT); if (pend) pT = setTimeout(edFlush, 80); };
   const edMove = (dr, dc, no) => { const w = xlS.el, [r, c] = xlS.a; edEnd(no); edFlush(); const R = w.querySelector('tbody').rows, z = c0(w), p = [Math.max(0, Math.min(R.length - 1, r + dr)), Math.max(z, Math.min(R[0].cells.length - 1, c + dc))]; w.focus({ preventScroll: true }); pick(w, p, p); see(p); };
@@ -17397,10 +17412,10 @@ let invTab = 'ok';
   window.addEventListener('keydown', e => { if (!ed || e.target !== ed.td || e.isComposing || e.keyCode === 229) return; const s = e.shiftKey ? -1 : 1, m = { Enter: [s, 0], Tab: [0, s], Escape: [0, 0, true] }[e.key]; if (!m) return; e.preventDefault(); e.stopPropagation(); edMove(...m); }, true);
   document.addEventListener('beforeinput', e => { if (ed && e.target === ed.td && /^insert(Paragraph|LineBreak)$/.test(e.inputType)) { e.preventDefault(); edMove(1, 0); } });
   document.addEventListener('copy', e => { if (!wrap() || !xlS.a || document.activeElement !== xlS.el || String(getSelection())) return; const [r1, c1, r2, c2] = box(), R = rows(), hd = xlS.el.querySelector('thead').rows[0].cells;
-    const A = []; for (let r = r1; r <= r2; r++) { const L = []; for (let c = c1; c <= c2; c++) L.push(String((R[r].cells[c].firstChild || {}).textContent || '').trim()); A.push(L); }
+    const A = [], rs = rowSel(); for (const r of rs.length ? rs : Array.from({ length: r2 - r1 + 1 }, (_, i) => r1 + i)) { const L = []; for (let c = c1; c <= c2; c++) L.push(String((R[r].cells[c].firstChild || {}).textContent || '').trim()); A.push(L); }
     if (r2 > r1 && r1 === 0 && r2 === R.length - 1) A.unshift(Array.from({ length: c2 - c1 + 1 }, (_, i) => hd[c1 + i].textContent));   // 줄 전체를 고르면 머리글도 같이
     e.preventDefault(); e.clipboardData.setData('text/plain', A.map(l => l.join('\t')).join('\n')); e.clipboardData.setData('text/html', `<meta charset="utf-8"><table>${A.map(l => `<tr>${l.map(v => `<td${/^(0|[1-9]\d{0,8})$/.test(v) ? '' : ` style="mso-number-format:'\\@'"`}>${esc(v)}</td>`).join('')}</tr>`).join('')}</table>`);
-    shareToast(`${(r2 - r1 + 1) * (c2 - c1 + 1)}칸을 복사했어요`); });
+    shareToast(`${(rs.length || r2 - r1 + 1) * (c2 - c1 + 1)}칸을 복사했어요`); });
 }
 document.addEventListener('click', e => {
   const q = e.target.closest('[data-invsel],[data-invun]'); if (q) { if (q.dataset.invun) invSel.delete(q.dataset.invun); else invSel.set(q.dataset.invsel, q.dataset.o.split(',')); renderInvAgain(); try { oneInv(true); } catch (er) {} return; }
@@ -19265,6 +19280,7 @@ const H5_NEWS = [
   { id: '2026-12-25', items: [
     { tab: 'run', t: '배송 불가 주문이 있을 때 줄이 어긋나던 것을 고쳤어요', d: '배송 불가 주문이 있으면 경고의 줄 번호가 다른 분을 가리키고, 수령인별 표에서 다른 분이 빠지기도 했어요. 이제 주문정리와 수령인별이 늘 같은 순서이고, 배송 불가 줄은 두 표 모두 맨 위에 있어요', q: '결과 · 내려받기' },
     { tab: 'run', t: '주문정리 표도 엑셀 모양이 됐어요', d: '컴퓨터에서 주문상품명, 옵션, 수량, 수령인, 예보기온, 주소, 비고, 주문번호 순으로 보여요. 칸을 누르거나 끌어서 고르고 Ctrl+C로 복사할 수 있어요. 내려받는 엑셀의 칸 순서는 그대로예요', q: '결과 · 내려받기' },
+    { tab: 'run', t: '주문 표에서 번호를 눌러 줄을 지워요', d: '컴퓨터에서 맨 앞 번호를 누르면 그 줄이 골라져요. 끌면 이어진 줄, Ctrl을 누르고 누르면 떨어진 줄도 골라져요. 위 휴지통을 두 번 누르면 지워지고, 연필 버튼은 없앴어요', q: '결과 · 내려받기' },
     { tab: 'run', t: '주문 표 칸을 두 번 누르면 바로 고쳐요', d: '컴퓨터에서 칸을 두 번 누르고 고친 뒤 Enter를 누르거나 다른 곳을 누르면 저장돼요. 그만두려면 Esc예요. 내려받는 엑셀에도 들어가고, 빨간 되돌리기 화살표로 처음대로 돌릴 수 있어요', q: '결과 · 내려받기' },
     { tab: 'run', t: '송장 연결 표가 한진 엑셀과 같은 모양이 됐어요', d: '올린 파일의 칸이 그대로 다 나오고, 맨 앞에 우리가 찾은 주문번호가 붙어요. 칸을 누르거나 끌어서 고르고 Ctrl+C로 복사할 수 있어요. 못 찾은 송장도 같은 표로 보여요', q: '송장 등록' },
     { tab: 'ai', t: '사진 문자도 허브아이 문자 앱이 보내요', d: '사진이 든 단체문자가 안 가던 것을 고쳤어요. AI 고객상담 › 설정 › 휴대폰 연결에서 새 설치 파일을 받아 그대로 덮어 깔면 돼요. 연결 번호는 다시 안 넣어도 돼요', q: '휴대폰 연결' },
