@@ -73,9 +73,14 @@ const MOCK = require('fs').readFileSync(require('path').join(__dirname, 'test', 
     await tab(t); if (t === 'rules') await p.evaluate(() => $('v-rules').classList.remove('locked'));
     const subs = await p.$$eval(`#v-${t} .subtabs [data-subgo]`, a => a.filter(x => x.offsetParent).map(x => x.dataset.subgo));
     if (!subs.length) { widths[t] = [await check(t)]; }
-    else { widths[t] = []; for (const s of subs) { await p.click(`#v-${t} [data-subgo=${s}]`, { force: true }); widths[t].push(await check(t + '/' + s)); } }
+    else { widths[t] = []; for (const s of subs) { if (!await p.$(`#v-${t} [data-subgo=${s}]`)) await tab(t);   // 옮긴 칸을 누르면 화면이 바뀌어서 다시 열어요 (AI 비서 › AI 고객상담 · 단체문자)
+      await p.click(`#v-${t} [data-subgo=${s}]`, { force: true }); widths[t].push(await check(t + '/' + s)); } }
   }
   // 고객 관리 메뉴 · 지도 · 옆 창
+  await p.evaluate(() => { mnGo('crm', 'sms'); const A = ['서울특별시 강남구', '경기도 성남시 분당구', '강원특별자치도 강릉시', '경기도 고양시 일산동구', ''], P = [['로즈마리 생잎', '용량=100g'], ['식용꽃 비올라', '수량=30송이'], ['미니장미 생화', '수량=5송이']], l = [['주문번호', '발주일', '주문상품명', '옵션', '수량', '수령인', '주소', '비고', '핸드폰']];
+    for (let i = 0; i < 60; i++) for (let j = 0; j <= i % 3; j++) l.push(['20260101-0000' + (100 + i), '', P[j][0], P[j][1], 1 + i % 2, i === 7 ? '허브다섯메 예시 농장 식당' : '예시' + i, A[i % 5] + (A[i % 5] ? ' 예시로 ' + i : ''), '', i === 5 ? '' : (i % 6 ? '010-0000-0' : '0500-0000-0') + (100 + i)]);
+    bsmSrcSeen = srcRows; bsmMem.am = bsmFromRows(l.slice(0, 80)); bsmMem.pm = bsmFromRows([l[0], ...l.slice(80)]); bsmRender(); }); await p.waitForTimeout(200); await check('단체문자/목록');   // 단체문자 (사용자 요청 2026-12-24)
+  await p.evaluate(() => document.querySelector('[data-bsmnew]').click()); await check('단체문자/미리보기 추가'); await p.evaluate(() => { document.querySelector('[data-bsmafo]').click(); document.querySelectorAll('[data-bsmaf]').forEach(c => c.click()); }); await check('단체문자/저절로 넣기'); await p.evaluate(() => { document.querySelector('[data-bsmslot=me]').click(); }); await check('단체문자/직접 넣기');
   await tab('crm'); await p.click('#v-crm [data-subgo=grade]', { force: true }).catch(() => {}); await p.waitForTimeout(150); widths.crm2 = [];   // 고객 관리: 목록은 [등급 · 고객] 하위탭에 있어요
   for (const k of ['all', 'week', 'call']) { await p.click(`[data-crmp=${k}]`, { force: true }); widths.crm2.push(await check('crm/' + k)); }
   for (const f of ['vip', 'new', 'sleep', 'biz']) { await p.selectOption('#crm-flt', f).catch(() => {}); widths.crm2.push(await check('crm/필터-' + f)); } await p.selectOption('#crm-flt', '').catch(() => {});
