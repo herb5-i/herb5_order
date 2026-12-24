@@ -24,6 +24,8 @@ await go('품목별','home',['[data-mbost=N20]','[data-mbinc=i]']);
   await go('고객 더','crm:grade','[data-mbsx=crmact]');
   await go('등급 고름','crm:grade','[data-cgg=v]');
   await go('숫자판','stock:cur','#mb-sl [data-mbk]');
+  await go('품목 편집','stock:cur','[data-mbact=table]');await p.evaluate(()=>{document.querySelector('#sn-ub').click();document.querySelector('[data-edwhy]').click()});await check('휴대폰/품목 편집 · 단위 · 연결');
+  await p.evaluate(()=>{stkSetEdit(false);document.querySelector('[data-mbback]')?.click()});
   await go('불러오기','run:order','[data-mbup]');
   await go('올린 파일','sum','[data-mbact=sumfile]');
   await go('할일 고치기','home',['[data-mbtd=f]','[data-mbact=tdedit]']);

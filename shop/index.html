@@ -814,10 +814,7 @@ html.dark .sharebtn{background:rgba(255,255,240,.06);color:var(--ink);border-col
 .sp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.sp-h b{font-size:15px}
 .sg-grip{display:none}
 #v-stock.editing .sg-grip{display:inline}
-#v-stock.editing .sg-tile,#v-stock.editing .sg-gh{touch-action:none;cursor:grab}
 #v-stock:not(.editing) .sg-gh{cursor:default}
-#v-stock.editing .sg-tile{animation:stkWig 2.4s ease-in-out infinite}
-#v-stock.editing .sg-tile:nth-child(2n){animation-delay:-1.2s}
 @keyframes stkWig{0%,100%{transform:rotate(0)}25%{transform:rotate(-.4deg)}75%{transform:rotate(.4deg)}}
 .sg-tile.pressing{transform:scale(.96);transition:transform .45s ease;box-shadow:0 0 0 3px rgba(76,138,91,.25)}
 html.dark .stk-editbtn:not(.on){background:rgba(255,255,240,.05)}html.dark .stkpanel{background:rgba(143,191,127,.06);border-color:rgba(143,191,127,.2)}
@@ -4698,7 +4695,7 @@ html.dark .sgx,html.dark .sgx-hpop{--tin:rgba(110,200,150,.16);--cin:#86d3a6;--t
 html.dark .sgx{--bxn:#8cbcf2;--bxg:#7fd0a0;--bxy:#f0b54a;--bxr:#ff8a80;--bxo:#a3aca6;--bxnd:#5b9be0;--bxgd:#4fae78;--bxyd:#e0a43a;--bxrd:#e0605a;--bxod:#6d7570}
 .stkcur>.hh{container-type:inline-size;position:relative;z-index:6;gap:8px!important;margin-bottom:12px}.stkcur:has(.sgx)>.hh{max-width:1096px;margin-left:auto;margin-right:auto}
 .stkcur>.hh>h2{margin:0}.stkcur>.hh>#stksum{margin:0 auto 0 0;font-size:12.5px}.stkcur>.hh>.sgx-hbtn{height:36px}
-.stkcur:not(:has(.sgx))>.hh>.sgx-sort,.stkcur:not(:has(.sgx))>.hh>.sgx-mb [data-sgbxall],#v-stock.editing .sgx-mb,#v-stock:not(.editing) #stk-eddone{display:none!important}
+.stkcur:not(:has(.sgx))>.hh>.sgx-sort,.stkcur:not(:has(.sgx))>.hh>.sgx-mb [data-sgbxall],#v-stock.editing :is(.sgx-mb,.sgx-sort),#v-stock:not(.editing) #stk-eddone{display:none!important}
 .sgx-mb{position:relative;flex:none}.sgx-mbt{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}.sgx-mbt svg{width:18px;height:18px}.sgx-mbt[aria-expanded="true"]{border-color:var(--acc)}
 .sgx-mn{position:absolute;right:0;top:calc(100% + 6px);width:200px;padding:6px;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.18)}html.dark .sgx-mn{background:#1f2522}.sgx-mn[hidden],.sgx-mn button[hidden]{display:none}#stkshare{display:contents}
 .sgx-mn button{display:flex;align-items:center;gap:10px;width:100%;height:42px;padding:0 10px;border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;white-space:nowrap;cursor:pointer}.sgx-mn button:hover{background:rgba(120,120,120,.1)}.sgx-mn button:disabled{opacity:.45;cursor:default}.sgx-mn svg{width:17px;height:17px;flex:none;color:var(--mute)}
@@ -5126,6 +5123,23 @@ html:root body.st-on .subtabs{padding:4px;gap:3px;border-radius:13px}html:root b
 .sgx-gb:last-child{margin-bottom:0}
 .sgx-gb>.sgx-r:first-child{border-top:0}
 .sgx-r.red,.sgx-r.amb{background:none!important}
+/* 표에서 바로 편집 (2026-12-25) */
+.stkcur>.stkhint{max-width:1096px;margin-left:auto;margin-right:auto}
+.sgx.xed .sgx-tbl{container:sgxed/inline-size}
+.sgx-r.xed,.sn-r{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;grid-template-areas:"g n q b" ". m m m";gap:6px 8px;align-items:center;padding:9px 12px}
+.sn-r{grid-template-areas:"n n q b"}
+.sgx-r.xed>*{grid-row:auto!important;align-self:center!important;min-width:0}.sgx-r.xed>.ed-g{grid-area:g!important}.ed-n{grid-area:n!important;display:flex;align-items:center;gap:6px}.ed-q,.sn-q{grid-area:q!important;display:flex;align-items:center;gap:5px;position:relative}.ed-b{grid-area:b!important;display:flex;gap:4px}.sgx-r.xed>.ed-m{grid-area:m!important}.sgx-r.xed>.ed-w{grid-column:2/-1!important;display:flex;flex-direction:column;gap:5px}.ed-w .help{margin:2px 0}.sn-r>#sn-n{grid-area:n}
+.ed-g{width:28px;height:34px;padding:0;border:0;background:none;color:var(--mute);display:grid;place-items:center;cursor:grab;touch-action:none;border-radius:8px}.ed-g svg{width:18px;height:18px}.ed-g:hover{color:var(--ink);background:var(--line)}.ed-g:focus-visible{outline:2px solid var(--acc)}
+.ed-n b{font-size:14.5px}:is(.ed-n,.ed-q,.sn-r) :is(input,select),.ed-m{box-sizing:border-box;min-width:0;height:34px;margin:0;border:1.5px solid var(--line)!important;border-radius:9px!important;background:var(--card)!important;color:var(--ink);font:inherit;font-size:14px;padding:0 9px!important;box-shadow:none!important}
+.ed-n input,.sn-r>#sn-n{flex:1;width:100%;font-weight:700}.ed-m{width:100%;min-height:0!important;display:block;resize:none;overflow:hidden;padding:7px 9px!important;line-height:1.35;font-size:13px}.ed-q,.sn-q{width:139px}.ed-q .sgx-ci,.sn-q input{flex:1;width:0!important;font-size:14px;font-weight:800;text-align:center;padding:0 4px!important}.ed-q select,.sn-q select{width:58px;flex:none;padding:0 4px!important;font-size:13px}.ed-q em{font-style:normal;font-size:13px;color:var(--mute);width:58px;padding-left:4px;box-sizing:border-box}
+:is(.ed-n,.ed-q,.sn-r) :is(input,select):focus,.ed-m:focus{outline:none;border-color:var(--acc)!important}.ed-n input.ch{border-color:var(--cadj)!important;background:var(--tadj)!important}.ed-q .sgx-ci.p{border-color:var(--cadj)!important;background:var(--tadj)!important}.ed-q .sgx-ci:is(.n,.bad,.big){border-color:var(--cret)!important;background:var(--tret)!important}
+.ed-q .sgx-df{position:absolute;top:100%;left:0;width:76px;text-align:center;font-size:11px;line-height:1;pointer-events:none}.ed-b .ibtn,.ed-ok{width:34px;height:34px;flex:none}.ed-b .ibtn.on{color:#fff!important}.ed-q .sgx-df:empty{display:none}.ed-ok[hidden]{display:none}
+.ed-gh{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line)}.ed-gh b{font-size:13px}.ed-gh small{color:var(--mute);font-size:12px}.ed-gh+.sgx-r{border-top:0}
+.sgx-r.xed.ed-hi{box-shadow:inset 0 0 0 2px var(--acc);border-radius:12px}
+.stknew{background:var(--card);border:1px dashed var(--line2,#c9cfd4);border-radius:14px;margin-top:12px}.stknew .stkunits{margin:0 12px 12px}.stknew .su-add input{min-width:0;width:0}
+.sg-ghost{overflow:hidden;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px;box-sizing:border-box}
+@container sgxed (min-width:620px){.sgx-r.xed{grid-template-columns:28px minmax(0,1fr) minmax(0,1.1fr) auto auto;grid-template-areas:"g n m q b"}}
+@container sgxed (max-width:380px){.sgx-r.xed{padding:9px 8px;gap:6px;grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"g n n" ". q b" ". m m"}.sgx-r.xed .ed-g{width:24px}.sgx-r.xed .ed-q,.sn-r .sn-q{width:100%;max-width:139px}.ed-gh{padding:6px 8px}.sn-r{padding:9px 8px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "q b"}}
 
 /* 주문 집계 = 칸 맞춘 표 + 🏪 가게 판매 (사용자 요청 2026-12-05 · 품목마다 진한 테두리 · 이름은 맨 위 한 줄) */
 .sxw{container-type:inline-size}
@@ -5805,8 +5819,9 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
         <p class="help">＋ 들어온 만큼 더하기 · − 따로 나간 만큼 빼기. 재고를 넣은 뒤에 올린 원본(오전·오후)부터 집계 수량만큼 실시간으로 빠져요. 이미 올라와 있던 주문은 빼지 않아요 (무게는 100g 단위 올림, 예: 560g → 600g).</p>
         <div class="stkeditfoot"><button class="ibtn ibtn-bad" id="stk-del" title="품목 지우기" aria-label="품목 지우기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 11v5.5M14 11v5.5"/><path d="M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2"/></svg></button><span class="sp"></span><button class="ibtn" id="stk-unitbtn" title="단위 편집" aria-label="단위 편집"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15.5 15.5 3.5l5 5-12 12-5-5Z"/><path d="m7.5 11.5 2 2M10.5 8.5l2 2M13.5 5.5l2 2"/></svg></button></div>
       </div>
-      <p class="help stkhint" id="stkhint">품목 이름을 누르면 메모 · 이름 바꾸기 · 지우기 창이 열려요 · ⋯ 에서 [편집]을 누르면 순서 바꾸기</p>
+      <p class="help stkhint" id="stkhint"></p>
       <div class="stklist" id="stklist"></div>
+      <div class="stknew hidden" id="stknew"><div class="sn-r"><input id="sn-n" placeholder="새 품목 이름" maxlength="40" autocomplete="off" enterkeyhint="next" aria-label="새 품목 이름"><span class="sn-q"><input id="sn-q" inputmode="decimal" placeholder="수량" autocomplete="off" enterkeyhint="done" aria-label="새 품목 수량"><select id="sn-u" aria-label="새 품목 단위"></select></span><span class="ed-b"><button type="button" class="ibtn" id="sn-ub" title="단위 편집" aria-label="단위 편집"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15.5 15.5 3.5l5 5-12 12-5-5Z"/><path d="m7.5 11.5 2 2M10.5 8.5l2 2M13.5 5.5l2 2"/></svg></button><button type="button" class="ibtn ibtn-acc" id="sn-add" title="새 품목 넣기" aria-label="새 품목 넣기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></span></div></div>
     </div>
     <div class="card stkmemo" id="stkmemocard" data-sub="cur">
       <div class="hh"><h2>비고</h2><span class="msg" id="memo-date"></span></div>
@@ -13614,7 +13629,7 @@ function renderSheet0() {
       if (curSheet === 0 && changedCol.includes(j) && oi >= 0 && srcRows[oi]) { const o = srcRows[oi][srcRows[0].indexOf(aoa[0][j])]; ch = String(o ?? '') !== String(v ?? ''); }
       const col = curSheet === 0 && colorMap.get(i + ',' + j);
       const ek = sk + '|' + oi + '|' + aoa[0][j], ed = edDraft.has(ek) || userEdits.has(ek);
-      return `<td class="${ch ? 'ch' : ''}${ed ? ' ed' : ''}${j === qc ? ' c' : ''}"${col ? ` style="background:#${esc(col)}"` : ''}${edMode && oi >= 0 && !delDraft ? ` contenteditable="plaintext-only" spellcheck="false" data-ek="${esc(ek)}" data-orig="${esc(fmt(v))}"` : !edMode && oi > 0 ? ` data-xk="${esc(ek)}"` : ''}>${esc(fmt(edDraft.has(ek) ? edDraft.get(ek) : v))}</td>`;
+      return `<td class="${ch ? 'ch' : ''}${ed ? ' xed' : ''}${j === qc ? ' c' : ''}"${col ? ` style="background:#${esc(col)}"` : ''}${edMode && oi >= 0 && !delDraft ? ` contenteditable="plaintext-only" spellcheck="false" data-ek="${esc(ek)}" data-orig="${esc(fmt(v))}"` : !edMode && oi > 0 ? ` data-xk="${esc(ek)}"` : ''}>${esc(fmt(edDraft.has(ek) ? edDraft.get(ek) : v))}</td>`;
     }).join('') + '</tr>';
   }
   if (curSheet === 0 && svcIn.size) { svcCheckBatch(); const H = aoa[0], oc = H.indexOf('주문번호'), pc = H.indexOf('주문상품명'); svcIn.forEach((v, o) => { const src = aoa.find((r, i) => i && String(r[oc] ?? '').trim() === o) || ktSheetRows(H).find(r => String(r[oc] ?? '').trim() === o); if (!src) return; v.texts.forEach(tx => { const c = src.slice(); c[pc] = tx; H.forEach((hh, z) => { if (/옵션/.test(String(hh))) c[z] = null; }); h += '<tr class="svcr"><td class="msg rn fx"><span>서비스</span></td>' + O.map(j => `<td${j === qc ? ' class="c"' : ''}>${esc(fmt(c[j]))}</td>`).join('') + '</tr>';  })}); }
@@ -13992,20 +14007,20 @@ calcRender();
 document.addEventListener('input', e => { if (e.target.id !== 'stk-pad') return; padDirty = true; const m = $('pad-msg'); m.className = 'msg pad-msg'; m.textContent = '입력 중…'; clearTimeout(padTimer); padTimer = setTimeout(padSave, 1200); });
 document.addEventListener('focusout', e => { if (e.target.id === 'stk-pad' && padDirty) padSave(); });
 document.addEventListener('click', e => { if (e.target.closest('#pad-save')) { padDirty = true; padSave(); } });
+async function stkDrop(key) { const x = stkCompute().items.find(i => i.key === key), L = stkLayout(), now = new Date().toISOString(); if (!x) return;
+  if (x.rec) await stockWrite(x.id, Object.assign({}, x.rec, { archived: true, updatedAt: now }));
+  await stockWrite(STK_LAYOUT_ID, Object.assign({ order: [], gorder: [], grp: {} }, L, { kind: 'layout', name: '__layout', hidden: [...new Set((L.hidden || []).concat([key]))], updatedAt: now })); }
 async function stkRemove(btn) {
   const msg = $('stkmsg'), key = stkK(stkBase($('stk-n').value, '')), x = stkCompute().items.find(i => i.key === key);
   if (!x) { msg.className = 'msg err'; msg.textContent = '지울 품목을 위에서 누르거나 이름을 적어 주세요'; $('stk-n').focus(); return; }
   if (!confirmTap(btn, key, '한 번 더 누르면 ' + key + ' 품목이 지워져요')) return;
-  const L = stkLayout(), now = new Date().toISOString();
-  try {
-    if (x.rec) await stockWrite(x.id, Object.assign({}, x.rec, { archived: true, updatedAt: now }));
-    await stockWrite(STK_LAYOUT_ID, Object.assign({ order: [], gorder: [], grp: {} }, L, { kind: 'layout', name: '__layout', hidden: [...new Set((L.hidden || []).concat([key]))], updatedAt: now }));
+  try { await stkDrop(key);
     $('stk-n').value = ''; $('stk-q').value = ''; stkCurLine();
     msg.className = 'msg ok'; msg.textContent = key + ' 품목을 지웠어요 (다시 쓰려면 이름을 적고 ＋를 누르면 돼요)';
   } catch (e) { msg.className = 'msg err'; msg.textContent = '지우지 못했어요: ' + (e.message || e.code); }
 }
 function stkRemoveReset() { const b = $('stk-del'); if (!b) return; delete b.dataset.sure; b.classList.remove('danger'); }
-document.addEventListener('click', e => { const t = e.target.closest('#stk-del'); if (t) { stkRemove(t); return; } if (!e.target.closest('#stk-del')) { const b = $('stk-del'); if (b && b.dataset.sure && !e.target.closest('.sg-tile')) stkRemoveReset(); } });
+document.addEventListener('click', e => { const t = e.target.closest('#stk-del'); if (t) { stkRemove(t); return; } if (!e.target.closest('#stk-del')) { const b = $('stk-del'); if (b && b.dataset.sure) stkRemoveReset(); } });
 document.addEventListener('input', e => { if (e.target.id === 'stk-n') stkRemoveReset(); });
 const STK_UNITS0 = ['개', 'kg', 'g'];
 const stkUnits = () => { const u = (stkLayout().units || []).filter(Boolean); return u.length ? u : STK_UNITS0.slice(); };
@@ -14022,42 +14037,38 @@ async function stkSaveUnits(units) {
 const stkLayout = () => { const l = stock[STK_LAYOUT_ID]; return l && l.kind === 'layout' ? l : { order: [], gorder: [], grp: {} }; };
 async function stkSaveLayout() {
   const host = $('stklist'), gorder = [], order = [], grp = {};
-  host.querySelectorAll('.sg-group').forEach(sec => { const g = sec.dataset.g; gorder.push(g); sec.querySelectorAll('.sg-tile').forEach(t => { order.push(t.dataset.stkpick); grp[t.dataset.stkpick] = g; }); });
+  if (!host.querySelector('.sgx.xed')) return; host.querySelectorAll('.sgx-gb[data-g]').forEach(sec => { const g = sec.dataset.g; gorder.push(g); sec.querySelectorAll('.sgx-r.xed').forEach(t => { order.push(t.dataset.sgrow); grp[t.dataset.sgrow] = g; }); });
   const prev = stkLayout(), keep = (prev.order || []).filter(k => !order.includes(k));
-  try { await stockWrite(STK_LAYOUT_ID, { kind: 'layout', name: '__layout', units: prev.units || null, hidden: prev.hidden || [], notes: prev.notes || {}, order: order.concat(keep), gorder, grp: Object.assign({}, prev.grp || {}, grp), updatedAt: new Date().toISOString() }); $('stkmsg').className = 'msg ok'; $('stkmsg').textContent = '순서를 저장했어요'; }
-  catch (e) { $('stkmsg').className = 'msg err'; $('stkmsg').textContent = '순서를 저장하지 못했어요: ' + (e.message || e.code); }
+  try { await stockWrite(STK_LAYOUT_ID, { kind: 'layout', name: '__layout', units: prev.units || null, hidden: prev.hidden || [], notes: prev.notes || {}, order: order.concat(keep), gorder, grp: Object.assign({}, prev.grp || {}, grp), updatedAt: new Date().toISOString() }); shareToast('순서를 저장했어요'); }
+  catch (e) { shareToast('순서를 저장하지 못했어요: ' + (e.message || e.code)); }
 }
-// 끌어서 순서 바꾸기 (마우스: 바로 끌기 · 휴대폰: 꾹 누른 뒤 끌기)
-let stkDrag = null, stkNoClick = 0;
+// 끌어서 순서 바꾸기 — 편집 중인 재고 표의 ⠿ 를 잡아요 (마우스 · 손가락 둘 다)
+let stkDrag = null;
 function stkDragStart(st) {
-  const el = st.el, r = el.getBoundingClientRect(), ghost = el.cloneNode(true);
+  const el = st.type === 'group' ? st.el.querySelector('.ed-gh') : st.el, r = el.getBoundingClientRect(), ghost = el.cloneNode(true), cs = getComputedStyle(el);
   ghost.classList.add('sg-ghost'); Object.assign(ghost.style, { width: r.width + 'px', height: r.height + 'px', left: r.left + 'px', top: r.top + 'px' });
-  document.body.appendChild(ghost); el.classList.add('sg-placeholder'); document.body.classList.add('stk-dragging');
+  if (st.type === 'tile') Object.assign(ghost.style, { gridTemplateColumns: cs.gridTemplateColumns, gridTemplateAreas: cs.gridTemplateAreas });
+  document.body.appendChild(ghost); st.el.classList.add('sg-placeholder'); document.body.classList.add('stk-dragging');
   st.ghost = ghost; st.dx = st.x - r.left; st.dy = st.y - r.top; st.on = true;
   if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
 }
 function stkDragMove(x, y) {
   const st = stkDrag; st.ghost.style.left = (x - st.dx) + 'px'; st.ghost.style.top = (y - st.dy) + 'px';
-  const under = document.elementFromPoint(x, y); if (!under) return;
-  if (st.type === 'tile') {
-    const tile = under.closest('.sg-tile'), sec = under.closest('.sg-group');
-    if (tile && tile !== st.el && tile.closest('#stklist')) { const r = tile.getBoundingClientRect(); const after = (y > r.bottom - r.height * .25) || (x > r.left + r.width / 2 && y > r.top + r.height * .25); tile.parentNode.insertBefore(st.el, after ? tile.nextSibling : tile); }
-    else if (sec && !tile) { const grid = sec.querySelector('.sg-tiles'); if (st.el.parentNode !== grid) grid.appendChild(st.el); }
-  } else {
-    const sec = under.closest('.sg-group'); if (sec && sec !== st.el) { const r = sec.getBoundingClientRect(); sec.parentNode.insertBefore(st.el, y > r.top + r.height / 2 ? sec.nextSibling : sec); }
-  }
+  const under = document.elementFromPoint(x, y), sec = under && under.closest('#stklist .sgx-gb[data-g]');
+  if (sec && st.type === 'tile') { const row = under.closest('.sgx-r.xed'), hd = under.closest('.ed-gh');
+    if (row && row !== st.el) { const r = row.getBoundingClientRect(); row.parentNode.insertBefore(st.el, y > r.top + r.height / 2 ? row.nextSibling : row); }
+    else if (hd) hd.after(st.el); else if (!row && !sec.contains(st.el)) sec.appendChild(st.el); }
+  else if (sec && sec !== st.el) { const r = sec.getBoundingClientRect(); sec.parentNode.insertBefore(st.el, y > r.top + r.height / 2 ? sec.nextSibling : sec); }
   // 화면 끝에서 자동 스크롤
   if (y < 70) window.scrollBy(0, -12); else if (y > innerHeight - 70) window.scrollBy(0, 12);
 }
 function stkDragEnd(save) {
-  const st = stkDrag; stkDrag = null; if (!st) return; clearTimeout(st.timer);
-  if (!st.on) return;
+  const st = stkDrag; stkDrag = null; if (!st || !st.on) return;
   st.ghost.remove(); st.el.classList.remove('sg-placeholder'); document.body.classList.remove('stk-dragging');
-  stkNoClick = Date.now();
-  if (save) stkSaveLayout();
+  if (save) stkSaveLayout(); else renderStock();
 }
-let stkEditMode = false, stkPress = null;
-// 길게 누르면 오른쪽 사이드 창에서 그 품목 재고를 고쳐요 (✎ 편집 모드의 수정칸을 창으로 옮겨 써요)
+let stkEditMode = false;
+// 품목 이름을 누르면 오른쪽 옆 창(#stkedit)에서 그 품목을 고쳐요 · [편집 · 순서 바꾸기]는 창 없이 표에서 바로 (아래 stkEdRow)
 let stkDrawer = false;
 // ---------- 재고 품목 이름 바꾸기 (관리자) ----------
 // 재고 숫자 · 기록은 그대로 두고 이름만 바꿔요. 이름이 바뀌어도 지금까지 이 품목에서 빠지던 주문(상품명 + 옵션)은 계속 이 품목에서 빠지도록
@@ -14103,9 +14114,10 @@ function stkWhy(key) {
   return L.sort((a, b) => b.d.localeCompare(a.d) || (b.s || '').localeCompare(a.s || '')).slice(0, 25);
 }
 document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('#stk-why')) return; const box = $('stk-whyl'), k = $('stk-n').value;
-  if (box.innerHTML) { box.innerHTML = ''; return; } let L = []; try { L = stkWhy(stkBase(k, '')); } catch (er) { box.innerHTML = '<p class="msg err">확인하지 못했어요: ' + esc(er.message || er) + '</p>'; return; }
-  box.innerHTML = L.length ? '<p class="help">최근 10일 주문 중 이 품목과 비슷한 이름 · 이 품목에서 빠진 주문이에요</p>' + L.map(x => `<div class="sw-r ${x.cls}"><small>${esc(x.d.slice(5).replace('-', '/'))} ${x.s === 'am' ? '오전' : x.s === 'pm' ? '오후' : ''} · ${x.q}개</small><b>${esc(x.n)}</b><span>${esc(x.st)}</span></div>`).join('')
-    + '<p class="help">빨간 줄은 규칙 관리 → <b>재고 품목 · 같이 셀 키워드</b>에 이 품목 이름과 주문 문구를 넣으면 이 재고에서 빠져요</p>' : '<p class="help">최근 10일 주문 중 이 품목과 연결되거나 이름이 비슷한 주문이 없어요</p>'; });
+  box.innerHTML = box.innerHTML ? '' : stkWhyHtml(stkBase(k, '')); });
+function stkWhyHtml(k) { let L = []; try { L = stkWhy(k); } catch (er) { return '<p class="msg err">확인하지 못했어요: ' + esc(er.message || er) + '</p>'; }
+  return L.length ? '<p class="help">최근 10일 주문 중 이 품목과 비슷한 이름 · 이 품목에서 빠진 주문이에요</p>' + L.map(x => `<div class="sw-r ${x.cls}"><small>${esc(x.d.slice(5).replace('-', '/'))} ${x.s === 'am' ? '오전' : x.s === 'pm' ? '오후' : ''} · ${x.q}개</small><b>${esc(x.n)}</b><span>${esc(x.st)}</span></div>`).join('')
+    + '<p class="help">빨간 줄은 규칙 관리 → <b>재고 품목 · 같이 셀 키워드</b>에 이 품목 이름과 주문 문구를 넣으면 이 재고에서 빠져요</p>' : '<p class="help">최근 10일 주문 중 이 품목과 연결되거나 이름이 비슷한 주문이 없어요</p>'; }
 function stkDrawerOpen(key) {
   const p = $('stkedit'); if (!p._home) p._home = { parent: p.parentNode, next: p.nextSibling };
   $('stkd-b').appendChild(p); p.classList.remove('hidden'); stkDrawer = true;
@@ -14117,48 +14129,82 @@ function stkDrawerOpen(key) {
 function stkDrawerClose() {
   if (!stkDrawer) return; stkDrawer = false; const p = $('stkedit');
   $('stkdrawer').classList.remove('on'); $('stkdrawer').setAttribute('aria-hidden', 'true'); $('stkdback').classList.add('hidden');
-  if (p._home) p._home.parent.insertBefore(p, p._home.next); p.classList.toggle('hidden', !stkEditMode); $('stkunits').classList.add('hidden');
+  if (p._home) p._home.parent.insertBefore(p, p._home.next); p.classList.add('hidden'); $('stkunits').classList.add('hidden');
 }
 document.addEventListener('click', e => { if (e.target.closest('#stkd-x') || e.target.closest('#stkdback')) stkDrawerClose(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && stkDrawer) stkDrawerClose(); });
 function stkSetEdit(on, key) {
   if (stkDrawer) stkDrawerClose();
+  stkEdFlush(); stkEdNm = {}; stkEdW.clear(); if (on) sgMode = '';
   stkEditMode = on; $('v-stock').classList.toggle('editing', on); try { renderStock(); } catch (e) {}
-  $('stkedit').classList.toggle('hidden', !on);
-  $('stkhint').innerHTML = on ? '품목을 누르면 수정칸에 들어가요 · 품목이나 묶음 제목을 끌어서 순서를 바꿔요 · 다 했으면 [편집 끝내기]' : '품목 이름을 누르면 메모 · 이름 바꾸기 · 지우기 창이 열려요 · ⋯ 에서 [편집]을 누르면 순서 바꾸기';
-  if (!on) { $('stkunits').classList.add('hidden'); $('stk-unitbtn').classList.remove('on'); return; }
-  if (key) { $('stk-n').value = key; $('stkmsg').textContent = ''; }
-  stkCurLine();
-  $('stkedit').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  setTimeout(() => (key ? $('stk-q') : $('stk-n')).focus({ preventScroll: true }), 200);
+  $('stkhint').innerHTML = STK_HINT[on ? 1 : 0]; $('stkunits').classList.add('hidden');
+  if (on && !$('stknew').contains($('stkunits'))) $('stknew').appendChild($('stkunits')); else if (!on) $('stk-rn').closest('.stkrn').after($('stkunits'));
 }
+const STK_HINT = ['품목 이름을 누르면 메모 · 이름 바꾸기 · 지우기 창이 열려요 · ⋯ 에서 [편집]을 누르면 표에서 바로 고치고 순서도 바꿔요', '⠿ 를 끌면 순서가 바뀌어요 · 이름과 메모는 눌러서 바로 고쳐요'];
+// ---------- 재고 표에서 바로 편집 (사용자 요청 2026-12-25 '재고 수정 창 없애고 현재 재고 화면 자체에서'): 이름 · 메모 · 재고 · 단위 · 주문 연결 확인 · 지우기 · 순서, 맨 아래 줄(#stknew)에서 새 품목 · 단위 ----------
+let stkEdNm = {}, stkEdMo = {}; const stkEdW = new Set(), stkEdG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
+function stkEdRow(x) { const k = x.key, u = sgUnit(x), a = sgAdjV(x), nm = stkEdNm[k] !== undefined ? stkEdNm[k] : k, ch = stkK(nm) && stkK(nm) !== k, us = stkUnits().filter(z => z !== 'kg' && z !== 'g'); if (!us.includes(u)) us.unshift(u);
+  const cls = a > 0 ? ' p' : a < 0 ? ' n' : '';
+  return `<div class="sgx-r xed ${sgCls(x)}" data-sgrow="${esc(k)}"><button type="button" class="ed-g" data-edg title="끌어서 순서 바꾸기" aria-label="${esc(k)} 순서 바꾸기 (끌거나 위아래 화살표)">${stkEdG}</button>
+    <span class="ed-n">${document.body.classList.contains('is-admin') ? `<input data-ednm="${esc(k)}" value="${esc(nm)}" class="${ch ? 'ch' : ''}" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="${esc(k)} 이름"><button type="button" class="ibtn ibtn-acc ed-ok" data-ednok="${esc(k)}"${ch ? '' : ' hidden'} title="이름 저장" aria-label="${esc(k)} 이름 저장">${sgIC('<path d="m5 12.500 4.500 4.500L19 7.500"/>')}</button>` : `<b>${esc(k)}</b>`}</span>
+    <textarea class="ed-m" data-edmo="${esc(k)}" rows="1" placeholder="메모" aria-label="${esc(k)} 메모">${esc(stkEdMo[k] !== undefined ? stkEdMo[k] : stkNote(k))}</textarea>
+    <span class="ed-q"><input class="sgx-ci${cls}" data-sgset="${esc(k)}" inputmode="${stkIsW(u) ? 'text' : 'decimal'}" autocomplete="off" placeholder="미입력" value="${esc(sgSetVal(x))}" aria-label="${esc(k)} 재고 고치기" title="숫자를 고친 뒤 [완료]를 눌러야 재고에 들어가요">${stkIsW(u) ? '' : x.rec && !x.urule ? `<select data-edu="${esc(k)}" aria-label="${esc(k)} 단위">${us.map(z => `<option${z === u ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select>` : `<em>${esc(u)}</em>`}<span class="sgx-df${cls}" data-sgdf="${esc(k)}">${a ? esc(sgSign(u, a)) : ''}</span></span>
+    <span class="ed-b"><button type="button" class="ibtn${stkEdW.has(k) ? ' on' : ''}" data-edwhy="${esc(k)}" aria-expanded="${stkEdW.has(k)}" title="주문 연결 확인 (안 빠질 때)" aria-label="${esc(k)} 주문 연결 확인">${sgIC('<path d="M10 13.500a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10.500a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>')}</button><button type="button" class="ibtn ibtn-bad" data-eddel="${esc(k)}" title="품목 지우기" aria-label="${esc(k)} 지우기">${sgIC('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>')}</button></span>${stkEdW.has(k) ? `<div class="ed-w">${stkWhyHtml(k)}</div>` : ''}</div>`; }
+function stkEdGb(g, L) { return `<div class="sgx-gb" role="rowgroup" data-g="${esc(g)}"><div class="ed-gh"><button type="button" class="ed-g" data-edg title="묶음을 통째로 끌어서 순서 바꾸기" aria-label="${esc(g)} 묶음 순서 바꾸기 (끌거나 위아래 화살표)">${stkEdG}</button><b>${esc(g)}</b><small>${L.length}</small></div>${L.map(stkEdRow).join('')}</div>`; }
+const stkEdFit = () => document.querySelectorAll('.ed-m').forEach(t => { t.style.height = 'auto'; t.style.height = Math.max(34, t.scrollHeight + 2) + 'px'; });
+// 새 품목 줄(#stknew)은 진짜 칸 하나를 표 맨 아래로 옮겨 써요 (다시 그려도 적던 글이 안 지워지게) · 품목이 하나도 없을 때도 보여요
+function stkNewPark() { const n = $('stknew'); if (sgTyping() || stkDrag && stkDrag.on) return; $('stklist').after(n); }
+function stkNewPlace(any) { const n = $('stknew'), t = document.querySelector('#stklist .sgx.xed .sgx-tbl'); n.classList.toggle('hidden', any && !stkEditMode); if (t && n.parentNode !== t) t.appendChild(n);
+  const s = $('sn-u'), v = s.value, us = stkUnits(); s.innerHTML = us.map(u => `<option>${esc(u)}</option>`).join(''); if (us.includes(v)) s.value = v; if (stkEditMode) stkEdFit(); }
+const stkEdBusy = k => { if (!sgD[k] || !Object.values(sgD[k]).some(o => o && o.v)) return false; shareToast(k + ' · 아직 [완료]하지 않은 숫자가 있어요 · 먼저 완료해 주세요'); return true; };
+async function stkEdName(k, b) { const i = document.querySelector(`[data-ednm="${CSS.escape(k)}"]`), to = stkK((i || {}).value || ''); if (!i || !to || to === k || stkEdBusy(k)) return;
+  if (!confirmTap(b, 'ednm' + k + to, '한 번 더 누르면 ' + k + ' → ' + to + ' 이름을 바꿔요')) return; b.disabled = true;
+  try { await stkRename(k, to); delete stkEdNm[k]; if (stkEdW.delete(k)) stkEdW.add(to); i.blur(); renderStock(); shareToast('이름을 바꿨어요 · ' + to); } catch (er) { b.disabled = false; shareToast('이름을 바꾸지 못했어요 · ' + (er.message || er)); } }
+async function stkEdMemo(k) { clearTimeout(stkEdMemo[k]); const t = stkEdMo[k]; if (t === undefined) return; if (t.trim() === stkNote(k)) { delete stkEdMo[k]; return; } try { await stkNoteSave(k, t); if (stkEdMo[k] === t) delete stkEdMo[k]; } catch (er) { shareToast('메모를 저장하지 못했어요 · ' + (er.message || er.code || er)); } }
+function stkEdFlush() { Object.keys(stkEdMo).forEach(stkEdMemo); }
+async function stkEdNew() { const N = $('sn-n'), Q = $('sn-q'), U = $('sn-u'), key = stkK(stkBase(N.value, '')); if (!key) { shareToast('품목 이름을 적어 주세요'); N.focus(); return; }
+  const x = stkCompute().items.find(i => i.key === key); if (x && x.rec) { shareToast(key + '은(는) 이미 있어요 · 그 줄에서 고쳐 주세요'); stkEdSee(key); return; }
+  $('stk-n').value = N.value; $('stk-q').value = Q.value.trim() || '0'; const s = $('stk-u'); if (![...s.options].some(o => o.value === U.value)) s.add(new Option(U.value, U.value)); s.value = U.value; if (stkIsW(U.value) || !Q.value.trim()) $('stk-q').value = (Q.value.trim() || '0');
+  const btn = $('sn-add'); btn.disabled = true; await stkChange(Number(($('stk-q').value.match(/[\d.]+/) || [0])[0]) > 0 ? 'in' : 'set'); btn.disabled = false;
+  const m = $('stkmsg'), bad = /err/.test(m.className), t = m.textContent; m.textContent = ''; $('stk-n').value = $('stk-q').value = ''; if (bad) { shareToast('넣지 못했어요 · ' + t); return; }
+  N.value = Q.value = ''; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); renderStock(); shareToast(key + ' 품목을 넣었어요'); stkEdSee(key); }
+function stkEdSee(k) { const r = document.querySelector(`#stklist [data-sgrow="${CSS.escape(k)}"]`); if (!r) return; r.scrollIntoView({ behavior: 'smooth', block: 'center' }); r.classList.add('ed-hi'); setTimeout(() => r.classList.remove('ed-hi'), 1800); }
+document.addEventListener('input', e => { const d = e.target.dataset || {};
+  if (d.ednm) { stkEdNm[d.ednm] = e.target.value; const t = stkK(e.target.value), ch = !!t && t !== d.ednm; if (!ch && t) delete stkEdNm[d.ednm]; e.target.classList.toggle('ch', ch); e.target.nextElementSibling.hidden = !ch; }
+  else if (d.edmo) { stkEdMo[d.edmo] = e.target.value; e.target.style.height = 'auto'; e.target.style.height = Math.max(34, e.target.scrollHeight + 2) + 'px'; clearTimeout(stkEdMemo[d.edmo]); stkEdMemo[d.edmo] = setTimeout(() => stkEdMemo(d.edmo), 900); } });
+document.addEventListener('focusout', e => { const d = e.target.dataset || {}; if (d.edmo) stkEdMemo(d.edmo); });
+document.addEventListener('change', async e => { const k = (e.target.dataset || {}).edu; if (!k) return; const x = stkCompute().items.find(i => i.key === k), u = e.target.value; e.target.blur(); if (!x || !x.rec) return;
+  try { await stockWrite(x.id, Object.assign(JSON.parse(JSON.stringify(x.rec)), { unit: u, updatedAt: new Date().toISOString() })); shareToast(k + ' 단위를 ' + x.unit + ' → ' + u + '로 바꿨어요'); } catch (er) { shareToast('단위를 바꾸지 못했어요 · ' + (er.message || er.code || er)); renderStock(); } });
+document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.ed-ok')) e.preventDefault(); });   // 이름 칸에서 손이 떨어지며 표가 다시 그려져 ✓ 가 안 눌리는 일이 없게
+document.addEventListener('keydown', e => { const t = e.target, d = t.dataset || {}; if (e.isComposing) return;
+  if (d.ednm && e.key === 'Enter') { e.preventDefault(); stkEdName(d.ednm, t.nextElementSibling); }
+  else if (d.ednm && e.key === 'Escape') { delete stkEdNm[d.ednm]; t.value = d.ednm; t.classList.remove('ch'); t.nextElementSibling.hidden = true; e.stopPropagation(); t.blur(); }
+  else if (t.id === 'sn-n' && e.key === 'Enter') { e.preventDefault(); $('sn-q').focus(); } else if (t.id === 'sn-q' && e.key === 'Enter') { e.preventDefault(); stkEdNew(); }
+  else if (d.edg !== undefined && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); stkEdKey(t, e.key === 'ArrowUp'); } });
+async function stkEdKey(b, up) { const row = b.closest('.sgx-r.xed'), sec = b.closest('.sgx-gb'), g = sec.dataset.g, nb = up ? 'previousElementSibling' : 'nextElementSibling', o = sec[nb] && sec[nb].matches('.sgx-gb') ? sec[nb] : null;
+  if (row) { const r = row[nb]; if (r && r.matches('.sgx-r')) { if (up) r.before(row); else r.after(row); } else if (o) { if (up) o.appendChild(row); else o.querySelector('.ed-gh').after(row); } else return; }
+  else if (o) { if (up) o.before(sec); else o.after(sec); } else return;
+  const k = row && row.dataset.sgrow; await stkSaveLayout(); const f = document.querySelector(k ? `#stklist [data-sgrow="${CSS.escape(k)}"] .ed-g` : `#stklist .sgx-gb[data-g="${CSS.escape(g)}"] .ed-gh .ed-g`); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } }
+document.addEventListener('click', async e => { const t = e.target.closest && e.target.closest('.sgx [data-ednok],.sgx [data-edwhy],.sgx [data-eddel],#sn-add'); if (!t) return; const d = t.dataset;
+  if (t.id === 'sn-add') return stkEdNew(); if (d.ednok) return stkEdName(d.ednok, t);
+  if (d.edwhy) { if (!stkEdW.delete(d.edwhy)) stkEdW.add(d.edwhy); renderStock(); return; }
+  if (stkEdBusy(d.eddel) || !confirmTap(t, 'eddel' + d.eddel, '한 번 더 누르면 ' + d.eddel + ' 품목을 지워요')) return; t.disabled = true;
+  try { await stkDrop(d.eddel); delete stkEdNm[d.eddel]; delete stkEdMo[d.eddel]; stkEdW.delete(d.eddel); shareToast(d.eddel + ' 품목을 지웠어요'); } catch (er) { t.disabled = false; shareToast('지우지 못했어요 · ' + (er.message || er.code || er)); } });
 document.addEventListener('pointerdown', e => {
   if (e.button > 0) return;
-  const grip = e.target.closest('#stklist .sg-gh'), tile = !grip && e.target.closest('#stklist .sg-tile'); if (!grip && !tile) return;
-  if (!stkEditMode) { // 길게 누르면 그 품목 수정
-    if (!tile) return;
-    tile.classList.add('pressing');
-    stkPress = { tile, x: e.clientX, y: e.clientY, timer: setTimeout(() => { tile.classList.remove('pressing'); stkPress = null; stkNoClick = Date.now(); if (navigator.vibrate) try { navigator.vibrate(15); } catch (er) {} stkDrawerOpen(tile.dataset.stkpick); }, 480) };
-    return;
-  }
-  const el = grip ? grip.closest('.sg-group') : tile;
-  stkDrag = { el, type: grip ? 'group' : 'tile', x: e.clientX, y: e.clientY, on: false };
+  const g = e.target.closest && e.target.closest('#stklist .ed-g'), row = g && g.closest('.sgx-r'); if (!g) return;
+  stkDrag = { el: row || g.closest('.sgx-gb'), type: row ? 'tile' : 'group', x: e.clientX, y: e.clientY, on: false };
 });
-const stkPressCancel = () => { if (!stkPress) return; clearTimeout(stkPress.timer); stkPress.tile.classList.remove('pressing'); stkPress = null; };
 document.addEventListener('pointermove', e => {
-  if (stkPress && Math.hypot(e.clientX - stkPress.x, e.clientY - stkPress.y) > 10) stkPressCancel();
-  const st = stkDrag; if (!st) return;
+  const st = stkDrag; if (!st) return; if (!st.el.isConnected) { stkDragEnd(false); return; }
   if (!st.on) { if (Math.hypot(e.clientX - st.x, e.clientY - st.y) > 6) stkDragStart(st); else return; }
   e.preventDefault(); stkDragMove(e.clientX, e.clientY);
 });
-document.addEventListener('pointerup', stkPressCancel);
-document.addEventListener('pointercancel', stkPressCancel);
-document.addEventListener('scroll', stkPressCancel, true);
 document.addEventListener('pointerup', () => stkDragEnd(true));
 document.addEventListener('pointercancel', () => stkDragEnd(false));
 document.addEventListener('touchmove', e => { if (stkDrag && stkDrag.on) e.preventDefault(); }, { passive: false });
-document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#stklist .sg-tile')) e.preventDefault(); });
-document.addEventListener('click', e => { if (e.target.closest('#stk-editbtn,#stk-eddone')) stkSetEdit(!stkEditMode); });
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#stklist .ed-g')) e.preventDefault(); });
+document.addEventListener('click', e => { const t = e.target.closest('#stk-editbtn,#stk-eddone'); if (!t) return; if (stkEditMode && Object.keys(stkEdNm).length && !confirmTap(t, 'eddone', '고친 이름을 아직 저장하지 않았어요 · 한 번 더 누르면 그냥 끝내요')) return; stkSetEdit(!stkEditMode); });
 const stkGroupOrder = () => { const G = (rules.summary.groups && rules.summary.groups.length ? rules.summary.groups : DEFAULT_RULES.summary.groups) || []; const o = []; G.forEach(g => { if (g.group && !o.includes(g.group)) o.push(g.group); }); return o; };
 
 
@@ -15886,15 +15932,16 @@ document.addEventListener('click', async e => { const t = e.target.closest && e.
   if (t.dataset.sgdel !== undefined) { const r = sgHcCur[+t.dataset.sgdel]; if (!r || !rcCan()) return; if (!confirmTap(t, 'sgdel' + r.src + (r.hid || r.hat) + (r.iid || r.key), '한 번 더 누르면 ' + r.key + ' ' + SG_T[r.t] + ' 기록만 지워요 (재고는 그대로)')) return; t.disabled = true; if (!(await sgHistDel(r))) t.disabled = false; } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sgHpOpen()) { sgHpSet(false); e.stopPropagation(); } }, true);
 addEventListener('resize', () => { if (sgHpOpen()) sgHpPos(); });
-function sgTyping() { const a = document.activeElement; return !!a && !!a.closest && !!a.closest('.sgx') && (a.tagName === 'INPUT' && a.type !== 'checkbox' || a.id === 'stk-pad'); }
-function sgRender(items, gs, groups, oidx) { const host = $('stklist'); if (sgTyping()) { sgPend = true; return; } sgPend = false; sgSync();
+function sgTyping() { const a = document.activeElement; return !!a && !!a.closest && !!a.closest('.sgx') && (a.tagName === 'INPUT' && a.type !== 'checkbox' || /^(TEXTAREA|SELECT)$/.test(a.tagName)); }
+function sgRender(items, gs, groups, oidx) { const host = $('stklist'), ed = stkEditMode; if (sgTyping() || stkDrag && stkDrag.on) { sgPend = true; return; } sgPend = false; sgSync();
   let rows;
-  if (sgSort === 'urg') { const k = x => x.cur === null ? 1e9 : x.cur <= 0 ? -1 : x.days === null ? 1e8 : x.days; rows = items.slice().sort((a, b) => k(a) - k(b) || a.key.localeCompare(b.key, 'ko')).map(sgRow).join(''); }
+  if (ed) rows = gs.map(g => stkEdGb(g, groups.get(g).slice().sort((a, b) => oidx(a.key) - oidx(b.key) || a.key.localeCompare(b.key, 'ko')))).join('');
+  else if (sgSort === 'urg') { const k = x => x.cur === null ? 1e9 : x.cur <= 0 ? -1 : x.days === null ? 1e8 : x.days; rows = items.slice().sort((a, b) => k(a) - k(b) || a.key.localeCompare(b.key, 'ko')).map(sgRow).join(''); }
   else rows = gs.map(g => `<div class="sgx-gb" role="rowgroup" aria-label="${esc(g)}">` + groups.get(g).slice().sort((a, b) => oidx(a.key) - oidx(b.key) || a.key.localeCompare(b.key, 'ko')).map(sgRow).join('') + '</div>').join('');   // 묶음마다 칸 · 묶음 이름 줄 없음 (사용자 요청 2026-12-03)
-  if (sgSort === 'urg') rows = `<div class="sgx-gb" role="rowgroup">${rows}</div>`;
-  host.innerHTML = `<div class="sgx${sgMode ? ' m-' + sgMode : ' m-set'}"><div class="sgx-bar">${sgBar()}</div><div class="sgx-grid"><div class="sgx-tbl" role="table" aria-label="재고 표">${sgMode === 'po' ? '<div class="sgx-r sgx-h po" role="row"><span>품목</span><span class="po-c">안전<span class="lg">재고</span></span><span class="sgx-cur">재고</span><span class="po-c">발주량</span><span class="po-sum">합계</span></div>' : `<div class="sgx-r sgx-h" role="row"><span>품목</span><span class="sgx-cur">재고</span><span class="sgx-ip">${sgMode ? SG_T[sgMode] : '바뀜'}</span><span class="sgx-days">남은<i class="lg"> 일수</i></span></div>`}${rows}${sgMode === 'po' ? poFreeBox() : poFutBox(items)}</div>
+  if (!ed && sgSort === 'urg') rows = `<div class="sgx-gb" role="rowgroup">${rows}</div>`;
+  host.innerHTML = `<div class="sgx${sgMode ? ' m-' + sgMode : ' m-set'}${ed ? ' xed' : ''}">${ed ? '' : `<div class="sgx-bar">${sgBar()}</div>`}<div class="sgx-grid"><div class="sgx-tbl" role="table" aria-label="재고 표">${ed ? '' : sgMode === 'po' ? '<div class="sgx-r sgx-h po" role="row"><span>품목</span><span class="po-c">안전<span class="lg">재고</span></span><span class="sgx-cur">재고</span><span class="po-c">발주량</span><span class="po-sum">합계</span></div>' : `<div class="sgx-r sgx-h" role="row"><span>품목</span><span class="sgx-cur">재고</span><span class="sgx-ip">${sgMode ? SG_T[sgMode] : '바뀜'}</span><span class="sgx-days">남은<i class="lg"> 일수</i></span></div>`}${rows}${ed ? '' : sgMode === 'po' ? poFreeBox() : poFutBox(items)}</div>
     <aside class="sgx-side">${sgMode === 'po' ? `<div class="sgx-done po${poList().length || poExL().some(poExOk) || poJobs().some(j => j.st === 'wait') ? '' : ' empty'}" id="sgx-done">${poSideHtml()}</div>` : `<div class="sgx-done${sgList().length || sgDn ? '' : ' empty'}" id="sgx-done">${sgDoneHtml()}</div>`}${rcSusAll().length ? `<div class="sgx-rcb">${rcBand(rcSusAll().length)}</div>` : ''}</aside></div></div>`; sgHistRe(); sgBxAllSync();
-  const h = $('stkhint'); if (h && !stkEditMode) h.innerHTML = '품목 이름을 누르면 메모 · 이름 바꾸기 · 지우기 창이 열려요 · ⋯ 에서 [편집]을 누르면 순서 바꾸기'; }
+  const h = $('stkhint'); if (h) h.innerHTML = STK_HINT[ed ? 1 : 0]; }
 function sgRefresh(key) { const x = stkCompute().items.find(i => i.key === key); if (x) { const pv = document.querySelector(`[data-sgpv="${CSS.escape(key)}"]`); if (pv) pv.innerHTML = sgPv(x); const inl = document.querySelector(`[data-sgq="${CSS.escape(key)}"]`); if (inl) inl.parentNode.classList.toggle('has', !!(sgD[key] && sgD[key][sgMode] && sgD[key][sgMode].v)); }
   const dn = $('sgx-done'); if (dn) { dn.innerHTML = sgDoneHtml(); dn.classList.toggle('empty', !sgList().length); } }
 document.addEventListener('input', e => { const t = e.target;
@@ -15963,7 +16010,7 @@ async function sgSend(btn, force, only) { const L = sgList().filter(e => !only |
     sgBusy = false; clearTimeout(sgFT); sgFT = null; sgDirty.clear(); sgFailed = false; if (only) L.forEach(e => { if (sgD[e.key]) delete sgD[e.key][e.t]; }); else sgD = {}; sgSave(); renderStock(); if (!only || skip.length) shareToast(L.length + '건 완료했어요' + (skip.length ? ' · 재고에 없어서 반영 못 한 품목: ' + [...new Set(skip)].join(', ') : ''));
   } catch (er) { sgBusy = false; sgDnSet(''); renderStock(); const m2 = $('sgx-msg'); if (m2) { m2.className = 'msg err'; m2.textContent = '저장하지 못했어요: ' + ((er && er.message) || er); } } }
 function renderStock() {
-  const host = $('stklist'); if (!host) return; padPark();
+  const host = $('stklist'); if (!host) return; if (stkEditMode && sgMode) return stkSetEdit(false); padPark(); stkNewPark();
   try { renderRet(); } catch (e) {}
   try { renderWst(); } catch (e) {}
   const { items } = stkCompute(), order = stkGroupOrder();
@@ -15971,13 +16018,9 @@ function renderStock() {
   const groups = new Map(); items.forEach(x => { const g = lg[x.key] || x.group; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(x); });
   const gidx = g => { const i = (L.gorder || []).indexOf(g); if (i >= 0) return i; const j = order.indexOf(g); return 1000 + (j < 0 ? 999 : j); };
   const gs = [...groups.keys()].sort((a, b) => gidx(a) - gidx(b) || a.localeCompare(b, 'ko'));
-  const sel = stkK(stkBase($('stk-n').value, ''));
   const oidx = k => lo.has(k) ? lo.get(k) : 1e6;
-  if (!stkEditMode && items.length) sgRender(items, gs, groups, oidx); else host.innerHTML = items.length ? gs.map(g => `<section class="sg-group" data-g="${esc(g)}"><div class="sg-gh"><span class="sg-grip" title="끌어서 순서 바꾸기">⠿</span><b>${esc(g)}</b><small>${groups.get(g).length}</small></div><div class="sg-tiles">` +
-    groups.get(g).sort((a, b) => oidx(a.key) - oidx(b.key) || a.key.localeCompare(b.key, 'ko')).map(x => {
-      const st = x.cur === null ? 'none' : x.cur <= 0 ? 'out' : x.low ? 'low' : 'ok';
-      return `<button class="sg-tile st-${st} ${sel === x.key ? 'sel' : ''}" data-stkpick="${esc(x.key)}"><span class="sg-nm">${esc(x.key)}${stkNote(x.key) ? '<i class="sg-memo" title="' + esc(stkNote(x.key)) + '"></i>' : ''}</span><b>${x.cur === null ? '미입력' : esc(stkShow(x.unit, x.cur))}</b>${x.today ? `<small>오늘 −${esc(stkShow(x.unit, x.today))}</small>` : ''}${stkNote(x.key) ? `<small class="sg-note">${esc(stkNote(x.key).split('\n')[0])}</small>` : ''}${x.days !== null ? `<small class="sg-days ${x.days < 3 ? 'soon' : ''}">약 ${x.days < 1 ? '1일 안' : Math.floor(x.days) + '일치'}</small>` : ''}${x.low ? '<em class="sg-low">부족</em>' : x.cur !== null && x.cur <= 0 ? '<em class="sg-low">품절</em>' : ''}</button>`;
-    }).join('') + '</div></section>').join('') : '<div class="stkempty">정리 탭에서 원본을 올리면 집계에 나온 품목이 여기에 자동으로 생겨요.<br>아직 주문이 없는 품목은 아래 재고 수정에서 이름을 적고 ＋로 넣으면 돼요.</div>';
+  if (items.length) sgRender(items, gs, groups, oidx); else host.innerHTML = '<div class="stkempty">정리 탭에서 원본을 올리면 집계에 나온 품목이 여기에 자동으로 생겨요.<br>아직 주문이 없는 품목은 아래에 이름을 적고 ＋로 넣으면 돼요.</div>';
+  stkNewPlace(!!items.length);
   sgTopSync(items);
   $('stk-names').innerHTML = items.map(x => `<option value="${esc(x.key)}">`).join('');
   stkRenderUnits();
@@ -15989,7 +16032,6 @@ function stkCurLine(items) {
   const k = stkK(stkBase($('stk-n').value, '')), x = (items || stkCompute().items).find(i => i.key === k);
   if (x) { const sel = $('stk-u'); if (stkIsW(x.unit)) sel.value = sel.value === 'g' ? 'g' : 'kg'; else { if (![...sel.options].some(o => o.value === x.unit)) sel.add(new Option(x.unit, x.unit)); sel.value = x.unit; } }
   $('stk-cur').textContent = x ? (x.cur === null ? '아직 재고를 안 넣었어요' : '지금 ' + stkShow(x.unit, x.cur)) : (k ? '새 품목' : '');
-  document.querySelectorAll('.sg-tile').forEach(t => t.classList.toggle('sel', t.dataset.stkpick === k));
   const nb = $('stknotebox'), ta = $('stk-note'); if (nb) { nb.classList.toggle('hidden', !k); if (stkNoteKey !== k || document.activeElement !== ta) { if (stkNoteKey !== k) { stkNoteFlush(); $('stknote-st').textContent = ''; } stkNoteKey = k; ta.value = k ? stkNote(k) : ''; } }
 }
 // 품목 메모: 재고 배치 문서(layout0)의 notes 에 품목별로 보관해요 (재고 수치에는 영향 없음)
@@ -16091,16 +16133,15 @@ document.addEventListener('click', e => {
   if (t.id === 'stk-plus') return stkChange('in');
   if (t.id === 'stk-minus') return stkChange('out');
   if (t.id === 'stk-set') return stkChange('set');
-  if (t.dataset.stkpick && Date.now() - stkNoClick < 400) return;
-  if (t.dataset.stkpick) { if (!stkEditMode) { const h = $('stkhint'); h.classList.remove('blink'); void h.offsetWidth; h.classList.add('blink'); return; } $('stk-n').value = t.dataset.stkpick; stkCurLine(); $('stkmsg').textContent = ''; $('stkedit').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); setTimeout(() => $('stk-q').focus({ preventScroll: true }), 200); return; }
+  if (t.dataset.stkpick) return;
   if (t.dataset.stknav) { stkCalMonth = new Date(stkCalMonth.getFullYear(), stkCalMonth.getMonth() + Number(t.dataset.stknav), 1); renderStkCal(stkCompute().items); return; }
   if (t.dataset.stkday) { stkDay = t.dataset.stkday; renderStkCal(stkCompute().items); }
 });
 document.addEventListener('input', e => { if (e.target.id === 'stk-n') stkCurLine(); });
 document.addEventListener('click', async e => {
-  const t = e.target.closest('#stk-unitbtn,#su-addbtn,#su-reset,[data-unitdel]'); if (!t) return;
+  const t = e.target.closest('#stk-unitbtn,#sn-ub,#su-addbtn,#su-reset,[data-unitdel]'); if (!t) return;
   const m = $('su-msg'), set = async (us, ok) => { try { await stkSaveUnits(us); m.className = 'msg ok'; m.textContent = ok; } catch (err) { m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + (err.message || err.code); } };
-  if (t.id === 'stk-unitbtn') { const b = $('stkunits'); b.classList.toggle('hidden'); t.classList.toggle('on', !b.classList.contains('hidden')); stkRenderUnits(); if (!b.classList.contains('hidden')) $('su-new').focus(); return; }
+  if (t.id === 'stk-unitbtn' || t.id === 'sn-ub') { const b = $('stkunits'); b.classList.toggle('hidden'); t.classList.toggle('on', !b.classList.contains('hidden')); stkRenderUnits(); if (!b.classList.contains('hidden')) $('su-new').focus(); return; }
   if (t.id === 'su-addbtn') {
     const v = $('su-new').value.trim().replace(/[\d\s]/g, '');
     if (!v) { m.className = 'msg err'; m.textContent = '단위 이름을 적어 주세요 (숫자·띄어쓰기 없이)'; return; }
@@ -19280,6 +19321,7 @@ const H5_NEWS = [
   { id: '2026-12-25', items: [
     { tab: 'run', t: '배송 불가 주문이 있을 때 줄이 어긋나던 것을 고쳤어요', d: '배송 불가 주문이 있으면 경고의 줄 번호가 다른 분을 가리키고, 수령인별 표에서 다른 분이 빠지기도 했어요. 이제 주문정리와 수령인별이 늘 같은 순서이고, 배송 불가 줄은 두 표 모두 맨 위에 있어요', q: '결과 · 내려받기' },
     { tab: 'run', t: '주문정리 표도 엑셀 모양이 됐어요', d: '컴퓨터에서 주문상품명, 옵션, 수량, 수령인, 예보기온, 주소, 비고, 주문번호 순으로 보여요. 칸을 누르거나 끌어서 고르고 Ctrl+C로 복사할 수 있어요. 내려받는 엑셀의 칸 순서는 그대로예요', q: '결과 · 내려받기' },
+    { tab: 'stock', t: '재고 편집을 표에서 바로 해요', d: '[⋯] › [편집 · 순서 바꾸기]를 누르면 창 없이 재고 표에서 이름 · 메모 · 재고 · 단위를 바로 고쳐요. 점 6개를 끌면 순서가 바뀌고, 새 품목은 맨 아래 줄에 적어요', q: '재고 관리' },
     { tab: 'run', t: '주문 표에서 번호를 눌러 줄을 지워요', d: '컴퓨터에서 맨 앞 번호를 누르면 그 줄이 골라져요. 끌면 이어진 줄, Ctrl을 누르고 누르면 떨어진 줄도 골라져요. 위 휴지통을 두 번 누르면 지워지고, 연필 버튼은 없앴어요', q: '결과 · 내려받기' },
     { tab: 'run', t: '주문 표 칸을 두 번 누르면 바로 고쳐요', d: '컴퓨터에서 칸을 두 번 누르고 고친 뒤 Enter를 누르거나 다른 곳을 누르면 저장돼요. 그만두려면 Esc예요. 내려받는 엑셀에도 들어가고, 빨간 되돌리기 화살표로 처음대로 돌릴 수 있어요', q: '결과 · 내려받기' },
     { tab: 'run', t: '송장 연결 표가 한진 엑셀과 같은 모양이 됐어요', d: '올린 파일의 칸이 그대로 다 나오고, 맨 앞에 우리가 찾은 주문번호가 붙어요. 칸을 누르거나 끌어서 고르고 Ctrl+C로 복사할 수 있어요. 못 찾은 송장도 같은 표로 보여요', q: '송장 등록' },
