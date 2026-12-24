@@ -8274,8 +8274,8 @@ function rwStockOf(name) { const C = stkCompute().items, n = stkK(name); let x =
   const M = C.filter(i => h5Match(i.key, n) >= 0 || h5Match(n.replace(/\s+/g, ''), i.key) >= 0).sort((a, b) => b.key.length - a.key.length); return { x: M[0] || null, exact: false }; }
 function rwPend(key, t) { const q = t === 'wst' ? (wstDoc().items || []) : (retDoc().items || []).filter(r => retTy(r) === 'ret'); return q.filter(r => r.key === key).reduce((a, r) => a + (Number(r.v) || 0), 0); }
 function rwState(r) { const sent = (r.t === 'wst' ? wstDoc().sent : retDoc().sent) || [];
-  if (sent.some(h => String(h.at || '') >= String(r.at || '') && (h.items || []).some(i => i.key === r.key && (r.t === 'wst' || retTy(i) === 'ret')))) return 'done';
-  return rwPend(r.key, r.t) > 0 ? 'wait' : 'gone'; }
+  if (sent.some(h => String(h.at || '') >= String(r.at || '') && (h.items || []).some(i => (i.key === r.key || i.key === stkNow(r.key)) && (r.t === 'wst' || retTy(i) === 'ret')))) return 'done';
+  return rwPend(stkNow(r.key), r.t) > 0 ? 'wait' : 'gone'; }
 function rwLines(day, cat, it) { if (cat === 'parcel') return ''; const R = rwRecs(day, cat, it); if (!R.length) return '';
   return `<div class="ic-rw">${R.map(r => { const st = rwState(r); return `<div class="${r.t}"><span>${r.t === 'ret' ? '↩ 반송' : '🗑 폐기'} <span class="nw">${esc(stkShow(r.unit, r.v))}</span>${r.why ? ' · ' + esc(r.why) : ''}</span><em>${st === 'done' ? '✓ 재고 반영됨' : st === 'wait' ? '재고 대기' : '대기에서 빠짐'}</em>${st === 'wait' ? `<button type="button" class="iczno" data-rwundo="${esc(r.id)}" data-rwday="${esc(day)}" data-rwcat="${esc(cat)}" data-rwit="${esc(it)}">빼기</button>` : ''}</div>`; }).join('')}</div>`; }
 function renderIssRw(force) { const box = $('iss-rw'); if (!box) return;
@@ -8315,7 +8315,7 @@ async function rwGo(btn) { const D = rwDr, C = stkCompute().items, x = C.find(i 
 async function rwUndo(b) { const day = b.dataset.rwday, cat = b.dataset.rwcat, it = b.dataset.rwit, R = rwRecs(day, cat, it), r = R.find(v => v.id === b.dataset.rwundo); if (!r) return;
   if (!confirmTap(b, 'rwundo', '한 번 더 누르면 재고 관리 대기에서 ' + r.key + ' ' + stkShow(r.unit, r.v) + '를 빼요')) return;
   try { const isW = r.t === 'wst', d = JSON.parse(JSON.stringify(isW ? wstDoc() : retDoc())); d.items = d.items || [];
-    const q = d.items.find(i => i.key === r.key && (isW || retTy(i) === 'ret')); if (q) { q.v = Math.round(((Number(q.v) || 0) - r.v) * 1000) / 1000; if (!(q.v > 1e-9)) d.items = d.items.filter(i => i !== q); }
+    const nk = stkNow(r.key), q = d.items.find(i => i.key === nk && (isW || retTy(i) === 'ret')); if (q) { q.v = Math.round(((Number(q.v) || 0) - r.v) * 1000) / 1000; if (!(q.v > 1e-9)) d.items = d.items.filter(i => i !== q); }
     if (isW) await wstSave(d); else await retSave(d);
     await rwWrite(rwK(day, cat, it), R.filter(v => v !== r)); shareToast('대기에서 뺐어요'); try { sgSync(); renderStock(); } catch (e) {} renderIssRw(true); renderIssue();
   } catch (e) { shareToast('빼지 못했어요: ' + ((e && e.message) || e)); } }
@@ -13456,7 +13456,7 @@ function sumCardsLive(groups, L) {
 // 가게 판매 기록 = 공용 stock/shop0 {kind:'shopsale', list: [{id, at, by, day, n, o, q, re, ks: [{k: 재고 품목, a: 양}] (예전 [[품목, 양]]도 읽어요), undo}]} · 재고는 적는 순간 빠져요(log t 'out' · shop:1, 되돌림 'shopback')
 // re(만들어 둔 걸 팔았어요) = 작업할 양에 더해요 · 재고에서 덜어 판 건 재고만 · 그날 가장 마지막 시간 칸(오후가 있으면 오후)과 하루 전체에 보여요
 const SHOP_ID = 'shop0';
-const shopKs = x => (x.ks || []).map(e => Array.isArray(e) ? e : [e && e.k, e && e.a]);
+const shopKs = x => (x.ks || []).map(e => Array.isArray(e) ? e : [e && e.k, e && e.a]).map(([k, a]) => [stkNow(k), a]);
 const shopDoc = () => { const r = stock[SHOP_ID]; return r && r.kind === 'shopsale' ? r : { kind: 'shopsale', name: '__shopsale', list: [] }; };
 const shopDay = d => (shopDoc().list || []).filter(x => x.day === d && !x.undo);
 const shopSlotOf = d => ((upl[d] || {}).pm ? 'pm' : 'am');
@@ -14079,22 +14079,22 @@ async function stkRename(from, to) {
   if (!from || !to) throw new Error('새 이름을 적어 주세요'); if (from === to) throw new Error('지금 이름과 같아요');
   const C = stkCompute(), x = C.items.find(i => i.key === from); if (!x || !x.rec || !x.id) throw new Error(from + '는 재고에 넣은 품목이 아니에요');
   if (C.items.some(i => i.key === to && i.rec)) throw new Error(to + ' 이름이 이미 있어요. 그 품목 이름을 먼저 바꿔 주세요');
-  const kw = new Set(); C.evs.forEach(e => e.uses.forEach(u => { if (u.to === from) kw.add(stkTxt(u.n + ' ' + u.o)); }));
+  const kw = new Set(); C.evs.forEach(e => e.uses.forEach(u => { if (u.to === from) kw.add(stkTxt(u.n + ' ' + u.o)); })); const nkw = kw.size;
+  if (!saleL && avDoc().on && !saleBusy && c24Cfg().worker && window.h5Fb) await saleLoad(false); const OP = avRenOpts(C, from, to); OP.kw.forEach(k => kw.add(k));   // 최근 주문이 없는 카페24 옵션도 안 끊기게
   const now = new Date().toISOString(), rec = JSON.parse(JSON.stringify(x.rec)); rec.key = to; rec.name = to; rec.updatedAt = now;
   rec.log = (rec.log || []).concat([{ at: now, t: 'rename', d: 0, why: '이름 바꿈: ' + from + ' → ' + to, by: retWho() }]).slice(-300);
-  await poRename(from, to);   // 안전재고 · 발주가 먼저 — 여기서 못 하면 이름도 그대로예요
-  try { await stockWrite(x.id, rec); } catch (e) { stock[x.id] = x.rec; try { await poRename(to, from); } catch (er) {} throw e; }
+  rec.was = [...new Set(stkWas(x.rec).concat(from))].filter(k => k !== to); await stkRenAll(from, to, x.id, rec, OP.lk);
   // 규칙: 기존 키워드 줄의 품목 이름을 새 이름으로 + 지금까지 빠지던 주문 문구를 맨 위에 고정
   rules.stockAlias = (rules.stockAlias || []).map(r => stkK(r.item) === from ? Object.assign({}, r, { item: to }) : r);
   const have = new Set(rules.stockAlias.filter(r => stkK(r.item) === to).flatMap(r => saWords(r.keywords))), add = [...kw].filter(k => !have.has(k));
-  if (add.length) rules.stockAlias.unshift({ item: to, keywords: add.slice(0, 40).join(', '), exclude: '' });
+  if (add.length) rules.stockAlias.unshift({ item: to, keywords: add.slice(0, 200).join(', '), exclude: '' });
   rules.stockUnits = (rules.stockUnits || []).map(r => stkK(r.item) === from ? Object.assign({}, r, { item: to }) : r);
   await saveRules();
   // 순서 · 묶음 · 숨김
   const L = stock[STK_LAYOUT_ID];
   if (L && L.kind === 'layout') { const l = JSON.parse(JSON.stringify(L)), sw = a => (a || []).map(k => k === from ? to : k);
     l.order = sw(l.order); l.hidden = sw(l.hidden); ['grp', 'notes'].forEach(f => { if (l[f] && l[f][from] !== undefined) { l[f][to] = l[f][from]; delete l[f][from]; } }); l.updatedAt = now; await stockWrite(STK_LAYOUT_ID, l); }
-  return kw.size;
+  return nkw;
 }
 document.addEventListener('click', async e => { const b = e.target.closest && e.target.closest('#stk-rn-go'); if (!b) return; const m = $('stk-rn-msg'), from = $('stk-n').value, to = $('stk-rn').value;
   if (!b.dataset.sure) { if (!stkK(to)) { m.className = 'msg err'; m.textContent = '새 이름을 적어 주세요'; return; } m.className = 'msg'; m.textContent = stkK(from) + ' → ' + stkK(to); if (!confirmTap(b, 'ren', '한 번 더 누르면 이름을 바꿔요')) return; }
@@ -14158,7 +14158,7 @@ function stkNewPark() { const n = $('stknew'); if (sgTyping() || stkDrag && stkD
 function stkNewPlace(any) { const n = $('stknew'), t = document.querySelector('#stklist .sgx.xed .sgx-tbl'); n.classList.toggle('hidden', any && !stkEditMode); if (t && n.parentNode !== t) t.appendChild(n);
   const s = $('sn-u'), v = s.value, us = stkUnits(); s.innerHTML = us.map(u => `<option>${esc(u)}</option>`).join(''); if (us.includes(v)) s.value = v; if (stkEditMode) stkEdFit(); }
 const stkEdBusy = k => { if (!sgD[k] || !Object.values(sgD[k]).some(o => o && o.v)) return false; shareToast(k + ' · 아직 [완료]하지 않은 숫자가 있어요 · 먼저 완료해 주세요'); return true; };
-async function stkEdName(k, b) { const i = document.querySelector(`[data-ednm="${CSS.escape(k)}"]`), to = stkK((i || {}).value || ''); if (!i || !to || to === k || stkEdBusy(k)) return;
+async function stkEdName(k, b) { const i = document.querySelector(`[data-ednm="${CSS.escape(k)}"]`), to = stkK((i || {}).value || ''); if (!i || !to || to === k) return;
   if (!confirmTap(b, 'ednm' + k + to, '한 번 더 누르면 ' + k + ' → ' + to + ' 이름을 바꿔요')) return; b.disabled = true;
   try { await stkRename(k, to); delete stkEdNm[k]; if (stkEdW.delete(k)) stkEdW.add(to); i.blur(); renderStock(); shareToast('이름을 바꿨어요 · ' + to); } catch (er) { b.disabled = false; shareToast('이름을 바꾸지 못했어요 · ' + (er.message || er)); } }
 async function stkEdMemo(k) { clearTimeout(stkEdMemo[k]); const t = stkEdMo[k]; if (t === undefined) return; if (t.trim() === stkNote(k)) { delete stkEdMo[k]; return; } try { await stkNoteSave(k, t); if (stkEdMo[k] === t) delete stkEdMo[k]; } catch (er) { shareToast('메모를 저장하지 못했어요 · ' + (er.message || er.code || er)); } }
@@ -15602,11 +15602,32 @@ function poRenPlan(d, from, to) { const b = {}; ['sf', 'po', 'due'].forEach(k =>
   let ch = false; const jobs = (d.jobs || []).map(j => { if (!j || j.st !== 'wait' || !Array.isArray(j.items) || !j.items.some(r => r.ex ? r.p === from : r.key === from)) return j; ch = true; return Object.assign({}, j, { items: poRenIt(j.items, from, to) }); }); if (ch) b.jobs = jobs;
   return Object.keys(b).length ? b : null; }
 const poRenIt = (L, from, to) => L.map(r => r.ex ? (r.p === from ? Object.assign({}, r, { p: to }) : r) : r.key === from ? Object.assign({}, r, { key: to }) : r);
-async function poRename(from, to) { await poFlush(); const now = new Date().toISOString(); let b = null;
-  if (stockDb) { const ref = stockDb.doc('stock/' + PO_ID); await stockDb.runTransaction(async tx => { const s = await tx.get(ref); b = s.exists ? poRenPlan(s.data(), from, to) : null; if (b) tx.set(ref, Object.assign({ updatedAt: now }, b), { merge: true }); }); }
-  else b = poRenPlan(poDoc(), from, to);
-  if (b) { const d = Object.assign({}, poDoc(), { updatedAt: now }); ['sf', 'po', 'due', 'ex'].forEach(k => { if (b[k]) d[k] = Object.assign({}, d[k], b[k]); }); if (b.jobs) d.jobs = b.jobs; stock[PO_ID] = d; if (!stockDb) await stockWrite(PO_ID, d); }
-  if (poEd) poEd.items = poRenIt(poEd.items, from, to); if (window.h5Mb) h5Mb.ren(from, to); }
+// 이름 바꾸기 저장: 재고 · 안전재고 · 발주 · 완료 전 입고/반송/폐기 · 자동 품절 설정을 한 번에 (사용자 요청 2026-12-25 '나머지도') — 하나라도 못 하면 전부 그대로예요
+// 이름만 보고 저절로 이어진 카페24 옵션: 새 이름에서도 이어지게 주문 문구로 묶고, 다른 품목 문구와 겹치면 옵션 하나씩 직접 이어요
+function avRenOpts(C, from, to) { const kw = new Set(), lk = {}; let M = null; try { M = avModel(); } catch (e) {} const it = M && M.items.find(i => i.key === from); if (!it) return { kw, lk };
+  const day = isoDate(new Date()), kf = sumKeyFn(), om = avOptMap(), tx = (p, op) => stkRowUse({ p: p.name, op, q: 1, n: '' }, day).map(([n, o]) => stkTxt(n + ' ' + o)), oth = [];
+  C.evs.forEach(e => e.uses.forEach(u => { if (u.to !== from) oth.push(stkTxt(u.n + ' ' + u.o)); })); saleL.forEach(p => avVs(p).forEach(v => { if (!it.os.some(o => o.code === v.code)) avOptCands(om, p, v).forEach(op => oth.push(...tx(p, op))); }));
+  it.os.forEach(o => { if (o.man) return; const W = avOptCands(om, o.p, o.v).filter(op => { const k = [...new Set(kf.keyOf(o.p.name, op, 1).map(z => z[0]))]; return k.length === 1 && k[0] === from; }).flatMap(op => tx(o.p, op)).filter(Boolean);
+    if (W.length && !W.some(w => oth.some(t => t.includes(w)))) W.forEach(w => kw.add(w)); else lk[o.code] = { key: to, a: o.nd, no: o.p.no }; }); return { kw, lk }; }
+function avRenPlan(d, from, to, lk) { const c = JSON.parse(JSON.stringify(d)); let ch = false; if (lk && Object.keys(lk).length) { c.lk = Object.assign({}, c.lk, lk); ch = true; } const mv = (o, a, b) => { if (o && o[a] !== undefined) { o[b] = o[a]; delete o[a]; ch = true; } }, ky = r => { if (r && r.key === from) { r.key = to; ch = true; } };
+  mv(c.it, from, to); mv(c.runs, 'c|' + from, 'c|' + to); mv(c.runs, 'o|' + from, 'o|' + to); [c.lk, c.closed].forEach(o => Object.values(o || {}).forEach(ky)); (c.al || []).forEach(ky); return ch ? c : null; }
+const pdRenPlan = (d, from, to) => (d.items || []).some(r => r && r.key === from) ? Object.assign({}, d, { items: d.items.map(r => r && r.key === from ? Object.assign({}, r, { key: to }) : r) }) : null;   // 완료한 기록(sent)은 그때 이름 그대로
+async function stkRenAll(from, to, id, rec, lk) { const now = rec.updatedAt, busy = () => new Error('자동 품절이 카페24에 반영하는 중이에요 · 잠시 뒤에 다시 해 주세요'); if (avRunning) throw busy();
+  avRunning = true; try { await poFlush(); await sgFlush(); if (sgDirty.size) throw new Error('적은 숫자를 아직 저장하지 못했어요 · 인터넷을 확인해 주세요');
+    const ID = [PO_ID, RET_ID, WST_ID, AV_ID], plan = D => { const l = (D[3] || {}).lock; if (stockDb && l && l.dev !== avDev && Date.now() - new Date(l.at).getTime() < 120e3) throw busy(); return D.map((d, i) => !d ? null : i === 0 ? poRenPlan(d, from, to) : i === 3 ? avRenPlan(d, from, to, lk) : pdRenPlan(d, from, to)); };
+    let P; if (stockDb) await stockDb.runTransaction(async tx => { const F = ID.map(k => stockDb.doc('stock/' + k)), D = []; for (const f of F) { const s = await tx.get(f); D.push(s.exists ? s.data() : null); } P = plan(D);
+        P.forEach((b, i) => { if (!b) return; if (i === 0) tx.set(F[0], Object.assign({ updatedAt: now }, b), { merge: true }); else tx.set(F[i], Object.assign(b, i === 3 ? {} : { updatedAt: now })); }); tx.set(stockDb.doc('stock/' + id), rec); });
+    else P = plan(ID.map(k => stock[k] || null));
+    const old = Object.assign({}, stock);
+    if (P[0]) { const d = Object.assign({}, poDoc(), { updatedAt: now }), b = P[0]; ['sf', 'po', 'due', 'ex'].forEach(k => { if (b[k]) d[k] = Object.assign({}, d[k], b[k]); }); if (b.jobs) d.jobs = b.jobs; stock[PO_ID] = d; }
+    [1, 2, 3].forEach(i => { if (P[i]) stock[ID[i]] = P[i]; }); stock[id] = rec;
+    if (!stockDb) try { localStorage.setItem('herb5_stock', JSON.stringify(stock)); } catch (e) { stock = old; throw new Error('이 브라우저 저장 공간이 꽉 찼어요'); }
+    if (sgD[from]) { sgD[to] = Object.assign({}, sgD[from], sgD[to]); delete sgD[from]; sgSave(); } [...sgDirty].forEach(k => { const [a, t] = k.split('\u0001'); if (a === from) { sgDirty.delete(k); sgDirty.add(to + '\u0001' + t); } });
+    if (sgBxO.delete(from)) { sgBxO.add(to); sgBxSave(); } if (avSel === from) avSel = to; if (poEd) poEd.items = poRenIt(poEd.items, from, to); if (window.h5Mb) h5Mb.ren(from, to); avAlSig = '';
+  } finally { avRunning = false; } if (stkOpen()) renderStock(); homeSoon(); }
+// 예전 이름 → 지금 이름: 이름을 바꾸기 전에 적은 기록(오프라인 판매 · 농장 택배 · 이슈의 반송/폐기)을 되돌릴 때 새 이름 재고로
+const stkWas = rec => [...new Set((rec.was || []).concat((rec.log || []).filter(l => l && l.t === 'rename').map(l => (/^이름 바꿈: (.+?) → /.exec(l.why || '') || [])[1]).filter(Boolean)))];
+function stkNow(k) { if (!k) return k; const L = Object.values(stock).filter(r => r && !r.kind && !r.archived); if (L.some(r => stkKeyOf(r) === k)) return k; const r = L.find(q => stkWas(q).includes(k)); return r ? stkKeyOf(r) : k; }
 const poCur = x => { const a = sgAdjV(x); return x.cur === null && !a ? null : (x.cur || 0) + a; };   // 재고 칸에서 고친 숫자(완료 전)도 바로 반영 (사용자 요청 2026-12-04)
 const poNeed = x => { const sf = poGet('sf', x.key); if (!sf) return 0; const n = sf - (poCur(x) || 0); return n > 0 ? n : 0; };
 const poSum = x => (poCur(x) || 0) + poGet('po', x.key);
@@ -19333,7 +19354,7 @@ const H5_NEWS = [
   { id: '2026-12-25', items: [
     { tab: 'run', t: '배송 불가 주문이 있을 때 줄이 어긋나던 것을 고쳤어요', d: '배송 불가 주문이 있으면 경고의 줄 번호가 다른 분을 가리키고, 수령인별 표에서 다른 분이 빠지기도 했어요. 이제 주문정리와 수령인별이 늘 같은 순서이고, 배송 불가 줄은 두 표 모두 맨 위에 있어요', q: '결과 · 내려받기' },
     { tab: 'run', t: '주문정리 표도 엑셀 모양이 됐어요', d: '컴퓨터에서 주문상품명, 옵션, 수량, 수령인, 예보기온, 주소, 비고, 주문번호 순으로 보여요. 칸을 누르거나 끌어서 고르고 Ctrl+C로 복사할 수 있어요. 내려받는 엑셀의 칸 순서는 그대로예요', q: '결과 · 내려받기' },
-    { tab: 'stock', t: '이름을 바꿔도 안전재고가 그대로예요', d: '재고 품목 이름을 바꾸면 안전재고 · 적어 둔 발주량 · 들어올 날 · 기다리는 발주도 새 이름으로 따라가요', q: '재고 관리' },
+    { tab: 'stock', t: '이름을 바꿔도 설정이 그대로예요', d: '재고 품목 이름을 바꾸면 안전재고 · 발주 · 완료 전 입고/반송/폐기 · 자동 품절 설정도 새 이름으로 따라가요', q: '재고 관리' },
     { tab: 'stock', t: '재고 편집을 표에서 바로 해요', d: '[⋯] › [편집 · 순서 바꾸기]를 누르면 창 없이 재고 표에서 이름 · 메모 · 재고 · 단위를 바로 고쳐요. 점 6개를 끌면 순서가 바뀌고, 새 품목은 맨 아래 줄에 적어요', q: '재고 관리' },
     { tab: 'run', t: '주문 표에서 번호를 눌러 줄을 지워요', d: '컴퓨터에서 맨 앞 번호를 누르면 그 줄이 골라져요. 끌면 이어진 줄, Ctrl을 누르고 누르면 떨어진 줄도 골라져요. 위 휴지통을 두 번 누르면 지워지고, 연필 버튼은 없앴어요', q: '결과 · 내려받기' },
     { tab: 'run', t: '주문 표 칸을 두 번 누르면 바로 고쳐요', d: '컴퓨터에서 칸을 두 번 누르고 고친 뒤 Enter를 누르거나 다른 곳을 누르면 저장돼요. 그만두려면 Esc예요. 내려받는 엑셀에도 들어가고, 빨간 되돌리기 화살표로 처음대로 돌릴 수 있어요', q: '결과 · 내려받기' },
@@ -21159,14 +21180,14 @@ async function fmGo(btn) { const m = $('fm-msg'), G = fmParseAll(), ck = Object.
     fmBusy = false; fmRender(); shareToast('반영했어요' + (many ? ' · ' + done + '곳' : '') + (ck.s ? ' · 재고에서 뺐어요' : '') + (ck.x ? ' · ' + day.slice(5).replace('-', '/') + ' 엑셀에 들어가요' : ' · 엑셀은 따로 내려받아요'));
   } catch (er) { fmBusy = false; btn.disabled = false; fmRender(); const m2 = $('fm-msg'); if (m2) { m2.className = 'msg err'; m2.textContent = (done ? done + '곳은 반영했어요 (그 칸은 비웠어요) · 나머지는 ' : '') + '반영하지 못했어요: ' + ((er && er.message) || er); } } }
 async function fmUndo(fid) { const r = (fmDoc().list || []).find(z => z.id === fid); if (!r || r.undo) return; const now = new Date().toISOString(), m = $('fm-lmsg');
-  try { if (r.s) { const C = stkCompute().items; for (const it of r.items) { const x = C.find(c => c.key === it.key); if (x) await fmStock(x, it.v, '농장 택배 되돌림 · ' + r.to, now); } }
+  try { if (r.s) { const C = stkCompute().items; for (const it of r.items) { const x = C.find(c => c.key === stkNow(it.key)); if (x) await fmStock(x, it.v, '농장 택배 되돌림 · ' + r.to, now); } }
     if (r.x && r.ktId) { const o = ktList.find(k => k.id === r.ktId); if (o && o.st !== 'done') { await ktWriteOrd(L => { const i = L.findIndex(k => k.id === r.ktId); if (i >= 0) L.splice(i, 1); }); try { ktRenderList(); ktSyncSheet(); } catch (er) {} } }
     await fmWrite(L => { const z = L.find(q => q.id === fid); if (z) Object.assign(z, { undo: 1, undoAt: now, undoBy: retWho() }); }); fmRender(); shareToast('되돌렸어요' + (r.s ? ' · 재고를 다시 더했어요' : '') + (r.x ? ' · 엑셀에서도 뺐어요' : '')); }
   catch (er) { if (m) { m.className = 'msg err'; m.textContent = '되돌리지 못했어요: ' + ((er && er.message) || er); } } }
 // 저장한 농장 택배 고치기 (사용자 요청 2026-12-07): 배송일 · 받는 곳 · 줄마다 엑셀 품목 · 옵션 · 재고 품목 · 뺄 양 · 줄 더하기/빼기 → 재고는 달라진 만큼만 · 엑셀에 넣은 카톡 주문도 같이 (이미 내려받아 보낸 것은 못 고쳐요)
 let fmEdit = null;
 function fmEdOpen(id) { const r = (fmDoc().list || []).find(z => z.id === id); if (!r) return; if (fmEdit && fmEdit.id === id) { fmEdit = null; fmLogRender(true); return; }
-  fmEdit = { id, day: r.day, bizId: r.bizId || '', items: r.items.map(it => ({ key: it.key, q: stkShow(it.unit || '개', it.v), xp: it.xp !== undefined ? it.xp : it.key, xo: it.xo !== undefined ? it.xo : stkIsW(it.unit || '개') ? stkShow(it.unit, it.v) : '', xq: it.xq || (stkIsW(it.unit || '개') ? 1 : Math.max(1, Math.round(it.v))), src: it.src || '' })) };
+  fmEdit = { id, day: r.day, bizId: r.bizId || '', items: r.items.map(it => ({ key: stkNow(it.key), q: stkShow(it.unit || '개', it.v), xp: it.xp !== undefined ? it.xp : it.key, xo: it.xo !== undefined ? it.xo : stkIsW(it.unit || '개') ? stkShow(it.unit, it.v) : '', xq: it.xq || (stkIsW(it.unit || '개') ? 1 : Math.max(1, Math.round(it.v))), src: it.src || '' })) };
   fmLogRender(true); setTimeout(() => { const e = document.querySelector('#fm-ed input'); if (e) e.focus({ preventScroll: true }); const b = $('fm-ed'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 30); }
 function fmEdPlan() { const E = fmEdit, r = E && (fmDoc().list || []).find(z => z.id === E.id); if (!r) return { err: '기록을 찾지 못했어요' }; const C = stkCompute().items, N = [];
   for (const it of E.items) { const x = C.find(c => c.key === it.key); if (!x) return { err: '재고 품목을 골라 주세요' }; const q = retParse(String(it.q || '').trim(), x.key, sgUnit(x)); if (!q || q.err || !(q.v > 0)) return { err: x.key + ': ' + ((q && q.err) || '뺄 양을 적어 주세요') };
@@ -21174,14 +21195,14 @@ function fmEdPlan() { const E = fmEdit, r = E && (fmDoc().list || []).find(z => 
   if (!N.length) return { err: '줄이 하나는 있어야 해요 · 다 빼려면 ↩ 되돌리기를 눌러요' };
   if (new Set(N.map(n => n.key)).size !== N.length) return { err: '같은 재고 품목이 두 줄이에요 · 한 줄로 합쳐 주세요' };
   const b = ktBiz.find(z => z.id === E.bizId) || null, to = b ? b.name : r.to, dv = new Map(), add = (k, v) => dv.set(k, (dv.get(k) || 0) + v);
-  if (r.s) { r.items.forEach(it => add(it.key, it.v)); N.forEach(it => add(it.key, -it.v)); }   // + = 재고에 다시 더하기
+  if (r.s) { r.items.forEach(it => add(stkNow(it.key), it.v)); N.forEach(it => add(it.key, -it.v)); }   // + = 재고에 다시 더하기
   const D = [...dv].filter(([, v]) => Math.abs(v) > 1e-9).map(([k, v]) => ({ x: C.find(c => c.key === k), k, v }));
   const no = D.find(d => d.v < 0 && (!d.x || !d.x.rec || d.x.cur === null)); if (no) return { err: no.k + ' 재고를 먼저 넣어 주세요' };
   const ov = D.find(d => d.v < 0 && d.x.cur + d.v < 0); if (ov) return { err: '재고보다 많아요: ' + ov.k + ' (재고 ' + stkShow(sgUnit(ov.x), ov.x.cur) + ')' };
   const o = r.x && r.ktId ? ktList.find(k => k.id === r.ktId) : null, sent = !!(o && o.st === 'done');
   if (r.x && !b) return { err: '엑셀에 넣은 주문이라 거래처를 골라 주세요' };
   const L = []; if (E.day !== r.day) L.push('배송일 ' + tdMDs(r.day) + ' → ' + tdMDs(E.day)); if (to !== r.to) L.push('받는 곳 ' + r.to + ' → ' + to);
-  const sig = a => a.map(it => [it.key, it.v, it.xp, it.xo].join('|')).join('/'); if (sig(r.items.map(it => Object.assign({ xp: it.xp !== undefined ? it.xp : it.key, xo: it.xo || '' }, it))) !== sig(N)) L.push('품목 · 옵션 · 양');
+  const sig = a => a.map(it => [it.key, it.v, it.xp, it.xo].join('|')).join('/'); if (sig(r.items.map(it => Object.assign({ xp: it.xp !== undefined ? it.xp : it.key, xo: it.xo || '' }, it, { key: stkNow(it.key) }))) !== sig(N)) L.push('품목 · 옵션 · 양');
   D.forEach(d => L.push(d.k + ' 재고 ' + (d.v > 0 ? '+' : '−') + stkShow(sgUnit(d.x || { unit: '개' }), Math.abs(d.v)) + (d.v > 0 ? ' 다시 더해요' : ' 더 빼요')));
   if (r.x && L.length) L.push(sent ? '⚠ 이미 엑셀로 내려받아 보낸 주문이라 엑셀은 못 고쳐요' : '엑셀 주문정리도 같이 고쳐요');
   return { r, N, b, to, D, o, sent, L }; }
@@ -23841,7 +23862,7 @@ function mbAct(d, b) { if (pAct(d, b)) return true; const R = () => { mbRender()
   switch (d.mbact) { case 'tdedit': tdTab = mbTd; tdEdit = true; tdRender(); mbOne('todo', '', mbTd === 'a' ? '사이트 할 일 고치기' : mbTd === 'm' ? '메모' : '할 일 고치기'); return true; case 'hmedit': hmSetEdit(true); return real("홈 꾸미기");
     case 'sumfile': return real('올린 파일'); case 'auto': avTabSet('auto'); return real('자동 품절'); case 'salere': saleLoad(true); return true; case 'salelog': return real('판매 바꾼 기록', () => { const c = $('salelogcard'); if (c) c.scrollIntoView(); }); case 'crmmap': mbSx = null; mbSheet(); document.querySelector('[data-crmview=map]').click(); return real('지역 지도'); case 'crmedit': return real('등급 기준', () => { const x = $('cg-editb'); if (x) x.click(); }); case 'crmreal': return real('고객 자료 받기'); }
   return false; }
-window.h5Mb = { ren: (a, b) => ['sf', 'q'].forEach(k => { if (mbP[k][a] !== undefined) { mbP[k][b] = mbP[k][a]; delete mbP[k][a]; } }), on: mbOn, go: mbGo, one: mbOne, render: mbRender, tree: mbTree, close: () => { mbClose(); if (mbO1 || mbReal || mbPg) mbLeave(); }, st: () => ({ mbPg, mbSx, mbNK: mbNK(), mbO1, mbReal, mbMenu, mbK, mbRv }) };   // 점검용 · 다른 기능에서 휴대폰 화면 열기
+window.h5Mb = { ren: (a, b) => { [mbP.sf, mbP.q, mbP.bad, mbP.mv.in, mbP.mv.ret, mbP.mv.wst].forEach(o => { if (o[a] !== undefined) { o[b] = o[a]; delete o[a]; } }); Object.values(mbP.ex).forEach(e => { if (e && e.p === a) e.p = b; }); }, on: mbOn, go: mbGo, one: mbOne, render: mbRender, tree: mbTree, close: () => { mbClose(); if (mbO1 || mbReal || mbPg) mbLeave(); }, st: () => ({ mbPg, mbSx, mbNK: mbNK(), mbO1, mbReal, mbMenu, mbK, mbRv }) };   // 점검용 · 다른 기능에서 휴대폰 화면 열기
 }
 </script>
 <script id="mbx-mo">
