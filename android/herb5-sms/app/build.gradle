@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 def ks = new Properties(); def kf = rootProject.file('keystore.properties'); if (kf.exists()) kf.withInputStream { ks.load(it) }
 android {
   namespace 'com.herb5.sms'; compileSdk 35
-  defaultConfig { applicationId 'com.herb5.sms'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0'
+  defaultConfig { applicationId 'com.herb5.sms'; minSdk 26; targetSdk 34; versionCode 2; versionName '1.1'
     buildConfigField 'String', 'BASE', '"https://herb5-cafe24.lemontea9605.workers.dev"'
     buildConfigField 'String', 'FB_APP', "\"${project.findProperty('fbAppId') ?: ''}\"" }
   buildFeatures { buildConfig true }

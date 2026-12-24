@@ -30,7 +30,7 @@ export default {
       if (req.method === 'GET' && url.pathname === '/naver/start') return naverStart(env, url);   // 네이버로 로그인: 네이버 창으로 보내요
       if (req.method === 'GET' && url.pathname === '/naver/cb') return naverCb(env, url);         // 네이버에서 돌아오면 Firebase 출입증을 만들어 사이트로 돌려보내요
       if (url.pathname === '/ph/in') return phIn(env, url, req);
-      if (req.method === 'POST' && /^\/ph\/app\/(join|up|ev|st|job|bye)$/.test(url.pathname)) return json(await appRoute(env, url.pathname.slice(8), req), { 'Cache-Control': 'no-store' });   // 허브아이 문자 앱(가게 갤럭시)이 부르는 곳 · 연결할 때 받은 열쇠가 맞을 때만
+      if (req.method === 'POST' && /^\/ph\/app\/(join|up|ev|st|job|pic|bye)$/.test(url.pathname)) return json(await appRoute(env, url.pathname.slice(8), req), { 'Cache-Control': 'no-store' });   // 허브아이 문자 앱(가게 갤럭시)이 부르는 곳 · 연결할 때 받은 열쇠가 맞을 때만
       if (url.pathname === '/ph/gw/in' && req.method === 'POST') return gwIn(env, url, req);   // SMS Gateway 앱이 문자가 오면 여기로 알려요 (연결할 때 만든 비밀 값이 맞을 때만)   // 가게 갤럭시 휴대폰이 전화 · 문자가 오면 여기로 알려요 (연결 열쇠가 맞을 때만 · 받기만)
       const who = await checkUser(req, env);                       // 로그인한 사람인지 확인
       if (url.pathname === '/ph/app/code' && req.method === 'POST') { needAdmin(who); return json(await appCode(env, who), cors); }   // 허브아이 문자 앱: 6자리 연결 번호 (관리자 · 10분)
@@ -208,12 +208,14 @@ async function appFcm(env, tok, data) { const t = await gAccess(env), r = await 
   if (r.ok) return ''; const j = JSON.stringify(await r.json().catch(() => ({}))); return r.status === 404 || /UNREGISTERED/.test(j) ? 'gone' : 'fail'; }
 async function appOff(env) { const A = await appGet(env); if (A) { try { await appFcm(env, A.tok, { k: 'off', a: (await shaHex('off|' + A.key)).slice(0, 32) }); } catch (e) {} await paPut(env, [{ id: 'dev', del: 1 }]); } return { ok: true }; }
 async function appLock(key, obj) { const k = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode('enc|' + key)), 'AES-GCM', false, ['encrypt']), iv = rnd(12), ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(JSON.stringify(obj))), o = new Uint8Array(12 + ct.byteLength); o.set(iv); o.set(new Uint8Array(ct), 12); return b64(o); }
-async function appSend(env, A, L, S) { if (A.sw === 'off') throw fail(400, 'app_sw', '휴대폰 앱에서 문자 보내기가 꺼져 있어요'); const bid = 'ha' + hex(rnd(6)), st = {}, d = {}, res = [], ids = [], go = []; let ok = 0;
-  for (const [i, x] of L.entries()) { if (!/^0(1\d|50\d)\d{7,8}$/.test(x.n) || !x.m.trim()) { res.push('bad'); ids.push(''); continue; } const id = bid + '-' + i, c = await appLock(A.key, { id, n: x.n, m: x.m, t: Date.now() }); st['s' + i] = 'Pending'; if (c.length > APP_FCM) d['d' + i] = c; go.push([i, id, c]); res.push('q'); ids.push(id); }
-  if (go.length && !(await paPut(env, [{ id: bid, set: { at: Date.now(), s: st, d } }]))) throw fail(502, 'app_fs', '보낼 준비를 하지 못했어요 · 잠시 뒤 다시 해 주세요');
+const appPic = A => !!A && parseFloat(A.v) >= 1.1, APP_PIC = 900e3;   // 앱 1.1부터 사진 문자(MMS)를 직접 보내요
+async function appSend(env, A, L, S, img) { if (A.sw === 'off') throw fail(400, 'app_sw', '휴대폰 앱에서 문자 보내기가 꺼져 있어요'); let p = ''; if (img) { const d = String(img.d || ''); if (!/^image\/(jpeg|png)$/.test(String(img.t || '')) || !d || d.length > APP_PIC || !/^[A-Za-z0-9+/=]+$/.test(d)) throw fail(400, 'pic', '사진을 보낼 수 없어요 · 더 작은 사진으로 바꿔 주세요'); p = 'hp' + (await shaHex('pic|' + d)).slice(0, 12); }   // 같은 사진은 휴대폰이 한 번만 받아요
+  const bid = 'ha' + hex(rnd(6)), st = {}, d = {}, res = [], ids = [], go = []; let ok = 0;
+  for (const [i, x] of L.entries()) { if (!/^0(1\d|50\d)\d{7,8}$/.test(x.n) || !x.m.trim()) { res.push('bad'); ids.push(''); continue; } const id = bid + '-' + i, c = await appLock(A.key, Object.assign({ id, n: x.n, m: x.m, t: Date.now() }, p ? { p } : {})); st['s' + i] = 'Pending'; if (c.length > APP_FCM) d['d' + i] = c; go.push([i, id, c]); res.push('q'); ids.push(id); }
+  if (go.length && !(await paPut(env, [{ id: bid, set: { at: Date.now(), s: st, d } }].concat(p ? [{ id: p, set: { at: Date.now(), pic: String(img.d) } }] : [])))) throw fail(502, 'app_fs', '보낼 준비를 하지 못했어요 · 잠시 뒤 다시 해 주세요');
   for (const [i, id, c] of go) { const r = await appFcm(env, A.tok, c.length > APP_FCM ? { k: 's', id } : { k: 's', id, d: c }).catch(() => 'fail'); if (!r) { ok++; continue; } res[i] = 'fail'; ids[i] = ''; if (r === 'gone') { if (!ok) throw fail(400, 'app_gone', '휴대폰 앱이 답하지 않아요 · 앱을 한 번 열어 주세요'); break; } }
   if (ok) { S.n = (S.n || 0) + ok; await env.TOKENS.put('ph:sent', JSON.stringify(S)); }
-  return { res, ids, today: S.n || 0, max: PH_SENDMAX, gw: true, app: true, mms: false }; }
+  return { res, ids, today: S.n || 0, max: PH_SENDMAX, gw: true, app: true, mms: !!p }; }
 async function appState(env, ids) { const out = {}, D = {}; for (const b of [...new Set(ids.map(x => x.slice(0, 14)))].slice(0, 5)) D[b] = await paGet(env, b);
   ids.forEach(id => { const x = D[id.slice(0, 14)], v = x && x.v.s ? String(x.v.s['s' + id.slice(15)] || '') : ''; out[id] = v ? v.split('|')[0] : 'Unknown'; if (v.includes('|')) out[id + ':e'] = v.split('|')[1]; }); return { st: out }; }
 async function appRoute(env, k, req) { let b = {}; try { b = await req.json(); } catch (e) {} if (!b || typeof b !== 'object') b = {}; if (k === 'join') return appJoin(env, b);
@@ -224,25 +226,26 @@ async function appRoute(env, k, req) { let b = {}; try { b = await req.json(); }
   if (k === 'ev') { const t = b.t === 'call' ? 'call' : b.t === 'sms' ? 'sms' : '', n = String(b.n || '').replace(/[^0-9+]/g, '').replace(/^\+82/, '0').slice(0, 16); if (!t || n.length < 3) return { ok: false };
     await phAdd(env, t, n, t === 'sms' ? String(b.m || '').slice(0, 500) : ''); return { ok: true }; }
   if (k === 'job') { const id = String(b.id || ''); if (!APP_ID.test(id)) throw fail(400, 'job', '모르는 문자예요'); const x = await paGet(env, id.slice(0, 14)), d = x && x.v.d && x.v.d['d' + id.slice(15)]; if (!d) throw fail(404, 'job', '없는 문자예요'); return { d }; }
+  if (k === 'pic') { const id = String(b.id || ''); if (!/^hp[0-9a-f]{12}$/.test(id)) throw fail(400, 'pic', '모르는 사진이에요'); const x = await paGet(env, id); if (!x || !x.v.pic) throw fail(404, 'pic', '없는 사진이에요'); return { d: x.v.pic }; }
   if (k === 'st') { const by = {}; (Array.isArray(b.list) ? b.list : []).slice(0, 40).forEach(x => { const id = String((x && x.id) || ''); if (!APP_ID.test(id)) return; const s = x.s === 'Sent' ? 'Sent' : (x.s === 'Wait' ? 'Wait' : 'Failed') + (x.e ? '|' + String(x.e).replace(/[^\w-]/g, '').slice(0, 20) : ''); (by[id.slice(0, 14)] = by[id.slice(0, 14)] || {})['s' + id.slice(15)] = s; });
     for (const [bid, s] of Object.entries(by).slice(0, 8)) await paPut(env, [{ id: bid, set: { s }, mask: Object.keys(s).map(q => 's.' + q), must: 1 }]);
     await paPut(env, [{ id: 'dev', set: { seen }, mask: ['seen'], must: 1 }]); return { ok: true }; }
   throw fail(404, 'app', '없는 주소예요'); }
-async function appClean(env) { if (!env.FIREBASE_SA) return; const t = await gAccess(env), r = await fetch('https://firestore.googleapis.com/v1/' + await paUrl(env) + '/phoneapp?pageSize=100&mask.fieldPaths=at', { headers: { Authorization: 'Bearer ' + t } }); if (!r.ok) return; const L = ((await r.json()).documents || []).map(d => ({ id: d.name.split('/').pop(), at: Number(d.fields && d.fields.at && d.fields.at.integerValue) || 0 })).filter(d => /^ha[0-9a-f]{12}$/.test(d.id) && d.at < Date.now() - 36e5); if (L.length) await paPut(env, L.map(d => ({ id: d.id, del: 1 }))); }
+async function appClean(env) { if (!env.FIREBASE_SA) return; const t = await gAccess(env), r = await fetch('https://firestore.googleapis.com/v1/' + await paUrl(env) + '/phoneapp?pageSize=100&mask.fieldPaths=at', { headers: { Authorization: 'Bearer ' + t } }); if (!r.ok) return; const L = ((await r.json()).documents || []).map(d => ({ id: d.name.split('/').pop(), at: Number(d.fields && d.fields.at && d.fields.at.integerValue) || 0 })).filter(d => /^h[ap][0-9a-f]{12}$/.test(d.id) && d.at < Date.now() - 36e5); if (L.length) await paPut(env, L.map(d => ({ id: d.id, del: 1 }))); }
 async function phHook(env, b, who) { const u = String((b && b.url) || '').replace(/\s+/g, '').replace(/^http:/i, 'https:').replace(/[?#].*$/, '').replace(/\/+$/, '');
   if (!u) { await env.TOKENS.delete('ph:hook'); return { ok: true, hook: false }; }
   if (!/^https:\/\/trigger\.macrodroid\.com\//.test(u)) throw fail(400, 'hook', '매크로드로이드 웹훅 주소가 아니에요 (https://trigger.macrodroid.com/… 로 시작해요)');
   if (/^https:\/\/trigger\.macrodroid\.com\/[^\s\/?#]+$/.test(u)) throw fail(400, 'hook', '주소 끝에 매크로 이름표가 빠졌어요 · 맨 끝에 /herb5send 를 붙여 주세요');
   if (!PH_HOOK_RE.test(u)) throw fail(400, 'hook', '주소 모양이 달라요 (글자 ' + u.length + '개 · / ' + (u.split('/').length - 3) + '칸) · https://trigger.macrodroid.com/기기번호/herb5send 처럼 생겨야 해요');
   await env.TOKENS.put('ph:hook', JSON.stringify({ u, at: new Date().toISOString(), by: who.email.split('@')[0] })); return { ok: true, hook: true }; }
-async function phSend(env, b, who) { let A = null; try { A = await appGet(env); } catch (e) {} const pic = !!(b && b.img), G = A && !pic ? null : await gwGet(env), H = G || A ? null : JSON.parse((await env.TOKENS.get('ph:hook')) || 'null'); if (A && pic && !G) throw fail(400, 'mms', '사진 문자는 아직 SMS Gateway 연결이 있어야 보내요 · 사진을 빼고 보내 주세요');
+async function phSend(env, b, who) { let A = null; try { A = await appGet(env); } catch (e) {} const pic = !!(b && b.img), own = A && (!pic || appPic(A)), G = own ? null : await gwGet(env), H = G || A ? null : JSON.parse((await env.TOKENS.get('ph:hook')) || 'null'); if (A && !own && !G) throw fail(400, 'mms', '사진 문자를 보내려면 허브아이 문자 앱을 새 것으로 깔아 주세요 (설정 › 휴대폰 연결)');
   if (!A && !G && !H) throw fail(400, 'hook', '문자 보내기 연결이 아직 없어요 (설정 › 휴대폰 연결)');
   const L = (Array.isArray(b && b.list) ? b.list : []).slice(0, 10).map(x => ({ n: String((x && x.n) || '').replace(/\D/g, ''), m: String((x && x.m) || '').slice(0, 1000) }));
   if (!L.length) throw fail(400, 'send', '보낼 번호가 없어요');
   const S = JSON.parse((await env.TOKENS.get('ph:sent')) || '{}'), day = kstDay(); if (S.day !== day) { S.day = day; S.n = 0; }
   if ((S.n || 0) + L.length > PH_SENDMAX) throw fail(429, 'send', '오늘 보낼 수 있는 양(' + PH_SENDMAX + '건)을 넘어요 · 오늘 ' + (S.n || 0) + '건 보냄');
   if (G) return gwSend(env, G, L, b && b.img, S);
-  if (A) return appSend(env, A, L, S);
+  if (A) return appSend(env, A, L, S, pic ? b.img : null);
   const out = []; let ok = 0;
   for (const x of L) { if (!/^0(1\d|50\d)\d{7,8}$/.test(x.n) || !x.m.trim()) { out.push('bad'); continue; }
     try { const r = await fetch(encodeURI(H.u) + '?num=' + encodeURIComponent(x.n) + '&msg=' + encodeURIComponent(x.m)); if (r.ok) { out.push('ok'); ok++; } else out.push('fail'); } catch (e) { out.push('fail'); }

@@ -21,6 +21,7 @@
     <receiver android:name=".MmsIn" android:exported="true" android:permission="android.permission.BROADCAST_WAP_PUSH"><intent-filter><action android:name="android.provider.Telephony.WAP_PUSH_RECEIVED"/><data android:mimeType="application/vnd.wap.mms-message"/></intent-filter></receiver>
     <receiver android:name=".CallIn" android:exported="true"><intent-filter><action android:name="android.intent.action.PHONE_STATE"/></intent-filter></receiver>
     <receiver android:name=".SentIn" android:exported="false"/>
+    <provider android:name=".MmsFile" android:authorities="${applicationId}.mms" android:exported="false" android:grantUriPermissions="true"/>
     <provider android:name="com.google.firebase.provider.FirebaseInitProvider" android:authorities="${applicationId}.firebaseinitprovider" tools:node="remove"/>
   </application>
 </manifest>
