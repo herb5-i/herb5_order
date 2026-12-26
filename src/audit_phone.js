@@ -38,6 +38,7 @@ await go('품목별','home',['[data-mbost=N20]','[data-mbinc=i]']);
   await go('거래처 넣기','crm:biz','[data-mbclk*=bz-add]');
   await p.evaluate(()=>document.querySelector('[data-mbback]')?.click());
   await go('발주 칸','stock:cur','[data-mbmd=po]');
+  await go('발주 추천 요일별','stock:cur','[data-prco]');await p.evaluate(()=>{document.querySelector('#mbx [data-prcall]:enabled')?.click()});await check('휴대폰/발주 추천 채움');await p.evaluate(()=>{document.querySelector('#mbx [data-prcun]')?.click();document.querySelector('#mbx [data-prco][aria-expanded=true]')?.click()});
   await go('발주 줄 더하기','stock:cur',['[data-ppadd]','.oq-new']);
   await go('발주 날짜','stock:cur',['[data-mbcal^=job]']);
   await p.evaluate(()=>{h5Mb.close();poSet('po',stkCompute().items[0].key,3000)});
