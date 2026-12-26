@@ -173,6 +173,8 @@ GitHub Pages로 열려요: https://herb5-i.github.io/herb5_order/
 
 **단체문자 › 보낸 기록** (사용자 요청 2026-12-27 '전체로 다 · 시간 / 어떤 글 / 결과 / 처리자 · 펼치면 그날 보낸 사람 + 엑셀' · 화면은 PC만, bsmLgPc = mbx-on 아님 · 기록은 휴대폰에서 보내도 적힘): 코드 bsmLg* 묶음 · 공용 `stock/smslog0` {kind:'smslog', list: [{id, at, ut, by, w 목록, how all|pick|retry, nm, t 글({이름} 빈칸 그대로), p, n, ok, bad, fin, rs}]} 최근 300 · 800KB까지(오래된 것부터 뺌) · **이름 · 번호는 넣지 않아요** — rs = '주문번호[+주문번호]:o|x|-' 쉼표로 이은 글자(직접 넣기는 '#끝4자리') · 펼치면(data-bsmlgp) bsmLgFind가 worker `/olist?code=ALL` 한 번으로 불러와 메모리 bsmLgWho에만(이 화면에서 보낸 것은 bsmLgMem) · 표 = 엑셀과 같은 칸 bsmLgHd(.inv-xl) · bsmLgXlsx = 보낸문자_YYMMDD.xlsx · bsmReal이 시작할 때 · 10명마다 · 끝날 때 bsmLgSave(5분 넘게 소식 없고 fin 아니면 '안 보냄') · 오늘 같은 글을 보냈으면(bsmLgSame) 보내기 확인 알림 앞에 알려 줌 + 보내기 칸 아래 #bsm-lgs '같은 글' · 왼쪽 달력은 날짜 거르기(다시 누르기 · [전체 보기]) · 지우기는 관리자 confirmTap · Esc = 단체문자로.
 
+**단체문자 › 예시 데이터** (사용자 요청 2026-12-27 '예시 데이터 누르면 볼 수 있게' · 위의 '예시 버튼 뺌'은 AI 고객상담 이야기예요): .bsm-tr의 [예시 데이터] ↔ [예시 끝내기](data-bsmdemo · bsmExBtn · 보내는 중엔 잠김) · bsmEx = {keep 원래 목록 · 고른 것 · 보냄 표시 · 송장, m {am, pm}, log} · bsmExRows가 가짜 주문 줄(010-0000-… · 0503-0000-…)을 만들어 bsmFromRows로 똑같이 읽어요 · bsmData · bsmLgL · bsmLgPut은 bsmEx를 먼저 봐요 · **문자 · 카페24 · Firestore는 안 건드려요**(bsmReal · bsmTrkLoad는 bsmEx면 바로 끝) · 보내기 흉내 = bsmStart(끝 두 자리로 몇 명은 처음 한 번 실패) · 새 주문을 불러오거나 정리 › 배송 불가 [단체문자 보내기]로 오면 bsmExEnd · 단체문자에 기능을 더하면 예시에서도 밖으로 안 나가게 bsmEx를 확인해요.
+
 **이슈 처리완료** (사용자 요청 2026-12-25): IP_M 환불 · 재배송 · 처리완료 · **처리를 볼 때는 ipMap을 바로 보지 말고 ipGet(이슈)** = 손으로 저장한 것 먼저, 없으면 ipAuto(카페24 상태 cst가 C4x · R4x · E4x = 끝남 → 저절로 처리완료, 저장은 안 함) · claimSync가 상태 코드 cst를 이슈에 같이 적고, 14일 지난 처리 전 이슈도 60일까지 다시 확인(한 번에 5일 · 같은 날은 12시간마다 · localStorage herb5_claimold). 처리 기록 이름표가 날 + 종류 + 품목이라 같은 날 같은 품목 이슈 둘은 처리를 같이 써요(예전부터).
 
 ## 개선 메모 처리 (사용자가 "메모 불러와"라고 하면)
