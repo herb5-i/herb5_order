@@ -2511,6 +2511,7 @@ html.dark .sd-sblk li em.rt-in{background:rgba(63,154,108,.2);color:#8fd0aa}html
 .ns-list{display:flex;flex-direction:column;gap:5px;max-height:420px;overflow:auto}.ns-r{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px}.ns-r label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer}
 .ns-r input{width:18px;height:18px;flex:none;accent-color:#c0392b}.ns-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ns-nm b{font-size:14.5px;overflow-wrap:anywhere}.ns-nm small{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
 .ns-nm em{font-style:normal;font-size:11px;font-weight:700;color:#c0392b;border:1px solid #c0392b;border-radius:99px;padding:1px 7px;align-self:flex-start}.ns-r.out{opacity:.6;background:var(--bg)}.ns-all{background:var(--bg)}.ns-all b{font-size:14.5px}.ns-all small{margin-left:auto;color:var(--mute);font-size:12.5px;flex:none}
+.ns-top .sp{flex:1}.ns-top .ibtn{align-self:center}#ns-x{border:1px solid #d5d9e0}#ns-x td.rn{text-align:right}#ns-x td.rn span{display:inline-block;min-width:2.2ch}html.dark #ns-x{border-color:#39423c}.ns-ck{display:inline-flex;vertical-align:middle;margin:-7px 0;padding:7px 8px 7px 2px;cursor:pointer}.ns-ck input{width:17px;height:17px;margin:0;accent-color:#c0392b;cursor:pointer}.ns-g{font-style:normal;font-size:11px;font-weight:700;color:#c0392b;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin-right:6px}html.dark .ns-g{color:#ff8a80}#ns-x tr.ns-gone td:not(.rn){color:#8a938d;text-decoration:line-through}
 .ns-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.ns-act .btn.pri{background:#c0392b;border-color:#c0392b}
 .c24x-pi{display:flex!important;flex-direction:row!important;gap:10px!important;align-items:flex-start;margin:4px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}.c24x-pi input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:var(--acc)}.c24x-pi span{display:flex;flex-direction:column;gap:3px;min-width:0}.c24x-pi b{color:var(--ink);font-size:14px}.c24x-pi small{font-size:12px;color:var(--mute);line-height:1.45}
 .msg.msg-big{display:block;font-size:17px;font-weight:800;line-height:1.5;color:var(--acc);background:var(--acc2);border-radius:12px;padding:10px 14px;margin-top:10px}
@@ -13873,34 +13874,40 @@ const xlOrd = H => { const f = XL_FIRST.map(n => H.indexOf(n)).filter(i => i >= 
 function xlOut() { const w = $('tbl').parentElement, on = !!$('tbl').tHead && !document.body.classList.contains('mbx-on'); w.classList.toggle('inv-xl', on); w.classList.toggle('xl-t', on);
   if (on) { w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', '주문 표'); } else ['tabindex', 'role', 'aria-label'].forEach(a => w.removeAttribute(a)); if (xlS.el === w) { xlS.a = xlS.b = null; xlS.on = []; xlS.drag = false; }
   $('edrows').classList.toggle('hidden', !on || edMode || curSheet > 2); $('edrows').classList.remove('on'); }
-function renderSheet() { const back = xlS.hold && xlS.hold(); renderSheet0(); xlOut(); if (back) back(); }   // back = 칸을 고치는 중에 표가 다시 그려져도 이어서 고쳐요
+// 주문 표 한 장을 그리는 재료: O 보이는 칸 순서 · qc 수량 칸 · tr(줄 번호, [줄 모양, 번호 앞에 넣을 것]) — 배송 불가 표(renderNs)도 같이 써요
+function sheetX(cs, ord) {
+  const aoa = result[SHEETS[cs][1]];
+  const flagged = new Set(cs < 2 ? result.warnings.map(w => w.row - 1) : []);
+  const hl = new Set(cs === 2 ? result.highlight : []);
+  const changedCol = cs === 0 ? ['주문상품명', '비고', '수량'].map(h => aoa[0].indexOf(h)) : [];
+  const colorMap = new Map(result.colors.map(c => [c[0] + ',' + c[1], c[2]]));
+  const O = cs === 0 ? (ord || xlOrd)(aoa[0]) : aoa[0].map((_, i) => i), qc = aoa[0].indexOf('수량');
+  // 수령인별은 주문정리와 줄이 하나씩 짝이라, 수령인별에서 지우면 주문정리의 그 줄을 지운 걸로 적어요 → 두 시트 · 집계 · 재고 · 기록이 같이 맞아요 (사용자 요청 2026-12-24)
+  const sk = SHEETS[cs][1], rmap = (result.rowMaps && result.rowMaps[sk]) || aoa.map((_, i) => i);
+  const qoc = cs === 0 ? aoa[0].indexOf('주문번호') : -1, qnc = cs === 0 ? aoa[0].indexOf('비고') : -1;
+  const tr = (i, no) => {
+    const oi = rmap[i] ?? i, dk = (cs === 1 ? 'sheet1' : sk) + '|' + oi + '|__del', delDraft = edDraft.get(dk) === true;
+    const qo = qoc >= 0 ? String(aoa[i][qoc] ?? '').trim() : '', qon = qo && qkHas(qo), qhint = qo && !qon && qnc >= 0 && QK_HINT.test(String((srcRows[oi] && srcRows[oi][srcRows[0].indexOf('비고')]) ?? aoa[i][qnc] ?? ''));
+    const cls = (hl.has(i) ? 'hl' : flagged.has(i) ? 'fl' : '') + (delDraft ? ' deld' : '') + (qon ? ' qkr' : '');
+    return `<tr class="${cls}${no ? no[0] : ''}"${!edMode && oi > 0 ? ` data-xd="${esc(dk)}"` : ''}><td class="msg rn fx">${qo && !edMode ? `<button type="button" class="qkb${qon ? ' on' : ''}${qhint ? ' hint' : ''}" data-qk="${esc(qo)}" title="${qon ? '퀵 · 직접 전달 표시됨 · 누르면 빼요' : qhint ? '비고에 퀵 · 직접 전달 같은 말이 있어요 · 누르면 퀵으로 표시해요' : '퀵 · 직접 전달로 표시 (택배 엑셀에서 빠져요)'}" aria-pressed="${!!qon}" aria-label="${qon ? '퀵 표시 빼기' : '퀵으로 표시'}">🛵</button>` : ''}${edMode && oi >= 0 ? `<button class="rdel${delDraft ? ' on' : ''}" data-rdel="${esc(dk)}" title="${delDraft ? '지우기 취소' : '이 줄 지우기'}" aria-label="${delDraft ? '지우기 취소' : '이 줄 지우기'}">${delDraft ? '↺' : '×'}</button>` : ''}${no ? no[1] : ''}<span>${i + 1}</span></td>` + O.map(j => {
+      const v = aoa[i][j]; let ch = false;
+      if (cs === 0 && changedCol.includes(j) && oi >= 0 && srcRows[oi]) { const o = srcRows[oi][srcRows[0].indexOf(aoa[0][j])]; ch = String(o ?? '') !== String(v ?? ''); }
+      const col = cs === 0 && colorMap.get(i + ',' + j);
+      const ek = sk + '|' + oi + '|' + aoa[0][j], ed = edDraft.has(ek) || userEdits.has(ek);
+      return `<td class="${ch ? 'ch' : ''}${ed ? ' xed' : ''}${j === qc ? ' c' : ''}"${col ? ` style="background:#${esc(col)}"` : ''}${edMode && oi >= 0 && !delDraft ? ` contenteditable="plaintext-only" spellcheck="false" data-ek="${esc(ek)}" data-orig="${esc(fmt(v))}"` : !edMode && oi > 0 ? ` data-xk="${esc(ek)}"` : ''}>${esc(fmt(edDraft.has(ek) ? edDraft.get(ek) : v))}</td>`;
+    }).join('') + '</tr>';
+  };
+  return { aoa, O, qc, tr };
+}
+function renderSheet() { const back = xlS.hold && xlS.hold($('tbl').parentElement); renderSheet0(); xlOut(); if (back) back(); }   // back = 칸을 고치는 중에 표가 다시 그려져도 이어서 고쳐요
 function renderSheet0() {
   if (curSheet === 4) { if (edMode) { edMode = false; edDraft = new Map(); } qkRender(); return; }
   if (curSheet === 3 && result.sheetD) { const D = result.sheetD; if (edMode) { edMode = false; edDraft = new Map(); }
     $('tbl').innerHTML = '<thead><tr><th class="rn fx">#</th>' + D[0].map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + D.slice(1).map((r, i) => `<tr><td class="msg rn fx">${i + 1}</td>` + r.map((v, j) => `<td${j === 0 ? ' class="ds-td"' : ''}>${esc(fmt(v))}</td>`).join('') + '</tr>').join('') + '</tbody>';
     $('tbl').classList.remove('editing'); edButtons(); $('edstart').classList.add('hidden'); return; }
-  const aoa = result[SHEETS[curSheet][1]];
-  const flagged = new Set(curSheet < 2 ? result.warnings.map(w => w.row - 1) : []);
-  const hl = new Set(curSheet === 2 ? result.highlight : []);
-  const changedCol = curSheet === 0 ? ['주문상품명', '비고', '수량'].map(h => aoa[0].indexOf(h)) : [];
-  const colorMap = new Map(result.colors.map(c => [c[0] + ',' + c[1], c[2]]));
-  const O = curSheet === 0 ? xlOrd(aoa[0]) : aoa[0].map((_, i) => i), qc = aoa[0].indexOf('수량');
+  const { aoa, O, qc, tr } = sheetX(curSheet);
   let h = '<thead><tr><th class="rn fx">#</th>' + O.map(j => '<th>' + esc(aoa[0][j]) + '</th>').join('') + '</tr></thead><tbody>';
-  // 수령인별은 주문정리와 줄이 하나씩 짝이라, 수령인별에서 지우면 주문정리의 그 줄을 지운 걸로 적어요 → 두 시트 · 집계 · 재고 · 기록이 같이 맞아요 (사용자 요청 2026-12-24)
-  const sk = SHEETS[curSheet][1], rmap = (result.rowMaps && result.rowMaps[sk]) || aoa.map((_, i) => i);
-  const qoc = curSheet === 0 ? aoa[0].indexOf('주문번호') : -1, qnc = curSheet === 0 ? aoa[0].indexOf('비고') : -1;
-  for (let i = 1; i < aoa.length; i++) {
-    const oi = rmap[i] ?? i, dk = (curSheet === 1 ? 'sheet1' : sk) + '|' + oi + '|__del', delDraft = edDraft.get(dk) === true;
-    const qo = qoc >= 0 ? String(aoa[i][qoc] ?? '').trim() : '', qon = qo && qkHas(qo), qhint = qo && !qon && qnc >= 0 && QK_HINT.test(String((srcRows[oi] && srcRows[oi][srcRows[0].indexOf('비고')]) ?? aoa[i][qnc] ?? ''));
-    const cls = (hl.has(i) ? 'hl' : flagged.has(i) ? 'fl' : '') + (delDraft ? ' deld' : '') + (qon ? ' qkr' : '');
-    h += `<tr class="${cls}"${!edMode && oi > 0 ? ` data-xd="${esc(dk)}"` : ''}><td class="msg rn fx">${qo && !edMode ? `<button type="button" class="qkb${qon ? ' on' : ''}${qhint ? ' hint' : ''}" data-qk="${esc(qo)}" title="${qon ? '퀵 · 직접 전달 표시됨 · 누르면 빼요' : qhint ? '비고에 퀵 · 직접 전달 같은 말이 있어요 · 누르면 퀵으로 표시해요' : '퀵 · 직접 전달로 표시 (택배 엑셀에서 빠져요)'}" aria-pressed="${!!qon}" aria-label="${qon ? '퀵 표시 빼기' : '퀵으로 표시'}">🛵</button>` : ''}${edMode && oi >= 0 ? `<button class="rdel${delDraft ? ' on' : ''}" data-rdel="${esc(dk)}" title="${delDraft ? '지우기 취소' : '이 줄 지우기'}" aria-label="${delDraft ? '지우기 취소' : '이 줄 지우기'}">${delDraft ? '↺' : '×'}</button>` : ''}<span>${i + 1}</span></td>` + O.map(j => {
-      const v = aoa[i][j]; let ch = false;
-      if (curSheet === 0 && changedCol.includes(j) && oi >= 0 && srcRows[oi]) { const o = srcRows[oi][srcRows[0].indexOf(aoa[0][j])]; ch = String(o ?? '') !== String(v ?? ''); }
-      const col = curSheet === 0 && colorMap.get(i + ',' + j);
-      const ek = sk + '|' + oi + '|' + aoa[0][j], ed = edDraft.has(ek) || userEdits.has(ek);
-      return `<td class="${ch ? 'ch' : ''}${ed ? ' xed' : ''}${j === qc ? ' c' : ''}"${col ? ` style="background:#${esc(col)}"` : ''}${edMode && oi >= 0 && !delDraft ? ` contenteditable="plaintext-only" spellcheck="false" data-ek="${esc(ek)}" data-orig="${esc(fmt(v))}"` : !edMode && oi > 0 ? ` data-xk="${esc(ek)}"` : ''}>${esc(fmt(edDraft.has(ek) ? edDraft.get(ek) : v))}</td>`;
-    }).join('') + '</tr>';
-  }
+  for (let i = 1; i < aoa.length; i++) h += tr(i);
   if (curSheet === 0 && svcIn.size) { svcCheckBatch(); const H = aoa[0], oc = H.indexOf('주문번호'), pc = H.indexOf('주문상품명'); svcIn.forEach((v, o) => { const src = aoa.find((r, i) => i && String(r[oc] ?? '').trim() === o) || ktSheetRows(H).find(r => String(r[oc] ?? '').trim() === o); if (!src) return; v.texts.forEach(tx => { const c = src.slice(); c[pc] = tx; H.forEach((hh, z) => { if (/옵션/.test(String(hh))) c[z] = null; }); h += '<tr class="svcr"><td class="msg rn fx"><span>서비스</span></td>' + O.map(j => `<td${j === qc ? ' class="c"' : ''}>${esc(fmt(c[j]))}</td>`).join('') + '</tr>';  })}); }
   if (curSheet === 0) ktSheetRows(aoa[0]).forEach(r => { h += '<tr class="ktr"><td class="msg rn fx"><span>카톡</span></td>' + O.map(j => `<td${j === qc ? ' class="c"' : ''}>${esc(fmt(r[j]))}</td>`).join('') + '</tr>'; });
   $('tbl').innerHTML = h + '</tbody>';
@@ -15058,10 +15065,12 @@ const bsmExBtn = () => `<button type="button" class="btn bsm-exb${bsmEx ? ' pri'
 // 번호 목록 순서 (사용자 요청 2026-12-24): 영하인 지역 먼저 · 최저가 낮은 순 → 영상인 지역 · 최고가 높은 순 → 예보 없는 곳 · 같은 지역 안 세부 예보도 같은 순서 · 보내는 동안은 순서를 안 바꿔요
 let bsmOrd = null;
 // 배송 불가 따로 (사용자 요청 2026-12-25): 정리 › 배송 불가 칸의 주문을 [배송 불가] 목록으로 · 엑셀에서 뺀 주문은 [오전 + 오후] 목록에서 빠져요 · 주문번호만 메모리에 둬요
-const bsmNsW = new WeakMap(); let bsmNsC = [];
-function bsmNsSync() { if (bsmRun || !srcRows || !result) return; try { nsCheck(); const c = [srcRows, result, nsOut, nsOut.size]; if (c.every((v, i) => v === bsmNsC[i])) return; bsmNsC = c; const out = new Set(nsOn() ? nsOut : []), all = new Set(nsOrders().map(x => x.o)); out.forEach(o => all.add(o)); bsmNsW.set(srcRows, { all, out }); } catch (e) {} }
-function bsmPart(M, ns) { const N = M.src && bsmNsW.get(M.src); if (!N || !N.all.size) return ns ? { list: [], ords: 0 } : M;
-  const sig = [...N.all].join() + '|' + [...N.out].join(); if (M.sig !== sig) { M.sig = sig; M.day = N.out.size ? bsmFromRows(M.src, o => !N.out.has(o)) : M; M.ns = bsmFromRows(M.src, o => N.all.has(o)); M.ns.list.forEach(x => { x.inx = x.os.some(o => !N.out.has(o)); }); } return ns ? M.ns : M.day; }
+const bsmNsW = new WeakMap(), BSM_ED = ['수령인', '핸드폰', '전화번호', '수령지전화', '주소']; let bsmNsC = [];
+function bsmNsSync() { if (bsmRun || !srcRows || !result) return; try { nsCheck(); const c = [srcRows, result, nsOut, nsOut.size]; if (c.every((v, i) => v === bsmNsC[i])) return; bsmNsC = c; const out = new Set(nsOn() ? nsOut : []), all = new Set(nsOrders().map(x => x.o)); out.forEach(o => all.add(o));
+  const H = srcRows[0].map(v => String(v ?? '').trim()), ed = new Map(); userEdits.forEach((v, k) => { const [sh, i, h] = k.split('|'); if (sh === 'sheet1' && +i > 0 && BSM_ED.includes(h) && H.includes(h)) ed.set(i + '|' + H.indexOf(h), v); });   // 주문 표 · 배송 불가 표에서 고친 이름 · 번호 · 주소로 보내요
+  bsmNsW.set(srcRows, { all, out, ed }); } catch (e) {} }
+function bsmPart(M, ns) { const N = M.src && bsmNsW.get(M.src); const E = (N && N.ed) || new Map(); if (!N || (!N.all.size && !E.size)) return ns ? { list: [], ords: 0 } : M;
+  const sig = [...N.all].join() + '|' + [...N.out].join() + '|' + JSON.stringify([...E]); if (M.sig !== sig) { M.sig = sig; const R = E.size ? M.src.map(r => r.slice()) : M.src; E.forEach((v, k) => { const [i, c] = k.split('|'); if (R[i]) R[i][c] = v; }); M.day = N.out.size || E.size ? bsmFromRows(R, o => !N.out.has(o)) : M; M.ns = bsmFromRows(R, o => N.all.has(o)); M.ns.list.forEach(x => { x.inx = x.os.some(o => !N.out.has(o)); }); } return ns ? M.ns : M.day; }
 function bsmSort(A) { if (!bsmRun || !bsmOrd) { const C = wxCtx(), M = new Map(); bsmOrd = x => { const k = x.sd + '|' + x.rg + '|' + x.pk; if (!M.has(k)) { const t = x.sd || x.rg ? bsmTemp(x, C) : {}, f = v => { if (!v) return [2, 0]; const [lo, hi] = v.split('/').map(parseFloat); return lo < 0 ? [0, lo] : [1, -hi]; }, i = BSM_SD.findIndex(y => y[0] === x.sd); M.set(k, [...f(t.r), i < 0 ? 99 : i, ...f(t.p || t.r)]); } return M.get(k); }; }
   return A.map(x => [bsmOrd(x), x]).sort(([a, x], [b, y]) => { for (let i = 0; i < 5; i++) if (a[i] !== b[i]) return a[i] - b[i]; return String(x.ad).localeCompare(String(y.ad), 'ko'); }).map(z => z[1]); }
 function bsmData(slot, ns) { // 방금 불러온 파일은 그 오전 · 오후 칸에 잠깐 기억해요 (메모리에만 · 새로 고치면 사라져요)
@@ -17840,18 +17849,19 @@ let invTab = 'ok';
   const draw = () => { draw0(); btnOn(); }, draw0 = () => { xlS.on.forEach(t => t.classList.remove('xlr-c', 'xla-c')); xlS.on = []; if (!wrap() || !xlS.a) return; const [r1, c1, r2, c2] = box(), R = rows(), one = r1 === r2 && c1 === c2;
     for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) { const t = R[r].cells[c]; if (!one) t.classList.add('xlr-c'); xlS.on.push(t); } at(xlS.a).classList.add('xla-c');
     const L = rowSel(); if (xlS.el.matches('.xl-t')) { L.forEach(r => { [...R[r].cells].forEach(t => { if (!t.classList.contains('xlr-c')) { t.classList.add('xlr-c'); xlS.on.push(t); } }); }); } };
+  const delW = b => b.id === 'ns-rows' ? $('ns-x') : $('tbl').parentElement, tblW = () => (xlS.el && xlS.el.isConnected && xlS.el.id === 'ns-x' ? xlS.el : $('tbl').parentElement);   // 표 둘: 주문 표 · 배송 불가 표(#ns-x)
   const rowSel = () => { if (!wrap() || !xlS.a || !xlS.rm) return []; const [r1, , r2] = box(), S = new Set(xlS.ex); for (let r = r1; r <= r2; r++) S.add(r); return [...S].sort((a, b) => a - b); };   // 번호를 눌러 고른 줄들 (Ctrl로 떨어진 줄도)
-  const btnOn = () => $('edrows').classList.toggle('on', !!(wrap() && xlS.el.matches('.xl-t') && rowSel().length));
+  const btnOn = () => { const on = !!(wrap() && xlS.el.matches('.xl-t') && rowSel().length); [$('edrows'), $('ns-rows')].forEach(b => { if (b) b.classList.toggle('on', on && xlS.el === delW(b)); }); };
   const see = p => { const w = xlS.el, t = at(p), fx = t.classList.contains('fx') ? 0 : (w.querySelector('th.fx') || {}).offsetWidth || 0, hd = w.querySelector('thead').offsetHeight;   // 고른 칸이 머리글 · 맨 앞 칸에 가리지 않게
     if (!t.classList.contains('fx')) { if (t.offsetLeft - fx < w.scrollLeft) w.scrollLeft = t.offsetLeft - fx; else if (t.offsetLeft + t.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollLeft = Math.min(t.offsetLeft - fx, t.offsetLeft + t.offsetWidth - w.clientWidth); }
     if (t.offsetTop - hd < w.scrollTop) w.scrollTop = t.offsetTop - hd; else if (t.offsetTop + t.offsetHeight > w.scrollTop + w.clientHeight) w.scrollTop = t.offsetTop + t.offsetHeight - w.clientHeight; };
   const pick = (el, a, b, rm, ex) => { if (xlS.el !== el) { if (xlS.el) xlS.on.forEach(t => t.classList.remove('xlr-c', 'xla-c')); xlS.on = []; } xlS.el = el; xlS.a = a; xlS.b = b; xlS.rm = !!rm; xlS.ex = ex || []; draw(); };
-  const hit = (el, t, shift, more) => { const td = t.closest('td,th'); if (!td || !el.contains(td) || t.closest('button')) return false; const z = c0(el), c = td.cellIndex, m = el.querySelector('thead').rows[0].cells.length - 1, n = el.querySelector('tbody').rows.length, keep = shift && xlS.el === el && xlS.a;
+  const hit = (el, t, shift, more) => { const td = t.closest('td,th'); if (!td || !el.contains(td) || t.closest('button,label,input')) return false; const z = c0(el), c = td.cellIndex, m = el.querySelector('thead').rows[0].cells.length - 1, n = el.querySelector('tbody').rows.length, keep = shift && xlS.el === el && xlS.a;
     if (!n) return false; if (td.tagName === 'TH') pick(el, [0, c < z ? z : keep ? xlS.a[1] : c], [n - 1, c < z ? m : c], c < z); else if (c < z) { const r = td.parentNode.sectionRowIndex;
       if (more) { const S = new Set(xlS.el === el ? rowSel() : []); if (S.has(r)) S.delete(r); else S.add(r); if (!S.size) { xlS.a = xlS.b = null; draw(); return 'TH'; } const k = S.has(r) ? r : Math.max(...S); pick(el, [k, z], [k, m], true, [...S]); return S.has(r) ? 'ROW' : 'TH'; }
       pick(el, [keep ? xlS.a[0] : r, z], [r, m], true); return 'ROW'; } else { const p = [td.parentNode.sectionRowIndex, c]; pick(el, keep ? xlS.a : p, p); } return td.tagName; };
   document.addEventListener('pointerdown', e => { const el = e.target.closest ? xl(e.target) : null;
-    if (!el) { if (xlS.a && !(e.target.closest && e.target.closest('#edrows'))) { xlS.a = xlS.b = null; draw(); } return; }
+    if (!el) { if (xlS.a && !(e.target.closest && e.target.closest('#edrows,#ns-rows'))) { xlS.a = xlS.b = null; draw(); } return; }
     if (e.pointerType !== 'mouse' || e.button) return; const r = el.getBoundingClientRect(); if (e.clientX > r.left + el.clientWidth + 1 || e.clientY > r.top + el.clientHeight + 1) return;   // 스크롤 막대는 그대로
     const k = hit(el, e.target, e.shiftKey, e.ctrlKey || e.metaKey); if (!k) return; e.preventDefault(); el.focus({ preventScroll: true }); xlS.drag = k !== 'TH' && k; });
   let tap = {};
@@ -17863,18 +17873,18 @@ let invTab = 'ok';
   document.addEventListener('click', e => { const el = xl(e.target); if (el && e.pointerType && e.pointerType !== 'mouse') { hit(el, e.target, false, true); const td = e.target.closest('td[data-xk]'), k = td && td.dataset.xk; if (k && !edMode && k === tap.k && e.timeStamp - tap.t < 450) edOpen(td); tap = { k, t: e.timeStamp }; } });   // 손가락은 밀기와 헷갈리지 않게 톡 눌렀을 때만
   document.addEventListener('keydown', e => { const el = e.target.closest ? xl(e.target) : null; if (!el || e.target !== el || e.altKey) return; const R = el.querySelector('tbody').rows; if (!R.length) return; const z = c0(el), nr = R.length - 1, nc = R[0].cells.length - 1, has = xlS.el === el && xlS.a, ct = e.ctrlKey || e.metaKey;
     if (e.key === 'Escape') { if (has) { xlS.a = xlS.b = null; draw(); } return; }
-    if (/^(Delete|Backspace)$/.test(e.key) && el.matches('.xl-t') && has && !ct) { e.preventDefault(); rowDel(); return; }
+    if (/^(Delete|Backspace)$/.test(e.key) && el.matches('.xl-t') && has && !ct) { e.preventDefault(); rowDel(el.id === 'ns-x' ? $('ns-rows') : $('edrows')); return; }
     if (e.key === 'F2') { const t = has && at(xlS.a); if (t && t.dataset.xk && !edMode) { e.preventDefault(); edOpen(t); } return; }
     if (ct && /^[aㅁ]$/i.test(e.key)) { e.preventDefault(); pick(el, [0, z], [nr, nc]); return; }
     const D = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Enter: [e.shiftKey ? -1 : 1, 0], Home: [0, -9999], End: [0, 9999] }[e.key]; if (!D) return; e.preventDefault();
     if (!has) { pick(el, [0, z], [0, z]); see([0, z]); return; }
     const sh = e.shiftKey && e.key !== 'Enter', f = sh ? xlS.b : xlS.a, m = ct ? 9999 : 1, p = [Math.max(0, Math.min(nr, f[0] + D[0] * m)), Math.max(z, Math.min(nc, f[1] + D[1] * m))]; pick(el, sh ? xlS.a : p, p, sh && xlS.rm && !D[1], sh ? xlS.ex : null); see(p); });
   // 번호를 눌러 고른 줄 지우기 (휴지통 · Delete, 두 번 확인) — 연필 ✕와 같은 자리(__del)라 수령인별 · 집계 · 재고 · 기록도 같이 맞아요 (사용자 요청 2026-12-25)
-  const rowDel = () => { if (curSheet > 2 || edMode) return; const w = $('tbl').parentElement, L = xlS.el === w ? rowSel() : []; if (!L.length) { shareToast('지울 줄의 맨 앞 번호를 먼저 눌러 주세요'); return; }
+  const rowDel = bt => { const w = delW(bt), cs = w.id === 'ns-x' ? 0 : curSheet; if (cs > 2 || edMode || !w) return; const L = xlS.el === w ? rowSel() : []; if (!L.length) { shareToast('지울 줄의 맨 앞 번호를 먼저 눌러 주세요'); return; }
     const R = w.querySelector('tbody').rows, K = L.map(r => R[r].dataset.xd).filter(Boolean), no = L.length - K.length; if (!K.length) { shareToast(R[L[0]].matches('.ktr') ? '카톡 주문은 왼쪽 카톡 · 농장 칸에서 지워 주세요' : '이 줄은 표에서 지울 수 없어요'); return; }
-    if (!confirmTap($('edrows'), K.join(), `한 번 더 누르면 ${K.length}줄을 지워요 · ${curSheet === 2 ? '집계 표에서만 빠져요' : '주문정리 · 수령인별 · 집계에서 같이 빠져요'}${no ? ' · 카톡 · 서비스 줄은 남아요' : ''}`)) return;
+    if (!confirmTap(bt, K.join(), `한 번 더 누르면 ${K.length}줄을 지워요 · ${cs === 2 ? '집계 표에서만 빠져요' : '주문정리 · 수령인별 · 집계에서 같이 빠져요'}${no ? ' · 카톡 · 서비스 줄은 남아요' : ''}`)) return;
     K.forEach(k => userEdits.set(k, true)); xlS.a = xlS.b = null; draw(); pend = true; edFlush(); shareToast(`${K.length}줄을 지웠어요`); };
-  $('edrows').addEventListener('click', rowDel);
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#edrows,#ns-rows'); if (b) rowDel(b); });
   // 주문 표 칸 두 번 누르기(F2) = 그 자리에서 고치기 · Enter 아래 칸 · Tab 옆 칸 · Esc 그만 · 다른 곳을 누르면 저장 — 연필로 고친 것과 같은 자리(userEdits)에 적어요 (사용자 요청 2026-12-25)
   let ed = null, pend = false, pT = 0, down = false, sv = Promise.resolve();
   const caret = (td, all) => { const g = document.createRange(), s = getSelection(); g.selectNodeContents(td); if (!all) g.collapse(false); s.removeAllRanges(); s.addRange(g); };
@@ -17882,13 +17892,13 @@ let invTab = 'ok';
     if (txt !== undefined) td.textContent = txt; td.setAttribute('contenteditable', 'plaintext-only'); td.spellcheck = false; td.classList.add('xl-ed'); td.focus({ preventScroll: true }); see(xlS.a); caret(td, txt === undefined && k.endsWith('|수량')); };   // 수량은 통째로 골라 둬요(3을 치면 23이 아니라 3)
   const edEnd = no => { if (!ed) return; const { td, k, old } = ed, txt = edNorm(td.innerText); ed = null; ['contenteditable', 'spellcheck'].forEach(a => td.removeAttribute(a)); td.classList.remove('xl-ed'); td.scrollLeft = 0;
     if (no || txt === edNorm(old)) { td.textContent = old; return; } userEdits.set(k, edVal(k.split('|')[2], txt)); td.textContent = txt; td.classList.add('ed'); pend = true; };
-  const edFlush = () => { clearTimeout(pT); if (!pend) return; pend = false; const w = $('tbl').parentElement, x = w.scrollLeft, y = w.scrollTop, foc = document.activeElement === w, a = xlS.el === w && xlS.a, b = xlS.b, rm = xlS.rm, ex = xlS.ex, t0 = w.getBoundingClientRect().top; runProcess(); w.scrollLeft = x; w.scrollTop = y;
+  const edFlush = () => { clearTimeout(pT); if (!pend) return; pend = false; const w = tblW(), x = w.scrollLeft, y = w.scrollTop, foc = document.activeElement === w, a = xlS.el === w && xlS.a, b = xlS.b, rm = xlS.rm, ex = xlS.ex, t0 = w.getBoundingClientRect().top; runProcess(); w.scrollLeft = x; w.scrollTop = y;
     { const d = w.getBoundingClientRect().top - t0; if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' }); }   // 위 줄('N칸 고침')이 늘어나도 표는 제자리 — 이어서 누르는 칸이 밀리지 않게
-    if (a && w.matches('.xl-t')) { const R = w.querySelector('tbody').rows, z = c0(w), f = p => [Math.min(p[0], R.length - 1), Math.max(z, Math.min(p[1], R[0].cells.length - 1))]; pick(w, f(a), f(b), rm, (ex || []).filter(r => r < R.length)); } if (foc) w.focus({ preventScroll: true });
+    if (a && w.isConnected && w.matches('.xl-t') && w.querySelector('tbody').rows.length) { const R = w.querySelector('tbody').rows, z = c0(w), f = p => [Math.min(p[0], R.length - 1), Math.max(z, Math.min(p[1], R[0].cells.length - 1))]; pick(w, f(a), f(b), rm, (ex || []).filter(r => r < R.length)); } if (foc) w.focus({ preventScroll: true });
     sv = sv.then(edPersist).catch(er => shareToast('고친 칸을 기록에 저장하지 못했어요: ' + (er && (er.message || er.code) || ''))); };
   const edLater = () => { clearTimeout(pT); if (pend) pT = setTimeout(edFlush, 80); };
-  const edMove = (dr, dc, no) => { const w = xlS.el, [r, c] = xlS.a; edEnd(no); edFlush(); const R = w.querySelector('tbody').rows, z = c0(w), p = [Math.max(0, Math.min(R.length - 1, r + dr)), Math.max(z, Math.min(R[0].cells.length - 1, c + dc))]; w.focus({ preventScroll: true }); pick(w, p, p); see(p); };
-  xlS.hold = () => { if (!ed) return null; const { k, td } = ed, txt = td.textContent; ed = null; return () => { const n = [...$('tbl').querySelectorAll('td[data-xk]')].find(t => t.dataset.xk === k); if (n && n.closest('.xl-t')) edOpen(n, txt); }; };
+  const edMove = (dr, dc, no) => { const w = xlS.el, [r, c] = xlS.a; edEnd(no); edFlush(); if (!w.isConnected) return; const R = w.querySelector('tbody').rows, z = c0(w), p = [Math.max(0, Math.min(R.length - 1, r + dr)), Math.max(z, Math.min(R[0].cells.length - 1, c + dc))]; w.focus({ preventScroll: true }); pick(w, p, p); see(p); };
+  xlS.hold = w => { if (!ed || !w || !w.contains(ed.td)) return null; const { k, td } = ed, txt = td.textContent; ed = null; return () => { const n = [...w.querySelectorAll('td[data-xk]')].find(t => t.dataset.xk === k); if (n && n.closest('.xl-t')) edOpen(n, txt); }; };
   document.addEventListener('dblclick', e => { const td = e.target.closest && e.target.closest('.xl-t tbody td'); if (!td || td.classList.contains('rn') || edMode || (ed && ed.td === td)) return; e.preventDefault();
     if (td.dataset.xk) edOpen(td); else shareToast(td.closest('.ktr') ? '카톡 주문은 왼쪽 카톡 · 농장 칸에서 고쳐 주세요' : '이 줄은 표에서 고칠 수 없어요'); });
   window.addEventListener('pointerdown', e => { down = true; if (ed && !ed.td.contains(e.target)) edEnd(); }, true);
@@ -19768,6 +19778,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-27', items: [
+    { tab: 'run', t: '배송 불가도 주문 표처럼', d: "정리 › 배송 불가가 엑셀 모양 표로 바뀌었어요 (컴퓨터). 수령인과 핸드폰 번호가 맨 앞에 나와요. 칸을 골라 복사하기 · 두 번 눌러 고치기 · 번호를 눌러 줄 지우기 · 퀵 표시가 주문 표와 똑같이 되고, 고친 내용은 두 표와 받는 엑셀에 같이 들어가요. 고친 번호로 단체문자도 나가요. 수령인 · 핸드폰만 받던 엑셀 버튼은 뺐어요.", q: '배송 불가 주문' },
     { tab: 'issue', t: '이슈 목록이 간단해졌어요', d: "PC 이슈 화면 달력 아래에 아직 처리 안 한 이슈만 오래된 것부터 보여요. 상품 · 손님 · 종류 · 며칠째만 남겼어요. 처리하면 목록에서 빠지고 맨 아래 [처리한 이슈]로 가요. 이유 · 수량 · 날짜는 줄을 누르면 왼쪽에 크게 나와요.", q: '이슈 관리' },
     { tab: 'issue', t: '이슈에서 손님께 바로 문자', d: "이슈를 누르고 [문자]를 누르면 처리(환불 · 재배송 · 처리완료)에 맞는 글이 저절로 채워져요. 고쳐서 [보내기]를 두 번 누르면 가게 휴대폰으로 나가요. 고친 글은 [기본 글로 저장]하면 다음에도 나와요. 관리자만 보낼 수 있어요.", q: '이슈 관리' },
     { tab: 'issue', t: '이 손님 이슈 몇 번째인지', d: "이슈를 누르면 '이 손님 이슈 3번째'와 지난번에 어떻게 처리했는지(환불함 · 재배송)가 처리 버튼 바로 위에 나와요. 지난 이슈를 누르면 그 이슈로 가요.", q: '이슈 관리' },
@@ -20983,7 +20994,7 @@ $('c24x-go').onclick = async () => {
   } catch (er) { if (er && er.code === 'declined') { m.textContent = '저장을 취소했어요'; return; } m.className = 'msg err'; m.textContent = '받지 못했어요: ' + ((er && er.message) || er); }
   finally { c24xBusy = false; $('c24x-go').disabled = false; $('c24x-stop').classList.add('hidden'); setTimeout(() => $('c24x-bar').classList.add('hidden'), 1500); }
 };
-// ---------- 배송 불가 주문: 묶어서 엑셀에서 빼기 · 수령인 + 핸드폰만 내려받기 ----------
+// ---------- 배송 불가 주문: 묶어서 엑셀에서 빼기 · 단체문자 ----------
 // 기준은 규칙 관리 날씨 기준에서 '경고'가 있는 포장 방법(지금은 최저 -10도 이하 = 배송X)이에요. 뺀 주문은 이 묶음(오전 · 오후)에서만 기억해요.
 // 배송 불가는 겨울에만: 11월 1일 ~ 3월 둘째 주 일요일 (주는 월요일 시작, 3월 1일이 든 주가 첫째 주)
 function nsSeason(d) { d = d ? new Date(d) : new Date(); const m = d.getMonth() + 1; if (m >= 11 || m <= 2) return true; if (m !== 3) return false;
@@ -20999,6 +21010,19 @@ function nsOrders() { if (!nsOn()) return []; const R = noShipRows(); if (!R || 
   const v = (r, i) => i >= 0 && r[i] != null ? String(r[i]).trim() : '';
   R.rows.forEach(r => { const o = v(r, on); if (!o) return; if (!m.has(o)) m.set(o, { o, rn: v(r, ro), area: v(r, ad).split(/\s+/).slice(0, 2).join(' '), t: v(r, tc), hp: v(r, hp) || v(r, tp) || v(r, ph), items: [] }); m.get(o).items.push(v(r, pn)); });
   return [...m.values()]; }
+// PC는 주문 표와 같은 엑셀 모양 표 (사용자 요청 2026-12-27 '배송불가도 주문표처럼 · 수령인 번호가 앞으로 · 똑같이 기능이 다 되게'): 줄은 sheetX가 그려서 고치기 · 지우기 · 퀵 표시가 주문 표와 한 몸이에요 · 번호 앞 체크 = 고른 주문(같은 주문은 같이)
+function nsOrd(H) { const R = noShipRows(), f = [H.indexOf('수령인')], P = ['핸드폰', '수령지전화', '전화번호'].map(n => H.indexOf(n)).filter(i => i >= 0), v = (r, i) => String(r[i] ?? '').trim(); let left = R ? R.rows : [];
+  P.forEach((i, k) => { if (!k || left.some(r => v(r, i))) { f.push(i); left = left.filter(r => !v(r, i)); } }); const F = f.filter(i => i >= 0); return F.concat(xlOrd(H).filter(i => !F.includes(i))); }   // 핸드폰이 빈 분이 있으면 그 번호가 든 전화 칸도 앞으로
+function nsTable(box, L, nOut, nP) {
+  const old = $('ns-x'), back = old && xlS.hold && xlS.hold(old), { aoa, O, tr } = sheetX(0, nsOrd), S = new Set(noShipRows().rows), oc = aoa[0].indexOf('주문번호'), box1 = (at, on) => `<label class="ns-ck"><input type="checkbox" ${at}${on ? ' checked' : ''}></label>`;
+  if (!old) box.innerHTML = `<div class="ns-top"></div><div class="tblwrap inv-xl xl-t" id="ns-x" tabindex="0" role="region" aria-label="배송 불가 표"><table></table></div><div class="ns-act"></div>`;
+  box.querySelector('.ns-top').innerHTML = `<b>${L.length}건</b><span>${nOut ? '엑셀에서 뺀 주문 ' + nOut + '건' : '아직 엑셀에 들어 있어요'}</span><span class="sp"></span><button class="ibtn" id="ns-rows" title="고른 줄 지우기" aria-label="고른 줄 지우기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg></button>`;
+  const w = $('ns-x'), y = w.scrollTop, x = w.scrollLeft; let h = `<thead><tr><th class="rn fx">${box1('id="ns-all" aria-label="전체 선택"', nP && nP === L.length)}#</th>${O.map(j => `<th>${esc(aoa[0][j])}</th>`).join('')}</tr></thead><tbody>`;
+  for (let i = 1; i < aoa.length; i++) if (S.has(aoa[i])) { const o = oc < 0 ? '' : String(aoa[i][oc] ?? '').trim(), gone = nsOut.has(o); h += tr(i, [gone ? ' ns-gone' : '', (o ? box1(`data-nsp="${esc(o)}" aria-label="${esc(o)} 고르기"`, nsPick.has(o)) : '') + (gone ? '<em class="ns-g">뺌</em>' : '')]); }
+  w.firstElementChild.innerHTML = h + '</tbody>'; w.scrollTop = y; w.scrollLeft = x; if (xlS.el === w) { xlS.a = xlS.b = null; xlS.on = []; xlS.drag = false; }
+  box.querySelector('.ns-act').innerHTML = `<button class="btn pri iczno" type="button" id="ns-out">고른 주문 엑셀에서 빼기</button>${nOut ? '<button class="btn sm iczno" type="button" id="ns-in">뺀 주문 다시 넣기</button>' : ''}${mnCanSee('crm:sms') ? '<button class="btn sm iczno" type="button" id="ns-sms">단체문자 보내기</button>' : ''}<span class="msg" id="ns-msg"></span>`;
+  const a = $('ns-all'); a.indeterminate = nP > 0 && nP < L.length; if (back) back();
+}
 function renderNs() {
   const box = $('nsbody'), card = $('nscard'); if (!box) return; nsCheck();
   card.classList.toggle('ns-off', !nsOn()); if (!nsOn()) { box.innerHTML = ''; return; }
@@ -21006,34 +21030,26 @@ function renderNs() {
   const L = nsOrders(); L.forEach(x => { if (!nsKnown.has(x.o)) { nsKnown.add(x.o); nsPick.add(x.o); } });
   if (!L.length) { box.innerHTML = '<p class="help">이번 주문에는 배송 불가(영하 10도 이하) 지역이 없어요.</p>' + (nsOut.size ? '' : ''); card.classList.remove('has'); return; }
   card.classList.add('has'); const nOut = L.filter(x => nsOut.has(x.o)).length, nP = L.filter(x => nsPick.has(x.o)).length;
+  if (!document.body.classList.contains('mbx-on')) { nsTable(box, L, nOut, nP); return; }
   box.innerHTML = `<div class="ns-top"><b>${L.length}건</b><span>${nOut ? '엑셀에서 뺀 주문 ' + nOut + '건' : '아직 엑셀에 들어 있어요'}</span></div>
     <div class="ns-list"><div class="ns-r ns-all"><label><input type="checkbox" id="ns-all" ${nP && nP === L.length ? 'checked' : ''}><b>전체 선택</b></label><small>${L.length}건</small></div>
     ${L.map(x => `<div class="ns-r${nsOut.has(x.o) ? ' out' : ''}"><label><input type="checkbox" data-nsp="${esc(x.o)}" ${nsPick.has(x.o) ? 'checked' : ''}><span class="ns-nm"><b>${esc(x.rn || x.o)}</b>${nsOut.has(x.o) ? '<em>엑셀에서 뺌</em>' : ''}<small>${esc(x.area)}${x.t && /-?\d/.test(x.t) ? ' · 최저 ' + esc(String(x.t).match(/-?\d+(?:\.\d+)?/)[0]) + '도' : ''} · ${esc(x.items.join(', ').slice(0, 60))}</small></span></label></div>`).join('')}</div>
-    <div class="ns-act"><button class="btn pri iczno" type="button" id="ns-out">고른 주문 엑셀에서 빼기</button>${nOut ? '<button class="btn sm iczno" type="button" id="ns-in">뺀 주문 다시 넣기</button>' : ''}<button class="btn sm iczno" type="button" id="ns-dl">수령인 · 핸드폰만 내려받기</button>${mnCanSee('crm:sms') ? '<button class="btn sm iczno" type="button" id="ns-sms">단체문자 보내기</button>' : ''}<span class="msg" id="ns-msg"></span></div>`;
+    <div class="ns-act"><button class="btn pri iczno" type="button" id="ns-out">고른 주문 엑셀에서 빼기</button>${nOut ? '<button class="btn sm iczno" type="button" id="ns-in">뺀 주문 다시 넣기</button>' : ''}${mnCanSee('crm:sms') ? '<button class="btn sm iczno" type="button" id="ns-sms">단체문자 보내기</button>' : ''}<span class="msg" id="ns-msg"></span></div>`;
   const a = $('ns-all'); if (a) a.indeterminate = nP > 0 && nP < L.length;
 }
 // 주문을 불러오면 단체문자 화면을 안 열어도 받는 분 목록을 바로 기억해요 (오후를 불러오면 오전 것이 사라지던 것 · 메모리에만)
 { const f = renderNs; window.renderNs = function () { const r = f.apply(this, arguments); if (srcRows) setTimeout(() => { try { if (!bsmRun) { bsmNsSync(); if (srcRows !== bsmSrcSeen) bsmData('am'); } } catch (e) {} }, 0); return r; }; }
 document.addEventListener('change', e => {
-  if (e.target.id === 'ns-all') { const L = nsOrders(); nsPick = new Set(e.target.checked ? L.map(x => x.o) : []); renderNs(); return; }
-  const p = e.target.closest && e.target.closest('[data-nsp]'); if (p) { if (p.checked) nsPick.add(p.dataset.nsp); else nsPick.delete(p.dataset.nsp); const L = nsOrders(), a = $('ns-all'), n = L.filter(x => nsPick.has(x.o)).length; if (a) { a.checked = n > 0 && n === L.length; a.indeterminate = n > 0 && n < L.length; } }
+  if (e.target.id === 'ns-all') { const L = nsOrders(), on = e.target.checked; nsPick = new Set(on ? L.map(x => x.o) : []); document.querySelectorAll('#nsbody [data-nsp]').forEach(c => { c.checked = on; }); return; }
+  const p = e.target.closest && e.target.closest('[data-nsp]'); if (p) { if (p.checked) nsPick.add(p.dataset.nsp); else nsPick.delete(p.dataset.nsp); document.querySelectorAll('#nsbody [data-nsp]').forEach(c => { if (c.dataset.nsp === p.dataset.nsp) c.checked = p.checked; }); const L = nsOrders(), a = $('ns-all'), n = L.filter(x => nsPick.has(x.o)).length; if (a) { a.checked = n > 0 && n === L.length; a.indeterminate = n > 0 && n < L.length; } }
 });
-document.addEventListener('click', async e => { if (!e.target.closest) return;
+document.addEventListener('click', e => { if (!e.target.closest) return;
   const m = $('ns-msg');
   if (e.target.closest('#ns-out')) { const L = nsOrders().filter(x => nsPick.has(x.o)); if (!L.length) { m.className = 'msg err'; m.textContent = '뺄 주문을 골라 주세요'; return; }
     L.forEach(x => nsOut.add(x.o)); nsSave(); renderNs(); try { renderSheetTabs(); renderSheet(); renderSvc(); } catch (er) {} shareToast('배송 불가 주문 ' + L.length + '건을 엑셀에서 뺐어요'); return; }
   if (e.target.closest('#ns-in')) { nsOut = new Set(); nsSave(); renderNs(); try { renderSheetTabs(); renderSheet(); renderSvc(); } catch (er) {} shareToast('뺀 주문을 엑셀에 다시 넣었어요'); return; }
   if (e.target.closest('#ns-sms')) { if (bsmRun) return shareToast('문자를 보내는 중이에요 · 끝난 뒤에 눌러 주세요'); bsmExEnd(); const all = nsOrders(), P = all.filter(x => nsPick.has(x.o)); bsmSetSlot('ns'); bsmSel.ns.clear(); if (P.length && P.length < all.length) bsmData('ns').list.forEach(x => { if (x.os.some(o => nsPick.has(o))) bsmSel.ns.add(x.k); });   // 일부만 골랐으면 그분들만 골라 둬요
     mnGo('crm', 'sms'); bsmRender(); scrollTo(0, 0); return; }
-  if (e.target.closest('#ns-dl')) { const all = nsOrders(), L = all.filter(x => nsPick.has(x.o) || nsOut.has(x.o)), use = L.length ? L : all;
-    try { if (typeof XLSX === 'undefined') throw new Error('엑셀 도구를 불러오지 못했어요. 새로고침해 주세요');
-      const seen = new Set(), rows = [['수령인', '핸드폰']]; use.forEach(x => { const k = x.rn + '|' + x.hp; if (seen.has(k)) return; seen.add(k); rows.push([x.rn, x.hp]); });
-      const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = [{ wch: 14 }, { wch: 16 }]; for (let r = 1; r < rows.length; r++) { const c = ws[XLSX.utils.encode_cell({ r, c: 1 })]; if (c) { c.t = 's'; c.z = '@'; } }
-      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, '배송 불가 연락처');
-      const d = srcAt || new Date(), nm = '배송불가_연락처_' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + (d.getHours() < 12 ? '_오전' : '_오후') + '.xlsx';
-      await saveFile(nm, new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-      m.className = 'msg ok'; m.textContent = nm + ' (' + (rows.length - 1) + '명)'; }
-    catch (er) { if (er && er.code === 'declined') return; m.className = 'msg err'; m.textContent = '내려받지 못했어요: ' + (er.message || er); } }
 });
 // 엑셀 만들 때: 뺀 주문은 주문정리 · 수령인별 시트에서 빠져요 (집계는 그대로)
 function nsFilter(full, si) { nsCheck(); if (!nsOn() || !nsOut.size || !full || full.length < 2) return full; const H = full[0];
@@ -24411,7 +24427,7 @@ window.addEventListener('popstate', e => { if (!mbOn()) return; e.stopImmediateP
   if (sg() !== a0) return push(); if (mbLeave()) return push(); if (mbAt().t !== 'home') { mbGo('home'); return push(); } mbBase = true; shareToast('한 번 더 누르면 나가요'); }, true);
 document.addEventListener('click', () => { if (mbBase && mbOn()) { mbBase = false; try { history.pushState({ h5n: 1, t: 'home', sub: '' }, ''); } catch (er) {} } }, true);
 const mbEmo = on => document.querySelectorAll('#hai-mode button').forEach(b => { if (b._t === undefined) b._t = b.textContent; const t = on ? b._t.replace(/[\p{Extended_Pictographic}\uFE0F]\s?/gu, '') : b._t; if (b.textContent !== t) b.textContent = t; });   // 휴대폰에서만 그림 글자를 빼요
-const mbFit = () => { const on = innerWidth <= 767; if (on !== mbOn()) { navMute = on; document.body.classList.toggle('mbx-on', on); if (!on) { mbOut(); document.body.classList.remove('mbx-cl', 'mb-lt', 'mb-scr', 'mbx-one', 'mbx-rx', 'mbx-back'); const ix = $('mb-ix'); if (ix) ix.remove(); try { tdRender(); } catch (e) {} } else { try { if (localStorage.getItem('h5_tdcal') === null) tdCalOpen = false; } catch (e) {} mbStart(); } mbEmo(on); mbTheme(); try { mnApply(); } catch (e) {} try { xlOut(); } catch (e) {} } };
+const mbFit = () => { const on = innerWidth <= 767; if (on !== mbOn()) { navMute = on; document.body.classList.toggle('mbx-on', on); if (!on) { mbOut(); document.body.classList.remove('mbx-cl', 'mb-lt', 'mb-scr', 'mbx-one', 'mbx-rx', 'mbx-back'); const ix = $('mb-ix'); if (ix) ix.remove(); try { tdRender(); } catch (e) {} } else { try { if (localStorage.getItem('h5_tdcal') === null) tdCalOpen = false; } catch (e) {} mbStart(); } mbEmo(on); mbTheme(); try { mnApply(); } catch (e) {} try { xlOut(); } catch (e) {} try { if ($('nsbody').innerHTML) { $('nsbody').innerHTML = ''; renderNs(); } } catch (e) {} } };
 const mbTheme = () => { const m = document.querySelector('meta[name=theme-color]'); if (!m) return; if (!m._c) m._c = m.content; m.content = mbOn() ? getComputedStyle(document.body).getPropertyValue('--bar').trim() || getComputedStyle(document.body).getPropertyValue('--bg').trim() || m._c : m._c; };   // 휴대폰 맨 위 상태줄 색도 화면과 같게
 new MutationObserver(mbTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 window.addEventListener('resize', mbFit);
