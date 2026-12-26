@@ -15785,11 +15785,12 @@ const PO_AM = 6, poK = (t = Date.now()) => new Date(t + 9 * 3600e3), poYmd = d =
 function poDue(t = Date.now()) { const d = poK(t); d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() === 6 || d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() + 1); return poYmd(d); }
 const poReady = due => { const k = poK(), td = poYmd(k); return td > due || (td === due && k.getUTCHours() >= PO_AM); };
 const poDueTxt = due => { const [y, m, d] = due.split('-').map(Number), w = '일월화수목금토'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()], k = poK(), t1 = new Date(k); t1.setUTCDate(t1.getUTCDate() + 1); return (due === poYmd(t1) ? '내일' : m + '/' + d + '(' + w + ')') + ' 아침'; };
+const poFutLab = s => { const [, m, d] = s.split('-').map(Number); return m + '월 ' + d + '일' + poDayLab(s).match(/\(.\)/)[0]; };   // 들어올 날은 '내일' 대신 늘 몇 월 며칠 (사용자 요청 2026-12-27)
 const poJobs = () => (poDoc().jobs || []).filter(j => j && j.items);
 // 발주 예정을 [발주]를 안 눌러도 (사용자 요청 2026-12-24 디자인 3번 · 품목 줄 안): 품목 이름 아래 '12/26(토) +5kg' · 누르면 [발주]가 켜지고 그 발주가 고치기로 열려요 (저장은 예전 poEdSave 그대로)
 const poFut = () => poJobs().filter(j => j.st === 'wait').sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : 0).flatMap(j => j.items.map((r, i) => ({ j, r, i })));
 const poFutOf = key => poFut().filter(({ r }) => r.ex ? r.p === key : r.key === key);
-const poFutBtn = ({ j, r, i }) => { const d = poDueTxt(j.due).replace(' 아침', ''), q = poItTxt(r); return `<button type="button" class="po-fb iczno" data-pofut="${esc(j.id)}|${i}" title="누르면 발주 칸에서 고칠 수 있어요" aria-label="${esc(r.key)} ${esc(q)} · ${esc(d)} 들어올 예정 · 고치기"><span class="nw">${esc(d).replace(/\(.\)/, m => `<i class="dw">${m}</i>`)}</span> <span>${r.ex && r.p ? esc(r.key) + ' ' + esc(q) : '+' + esc(q)}</span></button>`; };
+const poFutBtn = ({ j, r, i }) => { const d = poFutLab(j.due), q = poItTxt(r); return `<button type="button" class="po-fb iczno" data-pofut="${esc(j.id)}|${i}" title="누르면 발주 칸에서 고칠 수 있어요" aria-label="${esc(r.key)} ${esc(q)} · ${esc(d)} 들어올 예정 · 고치기"><span class="nw">${esc(d).replace(/\(.\)/, m => `<i class="dw">${m}</i>`)}</span> <span>${r.ex && r.p ? esc(r.key) + ' ' + esc(q) : '+' + esc(q)}</span></button>`; };
 function poFutBox(items) { const K = new Set(items.map(x => x.key)), L = poFut().filter(({ r }) => !K.has(r.ex ? r.p : r.key)); if (!L.length) return '';
   return `<div class="sgx-gb po-fx" role="rowgroup"><div class="px-hd">재고에 없는 품목</div>${L.map(o => `<div class="po-fr"><span class="k">${esc(o.r.key)}</span>${poFutBtn(Object.assign({}, o, { r: Object.assign({}, o.r, { p: '' }) }))}</div>`).join('')}</div>`; }
 function poFutGo(id, i) { const j = poJobs().find(q => q.id === id && q.st === 'wait'); if (!j) { renderStock(); shareToast('이미 입고 칸으로 넘어갔거나 취소된 발주예요'); return; }
@@ -19397,6 +19398,9 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 바뀐 기능 알림 = H5_NEWS (사이트를 바꿀 때마다 맨 앞에 더해요) · 기능 설명서 = docs/ai_guide.md를 읽어 그대로 보여요
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
+  { id: '2026-12-27', items: [
+    { tab: 'stock', t: '들어올 날을 몇 월 며칠로', d: "재고 표에서 품목 밑에 나오는 들어올 날을 '내일' 대신 늘 '12월 28일(월) +5kg'처럼 보여 줘요. 휴대폰에서는 파란 칸이라 눈에 잘 띄고, 두 번 들어올 품목은 두 날이 다 나와요.", q: '들어올 날' },
+  ] },
   { id: '2026-12-25', items: [
     { tab: 'crm', t: '단체문자를 고른 분에게만 보낼 수 있어요', d: '번호 목록 줄마다 체크칸이 생겼어요. 고르면 아래에 [고른 N명에게 보내기]가 나와요. 실패한 분은 골라진 채로 남아서 바로 다시 보낼 수 있어요', q: '단체문자' },
     { tab: 'run', t: '배송 불가 주문만 따로 단체문자를 보내요', d: '단체문자에 [배송 불가] 목록이 생겼어요. 정리 › 배송 불가 칸의 [단체문자 보내기]로도 열려요. 엑셀에서 뺀 주문은 오전 + 오후 목록에서 빠져요', q: '배송 불가 주문' },
@@ -23207,6 +23211,10 @@ body.mbx-on .savebar>button,body.mbx-on .hai-ml{display:none!important}
 /* 들어올 날 + 양 = 한 상자 */
 .oq-s.fut{gap:0;height:auto;min-height:42px;border-radius:11px;background:var(--tp)}.oq-s.fut .oq-d,.oq-s.fut .oq-i,.oq-s.fut .oq-i.has{background:none!important;box-shadow:none!important}.oq-s.fut .oq-d{height:42px;padding-right:8px!important}.oq-s.fut .t{color:var(--cp);opacity:.8}
 .oq-s.fut:has(.ch){box-shadow:inset 0 0 0 1.5px var(--gr2)}.oq-s.fut:focus-within{box-shadow:inset 0 0 0 2px var(--gr2)}.oq-s.fut:has(.bad){box-shadow:inset 0 0 0 2px var(--red)}
+/* 들어올 날 · 양 = 파란 칸 (사용자 요청 2026-12-27 '색을 좀 다르게 · 티가 안 나') */
+#mbx{--fub:#dce9fc;--fuc:#1b57b3}html.dark #mbx{--fub:#1c3557;--fuc:#a9ceff}
+#mbx#mbx .oq-r small u.k-fu{flex:none;display:block;width:fit-content;max-width:100%;margin-top:4px;padding:2px 8px;border-radius:7px;background:var(--fub);color:var(--fuc);font-size:14px;font-weight:700;line-height:1.45;text-decoration:none;white-space:normal;overflow-wrap:anywhere}.mbx-on .oq-r.sk small:has(.k-fu){display:block}.mbx-on .oq-r.sk small:has(.k-fu)>:not(.k-fu){margin-right:8px}
+.oq-s.fut{background:var(--fub)}#mbx .oq-s.fut :is(.oq-d,.oq-d span,.t){color:var(--fuc)!important}#mbx .oq-s.fut .oq-i input{color:var(--fuc)}
 /* 입고 · 반송 · 폐기 칸 */
 .oq-c.m-in .oq-i,.oq-c.m-ret .oq-i,.oq-c.m-wst .oq-i{width:96px}.oq-h:has(+.m-in) span,.oq-h:has(+.m-ret) span,.oq-h:has(+.m-wst) span{width:96px}
 .oq-c.m-in .oq-i.has{background:var(--tg)}#mbx .oq-c.m-in .oq-i.has input,.oq-c.m-in .n-tx small b:not(.red){color:var(--cg)}.oq-c.m-ret .oq-i.has{background:var(--tr)}#mbx .oq-c.m-ret .oq-i.has input,.oq-c.m-ret .n-tx small b{color:var(--cr)}#mbx .oq-c.m-wst .oq-i.has input,.oq-c.m-wst .n-tx small b:not(.red){color:var(--ink)}
@@ -23654,7 +23662,8 @@ function nSum(A) { const D = sumD(); if (!D) return ('<header class="l-top"><h1>
   const db = `<button type="button" class="n-ib" data-mbcal="sum" aria-label="날짜 고르기">${mbI('cal')}</button>`, slot = `<div class="n-seg" role="tablist">${sSlots(D)}</div>`, O = nOst(typeof SO_K !== 'undefined' ? SO_K : ['N00', 'N10', 'N22', 'N20', 'N21']);
   return `<header class="l-top"><small>${dL(sumSel)}</small><h1>집계</h1>${tools([['cal', '날짜 고르기', 'data-mbcal="sum"'], ['share', '집계표 이미지 복사', 'data-mbclk="#sumshare [data-share]"'], ['file', '올린 파일 · 지운 파일', 'data-mbact="sumfile"']])}</header>${mbSubBar(A)}${O}${slot}${past}${sh ? `<section class="n-card">${sh}</section>` : ''}${list}`; }
 /* ---- 재고 ---- */
-const stkP = x => { const u = sgUnit(x), o = sgD[x.key] || {}, P = ['in', 'ret', 'wst', 'adj'].filter(t => o[t] && o[t].v).map(t => t === 'adj' ? `<u class="k-adj">${x.cur === null ? '' : esc(mbQt(u, x.cur)) + '에서 '}${esc(sgSign(u, o[t].v))}</u>` : `<u class="k-${t}">${MB_KN[t]} ${esc(mbQt(u, o[t].v))}</u>`), pv = poGet('po', x.key), f = poFutOf(x.key); if (pv) P.push(`<u class="k-po">발주 ${esc(mbQt(u, pv))}</u>`); if (f.length) P.push(`<u class="k-fu">${esc(poDueTxt(f[0].j.due).replace(' 아침', ''))} +${esc(poItTxt(f[0].r))}</u>`); return P.join(''); };
+const futT = ({ j, r }) => `<u class="k-fu"><span class="nw">${esc(poFutLab(j.due))}</span> <span>${r.ex ? esc(r.key) + ' ' + esc(poItTxt(r)) : '+' + esc(poItTxt(r))}</span></u>`;
+const stkP = x => { const u = sgUnit(x), o = sgD[x.key] || {}, P = ['in', 'ret', 'wst', 'adj'].filter(t => o[t] && o[t].v).map(t => t === 'adj' ? `<u class="k-adj">${x.cur === null ? '' : esc(mbQt(u, x.cur)) + '에서 '}${esc(sgSign(u, o[t].v))}</u>` : `<u class="k-${t}">${MB_KN[t]} ${esc(mbQt(u, o[t].v))}</u>`), pv = poGet('po', x.key), f = poFutOf(x.key); if (pv) P.push(`<u class="k-po">발주 ${esc(mbQt(u, pv))}</u>`); f.forEach(o => P.push(futT(o))); return P.join(''); };
 /* 줄에서 바로 고치기 (사용자 요청 2026-12-24): 오른쪽 칸 = 재고 숫자 · 품목 이름을 누르면 숫자판 · 입고 기록 */
 mbSRow = function (x) { const k = x.key, u = sgUnit(x), c = dayC(x), v = aVal(x);
   return `<div class="oq-r sk${c === 'red' ? ' lo' : ''}" data-ppr="${esc(k)}"><div class="oq-m"><button type="button" class="n-tx" data-mbk="${esc(k)}"><b>${esc(k)}</b><small data-pps>${aSub(x)}</small></button>${pIn('adj', k, v, '–', pUn(u), k + ' 재고', aCh(k))}</div></div>`; };
@@ -23790,7 +23799,7 @@ const pSumT = x => { const u = sgUnit(x), c = poCur(x), q = pGet('q', x.key), sf
 const pIn = (k, id, v, ph, u, lab, ch) => `<label class="oq-i${v ? ' has' : ''}${ch ? ' ch' : ''}${k === 'sf' ? ' sf' : ''}"><input data-pp="${k}" data-pk="${esc(id)}" value="${esc(v)}" placeholder="${esc(ph)}" inputmode="decimal" autocomplete="off" enterkeyhint="next" aria-label="${esc(lab)}"><em>${esc(u)}</em></label>`;
 const pUn = u => stkIsW(u) ? 'kg' : u;
 function pFut({ j, r, i }, nm) { const id = j.id + '|' + i, d = mbP.job[id], ex = r.ex, u = ex ? '' : r.unit, v = d !== undefined ? d : ex ? r.t || '' : pTx(u, r.v), dd = pDue(j);
-  return `<div class="oq-s fut"><button type="button" class="oq-d${mbP.due[j.id] ? ' ch' : ''}" data-mbcal="job:${esc(j.id)}" aria-label="들어올 날 바꾸기">${mbI('cal')}<span>${esc(poDayLab(dd))}</span></button><span class="t">${nm || ex ? esc(r.key) : '들어올 양'}</span>${pIn('job', id, v, '0', pUn(u), r.key + ' 들어올 양', d !== undefined)}</div>`; }
+  return `<div class="oq-s fut"><button type="button" class="oq-d${mbP.due[j.id] ? ' ch' : ''}" data-mbcal="job:${esc(j.id)}" aria-label="들어올 날 바꾸기">${mbI('cal')}<span>${esc(poFutLab(dd))}</span></button><span class="t">${nm || ex ? esc(r.key) : ''}</span>${pIn('job', id, v, '0', pUn(u), r.key + ' 들어올 양', d !== undefined)}</div>`; }
 const pExR = e => `<div class="oq-s ex"><input class="nm" data-pp="exn" data-pk="${esc(e.id)}" value="${esc(e.n || '')}" placeholder="${e.p ? esc(e.p) + ' 색지정' : '품목 이름'}" autocomplete="off" enterkeyhint="next" aria-label="따로 발주 품목 이름"><label class="oq-i tx${e.v ? ' has' : ''}${mbP.ex[e.id] ? ' ch' : ''}"><input data-pp="exv" data-pk="${esc(e.id)}" value="${esc(e.v || '')}" placeholder="${e.p ? '20' : '20팩'}" autocomplete="off" enterkeyhint="next" aria-label="따로 발주 수량"></label><button type="button" class="mb-ib" data-ppdel="${esc(e.id)}" aria-label="이 줄 빼기">${mbI('x')}</button></div>`;
 function pRow(x) { const k = x.key, u = sgUnit(x), w = pUn(u), sf = mbP.sf[k] !== undefined ? mbP.sf[k] : pTx(u, poGet('sf', k)), q = mbP.q[k] !== undefined ? mbP.q[k] : pTx(u, poGet('po', k)), nd = Math.max(0, pGet('sf', k) - (poCur(x) || 0));
   return `<div class="oq-r" data-ppr="${esc(k)}"><div class="oq-m"><span class="n-tx"><b>${esc(k)}<button type="button" class="oq-a" data-ppadd="${esc(k)}" aria-label="${esc(k)} 따로 발주 더하기">${mbI('plus')}</button></b><small data-pps>${pSumT(x)}</small></span>${pIn('sf', k, sf, '–', w, k + ' 안전재고', mbP.sf[k] !== undefined)}${pIn('q', k, q, nd ? pTx(u, nd) : '0', w, k + ' 발주량', mbP.q[k] !== undefined)}</div>${poFutOf(k).map(o => pFut(o)).join('')}${pEx().filter(e => e.p === k).map(pExR).join('')}</div>`; }
@@ -23835,7 +23844,7 @@ const qN = t => { const K = new Set(Object.keys(mbP.mv[t])); sgList().forEach(e 
 const qSum = (x, t) => { const u = sgUnit(x), c = x.cur, v = qGet(x.key, t), a = Math.round(((c || 0) + sgDd(t, v)) * 100) / 100; return `재고 ${c === null ? '미입력' : esc(mbQt(u, c))}${v && sgDed ? ` → <b class="${a < 0 ? 'red' : ''}">${a < 0 ? esc(sgSign(u, a)) : esc(mbQt(u, a))}</b>` : ''}`; };
 const qHd = (g, t) => `<div class="oq-h"><b>${esc(g)}</b><span>${t === 'adj' ? '재고' : MB_KN[t] + '량'}</span></div>`;
 function qRow(x, t) { const k = x.key, u = sgUnit(x), d = mbP.mv[t][k], v = d !== undefined ? d : pTx(u, qBase(k, t)), f = t === 'in' ? poFutOf(k) : [];
-  return `<div class="oq-r" data-ppr="${esc(k)}"><div class="oq-m"><span class="n-tx"><b>${esc(k)}</b><small data-pps>${qSum(x, t)}</small>${f.length ? `<small class="p">${f.map(o => `${esc(poDayLab(o.j.due))} +${esc(poItTxt(o.r))}`).join(' · ')}</small>` : ''}</span>${pIn(t, k, v, '0', pUn(u), k + ' ' + MB_KN[t] + '량', d !== undefined)}</div></div>`; }
+  return `<div class="oq-r" data-ppr="${esc(k)}"><div class="oq-m"><span class="n-tx"><b>${esc(k)}</b><small data-pps>${qSum(x, t)}</small>${f.length ? `<small class="fu">${f.map(futT).join('')}</small>` : ''}</span>${pIn(t, k, v, '0', pUn(u), k + ' ' + MB_KN[t] + '량', d !== undefined)}</div></div>`; }
 const qMemo = t => t === 'in' ? '' : `<input class="mb-m qm" data-mbmemo="${t}" maxlength="60" autocomplete="off" placeholder="${MB_KN[t]} 메모" value="${esc(sgMemoV(t))}" aria-label="${MB_KN[t]} 메모 · 적은 품목 모두에 들어가요">`;
 const qDed = () => `<button type="button" class="mb-ck qd${sgDed ? ' on' : ''}" data-mbded aria-pressed="${sgDed}"><i>${sgDed ? mbI('ck') : ''}</i>저장할 때 재고 숫자도 바꾸기</button>`;
 function qInput(t) { const m = t.dataset.pp, id = t.dataset.pk, nv = pVal(t.value, id, pU(id)), ch = isNaN(nv) || nv !== qBase(id, m); if (ch) mbP.mv[m][id] = t.value; else delete mbP.mv[m][id];
