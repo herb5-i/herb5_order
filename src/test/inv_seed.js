@@ -24,3 +24,12 @@ window.othSeed = async () => {
     M.set('o' + i, { id: 'o' + i, day, at: d.toISOString(), slot: i % 2 ? 'pm' : 'am', api: i ? 1 : 0, name: i ? '카페24' : '아주긴이름의주문엑셀파일_오전오후모두합친것_최종의최종본', H, rows: R.map(k => [k % 3 ? '로즈마리 생잎' : '식용꽃 혼합 색지정 분홍 · 노랑 · 보라 골고루', '용량=100g', String(1 + k % 4), nm(k), '-4° / 6°', '서울특별시 강남구 예시대로 ' + (k + 1) + ', 견본빌딩 지하 1층 예시식당 (예시동)', '문 앞에 놓아 주세요', '20260101-' + String(k >> 1).padStart(7, '0'), day, '두껍게', '06000', '0500-0000-00' + String(k).padStart(2, '0'), nm(k)]), k: R.map(String), t: R.map(k => k === n - 1 ? 'k' : k === n - 2 ? 's' : '') }); }
   await othCalShow(true); othSel = othL[0].day; othF = othL[0].id; othShow(true);
 };
+
+// 두 번 넘게 불러온 오전 (2026-12-28): n번 · 메모리에만. n = 0이면 처음대로
+window.partSeed = n => {
+  const d = isoDate(new Date()); if (window.partKeep === undefined) window.partKeep = upl[d] || null;
+  if (!n) { if (partKeep) upl[d] = partKeep; else delete upl[d]; delete window.partKeep; sumPart = ''; uplCache.clear(); uplRev++; renderSum(); return; }
+  const rows = [], files = [], P = [['로즈마리 생잎', '용량=100g'], ['애플민트 생잎', '용량=50g'], ['식용꽃 비올라', '수량=30송이'], ['로즈마리 생잎', '용량=200g']];
+  for (let i = 0; i < n; i++) { const id = 'pf' + i, c = i ? 5 + i : 120; for (let j = 0; j < c; j++) { const o = '20260101-' + String(i * 1000 + j).padStart(7, '0'), p = P[j % 4]; rows.push({ d, k: o + '|' + p[0] + '|' + p[1] + '|1', o, p: p[0], op: p[1], q: 1 + j % 2, a: '서울 중구', n: '', f: [id] }); } files.push({ id, name: '카페24_예시_오전.api', at: new Date(Date.now() - (n - i) * 7e7).toISOString(), n: c, lines: c }); }
+  upl[d] = { am: { name: files[0].name, at: files[n - 1].at, rows, files } }; uplCache.clear(); uplRev++; sumSel = d; sumSlot = 'am'; sumPart = n > 2 ? 'pf1' : ''; renderSum();
+};

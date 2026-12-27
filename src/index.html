@@ -1762,7 +1762,7 @@ html.dark .c24ra .undoup:not(.sure){color:var(--mute)}html.dark .c24h #drop:hove
 .ufiles{grid-column:1/-1;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .ufiles.hidden{display:none}
 .uf-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.uf-h b{font-size:14.5px}.uf-h span{font-size:12.5px;color:var(--mute)}
-.uf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.uf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:8px}
 .uf{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fffdf8;cursor:pointer;min-width:0;transition:border-color .12s,background .12s}
 .uf input{width:18px;height:18px;accent-color:#c4503a;flex:none;margin:0}
 .uf.on{border-color:#e3a58a;background:#fdf1ea}
@@ -5241,6 +5241,28 @@ html.dark .sx-sb{--shop:#9d85ff;--shopbg:#2a2447}
 .sx-calslot{display:flex;flex:none}.sx-calslot:empty{display:none}.sx-calslot .scaltog-w{display:flex}
 .sx-calslot .scaltog{height:auto;min-height:42px;padding:0 10px;border-radius:12px}
 .sx-calbox:empty,.sx-calbox:has(>.scal.hidden){display:none}.sx-calbox{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.sx-calbox .scal.hidden{display:none}.sx-calbox .scal{margin:0}
+/* 불러온 차례 (합산 · 1차 · 2차 …) = 오전 · 오후 줄 바로 아래 */
+/* 두 번 넘게 불러온 시간대 = 합산 칸 + 불러온 차례 목록 (사용자 요청 2026-12-28 · 크림색) */
+:root{--pcb:#e2d5bd;--pcg:#fbf7ef;--pco:#f1e3c6;--pcf:#5f4316;--pcs:#745a30}html.dark{--pcb:#574b36;--pcg:#25221b;--pco:#50412a;--pcf:#f6e3bd;--pcs:#d8c39a}
+#v-sum .sslot .spg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border:1.5px solid var(--pcb);border-radius:12px;overflow:hidden;background:var(--card)}
+#v-sum .sslot:has(>.spg)>button{justify-content:center}
+#v-sum .sslot .spg button{border:0;border-radius:0;box-shadow:none;background:none;color:var(--ink);min-width:0}
+#v-sum .sslot .spg .spt{justify-content:center;background:var(--pcg);border-right:1px solid var(--pcb);padding:6px 4px}
+#v-sum .sslot .spt b{font-size:19px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}#v-sum .sslot .spt span{font-size:12.5px;text-align:center}
+.spl{display:grid}.spl button,#v-sum .sslot .spl button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:31px;padding:3px 14px;text-align:left;font:inherit;cursor:pointer}
+.spl button+button,#v-sum .sslot .spl button+button{border-top:1px solid var(--pcb)}
+.spl b,#v-sum .sslot .spl b{font-size:14px;font-weight:700}.spl span,#v-sum .sslot .spl span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.spl em{font-style:normal;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#v-sum .sslot .spg button:hover{background:var(--pcg)}#v-sum .sslot .spg button.on{background:var(--pco);color:var(--pcf)}#v-sum .sslot .spg button.on span{color:var(--pcs)}
+#v-sum.sumpast .sslot .spg{border-color:#e3a14a}#v-sum.sumpast .sslot .spg button.on span{color:#fff}
+@media(max-width:1099px){#v-sum .sslot .spg{grid-template-columns:88px minmax(0,1fr)}#v-sum .sslot .spl button{padding:3px 9px;gap:5px;grid-template-columns:28px minmax(0,1fr) auto}#v-sum .sslot .spt b{font-size:17px}}
+body.mbx-on .n-slt:has(+.n-spt){margin-bottom:0!important;border-radius:26px 26px 0 0!important;box-shadow:none!important}
+body.mbx-on .n-spt{margin:-1px 0 14px;padding:0 5px 5px;border-radius:0 0 26px 26px;background:var(--card);box-shadow:0 12px 22px -18px rgba(15,45,30,.7)}
+body.mbx-on .n-spt .spl{border-radius:20px;overflow:hidden;background:var(--pcg);border:1px solid var(--pcb)}
+body.mbx-on .n-spt .spl button{min-height:46px;padding:4px 16px!important;border:0!important;border-radius:0!important;background:none!important;color:var(--ink)}body.mbx-on .n-spt .spl button+button{border-top:1px solid var(--pcb)!important}
+body.mbx-on .n-spt .spl b{font-size:16px}body.mbx-on .n-spt .spl span{font-size:14px;text-align:left}body.mbx-on .n-spt .spl em{font-size:17px}
+body.mbx-on .n-spt .spl button.on{background:var(--pco)!important;color:var(--pcf)!important}body.mbx-on .n-spt .spl button.on span{color:var(--pcs)}
+@media(max-width:767px){body.mbx-on.mbx-on.mbx-on .n-slt button{flex:1 1 auto!important}}
+@media(max-width:350px){body.mbx-on .n-spt .spl button{padding:4px 12px!important;gap:6px;grid-template-columns:32px minmax(0,1fr) auto}}
 #v-sum .sumslot.nocal{grid-template-columns:minmax(0,1fr)}#v-sum .sumslot.nocal .sslot{grid-column:1}
 @media(max-width:420px){.sx-calslot .scaltog{padding:0 7px}.sx-calslot .scaltog .chev{display:none}}
 
@@ -6908,6 +6930,7 @@ async function uplWrite(day, entry) {
 }
 function uplRows(day, slot) {
   const e = upl[day]; if (!e) return [];
+  if (String(slot || '').includes('#')) { const [sl, fid] = slot.split('#'), pf = uplPartOf(e[sl], sl); return uplRows(day, sl).filter(x => pf(x) === fid); }
   if (slot && slot !== 'all') return ((e[slot] && e[slot].rows) || []).filter(x => !x.del && !x.ns);
   const m = new Map(); ['am', 'pm'].forEach(k => ((e[k] && e[k].rows) || []).forEach(x => m.set(x.k, x))); return [...m.values()].filter(x => !x.del && !x.ns);
 }
@@ -6965,6 +6988,22 @@ function uplFiles(b, slot) { // 이 칸에 올린 파일 목록 (예전 기록�
   if (!b) return [];
   if (Array.isArray(b.files) && b.files.length) return b.files;
   return b.rows && b.rows.length ? [{ id: legacyFid(slot), name: b.name || '예전 파일', at: b.at || '', n: new Set(b.rows.map(x => x.o)).size, lines: b.rows.length }] : [];
+}
+// ---------- 불러온 차례마다 따로 보기 (사용자 요청 2026-12-28 '불러오는대로 따로따로') ----------
+// 같은 시간대를 여러 번 불러오면(일요일에 미리 + 월요일) 합산은 그대로 두고, 줄마다 맨 처음 들어온 차례(1차 · 2차 …)로 나눠 볼 수 있어요
+function uplPartOf(b, slot) { const F = uplFiles(b, slot).slice().sort((x, y) => String(x.at).localeCompare(String(y.at))).map(f => f.id); return x => F.find(id => (x.f || [legacyFid(slot)]).includes(id)) || F[0] || ''; }
+function uplParts(day, slot) { // [{id, at, n 주문 수}] 오래된 것부터 · 하나뿐이면 빈 목록
+  const b = upl[day] && upl[day][slot]; if (!b) return []; const pf = uplPartOf(b, slot), M = new Map(); uplRows(day, slot).forEach(x => { const k = pf(x); if (!M.has(k)) M.set(k, new Set()); M.get(k).add(x.o); });
+  const L = uplFiles(b, slot).filter(f => M.has(f.id)).map(f => ({ id: f.id, at: f.at, n: M.get(f.id).size })).sort((x, y) => String(x.at).localeCompare(String(y.at))); return L.length > 1 ? L : []; }
+// 카페24를 다시 불러오면: 이미 있던 줄은 처음 들어온 차례에 그대로 두고, 새로 들어온 줄만 이번 차례로 (취소 등으로 이번에 안 온 줄은 예전처럼 빠져요)
+const UPL_API = /^카페24_\d+_.*\.api$/;
+function uplMergeApi(prevSlot, slot, fid, fname, now, newRows, keep) {
+  const F0 = uplFiles(prevSlot, slot), api = new Set(F0.filter(f => f.name === fname).map(f => f.id)); if (!api.size) return uplMerge(prevSlot, slot, fid, fname, now, newRows);
+  const id = x => (x.d || '') + '|' + x.k, P = new Map(((prevSlot && prevSlot.rows) || []).map(x => [id(x), x])), map = new Map();
+  P.forEach((x, k) => { const f = (x.f || [legacyFid(slot)]).filter(i => !api.has(i)); if (f.length) map.set(k, Object.assign({}, x, { f })); else if (keep && keep(x)) map.set(k, x); });
+  newRows.forEach(x => { const k = id(x), old = P.get(k), y = Object.assign({}, x, { f: old ? (old.f || [legacyFid(slot)]).slice() : [fid] }); if (old) { if (old.del) y.del = true; if (old.ov) y.ov = old.ov; } map.set(k, y); });
+  const rows = [...map.values()], cnt = f => { const m = rows.filter(x => (x.f || []).includes(f.id)); return api.has(f.id) || f.id === fid ? Object.assign({}, f, { n: new Set(m.map(x => x.o)).size, lines: m.length }) : f; };
+  return { name: fname, at: now, rows, files: F0.concat([{ id: fid, name: fname, at: now }]).map(cnt).filter(f => f.lines !== 0) };
 }
 function uplMerge(prevSlot, slot, fid, fname, now, newRows) {
   let files = uplFiles(prevSlot, slot);
@@ -7093,18 +7132,18 @@ async function histSaveUpload(rows, fname, opt) {
     const dsH = old ? new Set() : (() => { try { return dsHeld(); } catch (e) { return new Set(); } })();
     const allRows = []; Object.keys(byDate).forEach(d => byDate[d].forEach(x => allRows.push(Object.assign({ d }, x, dsH.has(x.o) ? { ns: 1 } : {}))));
     if (!old) { srcKeys = keysOf; lastUp = { day: upDay, slot }; }
-    const mb = uplMerge(prevU[slot], slot, fid, fname, now, allRows); if (old) mb.files = mb.files.map(f => f.id === fid ? Object.assign({}, f, { old: 1 }) : f);
-    if (opt.sent) {   // 이미 보낸 주문: 표에서는 뺐지만 예전에 불러온 줄은 집계 · 재고에 남겨요
-      const sh = opt.sent[0].map(str), si = ['주문번호', '주문상품명', '옵션'].map(h => sh.indexOf(h)), B = new Set(opt.sent.slice(1).map(r => si.map(j => str(r[j])).join('|'))), have = new Set(mb.rows.map(x => x.k));
-      ((prevU[slot] && prevU[slot].rows) || []).forEach(x => { if (!have.has(x.k) && B.has(String(x.k).replace(/\|\d+$/, ''))) mb.rows.push(Object.assign({}, x, { f: [fid] })); });
-      const mine = mb.rows.filter(x => (x.f || []).includes(fid)); mb.files = mb.files.map(f => f.id === fid ? Object.assign({}, f, { n: new Set(mine.map(x => x.o)).size, lines: mine.length }) : f); }
+    const isApi = !old && UPL_API.test(fname);
+    let sentB = null; if (opt.sent) { const sh = opt.sent[0].map(str), si = ['주문번호', '주문상품명', '옵션'].map(h => sh.indexOf(h)); sentB = new Set(opt.sent.slice(1).map(r => si.map(j => str(r[j])).join('|'))); }
+    const mb = isApi ? uplMergeApi(prevU[slot], slot, fid, fname, now, allRows, x => !!sentB && sentB.has(String(x.k).replace(/\|\d+$/, ''))) : uplMerge(prevU[slot], slot, fid, fname, now, allRows); if (old) mb.files = mb.files.map(f => f.id === fid ? Object.assign({}, f, { old: 1 }) : f);
+    // 이미 보낸 주문(opt.sent): 표에서는 뺐지만 예전에 불러온 줄은 처음 들어온 차례 그대로 집계 · 재고에 남아요 (uplMergeApi의 keep)
     if (!old) { mb.ldAt = now; mb.ldBy = (typeof saleMe === 'function' ? saleMe() : ''); mb.ldVia = /카페24/.test(fname) ? '카페24에서 바로 불러오기' : '엑셀 올리기'; }   // 종 알림 '주문을 불러왔어요'에 써요
     await uplWrite(upDay, Object.assign({}, prevU, { [slot]: mb, updatedAt: now }));
     if (old) { try { stkRowCache.clear(); stkEvSig = ''; histCache.clear(); } catch (e) {} renderHist(); return { days: Object.keys(byDate).sort(), orders: new Set(allRows.map(x => x.o)).size, lines: allRows.length }; }
-    lastFid = fid;
-    sumSel = upDay; sumSlot = slot; sumMonth = new Date(Number(upDay.slice(0, 4)), Number(upDay.slice(5, 7)) - 1, 1);
+    lastFid = fid; const isNew = mb.files.some(f => f.id === fid);   // 새로 들어온 주문이 없으면 되돌릴 것도 없어요
+    sumSel = upDay; sumSlot = slot; sumPart = ''; sumMonth = new Date(Number(upDay.slice(0, 4)), Number(upDay.slice(5, 7)) - 1, 1);
     msg.className = 'msg ok'; msg.textContent = '기록에 자동 저장했어요 (' + (slot === 'am' ? '오전' : '오후') + ' 업로드) · ' + saved.join(', ');
-    if ($('undoup')) { const u = $('undoup'); u.classList.remove('hidden'); u.dataset.ufile = upDay + '|' + slot + '|' + fid; u.title = fname + ' 올린 것 되돌리기'; delete u.dataset.sure; u.classList.remove('sure'); u.querySelector('span').textContent = '방금 올린 것 되돌리기'; }
+    if ($('undoup') && !isNew) { $('undoup').classList.add('hidden'); delete $('undoup').dataset.ufile; }
+    if ($('undoup') && isNew) { const u = $('undoup'); u.classList.remove('hidden'); u.dataset.ufile = upDay + '|' + slot + '|' + fid; u.title = fname + ' 올린 것 되돌리기'; delete u.dataset.sure; u.classList.remove('sure'); u.querySelector('span').textContent = '방금 올린 것 되돌리기'; }
     if (edRestoreFromStore()) { runProcess(); msg.textContent += ' · 예전에 직접 고친 것도 다시 적용했어요'; }
     renderHist();
   } catch (e) { if (old) throw e; msg.className = 'msg err'; msg.textContent = '기록 저장 실패: ' + (e.message || e.code); }
@@ -12901,7 +12940,12 @@ function groupOf(name) {
 }
 const gramOf = o => { const m = String(o).match(/(\d+(?:\.\d+)?)\s*g\b/i); return m ? Number(m[1]) : null; };
 const fmtG = g => g >= 1000 ? (Math.round(g / 100) / 10).toLocaleString() + 'kg' : g + 'g';
-let sumSel = null, sumMonth = null, sumSlot = null;
+let sumSel = null, sumMonth = null, sumSlot = null, sumPart = '';   // sumPart = 불러온 차례(파일 번호) · 빈칸 = 합산
+const sumPartL = () => sumSel && sumSlot && sumSlot !== 'all' ? uplParts(sumSel, sumSlot) : [];
+function sumKey() { if (sumPart && !sumPartL().some(p => p.id === sumPart)) sumPart = ''; return (sumSlot || 'all') + (sumPart ? '#' + sumPart : ''); }
+const sumPartTm = at => { const d = new Date(at); return isNaN(d) ? '' : `<span class="nw">${d.getMonth() + 1}월 ${d.getDate()}일(${WDK[d.getDay()]})</span> <span class="nw">${pad2(d.getHours())}:${pad2(d.getMinutes())}</span>`; };
+const sumPartNm = () => { const i = sumPartL().findIndex(p => p.id === sumPart); return i < 0 ? '' : (i + 1) + '차'; };
+const sumPartHtml = L => `<div class="spl" role="group" aria-label="불러온 차례">${L.map((p, i) => `<button type="button" data-spart="${esc(p.id)}" class="${sumPart === p.id ? 'on' : ''}" aria-pressed="${sumPart === p.id}"><b>${i + 1}차</b><span>${sumPartTm(p.at)}</span><em>${p.n}건</em></button>`).join('')}</div>`;
 // 📅 다른 날 헷갈리지 않게: 달력은 평소 접어 두고(아이콘 버튼으로 펼치기), 다른 날을 보면 주황 테두리 + 안내 띠, 2분 뒤 · 탭을 다시 열면 오늘로
 let sumCalOpen = false, sumPastAt = 0, sumPastTm = null; const SUM_PAST_MS = 120e3;
 // 지금 일하는 날 = 오늘 정리한 게 있으면 오늘, 없으면(주말 등) 가장 최근 정리한 날 → 재고 · 새 주문 · 오프라인 판매 ＋가 나와요 (사용자 요청 2026-12-05)
@@ -12927,20 +12971,23 @@ function renderSum() {
   const b = (sumSel && upl[sumSel]) || {};
   if (!sumSlot || (sumSlot !== 'all' && !b[sumSlot])) sumSlot = sumSel ? latestSlot(sumSel) : 'all';
   const tm = iso => new Date(iso).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+  const SK = sumKey(), PL = sumPartL();
   $('sslot').innerHTML = sumSel ? [['am', '오전'], ['pm', '오후'], ['all', '하루 전체']].map(([k, l]) => {
     const has = k === 'all' || b[k], n = has ? uplOrders(sumSel, k) : 0;
     const sp = has && sumSel && shopIn(sumSel, k) ? shopDay(sumSel).filter(x => x.re).reduce((a, x) => a + x.q, 0) : 0;
+    if (sumSlot === k && PL.length) return `<div class="spg"><button type="button" data-sslot="${k}" class="spt${sumPart ? '' : ' on'}" aria-pressed="${!sumPart}"><span>${l} 합산${sp ? ' <span class="nw">오프라인 +' + sp + '</span>' : ''}</span><b>${n}건</b></button>${sumPartHtml(PL)}</div>`;
     return `<button data-sslot="${k}" class="${sumSlot === k ? 'on' : ''}" ${has ? '' : 'disabled'}><b>${l}</b><span>${has ? n + '건' + (k !== 'all' ? ' · ' + tm(b[k].at) : '') + (sp ? ' · 오프라인 +' + sp : '') : '업로드 없음'}</span></button>`;
   }).join('') : '';
   $('sumshare').innerHTML = sumSel ? shareBtns('sum') : '';
   const del = $('sdel'); del.classList.toggle('hidden', !sumSel); delete del.dataset.sure; del.classList.remove('danger'); del.innerHTML = IC.trash; del.title = sumSel ? fmtDay(sumSel) + ' 기록 지우기' : '';
   renderUFiles(); renderTrash();
-  const res = sumSel ? uplResult(sumSel, sumSlot) : null;
-  let live = null; if (res && sumIsCur() && ostOn()) { incEnsure(); sumLiveTick(); try { live = sumLiveCalc(sumSel, sumSlot); } catch (e) { live = null; } }
+  $('sslot').style.gridTemplateColumns = PL.length ? ['am', 'pm', 'all'].map(k => k === sumSlot ? 'minmax(0,2.4fr)' : 'minmax(0,1fr)').join(' ') : '';
+  const res = sumSel ? uplResult(sumSel, SK) : null;
+  let live = null; if (res && sumIsCur() && ostOn()) { incEnsure(); sumLiveTick(); try { live = sumLiveCalc(sumSel, SK); } catch (e) { live = null; } }
   const liveErr = res && !live && sumIsCur() && ostOn() && incErr ? `<div class="sumlive"><span>⚠ 새 주문을 못 불러왔어요: ${esc(incErr)}</span>${sumReBtn()}</div>` : '';
   const pastBar = past ? (() => { const l = sumPastLeft(); return `<div class="sumpastbar" role="status"><span class="ic" aria-hidden="true">⚠️</span><div><b>지금 ${esc(fmtDay(sumSel))} 기록을 보고 있어요</b><span>오늘 작업할 양이 아니에요 · <b id="sumpastleft">${sumPastTxt(l)}</b> 뒤 저절로 오늘로 돌아가요</span></div></div>`; })() : '';
   sumCalPark();
-  body.innerHTML = res ? pastBar + liveErr + sumTable(res.sheet3, live, { day: sumSel, slot: sumSlot, can: sumIsCur() && !past }) : '<div class="card sumempty">' + (sumSel ? '이 날 기록을 지금 규칙으로 정리하지 못했어요.' : '정리 탭에서 원본 엑셀을 올리면 날짜별로 저장돼요.<br>달력에서 날짜를 누르면 그날 집계가 나와요.') + '</div>';
+  body.innerHTML = res ? pastBar + liveErr + sumTable(res.sheet3, live, { day: sumSel, slot: SK, can: sumIsCur() && !past }) : '<div class="card sumempty">' + (sumSel ? '이 날 기록을 지금 규칙으로 정리하지 못했어요.' : '정리 탭에서 원본 엑셀을 올리면 날짜별로 저장돼요.<br>달력에서 날짜를 누르면 그날 집계가 나와요.') + '</div>';
   sumCalPlace();
 }
 // 작은 달력 버튼 · 펼친 달력 = 오프라인 판매 줄 맨 앞 · 그 바로 아래 (표가 없으면 오전 · 오후 줄에 그대로)
@@ -12956,7 +13003,7 @@ function renderUFiles() {
   box.classList.remove('hidden');
   mfoldInit(box, 'ufiles'); box.innerHTML = `<div class="uf-h" data-mfold="ufiles"><b class="tipt">올린 파일 <small>${list.length}개</small><button type="button" class="tipi iczno" aria-label="설명 보기" data-tip="지울 파일을 골라요">!</button></b></div><div class="uf-list">` + list.map(f => {
     const k = f.slot + '|' + f.id;
-    return `<label class="uf ${ufPick.has(k) ? 'on' : ''}"><input type="checkbox" data-ufile="${esc(k)}" ${ufPick.has(k) ? 'checked' : ''}><span class="uf-slot ${f.old ? 'old' : f.slot}">${f.old ? '예전' : f.slot === 'am' ? '오전' : '오후'}</span><span class="uf-nm"><b>${esc(f.name || '파일')}</b><small>${esc(tm(f.at))}${f.n ? ' · 주문 ' + f.n + '건' : ''}${f.lines ? ' · ' + f.lines + '줄' : ''}</small></span></label>`;
+    return `<label class="uf ${ufPick.has(k) ? 'on' : ''}"><input type="checkbox" data-ufile="${esc(k)}" ${ufPick.has(k) ? 'checked' : ''}><span class="uf-slot ${f.old ? 'old' : f.slot}">${f.old ? '예전' : f.slot === 'am' ? '오전' : '오후'}${(i => i < 0 ? '' : ' ' + (i + 1) + '차')(uplParts(sumSel, f.slot).findIndex(p => p.id === f.id))}</span><span class="uf-nm"><b>${esc(f.name || '파일')}</b><small>${esc(tm(f.at))}${f.n ? ' · 주문 ' + f.n + '건' : ''}${f.lines ? ' · ' + f.lines + '줄' : ''}</small></span></label>`;
   }).join('') + `</div><div class="uf-act"><span class="msg" id="ufmsg"></span><button class="btn uf-del" id="ufdel" type="button" ${ufPick.size ? '' : 'disabled'}>${IC.trash}<span>${ufPick.size ? '고른 파일 ' + ufPick.size + '개 지우기' : '지울 파일을 골라 주세요'}</span></button></div>`;
 }
 document.addEventListener('change', e => { const c = e.target.closest('[data-ufile]'); if (!c) return; if (c.checked) ufPick.add(c.dataset.ufile); else ufPick.delete(c.dataset.ufile); renderUFiles(); });
@@ -13069,9 +13116,10 @@ function renderSumCal() {
 }
 document.addEventListener('click', e => {
   if (e.target.closest && e.target.closest('#scaltog')) { sumCalOpen = !sumCalOpen; renderSum(); return; }
-  const t = e.target.closest('[data-snav2],[data-sday],[data-sslot],#sdel'); if (!t) return;
+  const t = e.target.closest('[data-snav2],[data-sday],[data-sslot],[data-spart],#sdel'); if (!t) return;
   if (t.id !== 'sdel') $('sdelmsg').textContent = '';
-  if (t.dataset.sslot) { sumSlot = t.dataset.sslot; renderSum(); return; }
+  if (t.dataset.spart !== undefined) { sumPart = t.dataset.spart; renderSum(); return; }
+  if (t.dataset.sslot) { sumSlot = t.dataset.sslot; sumPart = ''; renderSum(); return; }
   if (t.id === 'sdel') {
     if (!confirmTap(t, sumSel, '한 번 더 누르면 ' + fmtDay(sumSel) + ' 집계 기록이 지워져요')) return;
     const d = sumSel;
@@ -13110,8 +13158,8 @@ function sumKeyFn() { const today = isoDate(new Date()); let comp = { items: [] 
   const keyOf = (n, o, q) => { const out = []; stkRowUse({ p: n, op: o, q, n: '' }, today).forEach(([n2, o2, q2]) => { const u = { key: stkK(stkBase(n2, o2)), n: n2, o: o2, g: gramOf(o2), q: q2 }, to = alias(u) || claim(u), x = to ? byKey.get(to) : null;
     if (x && x.rec) out.push([x.key, x.urule ? stkUnitAmt(x.urule, u) : stkIsW(x.unit) ? (u.g === null ? 0 : u.g * u.q) : u.q]); else out.push([null, 0]); }); return out; };
   return { byKey, keyOf }; }
-function sumLiveCalc(day, slot) {
-  if (!incD) return null;
+function sumLiveCalc(day, slotP) {
+  if (!incD) return null; const slot = String(slotP).split('#')[0];
   const done = new Set(); Object.keys(upl).filter(d => d >= isoDate(new Date(Date.now() - 7 * 864e5)) || d === day).forEach(d => ['am', 'pm'].forEach(sl => ((upl[d][sl] && upl[d][sl].rows) || []).forEach(x => { if (x.o) done.add(String(x.o)); })));
   qkList().forEach(x => done.add(x.o));   // 🛵 퀵으로 나간 주문은 새 주문으로 세지 않아요
   const rows = [HIST_HEAD], today = isoDate(new Date()); let nOrd = 0;
@@ -13119,6 +13167,10 @@ function sumLiveCalc(day, slot) {
   let sh3 = []; try { sh3 = rows.length > 1 ? CORE.process(rows, rules, { regions: {}, places: {} }).sheet3.slice(1) : []; } catch (e) { sh3 = []; }
   const { byKey, keyOf } = sumKeyFn();
   const ded = new Map(); byKey.forEach(x => { let v = 0; x.batches.forEach(b => { if (b.day === day && (slot === 'all' || b.slot === slot)) v += b.q; }); ded.set(x.key, v); });
+  if (slotP !== slot) {   // 차례를 나눠 볼 때: 1차를 하고 남은 양 = 2차의 재고 · 새 주문은 맨 나중 차례에서만 빼요 (맨 나중 차례의 남은 재고 = 합산의 남은 재고)
+    const PL = uplParts(day, slot), pi = PL.findIndex(p => slotP === slot + '#' + p.id);
+    PL.slice(0, Math.max(0, pi)).forEach(p => { const r = uplResult(day, slot + '#' + p.id); if (r) r.sheet3.slice(1).forEach(([n, o, q]) => keyOf(String(n || ''), o || '', Number(q) || 0).forEach(([k, a]) => { if (k) ded.set(k, (ded.get(k) || 0) - a); })); });
+    if (pi < PL.length - 1) sh3 = []; }
   const newQ = new Map(); sh3.forEach(([n, o, q]) => { const k = String(n ?? '').trim() + '\u0001' + String(o ?? '').trim(); newQ.set(k, (newQ.get(k) || 0) + (Number(q) || 0)); });
   return { byKey, keyOf, ded, newQ, nOrd, at: incD.at };
 }
@@ -13157,7 +13209,7 @@ const shopKs = x => (x.ks || []).map(e => Array.isArray(e) ? e : [e && e.k, e &&
 const shopDoc = () => { const r = stock[SHOP_ID]; return r && r.kind === 'shopsale' ? r : { kind: 'shopsale', name: '__shopsale', list: [] }; };
 const shopDay = d => (shopDoc().list || []).filter(x => x.day === d && !x.undo);
 const shopSlotOf = d => ((upl[d] || {}).pm ? 'pm' : 'am');
-const shopIn = (d, sl) => sl === 'all' || sl === shopSlotOf(d);
+const shopIn = (d, sl) => { const [s, p] = String(sl).split('#'); if (s !== 'all' && s !== shopSlotOf(d)) return false; if (!p) return true; const L = uplParts(d, s); return !!L.length && L[L.length - 1].id === p; };   // 차례를 나눠 볼 때는 맨 나중 차례에
 const shopRk = (n, o) => String(n ?? '').trim() + '\u0001' + String(o ?? '').trim();
 let shopOpen = '', shopQn = 1, shopHow = 're', shopBusy = false;
 function sumTable(sheet3, L, sh) {
@@ -16271,8 +16323,8 @@ async function tblCanvas(spec) {
 }
 const tblBlob = cv => new Promise(r => cv.toBlob(r, 'image/png'));
 function tblSum() {
-  const d = sumSel, slot = sumSlot || 'all', res = d ? uplResult(d, slot) : null;
-  const sub = d ? fmtDay(d) + ' · ' + ({ am: '오전', pm: '오후', all: '하루 전체' }[slot] || '') + (d ? '   ·   주문 ' + uplOrders(d, slot) + '건' : '') : '';
+  const d = sumSel, slot = sumSlot || 'all', SK = sumKey(), res = d ? uplResult(d, SK) : null;
+  const sub = d ? fmtDay(d) + ' · ' + ({ am: '오전', pm: '오후', all: '하루 전체' }[slot] || '') + (sumPart ? ' ' + sumPartNm() : '') + (d ? '   ·   주문 ' + uplOrders(d, SK) + '건' : '') : '';
   if (!res) return { title: '허브아이 집계 보기', sub, sections: [{ cols: [['내용', 'l']], rows: [{ cells: ['기록 없음'] }] }] };
   const groups = new Map();
   res.sheet3.slice(1).forEach(([nm, opt, q]) => { const name = String(nm || ''), g = groupOf(name); if (!groups.has(g)) groups.set(g, []); groups.get(g).push({ name, opt: opt || '', qty: Number(q) || 0 }); });
@@ -19324,6 +19376,9 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 바뀐 기능 알림 = H5_NEWS (사이트를 바꿀 때마다 맨 앞에 더해요) · 기능 설명서 = docs/ai_guide.md를 읽어 그대로 보여요
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
+  { id: '2026-12-28', items: [
+    { tab: 'sum', t: '두 번 불러온 주문을 따로 볼 수 있어요', d: '일요일에 월요일 주문을 미리 불러온 날처럼 같은 오전(오후)을 여러 번 불러오면, 집계 보기에 1차 · 2차가 불러온 날짜와 함께 나와요. 1차나 2차를 누르면 그때 새로 들어온 주문만 집계돼요. 합산은 그대로이고, 컴퓨터는 [오전 합산], 휴대폰은 [오전]을 누르면 돌아와요. 1차를 하고 남은 재고가 2차의 재고로 이어져요. 한 번만 불러온 날에는 안 나와요. [방금 올린 것 되돌리기]는 마지막에 새로 들어온 주문만 빼요.', q: '집계 보기' },
+  ] },
   { id: '2026-12-27', items: [
     { tab: 'run', t: '지난 주문 표도 달력에서 봐요', d: '정리 › 결과 · 내려받기의 [카톡 · 농장] 아래에 달력이 생겼어요 (휴대폰은 달력 버튼). 점이 있는 날을 누르면 그날 오전 · 오후에 불러온 주문 표가 나와요. 달력 밑에서 이름 · 주문번호로 찾을 수 있고, 관리자는 어느 기기에서나 보여요. 30일이 지나면 저절로 지워져요.', q: '지난 주문 표' },
     { tab: 'run', t: '다른 기기 주문을 고쳐도 맞는 기록에 적혀요', d: '다른 기기에서 불러온 주문이 이 기기에 저절로 맞춰진 뒤 표에서 고치거나 지우면, 전에 보던 주문의 기록에 잘못 적히던 것을 고쳤어요. 이제 지금 보이는 주문의 기록 · 집계 · 재고에 맞게 적혀요.', q: '주문 표' },
@@ -19546,7 +19601,7 @@ const HP_TOUR = {
     ['#wxcal', '배송일 · 포장', '지역마다 날씨에 맞는 포장 방법이 칸 색으로 보여요'],
     ['#invcard', '송장 등록', '택배사 송장 파일을 올리면 카페24에 넣을 파일을 만들어요 · 달력 버튼을 누르면 30일 동안 올린 송장을 볼 수 있어요']],
   sum: [['#sumost', '주문 처리 현황', '칸을 누르면 그 상태 주문 목록이 열려요'],
-    ['#sumslot', '오전 · 오후 · 하루 전체', '어느 묶음의 집계를 볼지 골라요'],
+    ['#sumslot', '오전 · 오후 · 하루 전체', '어느 묶음의 집계를 볼지 골라요. 같은 시간대를 여러 번 불러왔으면 1차 · 2차로 따로 볼 수 있어요'],
     ['#sumbody', '주문 집계 표', '품목마다 작업할 양 · 재고 · 새 주문 · 남은 재고를 한 줄로 봐요']],
   stock: [['nav.subtabs[data-subfor=stock]', '재고 작은 메뉴', '현재 재고 · 판매 같은 칸을 골라요'],
     ['.sgx-mode', '입고 · 반송 · 폐기', '하나를 누르면 표에 수량 칸이 생겨요. 다 적고 [완료]를 눌러야 재고에 반영돼요', 1],
@@ -23145,7 +23200,7 @@ html.dark body.mbx-on{--tg:#1b3227;--cg:#6fd09b;--tb:#1c2b40;--cb:#8dbcf7;--to:#
 .n-day{display:flex;align-items:center;gap:4px;margin:0 -8px 8px}.n-day>button{width:44px;height:48px;display:grid;place-items:center;color:var(--mute)}.n-day .d{flex:1;width:auto;text-align:center}.n-day b{color:var(--ink);display:block;font-size:18px}.n-day small{font-size:14px;color:var(--mute)}
 .n-ld{display:flex!important;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 14px 10px 16px!important;border-radius:14px;background:var(--fld)!important;margin-bottom:8px}.n-ld .go{flex:none;min-height:40px;padding:0 16px;border-radius:12px;background:var(--gr);color:#fff;font-size:15px;font-weight:600;display:grid;place-items:center;white-space:nowrap}.n-ld .rr svg{width:19px;height:19px;color:var(--mute)}.n-ld:disabled{opacity:.6}
 /* 집계 */
-.n-sg{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}.n-sg h3{font-size:17px;min-width:0}.n-sg span{flex:none;display:flex;gap:10px;align-items:baseline}.n-sg small{font-size:14px;color:var(--mute);font-weight:500}.n-sg b{font-size:15px}
+.n-sg{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}.n-sg h3{font-size:17px;min-width:0}.n-sg h3{white-space:nowrap}.n-sg span{flex:0 1 auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 10px;align-items:baseline}.n-sg :is(small,b){white-space:nowrap}.n-sg small{font-size:14px;color:var(--mute);font-weight:500}.n-sg b{font-size:15px}
 .n-sr{display:flex!important;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0!important}.n-sr .q{flex:none;font-size:26px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}.n-sr.z .q{color:var(--mute);opacity:.5}.n-sr small u+u::before{content:'·';margin:0 6px;color:var(--mute)}.n-sr .nw_{color:var(--co);font-weight:600}.n-sr .sh{color:var(--cp);font-weight:600}.n-sr:disabled{color:inherit}
 /* 재고 */
 .n-sk{display:flex!important;align-items:center;gap:12px;width:100%;min-height:64px;padding:9px 0!important}.n-sk .dot{width:8px;height:8px;border-radius:50%;background:var(--gr2);opacity:.75}.n-sk.red .dot{background:var(--cr);opacity:1}.n-sk.or .dot{background:var(--co);opacity:1}.n-sk .n-va b{font-size:18px;letter-spacing:-.4px}.n-sk .p u{display:inline-block;margin:3px 5px 0 0;padding:2px 8px;border-radius:7px;font-size:13.5px;font-weight:600;background:var(--tg);color:var(--cg);white-space:nowrap}#mbx .k-ret{background:var(--tr);color:var(--cr)}#mbx .k-wst{background:var(--fld);color:var(--mute)}#mbx .k-adj{background:var(--tb);color:var(--cb)}#mbx :is(.k-po,.k-fu){background:var(--tp);color:var(--cp)}
@@ -23670,9 +23725,9 @@ function nRun(A) { const R = runD(), L = runRows(A), ost = nOst(RO_K), rx = L.fi
   return `<header class="l-top"><h1>정리</h1></header>${mbSubBar(A)}${ost}<div class="l-hd"><h2>주문 불러오기</h2></div><section class="n-card">${nDay(R)}<div class="l-two">${R.P.map(p => `<button type="button" class="${p.c !== null ? 'ok' : ''}" data-ldgo="${p.k}" ${R.busy ? 'disabled' : ''}><i>${mbI(p.c !== null ? 'ck' : 'load')}</i><b>${p.n} 불러오기</b><small>${p.c !== null ? `${nf(p.c)}건 · ${p.at}` : p.w}</small></button>`).join('')}</div>${nMsg(R)}${upRow()}</section><div class="l-hd"><h2>결과 · 내려받기</h2></div><section class="n-card">${rx.map(rRow).join('')}</section>${ot.length ? `<div class="l-hd"><h2>보내기</h2></div><section class="n-card">${ot.map(rRow).join('')}</section>` : ''}`; }
 /* ---- 집계 ---- */
 function sumD() { const keys = Object.keys(upl).sort(); if (!sumSel || !upl[sumSel]) sumSel = keys[keys.length - 1] || null; if (!sumSel) return null; const b = upl[sumSel] || {}; if (!sumSlot || (sumSlot !== 'all' && !b[sumSlot])) sumSlot = latestSlot(sumSel);
-  const home = sumHome(), past = !!(home && sumSel !== home), res = uplResult(sumSel, sumSlot), can = sumIsCur() && !past; let L = null; if (res && sumIsCur() && ostOn()) { incEnsure(); L = try_(() => sumLiveCalc(sumSel, sumSlot), null); } if (!res) return { bad: 1, past, G: [], sales: [] };
+  const home = sumHome(), past = !!(home && sumSel !== home), SK = sumKey(), res = uplResult(sumSel, SK), can = sumIsCur() && !past; let L = null; if (res && sumIsCur() && ostOn()) { incEnsure(); L = try_(() => sumLiveCalc(sumSel, SK), null); } if (!res) return { bad: 1, past, G: [], sales: [] };
   const G = new Map(), rk = i => shopRk(i.name, i.opt), put = (n, o, q, f) => { const g = groupOf(n); if (!G.has(g)) G.set(g, []); G.get(g).push(Object.assign({ name: n, opt: o, qty: q }, f)); }; res.sheet3.slice(1).forEach(r => put(String(r[0] || ''), r[1] || '', Number(r[2]) || 0)); const seen = new Set(); G.forEach(a => a.forEach(i => seen.add(rk(i)))); const only = k => { if (seen.has(k)) return; seen.add(k); const [n, o] = k.split('\u0001'); put(n, o, 0); };
-  if (L) L.newQ.forEach((q, k) => only(k)); const sales = shopDay(sumSel), shQ = new Map(); if (shopIn(sumSel, sumSlot)) sales.forEach(x => { if (x.re) { const k = shopRk(x.n, x.o); shQ.set(k, (shQ.get(k) || 0) + x.q); only(k); } });
+  if (L) L.newQ.forEach((q, k) => only(k)); const sales = shopDay(sumSel), shQ = new Map(); if (shopIn(sumSel, SK)) sales.forEach(x => { if (x.re) { const k = shopRk(x.n, x.o); shQ.set(k, (shQ.get(k) || 0) + x.q); only(k); } });
   const work = new Map(), nw = new Map(), ad = (M, a) => a.forEach(([k, v]) => { if (k) M.set(k, (M.get(k) || 0) + v); }); let all = 0;
   G.forEach(a => a.forEach(i => { i.sh = shQ.get(rk(i)) || 0; i.nw = L ? L.newQ.get(rk(i)) || 0 : 0; i.w = i.qty + i.sh; all += i.w; if (!L) return; const W = i.qty ? L.keyOf(i.name, i.opt, i.qty) : [], N = i.nw ? L.keyOf(i.name, i.opt, i.nw) : [], ks = new Set(W.concat(N).map(z => z[0])); i.key = ks.size === 1 && !ks.has(null) ? [...ks][0] : ks.size ? null : (L.keyOf(i.name, i.opt, 1)[0] || [null])[0]; ad(work, W); ad(nw, N); }));
   const stk = k => { const x = k && L && L.byKey.get(k); if (!x) return null; const st = (x.cur || 0) + (L.ded.get(x.key) || 0), l = st - (work.get(x.key) || 0) - (nw.get(x.key) || 0), r = v => stkIsW(x.unit) ? Math.round(v) : Math.round(v * 100) / 100; return { st: stkShow(x.unit, r(st)), l: l < 0 ? stkShow(x.unit, r(-l)) + ' 부족' : stkShow(x.unit, r(l)) + ' 남음', bad: l < 0 }; };
@@ -23686,7 +23741,7 @@ function nSum(A) { const D = sumD(); if (!D) return ('<header class="l-top"><h1>
   const row = i => { const s = sSub(i); return `<button type="button" class="n-sr${i.w ? '' : ' z'}" ${D.can ? `data-mbshop="${esc(i.k)}"` : 'disabled'}><span class="n-tx"><b>${esc(i.lb)}</b>${s ? `<small>${s}</small>` : ''}</span><b class="q">${nf(i.w)}</b></button>`; };
   const gh = g => { const s = g.stk; return `<div class="n-sg"><h3>${esc(g.g)}</h3><span>${s ? `<small class="${s.bad ? 'red' : ''}">${esc(s.l)}</small>` : ''}${g.a.length > 1 ? `<b>${nf(g.tot)}${g.gr ? `<small> · ${fmtG(g.gr)}</small>` : ''}</b>` : ''}</span></div>`; };
   const list = D.G.map(g => `<div class="l-sh">${gh(g)}</div><section class="n-card">${g.a.map(row).join('')}</section>`).join('');
-  const db = `<button type="button" class="n-ib" data-mbcal="sum" aria-label="날짜 고르기">${mbI('cal')}</button>`, slot = `<div class="n-seg" role="tablist">${sSlots(D)}</div>`, O = nOst(typeof SO_K !== 'undefined' ? SO_K : ['N00', 'N10', 'N22', 'N20', 'N21']);
+  const db = `<button type="button" class="n-ib" data-mbcal="sum" aria-label="날짜 고르기">${mbI('cal')}</button>`, PL = sumPartL(), slot = `<div class="n-seg n-slt" role="tablist">${sSlots(D)}</div>` + (PL.length ? `<div class="n-spt">${sumPartHtml(PL)}</div>` : ''), O = nOst(typeof SO_K !== 'undefined' ? SO_K : ['N00', 'N10', 'N22', 'N20', 'N21']);
   return `<header class="l-top"><small>${dL(sumSel)}</small><h1>집계</h1>${tools([['cal', '날짜 고르기', 'data-mbcal="sum"'], ['share', '집계표 이미지 복사', 'data-mbclk="#sumshare [data-share]"'], ['file', '올린 파일 · 지운 파일', 'data-mbact="sumfile"']])}</header>${mbSubBar(A)}${O}${slot}${past}${sh ? `<section class="n-card">${sh}</section>` : ''}${list}`; }
 /* ---- 재고 ---- */
 const futT = ({ j, r }) => `<u class="k-fu"><span class="nw">${esc(poFutLab(j.due))}</span> <span>${r.ex ? esc(r.key) + ' ' + esc(poItTxt(r)) : '+' + esc(poItTxt(r))}</span></u>`;
