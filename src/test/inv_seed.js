@@ -15,3 +15,12 @@ window.ivhSeed = async () => {
     M.set('a' + i, { id: 'a' + i, day: isoDate(d), at: d.toISOString(), name: i ? '출력자료등록_' + i + '.xlsx' : '아주긴이름의출력자료등록파일_합포리스트_오전오후모두_최종.xlsx', sig: 's' + i, H: C.raw, tc: C.track, nc: C.name, ac: C.addr, oc: C.order, pc: C.phones, rows: B.map(r => C.raw.map((_, k) => String(r[k] ?? ''))), o: B.map((_, k) => k % 7 === 3 ? '' : '20260101-' + String(k).padStart(7, '0')) }); }
   await ivhShow(true);
 };
+
+// 지난 주문 표 달력 (2026-12-27): 날마다 오전 + 오늘 세 장 (카톡 · 서비스 줄 · 긴 글) · 메모리에만
+window.othSeed = async () => {
+  const M = new Map(); ivhTx = async (m, fn) => { let o; fn({ getAll: () => (o = { result: [...M.values()] }), put: (v, k) => (M.set(k, v), o = {}), delete: k => (M.delete(k), o = {}) }); return o && o.result; };
+  const H = ['주문상품명', '옵션', '수량', '수령인', '예보기온(최저/최고)', '주소', '비고', '주문번호', '발주일', '포장방법', '우편번호', '핸드폰', '주문자'];
+  for (let i = 0; i < 14; i++) { const d = new Date(); d.setDate(d.getDate() - Math.max(0, i - 2) * 2); d.setHours(9 + i % 3 * 4, 10 + i, 0, 0); const day = isoDate(d), n = 8 + i, R = Array.from({ length: n }, (_, k) => k), nm = k => '예시손님' + k + (k === 3 ? '아주긴이름의비스트로본점' : '');
+    M.set('o' + i, { id: 'o' + i, day, at: d.toISOString(), slot: i % 2 ? 'pm' : 'am', api: i ? 1 : 0, name: i ? '카페24' : '아주긴이름의주문엑셀파일_오전오후모두합친것_최종의최종본', H, rows: R.map(k => [k % 3 ? '로즈마리 생잎' : '식용꽃 혼합 색지정 분홍 · 노랑 · 보라 골고루', '용량=100g', String(1 + k % 4), nm(k), '-4° / 6°', '서울특별시 강남구 예시대로 ' + (k + 1) + ', 견본빌딩 지하 1층 예시식당 (예시동)', '문 앞에 놓아 주세요', '20260101-' + String(k >> 1).padStart(7, '0'), day, '두껍게', '06000', '0500-0000-00' + String(k).padStart(2, '0'), nm(k)]), k: R.map(String), t: R.map(k => k === n - 1 ? 'k' : k === n - 2 ? 's' : '') }); }
+  await othCalShow(true); othSel = othL[0].day; othF = othL[0].id; othShow(true);
+};

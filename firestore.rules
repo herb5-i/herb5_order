@@ -99,6 +99,17 @@ service cloud.firestore {
         && request.resource.data.d.size() < 1000000
         && request.resource.data.up == request.time;
     }
+    // 지난 주문 표 (30일): 받는 분 이름 · 전화 · 주소가 있어서 관리자 · 서버관리자만 보고 쓸 수 있어요
+    match /ordertabs/{id} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && id.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]{4,20}$')
+        && request.resource.data.keys().hasOnly(['day', 'at', 'name', 'd', 'up'])
+        && request.resource.data.day == id[0:10]
+        && request.resource.data.d is string
+        && request.resource.data.d.size() < 1000000
+        && request.resource.data.up == request.time;
+    }
     // 재고 관리: 모두 보고 고칠 수 있어요 (지우기는 '품목 지우기'로 숨김 처리, 완전히 지우기는 관리자만)
     match /stock/{id} {
       allow read: if canUse();

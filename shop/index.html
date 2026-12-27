@@ -1792,7 +1792,7 @@ html.dark .rx-rail button.on{background:rgba(95,179,122,.14)}html.dark .rx-rail 
 .rx-p #out>#stats{display:none}
 .rx-ph{display:none;margin:6px 0}
 .rx-p #out.hidden+.rx-ph{display:block}
-.rxbox:has(#out.hidden) .rx-act{display:none}
+.rxbox:is(.oth-on,:has(#out.hidden)) .rx-act>:not(#ordcal){display:none!important}
 .rxbox:has(#nscard.ns-off) [data-rx=n]{display:none}
 .rx-rail button.rx-off{display:none}
 /* 엑셀 설정 (사용자 요청 2026-12-24): 주문 표를 누르면 바로 아래에 나와요 · 비고에 넣는 문장 + 지역마다 더 넣는 문장 */
@@ -1992,11 +1992,21 @@ html.dark .invset .msg code{background:rgba(255,255,255,.08)}html.dark .inv-warn
 .ivh-h{display:flex;align-items:center;justify-content:space-between}.ivh-h b{font-size:14.5px}.ivh-h button{width:36px;height:34px;padding:0;border:0;border-radius:10px;background:none;color:var(--ink);font-size:20px;line-height:1}.ivh-h button:disabled{opacity:.25;cursor:default}
 .ivh-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-variant-numeric:tabular-nums}.ivh-g .w{font-size:12px;color:var(--mute);padding:4px 0}.ivh-g .sun:not(.on){color:#c0453b}.ivh-g .sat:not(.on){color:#2f6aa8}html.dark .ivh-g .sun:not(.on){color:#ff9a86}html.dark .ivh-g .sat:not(.on){color:#8dbcf0}
 .ivh-g .d{position:relative;height:32px;padding:0 0 4px;border:0;border-radius:9px;background:none;color:var(--ink);font-size:13.5px}.ivh-g .d:disabled{opacity:.3;cursor:default}.ivh-g .d.has{font-weight:800}.ivh-g .d.has::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}.ivh-g .d.tdy{box-shadow:inset 0 0 0 1px var(--line)}.ivh-g .d:not(:disabled):not(.on):hover{background:var(--acc-soft,#eef3ec)}.ivh-g .d.on{background:var(--acc);color:#fff}.ivh-g .d.on.has::after{background:#fff}html.dark .ivh-g .d.on{color:#10130f}html.dark .ivh-g .d.on.has::after{background:#10130f}
-#ivh-l{max-height:270px;overflow:auto;scrollbar-width:none;margin-top:8px}#ivh-l:empty{display:none}
+.ivh-l{max-height:270px;overflow:auto;scrollbar-width:none;margin-top:8px}.ivh-l:empty{display:none}.ivh-f small{font-weight:400;color:var(--mute)}
 .ivh-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;align-items:baseline;width:100%;min-height:46px;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left;font-size:13.5px}.ivh-f:hover{background:var(--acc-soft,#eef3ec)}.ivh-f.on{background:var(--acc-soft,#eef3ec);box-shadow:inset 3px 0 0 var(--acc)}.ivh-f b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ivh-f em{grid-column:2;font-style:normal;font-size:12.5px;color:var(--mute);white-space:nowrap}.ivh-f span{grid-row:2;grid-column:1/3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 .ivh-n:empty{display:none}.ivh-n{margin:8px 4px;font-size:13px;color:var(--mute)}.ivh-em{display:grid;place-content:center;gap:4px;min-height:240px;margin:0;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--mute);font-size:14.5px;padding:16px}.ivh-em small{font-size:13px}
 .ivh-th{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-height:40px;margin-bottom:6px;align-content:center;font-size:14px}.ivh-th b{font-size:15px}.ivh-th span{font-variant-numeric:tabular-nums}.ivh-th i{font-style:normal;color:#b3402b}html.dark .ivh-th i{color:#ff9a86}.ivh-th small{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
 .inv-xl.inv-xl .ivh-hit td{background:#fff3c4}html.dark .inv-xl.inv-xl .ivh-hit td{background:#4a3f17}.inv-xl td.us i.no{color:#b3402b}html.dark .inv-xl td.us i.no{color:#ff9a86}
+html.dark :is(.ivh-f:hover,.ivh-f.on,.ivh-g .d:not(:disabled):not(.on):hover){background:rgba(95,179,122,.16)}
+/* 지난 주문 표 달력 (사용자 요청 2026-12-27 '주문표도 똑같이') — 모양은 지난 송장(.ivh-*)과 같이 써요 */
+#oth-t{container-type:inline-size}.rxbox:not(.oth-on) #oth-t{display:none}.rxbox.oth-on :is(#out,.rx-ph,#mb-em){display:none!important}
+.rx-left{min-width:0;position:sticky;top:12px}.rxbox.oth-cal .rx{grid-template-columns:216px minmax(0,1fr)}.rxbox:not(.oth-cal) #othbox{display:none}#othbox{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+#othbox button{font-family:inherit;cursor:pointer;box-sizing:border-box}#othbox button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}#othbox .ivh-l{max-height:max(160px,min(270px,calc(100vh - 610px)))}
+.oth-bk{margin-left:auto;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--acc);background:none;border:1px solid var(--line);border-radius:10px;min-height:36px;padding:0 12px;cursor:pointer;white-space:nowrap}.oth-bk:hover{border-color:var(--acc)}
+.rx-act #ordcal{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:12px}#ordcal svg{width:19px;height:19px}.rxbox.oth-cal .rx-act #ordcal{border-color:var(--acc)!important;color:var(--acc)!important}
+@container (max-width:760px){.rxbox.oth-cal .rx{grid-template-columns:minmax(0,1fr)}.rx-left{position:static}.rx:has([data-rxp="t"][hidden]) #othbox{display:none}#othbox{max-width:420px;margin:12px auto 0;padding:0;border:0}#othbox .ivh-g .d{height:38px}#othbox .ivh-l{max-height:270px}}
+.ivh-t tr.ktr td{background:#eef7ea}.ivh-t tr.svcr td{background:#fff4e2}html.dark .ivh-t tr.ktr td{background:#20332a}html.dark .ivh-t tr.svcr td{background:#38291a}
+body.mbx-on .ivh-t .mb-tc tr.ivh-hit{box-shadow:inset 4px 0 0 var(--acc)}
 @container (max-width:720px){.ivh{grid-template-columns:minmax(0,1fr);gap:14px}.ivh-s{width:100%;max-width:420px;margin:0 auto}.ivh-g .d{height:38px}.ivh-em{min-height:110px}}
 
 /* 송장 등록 = 왼쪽 숫자 줄 + 오른쪽 목록 (2026-12-11) */
@@ -5696,6 +5706,7 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
     <div class="card step fold-c rxbox" data-sub="order" id="rxbox" data-fold="out">
       <div class="sh"><span class="num">2</span><div><h2>결과 · 내려받기</h2><p>확인이 필요한 줄을 먼저 보고 내려받으세요</p></div>
           <div class="row shact rx-act">
+            <button class="btn iczno" id="ordcal" type="button" title="지난 주문 표 보기 (30일)" aria-label="지난 주문 표 달력" aria-expanded="false" aria-controls="othbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></button>
             <button class="btn" id="rerun">규칙 다시 적용</button>
             <button class="btn pri big" id="dl">엑셀 내려받기</button>
             <button class="btn big hjbtn iczno" id="dlhj" type="button" hidden title="허브아이 택배 도우미(크롬 확장 프로그램)가 한진 화면에 이 엑셀을 넣어 줘요" aria-label="한진으로 보내기"><svg class="bic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h12.5V16H2.5zM15 9h3.2l3.3 3.6V16H15M6.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>한진</span></button>
@@ -5703,16 +5714,17 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
       </div>
       <div class="dupbar" id="dupbar" hidden></div>
       <div class="rx">
-        <div class="rx-rail" role="tablist" aria-label="결과 칸">
+        <div class="rx-left"><div class="rx-rail" role="tablist" aria-label="결과 칸">
           <button type="button" role="tab" class="on" data-rx="t" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg><b>주문 표</b><span class="rxn" id="rxn-t"></span></button>
           <button type="button" role="tab" class="rx-subb" data-rx="x" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><b>엑셀 설정</b><span class="rxn xs-dot" id="rxn-x"></span></button>
           <button type="button" role="tab" data-rx="n" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg><b>배송 불가</b><span class="rxn r" id="rxn-n"></span></button>
           <button type="button" role="tab" data-rx="s" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M12 9v11M3.5 13h17M12 9c-1.5-3.5-6-4-6-1.5S9 9 12 9Zm0 0c1.5-3.5 6-4 6-1.5S15 9 12 9Z"/></svg><b>서비스</b><span class="rxn v" id="rxn-s"></span></button>
           <button type="button" role="tab" data-rx="k" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.7 0 2.4 1.6 4.5 4 5.7l-.8 3.1 3.5-2.2c.6.1 1.2.1 1.8.1 4.7 0 8.5-3 8.5-6.7S16.7 4.5 12 4.5Z"/></svg><b>카톡 · 농장</b><span class="rxn y" id="rxn-k"></span></button>
           <button type="button" role="tab" class="rx-fm rx-mg" data-rx="f" tabindex="-1" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 14c-3.5 0-6-2.2-6-5.5 3.5 0 6 2.2 6 5.5Zm0 0c3.5 0 6-2.2 6-5.5-3.5 0-6 2.2-6 5.5Z"/><path d="M12 9.5C10 8.3 9.5 6 12 3c2.5 3 2 5.3 0 6.5Z"/></svg><b>농장 택배</b><span class="rxn f" id="rxn-f"></span></button>
-        </div>
+        </div><div id="othbox" class="ivh-s"></div></div>
         <div class="rx-body">
           <div class="rx-p" data-rxp="t">
+            <div class="ivh-t" id="oth-t"></div>
             <div id="out" class="hidden">
         <p class="msg" id="dlmsg"></p>
         <div class="ktauto hidden" id="ktauto"></div>
@@ -7749,6 +7761,13 @@ function edRestoreFromStore() { // 같은 원본을 다시 올리면 예전에 �
     if (x.ov) OV_COLS.forEach(([h, f]) => { if (x.ov[f] !== undefined) { userEdits.set('sheet1|' + i + '|' + h, x.ov[f]); n++; } }); });
   return n > 0;
 }
+let syncEd = '';   // 다른 기기 것을 맞출 때 같이 온 고친 값 (이 기기에서 고친 게 아니면 다음 것도 저절로 따라가요)
+const edSig = () => JSON.stringify([...userEdits]);
+function srcKeysSync(rows, day, slot) {   // 다른 기기에서 불러온 주문을 맞춘 표: 줄마다 기록 이름표를 새로 달고, 거기서 고친 것도 넣어요 (2026-12-27)
+  const idx = Object.fromEntries(rows[0].map(str).map((h, i) => [h, i])), occ = new Map(); srcKeys = []; lastUp = { day, slot };
+  rows.slice(1).forEach((r, i) => { if (!r || !r.some(v => str(v))) return; const b = ['주문번호', '주문상품명', '옵션'].map(h => str(h in idx ? r[idx[h]] : '')).join('|'), n = (occ.get(b) || 0) + 1; occ.set(b, n); srcKeys[i + 1] = { k: b + '|' + n, d: dateKeyOf(r, idx, null) }; });
+  edRestoreFromStore(); syncEd = edSig();
+}
 async function edPersist() { // 직접 고친 내용을 이번에 올린 기록에 저장
   if (!srcKeys.length || !result) return 0;
   const base = CORE.process(srcRows, rules, wxCtx()), h0 = base.sheet1[0], ix = h => h0.indexOf(h);
@@ -8775,6 +8794,7 @@ const H5F_X = (() => { const tb = t => { const b = document.querySelector('.tab[
   [['재고 복사', '재고 보내기', '재고 공유', '발주 복사'], '재고 관리 › 재고 › 복사 · 보내기', 'stock', () => { tb('stock'); try { subSet('stock', 'cur', true); } catch (e) {} return later(() => { stkShdOpen(false); return null; }); }],
   [['날짜 지정', '배송 보류', '희망배송일', '보류 목록'], '정리 › 주문 정리 › 날짜 지정', 'run', () => { tdGo('hold'); return null; }],
   [['지난 송장', '송장 기록', '예전 송장', '송장 달력', '송장 조회', '송장 찾기'], '정리 › 송장 등록 › 지난 송장', 'run', () => { tdGo('run'); return later(() => { if (!ivhOpen()) ivhShow(true); return $('invcard'); }); }],
+  [['지난 주문 표', '지난 주문표', '예전 주문 표', '주문 표 달력', '주문 표 기록', '주문 표 찾기'], '정리 › 결과 · 내려받기 › 지난 주문 표', 'run', () => { tdGo('run'); return later(() => { if (!othCalOn() || !$('othbox').offsetWidth) othCalShow(true, true); return $('othbox'); }); }],
   [['농장 택배', '허브다섯메 택배', '농장 카톡'], '정리 › 결과 · 내려받기 › 카톡 · 농장', 'run', () => { tdGo('farm'); return later(() => $('farmcard'), 400); }],
   [['주문 불러오기', '주문 가져오기', '배송 달력', '오전 주문', '오후 주문'], '정리 › 주문 정리 › 주문 불러오기', 'run', () => run('')],
   [['공지 이미지', '휴무 공지', '배송 공지'], '정리 › 주문 정리 › 배송 · 휴무 공지', 'run', () => { tdGo('run'); return later(() => { shipNoticeOpen(); return $('ship-nbox'); }, 400); }],
@@ -13940,6 +13960,7 @@ function sheetX(cs, ord) {
   return { aoa, O, qc, tr };
 }
 function renderSheet() { const back = xlS.hold && xlS.hold($('tbl').parentElement); renderSheet0(); xlOut(); if (back) back(); }   // back = 칸을 고치는 중에 표가 다시 그려져도 이어서 고쳐요
+function svcSheetRows(aoa) { const R = []; if (!svcIn.size) return R; svcCheckBatch(); const H = aoa[0], oc = H.indexOf('주문번호'), pc = H.indexOf('주문상품명'); svcIn.forEach((v, o) => { const src = aoa.find((r, i) => i && String(r[oc] ?? '').trim() === o) || ktSheetRows(H).find(r => String(r[oc] ?? '').trim() === o); if (!src) return; v.texts.forEach(tx => { const c = src.slice(); c[pc] = tx; H.forEach((hh, z) => { if (/옵션/.test(String(hh))) c[z] = null; }); R.push(c); }); }); return R; }   // 주문정리 표 아래 서비스 줄
 function renderSheet0() {
   if (curSheet === 4) { if (edMode) { edMode = false; edDraft = new Map(); } qkRender(); return; }
   if (curSheet === 3 && result.sheetD) { const D = result.sheetD; if (edMode) { edMode = false; edDraft = new Map(); }
@@ -13948,7 +13969,7 @@ function renderSheet0() {
   const { aoa, O, qc, tr } = sheetX(curSheet);
   let h = '<thead><tr><th class="rn fx">#</th>' + O.map(j => '<th>' + esc(aoa[0][j]) + '</th>').join('') + '</tr></thead><tbody>';
   for (let i = 1; i < aoa.length; i++) h += tr(i);
-  if (curSheet === 0 && svcIn.size) { svcCheckBatch(); const H = aoa[0], oc = H.indexOf('주문번호'), pc = H.indexOf('주문상품명'); svcIn.forEach((v, o) => { const src = aoa.find((r, i) => i && String(r[oc] ?? '').trim() === o) || ktSheetRows(H).find(r => String(r[oc] ?? '').trim() === o); if (!src) return; v.texts.forEach(tx => { const c = src.slice(); c[pc] = tx; H.forEach((hh, z) => { if (/옵션/.test(String(hh))) c[z] = null; }); h += '<tr class="svcr"><td class="msg rn fx"><span>서비스</span></td>' + O.map(j => `<td${j === qc ? ' class="c"' : ''}>${esc(fmt(c[j]))}</td>`).join('') + '</tr>';  })}); }
+  if (curSheet === 0) svcSheetRows(aoa).forEach(c => { h += '<tr class="svcr"><td class="msg rn fx"><span>서비스</span></td>' + O.map(j => `<td${j === qc ? ' class="c"' : ''}>${esc(fmt(c[j]))}</td>`).join('') + '</tr>'; });
   if (curSheet === 0) ktSheetRows(aoa[0]).forEach(r => { h += '<tr class="ktr"><td class="msg rn fx"><span>카톡</span></td>' + O.map(j => `<td${j === qc ? ' class="c"' : ''}>${esc(fmt(r[j]))}</td>`).join('') + '</tr>'; });
   $('tbl').innerHTML = h + '</tbody>';
   $('tbl').classList.toggle('editing', edMode); edButtons();
@@ -18006,8 +18027,8 @@ invHandle = async function (file) { invSel = new Map(); try { invRaw = { rows: a
 // 30일이 지나면 저절로 지워요(사이트를 열 때 · 올릴 때 · 달력을 펼 때) · 같은 날 같은 송장 파일을 또 올리면 한 줄로 · 보기 · 복사만 (카페24 등록은 지금 올린 송장만)
 const IVH_DAYS = 30; let ivhL = [], ivhErr = false, ivhSel = '', ivhF = '', ivhRow = -1, ivhM = null, ivhCur = '', ivhSv = Promise.resolve(), ivhPs = Promise.resolve(), ivhCE = '', ivhBz = 0, ivhTc = false;
 const ivhMin = () => { const d = new Date(); d.setDate(d.getDate() - IVH_DAYS + 1); return isoDate(d); }, ivhOpen = () => $('invcard').classList.contains('inv-histon');
-const ivhDb = () => new Promise((ok, no) => { try { const r = indexedDB.open('herb5_inv', 1); r.onupgradeneeded = () => r.result.createObjectStore('m'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked')); } catch (e) { no(e); } });
-async function ivhTx(mode, fn) { const db = await ivhDb(); try { return await new Promise((ok, no) => { const tx = db.transaction('m', mode), q = fn(tx.objectStore('m')); tx.oncomplete = () => ok(q && q.result); tx.onerror = tx.onabort = () => no(tx.error); }); } finally { db.close(); } }
+const ivhDb = db => new Promise((ok, no) => { try { const r = indexedDB.open(db, 1); r.onupgradeneeded = () => r.result.createObjectStore('m'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked')); } catch (e) { no(e); } });
+async function ivhTx(mode, fn, name = 'herb5_inv') { const db = await ivhDb(name); try { return await new Promise((ok, no) => { const tx = db.transaction('m', mode), q = fn(tx.objectStore('m')); tx.oncomplete = () => ok(q && q.result); tx.onerror = tx.onabort = () => no(tx.error); }); } finally { db.close(); } }
 async function ivhLoad() { try { const all = await ivhTx('readonly', s => s.getAll()) || [], m = ivhMin(), old = all.filter(x => !x || !(x.day >= m)); if (old.length) await ivhTx('readwrite', s => { old.forEach(x => { if (x && x.id) s.delete(x.id); }); }); ivhL = all.filter(x => x && x.day >= m && (!x.c || rcCan())); ivhErr = false; } catch (e) { ivhErr = true; ivhL = ivhL.filter(x => x.day >= ivhMin()); } ivhL.sort((a, b) => a.at < b.at ? 1 : -1); }
 const ivhHash = t => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36).padStart(6, '0'); };
 const ivhPut = f => ivhTx('readwrite', s => s.put(f, f.id)).catch(() => {}), ivhCl = () => !!stockDb && document.body.classList.contains('fbmode') && rcCan();
@@ -18029,13 +18050,14 @@ function ivhSave(neu) { const R = invLast; if (!R || !R.C || !R.C.body.length) r
     ivhL = [f].concat(ivhL.filter(x => x.id !== f.id)).sort((a, b) => a.at < b.at ? 1 : -1); try { await ivhTx('readwrite', s => s.put(f, f.id)); } catch (e) { ivhErr = true; if (neu) { const m = $('invmsg0'); if (m.textContent) m.textContent += ' · 이 기기에 보관하지는 못했어요'; } } if (ivhOpen()) ivhDraw(); ivhSync(); }).catch(() => {}); }
 const ivhTm = at => { const d = new Date(at), h = d.getHours(); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; }, ivhDt = k => { const [, m, d] = k.split('-'); return `${+m}월 ${+d}일(${'일월화수목금토'[new Date(k + 'T00:00:00').getDay()]})`; }, ivhN = f => new Set(f.rows.map(r => invTxt(r[f.tc]).replace(/-/g, ''))).size;
 async function ivhShow(on) { const c = $('invcard'); c.classList.toggle('inv-histon', on); $('invcal').setAttribute('aria-expanded', on); if (!on) { $('invhist').innerHTML = ''; return; }
-  ivhSel = ''; ivhF = ''; ivhRow = -1; ivhM = null; ivhTc = false; $('invhist').innerHTML = `<div class="ivh"><div class="ivh-s"><div id="ivh-c"></div><label class="ivh-q"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="ivh-q" type="search" placeholder="이름 · 송장번호" aria-label="지난 송장에서 이름 · 송장번호 찾기" autocomplete="off"></label><div id="ivh-l"></div><p class="ivh-n" id="ivh-w"></p></div><div class="ivh-t" id="ivh-t"></div></div>`; const cl = ivhCl(); if (cl) ivhBz++; ivhDraw(); try { await ivhSv; await ivhLoad(); if (ivhOpen() && ivhL.length) ivhDraw(); } finally { if (cl) ivhBz--; } if (ivhOpen()) { const p = ivhSync(); if (!ivhL.length) ivhDraw(); await p; } }
+  ivhSel = ''; ivhF = ''; ivhRow = -1; ivhM = null; ivhTc = false; $('invhist').innerHTML = `<div class="ivh"><div class="ivh-s"><div id="ivh-c"></div><label class="ivh-q"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="ivh-q" type="search" placeholder="이름 · 송장번호" aria-label="지난 송장에서 이름 · 송장번호 찾기" autocomplete="off"></label><div class="ivh-l" id="ivh-l"></div><p class="ivh-n" id="ivh-w"></p></div><div class="ivh-t" id="ivh-t"></div></div>`; const cl = ivhCl(); if (cl) ivhBz++; ivhDraw(); try { await ivhSv; await ivhLoad(); if (ivhOpen() && ivhL.length) ivhDraw(); } finally { if (cl) ivhBz--; } if (ivhOpen()) { const p = ivhSync(); if (!ivhL.length) ivhDraw(); await p; } }
 function ivhDraw() { if (!$('ivh-c')) return; const t = isoDate(new Date()), days = new Set(ivhL.map(f => f.day)); if (!ivhSel || (!days.has(ivhSel) && !ivhF)) ivhSel = days.has(t) || !ivhL.length ? t : ivhL[0].day;
   const D = ivhL.filter(f => f.day === ivhSel); if (!D.some(f => f.id === ivhF)) { ivhF = D.length ? D[0].id : ''; ivhRow = -1; } if (!ivhM) ivhM = ivhSel.slice(0, 7); ivhCal(days, t); ivhList(); ivhTbl(); $('ivh-w').textContent = !ivhCl() ? '' : ivhCE === 'rule' ? '지금은 이 기기에만 보관하고 있어요 · Firebase 규칙을 새로 넣으면 다른 기기에서도 보여요' : ivhCE ? '다른 기기에서 올린 송장을 못 불러왔어요 · 달력을 다시 펼치면 또 불러와요' : ''; }
-function ivhCal(days, t) { const [y, m] = ivhM.split('-').map(Number), f = new Date(y, m - 1, 1).getDay(), nd = new Date(y, m, 0).getDate(), mn = ivhMin(), go = (k, l, off) => `<button type="button" class="iczno" data-ivhm="${k}" aria-label="${l}" ${off ? 'disabled' : ''}>${k < 0 ? '‹' : '›'}</button>`;
+function ivhCal(days, t) { $('ivh-c').innerHTML = ivhCalHtml('ivh', ivhM, ivhSel, days, t, '송장'); }
+function ivhCalHtml(p, M, sel, days, t, w0) { const [y, m] = M.split('-').map(Number), f = new Date(y, m - 1, 1).getDay(), nd = new Date(y, m, 0).getDate(), mn = ivhMin(), mx = [t, ...days].sort().pop(), go = (k, l, off) => `<button type="button" class="iczno" data-${p}m="${k}" aria-label="${l}" ${off ? 'disabled' : ''}>${k < 0 ? '‹' : '›'}</button>`;   // p = 단추 이름 앞글자 (송장 ivh · 주문 표 oth)
   let g = '일월화수목금토'.split('').map((w, k) => `<span class="w${k ? k === 6 ? ' sat' : '' : ' sun'}">${w}</span>`).join('') + '<span></span>'.repeat(f);
-  for (let d = 1; d <= nd; d++) { const k = `${ivhM}-${String(d).padStart(2, '0')}`, h = days.has(k), w = (f + d - 1) % 7; g += `<button type="button" class="iczno d${h ? ' has' : ''}${k === t ? ' tdy' : ''}${k === ivhSel ? ' on' : ''}${w ? w === 6 ? ' sat' : '' : ' sun'}" data-ivhd="${k}" aria-label="${m}월 ${d}일${h ? ' 송장 있음' : ''}" aria-pressed="${k === ivhSel}" ${k < mn || k > t ? 'disabled' : ''}>${d}</button>`; }
-  $('ivh-c').innerHTML = `<div class="ivh-h">${go(-1, '이전 달', ivhM <= mn.slice(0, 7))}<b>${y}년 ${m}월</b>${go(1, '다음 달', ivhM >= t.slice(0, 7))}</div><div class="ivh-g">${g}</div>`; }
+  for (let d = 1; d <= nd; d++) { const k = `${M}-${String(d).padStart(2, '0')}`, h = days.has(k), w = (f + d - 1) % 7; g += `<button type="button" class="iczno d${h ? ' has' : ''}${k === t ? ' tdy' : ''}${k === sel ? ' on' : ''}${w ? w === 6 ? ' sat' : '' : ' sun'}" data-${p}d="${k}" aria-label="${m}월 ${d}일${h ? ` ${w0} 있음` : ''}" aria-pressed="${k === sel}" ${k < mn || (k > t && !h) ? 'disabled' : ''}>${d}</button>`; }
+  return `<div class="ivh-h">${go(-1, '이전 달', M <= mn.slice(0, 7))}<b>${y}년 ${m}월</b>${go(1, '다음 달', M >= mx.slice(0, 7))}</div><div class="ivh-g">${g}</div>`; }
 function ivhFind(q) { const n = q.replace(/[\s-]/g, ''), dg = /^\d{3,}$/.test(n), L = []; ivhL.forEach(f => f.rows.forEach((r, i) => { const nm = f.nc >= 0 ? r[f.nc].trim() : '', t = invTxt(r[f.tc]).replace(/-/g, ''), s = dg ? (t.includes(n) || (f.o[i] || (f.oc >= 0 ? r[f.oc] : '')).replace(/\D/g, '').includes(n) || (f.pc || []).some(c => String(r[c] || '').replace(/\D/g, '').includes(n)) ? 0 : -1) : nm ? h5Match(nm, q) : -1; if (s >= 0 && !L.some(x => x.t === t && x.f === f)) L.push({ f, i, nm, t, s }); })); return L.sort((a, b) => a.s - b.s || (a.f.at < b.f.at ? 1 : -1)); }
 function ivhList() { const q = $('ivh-q').value.trim(), box = $('ivh-l');
   if (q) { const L = ivhFind(q); box.innerHTML = L.length ? L.slice(0, 50).map(x => `<button type="button" class="iczno ivh-f${x.f.id === ivhF && x.i === ivhRow ? ' on' : ''}" data-ivhf="${esc(x.f.id)}" data-i="${x.i}"><b>${/^\d/.test(q) ? esc(x.nm || '이름 없음') : h5Hilite(x.nm, q)}</b><span>${esc(x.t)}</span><em>${esc(ivhDt(x.f.day))}</em></button>`).join('') + (L.length > 50 ? `<p class="ivh-n">${L.length}건 중 50건만 보여요 · 더 길게 적어 주세요</p>` : '') : '<p class="ivh-n">30일 안에 맞는 송장이 없어요</p>'; return; }
@@ -18051,6 +18073,71 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 document.addEventListener('input', e => { if (e.target.id === 'ivh-q') { ivhTc = true; ivhList(); } });
 document.addEventListener('keydown', e => { if (e.target.id === 'ivh-q' && e.key === 'Escape' && e.target.value) { e.stopPropagation(); e.target.value = ''; ivhList(); } });
 setTimeout(async () => { await ivhLoad(); ivhSync(); }, 9000);   // 새로 올라온 송장 받기 · 30일 지난 송장 지우기
+// ---------- 지난 주문 표: 불러온 주문 표를 30일 동안 두고 달력으로 보기 · 모든 기기에서 (사용자 요청 2026-12-27 '주문표도 똑같이 해줘') — oth* 묶음 ----------
+// 공용 Firestore 'ordertabs/보낼 날-해시(오전·오후 + 파일 이름)' {day, at, name, d(아래 내용 글자), up} — 이름 · 전화 · 주소가 있어서 규칙으로 관리자 · 서버관리자만 (invoices와 같은 규칙) · 이 기기 IndexedDB 'herb5_ord'는 사본
+// d = {slot, api 1 = 카페24에서 불러옴, H 칸 이름(보이는 순서 · 빈 칸은 뺌), rows 글자, k 줄마다 원본 '주문번호|상품|옵션', t 줄 종류 '' | 'k' 카톡 | 's' 서비스} · 하루 오전 · 오후마다 한 장
+// 적는 때: 주문을 불러왔을 때(neu) · 표를 고쳤을 때(edPersist) · 엑셀을 받거나 한진으로 보낼 때 → 그때 화면의 주문정리 표 그대로. 다시 불러와서 발송된 주문이 표에서 빠져도 기록에는 남겨요(othMerge) · 보기 · 복사만
+let othL = [], othErr = false, othSel = '', othF = '', othRow = -1, othM = null, othSv = Promise.resolve(), othPs = Promise.resolve(), othCE = '', othBz = 0;
+const othOpen = () => $('rxbox').classList.contains('oth-on'), othCalOn = () => $('rxbox').classList.contains('oth-cal'), othNar = () => $('rxbox').clientWidth <= 760, othTx = (m, fn) => ivhTx(m, fn, 'herb5_ord'), othPut = f => othTx('readwrite', s => s.put(f, f.id)).catch(() => {}), othSort = L => L.sort((a, b) => a.at < b.at ? 1 : -1);
+async function othLoad() { try { const all = await othTx('readonly', s => s.getAll()) || [], m = ivhMin(), old = all.filter(x => !x || !(x.day >= m)); if (old.length) await othTx('readwrite', s => { old.forEach(x => { if (x && x.id) s.delete(x.id); }); }); othL = all.filter(x => x && x.day >= m && (!x.c || rcCan())); othErr = false; } catch (e) { othErr = true; othL = othL.filter(x => x.day >= ivhMin()); } othSort(othL); }
+const othKeyer = H => { const ix = ['주문번호', '주문상품명', '옵션'].map(h => H.map(str).indexOf(h)); return r => ix.map(j => j < 0 || !r ? '' : str(r[j])).join('|'); };
+function othNow() { const c = c24Cur && c24Cur.at === srcAt ? c24Cur : null; return { c, day: c ? c.day : isoDate(srcAt), slot: c ? c.slot : srcAt.getHours() < 12 ? 'am' : 'pm' }; }   // 지금 주문 표의 날짜 · 오전/오후
+const othNowL = () => { if (!srcAt || !srcRows || srcRows.length < 2) return ivhDt(isoDate(new Date())); const n = othNow(); return ivhDt(n.day) + ' ' + othSN(n); };   // 불러온 주문이 없으면 오늘
+function othSnap() { if (!result || !result.sheet1 || !srcRows || srcRows.length < 2 || !srcAt) return null; const aoa = result.sheet1, H0 = aoa[0], O = xlOrd(H0), bk = othKeyer(srcRows[0]), rm = result.rowMaps && result.rowMaps.sheet1, R = [], line = (r, k, t) => R.push({ c: O.map(j => String(fmt(r[j]) ?? '')), k, t }), oc = H0.indexOf('주문번호');
+  aoa.forEach((r, i) => { if (i) line(r, bk(srcRows[rm ? rm[i] : i]), ''); }); svcSheetRows(aoa).forEach(r => line(r, str(r[oc]), 's')); ktSheetRows(H0).forEach(r => line(r, str(r[oc]), 'k'));
+  const { c, day, slot } = othNow(), name = String(srcName || '주문');
+  return { id: day + '-' + ivhHash('ord|' + slot + '|' + name), day, slot, name, api: c ? 1 : 0, H: O.map(j => str(H0[j])), rows: R.map(x => x.c), k: R.map(x => x.k), t: R.map(x => x.t) }; }
+function othMerge(f, g) { const M = f.m || {}, S = new Set(M.neu ? M.s : M.b), have = new Set(f.k), J = f.H.map(h => g.H.indexOf(h)); g.H.forEach((h, j) => { if (!f.H.includes(h)) { f.H.push(h); J.push(j); f.rows.forEach(r => r.push('')); } });
+  g.rows.forEach((r, i) => { const k = g.k[i]; if (g.t[i] || have.has(k) || S.has(k) !== !!M.neu) return; f.rows.push(J.map(j => j < 0 ? '' : r[j])); f.k.push(k); f.t.push(''); }); }   // 새로 불러왔으면 발송된 주문만(M.s), 고치거나 받을 때는 지금 원본(M.b)에 없는 줄만 이어 둬요 — 취소된 주문 · 직접 지운 줄은 안 남아요
+function othTrim(f) { const u = f.H.map((h, j) => f.rows.some(r => r[j] !== '')); if (u.every(Boolean)) return; f.rows = f.rows.map(r => r.filter((_, j) => u[j])); f.H = f.H.filter((_, j) => u[j]); }
+const othSig = f => JSON.stringify([f.H, f.rows, f.k, f.t]);
+function othSave(neu, sent) { let f = null; try { f = othSnap(); if (f) { const b = othKeyer(srcRows[0]); f.m = neu ? { neu: 1, s: sent && sent.length ? sent.slice(1).map(othKeyer(sent[0])) : [] } : { b: srcRows.slice(1).map(b) }; } } catch (e) { f = null; } if (neu && othOpen()) othShow(false); if (!f) return Promise.resolve(); const at = new Date().toISOString();
+  return othSv = othSv.then(async () => { await othLoad(); const old = othL.find(x => x.id === f.id); if (old) othMerge(f, old); othTrim(f); f.q = 1; f.at = neu || !old ? at : old.at; if (old && old.up) f.up = old.up; if (old && othSig(old) === othSig(f)) { if (old.q) othSync(); return; } if (old && old.q && old.m && old.m.neu && !neu) f.m = Object.assign({}, old.m, { s: old.m.s });
+    othL = othSort([f].concat(othL.filter(x => x.id !== f.id))); try { await othTx('readwrite', s => s.put(f, f.id)); } catch (e) { othErr = true; } othDraw(); othSync(); }).catch(() => {}); }
+function othSync() { return othPs = othPs.then(othSync0).catch(() => {}); }   // 지난 송장(ivhSync0)과 같은 차례: 받기 → 못 올린 것 올리기 → 30일 지난 것 지우기
+async function othSync0() { if (!ivhCl()) return; othBz++; let ch = false; try { const FV = firebase.firestore, col = stockDb.collection('ordertabs'), m = ivhMin(), mx = Math.max(0, ...othL.map(x => x.up || 0));
+    const qs = await (mx ? col.where('up', '>', FV.Timestamp.fromMillis(mx - 3e5)) : col.where('day', '>=', m)).get({ source: 'server' }), N = [];
+    qs.forEach(s => { const v = s.data(), up = v.up && v.up.toMillis ? v.up.toMillis() : 0, old = othL.find(x => x.id === s.id); if (!(v.day >= m) || (old && old.up === up)) return; let r; try { r = JSON.parse(v.d); } catch (e) { return; } if (old && old.q) { othMerge(old, r); othTrim(old); old.up = up; N.push(old); return; } N.push(Object.assign(r, { id: s.id, day: v.day, at: v.at, name: v.name, up, c: old && !old.c ? 0 : 1 })); });
+    for (const f of N) await othPut(f); if (N.length) { ch = true; const S = new Set(N.map(x => x.id)); othL = othSort(N.concat(othL.filter(x => !S.has(x.id)))); }
+    for (const f of othL.filter(x => x.q)) { const { id, day, at, name, up, c, q, m: _m, ...r } = f, d = JSON.stringify(r); if (d.length < 95e4 && new Blob([d]).size < 95e4) await stockDb.doc('ordertabs/' + id).set({ day, at, name, d, up: FV.FieldValue.serverTimestamp() }); else shareToast('주문 표가 아주 커서 이 기기에만 보관했어요'); if (othL.includes(f)) { f.q = 0; delete f.m; await othPut(f); } }
+    let k = ''; try { k = localStorage.getItem('h5_oth_cl'); } catch (e) {} const t = isoDate(new Date()); if (k !== t) { const o = await col.where('day', '<', m).get(); for (const s of o.docs) await s.ref.delete(); try { localStorage.setItem('h5_oth_cl', t); } catch (e) {} }
+    if (othCE) ch = true; othCE = ''; } catch (e) { const n = /permission/.test((e && e.code) || '') ? 'rule' : 'net'; if (othCE !== n) ch = true; othCE = n; } finally { othBz--; }
+  if (ch || !othL.length) othDraw(); }
+const othSN = f => f.slot === 'am' ? '오전' : '오후', othOc = f => f.H.indexOf('주문번호'), othN = f => { const c = othOc(f); return new Set(f.rows.map((r, i) => c < 0 ? i : r[c])).size; };
+// 달력 · 찾기(#othbox)는 왼쪽 [카톡 · 농장] 아래 (좁은 화면은 표 위) · 날짜나 찾은 주문을 누르기 전에는 지금 주문 표 그대로
+async function othCalShow(on, save) { const c = $('rxbox'); if (on && save) { if (c.classList.contains('folded')) try { foldSet(c, false, false); } catch (e) {} if (othNar() && rxCur !== 't') rxGo('t', false); } c.classList.toggle('oth-cal', on); $('ordcal').setAttribute('aria-expanded', on); if (save && !othNar()) try { localStorage.setItem('h5_oth_o', on ? '1' : '0'); } catch (e) {}
+  if (!on) { othShow(false); $('othbox').innerHTML = ''; return; }
+  othM = null; $('othbox').innerHTML = `<div id="oth-c"></div><label class="ivh-q"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="oth-q" type="search" placeholder="이름 · 주문번호" aria-label="지난 주문 표에서 이름 · 주문번호 찾기" autocomplete="off"></label><div class="ivh-l" id="oth-l"></div><p class="ivh-n" id="oth-w"></p>`;
+  const cl = ivhCl(); if (cl) othBz++; othDraw(); try { await othSv; await othLoad(); if (othL.length) othDraw(); } finally { if (cl) othBz--; } const p = othSync(); if (!othL.length) othDraw(); await p; }
+function othShow(on) { const c = $('rxbox'); if (on && rxCur !== 't') rxGo('t', false); c.classList.toggle('oth-on', on); if (!on) { othSel = othF = ''; othRow = -1; $('oth-t').innerHTML = ''; } othDraw(); }
+const othDays = () => new Set(othL.map(f => f.day)), othCal = () => { $('oth-c').innerHTML = ivhCalHtml('oth', othM, othSel, othDays(), isoDate(new Date()), '주문 표'); };
+function othDraw() { if (!$('oth-c')) return; if (othOpen()) { const D = othL.filter(f => f.day === othSel); if (!D.some(f => f.id === othF)) { othF = D.length ? D[0].id : ''; othRow = -1; } othTbl(); } if (!othM) othM = (othSel || isoDate(new Date())).slice(0, 7); othCal(); othList();
+  $('oth-w').textContent = ivhCl() && othCE === 'rule' ? '지금은 이 기기에만 보관하고 있어요 · Firebase 규칙을 새로 넣으면 다른 기기에서도 보여요' : ivhCl() && othCE ? '다른 기기의 주문 표를 못 불러왔어요 · 달력을 다시 펼치면 또 불러와요' : othL.length ? '' : othBz ? '불러오는 중…' : othErr && !ivhCl() ? '이 브라우저에는 주문 표를 보관할 수 없어요' : '지금부터 불러오는 주문 표를 30일 동안 보관해요'; }
+function othFind(q) { const n = q.replace(/[\s-]/g, ''), dg = /^\d{3,}$/.test(n), L = []; othL.forEach(f => { const I = h => f.H.indexOf(h), oc = I('주문번호'), nc = I('수령인'), bc = I('주문자'), ph = ['핸드폰', '수령지전화', '전화번호'].map(I).filter(i => i >= 0), pc = I('주문상품명'), op = I('옵션'), G = new Map();
+    f.rows.forEach((r, i) => { const o = oc >= 0 ? r[oc] : String(i), g = G.get(o); if (g) { if (f.t[i] !== 's') g.n++; return; } const nm = nc >= 0 ? r[nc] : '', by = bc >= 0 ? r[bc] : ''; let s; if (dg) s = o.replace(/\D/g, '').includes(n) || ph.some(c => r[c].replace(/\D/g, '').includes(n)) ? 0 : -1; else { const a = nm ? h5Match(nm, q) : -1, b = by && by !== nm ? h5Match(by, q) : -1; s = a >= 0 ? a : b >= 0 ? b + .5 : -1; } G.set(o, { f, i, nm, by, o, s, n: 1, it: [pc >= 0 ? r[pc] : '', op >= 0 ? r[op] : ''].filter(Boolean).join(' ') }); }); G.forEach(x => { if (x.s >= 0) L.push(x); }); });
+  return L.sort((a, b) => a.s - b.s || (a.f.at < b.f.at ? 1 : -1)); }
+function othList() { const q = $('oth-q').value.trim(), box = $('oth-l');
+  if (q) { const L = othFind(q), dg = /^\d/.test(q); box.innerHTML = L.length ? L.slice(0, 50).map(x => `<button type="button" class="iczno ivh-f${x.f.id === othF && x.i === othRow ? ' on' : ''}" data-othf="${esc(x.f.id)}" data-i="${x.i}"><b>${dg ? esc(x.nm || x.by || '이름 없음') : h5Hilite(x.nm || x.by, q)}${x.s % 1 ? ` <small>주문자 ${h5Hilite(x.by, q)}</small>` : ''}</b><span>${esc(x.it)}${x.n > 1 ? ` 외 ${x.n - 1}` : ''}</span><em>${esc(ivhDt(x.f.day))}</em></button>`).join('') + (L.length > 50 ? `<p class="ivh-n">${L.length}건 중 50건만 보여요 · 더 길게 적어 주세요</p>` : '') : '<p class="ivh-n">30일 안에 맞는 주문이 없어요</p>'; return; }
+  const D = othL.filter(f => f.day === othSel); box.innerHTML = D.length > 1 ? D.map(f => `<button type="button" class="iczno ivh-f${f.id === othF ? ' on' : ''}" data-othf="${esc(f.id)}"><b>${othSN(f)}</b><em>${othN(f)}건</em><span>${f.api ? ivhTm(f.at) + '에 불러옴' : esc(f.name)}</span></button>`).join('') : ''; }
+function othTbl() { const f = othL.find(x => x.id === othF), box = $('oth-t'), bk = `<button type="button" class="oth-bk iczno" data-othnow title="지금 주문 표로 돌아가기" aria-label="${othNowL()} 지금 주문 표로 돌아가기">${othNowL()}</button>`; if (!f) { box.innerHTML = `<div class="ivh-th">${bk}</div><p class="ivh-em">${ivhDt(othSel)}에는 주문 표가 없어요</p>`; return; }
+  const qc = f.H.indexOf('수량'), oc = othOc(f), mb = document.body.classList.contains('mbx-on'), TN = { k: '카톡', s: '서비스' }, hit = othRow >= 0 && f.rows[othRow] ? (oc >= 0 ? f.rows[othRow][oc] : null) : undefined;
+  box.innerHTML = `<div class="ivh-th"><b>${ivhDt(f.day)} ${othSN(f)}</b><span>주문 ${othN(f)}건 · ${f.rows.length}줄</span><small>${f.api ? ivhTm(f.at) + '에 불러옴' : esc(f.name)}</small>${bk}</div><div class="tblwrap${mb ? '' : ' inv-xl xl-t'}" tabindex="0" role="region" aria-label="지난 주문 표"><table><thead><tr><th class="rn fx">#</th>${f.H.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map((r, i) => `<tr class="${f.t[i] === 'k' ? 'ktr' : f.t[i] === 's' ? 'svcr' : ''}${hit !== undefined && (hit === null ? i === othRow : r[oc] === hit) ? ' ivh-hit' : ''}"><td class="msg rn fx"><span>${TN[f.t[i]] || i + 2}</span></td>${r.map((v, j) => `<td${j === qc ? ' class="c"' : ''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const tr = box.querySelector('.ivh-hit'), w = tr && tr.closest('.inv-xl'); if (w) w.scrollTop = Math.max(0, tr.offsetTop - w.clientHeight / 2); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#ordcal,#rxbox .rx-rail [data-rx],[data-mbone^="rxbox|"],[data-othm],[data-othd],[data-othf],[data-othnow]'); if (!b) return; const d = b.dataset, foc = s => { const x = document.querySelector(s); if (x) x.focus({ preventScroll: true }); };
+  if (d.rx || d.mbone) { if (d.mbone && othNar() && othCalOn()) othCalShow(false); else if (d.rx === 't' && othOpen()) othShow(false); return; }   // 왼쪽 [주문 표](휴대폰은 정리 화면의 줄)를 누르면 지금 주문 표로
+  if (b.id === 'ordcal') { othCalShow(!(othCalOn() && $('othbox').offsetWidth), true); return; } if (d.othnow !== undefined) { othShow(false); return; }
+  if (d.othm) { const [y, m] = othM.split('-').map(Number); othM = isoDate(new Date(y, m - 1 + Number(d.othm), 1)).slice(0, 7); othCal(); foc(`[data-othm="${d.othm}"]`); return; }
+  if (d.othd) { if (othOpen() && othSel === d.othd && othRow < 0) { othShow(false); foc(`[data-othd="${d.othd}"]`); return; } othSel = d.othd; othF = (othL.find(f => f.day === othSel) || {}).id || ''; othRow = -1; $('oth-q').value = ''; othShow(true); foc(`[data-othd="${d.othd}"]`); return; }
+  const f = othL.find(x => x.id === d.othf); if (!f) return; othF = f.id; othSel = f.day; othM = f.day.slice(0, 7); othRow = d.i === undefined ? -1 : +d.i; const y = $('oth-l').scrollTop; othShow(true); $('oth-l').scrollTop = y; foc(`[data-othf="${CSS.escape(d.othf)}"]${d.i === undefined ? '' : `[data-i="${d.i}"]`}`);
+  if (othNar()) { const mb = document.body.classList.contains('mbx-on'); setTimeout(() => { const h = mb && $('oth-t') && $('oth-t').querySelector('.ivh-hit'), t = h || $('oth-t'); if (t) t.scrollIntoView({ block: h ? 'center' : 'nearest', behavior: 'smooth' }); }, mb ? 90 : 0); } });   // 휴대폰은 표가 카드로 바뀐 뒤에 찾은 주문으로
+document.addEventListener('input', e => { if (e.target.id === 'oth-q') othList(); });
+document.addEventListener('keydown', e => { if (e.target.id === 'oth-q' && e.key === 'Escape' && e.target.value) { e.stopPropagation(); e.target.value = ''; othList(); } });
+const _histSaveUpload = histSaveUpload, _edPersist = edPersist;   // 불러왔을 때 · 고쳤을 때 저절로 적어요 (예전 저장이 먼저 끝나고 나서 · 예전에 고친 것까지 다시 적용된 표로)
+histSaveUpload = async function (rows, fname, opt) { const R = srcRows; const r = await _histSaveUpload(rows, fname, opt); if (!(opt && opt.old) && R === srcRows && rows === srcRows) othSave(true, opt && opt.sent); return r; };
+edPersist = async function () { othSave(false); return _edPersist(); };
+setTimeout(async () => { await othLoad(); if (othCalOn() || othL.some(x => x.q)) othSync(); }, 9500);   // 30일 지난 주문 표 지우기 · 아직 못 올린 것 올리기 (받기는 달력이 펼쳐져 있거나 적을 때만)
+setTimeout(() => { let o = ''; try { o = localStorage.getItem('h5_oth_o'); } catch (e) {} if (innerWidth > 999 && o !== '0' && !othCalOn()) othCalShow(true); }, 1200);   // 넓은 화면은 처음부터 펼쳐 둬요 (접으면 이 기기가 기억)
+document.addEventListener('visibilitychange', () => { if (!document.hidden && othCalOn()) othSync(); });
 
 document.addEventListener('click', async e => {
   if (!e.target.closest('#invdl') || !invLast) return;
@@ -18877,6 +18964,7 @@ async function c24Load(day, slot, sync, add) {
     msg.innerHTML = '<b>✓ ' + (sync ? '다른 기기 · ' : '') + (slot === 'am' ? '오전' : '오후') + ' ' + d.orders.length + '건</b>' + (wxr ? '<span class="c24sub">' + (wxr.use === wxr.target ? sd(wxr.target) + ' 도착 날씨' : sd(wxr.use) + ' 예보로 포장') + '</span>' : '');
   }
   $('runmsg').textContent = '';
+  if (sync) srcKeysSync(srcRows, day, slot);
   runProcess();
   if (!sync) histSaveUpload(srcRows, fname, { slot, day, sent: d.sent && d.sent.length ? c24Rows(d.sent, day) : null });
   return d.orders.length;
@@ -18899,7 +18987,7 @@ let c24Cur = null, c24SyncSeen = (() => { try { return localStorage.getItem('h5_
 function c24SyncCheck() {
   const L = stock[C24LAST]; if (!L || L.kind !== 'c24last' || !document.body.classList.contains('fbmode') || !c24Cfg().worker) { c24SyncBar(null); return; }
   if (L.at <= c24SyncSeen || Date.now() - new Date(L.at).getTime() > 18 * 3600e3) { c24SyncBar(null); return; }   // 18시간 지난 건 따라가지 않아요
-  const busy = userEdits && userEdits.size > 0;   // 이 기기에서 고치는 중이면 덮어쓰지 않고 알려만 줘요
+  const busy = userEdits && userEdits.size > 0 && edSig() !== syncEd;   // 이 기기에서 고치는 중이면 덮어쓰지 않고 알려만 줘요
   if (!busy && !c24SyncBusy) { c24SyncGo(L); return; }
   c24SyncBar(L);
 }
@@ -19870,6 +19958,8 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-27', items: [
+    { tab: 'run', t: '지난 주문 표도 달력에서 봐요', d: '정리 › 결과 · 내려받기의 [카톡 · 농장] 아래에 달력이 생겼어요 (휴대폰은 달력 버튼). 점이 있는 날을 누르면 그날 오전 · 오후에 불러온 주문 표가 나와요. 달력 밑에서 이름 · 주문번호로 찾을 수 있고, 관리자는 어느 기기에서나 보여요. 30일이 지나면 저절로 지워져요.', q: '지난 주문 표' },
+    { tab: 'run', t: '다른 기기 주문을 고쳐도 맞는 기록에 적혀요', d: '다른 기기에서 불러온 주문이 이 기기에 저절로 맞춰진 뒤 표에서 고치거나 지우면, 전에 보던 주문의 기록에 잘못 적히던 것을 고쳤어요. 이제 지금 보이는 주문의 기록 · 집계 · 재고에 맞게 적혀요.', q: '주문 표' },
     { tab: 'run', t: '지난 송장을 달력에서 봐요', d: "송장 등록 칸의 달력 버튼을 누르면 작은 달력이 펼쳐져요. 다시 누르면 접혀요. 점이 있는 날을 누르면 그날 올린 송장 표가 나와요. 이름이나 송장번호로도 찾을 수 있어요. 관리자로 로그인하면 어느 컴퓨터 · 휴대폰에서나 다 보여요. 30일이 지나면 저절로 지워져요. 지금부터 올리는 송장만 남아요.", q: '송장번호 등록' },
     { tab: 'issue', t: '이슈 문자에 사진도 보내요', d: "이슈를 누르고 [문자]를 연 뒤 [사진]을 누르면 사진을 5장까지 같이 보낼 수 있어요. 첫 사진은 글과 같이, 다음 사진은 한 장씩 차례로 가요. 그래서 사진 3장이면 문자 3건이에요. 중간에 멈추면 남은 사진만 다시 보낼 수 있어요.", q: '이슈 관리' },
     { tab: 'run', t: '배송 불가도 주문 표처럼', d: "정리 › 배송 불가가 엑셀 모양 표로 바뀌었어요 (컴퓨터). 수령인과 핸드폰 번호가 맨 앞에 나와요. 칸을 골라 복사하기 · 두 번 눌러 고치기 · 번호를 눌러 줄 지우기 · 퀵 표시가 주문 표와 똑같이 되고, 고친 내용은 두 표와 받는 엑셀에 같이 들어가요. 고친 번호로 단체문자도 나가요. 수령인 · 핸드폰만 받던 엑셀 버튼은 뺐어요.", q: '배송 불가 주문' },
@@ -20085,7 +20175,7 @@ const HP_TOUR = {
     ['#shipone', '📦 택배 한 번에', '[▶ 시작]을 누르면 주문 불러오기부터 송장 등록까지 차례로 해 줘요'],
     ['#ldg', '주문 불러오기', '날짜를 고르고 [오전] [오후] 버튼을 누르면 카페24 주문을 불러와요'],
     ['#drop', '엑셀 올리기', '주문 엑셀 파일을 여기에 끌어다 놓아도 돼요'],
-    ['#rxbox', '결과 · 내려받기', '정리한 주문 표 · 배송 불가 · 서비스 · 농장 택배 · 카톡 주문을 왼쪽 탭으로 봐요. 주문 표를 누르면 아래에 엑셀 설정이 나와요'],
+    ['#rxbox', '결과 · 내려받기', '정리한 주문 표 · 배송 불가 · 서비스 · 농장 택배 · 카톡 주문을 왼쪽 탭으로 봐요. 주문 표를 누르면 아래에 엑셀 설정이 나와요 · 달력에서 날짜를 누르면 30일 동안의 주문 표를 볼 수 있어요'],
     ['#wxcal', '배송일 · 포장', '지역마다 날씨에 맞는 포장 방법이 칸 색으로 보여요'],
     ['#invcard', '송장 등록', '택배사 송장 파일을 올리면 카페24에 넣을 파일을 만들어요 · 달력 버튼을 누르면 30일 동안 올린 송장을 볼 수 있어요']],
   sum: [['#sumost', '주문 처리 현황', '칸을 누르면 그 상태 주문 목록이 열려요'],
@@ -22020,7 +22110,7 @@ $('dl').onclick = async () => {
   try {
     const buf = buildXlsx();
     await saveFile(dlName() + '.xlsx', new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-    m.className = 'msg ok'; m.textContent = dlName() + '.xlsx 로 내려받았어요';
+    m.className = 'msg ok'; m.textContent = dlName() + '.xlsx 로 내려받았어요'; othSave(false);
     ktAfterDl(); svcAfterDl();
   } catch (e) {
     if (e && e.code === 'declined') { m.textContent = '내려받기를 취소했어요'; return; }
@@ -22042,7 +22132,7 @@ function hjSend(auto) {   // auto = 택배 한 번에 진행 번호 (있으면 �
     const buf = new Uint8Array(buildXlsx()), name = dlName() + '.xlsx';
     hjWait = setTimeout(() => { m.className = 'msg err'; m.textContent = '도우미가 답이 없어요 · 크롬 확장 프로그램이 켜져 있는지 봐 주세요'; }, 4000);
     window.postMessage(Object.assign({ h5x: 'ship', name, b64: hjB64(buf) }, auto ? { auto } : {}), location.origin);
-    m.textContent = '한진 화면으로 보내는 중…'; return true;
+    m.textContent = '한진 화면으로 보내는 중…'; othSave(false); return true;
   } catch (e) { m.className = 'msg err'; m.textContent = '보내지 못했어요: ' + ((e && e.message) || e); return false; }
 }
 window.addEventListener('message', e => {
@@ -24504,10 +24594,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && mbOn() && 
 document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('#mbx')) mbSoon(); });
 /* 주문 표: 한 줄 = 카드 한 장 (칸 이름은 표 머리에서) · 누르면 나머지 칸 */
 const MB_TC = { 주문상품명: 'n', 옵션: 'o', 수량: 'q', 수령인: 'r', 주소: 'a', 비고: 'm', 핸드폰: 'p' };
-function mbTbl() { const t = $('tbl'); if (!t) return; const H = [...t.querySelectorAll('thead th')].map(x => x.textContent.trim()), ok = H.includes('주문상품명') && H.includes('수령인'); t.classList.toggle('mb-tc', ok); if (!ok || t._l === t.innerHTML.length) return;
+function mbTbl() { [$('tbl'), document.querySelector('#oth-t table')].forEach(mbTbl1); }
+function mbTbl1(t) { if (!t) return; const H = [...t.querySelectorAll('thead th')].map(x => x.textContent.trim()), ok = H.includes('주문상품명') && H.includes('수령인'); t.classList.toggle('mb-tc', ok); if (!ok || t._l === t.innerHTML.length) return;
   t.querySelectorAll('tbody tr').forEach(tr => { [...tr.children].forEach((d, i) => { const l = H[i] || ''; d.dataset.l = l === '#' ? '' : l; d.dataset.c = i === 0 ? 'x' : MB_TC[l] || ''; if (!d.dataset.c && !d.textContent.trim()) d.dataset.c = 'e'; }); if (!tr.querySelector('.mb-tm')) { const m = document.createElement('td'); m.className = 'mb-tm'; m.innerHTML = '<button type="button" class="iczno">자세히</button>'; tr.append(m); } }); t._l = t.innerHTML.length; }
 document.addEventListener('click', e => { const b = mbOn() && e.target.closest && e.target.closest('.mb-tm button'); if (b) { const o = b.closest('tr').classList.toggle('mb-op'); b.textContent = o ? '접기' : '자세히'; } });
-new MutationObserver(() => { if (mbOn()) { clearTimeout(mbTbl.t); mbTbl.t = setTimeout(mbTbl, 30); } }).observe($('out'), { childList: true, subtree: true });
+new MutationObserver(() => { if (mbOn()) { clearTimeout(mbTbl.t); mbTbl.t = setTimeout(mbTbl, 30); } }).observe($('out').parentElement, { childList: true, subtree: true });
 /* To Do: 접으면 한 주 줄, 목록은 늘 열려 있어요 */
 document.addEventListener('click', e => { const b = mbOn() && e.target.closest && e.target.closest('#todo [data-tdtab]'); if (b && b.dataset.tdtab === tdTab) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 { const f = tdRender; tdRender = function () { if (mbOn() && !tdTab) tdTab = 'f'; const r = f.apply(this, arguments); const n = $('td-nav'); if (mbOn() && n && !tdCalOpen) { const sel = tdSel || tdToday(), d0 = dOf(sel); d0.setDate(d0.getDate() - d0.getDay()); const h = `<div class="mb-wk">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = new Date(d0); d.setDate(d0.getDate() + i); const k = isoDate(d); return `<button type="button" class="${k === sel ? 'on' : ''}${k === tdToday() ? ' td' : ''} iczno" data-tdday="${k}" aria-pressed="${k === sel}"><small>${'일월화수목금토'[i]}</small><b>${d.getDate()}</b></button>`; }).join('')}</div>`; if (n._w !== h || !n.querySelector('.mb-wk')) { n._w = h; n.innerHTML = h; n._h = null; } } else if (n && !mbOn() && n._w) { n._w = ''; n._h = null; } return r; }; window.tdRender = tdRender; }
@@ -24521,7 +24612,7 @@ window.addEventListener('popstate', e => { if (!mbOn()) return; e.stopImmediateP
   if (sg() !== a0) return push(); if (mbLeave()) return push(); if (mbAt().t !== 'home') { mbGo('home'); return push(); } mbBase = true; shareToast('한 번 더 누르면 나가요'); }, true);
 document.addEventListener('click', () => { if (mbBase && mbOn()) { mbBase = false; try { history.pushState({ h5n: 1, t: 'home', sub: '' }, ''); } catch (er) {} } }, true);
 const mbEmo = on => document.querySelectorAll('#hai-mode button').forEach(b => { if (b._t === undefined) b._t = b.textContent; const t = on ? b._t.replace(/[\p{Extended_Pictographic}\uFE0F]\s?/gu, '') : b._t; if (b.textContent !== t) b.textContent = t; });   // 휴대폰에서만 그림 글자를 빼요
-const mbFit = () => { const on = innerWidth <= 767; if (on !== mbOn()) { navMute = on; document.body.classList.toggle('mbx-on', on); if (!on) { mbOut(); document.body.classList.remove('mbx-cl', 'mb-lt', 'mb-scr', 'mbx-one', 'mbx-rx', 'mbx-back'); const ix = $('mb-ix'); if (ix) ix.remove(); try { tdRender(); } catch (e) {} } else { try { if (localStorage.getItem('h5_tdcal') === null) tdCalOpen = false; } catch (e) {} mbStart(); } mbEmo(on); mbTheme(); try { mnApply(); } catch (e) {} try { xlOut(); } catch (e) {} try { if ($('nsbody').innerHTML) { $('nsbody').innerHTML = ''; renderNs(); } } catch (e) {} } };
+const mbFit = () => { const on = innerWidth <= 767; if (on !== mbOn()) { navMute = on; document.body.classList.toggle('mbx-on', on); if (!on) { mbOut(); document.body.classList.remove('mbx-cl', 'mb-lt', 'mb-scr', 'mbx-one', 'mbx-rx', 'mbx-back'); const ix = $('mb-ix'); if (ix) ix.remove(); try { tdRender(); } catch (e) {} } else { try { if (localStorage.getItem('h5_tdcal') === null) tdCalOpen = false; } catch (e) {} mbStart(); } mbEmo(on); mbTheme(); try { mnApply(); } catch (e) {} try { xlOut(); } catch (e) {} try { if (othOpen()) othTbl(); } catch (e) {} try { if ($('nsbody').innerHTML) { $('nsbody').innerHTML = ''; renderNs(); } } catch (e) {} } };
 const mbTheme = () => { const m = document.querySelector('meta[name=theme-color]'); if (!m) return; if (!m._c) m._c = m.content; m.content = mbOn() ? getComputedStyle(document.body).getPropertyValue('--bar').trim() || getComputedStyle(document.body).getPropertyValue('--bg').trim() || m._c : m._c; };   // 휴대폰 맨 위 상태줄 색도 화면과 같게
 new MutationObserver(mbTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 window.addEventListener('resize', mbFit);
