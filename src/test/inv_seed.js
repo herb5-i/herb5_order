@@ -7,3 +7,11 @@ window.invSeed = tab => {
     if (i < 26) S.push(['20260101-' + String(i).padStart(7, '0'), '로즈마리 생잎', n, a, t]); }
   const keep = srcRows; srcRows = S; invSel = new Map(); invRaw = { rows: W, name: '예시.xlsx' }; invLast = Object.assign(invBuild(W), { name: '예시.xlsx' }); srcRows = keep; invTab = tab; renderInv();
 };
+
+// 지난 송장 달력 (2026-12-27): 날마다 한 파일 + 오늘 세 파일 · 메모리에만
+window.ivhSeed = async () => {
+  const M = new Map(); ivhTx = async (m, fn) => { let o; fn({ getAll: () => (o = { result: [...M.values()] }), put: (v, k) => (M.set(k, v), o = {}), delete: k => (M.delete(k), o = {}) }); return o && o.result; };
+  invSeed('ok'); const C = invLast.C; for (let i = 0; i < 14; i++) { const d = new Date(); d.setDate(d.getDate() - Math.max(0, i - 2) * 2); d.setHours(9 + i % 3 * 4, 10 + i, 0, 0); const B = C.body.slice(0, 8 + i);
+    M.set('a' + i, { id: 'a' + i, day: isoDate(d), at: d.toISOString(), name: i ? '출력자료등록_' + i + '.xlsx' : '아주긴이름의출력자료등록파일_합포리스트_오전오후모두_최종.xlsx', sig: 's' + i, H: C.raw, tc: C.track, nc: C.name, ac: C.addr, oc: C.order, pc: C.phones, rows: B.map(r => C.raw.map((_, k) => String(r[k] ?? ''))), o: B.map((_, k) => k % 7 === 3 ? '' : '20260101-' + String(k).padStart(7, '0')) }); }
+  await ivhShow(true);
+};

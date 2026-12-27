@@ -1899,6 +1899,22 @@ html.dark .inv-api{background:rgba(255,255,255,.03)}
 
 html.dark .invset .msg code{background:rgba(255,255,255,.08)}html.dark .inv-warn{background:rgba(233,169,58,.1)}
 
+/* 지난 송장 달력 (사용자 요청 2026-12-27) */
+.invcard:not(.inv-histon) #invhist{display:none}.invcard.inv-histon :is(#invout,#invdrop,#invmsg0){display:none}.invcard.inv-histon:not(.inv-has) #invup{display:grid}
+.invcard.inv-histon .inv-hact #invcal{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+.ivh{display:grid;grid-template-columns:232px minmax(0,1fr);gap:18px;align-items:start;margin-top:4px}.ivh-s,.ivh-t{min-width:0}
+.ivh-q{display:flex;align-items:center;gap:8px;height:40px;padding:0 11px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0 0}.ivh-q:focus-within{border-color:var(--acc)}.ivh-q svg{flex:none;width:17px;height:17px;color:var(--mute)}.ivh-q input{flex:1;min-width:0;width:100%;height:100%;border:0!important;outline:0!important;box-shadow:none!important;padding:0!important;margin:0;background:none!important;color:var(--ink);font:inherit;font-size:14px}
+.ivh button{font-family:inherit;cursor:pointer;box-sizing:border-box}.ivh button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.ivh-h{display:flex;align-items:center;justify-content:space-between}.ivh-h b{font-size:14.5px}.ivh-h button{width:36px;height:34px;padding:0;border:0;border-radius:10px;background:none;color:var(--ink);font-size:20px;line-height:1}.ivh-h button:disabled{opacity:.25;cursor:default}
+.ivh-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-variant-numeric:tabular-nums}.ivh-g .w{font-size:12px;color:var(--mute);padding:4px 0}.ivh-g .sun:not(.on){color:#c0453b}.ivh-g .sat:not(.on){color:#2f6aa8}html.dark .ivh-g .sun:not(.on){color:#ff9a86}html.dark .ivh-g .sat:not(.on){color:#8dbcf0}
+.ivh-g .d{position:relative;height:32px;padding:0 0 4px;border:0;border-radius:9px;background:none;color:var(--ink);font-size:13.5px}.ivh-g .d:disabled{opacity:.3;cursor:default}.ivh-g .d.has{font-weight:800}.ivh-g .d.has::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}.ivh-g .d.tdy{box-shadow:inset 0 0 0 1px var(--line)}.ivh-g .d:not(:disabled):not(.on):hover{background:var(--acc-soft,#eef3ec)}.ivh-g .d.on{background:var(--acc);color:#fff}.ivh-g .d.on.has::after{background:#fff}html.dark .ivh-g .d.on{color:#10130f}html.dark .ivh-g .d.on.has::after{background:#10130f}
+#ivh-l{max-height:270px;overflow:auto;scrollbar-width:none;margin-top:8px}#ivh-l:empty{display:none}
+.ivh-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;align-items:baseline;width:100%;min-height:46px;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left;font-size:13.5px}.ivh-f:hover{background:var(--acc-soft,#eef3ec)}.ivh-f.on{background:var(--acc-soft,#eef3ec);box-shadow:inset 3px 0 0 var(--acc)}.ivh-f b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ivh-f em{grid-column:2;font-style:normal;font-size:12.5px;color:var(--mute);white-space:nowrap}.ivh-f span{grid-row:2;grid-column:1/3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ivh-n{margin:8px 4px;font-size:13px;color:var(--mute)}.ivh-em{display:grid;place-content:center;gap:4px;min-height:240px;margin:0;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--mute);font-size:14.5px;padding:16px}.ivh-em small{font-size:13px}
+.ivh-th{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-height:40px;margin-bottom:6px;align-content:center;font-size:14px}.ivh-th b{font-size:15px}.ivh-th span{font-variant-numeric:tabular-nums}.ivh-th i{font-style:normal;color:#b3402b}html.dark .ivh-th i{color:#ff9a86}.ivh-th small{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+.inv-xl.inv-xl .ivh-hit td{background:#fff3c4}html.dark .inv-xl.inv-xl .ivh-hit td{background:#4a3f17}.inv-xl td.us i.no{color:#b3402b}html.dark .inv-xl td.us i.no{color:#ff9a86}
+@container (max-width:720px){.ivh{grid-template-columns:minmax(0,1fr);gap:14px}.ivh-s{width:100%;max-width:420px;margin:0 auto}.ivh-g .d{height:38px}.ivh-em{min-height:110px}}
+
 /* 송장 등록 = 왼쪽 숫자 줄 + 오른쪽 목록 (2026-12-11) */
 .invcard{container-type:inline-size}
 .inv-hact{gap:6px}.inv-hact .inv-ib{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:12px}
@@ -5579,7 +5595,8 @@ html.dark #sgx-send.dn-cd{background:#4b5850!important}
 
     <div class="card step invcard" data-sub="order" id="invcard">
       <div class="sh"><span class="num">6</span><div><h2>송장번호 등록 파일 만들기</h2><p>택배사에서 받은 송장 엑셀을 올리면 카페24 엑셀 일괄배송에 바로 올릴 파일로 바꿔요</p></div>
-        <div class="row shact inv-hact"><button class="btn inv-ib" id="invup" type="button" title="다른 송장 파일 올리기" aria-label="다른 송장 파일 올리기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button><button class="btn inv-ib" id="invgear" type="button" title="배송 업체 번호 · 카페24 양식 · 읽은 칸" aria-label="송장 등록 설정" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
+        <div class="row shact inv-hact"><button class="btn inv-ib" id="invup" type="button" title="다른 송장 파일 올리기" aria-label="다른 송장 파일 올리기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button><button class="btn inv-ib" id="invcal" type="button" title="지난 송장 보기 (30일)" aria-label="지난 송장 달력" aria-expanded="false" aria-controls="invhist"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></button><button class="btn inv-ib" id="invgear" type="button" title="배송 업체 번호 · 카페24 양식 · 읽은 칸" aria-label="송장 등록 설정" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
+      <div id="invhist"></div>
       <div class="drop invdrop" id="invdrop">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5-9 4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 7.5V16l9 4.5 9-4.5V7.5M12 12v8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <b>택배사 송장 파일을 여기에 끌어다 놓기</b>
@@ -8124,6 +8141,7 @@ const H5F_X = (() => { const tb = t => { const b = document.querySelector('.tab[
   [['완료 기록', '재고 기록', '입고 기록', '반송 기록', '폐기 기록'], '재고 관리 › 재고 › 완료 기록', 'stock', () => { tb('stock'); try { subSet('stock', 'cur', true); } catch (e) {} return later(() => { sgHpSet(true); return $('sgx-hpop'); }); }],
   [['재고 복사', '재고 보내기', '재고 공유', '발주 복사'], '재고 관리 › 재고 › 복사 · 보내기', 'stock', () => { tb('stock'); try { subSet('stock', 'cur', true); } catch (e) {} return later(() => { stkShdOpen(false); return null; }); }],
   [['날짜 지정', '배송 보류', '희망배송일', '보류 목록'], '정리 › 주문 정리 › 날짜 지정', 'run', () => { tdGo('hold'); return null; }],
+  [['지난 송장', '송장 기록', '예전 송장', '송장 달력', '송장 조회', '송장 찾기'], '정리 › 송장 등록 › 지난 송장', 'run', () => { tdGo('run'); return later(() => { if (!ivhOpen()) ivhShow(true); return $('invcard'); }); }],
   [['농장 택배', '허브다섯메 택배', '농장 카톡'], '정리 › 결과 · 내려받기 › 카톡 · 농장', 'run', () => { tdGo('farm'); return later(() => $('farmcard'), 400); }],
   [['주문 불러오기', '주문 가져오기', '배송 달력', '오전 주문', '오후 주문'], '정리 › 주문 정리 › 주문 불러오기', 'run', () => run('')],
   [['공지 이미지', '휴무 공지', '배송 공지'], '정리 › 주문 정리 › 배송 · 휴무 공지', 'run', () => { tdGo('run'); return later(() => { shipNoticeOpen(); return $('ship-nbox'); }, 400); }],
@@ -17192,10 +17210,10 @@ function invBuild(rows) {
 }
 // 송장 연결 · 못 찾음 표: 올린 택배사 엑셀 그대로 — 칸 이름 · 순서 · 빈칸까지, 주소와 담당자 자리만 서로 바꿔요 (사용자 요청 2026-12-24 '출력자료등록 파일의 엑셀처럼'). 파일에 주문번호가 없으면 맨 앞에 우리가 찾은 주문번호 칸을 붙이고, 못 찾음 표는 파일 줄 번호를 붙여요. 화면에만 보여요
 function invXlHtml(R, no) {
-  const C = R.C, L = no ? R.bad : R.out.slice(0, 200), H = C.raw.slice(); while (H.length && !H[H.length - 1]) H.pop();
+  const C = R.C, L = no ? R.bad : R.all ? R.out : R.out.slice(0, 200), H = C.raw.slice(); while (H.length && !H[H.length - 1]) H.pop();
   const O = H.map((_, i) => i), mg = H.findIndex(h => /^(받는|받으시는)분담당자?$/.test(invTxt(h)));   // 주소 칸과 담당자 칸은 자리를 서로 바꿔 보여요 (사용자 요청 2026-12-24)
   if (mg >= 0 && C.addr > mg) { O[mg] = C.addr; O[C.addr] = mg; }
-  const ord = no ? ['줄', x => x.line] : L.some(x => x.how !== 'order') ? ['주문번호', x => esc(x.order) + (x.how === 'pick' ? ' <i>직접 고름</i>' : '')] : null, add = [];
+  const ord = no ? ['줄', x => x.line] : L.some(x => x.how !== 'order') ? ['주문번호', x => (x.order ? esc(x.order) : '<i class="no">못 찾음</i>') + (x.how === 'pick' ? ' <i>직접 고름</i>' : '')] : null, add = [];
   if (C.name < 0 && L.some(x => x.who)) add.push(['받는 분', x => esc(x.who)]); if (C.addr < 0 && L.some(x => x.addr)) add.push(['주문서 주소', x => esc(x.addr)]);
   const num = H.map((h, i) => { const v = L.map(x => invTxt(x.row[i])).filter(Boolean); return v.length > 0 && v.every(t => /^\d{1,4}$/.test(t)); });
   return `<div class="tblwrap inv-xl${no ? ' no' : ''}" tabindex="0" role="region" aria-label="${no ? '못 찾은 송장 표' : '송장 연결 표'}"><table><thead><tr>${ord ? `<th class="us fx">${ord[0]}</th>` : ''}${O.map(i => `<th>${esc(H[i])}</th>`).join('')}${add.map(a => `<th class="us">${a[0]}</th>`).join('')}</tr></thead><tbody>${L.map(x => `<tr>${ord ? `<td class="us fx">${ord[1](x)}</td>` : ''}${O.map(i => `<td${num[i] ? ' class="c"' : ''}>${esc(String(x.row[i] ?? '').replace(/\s*\n\s*/g, ' '))}</td>`).join('')}${add.map(a => `<td class="us">${a[1](x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -17303,7 +17321,7 @@ let invTab = 'ok';
     shareToast(`${(rs.length || r2 - r1 + 1) * (c2 - c1 + 1)}칸을 복사했어요`); });
 }
 document.addEventListener('click', e => {
-  const q = e.target.closest('[data-invsel],[data-invun]'); if (q) { if (q.dataset.invun) invSel.delete(q.dataset.invun); else invSel.set(q.dataset.invsel, q.dataset.o.split(',')); renderInvAgain(); try { oneInv(true); } catch (er) {} return; }
+  const q = e.target.closest('[data-invsel],[data-invun]'); if (q) { if (q.dataset.invun) invSel.delete(q.dataset.invun); else invSel.set(q.dataset.invsel, q.dataset.o.split(',')); renderInvAgain(); ivhSave(); try { oneInv(true); } catch (er) {} return; }
   const t = e.target.closest('[data-invtab]'); if (t) { invTab = t.dataset.invtab; renderInv(); const n = document.querySelector(`[data-invtab="${invTab}"]`); if (n) n.focus(); return; }
   if (e.target.closest('#invup')) { $('invfile').click(); return; }
   if (e.target.closest('#invgear')) { const c = $('invcard'), on = !c.classList.contains('inv-seton'); c.classList.toggle('inv-seton', on); $('invgear').setAttribute('aria-expanded', on); if (on) $('invset').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
@@ -17348,7 +17366,46 @@ function invBind() {
 let invRaw = null;
 function renderInvAgain() { if (invRaw) { try { invLast = Object.assign(invBuild(invRaw.rows), { name: invRaw.name }); } catch (e) {} } renderInv(); }
 const _invHandle = invHandle;
-invHandle = async function (file) { invSel = new Map(); try { invRaw = { rows: await invRead(file), name: file.name }; } catch (e) { invRaw = null; } return _invHandle(file); };
+invHandle = async function (file) { invSel = new Map(); try { invRaw = { rows: await invRead(file), name: file.name }; } catch (e) { invRaw = null; } if (ivhOpen()) ivhShow(false); const r = await _invHandle(file); ivhSave(true); return r; };
+// ---------- 지난 송장: 올린 송장 파일을 30일 동안 이 기기에만 두고 달력으로 보기 (사용자 요청 2026-12-27) — ivh* 묶음 ----------
+// 파일에 받는 분 이름 · 전화 · 주소가 있어서 공용 저장소에는 안 넣어요 → 이 기기 IndexedDB 'herb5_inv' {id, day, at, name, sig 송장번호들, H 머리글, tc·nc·ac·oc·pc 칸 자리, rows, o 줄마다 찾은 주문번호}
+// 30일이 지나면 저절로 지워요(사이트를 열 때 · 올릴 때 · 달력을 펼 때) · 같은 날 같은 송장 파일을 또 올리면 한 줄로 · 보기 · 복사만 (카페24 등록은 지금 올린 송장만)
+const IVH_DAYS = 30; let ivhL = [], ivhErr = false, ivhSel = '', ivhF = '', ivhRow = -1, ivhM = null, ivhCur = '', ivhSv = Promise.resolve();
+const ivhMin = () => { const d = new Date(); d.setDate(d.getDate() - IVH_DAYS + 1); return isoDate(d); }, ivhOpen = () => $('invcard').classList.contains('inv-histon');
+const ivhDb = () => new Promise((ok, no) => { try { const r = indexedDB.open('herb5_inv', 1); r.onupgradeneeded = () => r.result.createObjectStore('m'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked')); } catch (e) { no(e); } });
+async function ivhTx(mode, fn) { const db = await ivhDb(); try { return await new Promise((ok, no) => { const tx = db.transaction('m', mode), q = fn(tx.objectStore('m')); tx.oncomplete = () => ok(q && q.result); tx.onerror = tx.onabort = () => no(tx.error); }); } finally { db.close(); } }
+async function ivhLoad() { try { const all = await ivhTx('readonly', s => s.getAll()) || [], m = ivhMin(), old = all.filter(x => !x || !(x.day >= m)); if (old.length) await ivhTx('readwrite', s => { old.forEach(x => { if (x && x.id) s.delete(x.id); }); }); ivhL = all.filter(x => x && x.day >= m); ivhErr = false; } catch (e) { ivhErr = true; ivhL = ivhL.filter(x => x.day >= ivhMin()); } ivhL.sort((a, b) => a.at < b.at ? 1 : -1); }
+function ivhSave(neu) { const R = invLast; if (!R || !R.C || !R.C.body.length) return Promise.resolve(); const C = R.C, by = new Map(), T = [];
+  R.out.concat(R.extra || []).forEach(x => { if (!by.has(x.row)) by.set(x.row, []); if (!by.get(x.row).includes(x.order)) by.get(x.row).push(x.order); });
+  const B = C.body.filter(r => { const t = invTxt(r[C.track]).replace(/-/g, ''); if (t) T.push(t); return t; }); if (!B.length) return Promise.resolve();
+  const n = Math.max(C.raw.length, ...B.map(r => r.length)), at = new Date().toISOString(), f = { day: isoDate(new Date()), at, name: String(R.name || '송장 파일'), sig: [...new Set(T)].sort().join(), H: Array.from({ length: n }, (_, i) => C.raw[i] || ''), tc: C.track, nc: C.name, ac: C.addr, oc: C.order, pc: C.phones, rows: B.map(r => Array.from({ length: n }, (_, i) => String(r[i] ?? ''))), o: B.map(r => (by.get(r) || []).join(', ')) };
+  return ivhSv = ivhSv.then(async () => { await ivhLoad(); const old = neu ? ivhL.find(x => x.day === f.day && x.sig === f.sig) : ivhL.find(x => x.id === ivhCur); if (!neu && !old) return; f.id = old ? old.id : at + Math.random().toString(36).slice(2, 6); if (!neu) { f.day = old.day; f.at = old.at; } ivhCur = f.id;
+    ivhL = [f].concat(ivhL.filter(x => x.id !== f.id)).sort((a, b) => a.at < b.at ? 1 : -1); try { await ivhTx('readwrite', s => s.put(f, f.id)); } catch (e) { ivhErr = true; if (neu) { const m = $('invmsg0'); if (m.textContent) m.textContent += ' · 이 기기에 보관하지는 못했어요'; } } if (ivhOpen()) ivhDraw(); }).catch(() => {}); }
+const ivhTm = at => { const d = new Date(at), h = d.getHours(); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; }, ivhDt = k => { const [, m, d] = k.split('-'); return `${+m}월 ${+d}일(${'일월화수목금토'[new Date(k + 'T00:00:00').getDay()]})`; }, ivhN = f => new Set(f.rows.map(r => invTxt(r[f.tc]).replace(/-/g, ''))).size;
+async function ivhShow(on) { const c = $('invcard'); c.classList.toggle('inv-histon', on); $('invcal').setAttribute('aria-expanded', on); if (!on) { $('invhist').innerHTML = ''; return; }
+  ivhSel = ''; ivhF = ''; ivhRow = -1; ivhM = null; $('invhist').innerHTML = `<div class="ivh"><div class="ivh-s"><div id="ivh-c"></div><label class="ivh-q"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="ivh-q" type="search" placeholder="이름 · 송장번호" aria-label="지난 송장에서 이름 · 송장번호 찾기" autocomplete="off"></label><div id="ivh-l"></div></div><div class="ivh-t" id="ivh-t"></div></div>`; ivhDraw(); await ivhSv; await ivhLoad(); if (ivhOpen()) ivhDraw(); }
+function ivhDraw() { if (!$('ivh-c')) return; const t = isoDate(new Date()), days = new Set(ivhL.map(f => f.day)); if (!ivhSel || (!days.has(ivhSel) && !ivhF)) ivhSel = days.has(t) || !ivhL.length ? t : ivhL[0].day;
+  const D = ivhL.filter(f => f.day === ivhSel); if (!D.some(f => f.id === ivhF)) { ivhF = D.length ? D[0].id : ''; ivhRow = -1; } if (!ivhM) ivhM = ivhSel.slice(0, 7); ivhCal(days, t); ivhList(); ivhTbl(); }
+function ivhCal(days, t) { const [y, m] = ivhM.split('-').map(Number), f = new Date(y, m - 1, 1).getDay(), nd = new Date(y, m, 0).getDate(), mn = ivhMin(), go = (k, l, off) => `<button type="button" class="iczno" data-ivhm="${k}" aria-label="${l}" ${off ? 'disabled' : ''}>${k < 0 ? '‹' : '›'}</button>`;
+  let g = '일월화수목금토'.split('').map((w, k) => `<span class="w${k ? k === 6 ? ' sat' : '' : ' sun'}">${w}</span>`).join('') + '<span></span>'.repeat(f);
+  for (let d = 1; d <= nd; d++) { const k = `${ivhM}-${String(d).padStart(2, '0')}`, h = days.has(k), w = (f + d - 1) % 7; g += `<button type="button" class="iczno d${h ? ' has' : ''}${k === t ? ' tdy' : ''}${k === ivhSel ? ' on' : ''}${w ? w === 6 ? ' sat' : '' : ' sun'}" data-ivhd="${k}" aria-label="${m}월 ${d}일${h ? ' 송장 있음' : ''}" aria-pressed="${k === ivhSel}" ${k < mn || k > t ? 'disabled' : ''}>${d}</button>`; }
+  $('ivh-c').innerHTML = `<div class="ivh-h">${go(-1, '이전 달', ivhM <= mn.slice(0, 7))}<b>${y}년 ${m}월</b>${go(1, '다음 달', ivhM >= t.slice(0, 7))}</div><div class="ivh-g">${g}</div>`; }
+function ivhFind(q) { const n = q.replace(/[\s-]/g, ''), dg = /^\d{3,}$/.test(n), L = []; ivhL.forEach(f => f.rows.forEach((r, i) => { const nm = f.nc >= 0 ? r[f.nc].trim() : '', t = invTxt(r[f.tc]).replace(/-/g, ''), s = dg ? (t.includes(n) || (f.o[i] || (f.oc >= 0 ? r[f.oc] : '')).replace(/\D/g, '').includes(n) || (f.pc || []).some(c => String(r[c] || '').replace(/\D/g, '').includes(n)) ? 0 : -1) : nm ? h5Match(nm, q) : -1; if (s >= 0 && !L.some(x => x.t === t && x.f === f)) L.push({ f, i, nm, t, s }); })); return L.sort((a, b) => a.s - b.s || (a.f.at < b.f.at ? 1 : -1)); }
+function ivhList() { const q = $('ivh-q').value.trim(), box = $('ivh-l');
+  if (q) { const L = ivhFind(q); box.innerHTML = L.length ? L.slice(0, 50).map(x => `<button type="button" class="iczno ivh-f${x.f.id === ivhF && x.i === ivhRow ? ' on' : ''}" data-ivhf="${esc(x.f.id)}" data-i="${x.i}"><b>${/^\d/.test(q) ? esc(x.nm || '이름 없음') : h5Hilite(x.nm, q)}</b><span>${esc(x.t)}</span><em>${esc(ivhDt(x.f.day))}</em></button>`).join('') + (L.length > 50 ? `<p class="ivh-n">${L.length}건 중 50건만 보여요 · 더 길게 적어 주세요</p>` : '') : '<p class="ivh-n">30일 안에 맞는 송장이 없어요</p>'; return; }
+  const D = ivhL.filter(f => f.day === ivhSel); box.innerHTML = D.length > 1 ? D.map(f => `<button type="button" class="iczno ivh-f${f.id === ivhF ? ' on' : ''}" data-ivhf="${esc(f.id)}"><b>${ivhTm(f.at)}</b><em>${ivhN(f)}건</em><span>${esc(f.name)}</span></button>`).join('') : ''; }
+function ivhTbl() { const f = ivhL.find(x => x.id === ivhF), box = $('ivh-t'); if (!f) { box.innerHTML = `<p class="ivh-em">${ivhL.length ? ivhDt(ivhSel) + '에 올린 송장이 없어요' : ivhErr ? '이 브라우저에는 송장을 보관할 수 없어요' : '아직 보관한 송장이 없어요<small>이 기기에서 올리는 송장부터 30일 동안 보관해요</small>'}</p>`; return; }
+  const no = f.o.filter(x => !x).length; box.innerHTML = `<div class="ivh-th"><b>${ivhDt(f.day)} ${ivhTm(f.at)}</b><span>송장 ${ivhN(f)}건${f.oc < 0 && no ? ` · <i>못 찾음 ${no}줄</i>` : ''}</span><small>${esc(f.name)}</small></div>` + invXlHtml({ all: 1, C: { raw: f.H, addr: f.ac, name: f.nc }, out: f.rows.map((r, i) => ({ row: r, order: f.o[i], how: f.oc >= 0 ? 'order' : 'name' })) });
+  const tr = ivhRow >= 0 && box.querySelector('tbody').rows[ivhRow]; if (tr) { tr.classList.add('ivh-hit'); const w = tr.closest('.inv-xl'); w.scrollTop = Math.max(0, tr.offsetTop - w.clientHeight / 2); } }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#invcal,[data-ivhm],[data-ivhd],[data-ivhf]'); if (!b) return; const d = b.dataset, foc = s => { const x = document.querySelector(s); if (x) x.focus({ preventScroll: true }); };
+  if (b.id === 'invcal') { ivhShow(!ivhOpen()); return; }
+  if (d.ivhm) { const [y, m] = ivhM.split('-').map(Number); ivhM = isoDate(new Date(y, m - 1 + Number(d.ivhm), 1)).slice(0, 7); ivhCal(new Set(ivhL.map(f => f.day)), isoDate(new Date())); foc(`[data-ivhm="${d.ivhm}"]`); return; }
+  if (d.ivhd) { ivhSel = d.ivhd; ivhF = (ivhL.find(f => f.day === ivhSel) || {}).id || ''; ivhRow = -1; $('ivh-q').value = ''; ivhCal(new Set(ivhL.map(f => f.day)), isoDate(new Date())); ivhList(); ivhTbl(); foc(`[data-ivhd="${d.ivhd}"]`); return; }
+  const f = ivhL.find(x => x.id === d.ivhf); if (!f) return; ivhF = f.id; ivhSel = f.day; ivhM = f.day.slice(0, 7); ivhRow = d.i === undefined ? -1 : +d.i; const y = $('ivh-l').scrollTop; ivhCal(new Set(ivhL.map(x => x.day)), isoDate(new Date())); ivhList(); $('ivh-l').scrollTop = y; ivhTbl(); foc(`[data-ivhf="${CSS.escape(d.ivhf)}"]${d.i === undefined ? '' : `[data-i="${d.i}"]`}`); if ($('invcard').clientWidth <= 720) $('ivh-t').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+document.addEventListener('input', e => { if (e.target.id === 'ivh-q') ivhList(); });
+document.addEventListener('keydown', e => { if (e.target.id === 'ivh-q' && e.key === 'Escape' && e.target.value) { e.stopPropagation(); e.target.value = ''; ivhList(); } });
+setTimeout(ivhLoad, 6000);   // 30일 지난 송장 지우기
+
 document.addEventListener('click', async e => {
   if (!e.target.closest('#invdl') || !invLast) return;
   const m = $('invmsg');
@@ -19167,6 +19224,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-27', items: [
+    { tab: 'run', t: '지난 송장을 달력에서 봐요', d: "송장 등록 칸의 달력 버튼을 누르면 작은 달력이 펼쳐져요. 다시 누르면 접혀요. 점이 있는 날을 누르면 그날 올린 송장 표가 나와요. 이름이나 송장번호로도 찾을 수 있어요. 올린 파일은 그 컴퓨터(휴대폰)에만 30일 동안 있다가 저절로 지워져요. 지금부터 올리는 송장만 남아요.", q: '송장번호 등록' },
     { tab: 'issue', t: '이슈 문자에 사진도 보내요', d: "이슈를 누르고 [문자]를 연 뒤 [사진]을 누르면 사진을 5장까지 같이 보낼 수 있어요. 첫 사진은 글과 같이, 다음 사진은 한 장씩 차례로 가요. 그래서 사진 3장이면 문자 3건이에요. 중간에 멈추면 남은 사진만 다시 보낼 수 있어요.", q: '이슈 관리' },
     { tab: 'run', t: '배송 불가도 주문 표처럼', d: "정리 › 배송 불가가 엑셀 모양 표로 바뀌었어요 (컴퓨터). 수령인과 핸드폰 번호가 맨 앞에 나와요. 칸을 골라 복사하기 · 두 번 눌러 고치기 · 번호를 눌러 줄 지우기 · 퀵 표시가 주문 표와 똑같이 되고, 고친 내용은 두 표와 받는 엑셀에 같이 들어가요. 고친 번호로 단체문자도 나가요. 수령인 · 핸드폰만 받던 엑셀 버튼은 뺐어요.", q: '배송 불가 주문' },
     { tab: 'issue', t: '이슈 목록이 간단해졌어요', d: "PC 이슈 화면 달력 아래에 아직 처리 안 한 이슈만 오래된 것부터 보여요. 상품 · 손님 · 종류 · 며칠째만 남겼어요. 처리하면 목록에서 빠지고 맨 아래 [처리한 이슈]로 가요. 이유 · 수량 · 날짜는 줄을 누르면 왼쪽에 크게 나와요.", q: '이슈 관리' },
@@ -19383,7 +19441,7 @@ const HP_TOUR = {
     ['#drop', '엑셀 올리기', '주문 엑셀 파일을 여기에 끌어다 놓아도 돼요'],
     ['#rxbox', '결과 · 내려받기', '정리한 주문 표 · 배송 불가 · 서비스 · 농장 택배 · 카톡 주문을 왼쪽 탭으로 봐요. 주문 표를 누르면 아래에 엑셀 설정이 나와요'],
     ['#wxcal', '배송일 · 포장', '지역마다 날씨에 맞는 포장 방법이 칸 색으로 보여요'],
-    ['#invcard', '송장 등록', '택배사 송장 파일을 올리면 카페24에 넣을 파일을 만들어요']],
+    ['#invcard', '송장 등록', '택배사 송장 파일을 올리면 카페24에 넣을 파일을 만들어요 · 달력 버튼을 누르면 30일 동안 올린 송장을 볼 수 있어요']],
   sum: [['#sumost', '주문 처리 현황', '칸을 누르면 그 상태 주문 목록이 열려요'],
     ['#sumslot', '오전 · 오후 · 하루 전체', '어느 묶음의 집계를 볼지 골라요'],
     ['#sumbody', '주문 집계 표', '품목마다 작업할 양 · 재고 · 새 주문 · 남은 재고를 한 줄로 봐요']],
