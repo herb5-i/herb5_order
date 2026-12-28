@@ -9,6 +9,7 @@ using Microsoft.Extensions.FileProviders;
 Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 if (args.Length > 0 && !args[0].StartsWith("--")) return Cli.Run(args);
 
+_ = AppInfo.StartedAt;
 var opt = new WebApplicationOptions { Args = args, ContentRootPath = AppContext.BaseDirectory, WebRootPath = Path.Combine(AppContext.BaseDirectory, "wwwroot") };
 var b = WebApplication.CreateSlimBuilder(opt);
 b.Configuration.Sources.Clear(); // 바깥 설정 파일 · 환경변수로 주소가 바뀌지 않게

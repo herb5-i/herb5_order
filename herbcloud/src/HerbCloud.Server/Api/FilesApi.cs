@@ -142,6 +142,8 @@ public static class FilesApi
             using var slot = await tr.Slot(c.RequestAborted); var tf = tr.Begin("down", t.Name, w.User, 0);
             try
             {
+                // 압축 끝맺음 몇 글자를 바로 쓰는 부분이 있어서 이 요청만 허락해요 (내용은 계속 조금씩 보내요)
+                c.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpBodyControlFeature>()!.AllowSynchronousIO = true;
                 c.Response.ContentType = "application/zip"; c.Response.Headers.ContentDisposition = Disp("attachment", t.Name);
                 await using var z = await ZipArchive.CreateAsync(c.Response.Body, ZipArchiveMode.Create, true, Encoding.UTF8, c.RequestAborted);
                 var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

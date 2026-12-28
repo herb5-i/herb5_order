@@ -299,7 +299,7 @@ public sealed class Backups(Db db, Storage st, Spaces spaces, Indexer ix, Jobs j
         var pick = s.Files.Where(f => !f.P.StartsWith("Trash/") && (prefixes is not { Count: > 0 } || prefixes.Any(p => SafePath.Inside(f.P, p)))).ToList();
         if (pick.Count == 0) throw HcException.Bad("되살릴 파일이 없어요.");
         st.EnsureSpace(pick.Sum(x => x.S)); j.Total = pick.Count; j.TotalBytes = pick.Sum(x => x.S);
-        var tag = "복원_" + DateTime.Now.ToString("yyyyMMdd_HHmm"); var all = spaces.All(); Space? extra = null; int done = 0, skip = 0; var touched = new Dictionary<long, Space>();
+        var tag = "복원_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"); var all = spaces.All(); Space? extra = null; int done = 0, skip = 0; var touched = new Dictionary<long, Space>();
         foreach (var f in pick)
         {
             ct.ThrowIfCancellationRequested(); j.Now = SafePath.Name(f.P);

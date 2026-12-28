@@ -104,7 +104,7 @@ public sealed class Files(Db db, Storage st, Spaces spaces, Indexer ix, Activity
                     case "overwrite":
                         if (Directory.Exists(abs) != Directory.Exists(src)) throw HcException.Conflict("같은 이름의 폴더(또는 파일)가 있어서 덮어쓸 수 없어요.");
                         if (Directory.Exists(abs)) spaces.Require(w, s.Id, Need.Delete);
-                        if (expectMtime is { } m && Math.Abs(Info(s, rel).Mtime - m) > 2000) throw new HcException(409, "changed", "그 사이에 다른 사람이 이 파일을 고쳤어요. 다시 열어서 확인해 주세요.");
+                        if (expectMtime is { } m && Math.Abs(Info(s, rel).Mtime - m) > 1) throw new HcException(409, "changed", "그 사이에 다른 사람이 이 파일을 고쳤어요. 다시 열어서 확인해 주세요.");
                         old = ToTrash(w, s, rel, "overwrite"); break;
                     default: throw HcException.Conflict("같은 이름이 이미 있어요.", new { names = new[] { name } });
                 }

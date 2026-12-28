@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>WinExe</OutputType><AssemblyName>HerbCloud</AssemblyName><ApplicationManifest>app.manifest</ApplicationManifest><ApplicationIcon>../../assets/herbcloud.ico</ApplicationIcon><Description>HerbCloud</Description></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HerbCloud.Shared/HerbCloud.Shared.csproj" /><ProjectReference Include="../HerbCloud.Remote/HerbCloud.Remote.csproj" />
+  </ItemGroup>
+</Project>

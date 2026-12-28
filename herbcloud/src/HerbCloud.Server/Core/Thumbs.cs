@@ -35,8 +35,8 @@ public sealed class Thumbs(Storage st, ILogger<Thumbs> log)
             if (codec is null) return null;
             var info = codec.Info;
             if ((long)info.Width * info.Height > 150_000_000) return null; // 지나치게 큰 그림(압축 폭탄)은 열지 않아요
-            var scale = Math.Min(1f, (float)size / Math.Max(info.Width, info.Height));
-            var dim = codec.GetScaledDimensions(scale);
+            // 디코더는 1/8 단위로만 줄여요 → 바라는 크기보다 작아지지 않는 가장 작은 것
+            var dim = Enumerable.Range(1, 8).Select(i => codec.GetScaledDimensions(i / 8f)).FirstOrDefault(d => Math.Max(d.Width, d.Height) >= Math.Min(size, Math.Max(info.Width, info.Height)) && d.Width > 0, new SKSizeI(info.Width, info.Height));
             using var bmp = new SKBitmap(new SKImageInfo(dim.Width, dim.Height, SKColorType.Rgba8888, SKAlphaType.Premul));
             if (codec.GetPixels(bmp.Info, bmp.GetPixels()) is not (SKCodecResult.Success or SKCodecResult.IncompleteInput)) return null;
             var o = codec.EncodedOrigin; var swap = (int)o >= 5;
