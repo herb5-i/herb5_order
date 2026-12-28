@@ -9,4 +9,5 @@ for c in Tailscale; do id=$(echo $c | tr A-Z a-z); dotnet publish src/HerbCloud.
 rm -f out/app/*.pdb out/app/web.config out/app/libSkiaSharp.so; test -f out/app/wwwroot/index.html; test -f out/app/HerbCloud.exe
 echo "HerbCloud $VER → out/app ($(du -sh out/app | cut -f1))"
 # 만든 파일마다 해시 (시험한 것과 보내는 것이 같은지 견줘요)
-(cd "$(dirname "$0")/../out/app" && find . -type f | LC_ALL=C sort | xargs -d "\n" sha256sum) > "$(dirname "$0")/../out/SHA256SUMS"; echo "내용물 $(sha256sum < "$(dirname "$0")/../out/SHA256SUMS" | cut -c1-64)"
+(cd out/app && find . -type f | LC_ALL=C sort | tr '\n' '\0' | xargs -0 sha256sum) > out/SHA256SUMS
+echo "내용물 $(sha256sum < out/SHA256SUMS | cut -c1-64)"
