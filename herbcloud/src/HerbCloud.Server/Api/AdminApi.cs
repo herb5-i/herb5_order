@@ -190,7 +190,7 @@ public static class AdminApi
         a.MapPost("/admin/restart", (HttpContext c, Ops ops) => OpView(ops.Request(c.Who().User.Name, "HerbCloud 다시 시작", Gate.IsLocal(c), [new() { Kind = "service.restart" }])));
         a.MapPost("/admin/network", (NetReq q, HttpContext c, Ops ops, Storage st, ActivityLog act) =>
         {
-            var w = c.Who(); if (!w.User.IsOwner) throw HcException.Forbidden("네트워크 설정은 최고 관리자만 바꿀 수 있어요.");
+            var w = c.Who(); if (!w.User.IsOwner) throw HcException.Forbidden("네트워크 설정은 서버관리자만 바꿀 수 있어요.");
             var port = q.Port ?? st.Cfg.Port; if (port is < 1024 or > 65000) throw HcException.Bad("포트는 1024~65000 사이로 적어 주세요."); var lan = q.Lan ?? st.Cfg.Lan;
             if (q.ExtraHosts is { } eh) { if (eh.Count > 10 || eh.Any(x => Uri.CheckHostName(x) == UriHostNameType.Unknown)) throw HcException.Bad("주소가 이상해요."); st.SaveCfg(x => x.ExtraHosts = [.. eh.Select(h => h.ToLowerInvariant())]); }
             act.Add(w, "network", detail: $"가게 안 접속 {(lan ? "켬" : "끔")} · {port}번");

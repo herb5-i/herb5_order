@@ -24,7 +24,7 @@ public class SecurityTests
         Assert.Equal(["kim", "직원 공용"], (await k.Get("spaces")).EnumerateArray().Select(x => x.GetProperty("name").GetString()!)); await k.Fail(404, HttpMethod.Get, "files?space=1"); await k.Fail(404, HttpMethod.Get, "files?space=3"); Assert.True((await k.Get("home")).GetProperty("system").ValueKind == JsonValueKind.Null);
         // 관리자도 남의 개인 폴더는 못 봐요
         var ks = (await k.Get("spaces"))[0].GetProperty("id").GetInt64(); await k.Up(ks, "", "비밀일기.txt", Hi); await c.Fail(404, HttpMethod.Get, $"files?space={ks}"); Assert.Equal(0, (await c.Get("search?q=" + Client.Q("비밀일기"))).GetArrayLength()); Assert.DoesNotContain("비밀일기", (await c.Get("activity")).ToString());
-        // 중간 관리자는 최고 관리자를 못 건드려요
+        // 중간 관리자는 서버관리자를 못 건드려요
         var a = await b.User(c, "mgr", "admin"); await a.Fail(403, HttpMethod.Post, "users/1/password", new { password = "hacked-123" }); await a.Fail(403, HttpMethod.Patch, "users/1", new { disabled = true }); await a.Fail(403, HttpMethod.Post, "users", new { login = "x2", name = "x", role = "admin", password = Box.Pw }); await a.Fail(403, HttpMethod.Post, "users", new { login = "x2", name = "x", role = "owner", password = Box.Pw });
     }
 

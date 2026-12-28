@@ -87,7 +87,7 @@ public static class AuthApi
         a.MapPost("", (UserReq q, HttpContext c, Auth auth, Spaces sp, ActivityLog act) =>
         {
             var w = c.Who(); var role = q.Role ?? "staff";
-            if (role == "owner" || role == "admin" && !w.User.IsOwner) throw HcException.Forbidden("관리자 계정은 최고 관리자만 만들 수 있어요.");
+            if (role == "owner" || role == "admin" && !w.User.IsOwner) throw HcException.Forbidden("관리자 계정은 서버관리자만 만들 수 있어요.");
             var login = Auth.CheckLogin(q.Login);
             var id = auth.CreateUser(login, q.Name ?? "", role, q.Password ?? "", q.MustChange ?? true, Quota(q.QuotaGb));
             sp.Create(login, "private", id);
@@ -100,8 +100,8 @@ public static class AuthApi
             if (u.Id != w.User.Id) Rank(w.User, u);
             if (q.Role is { } role && role != u.Role)
             {
-                if (u.IsOwner || role == "owner") throw HcException.Bad("최고 관리자 등급은 바꿀 수 없어요.");
-                if (!w.User.IsOwner && role == "admin") throw HcException.Forbidden("관리자로 올리는 건 최고 관리자만 할 수 있어요.");
+                if (u.IsOwner || role == "owner") throw HcException.Bad("서버관리자 등급은 바꿀 수 없어요.");
+                if (!w.User.IsOwner && role == "admin") throw HcException.Forbidden("관리자로 올리는 건 서버관리자만 할 수 있어요.");
                 if (role is not ("admin" or "staff" or "personal")) throw HcException.Bad("등급이 이상해요.");
                 if (u.Id == w.User.Id) throw HcException.Bad("내 등급은 내가 바꿀 수 없어요.");
                 db.Exec("UPDATE users SET role=$role WHERE id=$id", new { role, id });
@@ -110,7 +110,7 @@ public static class AuthApi
             if (q.QuotaGb is { } gb) db.Exec("UPDATE users SET quota=$v WHERE id=$id", new { v = Quota(gb), id });
             if (q.Disabled is { } off && off != u.Disabled)
             {
-                if (u.IsOwner) throw HcException.Bad("최고 관리자는 사용 중지할 수 없어요.");
+                if (u.IsOwner) throw HcException.Bad("서버관리자는 사용 중지할 수 없어요.");
                 if (u.Id == w.User.Id) throw HcException.Bad("내 계정은 내가 중지할 수 없어요.");
                 db.Exec("UPDATE users SET disabled=$off WHERE id=$id", new { off, id });
                 if (off) db.Exec("DELETE FROM sessions WHERE user_id=$id", new { id });
@@ -135,6 +135,6 @@ public static class AuthApi
     }
 
     static long? Quota(long? gb) => gb is null or <= 0 ? null : Math.Min(gb.Value, 1_000_000) << 30;
-    /// <summary>자기보다 높거나 같은 등급은 못 건드려요 (최고 관리자는 모두 가능)</summary>
-    static void Rank(User me, User u) { if (!me.IsAdmin || !me.IsOwner && u.IsAdmin) throw HcException.Forbidden("이 계정은 최고 관리자만 바꿀 수 있어요."); }
+    /// <summary>자기보다 높거나 같은 등급은 못 건드려요 (서버관리자는 모두 가능)</summary>
+    static void Rank(User me, User u) { if (!me.IsAdmin || !me.IsOwner && u.IsAdmin) throw HcException.Forbidden("이 계정은 서버관리자만 바꿀 수 있어요."); }
 }

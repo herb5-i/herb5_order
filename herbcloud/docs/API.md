@@ -91,7 +91,7 @@ curl -X POST $U/uploads/$ID/finish -H "Authorization: Bearer $K" -H 'Content-Typ
 | 외부 접속 | `/admin/remote` · `/remote/{id}/{enable·disable·keepalive}` · `/remote-switch/{id}` · `/remote-commit` · `/remote-rollback` |
 | 그 밖 | `/admin/log` · `/admin/test` · `/admin/update-check` · `/notices` |
 
-되살리기 · 저장장치 바꾸기 · 이전 · 네트워크는 **최고 관리자**만, 위험한 일은 비밀번호를 한 번 더 물어요.
+되살리기 · 저장장치 바꾸기 · 이전 · 네트워크는 **서버관리자**만, 위험한 일은 비밀번호를 한 번 더 물어요.
 `/setup/*`(처음 설정)은 서버 컴퓨터 앞에서만, `/agent/*` · `/helper/*`는 그 컴퓨터의 열쇠 파일이 있어야만 돼요.
 
 ## Herb5 주문관리와 잇기 (나중에)

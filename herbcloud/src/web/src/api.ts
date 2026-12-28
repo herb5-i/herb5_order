@@ -51,7 +51,7 @@ export function when(t: number | string | null | undefined, full = false) {
 export function ago(t: number | string) { const s = Math.max(0, (Date.now() - new Date(t).getTime()) / 1000); return s < 60 ? '방금' : s < 3600 ? Math.floor(s / 60) + '분 전' : s < 86400 ? Math.floor(s / 3600) + '시간 전' : when(t) }
 export function dur(sec: number) { if (!isFinite(sec) || sec < 0) return ''; if (sec < 60) return Math.ceil(sec) + '초'; if (sec < 3600) return Math.ceil(sec / 60) + '분'; if (sec < 86400) return Math.floor(sec / 3600) + '시간 ' + Math.floor(sec % 3600 / 60) + '분'; return Math.floor(sec / 86400) + '일 ' + Math.floor(sec % 86400 / 3600) + '시간' }
 export const KIND: Record<Kind, string> = { dir: '폴더', photo: '사진', video: '동영상', audio: '소리', doc: '문서', zip: '압축', etc: '기타' }
-export const ROLE = { owner: '최고 관리자', admin: '관리자', staff: '직원', personal: '개인' } as const
+export const ROLE = { owner: '서버관리자', admin: '관리자', staff: '직원', personal: '개인' } as const
 export const err = (e: unknown) => e instanceof Error ? e.message : '처리하지 못했어요.'
 
 /* 주소 */
