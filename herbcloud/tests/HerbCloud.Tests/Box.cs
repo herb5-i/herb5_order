@@ -10,10 +10,10 @@ using Xunit;
 [assembly: CollectionBehavior(DisableTestParallelization = false, MaxParallelThreads = 4)]
 namespace HerbCloud.Tests;
 
-/// <summary>진짜 서버 프로그램을 시험 폴더에서 켜요. 실제 HDD · 업무 폴더는 쓰지 않아요.</summary>
 /// <summary>리눅스에서만 도는 시험. 까닭은 시험 옆에 적어요.</summary>
 public sealed class LinuxFactAttribute : FactAttribute { public LinuxFactAttribute() { if (OperatingSystem.IsWindows()) Skip = "Windows에서는 e2e.ps1이 대신 시험해요"; } }
 
+/// <summary>진짜 서버 프로그램을 시험 폴더에서 켜요. 실제 HDD · 업무 폴더는 쓰지 않아요.</summary>
 public sealed class Box : IDisposable
 {
     /// <summary>서버가 쓰고 있는 파일도 읽어요(Windows는 같이 쓰기를 허락해야 열려요).</summary>

@@ -148,4 +148,27 @@ public class SafetyTests
     {
         using var b = new Box(); await b.Setup(); var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("dotnet", [Box.ServerDll, "reset-admin", "rescue-9988"]) { Environment = { ["HERBCLOUD_HOME"] = b.Home } })!; await p.WaitForExitAsync(); Assert.Equal(0, p.ExitCode); var c = b.New(); await c.Fail(401, HttpMethod.Post, "auth/login", new { login = "boss", password = Box.Pw }); await c.Login("boss", "rescue-9988"); await c.Fail(403, HttpMethod.Get, "spaces");
     }
+
+    [Fact]
+    public async Task 일하는_중에_전원이_나가도_멀쩡해요()
+    {
+        using var b = new Box(); var c = await b.Setup(); var all = new System.Collections.Concurrent.ConcurrentDictionary<string, byte[]>(); var rnd = new Random(7);
+        for (var round = 0; round < 3; round++)
+        {
+            using var stop = new CancellationTokenSource(); var r0 = round;
+            var jobs = Enumerable.Range(0, 6).Select(k => Task.Run(async () =>
+            {
+                for (var n = 0; !stop.IsCancellationRequested; n++)
+                {
+                    var name = $"{r0}-{k}-{n}.bin"; var d = RandomNumberGenerator.GetBytes(200_000 + 7 * n); all[name] = d;
+                    try { await c.Up(1, "", name, d); if (n % 3 == 0) { await c.Post("files/rename", new { space = 1, path = name, name = "R" + name }); } if (n % 5 == 0) await c.Post("files/delete", new { items = new[] { new { space = 1, path = "R" + name } } }); } catch (Exception) { return; }
+                }
+            })).ToArray();
+            await Task.Delay(rnd.Next(500, 1300)); b.Kill(); stop.Cancel(); await Task.WhenAll(jobs); b.Start();
+            Assert.Equal("online", (await c.Get("ping")).GetProperty("state").GetString());
+        }
+        var names = await c.Names(1); Assert.True(names.Count > 10, names.Count + "개"); // 보이는 파일은 모두 온전해요 (반쯤 쓴 파일이 없어요)
+        foreach (var n in names) Assert.Equal(all[n.TrimStart('R')], await c.Down(1, n));
+        b.Kill(); using var db = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={Path.Combine(b.Data, "Database", "herbcloud.db")};Pooling=False"); db.Open(); using var q = db.CreateCommand(); q.CommandText = "PRAGMA integrity_check"; Assert.Equal("ok", q.ExecuteScalar());
+    }
 }
