@@ -42,3 +42,8 @@ window.lalSeed = on => {
   if (on === 'set') { lalOpen(''); return; }
   lalClose(); lalM = new Map([['식용꽃 혼합', { u: '팩', cur: 40, nw: 35, rem: 5 }], ['로즈마리 생잎 아주 긴 이름의 품목', { u: 'g', cur: 3400, nw: 4650, rem: -1250 }], ['비올라', { u: '팩', cur: 3, nw: 3, rem: 0 }]]); lalHotL = [...lalM.keys()]; lalASig = ''; lalBanner();
 };
+// 카톡 · 농장 명세서 칸 + 업체별 달력 (가짜 자료) — fpSeed()
+window.fpSeed = async () => { const mk = (t, w, h) => new Promise(r => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#111'; g.font = 'bold 60px sans-serif'; g.textAlign = 'center'; g.fillText('거래명세서', w / 2, 100); g.font = '34px sans-serif'; g.fillText(t, w / 2, 170); for (let i = 0; i < 9; i++) g.strokeRect(50, 220 + i * 60, w - 100, 60); c.toBlob(b => r(new File([b], 'a.png', { type: 'image/png' }))); });
+  const nm = ['예시 식당', '아주 긴 이름의 예시 거래처 한식당 본점', '예시 카페']; nm.forEach((n, i) => { if (!ktBiz.some(b => b.id === 'fpb' + i)) ktBiz.push({ id: 'fpb' + i, name: n, addr: '서울 예시로 ' + (i + 1), own: ['h5'] }); });
+  const pr = fpPrint; fpPrint = async () => {}; rxGo('k', false); const T = fmTxs(); T[0].value = nm[0] + '\n혼합 10'; T[1].value = nm[1] + '\n혼합 3'; fmRender();
+  await fpAdd(0, [await mk(nm[0], 900, 1270)]); await fpAdd(1, [await mk(nm[1] + ' 1', 900, 1270), await mk(nm[1] + ' 2', 1270, 900)]); await fpAdd(2, [await mk('업체 고르기 전', 900, 1270)]); await new Promise(r => setTimeout(r, 300)); fpPrint = pr; fpLogs(); };

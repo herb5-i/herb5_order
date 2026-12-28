@@ -4613,6 +4613,44 @@ html.dark .fm-n{color:#1d1a14}
 .fm-dl .btn{white-space:nowrap}
 .fm-none{color:var(--mute);font-size:13px;padding:12px 0;text-align:center;margin:0}
 @media(max-width:400px){.fm-r1 input{width:70px}.fm-who select{flex-basis:100%}}
+/* 카톡 · 농장: 칸마다 명세서 사진 → 올리면 바로 인쇄 · 업체별로 달력에 저장 (사용자 요청 2026-12-29) — fp* */
+.rx-p #farmcard .fm-bxs{gap:10px}
+.fm-bx{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:8px;min-width:0}.fm-bx .fm-tx{height:100%;min-height:116px!important;resize:none}
+.fp-z{min-width:0;border:1.5px dashed var(--line);border-radius:12px;background:rgba(120,120,120,.06);padding:8px;display:flex;flex-direction:column;gap:6px;justify-content:center;box-sizing:border-box}
+.fp-z.has{border-style:solid;border-color:var(--fm)}.fp-z.over{border-color:var(--fm);background:var(--fmbg)}
+.fp-z>b{font-size:12.5px;text-align:center;color:var(--mute)}
+html #rxbox .fp-b{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:36px;padding:4px 6px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;white-space:nowrap}
+.fp-b svg,.fp-i svg{width:16px;height:16px;flex:none}
+.fp-ps{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;min-width:0}.fp-ps::-webkit-scrollbar{display:none}
+.fp-t{position:relative;flex:1 0 46px;max-width:100%;height:58px;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:0;background:#fff;cursor:pointer}
+.fp-t img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.fp-t.bad{border:2px solid var(--bad)}
+.fp-ib{display:flex;gap:4px;justify-content:space-between}
+html :is(#rxbox,#fpv) .fp-i{flex:1 1 0;min-width:0;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:0;cursor:pointer}
+html :is(#rxbox,#fpv) .fp-i.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.fr-nt{grid-column:1/-1;margin:0;font-size:13px;font-weight:700;color:var(--bad);overflow-wrap:anywhere}.fr-nt.go{color:var(--mute)}.fm-sh:has(.fp-go){align-items:center}.fp-ck{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;font-weight:700}.fp-ck input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--fm);cursor:pointer}
+html #rxbox .fp-go{margin-left:auto;display:flex;align-items:center;justify-content:center;gap:6px;height:38px;min-width:78px;padding:0 13px;border:0;border-radius:10px;background:var(--fm);color:#fff;font:inherit;font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer}html.dark #rxbox .fp-go{color:#1d1a14}html #rxbox .fp-go:disabled{background:transparent;border:1px solid var(--line);color:var(--mute);cursor:default}.fp-go svg{width:17px;height:17px;flex:none}
+.fp-tw{flex:1 0 62px;display:flex;min-width:0;gap:4px}.fp-tw .fp-ck{flex:none;justify-content:center;width:22px}.fp-tw .fp-t{flex:1 1 0;min-width:0}
+.fp-pr{display:flex;align-items:center;min-height:42px;padding:2px 0 4px}.fp-pr .fp-ck{min-height:38px}
+.fp-bz{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fm)}.fp-bz span{flex:none}
+.fp-bz select,.fp-lh select{min-width:0;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:0 6px}.fp-bz select{flex:1;border-color:var(--fm)}
+.fcd .sd{position:absolute;right:5px;top:4px;width:5px;height:5px;border-radius:50%;background:#1971c2}.fcd.on .sd{background:#fff}html.dark .fcd .sd{background:#6db3f2}html.dark .fcd.on .sd{background:#1d1a14}
+.fm-lgd{flex-wrap:wrap}.fm-lgd .s::before{background:#1971c2}html.dark .fm-lgd .s::before{background:#6db3f2}
+.rx-p #farmcard .fm-side #fp-log{margin-top:14px!important;padding-top:12px!important;border-top:1px solid var(--line)!important}
+.fp-lh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.fp-lh b{flex:none;font-size:14px}.fp-lh select{flex:1 1 0;max-width:170px;margin-left:auto}
+.fp-l{max-height:320px;overflow:auto}.fp-d{font-size:12px;font-weight:700;color:var(--mute);margin:8px 0 0}
+.fp-r .fp-ck{align-self:stretch}.fp-r{display:grid;grid-template-columns:24px 42px minmax(0,1fr);gap:9px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.fp-r:first-child,.fp-d+.fp-r{border-top:0}
+.fp-r .fp-t{width:42px;height:50px}.fp-n{border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:0;min-width:0;cursor:pointer}.fp-n b{display:block;font-size:14px;overflow-wrap:anywhere}.fp-n small{display:block;font-size:12px;color:var(--mute)}.fp-n b.no{color:var(--bad)}
+#fpv{position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;--fm:#8a5a14}
+#fpv .fpv-w{width:100%;max-width:620px;max-height:100%;background:var(--card);color:var(--ink);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+#fpv .fpv-h{display:flex;gap:6px;align-items:center}#fpv .fpv-h select,#fpv .fpv-h input{min-width:0;height:38px;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 6px}#fpv .fpv-h select{flex:1 1 0}#fpv .fpv-h input{flex:0 1 140px}
+#fpv .fpv-i{flex:1 1 auto;min-height:120px;overflow:auto;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid}#fpv .fpv-i img{width:100%;display:block}#fpv .fpv-i p{margin:auto;color:#555;font-size:13px;padding:30px 10px}
+#fpv .fpv-f{display:flex;gap:6px;align-items:center}#fpv .fpv-f .fp-i{flex:0 0 42px;height:40px}#fpv .fpv-f span{flex:1;text-align:center;font-size:13px;color:var(--mute)}
+#fpv .fpv-f .pr{flex:0 0 auto;display:flex;gap:6px;align-items:center;height:40px;padding:0 16px;border:0;border-radius:9px;background:var(--acc);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}#fpv .pr svg{width:17px;height:17px}html.dark #fpv .fpv-f .pr{color:#0f1a13}
+.rx-p #farmcard .fm-bxs{container:fmbxs/inline-size}
+@container fmbxs (max-width:420px){.fm-bx{grid-template-columns:minmax(0,1fr) 122px}}
+@container fmbxs (max-width:255px){.fm-bx{grid-template-columns:minmax(0,1fr)}.fm-bx .fm-tx{min-height:84px!important}}
+@media(max-width:360px){#fpv .fpv-h{flex-wrap:wrap}#fpv .fpv-h select{flex-basis:100%}#fpv .fpv-h input{flex:1 1 0}}
 /* 재고 표 (2026-12-03) — 입고 초록 · 반송 빨강 · 폐기 회색 · 조정 파랑 (연한 바탕 + 같은 계열 글씨) */
 #stkretcard,#stkwstcard{display:none!important}
 #stklist:has(>.sgx){display:block!important}
@@ -5538,12 +5576,11 @@ html.dark #sgx-send.dn-cd{background:#4b5850!important}
           <div class="rx-p" data-rxp="f" hidden>
     <div class="fm-wrap" id="farmcard">
       <div class="fm-main">
-        <section class="card fm-c"><div class="fm-sh"><div><h2>카톡 글 붙여 넣기</h2><p>카톡 하나씩 칸에 붙여 넣어요 · 받는 곳 · 품목 · 수량을 저절로 읽어요</p></div></div>
-          <div class="fm-bxs"><textarea class="fm-tx" data-fmb="0" rows="4" placeholder="예)&#10;우미대가&#10;혼합 10" aria-label="농장 카톡 글 1"></textarea><textarea class="fm-tx" data-fmb="1" rows="4" placeholder="예)&#10;우미대가&#10;혼합 10" aria-label="농장 카톡 글 2"></textarea><textarea class="fm-tx" data-fmb="2" rows="4" placeholder="예)&#10;우미대가&#10;혼합 10" aria-label="농장 카톡 글 3"></textarea></div>
-          <p class="fm-hint">칸마다 첫 줄 = 받는 곳 · 그다음 줄 = 품목 수량 (여러 줄 가능) · 빈 칸은 그냥 두면 돼요 · 수량은 <b>우리 재고 단위 그대로</b> (무게는 숫자만 = kg, 500g처럼 g도 돼요)</p></section>
+        <section class="card fm-c"><div class="fm-sh"><div><h2>카톡 글 붙여 넣기</h2></div><button type="button" class="fp-go iczno" data-fpgo disabled></button></div>
+          <div class="fm-bxs"><div class="fm-bx" data-fpbx="0"><textarea class="fm-tx" data-fmb="0" rows="4" placeholder="예)&#10;우미대가&#10;혼합 10" aria-label="농장 카톡 글 1"></textarea><div class="fp-z" data-fpz="0" role="group" aria-label="1번 명세서"></div></div><div class="fm-bx" data-fpbx="1"><textarea class="fm-tx" data-fmb="1" rows="4" placeholder="예)&#10;우미대가&#10;혼합 10" aria-label="농장 카톡 글 2"></textarea><div class="fp-z" data-fpz="1" role="group" aria-label="2번 명세서"></div></div><div class="fm-bx" data-fpbx="2"><textarea class="fm-tx" data-fmb="2" rows="4" placeholder="예)&#10;우미대가&#10;혼합 10" aria-label="농장 카톡 글 3"></textarea><div class="fp-z" data-fpz="2" role="group" aria-label="3번 명세서"></div></div></div></section>
         <section class="card fm-c" id="fm-res"></section>
       </div>
-      <aside class="fm-side"><section class="card fm-c" id="fm-log"></section></aside>
+      <aside class="fm-side"><section class="card fm-c" id="fm-log"></section><section class="card fm-c" id="fp-log"></section></aside>
     </div>
           </div>
           <div class="rx-p" data-rxp="k" hidden>
@@ -5586,7 +5623,7 @@ html.dark #sgx-send.dn-cd{background:#4b5850!important}
       </div>
       </div>
       <div class="kt-r">
-        <div class="ktrh"><b>저장된 카톡 주문</b><span id="ktrn"></span></div>
+        <div class="ktrh"><b>저장된 카톡 주문</b></div>
         <div class="ktcal" id="ktcal"></div>
         <div id="ktlist"></div>
       </div>
@@ -8190,6 +8227,7 @@ const H5F_X = (() => { const tb = t => { const b = document.querySelector('.tab[
   [['날짜 지정', '배송 보류', '희망배송일', '보류 목록'], '정리 › 주문 정리 › 날짜 지정', 'run', () => { tdGo('hold'); return null; }],
   [['지난 송장', '송장 기록', '예전 송장', '송장 달력', '송장 조회', '송장 찾기'], '정리 › 송장 등록 › 지난 송장', 'run', () => { tdGo('run'); return later(() => { if (!ivhOpen()) ivhShow(true); return $('invcard'); }); }],
   [['지난 주문 표', '지난 주문표', '예전 주문 표', '주문 표 달력', '주문 표 기록', '주문 표 찾기'], '정리 › 결과 · 내려받기 › 지난 주문 표', 'run', () => { tdGo('run'); return later(() => { if (!othCalOn() || !$('othbox').offsetWidth) othCalShow(true, true); return $('othbox'); }); }],
+  [['명세서', '명세서 인쇄', '명세서 사진', '명세서 프린트', '지난 명세서', '업체 명세서'], '정리 › 결과 · 내려받기 › 카톡 · 농장 › 명세서', 'run', () => { tdGo('farm'); return later(() => $('fp-log'), 400); }],
   [['농장 택배', '허브다섯메 택배', '농장 카톡'], '정리 › 결과 · 내려받기 › 카톡 · 농장', 'run', () => { tdGo('farm'); return later(() => $('farmcard'), 400); }],
   [['주문 불러오기', '주문 가져오기', '배송 달력', '오전 주문', '오후 주문'], '정리 › 주문 정리 › 주문 불러오기', 'run', () => run('')],
   [['공지 이미지', '휴무 공지', '배송 공지'], '정리 › 주문 정리 › 배송 · 휴무 공지', 'run', () => { tdGo('run'); return later(() => { shipNoticeOpen(); return $('ship-nbox'); }, 400); }],
@@ -17533,7 +17571,7 @@ async function othCalShow(on, save) { const c = $('rxbox'); if (on && save) { if
 function othShow(on) { const c = $('rxbox'); if (on && rxCur !== 't') rxGo('t', false); c.classList.toggle('oth-on', on); if (!on) { othSel = othF = ''; othRow = -1; $('oth-t').innerHTML = ''; } othDraw(); }
 const othDays = () => new Set(othL.map(f => f.day)), othCal = () => { $('oth-c').innerHTML = ivhCalHtml('oth', othM, othSel, othDays(), isoDate(new Date()), '주문 표'); };
 function othDraw() { if (!$('oth-c')) return; if (othOpen()) { const D = othL.filter(f => f.day === othSel); if (!D.some(f => f.id === othF)) { othF = D.length ? D[0].id : ''; othRow = -1; } othTbl(); } if (!othM) othM = (othSel || isoDate(new Date())).slice(0, 7); othCal(); othList();
-  $('oth-w').textContent = ivhCl() && othCE === 'rule' ? '지금은 이 기기에만 보관하고 있어요 · Firebase 규칙을 새로 넣으면 다른 기기에서도 보여요' : ivhCl() && othCE ? '다른 기기의 주문 표를 못 불러왔어요 · 달력을 다시 펼치면 또 불러와요' : othL.length ? '' : othBz ? '불러오는 중…' : othErr && !ivhCl() ? '이 브라우저에는 주문 표를 보관할 수 없어요' : '지금부터 불러오는 주문 표를 30일 동안 보관해요'; }
+  $('oth-w').textContent = ivhCl() && othCE === 'rule' ? '지금은 이 기기에만 보관하고 있어요 · Firebase 규칙을 새로 넣으면 다른 기기에서도 보여요' : ivhCl() && othCE ? '다른 기기의 주문 표를 못 불러왔어요 · 달력을 다시 펼치면 또 불러와요' : othL.length ? '' : othBz ? '불러오는 중…' : othErr && !ivhCl() ? '이 브라우저에는 주문 표를 보관할 수 없어요' : ''; }
 function othFind(q) { const n = q.replace(/[\s-]/g, ''), dg = /^\d{3,}$/.test(n), L = []; othL.forEach(f => { const I = h => f.H.indexOf(h), oc = I('주문번호'), nc = I('수령인'), bc = I('주문자'), ph = ['핸드폰', '수령지전화', '전화번호'].map(I).filter(i => i >= 0), pc = I('주문상품명'), op = I('옵션'), G = new Map();
     f.rows.forEach((r, i) => { const o = oc >= 0 ? r[oc] : String(i), g = G.get(o); if (g) { if (f.t[i] !== 's') g.n++; return; } const nm = nc >= 0 ? r[nc] : '', by = bc >= 0 ? r[bc] : ''; let s; if (dg) s = o.replace(/\D/g, '').includes(n) || ph.some(c => r[c].replace(/\D/g, '').includes(n)) ? 0 : -1; else { const a = nm ? h5Match(nm, q) : -1, b = by && by !== nm ? h5Match(by, q) : -1; s = a >= 0 ? a : b >= 0 ? b + .5 : -1; } G.set(o, { f, i, nm, by, o, s, n: 1, it: [pc >= 0 ? r[pc] : '', op >= 0 ? r[op] : ''].filter(Boolean).join(' ') }); }); G.forEach(x => { if (x.s >= 0) L.push(x); }); });
   return L.sort((a, b) => a.s - b.s || (a.f.at < b.f.at ? 1 : -1)); }
@@ -19380,6 +19418,8 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 바뀐 기능 알림 = H5_NEWS (사이트를 바꿀 때마다 맨 앞에 더해요) · 기능 설명서 = docs/ai_guide.md를 읽어 그대로 보여요
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
+  { id: '2026-12-29', items: [
+    { tab: 'run', t: '명세서 사진을 올리고 체크한 것만 인쇄해요', d: '정리 › 결과 · 내려받기 › 카톡 · 농장에서 카톡 칸마다 옆에 명세서 칸이 생겼어요. 사진을 올리거나 붙여 넣으면 업체와 품목 · 수량을 저절로 읽어서 옆 칸에 적어 줘요(보온포장비 · 택배는 빼요). 뽑을 명세서에 체크하고 [인쇄]를 누르면 체크한 것만 나와요. 명세서는 업체 이름으로 달력에 저장돼서 나중에도 다시 보고 뽑을 수 있어요.', q: '명세서 인쇄' } ] },
   { id: '2026-12-28', items: [
     { tab: 'home', t: '휴대폰에서 메뉴가 더 빨리 넘어가요', d: '메뉴를 누르면 화면이 바로 바뀌어요. 칸과 숫자가 하나씩 움직이던 것은 짧은 움직임 하나로 줄였어요. 켤 때 나오던 로고 화면도 없앴어요.', q: '' },
     { tab: 'home', t: '사이트가 더 빨라졌어요', d: '메뉴를 누를 때와 재고 알람이 울리는 동안 느려지던 것을 줄였어요. 쓰는 방법과 화면 모양은 그대로예요.', q: '' },
@@ -19605,7 +19645,7 @@ const HP_TOUR = {
     ['#shipone', '📦 택배 한 번에', '[▶ 시작]을 누르면 주문 불러오기부터 송장 등록까지 차례로 해 줘요'],
     ['#ldg', '주문 불러오기', '날짜를 고르고 [오전] [오후] 버튼을 누르면 카페24 주문을 불러와요'],
     ['#drop', '엑셀 올리기', '주문 엑셀 파일을 여기에 끌어다 놓아도 돼요'],
-    ['#rxbox', '결과 · 내려받기', '정리한 주문 표 · 배송 불가 · 서비스 · 농장 택배 · 카톡 주문을 왼쪽 탭으로 봐요. 주문 표를 누르면 아래에 엑셀 설정이 나와요 · 달력에서 날짜를 누르면 30일 동안의 주문 표를 볼 수 있어요'],
+    ['#rxbox', '결과 · 내려받기', '정리한 주문 표 · 배송 불가 · 서비스 · 농장 택배 · 카톡 주문을 왼쪽 탭으로 봐요. 카톡 · 농장에서는 명세서 사진을 올리고 체크한 것만 인쇄해요. 주문 표를 누르면 아래에 엑셀 설정이 나와요 · 달력에서 날짜를 누르면 30일 동안의 주문 표를 볼 수 있어요'],
     ['#wxcal', '배송일 · 포장', '지역마다 날씨에 맞는 포장 방법이 칸 색으로 보여요'],
     ['#invcard', '송장 등록', '택배사 송장 파일을 올리면 카페24에 넣을 파일을 만들어요 · 달력 버튼을 누르면 30일 동안 올린 송장을 볼 수 있어요']],
   sum: [['#sumost', '주문 처리 현황', '칸을 누르면 그 상태 주문 목록이 열려요'],
@@ -21012,9 +21052,9 @@ function ktrPlace(on) { const r = document.querySelector('.kt-r'), sd = document
   let w = sd.querySelector(':scope > .ktr-wrap'); if (!w) { w = document.createElement('div'); w.className = 'ktc ktr-wrap'; sd.append(w); }   // .ktc 안이어야 목록 모양이 그대로예요
   if (on && r.parentElement !== w) w.append(r); else if (!on && r.parentElement !== home) home.append(r); w.hidden = !on; if (on && !ktrOn) { ktCalSel = fmDlDay || fmToday(); ktrOn = true; try { ktRenderList(); fmLogRender(); } catch (e) {} } ktrOn = on; r.classList.toggle('ktr-side', on); document.querySelector('[data-rxp="k"]').classList.toggle('ktr-moved', on); }
 function ktmSeg(nK, nF, off) { const box = $('rxbox'); if (!box) return; const kO = off.includes('kt'), fO = off.includes('farm'), kb = box.querySelector('[data-rx="k"]'); if (kb) kb.classList.toggle('rx-off', kO && fO);
-  const T = { k: ['hi', '🌿', '허브아이', '카톡 주문', '업체를 고르고 상품을 적어요'], f: ['h5', '📋', '카톡 주문', '· 농장 택배', '허브아이 · 허브다섯메 거래처 모두 · 반영하면 엑셀 주문정리에 들어가요'] };
+  const T = { k: ['hi', '🌿', '허브아이', '카톡 주문', '업체를 고르고 상품을 적어요'], f: ['h5', '📋', '카톡 주문', '· 농장 택배', ''] };
   ['k', 'f'].forEach(p => { const pn = box.querySelector(`[data-rxp="${p}"]`); if (!pn) return; let h = pn.querySelector(':scope > .ktm-h'); const t = T[p];
-    if (!h) { h = document.createElement('div'); h.className = 'ktm-h ' + t[0]; h.innerHTML = `<i aria-hidden="true">${t[1]}</i><b>${t[2]} <span>${t[3]}</span></b><small>${t[4]}</small><span class="ktm-n"></span>`; pn.prepend(h); }
+    if (!h) { h = document.createElement('div'); h.className = 'ktm-h ' + t[0]; h.innerHTML = `<i aria-hidden="true">${t[1]}</i><b>${t[2]} <span>${t[3]}</span></b>${t[4] ? `<small>${t[4]}</small>` : ''}<span class="ktm-n"></span>`; pn.prepend(h); }
     const o = p === 'k' ? kO : fO; pn.classList.toggle('ktm-off', o); h.hidden = p === 'k' || kO || fO; const n = p === 'k' ? nK : nF; h.querySelector('.ktm-n').textContent = n ? n + '건' : ''; });
   ktrPlace(!kO && !fO);
   if (rxCur === 'k' || rxCur === 'f') ['k', 'f'].forEach(p => { const pn = box.querySelector(`[data-rxp="${p}"]`); if (pn) pn.hidden = pn.classList.contains('ktm-off'); }); }
@@ -21093,7 +21133,6 @@ function ktCalDraw() {
     g += `<button type="button" class="kcd${c ? ' has' : ''}${inX[iso] ? ' inx' : ''}${iso === today ? ' tdy' : ''}${iso === ktCalSel ? ' on' : ''}${wd === 0 ? ' sun' : wd === 6 ? ' sat' : ''}" data-ktcd="${iso}" aria-pressed="${iso === ktCalSel}" title="${ktDayTxt(iso)}${c ? ' · 카톡 주문 ' + c + '건' : ''}"><b>${d}</b><i>${c || ''}</i></button>`; }
   el.innerHTML = `<div class="kch"><button type="button" data-ktcm="-1" aria-label="이전 달">‹</button><b>${y}년 ${m + 1}월</b><button type="button" data-ktcm="1" aria-label="다음 달">›</button></div><div class="kcg">${KT_WD.map((w, i) => `<span class="kcw${i === 0 ? ' sun' : i === 6 ? ' sat' : ''}">${w}</span>`).join('')}${g}</div>` +
     (ktCalSel ? `<div class="kcf"><span>${ktDayTxt(ktCalSel)} 주문만 보는 중</span><button type="button" data-ktcd="">전체 보기</button></div>` : '');
-  const n = ktOn().reduce((a, o) => a + o.items.length, 0); if ($('ktrn')) $('ktrn').textContent = '이번 엑셀 ' + n + '줄';
   if (ktrOn) try { const g = document.querySelector('#fm-log .fcg'); if (g && !(fmEdit && document.activeElement && document.activeElement.closest && document.activeElement.closest('#fm-ed'))) fmLogRender(); } catch (e) {}
 }
 document.addEventListener('click', e => { if (!e.target.closest) return;
@@ -21113,7 +21152,7 @@ function ktRenderList() {
   const days = [...new Set(act.map(o => o.day))].sort().filter(d => !ktCalSel || d === ktCalSel), n = ktOn().reduce((s, o) => s + o.items.length, 0);
   if (ktCalSel && !days.length) { $('ktlist').innerHTML = `<p class="ktempty">${ktDayTxt(ktCalSel)}에는 저장된 카톡 주문이 없어요</p>`; return; }
   if (!act.length && !done.length) { $('ktlist').innerHTML = '<p class="ktempty">저장된 카톡 주문이 없어요</p>'; return; }
-  $('ktlist').innerHTML = `<div class="ktlh">저장된 카톡 주문 · 이번 엑셀에 ${n}줄 들어가요</div>` + days.map(d => { const L = act.filter(o => o.day === d).sort((a, b) => String(a.at).localeCompare(String(b.at))), nIn = L.filter(o => !on.has(o.id)).length;
+  $('ktlist').innerHTML = `<div class="ktlh">저장된 카톡 주문</div>` + days.map(d => { const L = act.filter(o => o.day === d).sort((a, b) => String(a.at).localeCompare(String(b.at))), nIn = L.filter(o => !on.has(o.id)).length;
     return `<div class="ktdh${d === today ? ' today' : ''}">${ktDayTxt(d)}${d === today ? ' · 오늘' : ''} <small>${L.length}건</small>${nIn > 1 ? `<button class="btn sm" type="button" data-ktinday="${d}">이 날 모두 합치기</button>` : ''}</div>` + L.map(row).join(''); }).join('') +
     (done.length ? `<details class="ktdone"><summary>내려받은 주문 ${done.length}건</summary>${done.map(row).join('')}</details>` : '');
 }
@@ -21158,7 +21197,7 @@ let fmEd = {}, fmBiz = {}, fmDay = '', fmDlDay = '', fmBusy = false, fmCk = (() 
 const fmPw = key => { const v = (fmDoc().pw || {})[key]; return typeof v === 'number' && v > 0 ? v : 0; };
 const fmNz = s => String(s || '').replace(/\s+/g, '').toLowerCase();
 function fmFindKey(q, C) { q = String(q || '').trim(); if (!q) return null; const nq = fmNz(q); let x = C.find(i => fmNz(i.key) === nq); if (x) return x.key;
-  const H = C.map(i => ({ k: i.key, m: h5Match(i.key, q) })).filter(h => h.m >= 0).sort((a, b) => a.m - b.m || a.k.length - b.k.length); return H.length ? H[0].k : null; }
+  const H = C.map(i => ({ k: i.key, m: h5Match(i.key, q) })).filter(h => h.m >= 0).sort((a, b) => a.m - b.m || a.k.length - b.k.length); if (H.length) return H[0].k; const q2 = q.replace(/식용화|식용꽃|생잎/g, '').trim(); return q2 && q2 !== q ? fmFindKey(q2, C) : null; }   // 명세서 이름: 혼합식용화 = 식용꽃 혼합
 const FM_NB = 3, fmTxs = () => [...document.querySelectorAll('#farmcard .fm-tx')];   // 붙여 넣는 칸 3개 (사용자 요청 2026-12-04)
 function fmParse(bi) { const tx = (fmTxs()[bi] || {}).value || '', L = tx.split('\n').map(s => s.trim()).filter(Boolean), C = stkCompute().items, items = [];
   L.slice(1).forEach((l, j) => { const i = bi + '-' + j, m = /^(.*?)[\s:×x*]*([\d.,]+\s*(?:kg|g|개|팩|봉|박스|ea)?)\s*$/i.exec(l); const nm = m ? m[1].trim() : l, raw0 = m ? m[2].replace(/,/g, '').replace(/\s*(개|팩|봉|박스|ea)$/i, '').trim() : '';
@@ -21186,40 +21225,40 @@ function fmStkHtml(r, x) { if (!x) return ''; const u = sgUnit(x); if (r.err) re
   const after = (x.cur || 0) - r.v; return `재고 <b>${x.cur === null ? '미입력' : esc(stkShow(u, x.cur))}</b> → <b>${esc(stkShow(u, after))}</b> <span class="d">−${esc(stkShow(u, r.v))}</span>${!fmCk.s ? ' <span class="m">(재고에서 빼기 안 함)</span>' : x.cur === null ? ' <span class="w">재고를 먼저 넣어 주세요</span>' : after < 0 ? ' <span class="w">재고보다 많아요</span>' : ''}`; }
 function fmRender() { const res = $('fm-res'); if (!res) return; fmLogRender(); try { rxSync(); } catch (e) {} const a = document.activeElement; if (a && res.contains(a) && (a.tagName === 'INPUT' || a.tagName === 'SELECT')) return;
   const G = fmParseAll(), C = stkCompute().items.filter(x => x.rec); if (!fmDay) fmDay = fmToday(); fmTxs().forEach(t => t.classList.toggle('has', !!t.value.trim()));
-  if (!G.length) { res.innerHTML = '<div class="fm-sh"><div><h2>확인하고 반영</h2><p>카톡 글을 붙여 넣으면 여기에 나와요</p></div></div><p class="fm-none">위 칸에 카톡 글을 붙여 넣어 주세요</p><p class="msg" id="fm-msg"></p>'; return; }
-  const nIt = G.reduce((s, P) => s + P.items.length, 0), many = G.length > 1, toTx = many ? '받는 곳' : esc((fmCurBiz(G[0]) || {}).name || G[0].to);
-  res.innerHTML = `<div class="fm-sh"><div><h2>확인하고 반영</h2><p>잘못 읽었으면 고쳐요</p></div></div>` + G.map(P => { const b = fmCurBiz(P);
-    return `<div class="fm-grp" data-fmg="${P.b}"><div class="fm-who"><span class="no" aria-label="${P.b + 1}번 칸">${P.b + 1}</span><div class="w"><b>${esc(b ? b.name : P.to)}</b>${b ? '<small><span class="fm-ok">✓ 거래처에 있어요</span> · 주소 · 전화는 거래처 정보 그대로</small>' : '<small><span class="fm-bad">⚠ 거래처에 없어요</span> · 아래에서 새로 등록하거나 오른쪽에서 골라요</small>'}</div>
+  if (!G.length) { res.innerHTML = '<p class="msg" id="fm-msg"></p>'; return; }
+  const nIt = G.reduce((s, P) => s + P.items.length, 0), many = G.length > 1;
+  res.innerHTML = `<div class="fm-sh"><div><h2>확인하고 반영</h2></div></div>` + G.map(P => { const b = fmCurBiz(P);
+    return `<div class="fm-grp" data-fmg="${P.b}"><div class="fm-who"><span class="no" aria-label="${P.b + 1}번 칸">${P.b + 1}</span><div class="w"><b>${esc(b ? b.name : P.to)}</b>${b ? '<small><span class="fm-ok">✓ 거래처에 있어요</span></small>' : '<small><span class="fm-bad">⚠ 거래처에 없어요</span> · 아래에서 새로 등록하거나 오른쪽에서 골라요</small>'}</div>
       <select data-fmbiz="${P.b}" aria-label="${P.b + 1}번 받는 곳 (거래처)"><option value="">${b ? '다른 거래처 고르기' : '거래처 고르기'}</option>${bzOpts('h5', b && b.id)}</select></div>
     ${!b ? (fmBzAdd === P.b ? obFormHtml(null, { name: P.to, own: ['h5'] }, 'fm:' + P.b) : `<button type="button" class="btn sm fm-bzadd" data-fmbzadd="${P.b}">＋ ‘${esc(P.to)}’ 새 거래처로 등록</button>`) : ''}
     ${P.items.length ? P.items.map(it => fmItemHtml(it, C)).join('') : '<p class="fm-none">둘째 줄부터 품목 · 수량을 적어 주세요 (예: 혼합 10)</p>'}</div>`; }).join('')
     + (nIt ? `<div class="fm-row"><span class="lb">배송일</span><input type="date" id="fm-day" value="${esc(fmDay)}" aria-label="배송일"></div>
     <div class="fm-row"><span class="lb">비고</span><input type="text" id="fm-note" maxlength="50" value="${esc(fmNoteV())}" aria-label="비고" placeholder="엑셀 비고 칸에 그대로 들어가요"></div>
-    <div class="fm-chk"><label class="${fmCk.s ? 'on' : ''}"><input type="checkbox" data-fmck="s"${fmCk.s ? ' checked' : ''}><span><b>재고에서 빼기</b><small>[반영]을 누르면 재고에서 저절로 빠져요 · 재고 기록엔 '농장 택배 · ${toTx}'</small></span></label>
-      <label class="${fmCk.x ? 'on' : ''}"><input type="checkbox" data-fmck="x"${fmCk.x ? ' checked' : ''}><span><b>엑셀 주문정리에 넣기</b><small>배송일 엑셀 주문정리 맨 위에 들어가요 (카톡 주문처럼 · 집계엔 안 들어가요) · 안 고르면 오른쪽 [농장 택배 엑셀]로 따로 내려받아요</small></span></label></div>
-    <button type="button" class="btn pri" id="fm-go">반영${many ? ` <span class="nw">(${G.length}곳 · ${nIt}줄)</span>` : ''}</button><p class="fm-note">두 칸 다 안 고르면 기록만 남아요${many ? ' · 기록은 받는 곳마다 따로 남아서 되돌리기도 따로 돼요' : ''}</p>` : '') + '<p class="msg" id="fm-msg"></p>'; }
+    <div class="fm-chk"><label class="${fmCk.s ? 'on' : ''}"><input type="checkbox" data-fmck="s"${fmCk.s ? ' checked' : ''}><span><b>재고에서 빼기</b></span></label>
+      <label class="${fmCk.x ? 'on' : ''}"><input type="checkbox" data-fmck="x"${fmCk.x ? ' checked' : ''}><span><b>엑셀 주문정리에 넣기</b></span></label></div>
+    <button type="button" class="btn pri" id="fm-go">반영${many ? ` <span class="nw">(${G.length}곳 · ${nIt}줄)</span>` : ''}</button>` : '') + '<p class="msg" id="fm-msg"></p>'; }
 let fmCalM = null, fmBzAdd = null, fmNote = null; const fmNoteV = () => fmNote !== null ? fmNote : (rules.defaultNote || '');
 function fmCalHtml(L, tot) {   // 농장 택배 기록 작은 달력 (사용자 요청 2026-12-11 · 미리보기 2번): 기록 있는 날에 점 · 누르면 그날 기록 · 그날 엑셀
-  const today = fmToday(), has = {}, kh = {}; L.forEach(r => { if (!r.undo && r.day) has[r.day] = (has[r.day] || 0) + 1; });
+  const today = fmToday(), has = {}, kh = {}, sd = fpDaySet(); L.forEach(r => { if (!r.undo && r.day) has[r.day] = (has[r.day] || 0) + 1; });
   if (ktrOn) try { const on = new Set(ktOn().map(o => o.id)); ktList.filter(o => (o.st !== 'done' || on.has(o.id)) && !o.farm).forEach(o => { kh[o.day] = (kh[o.day] || 0) + 1; }); } catch (e) {}
   if (!fmCalM) { const d = new Date((fmDlDay || today) + 'T00:00:00'); fmCalM = new Date(d.getFullYear(), d.getMonth(), 1); }
   const y = fmCalM.getFullYear(), m = fmCalM.getMonth(), f = new Date(y, m, 1).getDay(), nd = new Date(y, m + 1, 0).getDate();
   let g = '일월화수목금토'.split('').map((w, k) => `<span class="fcw${k === 0 ? ' sun' : k === 6 ? ' sat' : ''}">${w}</span>`).join(''); for (let k = 0; k < f; k++) g += '<span></span>';
   for (let d = 1; d <= nd; d++) { const iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'), wd = (f + d - 1) % 7;
-    g += `<button type="button" class="fcd${has[iso] ? ' has' : ''}${kh[iso] ? ' kh' : ''}${iso === today ? ' tdy' : ''}${iso === fmDlDay ? ' on' : ''}${wd === 0 ? ' sun' : wd === 6 ? ' sat' : ''}" data-fmcd="${iso}" aria-label="${m + 1}월 ${d}일${kh[iso] ? ' 카톡 주문 ' + kh[iso] + '건' : ''}${has[iso] ? ' 농장 택배 ' + has[iso] + '곳' : ''}"${iso === fmDlDay ? ' aria-pressed="true"' : ''}>${d}</button>`; }
+    g += `<button type="button" class="fcd${has[iso] ? ' has' : ''}${kh[iso] ? ' kh' : ''}${iso === today ? ' tdy' : ''}${iso === fmDlDay ? ' on' : ''}${wd === 0 ? ' sun' : wd === 6 ? ' sat' : ''}" data-fmcd="${iso}" aria-label="${m + 1}월 ${d}일${kh[iso] ? ' 카톡 주문 ' + kh[iso] + '건' : ''}${has[iso] ? ' 농장 택배 ' + has[iso] + '곳' : ''}${sd.has(iso) ? ' 명세서 있음' : ''}"${iso === fmDlDay ? ' aria-pressed="true"' : ''}>${d}${sd.has(iso) ? '<i class="sd"></i>' : ''}</button>`; }
   return `<div class="fm-cal"><div class="fch"><b>${y}년 ${m + 1}월</b><button type="button" data-fmcm="-1" aria-label="이전 달">‹</button><button type="button" data-fmcm="1" aria-label="다음 달">›</button></div>${tot || ''}<div class="fcg">${g}</div></div>`;
 }
 function fmLogRender(force) { const el = $('fm-log'); if (!el) return; { const a = document.activeElement; if (!force && fmEdit && a && a.closest && a.closest('#fm-ed') && a.tagName === 'INPUT') return; } const L = (fmDoc().list || []).slice().reverse(), ym = fmToday().slice(0, 7), M = L.filter(r => !r.undo && String(r.day || '').startsWith(ym)); if (!fmDlDay) fmDlDay = fmToday();
   const C = stkCompute().items, uOf = it => it.unit || ((C.find(c => c.key === it.key) || {}).unit) || '개';
   const D = L.filter(r => r.day === fmDlDay), nD = new Set(D.filter(r => !r.undo).map(r => r.to)).size, [, dm, dd] = fmDlDay.split('-'), dTx = `${+dm}/${+dd}(${WDK[new Date(fmDlDay + 'T00:00:00').getDay()]})`;
-  el.innerHTML = `${fmCalHtml(L, `<div class="fm-tot1">${ktrOn ? `이번 달 카톡 주문 <b>${ktList.filter(o => !o.farm && String(o.day || '').startsWith(ym)).length}건</b> · 농장 택배 <b>${M.length}건</b>` : `이번 달 <b>${M.length}건</b> · 받는 곳 <b>${new Set(M.map(r => r.to)).size}곳</b>`}</div>${ktrOn ? '<div class="fm-lgd"><span class="k">카톡 주문</span><span class="f">농장 택배</span></div>' : ''}`)}
+  el.innerHTML = `${fmCalHtml(L, `${ktrOn ? '' : `<div class="fm-tot1">이번 달 <b>${M.length}건</b> · 받는 곳 <b>${new Set(M.map(r => r.to)).size}곳</b></div>`}${ktrOn ? '<div class="fm-lgd"><span class="k">카톡 주문</span><span class="f">농장 택배</span><span class="s">명세서</span></div>' : ''}`)}
     <div class="fm-dh">${dTx} 배송 · ${nD}곳</div>
     <div class="fm-lg">${D.length ? D.map(r => { const [, mm, dd] = String(r.day || '').split('-'); return `<div class="fm-lr${r.undo ? ' undo' : ''}"><span class="dt">${+mm}/${+dd}</span><span><b>${esc(r.to)}</b><small>${esc(r.items.map(it => (it.xp !== undefined ? [it.xp, it.xo].filter(Boolean).join(' ') + ' → ' : '') + it.key + ' ' + stkShow(uOf(it), it.v)).join(', '))}</small><small>${r.undo ? '<span class="fm-tg n">되돌림</span>' : (r.s ? '<span class="fm-tg s">재고 −</span>' : '<span class="fm-tg n">재고 그대로</span>') + (r.x ? '<span class="fm-tg s">엑셀 넣음</span>' : '<span class="fm-tg x">엑셀 따로</span>')}</small></span>${r.undo ? '<i></i>' : `<span class="fm-ib"><button type="button" class="ibtn iczno${fmEdit && fmEdit.id === r.id ? ' on' : ''}" data-fmed="${esc(r.id)}" title="고치기" aria-label="${esc(r.to)} 고치기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button><button type="button" class="ibtn iczno" data-fmundo="${esc(r.id)}" title="되돌리기" aria-label="${esc(r.to)} 되돌리기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button></span>`}</div>`; }).join('') : '<p class="fm-none">이날 농장 택배가 없어요</p>'}</div>${(() => { const r = fmEdit && L.find(z => z.id === fmEdit.id && !z.undo); return r ? fmEdHtml(r) : ''; })()}
     <button type="button" class="btn fm-xlb" id="fm-xl"${D.some(r => !r.undo) ? '' : ' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg><span>${+dm}/${+dd} 농장 택배 엑셀</span></button>
     <p class="msg" id="fm-lmsg"></p>`; if (fmEdit) fmEdSum(); }
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-fmcm],[data-fmcd]'); if (!t) return;
   if (t.dataset.fmcm) { const d = fmCalM || new Date(); fmCalM = new Date(d.getFullYear(), d.getMonth() + +t.dataset.fmcm, 1); fmLogRender(true); return; }
-  fmDlDay = t.dataset.fmcd; fmLogRender(true); if (ktrOn) { ktCalSel = fmDlDay; ktRenderList(); } });
+  fmDlDay = t.dataset.fmcd; fpF = ''; fmLogRender(true); if (ktrOn) { ktCalSel = fmDlDay; ktRenderList(); } });
 function fmRefreshItem(i) { const P = fmParse(+String(i).split('-')[0]), it = P.items.find(t => t.i === i); if (!it) return; const r = fmQty(it), st = document.querySelector(`[data-fmstk="${i}"]`); if (st) st.innerHTML = fmStkHtml(r, r.x); const q = document.querySelector(`[data-fmq="${i}"]`); if (q) q.classList.toggle('bad', !!(it.raw && r.err && r.x)); }
 async function fmWrite(fn) { const d = JSON.parse(JSON.stringify(fmDoc())); d.list = d.list || []; fn(d.list); d.list = d.list.slice(-300); d.updatedAt = new Date().toISOString(); await stockWrite(FM_ID, d); }
 async function fmStock(x, dv, why, now) { let rec = x.rec ? JSON.parse(JSON.stringify(x.rec)) : null; if (!rec) return false; const after = (x.cur || 0) + dv;
@@ -21244,7 +21283,7 @@ async function fmGo(btn) { const m = $('fm-msg'), G = fmParseAll(), ck = Object.
       if (ck.x) { ktId = 'k' + Date.now() + 'f' + P.b; const items = R.map(r => ({ p: String(r.it.xp || '').trim() || r.x.key, op: String(r.it.xo || '').trim(), q: r.it.xq || 1 }));
         await ktWriteOrd(L => { L.push({ id: ktId, no: ktNo(L, day), st: 'saved', at: now, day, bizId: b.id, biz: b.name, rcv: b.rcv || '', phone: b.phone || '', zip: b.zip || '', addr: b.addr, note: fmNoteV().trim(), items, split: true, farm: 1 }); }); }
       await fmWrite(L => L.push({ id, at: now, by, day, to, bizId: b ? b.id : '', items: R.map(r => ({ key: r.x.key, v: r.v, unit: sgUnit(r.x), src: r.it.src, xp: String(r.it.xp || '').trim() || r.x.key, xo: String(r.it.xo || '').trim(), xq: r.it.xq || 1 })), s: ck.s ? 1 : 0, x: ck.x ? 1 : 0, ktId, note: fmNoteV().trim() }));
-      const t = fmTxs()[P.b]; if (t) t.value = ''; Object.keys(fmEd).forEach(k => { if (k.startsWith(P.b + '-')) delete fmEd[k]; }); delete fmBiz[P.b]; done++; }
+      if (fpBx[P.b].length && !fpBx[P.b].some(x => x.sv || x.bad)) { await fpSync(P.b, { to, bizId: b ? b.id : '' }, day); fpRe(P.b); } const t = fmTxs()[P.b]; if (t) t.value = ''; Object.keys(fmEd).forEach(k => { if (k.startsWith(P.b + '-')) delete fmEd[k]; }); delete fmBiz[P.b]; done++; }
     if (ck.x) try { ktRenderList(); ktSyncSheet(); } catch (er) {}
     fmBusy = false; fmRender(); shareToast('반영했어요' + (many ? ' · ' + done + '곳' : '') + (ck.s ? ' · 재고에서 뺐어요' : '') + (ck.x ? ' · ' + day.slice(5).replace('-', '/') + ' 엑셀에 들어가요' : ' · 엑셀은 따로 내려받아요'));
   } catch (er) { fmBusy = false; btn.disabled = false; fmRender(); const m2 = $('fm-msg'); if (m2) { m2.className = 'msg err'; m2.textContent = (done ? done + '곳은 반영했어요 (그 칸은 비웠어요) · 나머지는 ' : '') + '반영하지 못했어요: ' + ((er && er.message) || er); } } }
@@ -21332,7 +21371,7 @@ document.addEventListener('input', e => { const t = e.target; if (!t.closest || 
 document.addEventListener('change', e => { const t = e.target; if (!t.closest || !t.closest('#farmcard')) return;
   if (t.dataset.fmkey !== undefined) { const i = t.dataset.fmkey; fmEd[i] = Object.assign(fmEd[i] || {}, { key: t.value || null }); t.blur(); fmRender(); return; }
   if (t.dataset.fmbiz !== undefined) { fmBiz[t.dataset.fmbiz] = t.value; t.blur(); fmRender(); return; }
-  if (t.id === 'fm-day') { fmDay = t.value || fmToday(); return; }
+  if (t.id === 'fm-day') { fmDay = t.value || fmToday(); fpSync(); return; }
   if (t.dataset.fmpw !== undefined) { const i = t.dataset.fmpw, P = fmParse(+String(i).split('-')[0]), it = P.items.find(z => z.i === i), g = parseFloat(String(t.value).replace(/,/g, '')) || 0; if (it && it.key && g > 0 && g !== fmPw(it.key)) { const d = JSON.parse(JSON.stringify(fmDoc())); d.pw = Object.assign({}, d.pw || {}, { [it.key]: g }); d.updatedAt = new Date().toISOString(); stockWrite(FM_ID, d).catch(() => {}); } return; }
   if (t.dataset.fme !== undefined && fmEdit) { const [f, k] = t.dataset.fme.split('|'); if (f === 'biz') fmEdit.bizId = t.value; else if (f === 'key') fmEdit.items[+k].key = t.value; else if (f === 'day') fmEdit.day = t.value || fmEdit.day; fmEdSum(); return; }
   if (t.id === 'fm-dlday') { fmDlDay = t.value || fmToday(); return; }
@@ -21389,6 +21428,135 @@ $('ktparse').onclick = () => { const { found, sender } = ktParse($('ktpt').value
   if (sb) { $('ktbiz').value = sb.id; ktRenderBiz(); }
   m.className = 'msg ok'; m.textContent = '상품 ' + found.length + '개를 채웠어요. 이름 · 옵션 · 수량이 맞는지 확인해 주세요' + (sb ? ' (업체: ' + sb.name + ')' : ''); };
 ktDays = [isoDate(new Date())];
+// ---------- 명세서 사진 (사용자 요청 2026-12-29): 카톡 · 농장 붙여 넣기 칸마다 옆에 사진 → 업체별로 달력에 저장 · 체크한 것만 인쇄 · 1년 ----------
+// 공용 stock/stmpic0 {kind:'stmpic', name:'__stmpic', p: {id: {at, by, day, to, bizId, h}}} (set merge) · 사진은 photos/{id}(이슈 사진과 같은 곳, 볼 때만 불러와요)
+// 업체 = 그 칸 첫 줄(확인 칸에서 고른 거래처) · 글이 없으면 사진 아래에서 고르기 · 날 = 배송일 · 글 · 거래처 · 배송일을 고치면 [반영] 전까지 같이 따라가요
+const FP_ID = 'stmpic0', FP_KEEP = 365; let fpBx = [[], [], []], fpBz = ['', '', ''], fpF = '', fpV = null, fpPq = Promise.resolve(), fpHov = -1, fpSg = '', fpOpT = null, fpCk = new Set();   // fpCk = 인쇄하려고 체크한 명세서 (사용자 요청 2026-12-29 '각 명세서마다 체크해서 인쇄 · 바로 인쇄 빼고')
+const fpDoc = () => { const r = stock[FP_ID]; return r && r.kind === 'stmpic' ? r : { kind: 'stmpic', name: '__stmpic', p: {} }; };
+const fpL = () => Object.entries(fpDoc().p || {}).filter(([, v]) => v && v.day).map(([id, v]) => Object.assign({ id }, v)).sort((a, b) => b.day.localeCompare(a.day) || String(b.at).localeCompare(String(a.at)));
+const fpKey = x => x.bizId || (x.to ? 't:' + x.to : ''), fpNm = x => { const b = x.bizId && ktBiz.find(z => z.id === x.bizId); return b ? b.name : x.to || ''; };
+const fpSvg = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const FP_PR = fpSvg('<path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/>'), FP_UP = fpSvg('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 3.5 2.5L16 12l4.5 4"/>'), FP_PA = fpSvg('<rect x="5" y="5" width="14" height="16" rx="2.5"/><path d="M9 5V3.5h6V5M9 12h6M9 16h4"/>'), FP_X = fpSvg('<path d="m6 6 12 12M18 6 6 18"/>'), FP_PL = fpSvg('<path d="M12 5v14M5 12h14"/>'), FP_DL = fpSvg('<path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/>');
+async function fpWrite(o) { const d = JSON.parse(JSON.stringify(fpDoc())); d.p = d.p || {}; Object.entries(o).forEach(([id, v]) => { if (v) d.p[id] = Object.assign(d.p[id] || {}, v); else delete d.p[id]; });
+  if (!stockDb) return stockWrite(FP_ID, d); stock[FP_ID] = d; const p = {}; Object.entries(o).forEach(([id, v]) => { p[id] = v || firebase.firestore.FieldValue.delete(); });
+  await stockDb.doc('stock/' + FP_ID).set({ kind: 'stmpic', name: '__stmpic', p }, { merge: true }); }   // 여러 기기에서 같이 올려도 서로 안 지워요
+function fpShrink(file) { return new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(), bad = () => { URL.revokeObjectURL(u); no(new Error('사진을 열지 못했어요 · 다른 사진으로 해 주세요')); }; im.onerror = bad;
+  im.onload = () => { try { const W = im.naturalWidth, H = im.naturalHeight, dr = (m, q) => { const k = Math.min(1, m / Math.max(W, H)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q); };
+    let d = ''; for (const [m, q] of [[1900, .82], [1900, .7], [1600, .68], [1400, .6], [1100, .55]]) { d = dr(m, q); if (d.length < 45e4) break; }
+    ok({ d, th: dr(240, .7), src: u }); } catch (e) { bad(); } }; im.src = u; }); }
+// 인쇄: 보이지 않는 틀에 A4 한 장에 사진 하나씩 → 인쇄 창 · 앞에 뽑는 것이 있으면 기다려요
+function fpPrint(srcs) { return fpPq = fpPq.then(() => fpPrint0(srcs)).catch(e => shareToast('인쇄하지 못했어요 · 프린터 버튼을 다시 눌러 주세요')); }
+async function fpPrint0(srcs) { const S = srcs.filter(Boolean); if (!S.length) return; const fo = document.activeElement, f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.append(f);
+  try { const d = f.contentDocument, st = d.createElement('style'); d.title = '명세서'; st.textContent = '@page{size:A4 portrait;margin:8mm}@page l{size:A4 landscape;margin:8mm}html,body{margin:0;background:#fff}div{break-after:page;break-inside:avoid;height:276mm;display:flex;align-items:flex-start;justify-content:center}div:last-child{break-after:auto}div.l{page:l;height:190mm}img{max-width:100%;max-height:100%;object-fit:contain}'; d.head.append(st);
+    for (const s of S) { const im = d.createElement('img'), w = d.createElement('div'); im.src = s; await im.decode(); if (im.naturalWidth > im.naturalHeight * 1.15) w.className = 'l'; im.style.width = '100%'; im.style.height = '100%'; w.append(im); d.body.append(w); }
+    const w = f.contentWindow; await new Promise(ok => { const t = setTimeout(ok, 60000); w.onafterprint = () => { clearTimeout(t); ok(); }; w.focus(); w.print(); }); } finally { try { f.contentWindow.blur(); window.focus(); if (fo && fo.isConnected) fo.focus({ preventScroll: true }); } catch (e) {} setTimeout(() => f.remove(), 1500); } }
+const fpWho = b => { const P = fmParse(b); if (P.to) { const z = fmCurBiz(P); return { to: z ? z.name : P.to, bizId: z ? z.id : '' }; } const z = fpBz[b] && ktBiz.find(x => x.id === fpBz[b]); return z ? { to: z.name, bizId: z.id } : { to: '', bizId: '' }; }, fpDay = () => fmDay || fmToday();
+async function fpAdd(b, files) { const all = [...files], L = all.filter(f => /^image\//.test(f.type)); if (!L.length) { if (all.length) shareToast('사진 파일만 올릴 수 있어요'); return; }
+  const N = []; for (const f of L.slice(0, 10)) { try { N.push(Object.assign({ id: 'pfm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) }, await fpShrink(f))); } catch (e) { shareToast(e.message); } } if (!N.length) return;
+  fpBx[b].push(...N); const dup = []; frRead(b, N); for (const x of N) { x.h = ivhHash(x.d); if (fpL().some(y => y.h === x.h && y.day === fpDay())) { x.dup = true; dup.push(x); } } fpDraw(b); fpSave(b, N.filter(x => !x.dup)); if (dup.length) shareToast('이미 저장한 명세서예요'); }
+const fpCkH = (id, l) => `<label class="fp-ck"><input type="checkbox" data-fpck="${id}"  aria-label="${esc(l)}"></label>`;
+// 체크칸 · 인쇄 버튼을 지금 고른 것에 맞춰요 (두 버튼이 같은 것을 인쇄해요) · 인쇄 창이 닫히면 체크를 풀어요
+function fpGoDraw() { const P = fpDoc().p || {}; [...fpCk].forEach(k => { if (!P[k] && !fpBx.some(L => L.some(x => x.id === k))) fpCk.delete(k); }); document.querySelectorAll('[data-fpck]').forEach(c => { if (c.dataset.fpck) c.checked = fpCk.has(c.dataset.fpck); });
+  const A = [...document.querySelectorAll('#fp-log [data-fpck]')].filter(c => c.dataset.fpck), all = document.querySelector('#fp-log [data-fpck=""]'); if (all) { all.checked = A.length > 0 && A.every(c => c.checked); all.indeterminate = !all.checked && A.some(c => c.checked); }
+  const n = fpCk.size; document.querySelectorAll('[data-fpgo]').forEach(b => { b.disabled = !n; b.innerHTML = FP_PR + '<span>인쇄' + (n ? ' ' + n + '장' : '') + '</span>'; b.setAttribute('aria-label', n ? '체크한 명세서 ' + n + '장 인쇄' : '체크한 명세서 인쇄'); }); }
+async function fpSave(b, N) { if (!N.length) return; const w = fpWho(b), day = fpDay(), at = new Date().toISOString(), by = retWho(); N.forEach(x => { x.bad = false; x.sv = true; });
+  await Promise.all(N.map(async x => { try { await photoPut(x.id, x.d, { by, k: 'stm' }); await fpWrite({ [x.id]: Object.assign({ at, by, day, h: x.h }, w) }); x.ok = true; } catch (e) { x.bad = true; } x.sv = false; }));
+  const n = N.filter(x => x.bad).length; if (n) shareToast('인터넷이 끊겨 명세서 ' + n + '장을 저장하지 못했어요 · 빨간 사진을 눌러 다시 저장해 주세요'); fpBx.forEach((_, i) => fpDraw(i)); fpSync(); fpLogs(); }
+function fpSync(b0, w0, day0) { const O = {}; fpBx.forEach((L, b) => { if (b0 !== undefined && b !== b0) return; if (!L.length) return; const w = w0 || fpWho(b), day = day0 || fpDay(), P = fpDoc().p || {}; L.forEach(x => { const r = x.ok && !x.man && P[x.id]; if (r && (r.day !== day || (w.to && (r.to !== w.to || (r.bizId || '') !== w.bizId)))) O[x.id] = Object.assign({ day }, w.to ? w : {}); }); });
+  if (!Object.keys(O).length) return Promise.resolve(); const p = fpWrite(O).catch(() => shareToast('명세서 업체를 저장하지 못했어요 · 인터넷을 확인해 주세요')); fpLogs(); return p; }
+function fpDraw(b) { const z = document.querySelector(`#farmcard [data-fpz="${b}"]`); if (!z) return; const L = fpBx[b], n = b + 1, bz = z.parentElement.querySelector('.fp-bz'); z.classList.toggle('has', !!L.length);
+  z.innerHTML = L.length ? `<div class="fp-ps">${L.map(x => `<div class="fp-tw">${fpCkH(x.id, n + '번 칸 명세서 인쇄하기')}<button type="button" class="fp-t iczno${x.bad ? ' bad' : ''}" data-fpt="${x.id}" title="${x.bad ? '다시 저장하기' : '크게 보기'}" aria-label="명세서 ${x.bad ? '다시 저장하기' : '크게 보기'}"><img src="${x.th}" alt=""></button></div>`).join('')}</div>
+    <div class="fp-ib"><button type="button" class="fp-i iczno" data-fpu="${b}" title="사진 더 올리기" aria-label="${n}번 명세서 더 올리기">${FP_PL}</button><button type="button" class="fp-i iczno" data-fpx="${b}" title="칸 비우기" aria-label="${n}번 명세서 칸 비우기">${FP_X}</button></div>`
+    : `<b>명세서</b><button type="button" class="fp-b iczno" data-fpu="${b}" aria-label="${n}번 명세서 사진 올리기">${FP_UP}<span>사진 올리기</span></button><button type="button" class="fp-b iczno" data-fpv="${b}" aria-label="${n}번 명세서 붙여 넣기">${FP_PA}<span>붙여 넣기</span></button>`;
+  fpGoDraw(); const need = L.length && !fmParse(b).to; if (!need) { if (bz) bz.remove(); return; } if (bz && bz.contains(document.activeElement)) return; const e = bz || document.createElement('label'); e.className = 'fp-bz'; e.innerHTML = `<span>업체</span><select data-fpbz="${b}" aria-label="${n}번 명세서 업체"><option value="">골라 주세요</option>${bzOpts('h5', fpBz[b])}</select>`; if (!bz) z.after(e); }
+function fpLogs() { const el = $('fp-log'); if (!el) return; const A = fpL(), a = document.activeElement; try { const g = document.querySelector('#fm-log .fcg'), sg = fpDots(A); if (g && sg !== fpSg) fmLogRender(); } catch (e) {} if (a && el.contains(a) && a.tagName === 'SELECT') return;
+  const B = new Map(); A.forEach(x => { const k = fpKey(x); if (!k) return; const o = B.get(k) || { n: 0, t: fpNm(x) }; o.n++; B.set(k, o); }); if (fpF && !B.has(fpF)) fpF = '';
+  const day = fmDlDay || fmToday(), D = A.filter(x => fpF ? fpKey(x) === fpF : x.day === day);
+  const dt = d => { const [, m, q] = d.split('-'); return `${+m}월 ${+q}일(${WDK[new Date(d + 'T00:00:00').getDay()]})`; }; let ld = '';
+  const h = `<div class="fp-lh"><b>명세서</b>${B.size ? `<select data-fpf aria-label="명세서 업체 고르기"><option value="">모든 업체</option>${[...B].sort((x, y) => x[1].t.localeCompare(y[1].t, 'ko')).map(([k, o]) => `<option value="${esc(k)}"${k === fpF ? ' selected' : ''}>${esc(o.t)} (${o.n}장)</option>`).join('')}</select>` : ''}</div>${D.length ? `<div class="fp-pr"><label class="fp-ck"><input type="checkbox" data-fpck=""><span>모두</span></label><button type="button" class="fp-go iczno" data-fpgo disabled></button></div>` : ''}<div class="fp-l">${fpF ? '' : `<div class="fp-d">${dt(day)}</div>`}${D.length ? D.map(x => { const nm = fpNm(x), s = fpF && x.day !== ld ? `<div class="fp-d">${dt(ld = x.day)}</div>` : '', l = nm || '업체 없음';
+    return s + `<div class="fp-r">${fpCkH(x.id, l + ' 명세서 인쇄하기')}<button type="button" class="fp-t iczno" data-fpo="${x.id}" aria-label="${esc(l)} 명세서 크게 보기"><img data-fpid="${x.id}" alt=""></button><button type="button" class="fp-n iczno" data-fpo="${x.id}"><b${nm ? '' : ' class="no"'}>${esc(nm || '업체를 골라 주세요')}</b><small>${ivhTm(x.at)}</small></button></div>`; }).join('') : '<p class="fm-none">이날 명세서가 없어요</p>'}</div>`;
+  if (el._h === h) { fpGoDraw(); return; } el._h = h; const sc = (el.querySelector('.fp-l') || {}).scrollTop || 0; el.innerHTML = h; if (sc) el.querySelector('.fp-l').scrollTop = sc; fpGoDraw(); el.querySelectorAll('[data-fpid]').forEach(async im => { const d = await fpGet(im.dataset.fpid); if (d) im.src = d; }); }
+const fpGet = id => { for (const L of fpBx) { const x = L.find(y => y.id === id); if (x) return Promise.resolve(x.d); } return photoGet(id); }, fpDots = A => [fpF, ...new Set((A || fpL()).filter(x => !fpF || fpKey(x) === fpF).map(x => x.day))].join(' ');
+function fpDaySet() { fpSg = fpDots(); return new Set(fpSg.split(' ').slice(1)); }
+async function fpPrIds(ids) { const S = []; for (const id of ids) { const d = await fpGet(id); if (d) S.push(d); } if (S.length < ids.length) shareToast('사진을 불러오지 못했어요 · 인터넷을 확인해 주세요'); return fpPrint(S); }
+// 크게 보기: 업체 · 날짜 고치기 · 다시 인쇄 · 지우기
+function fpOpen(ids, i) { fpOpT = fpV ? fpOpT : document.activeElement; fpV = { ids, i: i || 0 }; fpVDraw(); }
+function fpClose() { const e = $('fpv'); if (e) e.remove(); fpV = null; if (fpOpT && fpOpT.isConnected) fpOpT.focus(); fpOpT = null; }
+async function fpVDraw() { const V = fpV, id = V.ids[V.i], r = (fpDoc().p || {})[id]; if (!r) { fpClose(); return; } let e = $('fpv'); if (!e) { e = document.createElement('div'); e.id = 'fpv'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', '명세서'); document.body.append(e); }
+  e.innerHTML = `<div class="fpv-w"><div class="fpv-h"><select data-fpvb aria-label="업체"><option value="">${esc(!r.bizId && r.to ? r.to : '업체를 골라 주세요')}</option>${bzOpts('h5', r.bizId)}</select><input type="date" data-fpvd value="${esc(r.day)}" aria-label="날짜"><button type="button" class="fp-i iczno" data-fpvx style="flex:0 0 38px;height:38px" title="닫기" aria-label="닫기">${FP_X}</button></div><div class="fpv-i"><p>불러오는 중…</p></div>
+    <div class="fpv-f"><button type="button" class="fp-i iczno" data-fpvrm title="지우기" aria-label="명세서 지우기">${FP_DL}</button>${V.ids.length > 1 ? `<button type="button" class="fp-i iczno" data-fpvn="-1" aria-label="앞 장">‹</button><span>${V.i + 1} / ${V.ids.length}</span><button type="button" class="fp-i iczno" data-fpvn="1" aria-label="다음 장">›</button>` : '<span></span>'}<button type="button" class="pr iczno" data-fpvp>${FP_PR}인쇄</button></div></div>`;
+  e.querySelector('[data-fpvx]').focus({ preventScroll: true }); const d = await fpGet(id), box = e.querySelector('.fpv-i'); if (fpV !== V || V.ids[V.i] !== id || !box) return; box.innerHTML = d ? `<img src="${d}" alt="명세서">` : '<p>사진을 불러오지 못했어요</p>'; }
+// ---- 명세서 읽기 (사용자 요청 2026-12-29 '품목과 수량만 · 보온포장비 택배는 빼고 · 저절로'): 표 줄을 찾아 칸마다 글자를 읽어 옆 카톡 칸에 '업체 / 품목 수량'으로 · 이 기기 안에서만 읽어요(사진을 밖으로 안 보내요) ----
+// 비고 칸은 읽지 않아요 · 수량 × 단가 = 공급가액이 안 맞거나 흐린 줄은 칸 아래 '확인해 주세요'
+let FR_SRC = { js: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js', worker: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js', core: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1', kor: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/kor@1.0.0/4.0.0_best_int' };
+const FR_X = /보온|포장|택배|배송|운임|퀵/; let frW = null, frEndT = 0, frQ = Promise.resolve(), frAuto = ['', '', ''], frNt = ['', '', ''], frBz = [0, 0, 0];
+function frWorker() { clearTimeout(frEndT); if (frW) return frW; return frW = (async () => { if (!window.Tesseract) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = FR_SRC.js; s.onload = ok; s.onerror = no; document.head.append(s); });
+  return Tesseract.createWorker('kor', 1, { workerPath: FR_SRC.worker, corePath: FR_SRC.core, langPath: FR_SRC.kor }); })().catch(e => { frW = null; throw e; }); }
+const frBye = () => { clearTimeout(frEndT); frEndT = setTimeout(() => { const w = frW; frW = null; if (w) w.then(x => x.terminate()).catch(() => {}); }, 18e4); };
+// 표 찾기: 가로로 긴 줄 → 같은 간격으로 이어진 묶음 가운데 칸이 5개 넘는 것
+function frTable(cv) { const W = cv.width, H = cv.height, d = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data, ink = (x, y) => { const i = (y * W + x) * 4; return Math.min(d[i], d[i + 1], d[i + 2]) < 190; };
+  const ys = []; for (let y = 0; y < H; y++) { let best = 0, x0 = 0, bx = 0, run = 0, gap = 0, s = 0; for (let x = 0; x < W; x++) { if (ink(x, y)) { if (!run) s = x; run += gap + 1; gap = 0; if (run > best) { best = run; bx = s; x0 = x; } } else if (run && ++gap > 3) { run = 0; gap = 0; } }
+    if (best > W * .5) { const l = ys[ys.length - 1]; if (l && y - l.y1 <= 2) { l.y1 = y; if (best > l.b) Object.assign(l, { b: best, a: bx, z: x0 }); } else ys.push({ y0: y, y1: y, b: best, a: bx, z: x0 }); } }
+  let T = null; for (let i = 0; i < ys.length - 1; i++) { const h = ys[i + 1].y0 - ys[i].y0; if (h < 12 || h > H * .12) continue; let j = i + 1; while (j + 1 < ys.length && Math.abs(ys[j + 1].y0 - ys[j].y0 - h) <= Math.max(3, h * .1) && Math.abs(ys[j + 1].a - ys[i].a) < 8) j++;
+    if (j - i < 2) continue; const R = ys.slice(i, j + 1), a = R[1].a, z = R[1].z, top = R[0].y1 + 1, bot = R[R.length - 1].y0, xs = []; for (let x = Math.max(0, a - 3); x <= Math.min(W - 1, z + 3); x++) { let n = 0; for (let y = top; y < bot; y++) if (ink(x, y)) n++; if (n > (bot - top) * .93) { const l = xs[xs.length - 1]; if (l && x - l.b <= 2) l.b = x; else xs.push({ a: x, b: x }); } }
+    if (xs.length >= 6 && (!T || R.length > T.R.length)) T = { R, xs }; i = j - 1; } return T; }
+async function frRead1(src) { const im = new Image(); im.src = src; await im.decode(); const k0 = Math.min(3, 1240 / im.naturalWidth), cv = document.createElement('canvas'); cv.width = Math.round(im.naturalWidth * k0); cv.height = Math.round(im.naturalHeight * k0); const g = cv.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, cv.width, cv.height);
+  const T = frTable(cv); if (!T) return null; const w = await frWorker(); let mode = '';
+  // 글자가 있는 만큼만 잘라 읽어요 · tail = 맨 끝 글자가 줄 아래로 내려오는지(g) + 그 글자 앞까지
+  const cell = async (x0, y0, x1, y1, num) => { x0 = Math.round(x0); y0 = Math.round(y0); const W = Math.round(x1) - x0, H = Math.round(y1) - y0, K = 3; if (W < 8 || H < 8) return { t: '', c: 0 }; const d = g.getImageData(x0, y0, W, H).data, on = (x, y) => { const i = (y * W + x) * 4; return Math.min(d[i], d[i + 1], d[i + 2]) < 150; };
+    let a = W, z = -1, u = H, v = -1, n = 0; const bot = []; for (let x = 0; x < W; x++) { bot[x] = -1; for (let y = 0; y < H; y++) if (on(x, y)) { n++; a = Math.min(a, x); z = x; u = Math.min(u, y); v = Math.max(v, y); bot[x] = y; } } if (n < 6) return { t: '', c: 100 };   // 빈칸
+    let e = z; while (e > a && bot[e] >= 0) e--; const f = a + Math.max(1, Math.round((e - a) * .5)), lo = Math.max(...bot.slice(a, f + 1)), tail = e > a && Math.max(...bot.slice(e, z + 1)) - lo >= Math.max(2, (v - u) * .12) ? e : 0;
+    const read = async (A, Z, m) => { const w1 = Z - A + 1, h1 = v - u + 1, c = document.createElement('canvas'); c.width = w1 * K + 60; c.height = h1 * K + 48; const q = c.getContext('2d'); q.fillStyle = '#fff'; q.fillRect(0, 0, c.width, c.height); q.imageSmoothingQuality = 'high'; q.drawImage(im, (x0 + A) / k0, (y0 + u) / k0, w1 / k0, h1 / k0, 30, 24, w1 * K, h1 * K);
+      if (m !== mode) { mode = m; await w.setParameters({ tessedit_pageseg_mode: '7', tessedit_char_whitelist: m }); } const r = (await w.recognize(c)).data; return { t: r.text.replace(/\s+/g, ' ').trim(), c: r.confidence }; };
+    const r = await read(a, z, num ? '0123456789,.' : ''); if (tail && !num && !/[가-힣]/.test(r.t)) { const m = /^(\d+(?:\.\d+)?)[^\d.,]+/.exec(r.t.replace(/\s/g, '').slice(0, -1)); if (m) r.t = m[1] + 'kg'; else { const q = (await read(a, tail, '0123456789.')).t.replace(/\s/g, ''); r.t = Number(q) >= 10 && Number(q) % 5 === 0 ? q + 'g' : ''; } }   /* 1kg · 100g · 이상한 숫자면 비워서 확인하게 */ return r; };
+  const X = T.xs, Y = T.R, at = (c, r, num) => cell(X[c].b + 3, Y[r].y1 + 3, X[c + 1].a - 2, Y[r + 1].y0 - 2, num), nz = s => s.replace(/\s+/g, ''), num = s => Number(String(s).replace(/[^\d.]/g, '')) || 0;
+  const hd = []; for (let c = 0; c < X.length - 1; c++) hd.push(nz((await at(c, 0)).t)); const col = (re, d) => { const i = hd.findIndex(h => re.test(h)); return i >= 0 ? i : d; }, cq = col(/수량/, -1), cn = col(/품목|품명|상품/, cq > 0 ? hd.map((_, i) => i).slice(0, cq).sort((a, b) => (X[b + 1].a - X[b].a) - (X[a + 1].a - X[a].a))[0] : -1); if (cn < 0 || cq < 0) return null; const cs = col(/규격|단위/, -1), cp = col(/단가/, -1), ca = col(/공급|금액/, -1);
+  const items = []; for (let r = 1, e = 0; r < Y.length - 1 && e < 2; r++) { const n = await at(cn, r); if (!n.t) { e++; continue; } e = 0; const nm = nz(n.t); if (FR_X.test(nm)) continue; const q = await at(cq, r, true), s = cs >= 0 ? await at(cs, r) : { t: '' }; let v = num(q.t), sure = v > 0 && n.c > 55 && q.c > 60;
+    if (cp >= 0 && ca >= 0) { const p = num((await at(cp, r, true)).t), a = num((await at(ca, r, true)).t); if (p && a) { if (!v && a % p === 0) v = a / p; sure = v > 0 && n.c > 55 && Math.abs(p * v - a) < 1; } } items.push({ nm, s: nz(s.t), q: v, sure }); }
+  // 업체 = 표 위 왼쪽 '상호' 줄 (우리 명세서 모양에서의 자리)
+  const k = (X[X.length - 1].b - X[0].a) / 1074, x0 = X[0].a, y0 = Y[0].y0; let to = ''; if (y0 > 235 * k) { const t = await cell(x0 + 112 * k, y0 - 229 * k, x0 + 529 * k, y0 - 193 * k); to = nz(t.t).split(/성명|:/)[0].replace(/[^0-9A-Za-z가-힣()&.\-]/g, ''); if (t.c < 40) to = ''; }
+  return { to, items }; }
+// 비슷한 정도 = 낱자로 풀어 다른 글자 수
+function frSim(q, L, nm, min) { const a = h5Jamo(q); let best = null, bs = min; L.forEach(z => { const c = h5Jamo(nm(z)); if (c.length < 4) return; const m = a.length, n = c.length; let p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { const r = [i]; for (let j = 1; j <= n; j++) r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] === c[j - 1] ? 0 : 1)); p = r; } const s = 1 - p[n] / Math.max(m, n); if (s > bs) { bs = s; best = z; } }); return best; }
+// 업체 이름이 조금 잘못 읽혀도(쭈꾸미 → 주구미) 거래처에서 비슷한 이름으로 맞춰요
+function frBiz(to) { if (!to) return null; const b = fmBizOf(to); if (b && fmNz(b.name).length >= 2) return b; return frSim(to, ktBiz, x => x.name, .74); }
+const frG = s => { const m = /^([\d.]+)(kg|g|㎏)$/i.exec(s); return m ? Number(m[1]) * (/^g$/i.test(m[2]) ? 1 : 1000) : 0; };
+function frRead(b, N) { frBz[b]++; frNt[b] = ''; frShow(b); return frQ = frQ.then(async () => { let miss = 0; for (const x of N) { let R = null, net = false; try { R = await frRead1(x.src); } catch (e) { net = true; } if (!fpBx[b].includes(x)) continue;
+    if (net) { frNt[b] = '글자를 읽지 못했어요 · 인터넷을 확인하거나 직접 적어 주세요'; continue; } if (!R || !R.items.length) { miss++; continue; } frPut(b, R); } if (miss && !fmParse(b).items.length) frNt[b] = frNt[b] || '명세서에서 품목을 찾지 못했어요 · 직접 적어 주세요'; })
+  .catch(() => {}).then(() => { frBz[b]--; frShow(b); frBye(); }); }
+function frPut(b, R) { const t = fmTxs()[b], z = frBiz(R.to), to = z ? z.name : R.to, cur = t.value.split('\n').map(s => s.trim()).filter(Boolean); if (cur.length > 1 && t.value !== frAuto[b]) return;   // 직접 적은 품목이 있으면 그대로 둬요
+  if (cur.length && to) { const c = frBiz(cur[0]); if (z ? !(c && c.id === z.id) && fmNz(cur[0]) !== fmNz(to) : false) { frNt[b] = '업체가 다른 명세서예요(' + to + ') · 다른 칸에 올려 주세요'; return; } }
+  const n0 = Math.max(0, cur.length - 1), C = stkCompute().items, pw = {}, L = R.items.map((it, j) => { let key = fmFindKey(it.nm, C); if (!key) { const y = frSim(it.nm, C, c => c.key.replace(/ (생잎|생화)$/, ''), .7); if (y) { key = y.key; it.nm = key.replace(/ (생잎|생화)$/, ''); } else it.sure = false; } const x = key && C.find(c => c.key === key), g = frG(it.s); if (x && g && stkIsW(sgUnit(x)) && it.q) { pw[b + '-' + (n0 + j)] = g; return it.nm + ' ' + it.q + '팩'; } if (x && stkIsW(sgUnit(x)) && it.q) { it.sure = false; return it.nm + ' ' + it.q + '팩'; } return it.nm + (it.q ? ' ' + it.q : ''); });
+  const old = {}; Object.keys(fmEd).forEach(k => { if (k.startsWith(b + '-')) old[k] = fmEd[k]; }); const oz = fmBiz[b]; t.value = [cur[0] || to || '업체 이름', ...cur.slice(1), ...L].join('\n'); frAuto[b] = t.value; t.dispatchEvent(new Event('input', { bubbles: true })); Object.assign(fmEd, old); if (oz) fmBiz[b] = oz; Object.entries(pw).forEach(([k, g]) => { fmEd[k] = Object.assign({}, fmEd[k], { pw: g }); });
+  const bad = R.items.filter(i => !i.sure).map(i => i.nm); if (bad.length) frNt[b] = '확인해 주세요 · ' + bad.join(', '); if (!cur.length && !to) frNt[b] = '첫 줄에 업체 이름을 적어 주세요'; }
+function frShow(b) { const z = document.querySelector(`#farmcard [data-fpbx="${b}"]`); if (!z) return; const tx = frBz[b] > 0 ? '명세서를 읽는 중이에요…' : frNt[b]; let e = z.querySelector('.fr-nt'); if (!tx) { if (e) e.remove(); return; } if (!e) { e = document.createElement('p'); e.className = 'fr-nt'; e.setAttribute('role', 'status'); z.append(e); } e.textContent = tx; e.classList.toggle('go', frBz[b] > 0); }
+document.addEventListener('input', e => { if (e.isTrusted && e.target.classList && e.target.classList.contains('fm-tx')) { const b = +e.target.dataset.fmb; if (frNt[b]) { frNt[b] = ''; frShow(b); } } });
+const fpRe = b => { frNt[b] = ''; frAuto[b] = ''; frShow(b); fpBx[b].forEach(x => URL.revokeObjectURL(x.src)); fpBx[b] = []; fpBz[b] = ''; fpDraw(b); };
+document.addEventListener('click', async e => { const t = e.target.closest && e.target.closest('[data-fpu],[data-fpv],[data-fpx],[data-fpgo],[data-fpt],[data-fpo],[data-fpvx],[data-fpvn],[data-fpvp],[data-fpvrm],#fpv'); if (!t) return; const D = t.dataset;
+  if (t.id === 'fpv') { if (e.target === t) fpClose(); return; }
+  if (D.fpu !== undefined) { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true; i.onchange = () => fpAdd(+D.fpu, i.files); i.click(); return; }
+  if (D.fpv !== undefined) { try { const F = []; for (const c of await navigator.clipboard.read()) { const k = c.types.find(x => /^image\//.test(x)); if (k) F.push(new File([await c.getType(k)], 'p', { type: k })); } if (F.length) fpAdd(+D.fpv, F); else shareToast('복사한 사진이 없어요 · 먼저 사진을 복사해 주세요'); } catch (er) { shareToast('붙여 넣지 못했어요 · 글 칸을 누르고 Ctrl+V를 눌러 주세요'); } return; }
+  if (D.fpx !== undefined) { if (fpBx[+D.fpx].some(x => x.sv || x.bad) && !confirmTap(t, 'fpx' + D.fpx, '아직 저장하지 못한 명세서가 있어요 · 한 번 더 누르면 칸을 비워요')) return; fpRe(+D.fpx); return; }
+  if (D.fpgo !== undefined) { const I = [...fpCk]; await fpPrIds(I); I.forEach(k => fpCk.delete(k)); fpGoDraw(); return; }
+  if (D.fpt) { const b = fpBx.findIndex(L => L.some(x => x.id === D.fpt)), x = b >= 0 && fpBx[b].find(y => y.id === D.fpt); if (!x || x.sv) return; if (x.bad) return fpSave(b, fpBx[b].filter(y => y.bad)); const L = fpBx[b].filter(y => y.ok).map(y => y.id); if (x.dup) { const y = fpL().find(z => z.h === x.h); if (y) fpOpen([y.id]); return; } return fpOpen(L, L.indexOf(x.id)); }
+  if (D.fpo) { const I = [...new Set([...document.querySelectorAll('#fp-log [data-fpo]')].map(x => x.dataset.fpo))]; return fpOpen(I, I.indexOf(D.fpo)); } if (!fpV) return;
+  if (D.fpvx !== undefined) return fpClose(); if (D.fpvp !== undefined) return fpPrIds([fpV.ids[fpV.i]]);
+  if (D.fpvn) { const n = fpV.ids.length; fpV.i = (fpV.i + +D.fpvn + n) % n; return fpVDraw(); }
+  if (D.fpvrm !== undefined) { const id = fpV.ids[fpV.i]; if (!confirmTap(t, 'fprm' + id, '한 번 더 누르면 이 명세서를 지워요')) return; try { await fpWrite({ [id]: null }); photoDel(id); } catch (er) { shareToast('지우지 못했어요 · 인터넷을 확인해 주세요'); return; }
+    fpBx.forEach((L, b) => { if (L.some(x => x.id === id)) { fpBx[b] = L.filter(x => x.id !== id); fpDraw(b); } }); if (fpV) { fpV.ids = fpV.ids.filter(x => x !== id); fpV.i = Math.max(0, Math.min(fpV.i, fpV.ids.length - 1)); fpV.ids.length ? fpVDraw() : fpClose(); } fpLogs(); shareToast('명세서를 지웠어요'); } });
+document.addEventListener('change', async e => { const t = e.target, D = t.dataset || {}; if (D.fpck !== undefined) { const I = D.fpck ? [D.fpck] : [...document.querySelectorAll('#fp-log [data-fpck]')].map(x => x.dataset.fpck).filter(Boolean); I.forEach(k => t.checked ? fpCk.add(k) : fpCk.delete(k)); fpGoDraw(); return; } if (D.fpf !== undefined) { fpF = t.value; t.blur(); if (fpF) { const x = fpL().find(y => fpKey(y) === fpF); if (x) fmCalM = new Date(+x.day.slice(0, 4), +x.day.slice(5, 7) - 1, 1); } fmLogRender(true); return; }
+  if (D.fpbz !== undefined) { fpBz[+D.fpbz] = t.value; t.blur(); fpSync(+D.fpbz); return; }
+  if (fpV && (D.fpvb !== undefined || D.fpvd !== undefined)) { const id = fpV.ids[fpV.i], z = D.fpvb !== undefined && ktBiz.find(b => b.id === t.value); if (D.fpvb !== undefined ? !z : !t.value) return; fpBx.flat().forEach(x => { if (x.id === id) x.man = true; }); try { await fpWrite({ [id]: z ? { to: z.name, bizId: z.id } : { day: t.value } }); shareToast('고쳤어요'); } catch (er) { shareToast('고치지 못했어요 · 인터넷을 확인해 주세요'); } fpLogs(); } });
+document.addEventListener('keydown', e => { if (!fpV) return; if (e.key === 'Escape') { e.stopPropagation(); fpClose(); } else if (/^Arrow(Left|Right)$/.test(e.key) && fpV.ids.length > 1 && !/^(INPUT|SELECT)$/.test(e.target.tagName)) { const n = fpV.ids.length; fpV.i = (fpV.i + (e.key === 'ArrowLeft' ? -1 : 1) + n) % n; fpVDraw(); } }, true);
+document.addEventListener('paste', e => { const F = [...((e.clipboardData || {}).files || [])].filter(f => /^image\//.test(f.type)); if (!F.length || fpV) return; const bx = e.target.closest && e.target.closest('.fm-bx'), tx = e.target.classList && e.target.classList.contains('fm-tx');
+  if (tx && e.clipboardData.getData('text/plain').trim()) return; if (!bx && (fpHov < 0 || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || !$('farmcard').offsetWidth)) return; e.preventDefault(); fpAdd(bx ? +bx.dataset.fpbx : fpHov, F); });   // 엑셀처럼 글도 같이 복사된 것은 글 칸에 글로
+document.addEventListener('pointerover', e => { const b = e.target.closest && e.target.closest('.fm-bx'); fpHov = b ? +b.dataset.fpbx : -1; });
+['dragover', 'dragleave', 'drop'].forEach(k => document.addEventListener(k, e => { const b = e.target.closest && e.target.closest('.fm-bx'); if (!b || !e.dataTransfer || ![...e.dataTransfer.types].includes('Files')) return; e.preventDefault(); e.stopPropagation(); b.querySelector('.fp-z').classList.toggle('over', k === 'dragover'); if (k === 'drop') fpAdd(+b.dataset.fpbx, e.dataTransfer.files); }, true));
+{ const f = fmRender; fmRender = function () { const r = f.apply(this, arguments); try { fpBx.forEach((_, b) => fpDraw(b)); clearTimeout(fpSync._t); fpSync._t = setTimeout(fpSync, 900); } catch (e) {} return r; };
+  const g = fmLogRender; fmLogRender = function () { const r = g.apply(this, arguments); try { fpLogs(); } catch (e) {} return r; }; }
+let fpClnD = ''; function fpClean() { const t = isoDate(new Date()); if (fpClnD === t || !stockDb || !rcCan()) return; fpClnD = t; const m = new Date(); m.setDate(m.getDate() - FP_KEEP); const k = isoDate(m), L = fpL().filter(x => x.day < k).slice(0, 100); if (!L.length) return; fpWrite(Object.fromEntries(L.map(x => [x.id, null]))).then(() => L.forEach(x => photoDel(x.id))).catch(() => {}); }
+setInterval(() => { try { fpClean(); } catch (e) {} }, 6e5);
+[0, 1, 2].forEach(fpDraw); fpGoDraw();
 // 예전에 이 기기에만 저장했던 업체 · 카톡 주문이 있으면 공용 저장소로 한 번 옮겨요
 async function ktMigrate(n = 0) { if (stockDb && !ktReady) { if (n < 20) setTimeout(() => ktMigrate(n + 1), 3000); return; } try { const r = indexedDB.open('herb5_kakao', 1); r.onupgradeneeded = () => r.result.createObjectStore('m');
   const d = await new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), get = k => new Promise(res => { const q = d.transaction('m', 'readonly').objectStore('m').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); });
