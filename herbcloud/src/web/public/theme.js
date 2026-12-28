@@ -1,0 +1,1 @@
+(function () { var t; try { t = localStorage.getItem('hc_theme') } catch (e) { } if (!t || t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t })()
