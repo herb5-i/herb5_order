@@ -19,7 +19,7 @@ jobs:
         with: { sparse-checkout: herbcloud }
       - name: 만들기
         shell: bash
-        run: herbcloud/build/publish.sh
+        run: herbcloud/build/publish.sh && sed 's/^/SUM /' herbcloud/out/SHA256SUMS
       - name: 설치 파일
         shell: pwsh
         run: |
