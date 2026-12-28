@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 외부 접속 모듈과 HerbCloud 사이의 약속. 모듈은 이 파일 하나만 알면 돼요. -->
+  <PropertyGroup><Version>1.0.0</Version></PropertyGroup>
+</Project>

@@ -1,0 +1,15 @@
+{
+  "id": "tailscale",
+  "name": "Tailscale",
+  "version": "1.0.0",
+  "contract": 1,
+  "assembly": "HerbCloud.Connector.Tailscale.dll",
+  "type": "HerbCloud.Connector.Tailscale.TailscaleConnector",
+  "installUrl": "https://tailscale.com/download/windows",
+  "helpText": "가게 PC와 휴대폰에 Tailscale을 깔고 로그인하면, 우리끼리만 쓰는 안전한 주소로 열려요.",
+  "hostSuffixes": [".ts.net"],
+  "publicHeaders": ["Tailscale-Funnel-Request"],
+  "privateCidrs": ["100.64.0.0/10"],
+  "adapterNames": ["tailscale"],
+  "preview": false
+}
