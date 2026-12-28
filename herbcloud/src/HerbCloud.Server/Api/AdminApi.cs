@@ -48,19 +48,19 @@ public static class AdminApi
         // ── 홈 ──
         g.MapGet("/home", (HttpContext c, Storage st, Db db, Spaces sp, Indexer ix, PcMonitor mo, RemoteHub rh, Transfers tr, Settings settings) =>
         {
-            var w = c.Who(); var ids = sp.VisibleIds(w); var adm = w.User.IsAdmin && w.Token is null; var own = adm && w.User.IsOwner; var (total, free) = Platform.Space(st.Root);
+            var w = c.Who(); var ids = sp.VisibleIds(w); var own = w.User.IsOwner && w.Token is null; var (total, free) = Platform.Space(st.Root);
             var kinds = db.Query($"SELECT kind, COUNT(*) n, COALESCE(SUM(size),0) s FROM files WHERE is_dir=0 AND space_id IN {ids} GROUP BY kind", null, r => new { kind = r.Str("kind"), n = r.Long("n"), size = r.Long("s") });
             var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             return new
             {
                 total, free, kinds, files = kinds.Sum(x => x.n), scanning = ix.Scanning, trash = db.Scalar<long>($"SELECT COALESCE(SUM(size),0) FROM trash WHERE space_id IN {ids}"),
-                system = !adm ? null : new
+                system = !own ? null : new
                 {
                     samples = mo.Samples, memTotal = mo.Mem.total, memAvail = mo.Mem.avail, startedAt = AppInfo.StartedAt, bootAt = PcMonitor.BootAt, drive = mo.Drive, sleep = mo.SleepSeconds,
-                    online = !own ? null : db.Query("SELECT u.id, u.name, MAX(s.seen_at) at, COUNT(*) n FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.seen_at>$t AND s.expires_at>$now GROUP BY u.id ORDER BY at DESC", new { t = now - 5 * 60000, now }, r => new { id = r.Long("id"), name = r.Str("name"), at = r.Long("at"), n = r.Long("n") }),
-                    transfers = tr.Active.Values.Where(x => (own || x.UserId == w.User.Id) && Environment.TickCount64 - x.LastTick < 15000).OrderBy(x => x.At).Select(x => new { x.Id, x.Dir, name = x.UserId == w.User.Id ? x.Name : null, x.User, x.Total, x.Done }),
+                    online = db.Query("SELECT u.id, u.name, MAX(s.seen_at) at, COUNT(*) n FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.seen_at>$t AND s.expires_at>$now GROUP BY u.id ORDER BY at DESC", new { t = now - 5 * 60000, now }, r => new { id = r.Long("id"), name = r.Str("name"), at = r.Long("at"), n = r.Long("n") }),
+                    transfers = tr.Active.Values.Where(x => Environment.TickCount64 - x.LastTick < 15000).OrderBy(x => x.At).Select(x => new { x.Id, x.Dir, name = x.UserId == w.User.Id ? x.Name : null, x.User, x.Total, x.Done }),
                     remote = rh.Active is { } a ? new { name = rh.Manifests.FirstOrDefault(m => m.Id == a)?.Name, state = rh.State(a), fresh = rh.Fresh(a) } : null, st.Cfg.Lan,
-                    backup = !own ? null : db.Query("SELECT * FROM backup_runs ORDER BY at DESC LIMIT 1", null, Run).FirstOrDefault(), plans = !own ? (long?)null : db.Scalar<long>("SELECT COUNT(*) FROM backup_plans WHERE on_=1 AND kind<>'settings'"),
+                    backup = db.Query("SELECT * FROM backup_runs ORDER BY at DESC LIMIT 1", null, Run).FirstOrDefault(), plans = db.Scalar<long>("SELECT COUNT(*) FROM backup_plans WHERE on_=1 AND kind<>'settings'"),
                     smb = settings.Get("smb.on", false)
                 }
             };
@@ -83,23 +83,23 @@ public static class AdminApi
         g.MapGet("/jobs/{id}", (string id, HttpContext c, Jobs jobs) => JobView(Mine(c, jobs, id)));
         g.MapPost("/jobs/{id}/cancel", (string id, HttpContext c, Jobs jobs) => { Mine(c, jobs, id).Cts.Cancel(); return new { ok = true }; });
 
-        var a = g.MapGroup("").Admin(); var o = g.MapGroup("").Owner(); // o = 서버관리자만: 사용자 · 저장장치 · 백업 · 이전 · 접속 기록 · 세부 설정
-        o.MapGet("/notices", (Db db) => db.Query("SELECT * FROM notices ORDER BY id DESC LIMIT 100", null, r => new { id = r.Long("id"), at = r.Long("at"), level = r.Str("level"), kind = r.Str("kind"), text = r.Str("text"), seen = r.Bool("seen") }));
-        o.MapPost("/notices/seen", (Db db) => { db.Exec("UPDATE notices SET seen=1 WHERE seen=0"); return new { ok = true }; });
+        var a = g.MapGroup("").Owner(); // 관리 기능은 모두 서버관리자만
+        a.MapGet("/notices", (Db db) => db.Query("SELECT * FROM notices ORDER BY id DESC LIMIT 100", null, r => new { id = r.Long("id"), at = r.Long("at"), level = r.Str("level"), kind = r.Str("kind"), text = r.Str("text"), seen = r.Bool("seen") }));
+        a.MapPost("/notices/seen", (Db db) => { db.Exec("UPDATE notices SET seen=1 WHERE seen=0"); return new { ok = true }; });
 
         // ── 공유 폴더 · 권한 ──
-        o.MapGet("/admin/spaces", (Spaces sp, Indexer ix, Auth auth) =>
+        a.MapGet("/admin/spaces", (Spaces sp, Indexer ix, Auth auth) =>
         {
             var names = auth.All().ToDictionary(x => x.Id, x => x.Name);
             return sp.All().Select(s => new { s.Id, s.Name, s.Kind, s.SmbShare, s.Hidden, owner = s.OwnerId is { } o ? names.GetValueOrDefault(o) : null, used = ix.UsedBySpace(s.Id), perms = sp.Perms(s.Id).Select(p => new PermDto(p.subject, p.p.R, p.p.W, p.p.D)) });
         });
-        o.MapPost("/admin/spaces", (SpaceReq q, HttpContext c, Spaces sp, ActivityLog act, Auth auth) =>
+        a.MapPost("/admin/spaces", (SpaceReq q, HttpContext c, Spaces sp, ActivityLog act, Auth auth) =>
         {
             var w = c.Who(); if (q.Kind is not ("shared" or "admin")) throw HcException.Bad("폴더 종류를 골라 주세요.");
             var s = sp.Create(q.Name ?? "", q.Kind, null); if (q.Kind == "shared") sp.SetPerms(s.Id, Perms(q.Perms, auth)); sp.SyncAcl(s);
             act.Add(w, "space.new", s.Id, detail: s.Name); return s;
         });
-        o.MapPatch("/admin/spaces/{id:long}", (long id, SpaceReq q, HttpContext c, Spaces sp, Db db, ActivityLog act, Auth auth) =>
+        a.MapPatch("/admin/spaces/{id:long}", (long id, SpaceReq q, HttpContext c, Spaces sp, Db db, ActivityLog act, Auth auth) =>
         {
             var w = c.Who(); var s = sp.Find(id) ?? throw HcException.NotFound(); if (s.Kind == "private") throw HcException.Bad("개인 폴더는 주인만 쓸 수 있어요. 권한을 바꿀 수 없어요.");
             if (q.Name is { } n && n != s.Name) { n = SafePath.NewName(n); if (sp.All().Any(x => x.Id != id && x.Kind != "private" && x.Name.Equals(n, StringComparison.OrdinalIgnoreCase))) throw HcException.Conflict("같은 이름의 공유 폴더가 있어요."); db.Exec("UPDATE spaces SET name=$n WHERE id=$id", new { n, id }); }
@@ -109,12 +109,12 @@ public static class AdminApi
         });
 
         // ── 설정 ──
-        o.MapGet("/admin/settings", (Settings s, Storage st) => new
+        a.MapGet("/admin/settings", (Settings s, Storage st) => new
         {
             transferMax = s.Get("transfer.max", 8), transferMbps = s.Get("transfer.mbps", 0), uploadMaxGb = s.Get("upload.maxGb", 0L), trashDays = s.Get("trash.days", 0), logDays = s.Get("log.days", 365),
             idleMin = s.Get("session.idleMin", 720), rememberDays = s.Get("session.rememberDays", 30), origins = s.Get<List<string>>("api.origins", []), port = st.Cfg.Port, lan = st.Cfg.Lan, extraHosts = st.Cfg.ExtraHosts, version = AppInfo.Version
         });
-        o.MapPost("/admin/settings", (Dictionary<string, JsonElement> q, HttpContext c, Settings s, ActivityLog act) =>
+        a.MapPost("/admin/settings", (Dictionary<string, JsonElement> q, HttpContext c, Settings s, ActivityLog act) =>
         {
             foreach (var (k, v) in q)
             {
@@ -138,8 +138,8 @@ public static class AdminApi
         });
 
         // ── 연동 열쇠 (Herb5 주문관리 등에서 쓸 때) ──
-        o.MapGet("/admin/tokens", (Db db) => db.Query("SELECT t.*, u.name uname FROM tokens t JOIN users u ON u.id=t.user_id WHERE revoked=0 ORDER BY t.id DESC", null, r => new { id = r.Long("id"), name = r.Str("name"), user = r.Str("uname"), write = r.Str("scope") == "write", spaces = r.StrN("spaces")?.Split(',').Select(long.Parse), at = r.Long("created_at"), expires = r.LongN("expires_at"), used = r.LongN("last_used") }));
-        o.MapPost("/admin/tokens", (TokenReq q, HttpContext c, Auth auth, Spaces sp, ActivityLog act) =>
+        a.MapGet("/admin/tokens", (Db db) => db.Query("SELECT t.*, u.name uname FROM tokens t JOIN users u ON u.id=t.user_id WHERE revoked=0 ORDER BY t.id DESC", null, r => new { id = r.Long("id"), name = r.Str("name"), user = r.Str("uname"), write = r.Str("scope") == "write", spaces = r.StrN("spaces")?.Split(',').Select(long.Parse), at = r.Long("created_at"), expires = r.LongN("expires_at"), used = r.LongN("last_used") }));
+        a.MapPost("/admin/tokens", (TokenReq q, HttpContext c, Auth auth, Spaces sp, ActivityLog act) =>
         {
             var w = c.Who(); var name = q.Name.Trim(); if (name.Length is 0 or > 40) throw HcException.Bad("열쇠 이름을 적어 주세요.");
             var u = auth.Find(q.UserId ?? w.User.Id) ?? throw HcException.NotFound(); if (u.Id != w.User.Id && u.IsAdmin) throw HcException.Forbidden("다른 관리자 이름으로는 만들 수 없어요.");
@@ -147,36 +147,36 @@ public static class AdminApi
             foreach (var x in q.Spaces) if (sp.Find(x) is not { } s || !sp.Base(u, s).R) throw HcException.Bad("이 사용자가 볼 수 없는 폴더가 들어 있어요.");
             var (id, secret) = auth.NewToken(name, u.Id, q.Write, q.Spaces, q.Days is > 0 ? Math.Min(q.Days.Value, 3650) : null); act.Add(w, "token.new", detail: name); return new { id, secret };
         });
-        o.MapDelete("/admin/tokens/{id:long}", (long id, HttpContext c, Db db, ActivityLog act) => { db.Exec("UPDATE tokens SET revoked=1 WHERE id=$id", new { id }); act.Add(c.Who(), "token.off"); return new { ok = true }; });
+        a.MapDelete("/admin/tokens/{id:long}", (long id, HttpContext c, Db db, ActivityLog act) => { db.Exec("UPDATE tokens SET revoked=1 WHERE id=$id", new { id }); act.Add(c.Who(), "token.off"); return new { ok = true }; });
 
         // ── 저장장치 ──
-        o.MapGet("/admin/storage", (Storage st, PcMonitor mo, Settings s) => new { path = st.Cfg.StoragePath, id = st.Cfg.StorageId, drive = mo.Drive, drives = Platform.Drives(), sleep = mo.SleepSeconds, home = HcPaths.Home });
-        o.MapGet("/admin/browse", (string? path) => Browse(path));
-        o.MapPost("/admin/browse", (PathReq q) => MakeDir(q.Path, q.Name ?? ""));
-        o.MapPost("/admin/storage/inspect", (PathReq q, Storage st) => new { look = Storage.Inspect(q.Path), sameDisk = Platform.SameDisk(st.Root, q.Path) });
-        o.MapPost("/admin/reindex", (Indexer ix) => { ix.RequestFull(); return new { ok = true }; });
+        a.MapGet("/admin/storage", (Storage st, PcMonitor mo, Settings s) => new { path = st.Cfg.StoragePath, id = st.Cfg.StorageId, drive = mo.Drive, drives = Platform.Drives(), sleep = mo.SleepSeconds, home = HcPaths.Home });
+        a.MapGet("/admin/browse", (string? path) => Browse(path));
+        a.MapPost("/admin/browse", (PathReq q) => MakeDir(q.Path, q.Name ?? ""));
+        a.MapPost("/admin/storage/inspect", (PathReq q, Storage st) => new { look = Storage.Inspect(q.Path), sameDisk = Platform.SameDisk(st.Root, q.Path) });
+        a.MapPost("/admin/reindex", (Indexer ix) => { ix.RequestFull(); return new { ok = true }; });
         g.MapPost("/admin/storage/change", (PathReq q, HttpContext c, Auth auth, Migration m) => { auth.Confirm(c.Who(), q.Password); return new { job = m.Clone(q.Path, c.Who()).Id }; }).Owner();
-        o.MapPost("/admin/storage/acl", (PathReq q, HttpContext c, Ops ops) => OpView(ops.Request(c.Who().User.Name, "폴더 권한 주기", Gate.IsLocal(c), [new() { Kind = "storage.acl", Args = new() { ["path"] = Path.GetFullPath(q.Path) } }])));
+        a.MapPost("/admin/storage/acl", (PathReq q, HttpContext c, Ops ops) => OpView(ops.Request(c.Who().User.Name, "폴더 권한 주기", Gate.IsLocal(c), [new() { Kind = "storage.acl", Args = new() { ["path"] = Path.GetFullPath(q.Path) } }])));
 
         // ── 백업 ──
-        o.MapGet("/admin/backup", (Backups b, Db db, Storage st) => new
+        a.MapGet("/admin/backup", (Backups b, Db db, Storage st) => new
         {
             plans = b.Plans().Select(p => new { p.Id, p.Name, p.Kind, p.Target, p.Spaces, p.Schedule, p.Keep, p.On, p.LastAt, p.LastOk, p.LastMsg, sameDisk = Platform.SameDisk(st.Root, p.Target), connected = Repo.TryOpen(p.Target) != null }),
             runs = db.Query("SELECT * FROM backup_runs ORDER BY at DESC LIMIT 60", null, Run), daily = new DirectoryInfo(st.Dir("Backup")).GetFiles("herbcloud-????????.db").Select(x => x.Name).OrderDescending()
         });
-        o.MapPost("/admin/backup/check", (PlanReq q, Backups b) => { var (path, same) = b.CheckTarget(q.Target ?? "", q.Kind ?? "full"); return new { path, sameDisk = same, space = Platform.Space(path) is var s ? new { s.total, s.free } : null, existing = Repo.TryOpen(path) != null }; });
-        o.MapPost("/admin/backup/plans", (PlanReq q, HttpContext c, Backups b, Db db, ActivityLog act, Spaces sp) => { var id = Guid.NewGuid().ToString("N"); Save(id, q, null, b, db, sp); act.Add(c.Who(), "backup.plan", detail: q.Name); return new { id }; });
-        o.MapPatch("/admin/backup/plans/{id}", (string id, PlanReq q, HttpContext c, Backups b, Db db, ActivityLog act, Spaces sp) => { var p = b.Plans().FirstOrDefault(x => x.Id == id) ?? throw HcException.NotFound(); Save(id, q, p, b, db, sp); act.Add(c.Who(), "backup.plan", detail: q.Name ?? p.Name); return new { id }; });
-        o.MapDelete("/admin/backup/plans/{id}", (string id, HttpContext c, Db db, ActivityLog act) => { db.Exec("DELETE FROM backup_plans WHERE id=$id", new { id }); act.Add(c.Who(), "backup.plan", detail: "예약 지움 (담아 둔 백업은 그대로)"); return new { ok = true }; });
-        o.MapPost("/admin/backup/plans/{id}/run", (string id, HttpContext c, Backups b) => new { job = b.Run(b.Plans().FirstOrDefault(x => x.Id == id) ?? throw HcException.NotFound(), c.Who()).Id });
-        o.MapGet("/admin/backup/snapshots", (string repo) => { var r = Repo.TryOpen(repo) ?? throw HcException.NotFound("이 자리에서 HerbCloud 백업을 찾지 못했어요. 외장 하드가 꽂혀 있는지 봐 주세요."); return new { path = r.Dir, items = r.List() }; });
-        o.MapGet("/admin/backup/files", (string repo, string id, HttpContext c, Spaces sp) =>
+        a.MapPost("/admin/backup/check", (PlanReq q, Backups b) => { var (path, same) = b.CheckTarget(q.Target ?? "", q.Kind ?? "full"); return new { path, sameDisk = same, space = Platform.Space(path) is var s ? new { s.total, s.free } : null, existing = Repo.TryOpen(path) != null }; });
+        a.MapPost("/admin/backup/plans", (PlanReq q, HttpContext c, Backups b, Db db, ActivityLog act, Spaces sp) => { var id = Guid.NewGuid().ToString("N"); Save(id, q, null, b, db, sp); act.Add(c.Who(), "backup.plan", detail: q.Name); return new { id }; });
+        a.MapPatch("/admin/backup/plans/{id}", (string id, PlanReq q, HttpContext c, Backups b, Db db, ActivityLog act, Spaces sp) => { var p = b.Plans().FirstOrDefault(x => x.Id == id) ?? throw HcException.NotFound(); Save(id, q, p, b, db, sp); act.Add(c.Who(), "backup.plan", detail: q.Name ?? p.Name); return new { id }; });
+        a.MapDelete("/admin/backup/plans/{id}", (string id, HttpContext c, Db db, ActivityLog act) => { db.Exec("DELETE FROM backup_plans WHERE id=$id", new { id }); act.Add(c.Who(), "backup.plan", detail: "예약 지움 (담아 둔 백업은 그대로)"); return new { ok = true }; });
+        a.MapPost("/admin/backup/plans/{id}/run", (string id, HttpContext c, Backups b) => new { job = b.Run(b.Plans().FirstOrDefault(x => x.Id == id) ?? throw HcException.NotFound(), c.Who()).Id });
+        a.MapGet("/admin/backup/snapshots", (string repo) => { var r = Repo.TryOpen(repo) ?? throw HcException.NotFound("이 자리에서 HerbCloud 백업을 찾지 못했어요. 외장 하드가 꽂혀 있는지 봐 주세요."); return new { path = r.Dir, items = r.List() }; });
+        a.MapGet("/admin/backup/files", (string repo, string id, HttpContext c, Spaces sp) =>
         {
             var s = (Repo.TryOpen(repo) ?? throw HcException.NotFound()).Load(id); var mine = sp.All();
             // 폴더(공간)마다 몇 개인지. 남의 개인 폴더는 안쪽 이름 없이 개수만
             return s.Files.Where(f => !f.P.StartsWith("Trash/")).GroupBy(f => string.Join('/', f.P.Split('/').Take(2))).Select(x => new { path = x.Key, name = mine.FirstOrDefault(m => m.Root == x.Key)?.Name ?? x.Key.Split('/')[^1], kind = x.Key.Split('/')[0], files = x.Count(), bytes = x.Sum(f => f.S) });
         });
-        o.MapPost("/admin/backup/verify", (RepoReq q, HttpContext c, Backups b) => new { job = b.Verify(q.Repo, q.Id!, c.Who()).Id });
+        a.MapPost("/admin/backup/verify", (RepoReq q, HttpContext c, Backups b) => new { job = b.Verify(q.Repo, q.Id!, c.Who()).Id });
         g.MapPost("/admin/backup/restore-files", (RepoReq q, HttpContext c, Backups b, Auth auth) => { auth.Confirm(c.Who(), q.Password); return new { job = b.RestoreFiles(q.Repo, q.Id!, q.Paths, q.Mode ?? "folder", c.Who()).Id }; }).Owner();
         g.MapPost("/admin/backup/restore-db", async (RepoReq q, HttpContext c, Backups b, Auth auth) => { auth.Confirm(c.Who(), q.Password); await b.RestoreDb(q.Repo, q.Id!, c.Who()); return new { ok = true }; }).Owner();
         g.MapPost("/admin/migration/export", (PathReq q, HttpContext c, Migration m, Auth auth) => { auth.Confirm(c.Who(), q.Password); return new { job = m.Export(q.Path, q.Freeze ?? true, c.Who()).Id }; }).Owner();
@@ -190,7 +190,7 @@ public static class AdminApi
         a.MapPost("/admin/restart", (HttpContext c, Ops ops) => OpView(ops.Request(c.Who().User.Name, "HerbCloud 다시 시작", Gate.IsLocal(c), [new() { Kind = "service.restart" }])));
         a.MapPost("/admin/network", (NetReq q, HttpContext c, Ops ops, Storage st, ActivityLog act) =>
         {
-            var w = c.Who(); if (!w.User.IsOwner) throw HcException.Forbidden("네트워크 설정은 서버관리자만 바꿀 수 있어요.");
+            var w = c.Who();
             var port = q.Port ?? st.Cfg.Port; if (port is < 1024 or > 65000) throw HcException.Bad("포트는 1024~65000 사이로 적어 주세요."); var lan = q.Lan ?? st.Cfg.Lan;
             if (q.ExtraHosts is { } eh) { if (eh.Count > 10 || eh.Any(x => Uri.CheckHostName(x) == UriHostNameType.Unknown)) throw HcException.Bad("주소가 이상해요."); st.SaveCfg(x => x.ExtraHosts = [.. eh.Select(h => h.ToLowerInvariant())]); }
             act.Add(w, "network", detail: $"가게 안 접속 {(lan ? "켬" : "끔")} · {port}번");
@@ -203,7 +203,7 @@ public static class AdminApi
         a.MapGet("/admin/smb", (Smb smb, Spaces sp, Auth auth) => new { on = smb.On, computer = Environment.MachineName, addresses = Gate.LanAddresses().Select(x => x.ToString()), spaces = sp.All().Where(x => !x.Hidden).Select(s => new { s.Id, s.Name, s.Kind, s.SmbShare }), users = auth.All().Where(x => !x.Disabled).Select(u => new { u.Id, u.Name, u.Login, on = u.SmbOn, account = Smb.AccountFor(u) }) });
         a.MapPost("/admin/smb", (OnReq q, HttpContext c, Smb smb) => OpView(smb.Turn(c.Who(), q.On, Gate.IsLocal(c))));
         a.MapPost("/admin/smb/share", (OnReq q, HttpContext c, Smb smb) => OpView(smb.SetShare(c.Who(), q.Id ?? 0, q.On, Gate.IsLocal(c))));
-        a.MapPost("/admin/smb/user", (OnReq q, HttpContext c, Smb smb, Auth auth) => { var u = auth.Find(q.Id ?? 0) ?? throw HcException.NotFound(); if (u.Id != c.Who().User.Id && !c.Who().User.IsOwner) throw HcException.Forbidden("다른 사람의 공유 계정은 서버관리자만 바꿀 수 있어요."); return OpView(smb.SetUser(c.Who(), u, q.On, q.Password, Gate.IsLocal(c))); });
+        a.MapPost("/admin/smb/user", (OnReq q, HttpContext c, Smb smb, Auth auth) => { var u = auth.Find(q.Id ?? 0) ?? throw HcException.NotFound(); return OpView(smb.SetUser(c.Who(), u, q.On, q.Password, Gate.IsLocal(c))); });
         a.MapPost("/admin/smb/relink", (HttpContext c, Smb smb) => OpView(smb.Relink(c.Who(), Gate.IsLocal(c))));
 
         // ── 외부 접속 ──

@@ -29,9 +29,10 @@ public class SecurityTests
         foreach (var u in new[] { "users", "admin/spaces", "admin/storage", "admin/browse", "admin/backup", "admin/backup/snapshots?repo=x", "admin/settings", "admin/tokens", "notices", "sessions?all=true" }) await a.Fail(403, HttpMethod.Get, u);
         foreach (var u in new[] { "admin/spaces", "admin/browse", "admin/storage/inspect", "admin/storage/acl", "admin/reindex", "admin/backup/check", "admin/backup/plans", "admin/backup/verify", "admin/backup/restore-files", "admin/backup/restore-db", "admin/migration/export", "admin/storage/change", "notices/seen", "users/2/kick" }) await a.Fail(403, HttpMethod.Post, u, new { path = "x" });
         await a.Fail(403, HttpMethod.Post, "admin/settings", new { logDays = 30 }); await a.Fail(403, HttpMethod.Post, "admin/smb/user", new { id = 1, on = true, password = Box.Pw }); await a.Fail(403, HttpMethod.Post, "admin/tokens", new { name = "x", userId = 2, spaces = new[] { ks } });
-        foreach (var u in new[] { "admin/remote", "admin/network", "admin/smb", "admin/test" }) await a.Get(u); // 접속 설정은 관리자도
+        foreach (var u in new[] { "admin/remote", "admin/network", "admin/smb", "admin/ops", "admin/log", "admin/test" }) await a.Fail(403, HttpMethod.Get, u); foreach (var u in new[] { "admin/remote/tailscale/enable", "admin/network", "admin/smb", "admin/smb/share", "admin/autostart", "admin/nosleep", "admin/restart", "admin/finish", "admin/update-check" }) await a.Fail(403, HttpMethod.Post, u, new { });
+        await a.Get("files?space=3"); // 관리자 전용 폴더는 써요
         Assert.All((await a.Get("activity")).EnumerateArray(), x => Assert.Equal("mgr님", x.GetProperty("user").GetString())); Assert.Contains((await c.Get("activity")).EnumerateArray(), x => x.GetProperty("user").GetString() == "kim님");
-        var h = (await a.Get("home")).GetProperty("system"); foreach (var n in new[] { "online", "backup", "plans" }) Assert.Equal(JsonValueKind.Null, h.GetProperty(n).ValueKind);
+        Assert.Equal(JsonValueKind.Null, (await a.Get("home")).GetProperty("system").ValueKind);
         // 기기 로그아웃: 내 기기라도 서버관리자만
         var a2 = b.New(); await a2.Login("mgr"); var sid = (await a.Get("sessions")).EnumerateArray().First(x => !x.GetProperty("current").GetBoolean()).GetProperty("id").GetInt64();
         await a.Fail(403, HttpMethod.Delete, $"sessions/{sid}"); await a2.Get("me"); await c.Ok(HttpMethod.Delete, $"sessions/{sid}"); await a2.Fail(401, HttpMethod.Get, "me");

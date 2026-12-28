@@ -97,7 +97,7 @@ public sealed class Gate(RequestDelegate next, Storage st, Auth auth, Settings s
                 if (who is null) throw new HcException(401, "auth", "로그인해 주세요.");
                 if (who.User.MustChange && ep?.Metadata.GetMetadata<EvenIfMustChangeAttribute>() is null) throw new HcException(403, "must_change", "먼저 새 비밀번호를 정해 주세요.");
                 var role = ep?.Metadata.GetMetadata<RoleAttribute>()?.Role;
-                if (role == "admin" && !who.User.IsAdmin || role == "owner" && !who.User.IsOwner) throw HcException.Forbidden(role == "owner" ? "서버관리자만 할 수 있어요." : "관리자만 할 수 있어요.");
+                if (role == "owner" && !who.User.IsOwner) throw HcException.Forbidden("서버관리자만 할 수 있어요.");
                 if (role != null && who.Token != null) throw HcException.Forbidden("연동 열쇠로는 관리 기능을 쓸 수 없어요.");
             }
             await next(c);
@@ -140,6 +140,5 @@ public static class HttpX
     public static Who Who(this HttpContext c) => c.Items["who"] as Who ?? throw new HcException(401, "auth", "로그인해 주세요.");
     public static Who? WhoOrNull(this HttpContext c) => c.Items["who"] as Who;
     public static T Open<T>(this T b) where T : IEndpointConventionBuilder => b.WithMetadata(new OpenAttribute());
-    public static T Admin<T>(this T b) where T : IEndpointConventionBuilder => b.WithMetadata(new RoleAttribute("admin"));
     public static T Owner<T>(this T b) where T : IEndpointConventionBuilder => b.WithMetadata(new RoleAttribute("owner"));
 }
