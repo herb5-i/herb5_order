@@ -37,6 +37,7 @@ await go('품목별','home',['[data-mbost=N20]','[data-mbinc=i]']);
   await p.evaluate(()=>document.querySelector('[data-mbback]')?.click());
   await go('거래처 넣기','crm:biz','[data-mbclk*=bz-add]');
   await p.evaluate(()=>document.querySelector('[data-mbback]')?.click());
+  await p.addScriptTag({path:require('path').join(__dirname,'test/inv_seed.js')});await go('재고 알람 단추','stock:cur','.lal-ph');await p.evaluate(()=>lalSeed('set'));await check('휴대폰/재고 알람 정하기','#lalp');await p.evaluate(()=>lalSeed('ring'));await check('휴대폰/재고 알람 울림','#lala');await p.evaluate(()=>lalSeed(''));
   await go('발주 칸','stock:cur','[data-mbmd=po]');
   await p.evaluate(()=>{const b=document.querySelector('#mbx [data-prcsw]');if(b&&!prcOn)b.click()});await go('발주 추천 요일별','stock:cur','[data-prco]');await p.evaluate(()=>{document.querySelector('#mbx [data-prcall]:enabled')?.click()});await check('휴대폰/발주 추천 채움');await p.evaluate(()=>{document.querySelector('#mbx [data-prcun]')?.click();document.querySelector('#mbx [data-prco][aria-expanded=true]')?.click();document.querySelector('#mbx [data-prcsw]')?.click()});
   await go('발주 줄 더하기','stock:cur',['[data-ppadd]','.oq-new']);

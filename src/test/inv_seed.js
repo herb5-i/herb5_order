@@ -33,3 +33,12 @@ window.partSeed = n => {
   for (let i = 0; i < n; i++) { const id = 'pf' + i, c = i ? 5 + i : 120; for (let j = 0; j < c; j++) { const o = '20260101-' + String(i * 1000 + j).padStart(7, '0'), p = P[j % 4]; rows.push({ d, k: o + '|' + p[0] + '|' + p[1] + '|1', o, p: p[0], op: p[1], q: 1 + j % 2, a: '서울 중구', n: '', f: [id] }); } files.push({ id, name: '카페24_예시_오전.api', at: new Date(Date.now() - (n - i) * 7e7).toISOString(), n: c, lines: c }); }
   upl[d] = { am: { name: files[0].name, at: files[n - 1].at, rows, files } }; uplCache.clear(); uplRev++; sumSel = d; sumSlot = 'am'; sumPart = n > 2 ? 'pf1' : ''; renderSum();
 };
+
+// 재고 알람 (2026-12-28): 품목마다 알람 수량 + 울리는 칸 · 메모리에만. on = 'set' 정하는 칸 · 'ring' 울리는 칸 · '' 처음대로
+window.lalSeed = on => {
+  if (window.lalKeep === undefined) window.lalKeep = stock.lowalarm0 || null;
+  if (!on) { if (lalKeep) stock.lowalarm0 = lalKeep; else delete stock.lowalarm0; delete window.lalKeep; lalClose(); lalHotL = []; lalBanner(); return; }
+  const X = stkCompute().items, q = {}; X.forEach((x, i) => { q[x.key] = i % 3 ? stkIsW(sgUnit(x)) ? 1500 : 10 : null; }); stock.lowalarm0 = { kind: 'lowalarm', name: '__lowalarm', q, ack: {} };
+  if (on === 'set') { lalOpen(''); return; }
+  lalClose(); lalM = new Map([['식용꽃 혼합', { u: '팩', cur: 40, nw: 35, rem: 5 }], ['로즈마리 생잎 아주 긴 이름의 품목', { u: 'g', cur: 3400, nw: 4650, rem: -1250 }], ['비올라', { u: '팩', cur: 3, nw: 3, rem: 0 }]]); lalHotL = [...lalM.keys()]; lalASig = ''; lalBanner();
+};
