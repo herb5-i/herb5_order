@@ -90,7 +90,7 @@ static class Cli
     {
         var c = MachineConfig.Load(); if (c.StoragePath is null) { Console.WriteLine("저장소를 아직 정하지 않았어요."); return 1; }
         var db = new Db(); db.AttachRaw(Path.Combine(c.StoragePath, "Database", "herbcloud.db"));
-        var u = db.One("SELECT * FROM users WHERE role='owner'", null, User.Map)!; string pw;
+        var u = db.One("SELECT * FROM users WHERE role='owner' ORDER BY disabled, id", null, User.Map)!; string pw;
         if (a.Length > 1) pw = a[1]; else { Console.Write($"서버관리자 '{u.Login}'의 새 비밀번호(8자 이상): "); pw = Console.ReadLine() ?? ""; }
         Passwords.Check(pw, u.Login);
         db.Exec("UPDATE users SET pw=$h, must_change=1, disabled=0 WHERE id=$Id", new { h = Passwords.Hash(pw), u.Id }); db.Exec("DELETE FROM sessions WHERE user_id=$Id", new { u.Id }); db.Exec("DELETE FROM login_fails"); db.Detach();

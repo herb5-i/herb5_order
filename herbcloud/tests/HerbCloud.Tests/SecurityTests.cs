@@ -24,8 +24,29 @@ public class SecurityTests
         Assert.Equal(["kim", "직원 공용"], (await k.Get("spaces")).EnumerateArray().Select(x => x.GetProperty("name").GetString()!)); await k.Fail(404, HttpMethod.Get, "files?space=1"); await k.Fail(404, HttpMethod.Get, "files?space=3"); Assert.True((await k.Get("home")).GetProperty("system").ValueKind == JsonValueKind.Null);
         // 관리자도 남의 개인 폴더는 못 봐요
         var ks = (await k.Get("spaces"))[0].GetProperty("id").GetInt64(); await k.Up(ks, "", "비밀일기.txt", Hi); await c.Fail(404, HttpMethod.Get, $"files?space={ks}"); Assert.Equal(0, (await c.Get("search?q=" + Client.Q("비밀일기"))).GetArrayLength()); Assert.DoesNotContain("비밀일기", (await c.Get("activity")).ToString());
-        // 중간 관리자는 서버관리자를 못 건드려요
-        var a = await b.User(c, "mgr", "admin"); await a.Fail(403, HttpMethod.Post, "users/1/password", new { password = "hacked-123" }); await a.Fail(403, HttpMethod.Patch, "users/1", new { disabled = true }); await a.Fail(403, HttpMethod.Post, "users", new { login = "x2", name = "x", role = "admin", password = Box.Pw }); await a.Fail(403, HttpMethod.Post, "users", new { login = "x2", name = "x", role = "owner", password = Box.Pw });
+        // 관리자(중간 등급): 사용자 · 저장장치 · 백업 · 이전 · 접속 기록 · 기기 로그아웃은 서버관리자만
+        var a = await b.User(c, "mgr", "admin");
+        foreach (var u in new[] { "users", "admin/spaces", "admin/storage", "admin/browse", "admin/backup", "admin/backup/snapshots?repo=x", "admin/settings", "admin/tokens", "notices", "sessions?all=true" }) await a.Fail(403, HttpMethod.Get, u);
+        foreach (var u in new[] { "admin/spaces", "admin/browse", "admin/storage/inspect", "admin/storage/acl", "admin/reindex", "admin/backup/check", "admin/backup/plans", "admin/backup/verify", "admin/backup/restore-files", "admin/backup/restore-db", "admin/migration/export", "admin/storage/change", "notices/seen", "users/2/kick" }) await a.Fail(403, HttpMethod.Post, u, new { path = "x" });
+        await a.Fail(403, HttpMethod.Post, "admin/settings", new { logDays = 30 }); await a.Fail(403, HttpMethod.Post, "admin/smb/user", new { id = 1, on = true, password = Box.Pw }); await a.Fail(403, HttpMethod.Post, "admin/tokens", new { name = "x", userId = 2, spaces = new[] { ks } });
+        foreach (var u in new[] { "admin/remote", "admin/network", "admin/smb", "admin/test" }) await a.Get(u); // 접속 설정은 관리자도
+        Assert.All((await a.Get("activity")).EnumerateArray(), x => Assert.Equal("mgr님", x.GetProperty("user").GetString())); Assert.Contains((await c.Get("activity")).EnumerateArray(), x => x.GetProperty("user").GetString() == "kim님");
+        var h = (await a.Get("home")).GetProperty("system"); foreach (var n in new[] { "online", "backup", "plans" }) Assert.Equal(JsonValueKind.Null, h.GetProperty(n).ValueKind);
+        // 기기 로그아웃: 내 기기라도 서버관리자만
+        var a2 = b.New(); await a2.Login("mgr"); var sid = (await a.Get("sessions")).EnumerateArray().First(x => !x.GetProperty("current").GetBoolean()).GetProperty("id").GetInt64();
+        await a.Fail(403, HttpMethod.Delete, $"sessions/{sid}"); await a2.Get("me"); await c.Ok(HttpMethod.Delete, $"sessions/{sid}"); await a2.Fail(401, HttpMethod.Get, "me");
+        await a.Fail(403, HttpMethod.Post, "users/1/password", new { password = "hacked-123" }); await a.Fail(403, HttpMethod.Patch, "users/1", new { disabled = true }); await a.Fail(403, HttpMethod.Post, "users", new { login = "x2", name = "x", role = "admin", password = Box.Pw }); await a.Fail(403, HttpMethod.Post, "users", new { login = "x2", name = "x", role = "owner", password = Box.Pw });
+    }
+
+    [Fact]
+    public async Task 서버관리자는_여럿_둘_수_있고_한_명은_꼭_남아요()
+    {
+        using var b = new Box(); var c = await b.Setup(); var d = await b.User(c, "boss2", "owner"); var id = (await d.Get("me")).GetProperty("user").GetProperty("id").GetInt64(); await d.Get("users");
+        await c.Fail(400, HttpMethod.Patch, "users/1", new { role = "staff" }); await c.Fail(400, HttpMethod.Patch, "users/1", new { disabled = true }); await c.Fail(400, HttpMethod.Patch, $"users/{id}", new { role = "king" });
+        await c.Ok(HttpMethod.Patch, $"users/{id}", new { role = "admin" }); await d.Fail(403, HttpMethod.Get, "users"); await d.Fail(403, HttpMethod.Patch, $"users/{id}", new { role = "owner" }); // 바로 적용
+        await c.Ok(HttpMethod.Patch, $"users/{id}", new { role = "owner" });
+        await Task.WhenAll(c.Do(HttpMethod.Patch, $"users/{id}", new { role = "staff" }), d.Do(HttpMethod.Patch, "users/1", new { role = "staff" })); // 둘이 동시에 서로를 내려도
+        var left = 0; foreach (var x in new[] { c, d }) if ((await x.Do(HttpMethod.Get, "users")).code == 200) left++; Assert.Equal(1, left);
     }
 
     [Fact]
