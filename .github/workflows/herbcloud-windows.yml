@@ -42,7 +42,7 @@ jobs:
     needs: build
     runs-on: windows-latest
     timeout-minutes: 15
-    strategy: { fail-fast: false, matrix: { part: [main, smb, life] } }
+    strategy: { fail-fast: false, matrix: { part: [main, smb, life, pc] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: herbcloud }
