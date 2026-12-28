@@ -76,6 +76,7 @@ static unsafe class Program
             lock (Balloons) if (Balloons.TryDequeue(out var b)) { _nid.flags = 7 | 0x10; _nid.title = b.t; _nid.info = b.m.Length > 250 ? b.m[..250] : b.m; _nid.infoFlags = 4; _nid.balloon = 0; }
             Shell_NotifyIconW(1, ref _nid); return 0;
         }
+        if (m == 0x2) { PostQuitMessage(0); return 0; } // 설치 · 삭제 프로그램이 닫으라고 할 때
         return DefWindowProcW(h, m, w, l);
     }
 

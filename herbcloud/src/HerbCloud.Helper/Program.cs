@@ -167,16 +167,27 @@ static class Sys
         else Must("서비스 고치기", Sc, "config", HcPaths.ServiceName, "binPath=", exe); // 자동 시작을 껐던 설정은 그대로 둬요
         Run(Sc, "description", HcPaths.ServiceName, "우리 가게 파일 저장소(HerbCloud)를 켜 두는 프로그램이에요.");
         Must("다시 시작 설정", Sc, "failure", HcPaths.ServiceName, "reset=", "86400", "actions=", "restart/5000/restart/15000/restart/60000"); Run(Sc, "failureflag", HcPaths.ServiceName, "1");
-        Win32.LockHome(HcPaths.Home); PortNote(MachineConfig.Load().Port); Directory.CreateDirectory(HcPaths.LogDir); log("서비스를 등록했어요");
+        LockApp(app); Win32.LockHome(HcPaths.Home); PortNote(MachineConfig.Load().Port); Directory.CreateDirectory(HcPaths.LogDir); log("서비스를 등록했어요");
+    }
+
+    /// <summary>Program Files가 아닌 곳에 설치하면 일반 사용자가 프로그램을 바꿔치기할 수 있어서, 쓰기를 관리자만 되게 막아요.</summary>
+    static void LockApp(string app)
+    {
+        if (app.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles) + "\\", StringComparison.OrdinalIgnoreCase) || Path.GetPathRoot(app + "\\") == app + "\\") return;
+        var acl = new DirectorySecurity(); acl.SetAccessRuleProtection(true, false); const InheritanceFlags all = InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit;
+        foreach (var (sid, right) in new[] { (WellKnownSidType.LocalSystemSid, FileSystemRights.FullControl), (WellKnownSidType.BuiltinAdministratorsSid, FileSystemRights.FullControl), (WellKnownSidType.BuiltinUsersSid, FileSystemRights.ReadAndExecute) }) acl.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(sid, null), right, all, PropagationFlags.None, AccessControlType.Allow));
+        acl.AddAccessRule(new FileSystemAccessRule(Win32.ServiceSid(HcPaths.ServiceName), FileSystemRights.ReadAndExecute, all, PropagationFlags.None, AccessControlType.Allow)); new DirectoryInfo(app).SetAccessControl(acl);
     }
 
     /// <summary>트레이(일반 사용자)가 읽을 수 있게 포트 번호만 적어 둬요.</summary>
     static void PortNote(int port) { using var k = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\HerbCloud"); k.SetValue("Port", port, RegistryValueKind.DWord); }
+    /// <summary>이 폴더에서 켜진 작업 표시줄 프로그램만 닫아요 (다른 프로그램은 건드리지 않아요).</summary>
+    static void CloseTray(string app) { foreach (var p in Process.GetProcessesByName("HerbCloud")) try { if (string.Equals(p.MainModule?.FileName, Path.Combine(app, "HerbCloud.exe"), StringComparison.OrdinalIgnoreCase)) { p.Kill(); p.WaitForExit(5000); } } catch (Exception) { } }
     static string Keep => Path.Combine(HcPaths.Home, "update-backup");
     /// <summary>업데이트 전: 멈추고 · 설정과 DB와 예전 프로그램을 따로 복사해 둬요.</summary>
     public static void PreUpdate(string app, Action<string> log)
     {
-        if (!Exists) return; Service("stop"); if (Directory.Exists(Keep)) Directory.Delete(Keep, true); Directory.CreateDirectory(Keep);
+        CloseTray(app); if (!Exists) return; Service("stop"); if (Directory.Exists(Keep)) Directory.Delete(Keep, true); Directory.CreateDirectory(Keep);
         if (File.Exists(HcPaths.ServerJson)) File.Copy(HcPaths.ServerJson, Path.Combine(Keep, "server.json"));
         if (MachineConfig.Load().StoragePath is { } p && File.Exists(Path.Combine(p, "Database", "herbcloud.db")))
             foreach (var x in new[] { "", "-wal", "-shm" }) { var f = Path.Combine(p, "Database", "herbcloud.db" + x); if (File.Exists(f)) File.Copy(f, Path.Combine(Keep, "herbcloud.db" + x)); }
@@ -212,7 +223,7 @@ static class Sys
     /// <summary>프로그램만 지워요. 저장소(HerbCloud_Data)와 백업은 절대 건드리지 않아요.</summary>
     public static void Uninstall(string app, Action<string> log)
     {
-        if (Exists) { try { Service("stop"); } catch (Exception e) { log(e.Message); } Must("서비스 지우기", Sc, "delete", HcPaths.ServiceName); }
+        CloseTray(app); if (Exists) { try { Service("stop"); } catch (Exception e) { log(e.Message); } Must("서비스 지우기", Sc, "delete", HcPaths.ServiceName); }
         foreach (var r in new[] { RuleLan, RuleSmb }) Run(Netsh, "advfirewall", "firewall", "delete", "rule", "name=" + r);
         try { SmbOff(true); } catch (Exception e) { log("공유 정리: " + e.Message); }
         Registry.LocalMachine.DeleteSubKeyTree(@"SOFTWARE\HerbCloud", false);

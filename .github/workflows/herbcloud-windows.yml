@@ -1,24 +1,53 @@
-# HerbCloud 전용 Windows 시험. 기존 Herb5 사이트(main · GitHub Pages)와는 관계없어요.
-# main에서는 절대 돌지 않고, herbcloud/ 폴더가 바뀐 개발 브랜치에서만 돌아요.
+# HerbCloud 전용 Windows 빌드 · 시험. 기존 Herb5 사이트(main · GitHub Pages)와는 관계없어요.
+# main에서는 절대 돌지 않고, herbcloud/ 폴더가 바뀐 개발 브랜치에서만 돌아요. 배포도 하지 않아요.
 name: herbcloud-windows
 on:
   push:
     branches-ignore: [main]
-    paths: ['herbcloud/**', '.github/workflows/herbcloud-windows.yml']
+    paths: ['herbcloud/**', '!herbcloud/**.md', '.github/workflows/herbcloud-windows.yml']
 permissions:
   contents: read
 concurrency:
   group: herbcloud-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  windows:
+  build:
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: probe
+        with: { sparse-checkout: herbcloud }
+      - name: 만들기
+        shell: bash
+        run: herbcloud/build/publish.sh
+      - name: 설치 파일
         shell: pwsh
         run: |
-          [Environment]::OSVersion.VersionString; whoami; Get-Volume | Format-Table
-          dotnet --list-sdks; node -v; Get-Service LanmanServer
-          Get-ChildItem 'C:\Program Files (x86)\Inno Setup*' | Select Name
+          [xml]$p = Get-Content herbcloud/Directory.Build.props; $v = $p.Project.PropertyGroup.Version
+          $c = (Get-ChildItem 'C:\Program Files*\Inno Setup*\ISCC.exe' | Select-Object -First 1).FullName
+          if (-not (Test-Path (Join-Path (Split-Path $c) 'Languages\Korean.isl'))) { throw '한국어 파일이 없어요' }
+          & $c /Q "/DAppVer=$v" herbcloud/installer/HerbCloud.iss; if ($LASTEXITCODE) { exit 1 }
+          Get-FileHash herbcloud/installer/Output/HerbCloud_Setup.exe | Format-List
+      - uses: actions/upload-artifact@v4
+        with: { name: HerbCloud_Setup, path: herbcloud/installer/Output/HerbCloud_Setup.exe, compression-level: 0, retention-days: 14 }
+  unit:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { part: [FileTests, SecurityTests, SafetyTests] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: herbcloud }
+      - run: dotnet test herbcloud/tests/HerbCloud.Tests --filter "FullyQualifiedName~${{ matrix.part }}" --logger "console;verbosity=normal"
+  e2e:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { part: [main, smb, life] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: herbcloud }
+      - uses: actions/download-artifact@v4
+        with: { name: HerbCloud_Setup }
+      - name: 설치부터 삭제까지
+        shell: pwsh
+        run: herbcloud/tests/windows/e2e.ps1 -Setup "$PWD\HerbCloud_Setup.exe" -Part ${{ matrix.part }}
