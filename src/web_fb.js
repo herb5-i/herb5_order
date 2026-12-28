@@ -36,8 +36,9 @@ const AIC = {
   leaf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C10 3 4 9 4 17c0 1.2.2 2.3.5 3.3l1.6-1.6C9 12 13 9 18 7.6 13.7 10 10.6 13.3 8.3 17.5 15.5 18 20 12 20 3z" fill="currentColor"/></svg>'
 };
 function authShow(view, extra) {
-  const w = authEl(); w.hidden = false; document.body.classList.add('authing');
+  const w = authEl(); w.hidden = false; document.body.classList.add('authing'); h5WaitOff();
   const box = $('authbody'); w.dataset.view = view;
+  w.classList.toggle('a-wait', view === 'loading' && innerWidth <= 767);   // 휴대폰: 켤 때 로고 · 점 없이 바탕만 (사용자 요청 2026-12-28 '로딩화면 없애줘') · 4초 넘게 걸릴 때만 점이 보여요
   if (view === 'loading') { box.innerHTML = '<div class="aload"><span></span><span></span><span></span></div>'; return; }
   if (view === 'welcome') {
     const adm = isAdm(extra);
@@ -94,7 +95,8 @@ function authShow(view, extra) {
   };
   setTimeout(() => { const i = $('a_id'); if (i && !i.value) i.focus(); }, 60);
 }
-function hideAuth() { authEl().hidden = true; document.body.classList.remove('authing'); }
+function h5WaitOff() { document.documentElement.classList.remove('h5wait'); }   // 켤 때 바탕만 보이던 것 풀기
+function hideAuth() { h5WaitOff(); authEl().hidden = true; document.body.classList.remove('authing'); }
 let fbResolve = null, fbReady = false;
 function enter(role) {
   const changed = fbReady && fbRole !== role;
@@ -105,6 +107,8 @@ function enter(role) {
   window.h5Fb = { ready: true, token: (f) => fbUser.getIdToken(!!f), role: () => fbRole, mail: () => fbMail, how: () => fbHow };
   setTimeout(() => window.dispatchEvent(new Event('h5ready')), 0);
 }
+const roleOf = d => fbMail === SUPER_ID + '@' + idDomain() ? 'super' : d.role === 'admin' ? 'admin' : 'guest';
+const enter2 = role => { if (role !== fbRole) enter(role); };   // 등급이 바뀌었을 때만 다시 열어요
 async function handleUser(u) {
   fbUser = u;
   if (!u) { if (fbReady) { location.reload(); return; } authShow('login', nvErr); nvErr = ''; return; }
@@ -117,10 +121,17 @@ async function handleUser(u) {
     fbHow = nv ? 'naver' : 'id';
     fbMail = nv ? String(((await u.getIdTokenResult()).claims || {}).nmail || '').toLowerCase() : String(u.email || '').toLowerCase();
     if (!fbMail) { justLogin = false; authShow('denied', '로그인 정보를 확인할 수 없어요'); return; }
-    const ref = fbStore.doc('members/' + fbMail); let snap = await ref.get(), data = snap.exists ? snap.data() : null;
+    const ref = fbStore.doc('members/' + fbMail);
+    if (!justLogin && !mustSetPw && !fbReady) {   // 이 기기에 남아 있는 등급으로 먼저 열고, 서버 등급은 뒤에서 다시 확인해요 (2026-12-28 켤 때 기다림 줄이기 · 자료는 서버 규칙이 지켜요)
+      let c = null; try { c = await ref.get({ source: 'cache' }); } catch (e) {}
+      if (c && c.exists && fbUser === u) { enter(roleOf(c.data()));
+        ref.get({ source: 'server' }).then(n => { if (fbUser !== u) return; if (!n.exists) { authShow('denied'); return; } enter2(roleOf(n.data())); }).catch(e => { if (e && e.code === 'permission-denied' && fbUser === u) authShow('denied'); });
+        return; }
+    }
+    let snap = await ref.get(), data = snap.exists ? snap.data() : null;
     if (!data && nv) { data = { role: 'guest', name: fbMail, how: 'naver', addedBy: 'auto', addedAt: new Date().toISOString(), lastAt: new Date().toISOString() }; await ref.set(data); }   // 처음 들어온 네이버 계정은 저절로 게스트
     if (!data) { justLogin = false; authShow('denied'); return; }
-    const role = fbMail === SUPER_ID + '@' + idDomain() ? 'super' : data.role === 'admin' ? 'admin' : 'guest';
+    const role = roleOf(data);
     if (justLogin) ref.update({ how: fbHow, lastAt: new Date().toISOString() }).catch(() => {});   // 어떻게 로그인했는지 (계정 관리에 보여요)
     if (mustSetPw && isAdm(role)) { justLogin = false; authShow('setpw', role); return; }
     mustSetPw = false;
@@ -143,7 +154,7 @@ async function herb5Firebase() {
     if (mt) { justLogin = true; fbAuth.signInWithCustomToken(decodeURIComponent(mt[1])).catch(e => { justLogin = false; nvErr = fbErr(e); authShow('login', nvErr); }); } }
   return new Promise(res => { fbResolve = res; fbAuth.onAuthStateChanged(handleUser); });
 }
-function webBanner(t) {
+function webBanner(t) { h5WaitOff();
   let b = document.getElementById('webbanner');
   if (!b) { b = document.createElement('div'); b.id = 'webbanner'; b.className = 'framebanner'; document.querySelector('.wrap').prepend(b); }
   b.textContent = t;

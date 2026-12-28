@@ -117,3 +117,8 @@ html.dark .mhow.nv{color:#5fd88e;background:rgba(3,199,90,.14)}html.dark .mhow.i
 #memcard .mtbl{table-layout:fixed}#memcard .mtbl td:nth-child(2){width:112px;text-align:right}#memcard .mtbl td:nth-child(3){width:58px;text-align:right}#memcard .mtbl td:first-child{word-break:normal}.mnm b{word-break:break-all}
 @media(max-width:480px){#memcard .mtbl,#memcard .mtbl tbody{display:block}#memcard .mtbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:8px;border-top:1px solid var(--line);padding:6px 0}#memcard .mtbl td{display:block;width:auto!important;border-top:0;padding:2px 2px}#memcard .mtbl td:first-child{grid-column:1/-1}#memcard .mtbl td:nth-child(2){grid-column:2}#memcard .mtbl td:nth-child(3){grid-column:3}#memcard .mtbl td:last-child:empty{display:none}}
 @media(max-width:480px){#memcard .mav{display:none}#memcard .mnm{gap:2px}#memcard .mhow{font-size:11px;padding:1px 6px}}
+/* 휴대폰: 켤 때 로딩 화면 없이 바탕만 · 4초 넘게 걸리면 그때 점 3개 */
+.authwrap.a-wait{background:#e9ede3!important;justify-content:center!important}html.dark .authwrap.a-wait{background:#0b0f0d!important}
+.a-wait .authbg,.a-wait .authfoot,.a-wait .authhero{display:none!important}.authwrap.a-wait .authcard{background:none!important;border:0!important;box-shadow:none!important;outline:0!important;animation:none!important}
+.a-wait .aload{opacity:0;animation:awin .3s 4s forwards}@keyframes awin{to{opacity:1}}
+html.h5wait body::before{content:'';position:fixed;inset:0;z-index:2000;background:#e9ede3}html.dark.h5wait body::before{background:#0b0f0d}
