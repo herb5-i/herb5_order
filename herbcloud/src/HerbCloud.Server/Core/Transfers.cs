@@ -139,6 +139,10 @@ public sealed class Jobs(ILogger<Jobs> log)
 
 public static class Problems
 {
+    static bool Full(Exception e) => e is IOException && (e.HResult & 0xFFFF) is 112 or 39 or 28 && e is not FileNotFoundException || e is Microsoft.Data.Sqlite.SqliteException { SqliteErrorCode: 13 };
+    /// <summary>화면이 '멈출지 · 다시 해 볼지' 정할 수 있게 상태 번호도 맞춰요</summary>
+    public static (int status, string code) Kind(Exception e) => Full(e) ? (507, "no_space")
+        : e is UnauthorizedAccessException || Platform.Win && e is IOException && (e.HResult & 0xFFFF) is 32 or 33 ? (409, "in_use") : (500, "error");
     /// <summary>Windows 오류를 쉬운 말로</summary>
     public static string Friendly(Exception e)
     {
@@ -152,6 +156,7 @@ public static class Problems
             IOException when code is 112 or 39 or 28 => "저장 공간이 부족해요.",
             IOException when Platform.Win && code is 21 or 55 or 1167 or 433 or 483 => "저장장치가 끊겼어요. 연결을 확인해 주세요.",
             IOException when Platform.Win && code == 206 => "폴더 이름들이 너무 길어서 저장할 수 없어요.",
+            Microsoft.Data.Sqlite.SqliteException { SqliteErrorCode: 13 } => "저장 공간이 부족해요.",
             Microsoft.Data.Sqlite.SqliteException => "자료 목록을 읽거나 쓰지 못했어요. 저장장치 상태를 확인해 주세요.",
             _ => "처리하지 못했어요. 잠시 뒤 다시 해 주세요.",
         };

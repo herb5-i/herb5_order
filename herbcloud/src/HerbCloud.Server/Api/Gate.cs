@@ -110,9 +110,9 @@ public sealed class Gate(RequestDelegate next, Storage st, Auth auth, Settings s
                 HcException x => (x.Status, x.Code, x.Message, x.Payload),
                 BadHttpRequestException b => (b.StatusCode, "bad_request", b.StatusCode == 413 ? "한 번에 보내기에는 너무 커요." : "요청을 읽지 못했어요.", null),
                 JsonException => (400, "bad_request", "요청을 읽지 못했어요.", (object?)null),
-                _ => (500, "error", Problems.Friendly(e), null)
+                _ => (Problems.Kind(e).status, Problems.Kind(e).code, Problems.Friendly(e), null)
             };
-            if (e is not HcException && status == 500)
+            if (e is not (HcException or BadHttpRequestException or JsonException))
             {
                 log.LogError(e, "처리 오류: {M} {P}", c.Request.Method, Safe(c.Request.Path));
                 if (e is IOException or Microsoft.Data.Sqlite.SqliteException) st.Check(); // 저장장치가 빠진 건 아닌지 바로 봐요
