@@ -12,7 +12,7 @@ namespace HerbCloud.Tests;
 public class SafetyTests
 {
     static readonly byte[] Hi = "안녕"u8.ToArray();
-    static Dictionary<string, string> Tree(string d) => Directory.GetFiles(d, "*", SearchOption.AllDirectories).ToDictionary(x => Path.GetRelativePath(d, x), x => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(x))));
+    static Dictionary<string, string> Tree(string d) => Directory.GetFiles(d, "*", SearchOption.AllDirectories).ToDictionary(x => Path.GetRelativePath(d, x), x => Convert.ToHexString(SHA256.HashData(Box.Read(x))));
     static async Task Until(Func<Task<bool>> f, string why, int sec = 15) { for (var i = 0; i < sec * 10; i++) { if (await f()) return; await Task.Delay(100); } Assert.Fail(why); }
 
     [Fact]
@@ -24,7 +24,7 @@ public class SafetyTests
         using var b2 = new Box(false); Directory.CreateDirectory(b2.Data); File.WriteAllText(Path.Combine(b2.Data, "남의것.txt"), "x"); b2.Start(); var c2 = b2.New(); await c2.Fail(400, HttpMethod.Post, "setup/create", new { path = b2.D, login = "boss", name = "사", password = Box.Pw }); Assert.Single(Directory.GetFileSystemEntries(b2.Data));
     }
 
-    [Fact]
+    [LinuxFact] // Windows에서는 켜져 있는 폴더의 이름을 못 바꿔요 → tests/windows/e2e.ps1 이 진짜 가상 디스크를 빼서 시험해요
     public async Task HDD가_빠지면_멈추고_다른_글자로_꽂혀도_이어요()
     {
         using var b = new Box(); var c = await b.Setup(); await c.Up(1, "", "a.txt", Hi);

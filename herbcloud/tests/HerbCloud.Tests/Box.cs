@@ -11,8 +11,13 @@ using Xunit;
 namespace HerbCloud.Tests;
 
 /// <summary>진짜 서버 프로그램을 시험 폴더에서 켜요. 실제 HDD · 업무 폴더는 쓰지 않아요.</summary>
+/// <summary>리눅스에서만 도는 시험. 까닭은 시험 옆에 적어요.</summary>
+public sealed class LinuxFactAttribute : FactAttribute { public LinuxFactAttribute() { if (OperatingSystem.IsWindows()) Skip = "Windows에서는 e2e.ps1이 대신 시험해요"; } }
+
 public sealed class Box : IDisposable
 {
+    /// <summary>서버가 쓰고 있는 파일도 읽어요(Windows는 같이 쓰기를 허락해야 열려요).</summary>
+    public static byte[] Read(string p) { using var f = new FileStream(p, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete); using var m = new MemoryStream(); f.CopyTo(m); return m.ToArray(); }
     public string Dir { get; } = Path.Combine(Path.GetTempPath(), "hc-test-" + Guid.NewGuid().ToString("N")[..10]);
     public string Home => Path.Combine(Dir, "home");
     public string D => Path.Combine(Dir, "D"); public string E => Path.Combine(Dir, "E");
@@ -92,7 +97,7 @@ public sealed class Client
     public async Task<List<string>> Names(long space, string path = "") => [.. (await Get($"files?space={space}&path={Q(path)}")).GetProperty("items").EnumerateArray().Select(x => x.GetProperty("name").GetString()!).Order(StringComparer.Ordinal)];
     public async Task<JsonElement> Job(string id, string pre = "jobs")
     {
-        for (var i = 0; i < 600; i++) { var j = await Get($"{pre}/{id}"); if (j.GetProperty("state").GetString() != "run") return j; await Task.Delay(50); }
+        for (var i = 0; i < 600; i++) { var (code, j) = await Do(HttpMethod.Get, $"{pre}/{id}"); if (code == 503) { await Task.Delay(50); continue; } Assert.True(code == 200, $"{code} {j}"); if (j.GetProperty("state").GetString() != "run") return j; await Task.Delay(50); }
         throw new Exception("작업이 안 끝나요");
     }
     public async Task<JsonElement> JobOk(JsonElement r, string pre = "jobs") { var j = await Job(r.GetProperty("job").GetString()!, pre); Assert.True(j.GetProperty("state").GetString() == "done", j.ToString()); return j; }

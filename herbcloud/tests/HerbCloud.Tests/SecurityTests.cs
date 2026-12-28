@@ -54,7 +54,7 @@ public class SecurityTests
         var k = b.New(); await k.Login("kim"); await k.Fail(403, HttpMethod.Get, "spaces"); await k.Fail(403, HttpMethod.Post, "me/password", new { current = "틀린것12", next = "new-pass-22" }); await k.Post("me/password", new { current = Box.Pw, next = "new-pass-22" }); await k.Get("spaces");
         var uid = (await k.Get("me")).GetProperty("user").GetProperty("id").GetInt64(); await c.Post($"users/{uid}/kick"); await k.Fail(401, HttpMethod.Get, "me"); await k.Login("kim", "new-pass-22"); await c.Ok(HttpMethod.Patch, $"users/{uid}", new { disabled = true }); await k.Fail(401, HttpMethod.Get, "me"); await k.Fail(401, HttpMethod.Post, "auth/login", new { login = "kim", password = "new-pass-22" });
         await c.Post("auth/logout"); await c.Fail(401, HttpMethod.Get, "me");
-        var raw = File.ReadAllBytes(Path.Combine(b.Data, "Database", "herbcloud.db")).Concat(File.Exists(Path.Combine(b.Data, "Database", "herbcloud.db-wal")) ? File.ReadAllBytes(Path.Combine(b.Data, "Database", "herbcloud.db-wal")) : []).ToArray(); Assert.DoesNotContain("new-pass-22", System.Text.Encoding.UTF8.GetString(raw)); Assert.DoesNotContain(Box.Pw, System.Text.Encoding.UTF8.GetString(raw));
+        var raw = Box.Read(Path.Combine(b.Data, "Database", "herbcloud.db")).Concat(File.Exists(Path.Combine(b.Data, "Database", "herbcloud.db-wal")) ? Box.Read(Path.Combine(b.Data, "Database", "herbcloud.db-wal")) : []).ToArray(); Assert.DoesNotContain("new-pass-22", System.Text.Encoding.UTF8.GetString(raw)); Assert.DoesNotContain(Box.Pw, System.Text.Encoding.UTF8.GetString(raw));
     }
 
     [Fact]

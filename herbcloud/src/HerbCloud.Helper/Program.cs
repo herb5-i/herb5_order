@@ -22,7 +22,7 @@ try
     {
         case "apply" when args.Length > 1: return Apply(args[1]);
         case "install": Sys.Install(app, Log); return 0;
-        case "pre-update": Sys.PreUpdate(app, Log); return 0;
+        case "pre-update": try { Sys.PreUpdate(app, Log); return 0; } catch (Exception) { Sys.TryStart(); throw; } // 준비가 안 되면 쓰던 버전을 다시 켜 둬요
         case "post-install": return Sys.PostInstall(app, Log) ? 0 : 3;
         case "uninstall": Sys.Uninstall(app, Log); return 0;
         case "service" when args.Length > 1: Sys.Service(args[1]); return 0;
@@ -41,7 +41,7 @@ int Apply(string id)
     if (!r.IsSuccessStatusCode) return Fail("이미 처리했거나 시간이 지난 일이에요. 화면에서 다시 눌러 주세요.");
     var op = Json.From<AdminOp>(r.Content.ReadAsStringAsync().Result)!; var results = new List<StepResult>(); var cancelled = false; string? later = null;
     var bad = op.Steps.Select(Sys.Validate).FirstOrDefault(x => x != null);
-    if (bad != null) results.Add(new("", false, bad));
+    if (bad != null) { results.Add(new("", false, bad)); Log($"하지 않았어요 ({op.Title}): {bad}"); }
     else if (!yes && Ui.Box($"{op.By} 님이 부탁한 일이에요.\n\n{string.Join("\n", op.Steps.Select(s => "• " + StepText.Describe(s)))}\n\n이대로 할까요?", "HerbCloud — " + op.Title, 0x4 | 0x20 | 0x40000 | 0x10000) != 6) cancelled = true;
     else
         foreach (var s in op.Steps)
@@ -160,13 +160,14 @@ static class Sys
         if (what is "start" or "restart" && !State("RUNNING")) { Must("서버 시작", Sc, "start", HcPaths.ServiceName); Wait("RUNNING", 40); }
     }
 
+    static void Recover() { Must("다시 시작 설정", Sc, "failure", HcPaths.ServiceName, "reset=", "86400", "actions=", "restart/5000/restart/15000/restart/60000"); Run(Sc, "failureflag", HcPaths.ServiceName, "1"); }
     public static void Install(string app, Action<string> log)
     {
         var exe = "\"" + Path.Combine(app, "HerbCloud.Server.exe") + "\"";
         if (!Exists) Must("서비스 등록", Sc, "create", HcPaths.ServiceName, "binPath=", exe, "start=", "delayed-auto", "obj=", "NT SERVICE\\" + HcPaths.ServiceName, "DisplayName=", "HerbCloud 서버");
         else Must("서비스 고치기", Sc, "config", HcPaths.ServiceName, "binPath=", exe); // 자동 시작을 껐던 설정은 그대로 둬요
         Run(Sc, "description", HcPaths.ServiceName, "우리 가게 파일 저장소(HerbCloud)를 켜 두는 프로그램이에요.");
-        Must("다시 시작 설정", Sc, "failure", HcPaths.ServiceName, "reset=", "86400", "actions=", "restart/5000/restart/15000/restart/60000"); Run(Sc, "failureflag", HcPaths.ServiceName, "1");
+        Recover();
         LockApp(app); Win32.LockHome(HcPaths.Home); PortNote(MachineConfig.Load().Port); Directory.CreateDirectory(HcPaths.LogDir); log("서비스를 등록했어요");
     }
 
@@ -187,13 +188,23 @@ static class Sys
     /// <summary>업데이트 전: 멈추고 · 설정과 DB와 예전 프로그램을 따로 복사해 둬요.</summary>
     public static void PreUpdate(string app, Action<string> log)
     {
-        CloseTray(app); if (!Exists) return; Service("stop"); if (Directory.Exists(Keep)) Directory.Delete(Keep, true); Directory.CreateDirectory(Keep);
+        CloseTray(app); Sweep(app); if (!Exists) return; Service("stop"); if (Directory.Exists(Keep)) Directory.Delete(Keep, true); Directory.CreateDirectory(Keep);
         if (File.Exists(HcPaths.ServerJson)) File.Copy(HcPaths.ServerJson, Path.Combine(Keep, "server.json"));
         if (MachineConfig.Load().StoragePath is { } p && File.Exists(Path.Combine(p, "Database", "herbcloud.db")))
             foreach (var x in new[] { "", "-wal", "-shm" }) { var f = Path.Combine(p, "Database", "herbcloud.db" + x); if (File.Exists(f)) File.Copy(f, Path.Combine(Keep, "herbcloud.db" + x)); }
         Copy(app, Path.Combine(Keep, "app")); log("업데이트 전 백업을 만들었어요");
     }
-    static void Copy(string a, string b) { Directory.CreateDirectory(b); foreach (var f in Directory.GetFiles(a)) if (!Path.GetFileName(f).StartsWith("unins")) File.Copy(f, Path.Combine(b, Path.GetFileName(f)), true); foreach (var d in Directory.GetDirectories(a)) Copy(d, Path.Combine(b, Path.GetFileName(d))); }
+    public static void TryStart() { try { Service("start"); } catch (Exception) { } }
+    static void Copy(string a, string b) { Directory.CreateDirectory(b); foreach (var f in Directory.GetFiles(a)) if (!Path.GetFileName(f).StartsWith("unins")) Put(f, Path.Combine(b, Path.GetFileName(f))); foreach (var d in Directory.GetDirectories(a)) Copy(d, Path.Combine(b, Path.GetFileName(d))); }
+    /// <summary>실행 중인 파일(이 도우미 자신도)은 덮어쓸 수 없지만 이름은 바꿀 수 있어서, 옆으로 비켜 두고 넣어요.</summary>
+    static void Put(string from, string to)
+    {
+        if (to.EndsWith(OldExt)) return;
+        try { File.Copy(from, to, true); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException && File.Exists(to)) { File.Move(to, to + "." + Guid.NewGuid().ToString("N")[..6] + OldExt); File.Copy(from, to); }
+    }
+    const string OldExt = ".hc-old";
+    static void Sweep(string app) { try { foreach (var f in Directory.GetFiles(app, "*" + OldExt, SearchOption.AllDirectories)) try { File.Delete(f); } catch (Exception) { } } catch (Exception) { } }
 
     static bool Healthy(int sec)
     {
@@ -210,13 +221,14 @@ static class Sys
     {
         try { Service("start"); if (Healthy(45)) { log("서버가 잘 켜졌어요"); return true; } } catch (Exception e) { log("켜지 못했어요: " + e.Message); }
         if (!Directory.Exists(Path.Combine(Keep, "app"))) return false;
-        log("예전 버전으로 되돌려요"); try { Service("stop"); } catch (Exception) { }
+        log("예전 버전으로 되돌려요"); Run(Sc, "failure", HcPaths.ServiceName, "reset=", "0", "actions=", ""); // 바꾸는 도중에 망가진 버전이 저절로 다시 켜지지 않게
+        try { Service("stop"); } catch (Exception) { }
         Copy(Path.Combine(Keep, "app"), app); if (File.Exists(Path.Combine(Keep, "server.json"))) File.Copy(Path.Combine(Keep, "server.json"), HcPaths.ServerJson, true);
         if (MachineConfig.Load().StoragePath is { } p && File.Exists(Path.Combine(Keep, "herbcloud.db")))
         {
             var db = Path.Combine(p, "Database", "herbcloud.db"); foreach (var x in new[] { "", "-wal", "-shm" }) { if (File.Exists(db + x)) File.Move(db + x, db + ".failed-update" + x, true); if (File.Exists(Path.Combine(Keep, "herbcloud.db" + x))) File.Copy(Path.Combine(Keep, "herbcloud.db" + x), db + x); }
         }
-        try { Service("start"); Healthy(45); } catch (Exception e) { log(e.Message); }
+        Recover(); try { Service("start"); log(Healthy(45) ? "예전 버전으로 되돌렸어요" : "되돌렸지만 아직 안 켜졌어요"); } catch (Exception e) { log(e.Message); }
         return false;
     }
 

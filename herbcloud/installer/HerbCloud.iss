@@ -174,4 +174,5 @@ end;
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\wwwroot"
 Type: filesandordirs; Name: "{app}\connectors"
+Type: files; Name: "{app}\*.hc-old"
 Type: dirifempty; Name: "{app}"
