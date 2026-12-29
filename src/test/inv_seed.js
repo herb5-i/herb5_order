@@ -38,7 +38,7 @@ window.partSeed = n => {
 window.lalSeed = on => {
   if (window.lalKeep === undefined) window.lalKeep = stock.lowalarm0 || null;
   if (!on) { if (lalKeep) stock.lowalarm0 = lalKeep; else delete stock.lowalarm0; delete window.lalKeep; lalClose(); lalHotL = []; lalBanner(); return; }
-  const X = stkCompute().items, q = {}; X.forEach((x, i) => { q[x.key] = i % 3 ? stkIsW(sgUnit(x)) ? 1500 : 10 : null; }); stock.lowalarm0 = { kind: 'lowalarm', name: '__lowalarm', q, ack: {} };
+  const X = stkCompute().items, q = {}; X.forEach((x, i) => { q[x.key] = i % 3 ? stkIsW(sgUnit(x)) ? 1500 : 10 : null; }); stock.lowalarm0 = { kind: 'lowalarm', name: '__lowalarm', q, ack: {}, off: Object.fromEntries(X.filter((x, i) => i % 3 === 2).map(x => [x.key, 1])) };
   if (on === 'set') { lalOpen(''); return; }
   lalClose(); lalM = new Map([['식용꽃 혼합', { u: '팩', cur: 40, nw: 35, rem: 5 }], ['로즈마리 생잎 아주 긴 이름의 품목', { u: 'g', cur: 3400, nw: 4650, rem: -1250 }], ['비올라', { u: '팩', cur: 3, nw: 3, rem: 0 }]]); lalHotL = [...lalM.keys()]; lalASig = ''; lalBanner();
 };
