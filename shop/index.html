@@ -3883,8 +3883,9 @@ body.toff-rules .tab[data-t=rules],body.toff-rules #v-rules{display:none!importa
 /* 고객 관리 › 등급 보드 (사용자 요청 2026-12-01) */
 .subtabs .sub-n{font-size:11.5px;font-weight:800;min-width:20px;padding:0 6px;border-radius:99px;background:#e2603f;color:#fff;line-height:18px}.subtabs .sub-n:empty{display:none}
 #v-crm .cg-tasks{margin-bottom:16px}
-.crm-board{--gv:#7a4fc2;--gvb:#f4effc;--gf:#2f7d55;--gfb:#ecf6ef;--gn:#2f6fd0;--gnb:#edf3fc;--gb:#c7841f;--gbb:#fdf5e4;display:flex;flex-direction:column;gap:14px;margin:0 0 16px}
-html.dark .crm-board{--gv:#b89cf0;--gvb:rgba(184,156,240,.12);--gf:#6cc28f;--gfb:rgba(108,194,143,.12);--gn:#8db8f4;--gnb:rgba(141,184,244,.12);--gb:#e0b23a;--gbb:rgba(224,178,58,.12)}
+#v-crm{--gv:#7a4fc2;--gvb:#f4effc;--gf:#2f7d55;--gfb:#ecf6ef;--gn:#2f6fd0;--gnb:#edf3fc;--gb:#c7841f;--gbb:#fdf5e4}
+.crm-board{display:flex;flex-direction:column;gap:14px;margin:0 0 16px}
+html.dark #v-crm{--gv:#b89cf0;--gvb:rgba(184,156,240,.12);--gf:#6cc28f;--gfb:rgba(108,194,143,.12);--gn:#8db8f4;--gnb:rgba(141,184,244,.12);--gb:#e0b23a;--gbb:rgba(224,178,58,.12)}
 .crm-board:empty{display:none}
 .cg-head{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cg-head .sp{flex:1}.cg-t{font-size:17px}
 .cg-seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--line);gap:2px}
@@ -3931,21 +3932,13 @@ html.dark .crm-board{--gv:#b89cf0;--gvb:rgba(184,156,240,.12);--gf:#6cc28f;--gfb
 .cg-more{align-self:flex-start;margin-top:6px}.cg-done{margin:6px 0;color:var(--acc);font-weight:700;text-align:center}
 .cg-fchip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border-radius:99px;border:1.5px solid var(--c);background:var(--b);color:var(--c);font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;vertical-align:middle}.cg-fchip i{font-style:normal}
 .cg-edit{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:var(--card);border:2px solid var(--acc)}
-.cg-eh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cg-eh b{font-size:16px}.cg-eh .sp{flex:1}.cg-eh .msg{font-size:12px}
-.cg-eg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.cg-ec{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:16px;background:var(--b);min-width:0}.cg-ec>b{font-size:14.5px;color:var(--c);height:22px;white-space:nowrap}
-.cg-cr{display:grid;grid-template-columns:minmax(0,1fr) 62px 46px;align-items:center;column-gap:6px;height:40px;font-size:13.5px;font-weight:700}
-.cg-cl{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cg-cu{font-size:12.5px;color:var(--mute);white-space:nowrap}
-.cg-cr input{width:62px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:800;text-align:right;padding:0 8px}
-.cg-op{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
-.cg-op button{min-height:28px;padding:0 4px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}.cg-op button.on{background:var(--acc);color:#fff}
-@media(max-width:1100px){.cg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cg-eg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.cg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.cg-pop{left:0;right:0;width:auto}.cg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cgk{padding:12px}.cgk b{font-size:22px}
   .cg-cards{gap:8px}.cg-card{padding:10px 12px;gap:8px;border-radius:16px}.cg-ch{align-items:center}.cg-nm{align-items:center;gap:6px}.cg-nm i{font-size:18px}.cg-nm b{font-size:14.5px}.cg-nm small,.cg-subs,.cg-avg{display:none}.cg-n{font-size:24px}.cg-n small{font-size:12px}
   .cg-chev{display:block}.cg-card.on .cg-chev{transform:rotate(180deg)}
   .cg-msubs{display:block;margin-top:-4px;overflow:visible}.cg-acc{--c:var(--gv);--b:var(--gvb);display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--b);border:2px solid var(--c);animation:cgOpen .18s ease}
   .cg-acc.g-f{--c:var(--gf);--b:var(--gfb)}.cg-acc.g-n{--c:var(--gn);--b:var(--gnb)}.cg-acc.g-b{--c:var(--gb);--b:var(--gbb)}.cg-acch{display:flex;flex-direction:column;gap:2px}.cg-acch b{color:var(--c);font-size:15px}.cg-acch small{font-size:12px;color:var(--mute)}.cg-acc .cg-subs{display:flex}
-  .cg-eg{grid-template-columns:minmax(0,1fr)}.cg-blank{display:none}.cg-vs{display:none}.cg-t{display:none}.cg-head .sp{display:none}}
+  .cg-vs{display:none}.cg-t{display:none}.cg-head .sp{display:none}}
 @keyframes cgOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media(max-width:380px){.cg-seg button{padding:0 9px}.cg-n{font-size:21px}.cg-nm b{font-size:13.5px}}
 .crm-empty{text-align:center;color:var(--mute);padding:40px 20px!important}
@@ -12367,7 +12360,7 @@ Object.assign(HW, {
   clmmon() { const L = hwClaims(), R = []; for (let i = -5; i <= 0; i++) { const d = hwMoY(i), ym = isoDate(d).slice(0, 7); R.push([hwYmL(d), L.filter(x => x.day.startsWith(ym)).length]); } return hwW('', hwHead('달마다 취소 · 반품', 'claim', '열기'), hwVb(R, 5)); },
   // ── 고객 관리
   crmgrade() { const D = hmCrm(); if (!D) return hwW('', hwHead('고객 등급', 'crm', '열기'), hwEmpty(crmReady ? '고객 주문이 아직 없어요' : '고객 자료를 불러오는 중…')); let R = null; try { R = crmGrade(D, crmGd || crmGcfg()); } catch (e) {} const n = k => R && R.num ? R.num[k] || 0 : D.list.filter(c => c.gr === k).length;
-    return hwW('', hwHead('고객 등급', 'crm', '열기'), hwNums([['💎 VIP', n('v')], ['🌿 단골', n('f'), 'good'], ['🌱 일반', n('n')], ['🐣 새 손님', n('b'), 'warn']])); },
+    return hwW('', hwHead('고객 등급', 'crm', '열기'), hwNums([[CRM_GR.v, n('v')], [CRM_GR.f, n('f'), 'good'], [CRM_GR.n, n('n')], [CRM_GR.b, n('b'), 'warn']])); },
   crmcare() { const D = hmCrm(); if (!D) return hwW('hw-sm', hwHead('챙길 손님', 'crm', ''), hwEmpty(crmReady ? '없어요' : '불러오는 중…')); const C = hwCrmCare(D), n = C.urg.length + C.wk.length; return hwW('hw-sm', hwHead('챙길 손님', 'crm', ''), hwBig(n, '명', `🔥 급해요 ${C.urg.length} · 이번 주 ${C.wk.length}`, n ? 'bad' : '')); },
   crmnew() { const D = hmCrm(); if (!D) return hwW('', hwHead('새 손님 (달마다)', 'crm', ''), hwEmpty(crmReady ? '고객 주문이 아직 없어요' : '고객 자료를 불러오는 중…')); const R = []; for (let i = -7; i <= 0; i++) { const ym = isoDate(hwMoY(i)).slice(0, 7); R.push(D.list.filter(c => String(c.first || '').startsWith(ym)).length); }
     return hwW('hw-lnw', hwHead('새 손님 (달마다)', 'crm', ''), hwLine(R) + `<p class="hw-foot">이번 달 <b>${R[7]}명</b> · 지난달 ${R[6]}명</p>`); },
@@ -14845,6 +14838,7 @@ function crmData() {
 
 const CRM_CHN = { self: '자사몰', npay: '네이버페이', smart: '스마트스토어', coupang: '쿠팡', etc: '기타' };
 const crmDay = d => { if (!d) return '—'; const t = isoDate(new Date()); return d.slice(0, 4) === t.slice(0, 4) ? Number(d.slice(5, 7)) + '/' + Number(d.slice(8)) : d.slice(2).replace(/-/g, '.'); };
+const crmDayW = d => crmDay(d) + (d ? '(' + '일월화수목금토'[dOf(d).getDay()] + ')' : ''), crmDayK = d => { const t = dOf(d); return (d.slice(0, 4) !== isoDate(new Date()).slice(0, 4) ? d.slice(2, 4) + '년 ' : '') + (t.getMonth() + 1) + '월 ' + t.getDate() + '일(' + '일월화수목금토'[t.getDay()] + ')'; };
 const crmAgoTxt = n => n === 0 ? '오늘' : n === 1 ? '어제' : n + '일 전';
 let crmP = 'all', crmQ = '', crmShow = 120, crmSel = null, crmMoreO = false, crmWho = {};
 const CRM_P = [
@@ -14898,34 +14892,36 @@ document.addEventListener('click', e => {
 }, true);
 // ---------- 고객 관리 › 등급 보드 (사용자 요청 2026-12-01): 기간 요약 4칸 · 4등급 카드 + 세부 분류 · 등급 기준 고치기(관리자) · 오늘 할 일 ----------
 // 등급은 최근 1년 주문으로 매겨요. 기준은 공용 저장소 crm0.gcfg (관리자만 고쳐요). 손님을 누르면 예전 그대로 자세히 보기(서랍)가 열려요.
-const CRM_GCFG0 = { vipN: 10, vipA: 50, vipOp: 'or', regN: 3, regA: 10, regOp: 'or', newD: 60, lateX: 2, sleepD: 365, bizA: 10, bizCyc: 10, upN: 7, upA: 35 };
-const crmGcfg = () => Object.assign({}, CRM_GCFG0, crmDocGet().gcfg || {});
-const CRM_GR = { v: ['💎', 'VIP'], f: ['🌿', '단골'], n: ['🌱', '일반'], b: ['🐣', '새 손님'] };
-const CRM_GSUB = { v: [['biz', '🏪 업체형 (큰 주문 · 자주)'], ['steady', '🔁 꾸준한 개인'], ['vrisk', '⚠ 뜸해진 VIP']], f: [['up', '📈 VIP 문턱'], ['cyc', '🔁 주기대로 사요'], ['frisk', '⚠ 뜸해진 단골']], n: [['near', '🎁 한 번 더 사면 단골'], ['once', '🛍 1번 산 손님'], ['season', '🌸 계절 손님'], ['sleep', '💤 6개월 넘게 안 옴']], b: [['second', '🔁 벌써 두 번째'], ['thx', '🙏 첫 주문만']] };
+const CRM_GCFG0 = { vipN: 10, vipA: 50, vipOp: 'or', regN: 3, regA: 10, regOp: 'or', newD: 60, lateX: 2, sleepD: 365, bizA: 10, bizCyc: 10, upN: 7, upA: 35,
+  /* 세부 기준 (사용자 요청 2026-12-29 '등급기준 고치는거 좀 세부적으로') — 처음 값은 예전 계산과 똑같아요 */ vipM: 12, regM: 12, vipS: 'na', regS: 'na', vipP: 5, regP: 3, vipC: 14, regC: 30, vipL: 60, regL: 90, newUp: 0, lateD: 14, lateDf: 14, napD: 180, seaD: 300, nearN: 2, bNth: 2, bizTo: '', nm: {} };
+const crmGfill = g => { const K = Object.assign({}, CRM_GCFG0, g); K.nm = Object.assign({}, K.nm); if (!K.lateXf) K.lateXf = K.lateX; return K; };   /* lateXf = 단골이 뜸해지는 배수, 예전 저장본엔 없어서 lateX를 써요 */
+const crmGcfg = () => crmGfill(crmDocGet().gcfg);
+const CRM_GR = { v: 'VIP', f: '단골', n: '일반', b: '새 손님', z: '쉬는 손님' }, CRM_G4 = ['v', 'f', 'n', 'b'];   /* 이름은 crmGnames가 기준에 맞춰 바꿔요 */
+const CRM_GSUB = { v: [['biz', '업체형 (큰 주문 · 자주)'], ['steady', '꾸준한 개인'], ['vrisk', '뜸해진 VIP']], f: [['up', 'VIP 문턱'], ['cyc', '주기대로 사요'], ['frisk', '뜸해진 단골']], n: [['near', '한 번 더 사면 단골'], ['once', '1번 산 손님'], ['season', '계절 손님'], ['sleep', '6개월 넘게 안 옴']], b: [['second', '벌써 두 번째'], ['thx', '첫 주문만']], z: [] };
+const CRM_N0 = Object.assign({}, CRM_GR, Object.fromEntries(CRM_G4.flatMap(g => CRM_GSUB[g])));
+const crmGnm0 = (K, k) => k === 'sleep' ? (K.napD % 30 || !K.napD ? K.napD + '일' : K.napD / 30 + '개월') + ' 넘게 안 옴' : CRM_GR[k] ? CRM_N0[k] : CRM_N0[k].replace('VIP', () => crmGnm(K, 'v')).replace('단골', () => crmGnm(K, 'f'));
+const crmGnm = (K, k) => String((K.nm || {})[k] || '').replace(/[<>&"'`]/g, '').trim() || crmGnm0(K, k);
+const crmGnames = K => CRM_G4.forEach(g => { CRM_GR[g] = crmGnm(K, g); CRM_GSUB[g].forEach(x => { x[1] = crmGnm(K, x[0]); }); });
 const crmGsubName = k => { for (const g in CRM_GSUB) { const x = CRM_GSUB[g].find(s => s[0] === k); if (x) return x[1]; } return ''; };
+const CRM_CO = [['n', 'N', '주문 횟수', '번 이상', 1], ['a', 'A', '산 금액', '만원 이상', 5], ['p', 'P', '한 번 금액', '만원 이상', 1], ['c', 'C', '평소 주문 간격', '일 이하', 1], ['l', 'L', '마지막 주문', '일 안', 5]], CRM_MO = [[3, '3개월'], [6, '6개월'], [12, '1년'], [24, '2년']];
+const crmGdesc = (K, g) => { if (g === 'n') return (K.sleepD === 365 ? '1년' : K.sleepD + '일') + ' 안에 산 나머지 손님'; if (g === 'b') return `첫 주문 ${K.newD}일 안`; if (g === 'z') return `${K.sleepD}일 넘게 주문 없음`; const p = g === 'v' ? 'vip' : 'reg', S = K[p + 'S'], o = K[p + 'Op'], T = { n: `${K[p + 'N']}번 이상`, a: `${K[p + 'A']}만원 이상`, p: `한 번에 ${K[p + 'P']}만원 이상`, c: `${K[p + 'C']}일마다 이하`, l: `${K[p + 'L']}일 안에 주문` }, L = CRM_CO.filter(c => S.includes(c[0])).map(c => `<span class="nw">${T[c[0]]}</span>`);
+  return (/[na]/.test(S) ? (CRM_MO.find(x => x[0] === K[p + 'M']) || CRM_MO[2])[1] + ' ' : '') + (o === 'two' && L.length > 2 ? L.join(' · ') + ' 중 2개' : L.join(o === 'or' ? ' 또는 ' : ' 그리고 ')); };
 let crmGd = null, crmG = '', crmGsub = '', crmRng = 12, crmCust = null, crmCalO = false, crmTaskMore = {}, crmGc = null;
 const crmIsAdm = () => document.body.classList.contains('is-admin') || !document.body.classList.contains('fbmode');
-function crmGrade(D, K) {   // 손님마다 c.gr(등급) · c.gs(세부) · c.n12 · c.a12 를 붙여요 (1년 넘게 안 온 손님은 c.gr = '')
+function crmGrade(D, K0) {   // 손님마다 c.gr(등급) · c.gs(세부) · c.n12 · c.a12(늘 1년 값) 를 붙여요 (쉬는 손님은 c.gr = '') · hit = 조건마다 맞는 손님 수
+  const K = crmGfill(K0); crmGnames(K);
   const key = D.du + '|' + JSON.stringify(K); if (crmGc && crmGc.key === key && crmGc.D === D) return crmGc;
-  const T = dOf(D.today), y1 = isoDate(new Date(T.getTime() - 365 * 864e5)), sea = d => { const m = Number(d.slice(5, 7)); return m >= 3 && m <= 5 ? 0 : m >= 6 && m <= 8 ? 1 : m >= 9 && m <= 11 ? 2 : 3; };
-  const ok = (op, a, b) => op === 'and' ? a && b : a || b, cnt = { v: {}, f: {}, n: {}, b: {} }, num = { v: 0, f: 0, n: 0, b: 0 }, amt = { v: 0, f: 0, n: 0, b: 0 }; let tot = 0, sleep = 0;
-  D.list.forEach(c => {
-    const days12 = new Set(), days = [...new Set(c.orders.map(o => o.d))]; let a12 = 0;
-    c.orders.forEach(o => { if (o.d > y1) { days12.add(o.d); a12 += o.a || 0; } });
-    c.n12 = days12.size; c.a12 = a12; tot += a12;
-    const firstAgo = Math.round((T - dOf(c.first)) / 864e5), per = (c.amt / Math.max(1, c.n)) / 10000, a = a12 / 10000;
-    if (c.ago > K.sleepD) { c.gr = ''; c.gs = ''; sleep++; return; }
-    const g = firstAgo <= K.newD ? 'b' : ok(K.vipOp, c.n12 >= K.vipN, a >= K.vipA) ? 'v' : ok(K.regOp, c.n12 >= K.regN, a >= K.regA) ? 'f' : 'n';
-    const late = c.cyc && c.ago > c.cyc * K.lateX && c.ago > c.cyc + 14;
-    let s;
-    if (g === 'v') s = late ? 'vrisk' : (per >= K.bizA || (c.cyc && c.cyc <= K.bizCyc)) ? 'biz' : 'steady';
-    else if (g === 'f') s = late ? 'frisk' : (c.n12 >= K.upN || a >= K.upA) ? 'up' : 'cyc';
-    else if (g === 'n') s = c.ago > 180 ? 'sleep' : (days.length >= 2 && new Set(days.map(sea)).size === 1 && Math.round((dOf(c.last) - dOf(c.first)) / 864e5) >= 300) ? 'season' : (c.n12 >= 2 || days.length >= 2) ? 'near' : 'once';
-    else s = days.length >= 2 ? 'second' : 'thx';
-    c.gr = g; c.gs = s; cnt[g][s] = (cnt[g][s] || 0) + 1; num[g]++; amt[g] += a12;
-  });
-  crmGc = { key, D, cnt, num, amt, tot, sleep }; return crmGc;
-}
+  const T = dOf(D.today), back = n => isoDate(new Date(T.getTime() - n * 864e5)), y1 = back(365), cut = { 3: back(91), 6: back(183), 12: y1, 24: back(730) }, sea = d => { const m = Number(d.slice(5, 7)); return m >= 3 && m <= 5 ? 0 : m >= 6 && m <= 8 ? 1 : m >= 9 && m <= 11 ? 2 : 3; };
+  const cnt = { v: {}, f: {}, n: {}, b: {} }, num = { v: 0, f: 0, n: 0, b: 0 }, amt = { v: 0, f: 0, n: 0, b: 0 }, hit = {}; let tot = 0, sleep = 0;
+  D.list.forEach(c => { const S = {}, sum = m => { if (S[m]) return S[m]; const d = new Set(); let a = 0; c.orders.forEach(o => { if (o.d > cut[m]) { d.add(o.d); a += o.a || 0; } }); return S[m] = { n: d.size, a: a / 10000, w: a }; }, y = sum(12), days = [...new Set(c.orders.map(o => o.d))]; c.n12 = y.n; c.a12 = y.w; tot += y.w;
+    const firstAgo = Math.round((T - dOf(c.first)) / 864e5), per = (c.amt / Math.max(1, c.n)) / 10000, a = y.a; if (c.ago > K.sleepD) { c.gr = ''; c.gs = ''; sleep++; return; }
+    const test = p => { const x = sum(K[p + 'M'] || 12), r = { n: x.n >= K[p + 'N'], a: x.a >= K[p + 'A'], p: per >= K[p + 'P'], c: !!c.cyc && c.cyc <= K[p + 'C'], l: c.ago <= K[p + 'L'] }; CRM_CO.forEach(q => { if (r[q[0]]) hit[p + q[0]] = (hit[p + q[0]] || 0) + 1; }); const u = [...K[p + 'S']].map(k => r[k]), n = u.filter(Boolean).length, o = K[p + 'Op']; return u.length > 0 && n >= (o === 'and' ? u.length : o === 'two' ? Math.min(2, u.length) : 1); };
+    const V = test('vip'), F = test('reg'), isN = firstAgo <= K.newD, bz = c.tags.includes('거래처');
+    const g = K.bizTo && bz ? K.bizTo : isN && !(K.newUp && V) ? 'b' : V ? 'v' : F ? 'f' : 'n', late = c.cyc && c.ago > c.cyc * (g === 'f' ? K.lateXf : K.lateX) && c.ago > c.cyc + (g === 'f' ? K.lateDf : K.lateD); let s;
+    if (g === 'v') s = late ? 'vrisk' : (per >= K.bizA || (c.cyc && c.cyc <= K.bizCyc)) ? 'biz' : 'steady'; else if (g === 'f') s = late ? 'frisk' : (c.n12 >= K.upN || a >= K.upA) ? 'up' : 'cyc';
+    else if (g === 'n') s = c.ago > K.napD ? 'sleep' : (days.length >= 2 && new Set(days.map(sea)).size === 1 && Math.round((dOf(c.last) - dOf(c.first)) / 864e5) >= K.seaD) ? 'season' : days.length >= K.nearN ? 'near' : 'once'; else s = days.length >= K.bNth ? 'second' : 'thx';
+    c.gr = g; c.gs = s; cnt[g][s] = (cnt[g][s] || 0) + 1; num[g]++; amt[g] += y.w; });
+  return crmGc = { key, D, cnt, num, amt, tot, sleep, hit }; }
 const crmWon = n => { n = Math.round(n / 10000); return n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString('ko-KR') + '억' : n.toLocaleString('ko-KR') + '만'; };
 function crmRange(T) {   // 지금 고른 기간 [시작, 끝]
   if (crmCust) return crmCust; const t = dOf(T), f = new Date(t.getFullYear(), t.getMonth() - crmRng, t.getDate() + 1); return [isoDate(f), T];
@@ -14952,6 +14948,7 @@ function crmBoard() {
       <div class="cg-pop hidden" id="cg-cal"></div></div>
       <div class="cg-edit hidden" id="cg-edit"></div>
       <div class="cg-kpis" id="cg-kpi"></div>
+      <div id="cg-band"></div>
       <div class="cg-cards" id="cg-cards"></div>
       <div class="cg-msubs" id="cg-msubs"></div>`; }
   crmBoardHead(); crmBoardCards(); if (crmCalO) crmCalDraw();
@@ -14964,27 +14961,27 @@ function crmBoardHead() {
 }
 function crmBoardCards() {
   const D = crmData(), K = crmGd || crmGcfg(), R = crmGrade(D, K), mob = window.innerWidth <= 760;
-  const nw = t => `<span class="nw">${t}</span>`, desc = { v: `${nw('1년 ' + K.vipN + '번↑')} ${K.vipOp === 'and' ? '그리고' : '또는'} ${nw(K.vipA + '만원↑')}`, f: `${nw('1년 ' + K.regN + '번↑')} ${K.regOp === 'and' ? '그리고' : '또는'} ${nw(K.regA + '만원↑')}`, n: `나머지 (1년 안에 산 손님)`, b: `첫 주문 ${nw(K.newD + '일 안')}` };
+  const desc = Object.fromEntries([...CRM_G4, 'z'].map(g => [g, crmGdesc(K, g)]));
+  if (crmPC()) crmBand(D, K, R); else {
   $('cg-cards').innerHTML = ['v', 'f', 'n', 'b'].map(g => { const pct = R.tot ? Math.round(R.amt[g] / R.tot * 100) : 0, avg = R.num[g] ? Math.round(R.amt[g] / R.num[g] / 1000) / 10 : 0;
-    return `<div class="cg-card g-${g}${crmG === g ? ' on' : ''}"><button type="button" class="cg-ch iczno" data-cgg="${g}" aria-pressed="${crmG === g}"><span class="cg-nm"><i aria-hidden="true">${CRM_GR[g][0]}</i><span><b>${CRM_GR[g][1]}</b><small>${desc[g]}</small></span></span><span class="cg-nr"><b class="cg-n">${R.num[g].toLocaleString('ko-KR')}<small>명</small></b><svg class="cg-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></span></button>
+    return `<div class="cg-card g-${g}${crmG === g ? ' on' : ''}"><button type="button" class="cg-ch iczno" data-cgg="${g}" aria-pressed="${crmG === g}"><span class="cg-nm"><span><b>${CRM_GR[g]}</b><small>${desc[g]}</small></span></span><span class="cg-nr"><b class="cg-n">${R.num[g].toLocaleString('ko-KR')}<small>명</small></b><svg class="cg-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></span></button>
       <div class="cg-bar"><i style="width:${pct}%"></i></div><small class="cg-pct">매출 <b>${pct}%</b><span class="cg-avg"> · 1명 평균 <span class="nw">${avg}만원</span></span></small>
       <div class="cg-subs">${CRM_GSUB[g].map(([k, l]) => `<button type="button" class="${crmGsub === k ? 'on' : ''} iczno" data-cgs="${g}:${k}"><span>${esc(l)}</span><b>${(R.cnt[g][k] || 0).toLocaleString('ko-KR')}명</b></button>`).join('')}</div></div>`; }).join('');
   {   /* 휴대폰: 등급 칸(2 × 2)은 그대로 두고, 누른 등급의 세부 분류가 바로 아래에 펼쳐져요 · 다시 누르면 접혀요 */
-    const g = crmG, pct = g && R.tot ? Math.round(R.amt[g] / R.tot * 100) : 0, avg = g && R.num[g] ? Math.round(R.amt[g] / R.num[g] / 1000) / 10 : 0;
-    $('cg-msubs').innerHTML = mob && g ? `<div class="cg-acc g-${g}"><div class="cg-acch"><b>${CRM_GR[g][0]} ${CRM_GR[g][1]} 세부</b><small>${desc[g]} · 매출 ${pct}% · 1명 평균 <span class="nw">${avg}만원</span></small></div><div class="cg-subs">${CRM_GSUB[g].map(([k, l]) => `<button type="button" class="${crmGsub === k ? 'on' : ''} iczno" data-cgs="${g}:${k}"><span>${esc(l)}</span><b>${(R.cnt[g][k] || 0).toLocaleString('ko-KR')}명</b></button>`).join('')}</div></div>` : '';
-    $('cg-msubs').classList.toggle('hidden', !(mob && g)); }
-  crmTasks(D);
-  if (crmGd) { const s = $('cg-sleep'); if (s) s.textContent = R.sleep.toLocaleString('ko-KR'); }
+    const g = crmG === 'z' ? '' : crmG, pct = g && R.tot ? Math.round(R.amt[g] / R.tot * 100) : 0, avg = g && R.num[g] ? Math.round(R.amt[g] / R.num[g] / 1000) / 10 : 0;
+    $('cg-msubs').innerHTML = mob && g ? `<div class="cg-acc g-${g}"><div class="cg-acch"><b>${CRM_GR[g]} 세부</b><small>${desc[g]} · 매출 ${pct}% · 1명 평균 <span class="nw">${avg}만원</span></small></div><div class="cg-subs">${CRM_GSUB[g].map(([k, l]) => `<button type="button" class="${crmGsub === k ? 'on' : ''} iczno" data-cgs="${g}:${k}"><span>${esc(l)}</span><b>${(R.cnt[g][k] || 0).toLocaleString('ko-KR')}명</b></button>`).join('')}</div></div>` : '';
+    $('cg-msubs').classList.toggle('hidden', !(mob && g)); } }
+  crmTasks(D); crmEditUp();
 }
 function crmTasks(D) {   // 오늘 할 일: 급해요(뜸해진 VIP · 뜸해진 단골 · 업체형 주문할 날) / 이번 주 안에(VIP 문턱 · 벌써 두 번째 · 첫 주문 2주 안) — 연락 완료로 기록하면 2주 동안 빠져요
   const el = $('cg-tasks'); if (!el) return; const T = D.today, T1 = isoDate(new Date(dOf(T).getTime() + 864e5)), K = crmGd || crmGcfg();
   const fresh = c => !(c.called && (dOf(T) - dOf(c.called)) / 864e5 < 14);
   const urg = D.list.filter(c => fresh(c) && (c.gs === 'vrisk' || c.gs === 'frisk' || (c.gs === 'biz' && c.next && c.next <= T1))).sort((a, b) => (a.gr === 'v' ? 0 : 1) - (b.gr === 'v' ? 0 : 1) || b.a12 - a.a12);
   const wk = D.list.filter(c => fresh(c) && (c.gs === 'up' || c.gs === 'second' || (c.gs === 'thx' && c.ago <= 14))).sort((a, b) => ({ up: 0, second: 1, thx: 2 })[a.gs] - ({ up: 0, second: 1, thx: 2 })[b.gs] || b.a12 - a.a12);
-  const why = c => c.gs === 'vrisk' ? `⚠ VIP인데 평소 ${c.cyc}일 → ${c.ago}일째 안 와요` : c.gs === 'frisk' ? `⚠ 단골인데 평소 ${c.cyc}일 → ${c.ago}일째 안 와요` : c.gs === 'biz' ? `📦 ${c.next < T ? '주문할 날이 ' + Math.round((dOf(T) - dOf(c.next)) / 864e5) + '일 지났어요' : c.next === T ? '오늘 주문할 날이에요' : '내일 주문할 날이에요'}`
-    : c.gs === 'up' ? `📈 VIP까지 ${Math.max(1, K.vipN - c.n12)}번 남았어요` : c.gs === 'second' ? `🔁 첫 주문 뒤 ${Math.round((dOf(c.last) - dOf(c.first)) / 864e5)}일 만에 또 샀어요` : `🙏 첫 주문 ${crmAgoTxt(c.ago)}`;
+  const why = c => c.gs === 'vrisk' ? `⚠ ${CRM_GR.v}인데 평소 ${c.cyc}일 → ${c.ago}일째 안 와요` : c.gs === 'frisk' ? `⚠ ${CRM_GR.f}인데 평소 ${c.cyc}일 → ${c.ago}일째 안 와요` : c.gs === 'biz' ? `📦 ${c.next < T ? '주문할 날이 ' + Math.round((dOf(T) - dOf(c.next)) / 864e5) + '일 지났어요' : c.next === T ? '오늘 주문할 날이에요' : '내일 주문할 날이에요'}`
+    : c.gs === 'up' ? (K.vipS.includes('n') && K.vipM === 12 && K.vipOp === 'or' && K.vipN > c.n12 ? `📈 ${CRM_GR.v}까지 ${K.vipN - c.n12}번 남았어요` : `📈 ${CRM_GR.v} 문턱까지 왔어요`) : c.gs === 'second' ? `🔁 첫 주문 뒤 ${Math.round((dOf(c.last) - dOf(c.first)) / 864e5)}일 만에 또 샀어요` : `🙏 첫 주문 ${crmAgoTxt(c.ago)}`;
   const cls = c => c.gs === 'vrisk' ? 'r' : c.gs === 'frisk' ? 'y' : c.gs === 'biz' ? 'v' : c.gs === 'up' ? 'g' : 'b';
-  const row = c => `<div class="cg-task" data-crmc="${c.id}" role="button" tabindex="0"><button type="button" class="cg-ok iczno" data-crmcalled="${c.id}" title="연락했어요 (2주 동안 빠져요)" aria-label="${esc(c.label)} 연락했어요"></button><span class="cg-tw"><span class="cg-tn"><b>${esc(c.label)}</b><span class="cg-chip g-${c.gr}">${CRM_GR[c.gr][0]} ${CRM_GR[c.gr][1]}</span></span><small class="cg-why ${cls(c)}">${esc(why(c))}</small></span><span class="cg-ti" aria-hidden="true">›</span></div>`;
+  const row = c => `<div class="cg-task" data-crmc="${c.id}" role="button" tabindex="0"><button type="button" class="cg-ok iczno" data-crmcalled="${c.id}" title="연락했어요 (2주 동안 빠져요)" aria-label="${esc(c.label)} 연락했어요"></button><span class="cg-tw"><span class="cg-tn"><b>${esc(c.label)}</b><span class="cg-chip g-${c.gr}">${CRM_GR[c.gr]}</span></span><small class="cg-why ${cls(c)}">${esc(why(c))}</small></span><span class="cg-ti" aria-hidden="true">›</span></div>`;
   const grp = (k, h, L) => { if (!L.length) return ''; const more = crmTaskMore[k], show = more ? L.slice(0, 100) : L.slice(0, 5);
     return `<div class="cg-grp"><small class="cg-gh ${k}">${h} · ${L.length.toLocaleString('ko-KR')}</small>${show.map(row).join('')}${L.length > 5 ? `<button type="button" class="btn sm cg-more iczno" data-cgmore="${k}">${more ? '접기' : (L.length - 5).toLocaleString('ko-KR') + '명 더 보기'}</button>` : ''}</div>`; };
   const tn = $('cg-todon'); if (tn) tn.textContent = urg.length + wk.length ? (urg.length + wk.length).toLocaleString('ko-KR') : '';
@@ -14999,17 +14996,45 @@ function crmCalDraw() {
     <div class="cg-quick">${Q.map(([l, x, z]) => `<button type="button" class="iczno" data-cgq="${x}|${z}">${l}</button>`).join('')}</div><small class="msg" id="cg-calmsg"></small>
     <div class="cg-acts"><button type="button" class="cg-ib iczno" data-cgcalx="1" aria-label="닫기" title="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="cg-ib pri iczno" data-cgcalok="1" aria-label="이 기간으로 보기" title="이 기간으로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>`;
 }
-function crmEditDraw() {
-  const p = $('cg-edit'); if (!p) return; p.classList.toggle('hidden', !crmGd); if (!crmGd) return; const K = crmGd;
-  const n = (l, k, u, tip) => `<div class="cg-cr" title="${esc(tip)}"><span class="cg-cl">${esc(l)}</span><input type="number" min="0" step="1" data-cgk="${k}" value="${K[k]}" aria-label="${esc(tip)}"><span class="cg-cu">${esc(u)}</span></div>`;
-  const op = k => `<div class="cg-cr" title="두 조건 중 하나만 맞아도(또는) / 둘 다 맞아야(그리고)"><span class="cg-cl">조건</span><span class="cg-op"><button type="button" class="${K[k] === 'or' ? 'on' : ''} iczno" data-cgop="${k}:or">또는</button><button type="button" class="${K[k] === 'and' ? 'on' : ''} iczno" data-cgop="${k}:and">그리고</button></span></div>`;
-  const card = (g, h, rows) => `<div class="cg-ec g-${g}"><b>${h}</b>${rows.join('')}${'<div class="cg-cr cg-blank"></div>'.repeat(Math.max(0, 5 - rows.length))}</div>`;
-  p.innerHTML = `<div class="cg-eh"><b>✏️ 등급 기준 고치기</b><small class="msg">숫자를 바꾸면 등급 카드가 바로 다시 계산돼요 · 줄에 마우스를 올리면 설명 · ✔를 눌러야 모든 직원 화면에 저장돼요</small><span class="sp"></span><button type="button" class="btn sm iczno" data-cgreset="1">처음 기준으로</button><button type="button" class="cg-ib iczno" data-cgeditx="1" aria-label="저장하지 않고 닫기" title="저장하지 않고 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="cg-ib pri iczno" data-cgsave="1" aria-label="저장" title="저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
-    <div class="cg-eg">${card('v', '💎 VIP', [n('1년 주문', 'vipN', '번↑', 'VIP: 1년 주문 몇 번 이상'), op('vipOp'), n('1년 금액', 'vipA', '만원↑', 'VIP: 1년 금액 몇 만원 이상'), n('🏪 업체형 1번', 'bizA', '만원↑', '업체형: 한 번 주문 평균 몇 만원 이상'), n('🏪 업체형 주기', 'bizCyc', '일↓', '업체형: 며칠마다 이하로 주문')])}
-    ${card('f', '🌿 단골', [n('1년 주문', 'regN', '번↑', '단골: 1년 주문 몇 번 이상'), op('regOp'), n('1년 금액', 'regA', '만원↑', '단골: 1년 금액 몇 만원 이상'), n('📈 문턱 주문', 'upN', '번↑', 'VIP 문턱: 1년 주문 몇 번 이상'), n('📈 문턱 금액', 'upA', '만원↑', 'VIP 문턱: 1년 금액 몇 만원 이상')])}
-    ${card('n', '🌱 일반 · 공통', [n('⚠ 뜸해짐', 'lateX', '배↑', '평소 주문 주기의 몇 배 넘게 안 오면 뜸해짐'), n('💤 쉬는 손님', 'sleepD', '일↑', '마지막 주문이 며칠 넘으면 쉬는 손님 (등급에서 빠져요)')])}
-    ${card('b', '🐣 새 손님', [n('첫 주문', 'newD', '일↓', '첫 주문이 며칠 안이면 새 손님')])}</div>
-    <small class="msg">💤 쉬는 손님 (등급에서 빠짐): <b id="cg-sleep"></b>명</small>`;
+const crmN = n => (n || 0).toLocaleString('ko-KR');
+/* ---- 등급 기준 세부 고치기 (사용자 요청 2026-12-29) — 치는 동안은 칸을 다시 그리지 않고 숫자만 바꿔요 ---- */
+let crmEditDraw = () => {}, crmEditUp = () => {};
+{
+let tab = 'v', base = null;
+const cntG = (R, g) => g === 'z' ? R.sleep : R.num[g], snap = () => { const D = crmData(), R = crmGrade(D, crmGcfg()); return { m: new Map(D.list.map(c => [c.id, [c.gr || 'z', c.gs]])), n: Object.fromEntries([...CRM_G4, 'z'].map(g => [g, cntG(R, g)])), s: JSON.parse(JSON.stringify(R.cnt)) }; };
+const seg = (k, L, v, lb) => `<span class="gEs" role="group" aria-label="${lb}">${L.map(([a, t]) => `<button type="button" class="iczno${String(v) === String(a) ? ' on' : ''}" data-ev="${k}|${a}" aria-pressed="${String(v) === String(a)}">${t}</button>`).join('')}</span>`;
+const num = (k, st, lb) => `<span class="gEn"><button type="button" class="iczno" data-est="${k}|${-st}" aria-label="${lb} 줄이기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input type="number" inputmode="decimal" min="0" step="any" data-cgk="${k}" value="${crmGd[k]}" aria-label="${lb}"><button type="button" class="iczno" data-est="${k}|${st}" aria-label="${lb} 늘리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span>`;
+const nm = (k, lb) => `<input class="gEnm" data-enm="${k}" maxlength="14" value="${esc(crmGnm(crmGd, k))}" aria-label="${lb} 이름">`;
+const conds = p => `<div class="gEo"><span>보는 기간</span>${seg(p + 'M', CRM_MO, crmGd[p + 'M'], '보는 기간')}</div><div class="gEc">${CRM_CO.map(([k, u, l, un, st]) => { const on = crmGd[p + 'S'].includes(k); return `<div class="gEr${on ? '' : ' off'}"><label><input type="checkbox" data-ec="${p}|${k}" ${on ? 'checked' : ''}><span>${l}</span></label>${num(p + u, st, l)}<em>${un}</em><small data-eh="${p + k}"></small></div>`; }).join('')}</div><div class="gEo"><span>켠 조건 가운데</span>${seg(p + 'Op', [['or', '하나만 맞아도'], ['two', '2개 이상'], ['and', '모두 맞아야']], crmGd[p + 'Op'], '맞는 개수')}</div><p class="gEw" data-ew="${p}" hidden>조건을 하나는 켜 주세요</p>`;
+const sub = (g, L) => `<h4>나눠 보기<small>위에서부터 먼저 맞는 칸에 들어가요</small></h4><div class="gEu">${L.map(([k, ...h]) => `<div class="gEv"><div class="gEvh">${nm(k, crmGnm(crmGd, k))}<small data-en2="${g}:${k}"></small></div><div class="gEl">${h.join('') || '<i>위에 안 맞는 나머지 손님</i>'}</div></div>`).join('')}</div>`, ln = (...x) => `<span class="gEx">${x.join('')}</span>`, t = s => `<span>${s}</span>`;
+const PG = {
+  v: () => [conds('vip'), sub('v', [['vrisk', ln(t('평소 간격의'), num('lateX', .5, '배수'), t('배 넘게')), ln(t('그리고 평소보다'), num('lateD', 1, '늦은 날'), t('일 넘게 늦으면'))], ['biz', ln(t('한 번에'), num('bizA', 1, '한 번 금액'), t('만원 이상')), ln(t('또는'), num('bizCyc', 1, '주문 간격'), t('일마다 이하로 사면'))], ['steady']])],
+  f: () => [conds('reg'), sub('f', [['frisk', ln(t('평소 간격의'), num('lateXf', .5, '배수'), t('배 넘게')), ln(t('그리고 평소보다'), num('lateDf', 1, '늦은 날'), t('일 넘게 늦으면'))], ['up', ln(t('1년에'), num('upN', 1, '주문 횟수'), t('번 이상')), ln(t('또는'), num('upA', 5, '금액'), t('만원 이상 사면'))], ['cyc']])],
+  b: () => [`<div class="gEo">${ln(t('첫 주문이'), num('newD', 5, '첫 주문'), t('일 안이면 새 손님'))}</div><div class="gEo"><span>${esc(crmGnm(crmGd, 'v'))} 조건에도 맞으면</span>${seg('newUp', [[0, '새 손님으로'], [1, esc(crmGnm(crmGd, 'v')) + ' 손님으로']], crmGd.newUp, '겹칠 때')}</div>`, sub('b', [['second', ln(t('벌써'), num('bNth', 1, '주문 횟수'), t('번 이상 샀으면'))], ['thx']])],
+  n: () => [`<p class="gEp">다른 등급에 안 맞고 쉬는 손님도 아닌 나머지예요.</p>`, sub('n', [['sleep', ln(t('마지막 주문이'), num('napD', 30, '마지막 주문'), t('일 넘었으면'))], ['season', ln(t('해마다 같은 계절에만 사고,'), t('처음과 마지막이')), ln(num('seaD', 30, '사이'), t('일 이상 벌어졌으면'))], ['near', ln(num('nearN', 1, '주문 횟수'), t('번 이상 샀으면'))], ['once']])],
+  z: () => [`<div class="gEo">${ln(t('마지막 주문이'), num('sleepD', 30, '마지막 주문'), t('일 넘으면 쉬는 손님'))}</div><p class="gEp">쉬는 손님은 등급에서 빠져요.</p>`, `<h4>거래처 꼬리표가 있는 손님</h4><div class="gEo">${seg('bizTo', [['', '똑같이 계산'], ['v', '늘 ' + esc(crmGnm(crmGd, 'v'))], ['f', '늘 ' + esc(crmGnm(crmGd, 'f'))]], crmGd.bizTo, '거래처')}</div>`] };
+crmEditDraw = () => { const p = $('cg-edit'); if (!p) return; p.classList.toggle('hidden', !crmGd); if (!crmGd) { base = null; p.innerHTML = ''; return; } if (!base) { base = snap(); tab = CRM_G4.includes(crmG) || crmG === 'z' ? crmG : 'v'; }
+  const [A, B] = PG[tab](); p.innerHTML = `<div class="gEh"><b>등급 기준 고치기</b><span></span><button type="button" class="btn sm iczno" data-cgreset="1">처음 기준으로</button><button type="button" class="btn sm iczno" data-cgeditx="1">취소</button><button type="button" class="btn sm pri iczno" data-cgsave="1">저장</button></div>
+  <div class="gEt" role="tablist">${['v', 'f', 'n', 'b', 'z'].map(g => `<button type="button" role="tab" class="g-${g} iczno${tab === g ? ' on' : ''}" aria-selected="${tab === g}" data-etab="${g}"></button>`).join('')}</div>
+  <div class="gEb g-${tab}"><div class="gEq">${tab === 'z' ? '' : `<div class="gEo"><span>등급 이름</span>${nm(tab, '등급')}</div>`}${A}</div><div class="gEq">${B}</div></div><div class="gEd" id="gE-d"></div>`; crmEditUp(); };
+crmEditUp = () => { if (!crmGd || !base || !$('gE-d')) return; const D = crmData(), R = crmGrade(D, crmGd), p = $('cg-edit'); p.querySelectorAll('[data-enm]').forEach(x => { if (x !== document.activeElement) x.value = crmGnm(crmGd, x.dataset.enm); });
+  p.querySelectorAll('[data-etab]').forEach(b => { const g = b.dataset.etab, n = cntG(R, g), d = n - base.n[g]; b.innerHTML = `<b>${esc(g === 'z' ? '쉬는 손님 · 거래처' : crmGnm(crmGd, g))}</b><span>${crmN(n)}명${d ? ` <i class="${d > 0 ? 'p' : 'm'}">${d > 0 ? '+' : '−'}${crmN(Math.abs(d))}</i>` : ''}</span>`; });
+  p.querySelectorAll('[data-eh]').forEach(x => x.textContent = crmN(R.hit[x.dataset.eh]) + '명 맞아요'); p.querySelectorAll('[data-en2]').forEach(x => { const [g, k] = x.dataset.en2.split(':'), n = R.cnt[g][k] || 0, d = n - ((base.s[g] || {})[k] || 0); x.innerHTML = crmN(n) + '명' + (d ? ` <i class="${d > 0 ? 'p' : 'm'}">${d > 0 ? '+' : '−'}${crmN(Math.abs(d))}</i>` : ''); }); p.querySelectorAll('[data-ew]').forEach(x => x.hidden = !!crmGd[x.dataset.ew + 'S']);
+  const M = new Map(); let sb = 0, tt = 0; D.list.forEach(c => { const o = base.m.get(c.id); if (!o) return; const g = c.gr || 'z'; if (o[0] !== g) { const k = o[0] + g; if (!M.has(k)) M.set(k, []); M.get(k).push(c); tt++; } else if (o[1] !== c.gs) sb++; }); const G = k => `<i class="gdot g-${k}"></i>${esc(k === 'z' ? '쉬는 손님' : crmGnm(crmGd, k))}`;
+  $('gE-d').innerHTML = `<b>${tt ? `등급이 바뀌는 손님 ${crmN(tt)}명` : sb ? '등급이 바뀌는 손님은 없어요' : '지금 저장된 기준과 같은 결과예요'}</b>${sb ? `<small>나눠 보기만 바뀌는 손님 ${crmN(sb)}명</small>` : ''}${[...M].sort((a, b) => b[1].length - a[1].length).map(([k, L]) => `<div class="gEm"><span>${G(k[0])} → ${G(k[1])}</span><b>${crmN(L.length)}명</b><small>${esc(L.sort((a, b) => b.a12 - a.a12).slice(0, 4).map(c => c.label).join(', '))}${L.length > 4 ? ` 외 ${crmN(L.length - 4)}명` : ''}</small></div>`).join('')}`; };
+const soon = () => { clearTimeout(soon.t); soon.t = setTimeout(crmBoardCards, 60); }, MIN1 = /^(bNth|nearN|lateX|lateXf|sleepD)$/;
+window.addEventListener('click', e => { const x = e.target.closest && e.target.closest('#cg-edit [data-etab],#cg-edit [data-ev],#cg-edit [data-est],#cg-edit [data-cgsave]'); if (!x || !crmGd) return; const d = x.dataset;
+  if (d.cgsave) { if (!crmGd.vipS || !crmGd.regS) { e.stopPropagation(); tab = crmGd.vipS ? 'f' : 'v'; crmEditDraw(); shareToast('조건을 하나는 켜 주세요'); } return; }
+  e.stopPropagation();
+  if (d.etab) { tab = d.etab; crmEditDraw(); }
+  else if (d.ev) { const [k, v] = d.ev.split('|'); crmGd[k] = /M$|newUp/.test(k) ? +v : v; x.parentNode.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === x); b.setAttribute('aria-pressed', b === x); }); soon(); }
+  else { const [k, s] = d.est.split('|'), i = x.parentNode.querySelector('input'); crmGd[k] = Math.max(MIN1.test(k) ? 1 : 0, Math.round((crmGd[k] + +s) * 10) / 10); i.value = crmGd[k]; soon(); } }, true);
+document.addEventListener('change', e => { const x = e.target; if (!crmGd || !x.closest || !x.closest('#cg-edit')) return;
+  if (x.dataset.ec) { const [p, k] = x.dataset.ec.split('|'), s = crmGd[p + 'S'].replace(k, '') + (x.checked ? k : ''); crmGd[p + 'S'] = CRM_CO.map(c => c[0]).filter(c => s.includes(c)).join(''); x.closest('.gEr').classList.toggle('off', !x.checked); soon(); }
+  if (x.dataset.cgk) x.value = crmGd[x.dataset.cgk]; });
+document.addEventListener('input', e => { const x = e.target, d = x.dataset || {}; if (!crmGd) return;
+  if (d.cgk) { const v = Number(x.value); if (x.value === '' || isNaN(v) || v < (MIN1.test(d.cgk) ? 1 : 0)) return; crmGd[d.cgk] = v; clearTimeout(x._t); x._t = setTimeout(crmBoardCards, 120); }
+  if (d.enm) { const v = x.value.trim(); if (v && v !== crmGnm0(crmGd, d.enm)) crmGd.nm[d.enm] = v; else delete crmGd.nm[d.enm]; clearTimeout(x._t); x._t = setTimeout(crmBoardCards, 300); } });
 }
 document.addEventListener('click', async e => {
   const t = e.target; if (!t.closest || !t.closest('#crm-board, #crm-sum, #cg-tasks')) return; let b;
@@ -15022,15 +15047,13 @@ document.addEventListener('click', async e => {
     crmCust = [x, z]; crmCalO = false; crmCalDraw(); crmBoardHead(); return; }
   if (t.closest('#cg-editb')) { crmGd = crmGd ? null : crmGcfg(); crmEditDraw(); crmBoardHead(); crmBoardCards(); return; }
   if (t.closest('[data-cgeditx]')) { crmGd = null; crmEditDraw(); crmBoardHead(); crmBoardCards(); return; }
-  if (t.closest('[data-cgreset]')) { crmGd = Object.assign({}, CRM_GCFG0); crmEditDraw(); crmBoardCards(); return; }
-  if ((b = t.closest('[data-cgop]'))) { const [k, v] = b.dataset.cgop.split(':'); crmGd[k] = v; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); crmBoardCards(); return; }
+  if (t.closest('[data-cgreset]')) { crmGd = crmGfill(); crmEditDraw(); crmBoardCards(); return; }
   if (t.closest('[data-cgsave]')) { const K = crmGd; try { await crmDocSave(d => { d.gcfg = K; }); shareToast('등급 기준을 저장했어요 · 모든 직원 화면에 같이 바뀌어요'); crmGd = null; crmEditDraw(); crmRender(); } catch (er) { shareToast('저장하지 못했어요: ' + (er.message || er.code)); } return; }
   if ((b = t.closest('[data-cgg]'))) { const g = b.dataset.cgg; crmG = crmG === g && (!crmGsub || window.innerWidth <= 760) ? '' : g;   /* 휴대폰: 누르면 그 칸이 펼쳐지고, 다시 누르면 접혀요 */ crmGsub = ''; crmP = 'all'; crmShow = 120; crmView = 'list'; crmRender(); return; }
   if ((b = t.closest('[data-cgs]'))) { const [g, k] = b.dataset.cgs.split(':'); crmG = g; crmGsub = crmGsub === k ? '' : k; crmP = 'all'; crmShow = 120; crmView = 'list'; crmRender(); const l = $('crm-list'); if (l && window.innerWidth <= 760) setTimeout(() => l.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); return; }
   if (t.closest('[data-cgx]')) { crmG = ''; crmGsub = ''; crmRender(); return; }
   if ((b = t.closest('[data-cgmore]'))) { crmTaskMore[b.dataset.cgmore] = !crmTaskMore[b.dataset.cgmore]; crmTasks(crmData()); return; }
 }, true);
-document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.cgk; if (!k || !crmGd) return; const v = Number(e.target.value); if (e.target.value === '' || isNaN(v) || v < 0) return; crmGd[k] = v; clearTimeout(e.target._t); e.target._t = setTimeout(crmBoardCards, 120); });   /* 칸은 다시 그리지 않아요 (치는 중에 안 끊기게) — 등급 카드만 다시 계산 */
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.cg-task[data-crmc]') && e.target === document.activeElement) { e.preventDefault(); crmOpenD(e.target.dataset.crmc); } });
 { let w0 = window.innerWidth <= 760; window.addEventListener('resize', () => { const w = window.innerWidth <= 760; if (w !== w0) { w0 = w; if ($('cg-cards') && !$('v-crm').classList.contains('hidden')) crmBoardCards(); } }); }
 function crmOpen() { crmInit().then(() => { crmRender(); if (crmMem.size) crmLoad(); }); }
@@ -15050,14 +15073,14 @@ function crmWhy(c, q) {
   if ([...c.l4].some(x => n(x).includes(q))) return '전화번호 끝자리 일치';
   return '';
 }
-function crmFiltered(D, q) { const P = CRM_P.find(p => p[0] === crmP) || CRM_P[0], F = CRM_F.find(f => f[0] === crmF) || CRM_F[0]; return D.list.filter(c => P[2](c, D) && F[2](c, D) && (!crmG || c.gr === crmG) && (!crmGsub || c.gs === crmGsub) && crmMatch(c, q)); }
+function crmFiltered(D, q) { const P = CRM_P.find(p => p[0] === crmP) || CRM_P[0], F = CRM_F.find(f => f[0] === crmF) || CRM_F[0]; return D.list.filter(c => P[2](c, D) && F[2](c, D) && (!crmG || (crmG === 'z' ? !c.gr : c.gr === crmG)) && (!crmGsub || c.gs === crmGsub) && crmMatch(c, q)); }
 // 정렬: 열 제목을 누르면 바뀌고, 안 누르면 탭마다 기본 기준
 function crmSortKey() { return crmSK || (crmP === 'call' ? 'late' : crmP === 'week' ? 'next' : crmF === 'vip' ? 'n' : 'last'); }
 function crmSortDir() { return crmSK ? crmSD : (crmSortKey() === 'next' ? 1 : -1); }
 function crmSort(L) { const k = crmSortKey(), d = crmSortDir(), v = c => k === 'last' ? c.last : k === 'next' ? (c.next || '9999') : k === 'cyc' ? (c.cyc == null ? (d > 0 ? 1e9 : -1) : c.cyc) : k === 'late' ? c.late : c.n;
   return L.sort((a, b) => { const x = v(a), y = v(b); return (x < y ? -1 : x > y ? 1 : 0) * d || b.n - a.n; }); }
 function crmRender() {
-  if (!$('v-crm')) return; crmSyncLine();
+  if (!$('v-crm')) return; crmUndock(); crmSyncLine();
   const D = crmData(), q = crmQ.trim().toLowerCase().replace(/\s+/g, '');
   crmGrade(D, crmGd || crmGcfg()); crmBoard();
   if (!D.list.length) { $('crm-pills').innerHTML = ''; $('crm-sum').innerHTML = ''; $('crm-list').innerHTML = '<p class="crm-none">아직 고객 데이터가 없어요. 위의 <b>카페24에서 3년치 받기</b>를 눌러 주세요.</p>'; return; }
@@ -15069,7 +15092,7 @@ function crmRender() {
   const fs = $('crm-flt'), fh = CRM_F.map(([k, l]) => `<option value="${k}">${l}</option>`).join(''); if (fs._h !== fh) { fs.innerHTML = fh; fs._h = fh; } fs.value = crmF;
   $('crm-geob').innerHTML = `<button type="button" data-crmview="list" class="${isMap ? '' : 'on'}" aria-pressed="${!isMap}">목록</button><button type="button" data-crmview="map" class="${isMap ? 'on' : ''}" aria-pressed="${isMap}">지도</button>`;
   $('crm-geo').classList.toggle('hidden', !isMap); $('crm-list').classList.toggle('hidden', isMap); document.querySelector('.crm-sumrow').classList.toggle('hidden', isMap);
-  $('crm-share').innerHTML = isMap ? '' : `<button class="btn sm" id="crm-copy" type="button" title="지금 보이는 목록을 엑셀 · 구글 시트용 표로 복사">표 복사</button><button class="btn sm icz icz-o iczno" id="crm-stm" type="button" title="거래명세서 만들기" aria-label="거래명세서 만들기"><svg class="bic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></button><span class="crm-more"><button class="ibtn" type="button" id="crm-morem" aria-haspopup="true" aria-expanded="${crmMoreM}" aria-label="더보기" title="더보기">⋯</button>${crmMoreM ? `<div class="crm-menu" role="menu"><button type="button" role="menuitem" data-share="crm">표 이미지로 복사</button>${navigator.share ? '<button type="button" role="menuitem" data-share="crm" data-sharevia="1">표 이미지 보내기 (카톡 · 메일)</button>' : ''}</div>` : ''}</span>`;
+  $('crm-share').innerHTML = isMap ? '' : `<button class="btn sm" id="crm-copy" type="button" title="지금 고른 등급 · 찾은 손님 전체를 엑셀 · 구글 시트용 표로 복사">표 복사</button><button class="btn sm icz icz-o iczno" id="crm-stm" type="button" title="거래명세서 만들기" aria-label="거래명세서 만들기"><svg class="bic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></button><span class="crm-more"><button class="ibtn" type="button" id="crm-morem" aria-haspopup="true" aria-expanded="${crmMoreM}" aria-label="더보기" title="더보기">⋯</button>${crmMoreM ? `<div class="crm-menu" role="menu"><button type="button" role="menuitem" data-share="crm">표 이미지로 복사</button>${navigator.share ? '<button type="button" role="menuitem" data-share="crm" data-sharevia="1">표 이미지 보내기 (카톡 · 메일)</button>' : ''}</div>` : ''}</span>`;
   if (isMap) { crmGeo(); return; }
   let L = crmSort(crmFiltered(D, q)); const T = D.today, Wk = '일월화수목금토';
   const FU = crmP === 'call' ? crmSort(D.list.filter(c => c.fu && c.fu.d && c.fu.d <= T && (CRM_F.find(f => f[0] === crmF) || CRM_F[0])[2](c, D) && crmMatch(c, q))).sort((a, b) => a.fu.d.localeCompare(b.fu.d)) : [];
@@ -15078,52 +15101,53 @@ function crmRender() {
   if (crmP === 'call') sum = (FU.length ? `연락 약속 <b>${FU.length}명</b> · ` : '') + `자동으로 추린 고객 ${L.length.toLocaleString('ko-KR')}명 · 평소 주문 간격보다 <b>${crmSK ? '고른 기준' : '오래 늦어진'}</b> 순이라 맨 위가 가장 많이 늦었어요 · <b>연락 완료로 기록</b>하면 2주 동안 빠져요`;
   else if (crmP === 'week') { const dm = new Map(); L.forEach(c => dm.set(c.main, (dm.get(c.main) || 0) + c.mainQ)); sum += ' · 주문 간격으로 추정한 예상이에요 · 예상일 빠른 순' + (L.length ? ` <button type="button" class="btn sm" id="crm-dmbtn">${crmDm ? '예상 수요 숨기기' : '예상 수요 보기'}</button>` + (crmDm ? '<span class="crm-dm">' + [...dm.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => `<b>${esc(k)} ${v}개</b>`).join(' · ') + '</span>' : '') : ''); }
   if (crmQ.trim()) sum += ` · 검색 ‘${esc(crmQ.trim())}’`;
-  if (crmG) sum = `<button type="button" class="cg-fchip g-${crmG} iczno" data-cgx="1" title="등급 필터 풀기">${CRM_GR[crmG][0]} ${CRM_GR[crmG][1]}${crmGsub ? ' · ' + esc(crmGsubName(crmGsub)) : ''} <i aria-hidden="true">✕</i></button> ` + sum;
+  if (crmG) sum = `<button type="button" class="cg-fchip g-${crmG} iczno" data-cgx="1" title="등급 필터 풀기">${CRM_GR[crmG]}${crmGsub ? ' · ' + esc(crmGsubName(crmGsub)) : ''} <i aria-hidden="true">✕</i></button> ` + sum;
   $('crm-sum').innerHTML = sum;
-  const dateCell = d => { const ago = Math.round((dOf(T) - dOf(d)) / 864e5); return ago <= 1 ? `<b class="lt">${ago === 0 ? '오늘' : '어제'}</b>` : `<b class="lt">${crmDay(d)}</b><small>${ago}일 전</small>`; };
-  const nextCell = d => { const dd = Math.round((dOf(d) - dOf(T)) / 864e5); return `<b class="${dd < 0 ? 'crm-red' : ''}">${dd === 0 ? '오늘' : dd === 1 ? '내일' : dd === -1 ? '어제' : crmDay(d)}</b><small>${dd < -1 ? -dd + '일 지남' : Wk[dOf(d).getDay()] + '요일'}</small>`; };
+  const dateCell = d => `<b class="lt">${crmDayW(d)}</b>`;   /* 날짜는 늘 '12/29(화)' — '오늘 · 어제'로 쓰지 않아요 */
+  const nextCell = d => { const dd = Math.round((dOf(d) - dOf(T)) / 864e5); return `<b class="${dd < 0 ? 'crm-red' : ''}">${crmDayW(d)}</b>${dd < 0 ? `<small>${-dd}일 지남</small>` : ''}`; };
   const H = [[crmP === 'call' ? '고객 · 판단 근거' : '고객 · 지역', ''], [crmP === 'week' ? '예상 품목' : '누적 구매 품목', ''], [crmP === 'week' ? '예상 주문일' : '최근 주문일', crmP === 'week' ? 'next' : 'last'], ['주문 간격', 'cyc'], crmP === 'call' ? ['늦어진 날', 'late'] : ['누적 주문', 'n']];
   const sk = crmSortKey(), sd = crmSortDir();
   const row = (c, fu) => {
-    const why = crmWhy(c, q), chips = (c.gr ? `<span class="cg-chip g-${c.gr}" title="${esc(crmGsubName(c.gs))}">${CRM_GR[c.gr][0]} ${CRM_GR[c.gr][1]}</span>` : '') + (c.tags.includes('거래처') ? '<span class="crm-chip">거래처</span>' : '') + (c.claims.length ? '<span class="crm-chip cl">반품 이력</span>' : '');
-    const sub = fu ? `<small class="crm-fu ${c.fu.d < T ? 'over' : ''}">📌 ${c.fu.d < T ? crmDay(c.fu.d) + ' 약속 · ' + Math.round((dOf(T) - dOf(c.fu.d)) / 864e5) + '일 지남' : '오늘 연락 약속'}${c.fu.t ? ' · ' + esc(c.fu.t) : ''}</small>`
+    const why = crmWhy(c, q), chips = (c.gr ? `<span class="cg-chip g-${c.gr}" title="${esc(crmGsubName(c.gs))}">${CRM_GR[c.gr]}</span>` : '') + (c.tags.includes('거래처') ? '<span class="crm-chip">거래처</span>' : '') + (c.claims.length ? '<span class="crm-chip cl">반품 이력</span>' : '');
+    const sub = fu ? `<small class="crm-fu ${c.fu.d < T ? 'over' : ''}">📌 ${c.fu.d < T ? crmDay(c.fu.d) + ' 약속 · ' + Math.round((dOf(T) - dOf(c.fu.d)) / 864e5) + '일 지남' : crmDayW(c.fu.d) + ' 연락 약속'}${c.fu.t ? ' · ' + esc(c.fu.t) : ''}</small>`
       : crmP === 'call' ? `<small class="crm-why2">평소 ${c.cyc}일 간격 · 마지막 주문 ${c.ago}일 전${c.note ? ' · 📝 ' + esc(c.note.split('\n')[0]) : ''}</small>` : `<small>${esc(c.r || '지역 모름')}</small>`;
     const items = crmP === 'week' ? `${esc(c.main)} <small>${c.mainQ}개쯤</small>` : esc(c.itemsTxt || '–');
     const c3 = crmP === 'week' ? nextCell(c.next) : dateCell(c.last);
     const c4 = c.cyc ? `<b>${c.cyc}일</b>` : '<b class="mu">–</b>';
     const c5 = crmP === 'call' ? (c.cyc && c.late > 0 ? `<b>${c.late}일</b>` : '<b class="mu">–</b>') : `<b>${c.n.toLocaleString('ko-KR')}회</b>`;
-    return `<div class="crm-tr ${c.id === crmSel ? 'sel' : ''}" role="row" data-crmc="${c.id}" tabindex="0"><div class="crm-c1" role="cell"><span class="crm-nm"><b>${esc(c.label)}</b>${chips}</span>${sub}${why ? `<em class="crm-why">${esc(why)}</em>` : ''}</div><div class="crm-c2" role="cell">${items}</div><div class="crm-c3" role="cell">${c3}</div><div class="crm-c4" role="cell">${c4}</div><div class="crm-c5" role="cell">${c5}</div></div>`;
+    return `<div class="crm-tr${c.id === crmSel ? ' sel' : ''} g-${c.gr || 'z'}${crmP === 'all' && c.cyc && c.ago > c.cyc * 1.2 ? ' late' : ''}" role="row" data-crmc="${c.id}" tabindex="0"><div class="crm-c1" role="cell"><span class="crm-nm"><b>${esc(c.label)}</b>${chips}</span>${sub}${why ? `<em class="crm-why">${esc(why)}</em>` : ''}</div>${IT ? IT.cell(c, items) : `<div class="crm-c2" role="cell">${items}</div>`}<div class="crm-c3" role="cell" data-l="${H[2][0]}">${c3}</div><div class="crm-c4" role="cell" data-l="${H[3][0]}">${c4}</div><div class="crm-c5" role="cell" data-l="${H[4][0]}">${c5}</div></div>`;
   };
+  const IT = crmPC() ? crmItems(FU, L, q) : null; if (IT) { FU.splice(0, 1e9, ...IT.FU); L = IT.L; }   /* 컴퓨터: 고른 품목을 산 손님만 (왼쪽 품목 목록) */
   const head = `<div class="crm-tr crm-th" role="row">${H.map(([h, k], i) => `<div class="crm-c${i + 1}" role="columnheader"${k ? ` aria-sort="${k === sk ? (sd > 0 ? 'ascending' : 'descending') : 'none'}"` : ''}>${k ? `<button type="button" data-crmsort="${k}" class="${k === sk ? 'on' : ''}">${h}${k === sk ? `<i>${sd > 0 ? '▲' : '▼'}</i>` : ''}</button>` : h}</div>`).join('')}</div>`;
   const sec = t => `<div class="crm-sec" role="row"><div role="cell">${t}</div></div>`;
   const body = (FU.length ? sec(`📌 연락 약속 ${FU.length}명 · 약속한 날짜 순`) + FU.map(c => row(c, 1)).join('') + (L.length ? sec(`자동으로 추린 고객 · 평소 주문 간격보다 늦은 고객`) : '') : '') + L.slice(0, crmShow).map(c => row(c)).join('');
-  $('crm-list').innerHTML = L.length || FU.length ? `<div class="crm-table" role="table">${head}${body}</div>` + (L.length > crmShow ? `<button class="btn sm crm-morebtn" type="button" id="crm-morebtn">${(L.length - crmShow).toLocaleString('ko-KR')}명 더 보기</button>` : '') : '<p class="crm-none">해당하는 고객이 없어요</p>';
-  if (crmSel && document.body.classList.contains('crm-open')) crmDrawer();
+  const more = L.length > crmShow ? `<button class="btn sm crm-morebtn" type="button" id="crm-morebtn">${(L.length - crmShow).toLocaleString('ko-KR')}명 더 보기</button>` : '';
+  $('crm-list').innerHTML = !L.length && !FU.length ? '<p class="crm-none">해당하는 고객이 없어요</p>' : IT ? IT.box(head, body, more) : `<div class="crm-table" role="table">${head}${body}</div>${more}`;
+  if (crmSel && document.body.classList.contains('crm-open')) { crmDrawer(); crmDock(); }
 }
 function crmDrawer() {
   const D = crmData(), c = D.map.get(crmSel), el = $('crm-drawer'); if (!c) { crmCloseD(); return; }
   const T = D.today, months = []; for (let i = 11; i >= 0; i--) months.push(ymOf(new Date(dOf(T).getFullYear(), dOf(T).getMonth() - i, 1)));
   const cal = months.map(m => `<div class="mo">${[0, 1, 2, 3].map(w => { const k = c.orders.filter(o => o.d.startsWith(m) && Math.min(3, Math.floor((Number(o.d.slice(8)) - 1) / 8)) === w).length; return `<i class="${k ? 'h' + Math.min(3, k) : ''}"></i>`; }).join('')}<small>${Number(m.slice(5))}</small></div>`).join('');
   const late = c.cyc && c.ago > c.cyc ? ` <span class="crm-red">(평소보다 ${c.ago - c.cyc}일 늦음)</span>` : c.cyc ? ' (평소대로예요)' : '';
-  const sent = (c.cyc ? `보통 <b>${c.cyc}일마다</b> ` : '지금까지 <b>한 번</b> ') + (c.main ? `<b>${esc(c.main)} ${c.mainQ}개</b>${c.cyc ? '씩' : ''} ` : '') + `사는 ${c.tags.includes('거래처') ? '거래처' : '고객'}이에요. 마지막 주문은 <b>${crmAgoTxt(c.ago)}</b>${late}.` + (c.claims.length ? `<br><span class="crm-red">⚠ 반품 · 취소 이력 ${c.claims.length}건 — 포장 · 상태를 한 번 더 챙겨요.</span>` : '') + (c.note ? `<br><span class="cd-note">📝 ${esc(c.note)}</span>` : '');
+  const sent = (c.cyc ? `보통 <b>${c.cyc}일마다</b> ` : '지금까지 <b>한 번</b> ') + (c.main ? `<b>${esc(c.main)} ${c.mainQ}개</b>${c.cyc ? '씩' : ''} ` : '') + `사는 ${c.tags.includes('거래처') ? '거래처' : '고객'}이에요. 마지막 주문은 <b class="nw">${crmDayK(c.last)}</b>${late}.` + (c.claims.length ? `<br><span class="crm-red">⚠ 반품 · 취소 이력 ${c.claims.length}건 — 포장 · 상태를 한 번 더 챙겨요.</span>` : '') + (c.note ? `<br><span class="cd-note">📝 ${esc(c.note)}</span>` : '');
   const alias = mallAliasFn(), opt = o => String(o || '').split(/\s*[,/]\s*|\n/).map(x => x.replace(/^[^=:]{1,20}[=:]\s*/, '').trim()).filter(Boolean).join(' · ');
   const SPEC = /(\d+(?:\.\d+)?\s*(?:kg|g|ml|L|잎|송이|개입|개|팩|봉|묶음|단|줄기|cm))/i;
   const it3 = o => (o.it || []).map(x => { const op = opt(x[1]), m = op ? null : String(x[0]).match(SPEC), nm = alias(x[0]), sp = op || (m ? m[1].replace(/\s+/g, '') : '');
     return { nm: sp || nm === x[0] ? nm : x[0], raw: x[0], op: sp, q: x[2] }; });
   const ords = c.orders.slice().sort((a, b) => b.d.localeCompare(a.d) || String(b.i).localeCompare(String(a.i))), last = ords[0];
-  const dayK = d => Number(d.slice(5, 7)) + '월 ' + Number(d.slice(8)) + '일' + (d.slice(0, 4) !== T.slice(0, 4) ? ' (' + d.slice(0, 4) + ')' : '');
   const its = L => `<div class="cd-its">${L.map(x => `<div><span class="nm"><b>${esc(x.nm)}</b>${x.op ? `<small>${esc(x.op)}</small>` : ''}</span><b class="q">× ${x.q}</b></div>`).join('')}</div>`;
   const raws = L => L.some(x => x.raw !== x.nm) ? `<details class="cd-raw"><summary>원래 상품명 보기</summary><ul>${L.map(x => `<li>${esc(x.raw)}${x.op ? ' <small>/ ' + esc(x.op) + '</small>' : ''}</li>`).join('')}</ul></details>` : '';
   const lastL = last ? it3(last) : [];
-  const lastH = last ? `<div class="cd-last"><div class="cd-lh"><b>${dayK(last.d)} 주문</b><span>${esc(CRM_CHN[mallChOf(last)])} · ${crmAgoTxt(Math.round((dOf(T) - dOf(last.d)) / 864e5))}</span></div>${its(lastL)}${raws(lastL)}</div>` : '';
+  const lastH = last ? `<div class="cd-last"><div class="cd-lh"><b>${crmDayK(last.d)} 주문</b><span>${esc(CRM_CHN[mallChOf(last)])}</span></div>${its(lastL)}${raws(lastL)}</div>` : '';
   const ev = ords.slice(1).map(o => ({ d: o.d, o })).concat(c.claims.map(x => ({ d: x.day, x }))).sort((a, b) => b.d.localeCompare(a.d));
   const prevH = ev.slice(0, crmMoreO ? 80 : 6).map(e => { if (e.x) { const x = e.x; return `<div class="cd-pc"><small>${crmDay(e.d)}</small><span><b>${esc(x.ctype || '클레임')}</b> ${esc(x.item || '')} <small>${esc(String(x.text || '').split(' · 주문')[0])}</small></span></div>`; }
     const L = it3(e.o), s1 = L.slice(0, 2).map(x => esc(x.nm) + (x.op ? ' ' + esc(x.op) : '') + '×' + x.q).join(', ') + (L.length > 2 ? ` 외 ${L.length - 2}종` : '');
     return `<details class="cd-po"><summary><small>${crmDay(e.d)}</small><span>${s1}</span><em>${esc(CRM_CHN[mallChOf(e.o)])}</em></summary>${its(L)}<p class="cd-rawl">${L.map(x => esc(x.raw)).join(' · ')}</p></details>`; }).join('');
   const W = crmWho[c.id], D0 = crmDocGet(), my = D0.tags[c.id] || [], TAGS = ['거래처', '식당·카페', '도매', '상태 예민', '포장 꼼꼼히', '정기 주문'], fu = c.fu;
   const ctxCall = crmP === 'call', T2 = isoDate(new Date()), doneT = c.calledAt && c.called === T2 ? c.calledAt : null;
-  const doneTxt = c.called ? (c.called === T2 ? '오늘' + (doneT ? ' ' + new Date(doneT).toTimeString().slice(0, 5) : '') : crmDay(c.called)) + ' 연락 완료' + ((crmDocGet().calledBy || {})[c.id] ? ' · ' + esc(crmDocGet().calledBy[c.id]) : '') : '';
-  const reason = fu ? `📌 ${fu.d < T2 ? crmDay(fu.d) + ' 연락 약속 · ' + Math.round((dOf(T2) - dOf(fu.d)) / 864e5) + '일 지남' : fu.d === T2 ? '오늘 연락 약속' : crmDay(fu.d) + ' 연락 약속'}${fu.t ? ' · ' + esc(fu.t) : ''}` : c.cyc ? `평소 ${c.cyc}일 간격 · 마지막 주문 ${c.ago}일 전` : `마지막 주문 ${c.ago}일 전`;
+  const doneTxt = c.called ? (c.called === T2 ? crmDayW(c.called) + (doneT ? ' ' + new Date(doneT).toTimeString().slice(0, 5) : '') : crmDay(c.called)) + ' 연락 완료' + ((crmDocGet().calledBy || {})[c.id] ? ' · ' + esc(crmDocGet().calledBy[c.id]) : '') : '';
+  const reason = fu ? `📌 ${fu.d < T2 ? crmDay(fu.d) + ' 연락 약속 · ' + Math.round((dOf(T2) - dOf(fu.d)) / 864e5) + '일 지남' : crmDay(fu.d) + ' 연락 약속'}${fu.t ? ' · ' + esc(fu.t) : ''}` : c.cyc ? `평소 ${c.cyc}일 간격 · 마지막 주문 ${c.ago}일 전` : `마지막 주문 ${c.ago}일 전`;
   const doneBtn = `<button class="btn ${c.called ? '' : 'pri'} sm cd-done" type="button" data-crmcalled="${c.id}" title="${c.called ? '다시 누르면 기록을 취소해요' : '연락을 마쳤다고 기록해요 (전화가 걸리지는 않아요)'}">${c.called ? '✓ ' + doneTxt : '연락 완료로 기록'}</button>`;
   const reasonH = `<div class="cd-reason ${fu && fu.d < T2 ? 'over' : ''}"><span>${reason}</span>${doneBtn}</div>`;
   const fuH = `<h3><span>연락 약속</span><small>정한 날부터 재주문 확인 맨 위에 나와요</small></h3><div class="cd-fu"><input type="date" id="crm-fud" value="${fu ? esc(fu.d) : ''}" aria-label="연락할 날짜"><input id="crm-fut" maxlength="40" placeholder="무엇을 (예: 다음 주 비올라 입고 알려 주기)" value="${fu ? esc(fu.t || '') : ''}"><button class="btn sm" type="button" data-crmfu="${c.id}">${fu ? '바꾸기' : '약속 저장'}</button>${fu ? `<button class="btn sm" type="button" data-crmfux="${c.id}">지우기</button>` : ''}</div>`;
@@ -15140,9 +15164,48 @@ function crmDrawer() {
     ${ctxCall ? '' : fuH + noteH}
     <div class="cd-who">${W ? (W.err ? `<span class="crm-red">${esc(W.err)}</span>` : `<b>${esc(W.phone)}</b><br><small>${esc(W.address)}</small><br><small>🔒 창을 닫으면 사라지고 저장하지 않아요</small>`) : ''}</div>
     <div class="cd-acts">${ctxCall ? '' : doneBtn}${W ? '' : `<button class="btn" type="button" data-crmwho="${c.id}">연락처 · 주소 보기</button>`}</div>`;
+  if (crmPC()) crmParts();
 }
-function crmOpenD(id) { if (crmSel !== id) crmMoreO = false; crmSel = id; document.body.classList.add('crm-open'); crmDrawer(); $('crm-drawer').scrollTop = 0; document.querySelectorAll('.crm-tr[data-crmc]').forEach(r => r.classList.toggle('sel', r.dataset.crmc === id)); }
-function crmCloseD() { document.body.classList.remove('crm-open'); const r = document.querySelector('.crm-tr[data-crmc="' + crmSel + '"]'); if (r) try { r.focus({ preventScroll: true }); } catch (e) {} }
+function crmOpenD(id) { const pc = crmPC(); if (pc && crmSel === id && document.body.classList.contains('crm-dk')) return crmCloseD(); if (crmSel !== id) crmMoreO = false; crmUndock(); crmSel = id; document.body.classList.add('crm-open'); crmDrawer(); $('crm-drawer').scrollTop = 0; crmRows().forEach(r => r.classList.toggle('sel', r.dataset.crmc === id)); if (pc) crmDock(true); }
+function crmCloseD() { const r = crmRows().find(x => x.dataset.crmc === crmSel); crmUndock(); document.body.classList.remove('crm-open'); if (r) try { r.focus({ preventScroll: true }); } catch (e) {} }
+const crmRows = () => [...document.querySelectorAll('#crm-list .crm-tr[data-crmc]')];
+/* ---- 등급 · 고객 컴퓨터 화면 (사용자 요청 2026-12-29: 위쪽 = 손님 : 매출 띠, 아래 = 품목별 손님 목록 · 768px 이상만) ---- */
+const crmPC = () => window.innerWidth >= 768;
+let crmIt = null, crmItQ = null, crmItK = '';   /* 고른 품목: null = 가장 많이 사는 품목 · '' = 모든 품목 · crmItQ = 찾는 동안 · 이번 주 예상 · 재주문 확인에서 고른 것(놓치는 손님이 없게 처음엔 모든 품목) */
+function crmBand(D, K, R) {
+  const G = CRM_G4, tn = G.reduce((a, g) => a + R.num[g], 0) || 1, ta = R.tot || 1, pct = g => Math.round(R.amt[g] / ta * 100), ag = G.reduce((a, g) => a + R.amt[g], 0) || 1, bw = ($('cg-band').clientWidth || 900) - 92, fit = (f, s) => f * bw > [...s].reduce((a, c) => a + (c > '\u00ff' ? 13.5 : 8.5), 12) ? s : ''; let x = 0, y = 0;
+  const pr = g => `aria-pressed="${crmG === g}"`, dim = g => crmG && crmG !== g ? ' dim' : '';
+  const seg = (f, t) => G.map(g => `<button type="button" class="g-${g}${dim(g)} iczno" style="flex:${Math.max(f(g), .001)} 1 0" data-cgg="${g}" title="${CRM_GR[g]}" aria-label="${CRM_GR[g]}">${fit(f(g), t(g))}</button>`).join('');
+  const fl = G.map(g => { const a = R.num[g] / tn * 1000, c = R.amt[g] / ag * 1000, p = `<path class="g-${g}${dim(g)}" d="M${x} 0H${x + a}L${y + c} 34H${y}Z"/>`; x += a; y += c; return p; }).join('');
+  $('cg-band').innerHTML = `<div class="g5b"><span>손님</span><div>${seg(g => R.num[g] / tn, g => `${CRM_GR[g]} ${crmN(R.num[g])}명`)}</div><span></span><svg class="g5f" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true">${fl}</svg><span>매출</span><div>${seg(g => R.amt[g] / ag, g => `${CRM_GR[g]} ${pct(g)}%`)}</div></div>
+    <div class="g5g">${G.map(g => `<div class="g5c g-${g}"><button type="button" class="g5h iczno" data-cgg="${g}" ${pr(g)}><b><span>${CRM_GR[g]}</span><span class="gnum">${crmN(R.num[g])}명 · ${pct(g)}%</span></b><small>${crmGdesc(K, g)}</small><small>1명 평균 ${R.num[g] ? crmN(Math.round(R.amt[g] / R.num[g] / 1000) / 10) : 0}만원</small></button>${CRM_GSUB[g].map(([k, l]) => `<button type="button" class="g5s${crmGsub === k ? ' on' : ''} iczno" data-cgs="${g}:${k}"><span>${esc(l)}</span><span class="gnum">${crmN(R.cnt[g][k])}명</span></button>`).join('')}</div>`).join('')}</div>
+    <div class="g5z"><button type="button" class="${crmG ? '' : 'on'} iczno" data-cgx="1" aria-pressed="${!crmG}">전체 손님 <b class="gnum">${crmN(D.list.length)}명</b></button><button type="button" class="${crmG === 'z' ? 'on' : ''} iczno" data-cgg="z" ${pr('z')}>쉬는 손님 <b class="gnum">${crmN(R.sleep)}명</b> <small>${crmGdesc(K, 'z')}</small></button></div>`;
+}
+function crmItems(FU, L, q) {   /* 품목마다 산 손님 수 → 왼쪽 목록 · 고른 품목을 산 손님만 (많이 산 순) */
+  const cn = new Map(), all = FU.concat(L); all.forEach(c => c.items.forEach((v, k) => cn.set(k, (cn.get(k) || 0) + 1))); const I = [...cn].sort((a, b) => b[1] - a[1]); const all0 = !!q || crmP !== 'all', ky = (q ? 'q' : '') + crmP; if (crmItK !== ky) { crmItK = ky; crmItQ = null; }
+  let it = all0 ? crmItQ || '' : crmIt === null ? (I[0] || [''])[0] : crmIt; if (it && !cn.has(it)) it = all0 || !I[0] ? '' : I[0][0];
+  const own = !crmSK && crmP === 'all' && !!it, has = c => !it || c.items.has(it), F = FU.filter(has), S = L.filter(has); if (own) S.sort((a, b) => b.items.get(it) - a.items.get(it));
+  const mx = (I[0] || [0, 1])[1], bt = (k, t, n) => `<button type="button" class="iczno${k === it ? ' on' : ''}" data-crmit="${esc(k)}" aria-pressed="${k === it}"><span>${esc(t)}</span><span class="n gnum">${crmN(n)}명</span><u><i style="width:${n / (k ? mx : all.length) * 100}%"></i></u></button>`;
+  const cell = (c, items) => `<div class="x-q" role="cell">${it ? `<b>${crmN(c.items.get(it))}개</b><small>마지막 ${c.ilast.get(it) ? crmDayW(c.ilast.get(it)) : '–'}</small>` : `<span>${items}</span>`}</div>`;
+  const box = (head, body, more) => `<div class="g8"><div class="g8i">${bt('', '모든 품목', all.length)}${I.map(([k, n]) => bt(k, k, n)).join('')}</div><div class="g8r"><div class="g8t"><div><b>${esc(it || '모든 품목')}</b><small>산 손님 ${crmN(F.length + S.length)}명${it ? ` · 모두 ${crmN(F.concat(S).reduce((a, c) => a + c.items.get(it), 0))}개` : ''}</small></div><div class="xh${own ? ' own' : ''}">${head}</div></div><div class="crm-table" role="table">${body}</div>${more}</div></div>`;
+  return { FU: F, L: S, cell, box };
+}
+/* 손님 정보: 목록 오른쪽 자리에 진짜 칸(#crm-drawer)을 옮겨 넣어요. 목록에 없는 손님(챙길 손님 · AI 찾기에서 열 때)은 예전처럼 옆 창 */
+function crmUndock() { const d = $('crm-drawer'), k = d && d.closest('.gdk'); document.body.classList.remove('crm-dk'); if (!k) return; const g8 = k.closest('.g8'); $('crm-scrim').after(d); k.remove(); if (g8) g8.classList.remove('det'); crmRows().forEach(x => x.classList.remove('sel')); }
+function crmDock(go) {
+  crmUndock(); if (!crmPC() || !document.body.classList.contains('crm-open') || $('v-crm').dataset.cur !== 'grade' || crmView === 'map') return; const g8 = document.querySelector('#crm-list .g8'), R = crmRows(), i = R.findIndex(x => x.dataset.crmc === crmSel); if (!g8 || i < 0) return;
+  const k = document.createElement('div'); k.className = 'gdk g-' + ((crmData().map.get(crmSel) || {}).gr || 'z'); k.innerHTML = `<div class="x-nav"><button type="button" class="btn sm iczno" data-crmclose>목록으로</button><span class="gnum">${i + 1} / ${R.length}</span><button type="button" class="btn sm iczno" data-crmmv="-1" ${i ? '' : 'disabled'}>이전 손님</button><button type="button" class="btn sm iczno" data-crmmv="1" ${i < R.length - 1 ? '' : 'disabled'}>다음 손님</button></div>`; k.append($('crm-drawer')); g8.querySelector('.g8r').append(k); g8.classList.add('det'); document.body.classList.add('crm-dk'); R[i].classList.add('sel');
+  if (go) setTimeout(() => { const t = g8.getBoundingClientRect().top; if (t < 60 || t > window.innerHeight * .5) window.scrollTo({ top: window.scrollY + t - 92, behavior: 'smooth' }); }, 30);
+}
+function crmParts() {   /* 손님 정보를 칸으로 나눠요 (내용 · 버튼은 그대로) */
+  const d = $('crm-drawer'), hd = d.querySelector('.cd-h'); if (!hd) return; const box = document.createElement('div'), S = {}; box.className = 'cdqs'; let cur = null; const sec = k => S[k] || (S[k] = Object.assign(document.createElement('div'), { className: 'cdq s-' + k }));
+  [...d.children].forEach(x => { if (x === hd) return; const c = x.classList, t = x.tagName === 'H3' ? x.textContent.trim() : '', k = c.contains('cd-reason') || c.contains('cd-sent') ? 'sum' : c.contains('cd-last') ? 'last' : c.contains('cd-who') || c.contains('cd-acts') ? 'act' : /^이전/.test(t) ? 'prev' : /^자주/.test(t) ? 'items' : /^최근 12/.test(t) ? 'cal' : /^태그/.test(t) ? 'tag' : /^연락/.test(t) ? 'fu' : /^메모/.test(t) ? 'note' : ''; if (k) cur = sec(k); (cur || sec('sum')).append(x); });
+  ['sum', 'last', 'prev', 'items', 'cal', 'tag', 'fu', 'note', 'act'].forEach(k => S[k] && box.append(S[k])); d.append(box); if (S.act) S.act.insertAdjacentHTML('afterbegin', '<h3>연락</h3>');
+}
+{ let p0 = null; window.addEventListener('resize', () => { const p = crmPC(); if (p0 === null) p0 = !p; if (p === p0) return; p0 = p; crmUndock(); if ($('cg-band') && !$('v-crm').classList.contains('hidden')) crmRender(); }); }
+document.addEventListener('click', e => { const t = e.target; if (!t.closest) return; let x;
+  if ((x = t.closest('[data-crmit]'))) { document.body.classList.remove('crm-open'); if (crmQ.trim() || crmP !== 'all') crmItQ = x.dataset.crmit; else crmIt = x.dataset.crmit; crmShow = 120; crmRender(); return; }
+  if ((x = t.closest('[data-crmmv]'))) { const R = crmRows(), n = R[R.findIndex(r => r.dataset.crmc === crmSel) + +x.dataset.crmmv]; if (n) crmOpenD(n.dataset.crmc); } });
 
 function crmCurList() { const D = crmData(), q = crmQ.trim().toLowerCase().replace(/\s+/g, ''), P = CRM_P.find(x => x[0] === crmP) || CRM_P[0]; const L = crmSort(crmFiltered(D, q));
   return { D, L, P: crmF ? [P[0], P[1] + ' · ' + CRM_F.find(f => f[0] === crmF)[1]] : P }; }
@@ -15583,7 +15646,7 @@ function csdFindRes() {
   if (dg.length) L = L.slice().sort((a, b) => b.last.localeCompare(a.last) || b.n - a.n);
   if (!L.length) return `<div class="csd-nf"><b>이 번호로 한 주문이 없어요</b><span>${dg ? '끝 4자리 ' + esc(dg.slice(-4)) : esc(q)} · 처음 연락했거나 받는 분 번호가 달라요 · 이름으로도 찾아 보세요</span></div>`;
   const pk = L.find(c => c.id === csdPk) || (L.length === 1 ? L[0] : null);
-  const gb = c => c.gr ? `<span class="csd-gb g-${c.gr}">${CRM_GR[c.gr][0]} ${CRM_GR[c.gr][1]}</span>` : '<span class="csd-gb g-z">💤 쉬는 손님</span>';
+  const gb = c => c.gr ? `<span class="csd-gb g-${c.gr}">${CRM_GR[c.gr]}</span>` : '<span class="csd-gb g-z">💤 쉬는 손님</span>';
   const cand = L.length > 1 ? `<p class="csd-fh">${dg.length >= 4 ? '끝 4자리가 같은 손님' : '찾은 손님'} <b>${L.length}명</b> · 지역 · 최근 주문으로 골라 주세요</p><div class="csd-cl">${L.slice(0, 8).map(c => `<button type="button" class="csd-cd${pk && pk.id === c.id ? ' on' : ''}" data-csdpk="${esc(c.id)}">${gb(c)}<b>${dg ? esc(c.label) : h5Hilite(c.label, q)}</b><small>${esc(c.r || '지역 모름')} · 주문 ${c.n}번 · 마지막 ${crmDay(c.last)}${c.main ? ' · ' + esc(c.main) : ''}</small></button>`).join('')}</div>${L.length > 8 ? `<p class="csd-mute">그 밖에 ${L.length - 8}명 · 번호를 더 넣으면 줄어들어요</p>` : ''}` : '';
   return cand + (pk ? csdCrmCard(pk, gb) : '');
 }
@@ -15613,7 +15676,7 @@ const CSD_KT_MAX = 50, CSD_KT_TPL = [['배송 안내', '안녕하세요 허브�
 function csdKtRooms() { let cs = []; try { if (crmReady && crmMem.size) { const D = crmData(); try { crmGrade(D, crmGd || crmGcfg()); } catch (e) {} cs = D.filter(c => c.label && c.n > 1).slice(0, 2); } } catch (e) {}
   const R = [{ id: 'r1', n: '허브농원 카페', w: 'biz' }].concat(cs.map((c, i) => ({ id: 'c' + i, n: c.label, w: 'crm', c })), [{ id: 'r2', n: '그린샐러드', w: 'biz', dup: 2 }, { id: 'r3', n: '그린샐러드', w: 'biz', dup: 2, sub: '사장님 개인' }, { id: 'r4', n: '정*희', w: 'none' }, { id: 'me', n: '나와의 채팅', w: 'me' }]);
   if (!cs.length) R.splice(1, 0, { id: 'c0', n: '김*수', w: 'crm', fake: ['🌿 단골', 6, '11/30'] }); return R; }
-const csdKtGr = c => c.gr && CRM_GR[c.gr] ? CRM_GR[c.gr][0] + ' ' + CRM_GR[c.gr][1] : '💤 쉬는 손님';
+const csdKtGr = c => c.gr && CRM_GR[c.gr] ? CRM_GR[c.gr] : '쉬는 손님';
 function csdKtWho(r) { if (r.w === 'biz') return `<span class="ktx-w b">🏪 거래처${r.sub ? ' · ' + esc(r.sub) : ''}</span>`; if (r.w === 'me') return '<span class="ktx-w m">시험용</span>';
   if (r.w === 'crm') return `<span class="ktx-w c">${r.c ? csdKtGr(r.c) + ' · 주문 ' + r.c.n + '번' : esc(r.fake[0]) + ' · 주문 ' + r.fake[1] + '번'}</span>`; return '<span class="ktx-w n">못 찾음</span>'; }
 function csdKtBox() { if (!csdKtO) return ''; const mob = matchMedia('(max-width:999px)').matches;
@@ -17711,7 +17774,7 @@ function anaCustX(L, R) { const D = anaData(), CD = crmData(); try { crmGrade(CD
   const cOf = new Map(); L.forEach(c => c.orders.forEach(o => cOf.set(o.i, c))); const inR = o => o.d >= anaFrom && o.d <= anaTo, today = isoDate(new Date()), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
   const card = (t, sub, body) => `<section class="ana-px"><div class="ana-pxh"><h3>${t}</h3><span>${sub}</span></div>${body}</section>`;
   // 2) 등급별 매출 (지금 등급 기준)
-  const G = {}; ANA_GR.forEach(([k]) => G[k] = { c: new Set(), g: 0, n: 0 }); const MS = new Map();
+  const G = {}; ANA_GR.forEach(r => { const k = r[0]; r[1] = CRM_GR[k]; G[k] = { c: new Set(), g: 0, n: 0 } }); const MS = new Map();
   D.orders.forEach(o => { if (!inR(o) || o.x) return; const c = cOf.get(o.i), k = c ? (c.gr || 'z') : 'z', v = R.byO.get(o.i) || 0; G[k].c.add(c ? c.id : o.i); G[k].g += v; G[k].n++; const ym = o.d.slice(0, 7); if (!MS.has(ym)) MS.set(ym, {}); MS.get(ym)[k] = (MS.get(ym)[k] || 0) + v; });
   const gt = ANA_GR.reduce((a, [k]) => a + G[k].g, 0), mths = [...MS.keys()].sort().slice(-12), mm = Math.max(1, ...mths.map(m => ANA_GR.reduce((a, [k]) => a + (MS.get(m)[k] || 0), 0)));
   const p2 = card('등급별 매출', '지금 등급 기준 · 판매가', gt ? `<div class="ana-stk">${ANA_GR.map(([k, l, col]) => G[k].g ? `<i style="width:${G[k].g / gt * 100}%;background:${col}" title="${l} ${pct(G[k].g, gt)}%"></i>` : '').join('')}</div>
@@ -20158,6 +20221,8 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-29', items: [
+    { tab: 'crm', t: '등급 기준을 자세히 고쳐요', d: '고객 관리 › 등급 · 고객에서 연필을 누르면 돼요. 등급마다 이름, 보는 기간, 조건(주문 횟수 · 산 금액 · 한 번 금액 · 주문 간격 · 마지막 주문)을 따로 정해요. 저장하기 전에 등급마다 몇 명이 되는지, 누가 어디로 바뀌는지 먼저 보여요.', q: '등급 기준' },
+    { tab: 'crm', t: '손님을 품목별로 봐요', d: '등급 · 고객 화면이 바뀌었어요. 위에는 손님 수와 매출이 띠로 나란히 나와요. 아래에서 품목을 고르면 그 품목을 많이 산 손님부터 나와요. 손님을 누르면 그 자리에서 주문 기록 · 메모 · 연락 약속을 보고, [이전 손님] · [다음 손님]으로 넘겨요.', q: '등급 · 고객' },
     { tab: 'issue', t: '재배송을 날짜까지 정해 예약해요', d: '이슈에서 [재배송]을 누르면 개수와 보낼 날을 골라요. 누르면 재고에서 그만큼 빠지고, 그날 주문 엑셀 맨 윗줄에 저절로 들어가요. 그날 홈 화면 맨 위에도 알려 줘요. 날짜 바꾸기 · 예약 취소도 돼요. 송장번호가 이미 있으면 예전처럼 적을 수 있어요.', q: '재배송' },
     { tab: 'issue', t: '이슈를 종류마다 칸으로 나눠 봐요', d: '컴퓨터 이슈 화면이 바뀌었어요. 위 탭에서 카페24 이슈와 품목 이슈를 골라 봐요. 카페24 이슈는 취소 · 반품 · 교환 · 택배 사고가 색 칸 네 개로 나와요. 탭 바로 아래 [택배 사고] · [이슈 추가]로 바로 적어요. 이슈를 누르면 바로 위에 작은 카드로 펼쳐져서 처리해요. 처리한 이슈는 칸 맨 아래에 모여 있고, 언제 들어왔는지는 날짜로 보여요.', q: '이슈 관리' },
     { tab: 'stock', t: '재고 알람을 품목마다 켜고 꺼요', d: '재고 화면의 종을 누르면 품목마다 수량 옆에 스위치가 있어요. 끄면 적어 둔 수량은 그대로 두고 그 품목만 안 울려요. 켜고 끈 것은 모든 기기에 같이 바뀌어요.', q: '재고 알람' },
@@ -20409,9 +20474,9 @@ const HP_TOUR = {
     ['#isv-li', '품목 이슈', '직접 적은 품목 이슈예요. 최근 것부터 보여요'],
     ['#isv-new', '직접 적기', '카페24 이슈 탭에서는 [택배 사고]를, 품목 이슈 탭에서는 [이슈 추가]를 눌러 적어요']],
   crm: [['nav.subtabs[data-subfor=crm]', '고객 작은 메뉴', '등급 · 고객 · 챙길 손님 · 거래처를 골라요 (AI 고객상담은 AI 비서 탭에 있어요)'],
-    ['#crm-board', '등급 보드', '등급 카드를 누르면 아래 손님 목록이 걸러져요'],
+    ['#cg-band', '등급 보드', '손님 수와 매출을 나란히 봐요. 등급이나 아래 이름을 누르면 손님 목록이 걸러져요'], ['#cg-editb', '등급 기준 고치기', '등급 이름 · 조건 · 숫자를 바꿔요. 저장하기 전에 누가 바뀌는지 먼저 보여요'],
     ['#crm-q', '손님 찾기', '이름 · 번호 일부만 쳐도 찾아요'],
-    ['#crm-list', '손님 목록', '손님을 누르면 주문 기록 · 메모 · 연락 약속을 봐요']],
+    ['#crm-list', '손님 목록', '왼쪽에서 품목을 고르면 그 품목을 산 손님이 나와요. 손님을 누르면 주문 기록 · 메모 · 연락 약속을 봐요']],
   hist: [['#stgrp', '통계 묶음', '[기록] [분석] [시장]을 골라요'],
     ['nav.subtabs[data-subfor=hist]', '기록 작은 메뉴', '월간 보고서 · 날짜별 기록 등을 골라요'],
     ['#hdbar', '날짜 띠', '‹ › 로 날짜를 옮기고, 아래 접는 칸을 눌러 열어요']],
@@ -24621,6 +24686,69 @@ body.mbx-on #issModal.iss-m .iss-ord:has(.iss-cord){padding:0;background:none}bo
 body.mbx-on #issModal.iss-m .iss-rw:not(.hidden){order:7;padding:0;border:0}
 body.mbx-on #issModal.iss-m .iss-form{order:8}body.mbx-on #issModal.iss-m .iss-form textarea{height:74px;min-height:74px}
 </style>
+<style id="cgx-css">
+/* 고객 관리 › 등급 · 고객 (사용자 요청 2026-12-29) */
+#cg-edit:has(.gEh){background:var(--card);border:1px solid var(--line2,#cfd4da);border-radius:14px;padding:0;gap:0;overflow:clip;container-type:inline-size}
+#cg-edit .g-v{--c:var(--gv);--b:var(--gvb)}#cg-edit .g-f{--c:var(--gf);--b:var(--gfb)}#cg-edit .g-n{--c:var(--gn);--b:var(--gnb)}#cg-edit .g-b{--c:var(--gb);--b:var(--gbb)}#cg-edit .g-z{--c:var(--mute);--b:var(--soft)}
+.gEh{display:flex;align-items:center;gap:8px;padding:12px 16px}.gEh b{font-size:16px;white-space:nowrap}.gEh span{flex:1}
+.gEt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
+#cg-edit .gEt button{font:inherit;border:0;border-left:1px solid var(--line);background:none;color:var(--ink);padding:9px 14px;text-align:left;cursor:pointer;min-width:0;border-radius:0;min-height:0;border-top:3px solid transparent;box-shadow:none}#cg-edit .gEt button:first-child{border-left:0}#cg-edit .gEt button.on{background:var(--card);border-top-color:var(--c)}.gEt b{display:block;font-size:14px;color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gEt span{font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cg-edit i.p,#cg-edit i.m{font-style:normal;font-size:12.5px;font-weight:700}#cg-edit i.p{color:var(--gf)}#cg-edit i.m{color:#c2475a}html.dark #cg-edit i.m{color:#f0a3b1}
+.gEb{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.gEq{padding:16px 18px;min-width:0;display:flex;flex-direction:column;gap:12px}.gEq+.gEq{border-left:1px solid var(--line)}.gEq h4{margin:0;font-size:14px}.gEq h4 small{font-weight:500;color:var(--mute);font-size:12.5px;margin-left:8px}
+.gEo{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;font-size:14px}.gEo>span:first-child:not(.gEs,.gEx){min-width:92px;font-weight:600}.gEp{margin:0;font-size:13.5px;color:var(--mute)}
+.gEs{display:inline-flex;border:1px solid var(--line2,#cfd4da);border-radius:9px;overflow:clip}#cg-edit .gEs button{font:inherit;font-size:13px;font-weight:600;border:0;border-left:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 11px;height:34px;min-height:0;cursor:pointer;white-space:nowrap;border-radius:0;box-shadow:none}#cg-edit .gEs button:first-child{border-left:0}#cg-edit .gEs button.on{background:var(--c);color:var(--card)}
+.gEc{border:1px solid var(--line);border-radius:10px;overflow:clip}.gEr{display:grid;grid-template-columns:minmax(0,1fr) auto 62px 84px;gap:10px;align-items:center;padding:7px 12px;border-top:1px solid var(--line);font-size:14px}.gEr:first-child{border-top:0}.gEr label{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:600;min-width:0;min-height:34px}.gEr label input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--c);flex:none}.gEr em,.gEx{font-style:normal;white-space:nowrap}.gEr small{font-size:12.5px;color:var(--mute);text-align:right;white-space:nowrap}
+.gEr.off{background:var(--soft)}.gEr.off label{color:var(--mute);font-weight:500}.gEr.off :is(.gEn,em,small){opacity:.45}
+.gEn{display:inline-flex;align-items:center;border:1px solid var(--line2,#cfd4da);border-radius:9px;overflow:clip;background:var(--card);height:34px}#cg-edit .gEn button{width:28px;height:32px;min-height:0;min-width:0;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--ink);border-radius:0;box-shadow:none}#cg-edit .gEn button:hover{background:var(--soft)}.gEn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#cg-edit .gEn input{width:46px;height:32px;min-height:0;border:0;border-radius:0;background:none;text-align:center;font:inherit;font-size:15px;font-weight:700;color:var(--ink);padding:0;margin:0;appearance:textfield;-moz-appearance:textfield;box-shadow:none}.gEn input::-webkit-inner-spin-button{appearance:none;margin:0}.gEn:focus-within{outline:2px solid var(--c);outline-offset:1px}#cg-edit .gEn input:focus{outline:0}
+#cg-edit .gEnm{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line2,#cfd4da);border-radius:9px;height:34px;min-height:0;padding:0 10px;width:190px;min-width:0;max-width:100%}
+.gEu{border:1px solid var(--line);border-radius:10px;overflow:clip}.gEv{padding:10px 12px;border-top:1px solid var(--line)}.gEv:first-child{border-top:0}.gEvh{display:flex;justify-content:space-between;align-items:center;gap:10px}.gEvh small{font-size:14px;font-weight:700;white-space:nowrap}.gEl{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:13.5px}.gEl>i{font-style:normal;color:var(--mute);font-size:13px}.gEx{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.gEw{margin:0;font-size:13.5px;font-weight:700;color:#c2475a}html.dark .gEw{color:#f0a3b1}
+.gEd{border-top:1px solid var(--line);background:var(--soft);padding:12px 18px;font-size:13.5px}.gEd>b{font-size:14.5px}.gEd>small{margin-left:10px;color:var(--mute);font-size:13px}.gEm{display:grid;grid-template-columns:210px 50px minmax(0,1fr);gap:10px;padding:6px 0 0;align-items:baseline}.gEm span{white-space:nowrap}.gEm>b{text-align:right}.gEm small{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cg-edit .gdot{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:5px}
+@container(max-width:860px){.gEb{grid-template-columns:minmax(0,1fr)}.gEq+.gEq{border-left:0;border-top:1px solid var(--line)}}
+@container(max-width:560px){.gEh{padding:10px 12px;flex-wrap:wrap}.gEh b{flex:1 0 100%}.gEh span{display:none}#cg-edit .gEh button{flex:1;padding:0 6px}.gEx{white-space:normal;flex-wrap:wrap}.gEx span{white-space:nowrap}.gEt{grid-template-columns:repeat(6,minmax(0,1fr))}.gEt button{grid-column:span 2}.gEt button:nth-child(n+4){grid-column:span 3;border-top-color:var(--line)}#cg-edit .gEt button{padding:7px 10px}#cg-edit .gEt button:nth-child(4){border-left:0}.gEq{padding:14px 12px}
+.gEr{grid-template-columns:minmax(0,1fr) auto 58px;gap:2px 8px;padding:7px 10px}.gEr small{grid-column:1/-1;text-align:left;padding-left:27px;margin-top:-4px}.gEo>span:first-child:not(.gEs,.gEx){min-width:100%}.gEs{display:flex;width:100%}#cg-edit .gEs button{flex:1;padding:0 4px;height:38px}.gEn,#cg-edit .gEnm{height:38px}#cg-edit .gEn button,#cg-edit .gEn input{height:36px}#cg-edit .gEnm{flex:1;width:auto}.gEd{padding:12px}.gEd>small{display:block;margin:2px 0 0}.gEm{grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.gEm small{grid-column:1/-1}}
+.n-cu em{white-space:nowrap}.n-g2l{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:8px 0 4px}
+@media(max-width:767px){#cg-band{display:none}}
+:is(.cg-chip,.cg-fchip){--c:var(--mute);--b:var(--soft)}:is(.cg-chip,.cg-fchip).g-v{--c:var(--gv);--b:var(--gvb)}:is(.cg-chip,.cg-fchip).g-f{--c:var(--gf);--b:var(--gfb)}:is(.cg-chip,.cg-fchip).g-n{--c:var(--gn);--b:var(--gnb)}:is(.cg-chip,.cg-fchip).g-b{--c:var(--gb);--b:var(--gbb)}
+@container(max-width:320px){.gEr{grid-template-columns:minmax(0,1fr) auto 54px!important;font-size:12.5px!important;gap:2px 6px!important}.gEr label{gap:6px!important}#cg-edit .gEr .gEn button{width:22px}#cg-edit .gEr .gEn input{width:38px}}
+@media(min-width:768px){
+#v-crm[data-cur=grade]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+#v-crm[data-cur=grade]>*,#v-crm[data-cur=grade]>#crm-board>*{grid-column:1/-1;min-width:0;margin-top:0!important;margin-bottom:0!important}
+#v-crm[data-cur=grade]>#crm-board{display:contents}
+#v-crm[data-cur=grade]>nav{order:-9}#v-crm[data-cur=grade]>.crm-sync{order:9}
+#v-crm[data-cur=grade]>.crm-search{order:-6;grid-column:1}.crm-search input{height:42px}#v-crm[data-cur=grade]>#crm-board>.cg-head{order:-5;grid-column:2;flex-wrap:nowrap}#v-crm[data-cur=grade]>#crm-board>#cg-edit{order:-4}
+#cg-cards,#cg-msubs,.cg-t,.cg-head .sp{display:none!important}
+#cg-band .g-z,#crm-list .g-z{--c:var(--mute);--b:var(--soft)}#cg-band .g-v,#crm-list .g-v{--c:var(--gv);--b:var(--gvb)}#cg-band .g-f,#crm-list .g-f{--c:var(--gf);--b:var(--gfb)}#cg-band .g-n,#crm-list .g-n{--c:var(--gn);--b:var(--gnb)}#cg-band .g-b,#crm-list .g-b{--c:var(--gb);--b:var(--gbb)}html:not(.dark) #cg-band .g-b{--c:#8f5a08}
+#cg-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px}#cg-kpi .cgk{border:0;background:none;border-radius:0;padding:12px 18px;gap:2px}#cg-kpi .cgk+.cgk{border-left:1px solid var(--line)}#cg-kpi .cgk b{font-size:21px;font-weight:800}
+#cg-band{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}#cg-band button{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;text-align:left;cursor:pointer;box-shadow:none}#cg-band button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.gnum{font-variant-numeric:tabular-nums;white-space:nowrap}
+#cg-band .g5b{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;align-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.g5b>div{display:flex;gap:2px}#cg-band .g5b button{min-width:0;height:34px;background:var(--c);color:#fff;font-size:13.5px;font-weight:700;text-align:center;overflow:hidden;white-space:nowrap;border-radius:4px}html.dark #cg-band .g5b button{color:#14201a}#cg-band .g5b button.dim{opacity:.32}
+.g5f{display:block;width:100%;height:34px}.g5f path{fill:var(--c);opacity:.17}.g5f path.dim{opacity:.05}
+.g5g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;border-top:1px solid var(--line)}.g5c{padding:12px 16px 0;min-width:0}.g5c+.g5c{border-left:1px solid var(--line)}.g5c:first-child{padding-left:0}.g5c:last-child{padding-right:8px}
+#cg-band .g5h{display:block;width:100%;margin-bottom:6px}.g5h b{font-size:15.5px;color:var(--c);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.g5h b span:first-child{overflow-wrap:anywhere}.g5h small{display:block;font-size:12px;color:var(--mute);line-height:1.5}
+#cg-band .g5s{display:flex;justify-content:space-between;gap:8px;width:calc(100% + 16px);margin:0 -8px;padding:4px 8px;font-size:13px;border-radius:7px}#cg-band .g5s:hover{background:var(--soft)}#cg-band .g5s.on{background:var(--c);color:var(--card)}
+.g5z{display:flex;flex-wrap:wrap;gap:4px 6px;margin:12px -8px -4px;padding-top:10px;border-top:1px solid var(--line)}#cg-band .g5z button{font-size:13px;padding:6px 10px;border-radius:8px}#cg-band .g5z button:hover{background:var(--soft)}#cg-band .g5z button.on{background:var(--ink);color:var(--card)}.g5z small{color:var(--mute);margin-left:4px}.g5z .on small{color:inherit;opacity:.8}
+/* 품목별 손님 목록 */
+#v-crm #crm-list{height:auto;min-height:0;max-height:none;overflow:visible;container-type:inline-size;padding:0;border:0;background:none}
+#crm-list .crm-none{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.g8{display:grid;grid-template-columns:236px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:clip;min-height:420px}
+.g8i{border-right:1px solid var(--line);background:var(--soft);padding:8px}.g8i button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;width:100%;border:0;background:none;font:inherit;font-size:14px;color:var(--ink);text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer}.g8i button:hover{background:var(--card)}.g8i button.on{background:var(--ink);color:var(--card)}.g8i .n{font-size:13px;font-weight:700}.g8i u{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line);text-decoration:none;overflow:hidden}.g8i u i{display:block;height:100%;background:var(--acc)}
+.g8r{min-width:0;display:flex;flex-direction:column}.g8t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 16px;flex-wrap:wrap}.g8t>div>b{font-size:16px}.g8t>div>small{color:var(--mute);font-size:13px;margin-left:6px}
+.xh{display:flex;gap:16px}.xh .crm-th{display:contents!important}.xh .crm-th>:is(.crm-c1,.crm-c2){display:none}.xh.own button.on{color:inherit;font-weight:inherit}.xh.own button i{display:none}
+#crm-list .g8 .crm-table{border:0;border-radius:0}#crm-list .g8 .crm-tr[data-crmc]{grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 104px 58px 58px!important;gap:12px;padding:9px 16px}.x-q{font-size:14px;min-width:0}.x-q b{white-space:nowrap}.x-q small{display:block;font-size:12px;color:var(--mute)}.x-q>span{font-size:13px;color:var(--mute)}
+#crm-list .g8 .crm-tr[data-crmc] :is(.crm-c3,.crm-c4,.crm-c5)::before{content:attr(data-l);display:block;font-size:11px;color:var(--mute);white-space:nowrap}#crm-list .g8 .crm-c3 b{white-space:nowrap}
+#crm-list .g8 .crm-tr.sel{background:var(--b)}.crm-tr.late .crm-c3 b{color:#c2475a}html.dark .crm-tr.late .crm-c3 b{color:#f0a3b1}
+.g8.det .g8r>:not(.gdk){display:none}.gdk{min-width:0;container-type:inline-size}
+.x-nav{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}.x-nav span{flex:1;text-align:right;color:var(--mute);font-size:13px}
+body.crm-dk #crm-scrim{display:none!important}body.crm-dk{overflow:auto!important}
+.gdk #crm-drawer{position:static;transform:none!important;visibility:visible;width:auto;height:auto;box-shadow:none;transition:none!important;overflow:visible;z-index:0;background:none;padding:18px 20px 20px}.gdk .cd-x{display:none}
+.cdqs{display:grid;gap:20px 26px;margin-top:14px;align-items:start}.gdk .cdqs{grid-template-columns:1fr 1fr}.gdk .s-sum{grid-column:1/-1}.cdq{min-width:0}#crm-drawer .cdq>h3{margin:0 0 8px}.cdq>:is(.cd-sent,.cd-last,.cd-reason){margin:0}.cdq .cd-who{margin:0 0 8px}.cdq .cd-acts{margin:0;flex-wrap:wrap}.cdq .msg:empty{display:none}.gdk .cd-po summary,.gdk .cd-pc{grid-template-columns:58px minmax(0,1fr) auto}
+@container(max-width:900px){.g8{grid-template-columns:172px minmax(0,1fr)}}
+@container(max-width:800px){#crm-list .g8 .crm-tr[data-crmc]{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 98px 50px!important;gap:8px;padding:9px 12px}#crm-list .g8 .crm-tr .crm-c4{display:none}}
+}
+</style>
 <script id="mbx-js">
 {
 const MB_S = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -24832,11 +24960,13 @@ function nIssue(A) { const s0 = mbIK, cnt = {}; ISS_KF.forEach(([k]) => { mbIK =
 /* ---- 고객 ---- */
 const GK = { v: 'p', f: 'g', n: 'b', b: 'y' };
 const crmK = () => crmGd || crmGcfg();
-function crmLst() { const D = crmData(), L = crmSort(crmFiltered(D, crmQ.trim().toLowerCase().replace(/\s+/g, ''))), top = Math.max(1, ...L.slice(0, mbCN).map(c => c.n)); return (L.length ? `<section class="n-card s-sec">${L.slice(0, mbCN).map(c => `<button type="button" class="n-cu" data-crmc="${esc(c.id)}"><i class="n-av ${GK[c.gr] || ''}">${esc((c.nm || c.label || '고')[0])}</i><span class="n-tx"><b>${esc(c.label)}${c.gr ? `<em class="g-${GK[c.gr]}">${CRM_GR[c.gr][1]}</em>` : ''}</b><small>${esc(crmP === 'call' ? `평소 ${c.cyc}일 · ${c.ago}일째 안 와요` : crmP === 'week' ? `${c.main} · ${c.next ? dS(c.next) + ' 예상' : ''}` : c.itemsTxt || c.r || '')}</small></span><span class="n-va"><b>${nf(c.n)}번</b><small>${c.ago === 0 ? '오늘' : c.ago === 1 ? '어제' : c.ago + '일 전'}</small></span></button>`).join('')}</section>` : card('', none('찾는 고객이 없어요'))) + (L.length > mbCN ? `<button type="button" class="n-all solo" data-mbcn>${nf(L.length - mbCN)}명 더 보기</button>` : ''); }
+let mbCIt = '';   /* 휴대폰 고객 목록에서 고른 품목 (사용자 요청 2026-12-29) */
+document.addEventListener('click', e => { const x = e.target.closest && e.target.closest('[data-mbcit]'); if (!x) return; mbCIt = x.dataset.mbcit; mbCN = 30; const s = x.parentNode.scrollLeft; $('mb-cl').innerHTML = crmLst(); const n = $('mb-cl').querySelector('.n-chips'); if (n) n.scrollLeft = s; });
+function crmLst() { const D = crmData(), L0 = crmSort(crmFiltered(D, crmQ.trim().toLowerCase().replace(/\s+/g, ''))), cn = new Map(); L0.forEach(c => c.items.forEach((v, k) => cn.set(k, (cn.get(k) || 0) + 1))); if (mbCIt && !cn.has(mbCIt)) mbCIt = ''; const L = mbCIt ? L0.filter(c => c.items.has(mbCIt)) : L0; if (mbCIt && crmP === 'all') L.sort((a, b) => b.items.get(mbCIt) - a.items.get(mbCIt)); const ichips = cn.size ? `<div class="n-chips sc"><button type="button" class="${mbCIt ? '' : 'on'}" data-mbcit="">모든 품목 <em>${nf(L0.length)}</em></button>${[...cn].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<button type="button" class="${k === mbCIt ? 'on' : ''}" data-mbcit="${esc(k)}">${esc(k)} <em>${nf(n)}</em></button>`).join('')}</div>` : ''; const top = Math.max(1, ...L.slice(0, mbCN).map(c => c.n)); return ichips + (L.length ? `<section class="n-card s-sec">${L.slice(0, mbCN).map(c => `<button type="button" class="n-cu" data-crmc="${esc(c.id)}"><i class="n-av ${GK[c.gr] || ''}">${esc((c.nm || c.label || '고')[0])}</i><span class="n-tx"><b>${esc(c.label)}${c.gr ? `<em class="g-${GK[c.gr]}">${CRM_GR[c.gr]}</em>` : ''}</b><small>${esc(crmP === 'call' ? `평소 ${c.cyc}일 · ${c.ago}일째 안 와요` : crmP === 'week' ? `${c.main} · ${c.next ? dS(c.next) + ' 예상' : ''}` : c.itemsTxt || c.r || '')}</small></span><span class="n-va"><b>${mbCIt ? nf(c.items.get(mbCIt)) + '개' : nf(c.n) + '번'}</b><small>${crmDayK(mbCIt ? c.ilast.get(mbCIt) : c.last)}</small></span></button>`).join('')}</section>` : card('', none('찾는 고객이 없어요'))) + (L.length > mbCN ? `<button type="button" class="n-all solo" data-mbcn>${nf(L.length - mbCN)}명 더 보기</button>` : ''); }
 function nCrm(A) { const D = crmData(), R = crmGrade(D, crmK()), T = D.list.length, sb = mbSubBar(A), rng = `<div class="n-seg">${[[3, '3개월'], [6, '6개월'], [12, '1년']].map(([v, l]) => `<button type="button" class="${!crmCust && crmRng === v ? 'on' : ''}" data-cgrng="${v}"><span>${l}</span></button>`).join('')}</div>`, kpi = `<div class="n-kpi">${crmKpi(D)}</div>`, all = 'vfnb'.split('').reduce((a, g) => a + R.num[g], 0) || 1;
-  const sub = crmG ? `<div class="n-chips sc">${CRM_GSUB[crmG].map(([k, l]) => `<button type="button" class="${crmGsub === k ? 'on' : ''}" data-cgs="${crmG}:${k}">${esc(l.replace(/^[^가-힣A-Z0-9]+/, ''))} <em>${nf(R.cnt[crmG][k])}</em></button>`).join('')}</div>` : '';
+  const sub = crmG && crmG !== 'z' ? `<div class="n-chips sc">${CRM_GSUB[crmG].map(([k, l]) => `<button type="button" class="${crmGsub === k ? 'on' : ''}" data-cgs="${crmG}:${k}">${esc(l.replace(/^[^가-힣A-Z0-9]+/, ''))} <em>${nf(R.cnt[crmG][k])}</em></button>`).join('')}</div>` : '';
   const q = `<div class="n-fr"><label class="n-f">${mbI('find')}<input id="mb-cq" value="${esc(crmQ)}" placeholder="이름 · 품목 · 번호 끝자리" autocomplete="off" enterkeyhint="search" aria-label="고객 찾기"></label><button type="button" class="n-ib" data-mbsx="crmact" aria-label="더 보기">${mbI('dots')}</button></div>`, tabs = `<div class="n-tabs">${CRM_TABS.map(k => `<button type="button" class="${crmP === k ? 'on' : ''}" data-crmp="${k}">${esc((CRM_P.find(p => p[0] === k) || [])[1] || '')}</button>`).join('')}</div>`, list = `<div id="mb-cl">${crmLst()}</div>`;
-  return `<header class="l-top"><small>${nf(T)}명</small><h1>고객</h1></header>${sb}${q}<section class="n-card n-cg"><div class="n-gb">${'vfnb'.split('').map(g => `<u class="g-${GK[g]}" style="flex:${R.num[g] || .01}"></u>`).join('')}</div>${'vfnb'.split('').map(g => `<button type="button" class="n-li${crmG === g ? ' on' : ''}" data-cgg="${g}" aria-pressed="${crmG === g}"><i class="gd g-${GK[g]}"></i><span class="n-tx"><b>${CRM_GR[g][1]}</b></span><span class="n-va"><b>${nf(R.num[g])}명</b></span><small class="pc">매출 ${R.tot ? Math.round(R.amt[g] / R.tot * 100) : 0}%</small></button>`).join('')}</section>${sub}<div class="l-hd"><h2>요약</h2></div>${rng}${kpi}<div class="l-hd"><h2>손님 목록</h2></div>${tabs}${list}`; }
+  return `<header class="l-top"><small>${nf(T)}명</small><h1>고객</h1></header>${sb}${q}<section class="n-card n-cg"><div class="n-g2l"><span>손님</span><span>${nf(all)}명</span></div><div class="n-gb">${'vfnb'.split('').map(g => `<u class="g-${GK[g]}" style="flex:${R.num[g] || .01}"></u>`).join('')}</div><div class="n-g2l"><span>매출</span><span>${nf(Math.round(R.tot / 1e4))}만원</span></div><div class="n-gb">${'vfnb'.split('').map(g => `<u class="g-${GK[g]}" style="flex:${R.amt[g] || .01}"></u>`).join('')}</div>${'vfnb'.split('').map(g => `<button type="button" class="n-li${crmG === g ? ' on' : ''}" data-cgg="${g}" aria-pressed="${crmG === g}"><i class="gd g-${GK[g]}"></i><span class="n-tx"><b>${CRM_GR[g]}</b></span><span class="n-va"><b>${nf(R.num[g])}명</b></span><small class="pc">매출 ${R.tot ? Math.round(R.amt[g] / R.tot * 100) : 0}%</small></button>`).join('')}<button type="button" class="n-li${crmG === 'z' ? ' on' : ''}" data-cgg="z" aria-pressed="${crmG === 'z'}"><i class="gd" style="background:var(--mute)"></i><span class="n-tx"><b>쉬는 손님</b></span><span class="n-va"><b>${nf(R.sleep)}명</b></span><small class="pc"></small></button></section>${sub}<div class="l-hd"><h2>요약</h2></div>${rng}${kpi}<div class="l-hd"><h2>손님 목록</h2></div>${tabs}${list}`; }
 function nTask(A) { const D = crmData(); crmGrade(D, crmK()); crmTasks(D); const el = $('cg-tasks'), n = ($('cg-todon') || {}).textContent || '0'; return `<header class="l-top"><small>오늘 연락하면 좋은 손님</small><h1>챙길 손님</h1></header>${mbSubBar(A)}<div class="n-task">${el ? el.innerHTML.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]\s?/gu, '') : ''}</div>`; }
 function bizLst() { const t = isoDate(new Date()), now = new Date(), D = bzDoc(), q = bzQ.trim(), L = ktBiz.map(b => { const O = bzOrd(b.id); return { b, O, last: O[0] && O[0].day, open: D.iss.filter(x => x.biz === b.id && x.st !== 'done' && x.k !== 'memo').length, due: D.al.filter(a => a.biz === b.id && bzDue(a, t, now)).length, m: q ? Math.min(...[b.name, b.rcv, b.addr].map(v => { const r = h5Match(v || '', q); return r < 0 ? 9 : r; })) : 0 }; }).filter(x => x.m < 9 && (bzFlt === 'all' || bzOwn(x.b).includes(bzFlt))).sort((a, b) => (q ? a.m - b.m : 0) || (b.open + b.due) - (a.open + a.due) || String(b.last || '').localeCompare(String(a.last || '')));
   return L.length ? `<section class="n-card s-sec">${L.map(x => li({ av: x.b.name[0], k: bzOwn(x.b).includes('h5') ? 'o' : 'g', t: esc(x.b.name), d: esc([bzOwn(x.b).map(o => BZ_OWN[o][1]).join(' · '), crmRegionTxt(x.b.addr)].filter(Boolean).join(' · ')), v: x.open ? `<u class="red">사고 ${x.open}</u>` : x.due ? '<u class="or">알림</u>' : x.O.length + '번', vd: x.last ? dS(x.last) : '', a: `data-bzsel="${esc(x.b.id)}"` })).join('')}</section>` : card('', none(q ? '찾는 거래처가 없어요' : '아직 거래처가 없어요')); }
