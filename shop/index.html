@@ -8427,16 +8427,13 @@ function isvSync() {   // 카페24에서 가져온 때 · 문제가 있으면 �
   const b = $('isv-sync'), m = $('isv-sm'); if (!b) return; const ok = document.body.classList.contains('fbmode') && typeof c24Cfg === 'function' && c24Cfg().worker, L = claimLast(), bad = !claimBusy && /못|오류|실패|주세요/.test(claimMsg || '') ? claimMsg : '';
   b.classList.toggle('hidden', !ok); b.disabled = claimBusy; b.querySelector('span').textContent = claimBusy ? '가져오는 중' : L.at ? (isoDate(new Date(L.at)) === isvTd() ? '' : isvSd(isoDate(new Date(L.at))) + ' ') + hhmm(L.at) + ' 확인' : ''; b.title = '카페24에서 지금 가져오기 · 최근 14일을 30분마다 저절로 확인해요';
   m.textContent = !ok ? '웹 버전에서 카페24를 연결하면 취소·반품·교환이 자동으로 기록돼요' : bad || ''; m.classList.toggle('hidden', !!ok && !bad); }
-// 종류마다 색 칸 (사용자 요청 2026-12-29 5번): 처리 전은 오래된 순으로 위에 · 처리한 이슈는 칸 바닥에 접어 둬요 · 품목 이슈는 아래 초록 칸
-let isvFL = ''; const isvFO = new Set(), isvFC = new Set();   // 펼친 칸 · 접은 칸 (d + 종류)
+// 종류마다 색 칸 (사용자 요청 2026-12-29 5번): 처리 전은 오래된 순으로 위에 · 처리한 이슈는 칸 바닥에 늘 펼쳐 둬요(접는 버튼 · '없어요' 글자는 뺐어요, 2026-12-31) · 품목 이슈는 아래 초록 칸
 function isvList(A) {   // → { c 카페24 칸, i 품목 칸, v 보이는 순서(화살표 · 다음 이슈), w 처리 전 수 }
-  if (isvFL !== isvS.sel) { isvFL = isvS.sel; isvFC.clear(); }
   const v = [], up = (a, b) => a.day.localeCompare(b.day) || (a.at < b.at ? -1 : 1), one = t => String(t || '').split('\n')[0], X = A.filter(c => !isvI(c)), I = A.filter(isvI).sort((a, b) => -up(a, b)), no = t => `<p class="isv-no">${t}</p>`;
   const card = c => { v.push(c); const i = isvI(c), on = c.k === isvS.sel; return `<button type="button" class="isv-li iczno${on ? ' isv-on' : ''}${c.w || i ? '' : ' dn'}" data-isv="sel" data-k="${esc(c.k)}" aria-pressed="${on}"><span class="t"><b>${esc(c.title)}</b>${i ? '' : isvStH(c)}</span>${c.why ? `<small>${esc(one(c.why))}</small>` : ''}<span class="f"><span>${i ? '' : esc(isvNm(c))}</span>${isvDtH(c)}</span></button>`; };
-  const cs = ['c', 'r', 'e', 'p'].map(k => { const L = X.filter(c => c.kk === k), W = L.filter(c => c.w).sort(up), D = L.filter(c => !c.w).sort((a, b) => -up(a, b)), f = 'd' + k, op = D.length > 0 && !isvFC.has(f) && (isvFO.has(f) || !!isvS.q || D.some(c => c.k === isvS.sel));
-    return `<div class="isv-kb isv-k${k}"><h3>${ISS_KIC[ISV_K[k][1]]}${ISV_K[k][0]}</h3>${W.length ? W.map(card).join('') : no(D.length ? '다 처리했어요' : '없어요')}${D.length ? `<div class="isv-fo${op ? ' op' : ''}"><button type="button" class="isv-fb iczno" data-isvf="${f}" aria-expanded="${op}"><span>처리한 이슈</span><b class="isv-n">${D.length}</b></button>${op ? `<div class="isv-fl" tabindex="-1">${D.map(card).join('')}</div>` : ''}</div>` : ''}</div>`; }).join('');
+  const cs = ['c', 'r', 'e', 'p'].map(k => { const L = X.filter(c => c.kk === k), W = L.filter(c => c.w).sort(up), D = L.filter(c => !c.w).sort((a, b) => -up(a, b));
+    return `<div class="isv-kb isv-k${k}"><h3>${ISS_KIC[ISV_K[k][1]]}${ISV_K[k][0]}</h3>${W.length ? W.map(card).join('') : D.length ? no('다 처리했어요') : ''}${D.length ? `<div class="isv-fo"><p class="isv-fb"><span>처리한 이슈</span><b class="isv-n">${D.length}</b></p><div class="isv-fl" tabindex="-1">${D.map(card).join('')}</div></div>` : ''}</div>`; }).join('');
   return { c: cs, i: I.length ? I.map(card).join('') : no(isvS.q ? '찾는 이슈가 없어요' : '적은 이슈가 없어요'), v, w: X.filter(c => c.w).length }; }
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-isvf]'); if (!b) return; const k = b.dataset.isvf, op = b.getAttribute('aria-expanded') === 'true'; (op ? isvFO : isvFC).delete(k); (op ? isvFC : isvFO).add(k); isvDraw(); const n = document.querySelector(`[data-isvf="${k}"]`); if (n) n.focus({ preventScroll: true }); });
 function isvPn(on) {   // 버튼 바로 아래에 펼쳐지는 칸 (사용자 요청 2026-12-29 '2번 바로 아래 펼침'): #isv-d(자세히 · 처리)를 옮겨 담아요 · Esc · ✕ · 같은 이슈를 한 번 더 누르면 닫혀요
   const w = $('isv-pn'), d = $('isv-d'); if (!on) { if (w) { $('isv-pk').appendChild(d); w.remove(); } return; }
   if (w) return; const n = document.createElement('div'); n.id = 'isv-pn'; n.setAttribute('role', 'region'); n.setAttribute('aria-label', '이슈 자세히 · 처리'); n.innerHTML = '<button type="button" class="isv-x iczno" data-isv="pnx" aria-label="닫기">✕</button>'; n.appendChild(d); $('isv-new').after(n); }
@@ -8460,7 +8457,7 @@ function isvDraw() {
     $('isv-d').classList.toggle('hidden', !c); isvPn(!!c && !S.neu); isvDw();
     if (c) { if (isvSet($('isv-dh'), isvHead(c))) photoFill($('isv-dh')); isvSet($('isv-df'), isvFacts(c)); const d = $('isv-dock'); d.dataset.c = c.cat; d.dataset.o = c.ord ? 1 : 0; d.dataset.one = c.a.length === 1 ? 1 : 0; d.classList.toggle('memo', S.memo); $('isv-mm').querySelector('span').textContent = S.memo ? '메모 접기' : '메모 · 사진 더하기'; }
     if (!S.neu) { const m = $('issModal'); if (!c) { m.classList.add('hidden'); S.ld = ''; } else { const d = $('isv-dock'); if (m.parentElement !== d) { d.appendChild(m); S.ld = ''; } m.classList.add('iss-dk'); m.classList.remove('iss-m', 'iss-sd'); if (S.ld !== c.k || issCat !== c.cat || issDay !== c.day || issModalItem !== c.item || m.classList.contains('hidden')) isvLoad(c); else { try { renderIssOrd(); renderIssProc(); renderIssRw(); } catch (e) {} } } }
-    isvFill(S.vis); try { isvSync(); } catch (e) {}
+    isvFill(S.vis.filter(c => c.w).concat(S.vis.filter(c => !c.w))); try { isvSync(); } catch (e) {}
   } finally { isvS.busy = false; } }
 new MutationObserver(() => { if (!issOpen() && isvS.neu) { isvS.neu = false; issPend = []; isvDw(); } if (!issOpen() && $('isv-pn')) { isvS.sel = ''; isvS.memo = false; isvS.ld = ''; isvPn(false); } }).observe($('v-issue'), { attributes: true, attributeFilter: ['class'] });   // 다른 탭으로 가면 펼친 칸도 닫아요
 function isvLoad(c) { issCat = c.cat; issDay = c.day; issSel = c.k; isvS.ld = c.k; isvS.in = true; try { issOpenModal(c.item); } finally { isvS.in = false; } const w = $('isv-pn'); if (w) w.scrollTop = 0; }
@@ -20306,6 +20303,9 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 바뀐 기능 알림 = H5_NEWS (사이트를 바꿀 때마다 맨 앞에 더해요) · 기능 설명서 = docs/ai_guide.md를 읽어 그대로 보여요
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
+  { id: '2026-12-31', items: [
+    { tab: 'issue', t: '처리한 이슈가 늘 펼쳐져 있어요', d: '컴퓨터 이슈 화면에서 칸 맨 아래 [처리한 이슈]를 누르지 않아도 바로 보여요. 많으면 그 안에서 내려 봐요.', q: '처리한 이슈' }
+  ] },
   { id: '2026-12-30', items: [
     { tab: 'crm', t: '챙길 손님을 순서대로 챙겨요', d: '고객 관리 › 챙길 손님이 손님 고르기 → 지난 주문 보기 → 연락하기 → 결과 적기 차례로 바뀌었어요. ＋를 누르면 여러 명을 골라 문자를 한 번에 보내고, 결과를 한꺼번에 적어요. 안 받으신 분은 정한 날에 다시 나와요. 휴대폰에서는 한 단계씩 넘겨요.', q: '챙길 손님' }
   ] },
@@ -20559,7 +20559,7 @@ const HP_TOUR = {
     ['#avnav', '판매 관리 · 자동 품절', '판매 칸에서 [자동 품절]을 누르면 재고가 모자란 옵션을 카페24에서 저절로 품절 · 재판매하게 정할 수 있어요']],
   issue: [['.isv-rc', '달력', '주황 숫자가 아직 처리 안 한 이슈예요. 날짜를 누르면 그날만, 한 번 더 누르면 달 전체가 보여요'],
     ['#isv-tabs', '카페24 · 품목', '카페24 이슈와 품목 이슈를 탭으로 나눠 봐요'],
-    ['#isv-lc', '카페24 이슈', '취소 · 반품 · 교환 · 택배 사고를 칸마다 나눠 보여요. 아직 처리 안 한 것이 오래된 것부터 위에 있고, 처리한 이슈는 칸 맨 아래에 접혀 있어요. 누르면 위에 펼쳐져서 바로 처리하고 문자도 보내요'],
+    ['#isv-lc', '카페24 이슈', '취소 · 반품 · 교환 · 택배 사고를 칸마다 나눠 보여요. 아직 처리 안 한 것이 오래된 것부터 위에 있고, 처리한 이슈는 칸 맨 아래에 늘 펼쳐져 있어요. 누르면 위에 펼쳐져서 바로 처리하고 문자도 보내요'],
     ['#isv-li', '품목 이슈', '직접 적은 품목 이슈예요. 최근 것부터 보여요'],
     ['#isv-new', '직접 적기', '카페24 이슈 탭에서는 [택배 사고]를, 품목 이슈 탭에서는 [이슈 추가]를 눌러 적어요']],
   crm: [['nav.subtabs[data-subfor=crm]', '고객 작은 메뉴', '등급 · 고객 · 챙길 손님 · 거래처를 골라요 (AI 고객상담은 AI 비서 탭에 있어요)'],
@@ -24055,7 +24055,7 @@ html.dark :is(#isv,#isv-dw,#isv-pn){--kc:#a9b2bd;--kr:#ee9780;--ke:#8dbcf0;--kp:
 .isv-c{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:0}
 .isv-g{display:grid;grid-template-columns:286px minmax(0,1fr);gap:14px;align-items:start}
 /* 종류마다 색 칸 */
-.isv-tb{min-width:0}#isv .isv-tb :is(.isv-li,.isv-fb){cursor:pointer;color:inherit;text-align:left}
+.isv-tb{min-width:0}#isv .isv-tb .isv-li{cursor:pointer;color:inherit;text-align:left}
 /* 위 작은 탭 + 바로 아래 [택배 사고] · [이슈 추가] (사용자 요청 2026-12-29) */
 #isv .isv-tk .isv-n{color:var(--wt)}.isv-tabs{display:inline-flex;gap:4px;max-width:100%;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,var(--card))}#isv .isv-tk{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap}.isv-tk svg{width:17px;height:17px;flex:none}#isv .isv-tk:hover{color:var(--ink)}#isv .isv-tk[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(20,30,25,.16)}.isv-tk[aria-selected=true] svg{color:var(--ke)}#isv-ti[aria-selected=true] svg{color:var(--ki)}
 #isv .isv-nw{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:46px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:14.5px;font-weight:700}#isv .isv-nw:hover{border-color:var(--ink)}.isv-nw svg{width:18px;height:18px;flex:none}
@@ -24064,7 +24064,7 @@ html.dark :is(#isv,#isv-dw,#isv-pn){--kc:#a9b2bd;--kr:#ee9780;--ke:#8dbcf0;--kp:
 .isv-li{display:flex;flex-direction:column;gap:3px;width:100%;min-width:0;padding:10px 11px;border:1px solid transparent;border-radius:11px;background:var(--card);box-shadow:0 1px 3px rgba(20,30,25,.12)}.isv-li:hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}.isv-li.isv-on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.isv-li.dn{opacity:.85}
 .isv-li .t{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-width:0}.isv-li b{min-width:0;font-size:14px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.isv-li .isv-ok{flex:none;line-height:19px}.isv-li small{font-size:13px;line-height:1.4;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.isv-li .f{display:flex;justify-content:space-between;gap:6px;margin-top:auto;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}.isv-li .f>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.isv-li .f>span:first-child:empty{display:none}
 /* 처리한 이슈 = 칸 바닥 */
-.isv-fo{margin-top:auto;display:flex;flex-direction:column;gap:8px}.isv-fb{display:flex;align-items:center;gap:8px;width:100%;height:42px;padding:0 6px;border:0;background:none;font-size:13px;font-weight:600;white-space:nowrap}#isv .isv-fb{color:color-mix(in srgb,var(--ink) 72%,var(--card))}#isv .isv-fb:hover{color:var(--ink)}.isv-fb b{font-weight:600}.isv-fb::after{content:"";width:7px;height:7px;margin:0 4px 0 auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.isv-fo.op .isv-fb{height:32px;margin-top:4px}.isv-fo.op .isv-fb::after{transform:rotate(225deg)}.isv-fo.op{padding-bottom:4px}.isv-fl{display:flex;flex-direction:column;gap:8px;max-height:348px;overflow:auto;scrollbar-width:none;padding:1px 0 4px;outline:0}.isv-fl>*{flex:none}
+.isv-fo{margin-top:auto;padding-bottom:4px;display:flex;flex-direction:column;gap:8px}#isv .isv-fb{display:flex;align-items:center;gap:8px;height:32px;margin:4px 0 0;padding:0 6px;font-size:13px;font-weight:600;white-space:nowrap;color:color-mix(in srgb,var(--ink) 72%,var(--card))}.isv-fb b{font-weight:600}.isv-fl{display:flex;flex-direction:column;gap:8px;max-height:348px;overflow:auto;scrollbar-width:none;padding:1px 0 4px;outline:0}.isv-fl>*{flex:none}
 #isv .isv-no{padding:8px 6px;font-size:13px;color:color-mix(in srgb,var(--ink) 65%,var(--card))}
 .isv-k{display:inline-flex;vertical-align:middle;align-items:center;gap:5px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--k)}.isv-k svg{width:16px;height:16px;flex:none}.isv-kc{--k:var(--kc)}.isv-kr{--k:var(--kr)}.isv-ke{--k:var(--ke)}.isv-kp{--k:var(--kp)}.isv-ki{--k:var(--ki)}.isv-km{--k:var(--mute)}
 .isv-ag{font-size:12.5px;font-weight:700;color:var(--mute);white-space:nowrap}.isv-ag.w{color:var(--wt)}
@@ -24842,7 +24842,7 @@ html.dark .k-r{--ck:#f0a3b1;--cb:rgba(240,163,177,.11)}html.dark .k-y{--ck:#e6b6
 :is(.cg-chip,.cg-fchip){--c:var(--mute);--b:var(--soft)}:is(.cg-chip,.cg-fchip).g-v{--c:var(--gv);--b:var(--gvb)}:is(.cg-chip,.cg-fchip).g-f{--c:var(--gf);--b:var(--gfb)}:is(.cg-chip,.cg-fchip).g-n{--c:var(--gn);--b:var(--gnb)}:is(.cg-chip,.cg-fchip).g-b{--c:var(--gb);--b:var(--gbb)}
 @container(max-width:320px){.gEr{grid-template-columns:minmax(0,1fr) auto 54px!important;font-size:12.5px!important;gap:2px 6px!important}.gEr label{gap:6px!important}#cg-edit .gEr .gEn button{width:22px}#cg-edit .gEr .gEn input{width:38px}}
 @media(min-width:768px){
-#v-crm[data-cur=grade]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+#v-crm[data-cur=grade]:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
 #v-crm[data-cur=grade]>*,#v-crm[data-cur=grade]>#crm-board>*{grid-column:1/-1;min-width:0;margin-top:0!important;margin-bottom:0!important}
 #v-crm[data-cur=grade]>#crm-board{display:contents}
 #v-crm[data-cur=grade]>nav{order:-9}#v-crm[data-cur=grade]>.crm-sync{order:9}
