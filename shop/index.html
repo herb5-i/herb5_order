@@ -20314,7 +20314,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-31', items: [
-    { tab: 'run', t: '예보 날짜를 도착일에 맞췄어요', d: '엑셀 파일을 직접 올려도, 사이트를 켜 둔 채 밤 12시가 지나도, 다른 날 보낼 농장 택배 엑셀도 모두 보내는 날의 다음날(도착일) 예보로 나와요.', q: '도착일' },
+    { tab: 'run', t: '예보 날짜를 도착일에 맞췄어요', d: '엑셀 파일을 직접 올려도, 사이트를 켜 둔 채 밤 12시가 지나도, 다른 날 보낼 농장 택배 엑셀도 모두 보내는 날의 다음날(도착일) 예보로 나와요. 농장 택배 엑셀 비고에 빠져 있던 추운 날 표시([-4도])도 이제 들어가요.', q: '도착일' },
     { tab: 'issue', t: '처리한 이슈가 늘 펼쳐져 있어요', d: '컴퓨터 이슈 화면에서 칸 맨 아래 [처리한 이슈]를 누르지 않아도 바로 보여요. 많으면 그 안에서 내려 봐요.', q: '처리한 이슈' },
     { tab: 'issue', t: '이슈 달력이 고른 탭 것만 보여줘요', d: '컴퓨터 이슈 화면에서 [카페24 이슈]를 누르면 달력에 카페24 이슈만, [품목 이슈]를 누르면 품목 이슈만 표시돼요.', q: '이슈' }
   ] },
@@ -21845,7 +21845,7 @@ function ktFromStock(live) { if (live) ktReady = true; // 다른 기기에서 �
   ktBiz = ktClone(b); ktList = ktClone(o).map(x => x.st === 'out' ? Object.assign(x, { st: 'saved' }) : x); ktRenderBiz(); ktRenderList(); ktSyncSheet(); }
 const ktErr = e => { const m = $('ktmsg'); m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + ((e && e.message) || e); };
 function ktWx(o) { // 받는 주소의 예보로 예보기온 · 포장방법 칸을 채워요 (엑셀 비고 [-4도] 표시 · 포장 정렬에 쓰여요)
-  try { const it = o.items[0] || {}, r = CORE.process([HIST_HEAD, [o.no, o.day, it.p || '-', it.op || '', 1, '', o.addr || '', '']], rules, o.day && o.day !== ktBatchDay() ? wxCtxDay(o.day) : wxCtx()), h = r.sheet1[0], row = r.sheet1[1] || [];
+  try { const it = (o.items || [])[0] || {}, r = CORE.process([HIST_HEAD, [o.no, o.day, it.p || '-', it.op || '', 1, '', o.addr || '', '']], rules, o.day && o.day !== ktBatchDay() ? wxCtxDay(o.day) : wxCtx()), h = r.sheet1[0], row = r.sheet1[1] || [];
     const tc = h.indexOf('예보기온(최저/최고)'), pc = h.indexOf((rules.weather && rules.weather.col) || '포장방법'); return { t: tc >= 0 ? row[tc] : null, p: pc >= 0 ? row[pc] : null }; } catch (e) { return { t: null, p: null }; }
 }
 const H5_NOPH = '010-1234-1234';   // 번호 없는 거래처는 엑셀에 이 번호로 (사용자 요청 2026-12-20)
