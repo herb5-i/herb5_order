@@ -8452,8 +8452,9 @@ function isvDraw() {
     if ((n1 || n2) && fo && !tb.contains(document.activeElement)) { const t = tb.querySelector('.isv-li.isv-on'); if (t) t.focus({ preventScroll: true }); }
     $('isv-wn').textContent = R.w || ''; $('isv-wn').title = '처리 전'; $('isv-em').classList.toggle('hidden', F.length <= 300);
     document.querySelector('.isv-qx').classList.toggle('hidden', !S.q); if (document.activeElement !== $('isv-q') && $('isv-q').value !== S.q) $('isv-q').value = S.q;
-    isvSet($('isv-cal'), isvCalH(H)); const lt = L.filter(isvLate).length;
-    isvSet($('isv-pb'), S.rg && !S.all ? `<button type="button" class="isv-pw iczno" data-isv="rgx"><span>${Number(S.mon.slice(5))}월 전체 보기</span></button>` : `<button type="button" class="isv-pw iczno${S.all ? ' isv-on' : ''}" data-isv="all" aria-pressed="${S.all}"><span>처리 전 모두</span><b class="isv-n">${lt}</b></button>`);
+    isvSet($('isv-cal'), isvCalH(H.filter(x => isvI(x) === (T === 'i'))));   // 달력은 고른 탭 것만 (사용자 요청 2026-12-31)
+    const lt = L.filter(isvLate).length;
+    isvSet($('isv-pb'), S.rg && !S.all ? `<button type="button" class="isv-pw iczno" data-isv="rgx"><span>${Number(S.mon.slice(5))}월 전체 보기</span></button>` : T === 'i' ? '' : `<button type="button" class="isv-pw iczno${S.all ? ' isv-on' : ''}" data-isv="all" aria-pressed="${S.all}"><span>처리 전 모두</span><b class="isv-n">${lt}</b></button>`);
     $('isv-d').classList.toggle('hidden', !c); isvPn(!!c && !S.neu); isvDw();
     if (c) { if (isvSet($('isv-dh'), isvHead(c))) photoFill($('isv-dh')); isvSet($('isv-df'), isvFacts(c)); const d = $('isv-dock'); d.dataset.c = c.cat; d.dataset.o = c.ord ? 1 : 0; d.dataset.one = c.a.length === 1 ? 1 : 0; d.classList.toggle('memo', S.memo); $('isv-mm').querySelector('span').textContent = S.memo ? '메모 접기' : '메모 · 사진 더하기'; }
     if (!S.neu) { const m = $('issModal'); if (!c) { m.classList.add('hidden'); S.ld = ''; } else { const d = $('isv-dock'); if (m.parentElement !== d) { d.appendChild(m); S.ld = ''; } m.classList.add('iss-dk'); m.classList.remove('iss-m', 'iss-sd'); if (S.ld !== c.k || issCat !== c.cat || issDay !== c.day || issModalItem !== c.item || m.classList.contains('hidden')) isvLoad(c); else { try { renderIssOrd(); renderIssProc(); renderIssRw(); } catch (e) {} } } }
@@ -8488,10 +8489,10 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-isv]'); if (!b) return; const a = b.dataset.isv, S = isvS; e.stopPropagation();
   if (/^(sel|tab|day|mon|all|rgx|new)$/.test(a)) { if (isvDirty()) { shareToast('적던 이슈를 먼저 저장하거나 ✕로 닫아 주세요'); return; } if (S.neu) { isvShut(); if (a === 'new') return; } }
   if (a === 'sel') { if (S.sel === b.dataset.k) { isvPnX(); return; } S.memo = false; S.sel = b.dataset.k; setTimeout(isvTop, 0); }
-  else if (a === 'day') { const d = b.dataset.d; S.all = false; S.memo = false; S.rg = d === S.rg ? null : d; S.fit = !!S.rg; }   // 한 번 = 그날 · 같은 날 한 번 더 = 달 전체 (두 날 사이 고르기는 뺐어요 · 사용자 요청 2026-12-27)
+  else if (a === 'day') { const d = b.dataset.d; S.all = false; S.memo = false; S.rg = d === S.rg ? null : d; S.fit = false; }   // 한 번 = 그날 · 같은 날 한 번 더 = 달 전체 (두 날 사이 고르기는 뺐어요 · 사용자 요청 2026-12-27)
   else if (a === 'mon') { const [y, m] = S.mon.split('-').map(Number); S.mon = isoDate(new Date(y, m - 1 + Number(b.dataset.n), 1)).slice(0, 7); S.rg = null; S.all = false; }
   else if (a === 'all') { S.all = !S.all; S.rg = null; S.sel = ''; if (S.all) S.tab = 'c'; }
-  else if (a === 'rgx') S.rg = null; else if (a === 'tab') { S.tab = b.dataset.k; S.sel = ''; S.memo = false; } else if (a === 'pnx') { isvPnX(); return; }
+  else if (a === 'rgx') S.rg = null; else if (a === 'tab') { S.tab = b.dataset.k; S.sel = ''; S.memo = false; if (S.tab === 'i') S.all = false; } else if (a === 'pnx') { isvPnX(); return; }
   else if (a === 'qx') { S.q = ''; $('isv-q').value = ''; $('isv-q').focus(); }
   else if (a === 'sync') { claimSync(true); return; } else if (a === 'new') { S.sel = ''; const f = issKF; issKF = S.tab === 'i' ? 'item' : 'parcel'; S.nk = S.tab === 'i' ? '이슈 추가' : '택배 사고'; try { $('iss-addbtn').click(); } finally { issKF = f; } return; }   // 카페24 탭 = [택배 사고] · 품목 탭 = [이슈 추가] — 그 종류만 적어요(고르는 칸 숨김 · 사용자 요청 2026-12-29)
   else if (a === 'memo') { isvMemo(!S.memo); if (S.memo) $('iss-text').focus({ preventScroll: true }); return; }
@@ -20304,7 +20305,8 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-31', items: [
-    { tab: 'issue', t: '처리한 이슈가 늘 펼쳐져 있어요', d: '컴퓨터 이슈 화면에서 칸 맨 아래 [처리한 이슈]를 누르지 않아도 바로 보여요. 많으면 그 안에서 내려 봐요.', q: '처리한 이슈' }
+    { tab: 'issue', t: '처리한 이슈가 늘 펼쳐져 있어요', d: '컴퓨터 이슈 화면에서 칸 맨 아래 [처리한 이슈]를 누르지 않아도 바로 보여요. 많으면 그 안에서 내려 봐요.', q: '처리한 이슈' },
+    { tab: 'issue', t: '이슈 달력이 고른 탭 것만 보여줘요', d: '컴퓨터 이슈 화면에서 [카페24 이슈]를 누르면 달력에 카페24 이슈만, [품목 이슈]를 누르면 품목 이슈만 표시돼요.', q: '이슈' }
   ] },
   { id: '2026-12-30', items: [
     { tab: 'crm', t: '챙길 손님을 순서대로 챙겨요', d: '고객 관리 › 챙길 손님이 손님 고르기 → 지난 주문 보기 → 연락하기 → 결과 적기 차례로 바뀌었어요. ＋를 누르면 여러 명을 골라 문자를 한 번에 보내고, 결과를 한꺼번에 적어요. 안 받으신 분은 정한 날에 다시 나와요. 휴대폰에서는 한 단계씩 넘겨요.', q: '챙길 손님' }
