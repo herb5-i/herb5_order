@@ -7336,20 +7336,29 @@ const isoOf = off => { const d = new Date(); d.setDate(d.getDate() + off); retur
 function dlabel(off) { const d = new Date(); d.setDate(d.getDate() + off); return (d.getMonth() + 1) + '/' + d.getDate() + ' (' + WD[d.getDay()] + ')'; }
 const fmtR = a => Array.isArray(a) ? (a[0] === a[1] ? a[0] : a[0] + ' ~ ' + a[1]) : '';
 function dayData() { return wdata && wdata.days ? wdata.days[isoOf(dayOff)] : null; }
-// 주문을 불러오면 날씨는 '주문 받은 날 + 1일(도착일)' 예보로 맞춰요. 그날 예보가 없으면 가장 가까운 날 예보를 써요
+// 날씨는 '보내는 날 + 1일(도착일)' 예보예요. 그날 예보가 없으면 가장 가까운 날 예보를 써요 (예보 날짜 고침 · 사용자 요청 2026-12-31)
+// wxT = 지금 표의 도착일(날짜로 기억 — 켜 둔 채 자정이 지나도 안 밀려요) · wxMan = 사람이 날짜를 골랐을 때 · wxRD = dayOff를 센 날
+let wxT = null, wxMan = false, wxRD = isoOf(0);
+const wxNext = iso => { const t = new Date(iso + 'T00:00:00'); t.setDate(t.getDate() + 1); return isoDate(t); };
+const wxHas = () => wdata && wdata.days ? Object.keys(wdata.days).filter(k => wdata.days[k]).sort() : [];
+function wxNear(target) { const days = wxHas(), gap = k => Math.abs(offOfIso(k) - offOfIso(target)); return !days.length || days.includes(target) ? target : days.reduce((b, k) => gap(k) < gap(b) ? k : b, days[0]); }
+function wxRoll() {   // 날이 바뀌었거나 예보를 새로 받았으면 dayOff를 같은 도착일로 다시 맞춰요. 고른 날짜가 달라졌으면 true
+  const t = isoOf(0), was = (() => { const d = new Date(wxRD + 'T00:00:00'); d.setDate(d.getDate() + dayOff); return isoDate(d); })(), roll = t !== wxRD; wxRD = t;
+  if (wDirty) dayOff = offOfIso(was); else if (wxT) dayOff = offOfIso(wxMan && wxT >= t ? wxT : wxNear(wxT)); else return roll;   // 불러온 표가 없으면 늘 '내일'
+  if (isoOf(dayOff) === was) return false; edited.clear(); return true;
+}
+const wxCtxDay = ship => { const d = wxNext(ship), L = wxHas(); if (d === isoOf(dayOff)) return wxCtx(); if (!L.length || d > L[L.length - 1]) return { regions: {}, places: {} };   // 아직 예보가 없는 먼 날은 비워 둬요
+  const k = wxNear(d); return { regions: wdata.days[k] || {}, places: (wdata.places && wdata.places[k]) || {} }; };
+function wxTick() { if (isoOf(0) === wxRD) return false; const ch = wxRoll(); if (!wDirty) computeTemps(); renderWeather(); return ch; }   // 고쳐 두고 저장 안 한 기온은 그대로 둬요
+setInterval(() => { try { if (wxTick() && srcRows) runProcess(); } catch (e) {} }, 30000);
 function wxForOrderDay(orderIso) {
-  const t = new Date(orderIso + 'T00:00:00'); t.setDate(t.getDate() + 1);
-  const target = isoDate(t), today = new Date(); today.setHours(0, 0, 0, 0);
-  const offOf = iso => Math.round((new Date(iso + 'T00:00:00') - today) / 864e5);
-  let use = target; const days = wdata && wdata.days ? Object.keys(wdata.days).filter(k => wdata.days[k]).sort() : [];
-  if (days.length && !days.includes(target)) use = days.reduce((b, k) => Math.abs(offOf(k) - offOf(target)) < Math.abs(offOf(b) - offOf(target)) ? k : b, days[0]);
-  dayOff = offOf(use); wDirty = false; edited.clear(); try { computeTemps(); renderDays(); renderWeather(); } catch (e) {}
+  const target = wxNext(orderIso), use = wxNear(target); wxT = target; wxMan = false; wxRD = isoOf(0);
+  dayOff = offOfIso(use); wDirty = false; edited.clear(); try { computeTemps(); renderDays(); renderWeather(); } catch (e) {}
   return { target, use };
 }
 const wxNote = r => !r ? '' : r.use === r.target ? ' · 날씨는 ' + fmtDay(r.target) + ' 도착 기준' : ' · ' + fmtDay(r.target) + ' 예보가 없어 ' + fmtDay(r.use) + ' 예보로 포장을 정했어요';
-function maxOrderDay(rows) { const h = (rows[0] || []).map(v => String(v ?? '').trim()), oc = h.indexOf('주문번호'); let m = ''; if (oc >= 0) rows.slice(1).forEach(r => { const x = String((r || [])[oc] ?? '').match(/^(\d{4})(\d{2})(\d{2})-/); if (x) { const d = x[1] + '-' + x[2] + '-' + x[3]; if (d > m) m = d; } }); return m || isoDate(new Date()); }
 function computeTemps() {
-  temps = {};
+  wxRoll(); temps = {};
   const dd = dayData(); if (!dd) return;
   for (const r in dd) { const v = dd[r]; if (v && Array.isArray(v.min) && Array.isArray(v.max)) temps[r] = { min: Math.min(...v.min), max: Math.max(...v.max) }; }
 }
@@ -7411,7 +7420,7 @@ function renderDays() {
     const dots = wdata && wdata.days ? dayBands(wdata.days[iso]).map(b => `<i style="background:#${esc(b.color)}" title="${esc(b.label)}"></i>`).join('') : '';
     return `<button type="button" class="wday${o === dayOff ? ' on' : ''}" data-woff="${o}" aria-pressed="${o === dayOff}"><small>${DAYN[o] || WD[d.getDay()] + '요일'}</small><b><span class="wdm">${d.getMonth() + 1}/</span>${d.getDate()} (${WD[d.getDay()]})</b><span class="dots">${dots}</span></button>`; }).join('') + '</div>';
 }
-function wDayPick(off) { dayOff = off; wDirty = false; edited.clear(); wSel = null; computeTemps(); renderDays(); renderWeather(); if (srcRows) runProcess(); }
+function wDayPick(off) { dayOff = off; wxRD = isoOf(0); wxT = srcRows ? isoOf(off) : null; wxMan = !!wxT; wDirty = false; edited.clear(); wSel = null; computeTemps(); renderDays(); renderWeather(); if (srcRows) runProcess(); }
 $('wsel').addEventListener('click', e => { const b = e.target.closest('[data-woff]'); if (b) wDayPick(+b.dataset.woff); });
 $('wcalbtn').onclick = () => { const c = $('wcal'), on = c.hidden; c.hidden = !on; $('wcalbtn').setAttribute('aria-expanded', String(on)); };
 $('wcal').addEventListener('click', e => {
@@ -13437,7 +13446,7 @@ function readFile(f) {
       srcRows = srcRows.filter((r, i) => !i || r.some(v => String(v ?? '').trim() !== ''));   // 빈 줄은 여기서 빼요 (줄 번호가 어긋나지 않게)
       srcRows = srcRows.map(r => r.map(v => v instanceof Date ? new Date(v.getFullYear(), v.getMonth(), v.getDate() + (v.getHours() >= 12 ? 1 : 0)) : v));
       srcName = f.name.replace(/\.[^.]+$/, ''); srcAt = new Date();
-      const wxr = wxForOrderDay(maxOrderDay(srcRows));
+      const wxr = wxForOrderDay(isoDate(c24DefaultDay(c24Cfg())));
       $('runmsg').className = 'msg ok'; $('runmsg').textContent = f.name + ' · ' + (srcRows.length - 1) + '줄을 읽었어요' + wxNote(wxr);
       runProcess();
       histSaveUpload(srcRows, f.name);
@@ -13613,7 +13622,7 @@ document.addEventListener('click', e => { if (!e.target.closest) return; let b;
   if ((b = e.target.closest('[data-qk]'))) { e.preventDefault(); e.stopPropagation(); const o = b.dataset.qk, on = b.dataset.qkon ? b.dataset.qkon === '1' : !qkHas(o); b.disabled = true; qkToggle(o, on).then(() => shareToast(on ? '🛵 퀵 · 직접 전달로 표시했어요 · 택배 엑셀에서 빠져요' : '퀵 표시를 뺐어요 · 다시 택배 엑셀에 들어가요')).catch(er => shareToast('저장하지 못했어요: ' + (er && er.message || er))); return; }
   if ((b = e.target.closest('[data-qkcopy]'))) { const g = qkSheet().find(x => x.o === b.dataset.qkcopy); if (!g) return; const t = `${g.who}\n${g.tel}\n${g.zip ? '(' + g.zip + ') ' : ''}${g.addr}\n${g.items.join(', ')}${g.note ? '\n비고: ' + g.note : ''}`;
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => shareToast('주소 · 전화를 복사했어요 · 퀵 기사님께 붙여 넣어 보내세요'), () => shareToast('복사하지 못했어요')); } }, true);
-function runProcess() {
+function runProcess() { try { wxTick(); } catch (e) {}
   try { const R0 = (srcRows[0] || []).includes('품목별 주문번호') && !(rules.dropColumns || []).includes('품목별 주문번호') ? Object.assign({}, rules, { dropColumns: (rules.dropColumns || []).concat('품목별 주문번호') }) : rules; result = CORE.process(srcRows, R0, wxCtx()); applyUserEdits(result, dsApply(result)); }
   catch (e) { $('runmsg').className = 'msg err'; $('runmsg').textContent = e.message; $('out').classList.add('hidden'); return; }
   $('out').classList.remove('hidden');
@@ -20305,6 +20314,7 @@ function h5Hilite(name, q) {   // 찾은 부분에 형광펜 (글자 단위로 �
 // 아이디마다 켜고 끄기 = 공용 stock/helpcfg {u: {메일: {wn, btn, seen}}} · 서버관리자는 늘 꺼짐
 const H5_NEWS = [
   { id: '2026-12-31', items: [
+    { tab: 'run', t: '예보 날짜를 도착일에 맞췄어요', d: '엑셀 파일을 직접 올려도, 사이트를 켜 둔 채 밤 12시가 지나도, 다른 날 보낼 농장 택배 엑셀도 모두 보내는 날의 다음날(도착일) 예보로 나와요.', q: '도착일' },
     { tab: 'issue', t: '처리한 이슈가 늘 펼쳐져 있어요', d: '컴퓨터 이슈 화면에서 칸 맨 아래 [처리한 이슈]를 누르지 않아도 바로 보여요. 많으면 그 안에서 내려 봐요.', q: '처리한 이슈' },
     { tab: 'issue', t: '이슈 달력이 고른 탭 것만 보여줘요', d: '컴퓨터 이슈 화면에서 [카페24 이슈]를 누르면 달력에 카페24 이슈만, [품목 이슈]를 누르면 품목 이슈만 표시돼요.', q: '이슈' }
   ] },
@@ -21835,7 +21845,7 @@ function ktFromStock(live) { if (live) ktReady = true; // 다른 기기에서 �
   ktBiz = ktClone(b); ktList = ktClone(o).map(x => x.st === 'out' ? Object.assign(x, { st: 'saved' }) : x); ktRenderBiz(); ktRenderList(); ktSyncSheet(); }
 const ktErr = e => { const m = $('ktmsg'); m.className = 'msg err'; m.textContent = '저장하지 못했어요: ' + ((e && e.message) || e); };
 function ktWx(o) { // 받는 주소의 예보로 예보기온 · 포장방법 칸을 채워요 (엑셀 비고 [-4도] 표시 · 포장 정렬에 쓰여요)
-  try { const it = o.items[0] || {}, r = CORE.process([HIST_HEAD, [o.no, o.day, it.p || '-', it.op || '', 1, '', o.addr || '', '']], rules, wxCtx()), h = r.sheet1[0], row = r.sheet1[1] || [];
+  try { const it = o.items[0] || {}, r = CORE.process([HIST_HEAD, [o.no, o.day, it.p || '-', it.op || '', 1, '', o.addr || '', '']], rules, o.day && o.day !== ktBatchDay() ? wxCtxDay(o.day) : wxCtx()), h = r.sheet1[0], row = r.sheet1[1] || [];
     const tc = h.indexOf('예보기온(최저/최고)'), pc = h.indexOf((rules.weather && rules.weather.col) || '포장방법'); return { t: tc >= 0 ? row[tc] : null, p: pc >= 0 ? row[pc] : null }; } catch (e) { return { t: null, p: null }; }
 }
 const H5_NOPH = '010-1234-1234';   // 번호 없는 거래처는 엑셀에 이 번호로 (사용자 요청 2026-12-20)
@@ -22257,7 +22267,7 @@ async function fmXl() { const m = $('fm-lmsg'), day = fmDlDay || fmToday(), list
     const wb = XLSX.utils.book_new(); fmXlSheets(H, list).forEach(([name, aoa]) => { const ws = XLSX.utils.aoa_to_sheet(aoa, { cellDates: true, dateNF: 'yyyy-mm-dd' }), rg = XLSX.utils.decode_range(ws['!ref']);
       for (let R = rg.s.r; R <= rg.e.r; R++) for (let C = rg.s.c; C <= rg.e.c; C++) { const cell = ws[XLSX.utils.encode_cell({ r: R, c: C })]; if (cell && (cell.t === 'd' || cell.v instanceof Date)) cell.z = 'yyyy-mm-dd'; if (cell && typeof cell.v === 'string' && cell.v.includes('\n')) cell.s = Object.assign({}, cell.s || {}, { alignment: { wrapText: true, vertical: 'top' } }); }
       ws['!cols'] = xlCols(aoa); XLSX.utils.book_append_sheet(wb, ws, name); }); const nm = '농장택배_' + day + '.xlsx';
-    await saveFile(nm, new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); m.className = 'msg ok'; m.textContent = nm + ' 로 내려받았어요 · ' + list.length + '건'; }
+    await saveFile(nm, new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); m.className = 'msg ok'; m.textContent = nm + ' 로 내려받았어요 · ' + list.length + '건' + (wxHas().length && wxNext(day) > wxHas().pop() ? ' · 도착일 예보가 아직 없어 기온 표시는 빠졌어요' : ''); }
   catch (e) { if (e && e.code === 'declined') { m.textContent = '내려받기를 취소했어요'; return; } m.className = 'msg err'; m.textContent = '내려받지 못했어요: ' + ((e && (e.message || e.code)) || e); } }
 // 재고 복사 이미지 비고: 오늘(배송일) 농장 택배
 function fmMemoMap(day) { const M = new Map(); (fmDoc().list || []).filter(r => !r.undo && r.day === (day || fmToday())).forEach(r => r.items.forEach(it => { M.set(it.key, (M.has(it.key) ? M.get(it.key) + ', ' : '') + '🌾 ' + r.to + ' ' + stkShow(it.unit || '개', it.v)); })); return M; }
