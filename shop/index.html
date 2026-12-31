@@ -3057,6 +3057,7 @@ html.dark .td-dr input,html.dark .td-tm input{color-scheme:dark}
 .sx-orph{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;background:#fff4e5;border:1px solid #f59f00;color:#7a4b00;border-radius:12px;padding:8px 10px;margin:0 0 8px;font-size:13.5px}
 html.dark .sx-orph{background:#2b2110;color:#ffd58a;border-color:#a06a00}
 .sx-orph .btn{white-space:nowrap}
+.ny{position:relative;display:flex;align-items:center;gap:16px;min-width:0;margin:0 0 12px;padding:18px 58px 18px 20px;border-radius:18px;background:#1f5c40;color:#fff;overflow:hidden}.ny svg.ny-s{flex:none;width:58px;height:58px}.ny-t{min-width:0}.ny b{display:block;font-size:clamp(19px,2.4vw,26px);font-weight:800;line-height:1.3;letter-spacing:-.02em}.ny small{display:block;margin-top:3px;font-size:14.5px;font-weight:500;color:#d5e8dc}.ny button{position:absolute;top:9px;right:9px;width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:10px;background:none;color:#d5e8dc;font:inherit;font-size:15px;cursor:pointer}.ny button:hover{background:rgba(255,255,255,.12)}.ny button:focus-visible{outline:2px solid #fff;outline-offset:-2px}html.dark .ny{background:#1c4a35}@media(max-width:480px){.ny{gap:12px;padding:16px 50px 16px 16px}.ny svg.ny-s{width:46px;height:46px}.ny small{font-size:13.5px}}
 .rsv{border:5px solid #e03131;border-radius:18px;background:#fff4ec;padding:14px 16px;margin:0 0 12px;position:relative;color:var(--ink)}
 .rsv::after{content:"";position:absolute;inset:-5px;border:5px solid #f76707;border-radius:18px;box-shadow:0 0 0 5px rgba(224,49,49,.25);opacity:0;pointer-events:none;animation:rsvbl 1s steps(1) infinite;will-change:opacity}
 @keyframes rsvbl{50%{opacity:1}}
@@ -5640,6 +5641,7 @@ html.h5wait body::before{content:'';position:fixed;inset:0;z-index:2000;backgrou
   </div>
 
   <section id="v-home">
+    <div class="hidden" id="ny"></div>
     <div class="rsv ava hidden" id="avalert" role="alert" aria-label="자동 품절 알림"></div>
     <div class="rsv hidden" id="rsv" role="alert" aria-label="오늘 예약한 일"></div>
     <div class="hm-w hm-bak hidden" id="hm-bak"></div>
@@ -20103,7 +20105,13 @@ function rsvTomorrow() { const t = isoDate(new Date(Date.now() + 864e5)), L = []
   try { const n = (tdDoc().fixed || []).filter(v => v.rep === 'date' && tdOn(v, t)).length; if (n) L.push('할 일 ' + n + '개'); } catch (e) {}
   return { t, L }; }
 const rsvVibOn = () => { try { return localStorage.getItem(RSV_VIB) !== '0'; } catch (e) { return true; } };
-function rsvRender() { const box = $('rsv'); if (!box) return; const today = isoDate(new Date()), L = rsvItems(today).filter(v => !v.done), left = L.length;   // 한 일은 저절로 빠지고, 다 하면 칸이 사라져요 (사용자 요청 2026-12-07)
+// 새해 인사 (사용자 요청 2026-12-31): 1월 1일 ~ 7일에만 홈 맨 위 (PC #ny · 휴대폰 nHome) · ✕ = 이 기기에서 그해엔 그만 (h5_ny) · 8일부터 저절로 사라져요
+function nyDay() { return isoDate(new Date()); }
+function nyHtml() { const [y, m, d] = nyDay().split('-'); let x = ''; try { x = localStorage.getItem('h5_ny') || ''; } catch (e) {} if (m !== '01' || Number(d) > 7 || x === y) return '';
+  return `<section class="ny" aria-label="새해 인사"><svg class="ny-s" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46a16 16 0 0 1 32 0Z" fill="#ffc94d"/><path d="M32 22v-9M15 29l-6-6M49 29l6-6M10 46H4M60 46h-6" stroke="#ffc94d" stroke-width="3.5"/><path d="M8 55h48" stroke="#d5e8dc" stroke-width="3.5"/></svg><div class="ny-t"><b>${y}년 새해 <span class="nw">복 많이 받으세요</span></b><small>올 한 해도 잘 부탁드려요</small></div><button type="button" class="iczno" data-nyx="${y}" aria-label="새해 인사 닫기">✕</button></section>`; }
+let nyH = ''; function nyRender() { const b = $('ny'), h = nyHtml(); if (!b || h === nyH) return; nyH = h; b.innerHTML = h; b.classList.toggle('hidden', !h); if (window.h5Mb && h5Mb.on()) h5Mb.render(); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-nyx]'); if (!b) return; try { localStorage.setItem('h5_ny', b.dataset.nyx); } catch (x) {} nyRender(); });
+function rsvRender() { nyRender(); const box = $('rsv'); if (!box) return; const today = isoDate(new Date()), L = rsvItems(today).filter(v => !v.done), left = L.length;   // 한 일은 저절로 빠지고, 다 하면 칸이 사라져요 (사용자 요청 2026-12-07)
   if (!L.length) { box.classList.add('hidden'); box.innerHTML = ''; rsvSig = ''; return; }
   const T = rsvTomorrow(), vib = 'vibrate' in navigator, sig = today + '|' + left + '|' + L.map(v => v.id + (v.done ? 1 : 0)).join(',') + '|' + rsvVibOn();
   box.classList.remove('hidden');
@@ -20317,6 +20325,7 @@ const H5_NEWS = [
     { tab: 'run', t: '예보 날짜를 도착일에 맞췄어요', d: '엑셀 파일을 직접 올려도, 사이트를 켜 둔 채 밤 12시가 지나도, 다른 날 보낼 농장 택배 엑셀도 모두 보내는 날의 다음날(도착일) 예보로 나와요. 농장 택배 엑셀 비고에 빠져 있던 추운 날 표시([-4도])도 이제 들어가요.', q: '도착일' },
     { tab: 'issue', t: '처리한 이슈가 늘 펼쳐져 있어요', d: '컴퓨터 이슈 화면에서 칸 맨 아래 [처리한 이슈]를 누르지 않아도 바로 보여요. 많으면 그 안에서 내려 봐요.', q: '처리한 이슈' },
     { tab: 'issue', t: '이슈 달력이 고른 탭 것만 보여줘요', d: '컴퓨터 이슈 화면에서 [카페24 이슈]를 누르면 달력에 카페24 이슈만, [품목 이슈]를 누르면 품목 이슈만 표시돼요.', q: '이슈' },
+    { tab: 'home', t: '새해 인사가 나와요', d: '1월 1일부터 7일까지 홈 맨 위에 새해 인사가 나와요. ✕를 누르면 이 기기에서는 다시 안 나와요.', q: '새해' },
     { tab: 'issue', t: '이슈 사유가 결제 · 송장 아래로 갔어요', d: '이슈를 누르면 손님 · 주문 · 결제 · 송장이 먼저 나오고, 그 바로 아래에 사유가 나와요. 휴대폰도 같아요.', q: '이슈' }
   ] },
   { id: '2026-12-30', items: [
@@ -25035,7 +25044,7 @@ const nApps = L => L.length ? card(hd('바로가기'), `<div class="n-apps">${L.
 function nHomeCards() { const R = []; let A = []; const fl = () => { if (A.length) { R.push(['apps', nApps(A)]); A = []; } }; hmLoad().items.forEach(x => { if (x.t === 'app') return A.push(x.a); if (x.t === 'folder') return A.push(...x.apps); fl(); if (x.w === 'hclock') return; const f = { tdx: nTodo, ost: () => nOst(), alert: nStk, today: nToday, iss: nIss, recent: nRecent }[x.w]; R.push([x.w, f ? f() : `<section class="n-card n-hw">${hmWidget(x)}</section>`]); }); fl(); return R; }
 /* 지금 할 일 하나 (디자인 1) */
 function nHome() { const S = tdS(), C = nHomeCards().map(a => a[1]).join(''), left = tdLeft(tdSel && tdSel !== tdToday() ? S : S), foot = '', t = isoDate(new Date());
-  return `<header class="l-top"><small>${dL(t)}</small><h1>오늘</h1>${tools([['edit', '홈 꾸미기', 'data-mbact="hmedit"']])}</header>${nAva()}${nRsv()}${C}${foot}`; }
+  return `<header class="l-top"><small>${dL(t)}</small><h1>오늘</h1>${tools([['edit', '홈 꾸미기', 'data-mbact="hmedit"']])}</header>${nyHtml()}${nAva()}${nRsv()}${C}${foot}`; }
 /* ---- 정리 ---- */
 function runD() { const c = c24Cfg(), v = $('c24day').value || isoDate(c24DefaultDay(c)), d = new Date(v + 'T00:00:00'), wd = x => WD7[x.getDay()], P = ['am', 'pm'].map(k => { const w = c24Window(v, c, k), t1 = k === 'am' ? c24PmCut(c, w.fromDay) : c.amCut, t2 = k === 'am' ? c.amCut : c24PmCut(c, w.toDay), e = (upl[v] || {})[k]; return { k, n: k === 'am' ? '오전' : '오후', w: +w.fromDay === +w.toDay ? `${t1} ~ ${t2}` : `${wd(w.fromDay)} ${t1} ~ ${wd(w.toDay)} ${t2}`, c: e ? uplOrders(v, k) : null, at: e ? new Date(e.at).toTimeString().slice(0, 5) : '' }; });
   const m = $('c24msg'), u = $('undoup'), mo_ = $('ldmore'), cur = rxHas(); return { v, ship: c24IsShip(d, c), P, busy: $('c24go').disabled, msg: m && !m.classList.contains('hidden') ? [...m.childNodes].map(x => x.textContent.trim()).filter(Boolean).join(' · ') : '', err: m && m.classList.contains('err'), undo: u && !u.classList.contains('hidden'), more: mo_ && !mo_.hidden && mo_.textContent.trim() ? (mo_.textContent.match(/\d+건/) || [''])[0] : '', has: cur }; }
