@@ -7772,16 +7772,16 @@ function isvCalH(L) {   // 주황 숫자 = 처리 전 · 체크 = 다 처리함 
   for (let d = 1; d <= n; d++) { const k = isvS.mon + '-' + String(d).padStart(2, '0'), v = D[k], on = r ? k === r : !!sel && sel.day === k;
     h += `<button type="button" class="iczno${v ? ' h' : ''}${on ? ' isv-on' : ''}${k === isvTd() ? ' now' : ''}${sd((f + d - 1) % 7)}" data-isv="day" data-d="${k}" aria-pressed="${on}" aria-label="${m}월 ${d}일${v ? ' 이슈 ' + v.n + '건' + (v.w ? ' · 처리 전 ' + v.w + '건' : '') : ''}"><b class="isv-n">${d}</b><em class="${v ? v.w ? 'w' : v.s ? 'ok' : 'i' : ''}">${v && v.w ? v.w : ''}</em></button>`; }
   return h + '</div>'; }
-function isvFacts(c) {   // 손님 · 주문 (받는 분 정보는 관리자만 · 화면에만)
-  if (!c.oid) return ''; const w = issWho(c.oid) || {}, n = issNth(c.oid), cm = claimOrdMem.get(c.oid); if (!cm) setTimeout(() => claimOrdLoad(c.oid), 0);
+function isvFacts(c) {   // 손님 · 주문 (받는 분 정보는 관리자만 · 화면에만) · 사유는 결제 · 송장 바로 아래 (사용자 요청 2026-12-31)
+  const why = c.why ? `<div class="isv-wy"><span>${c.cat === 'claim' ? '사유' : '메모'}</span><b>${esc(c.why)}</b></div>` : ''; if (!c.oid) return why && `<div class="isv-ft">${why}</div>`; const w = issWho(c.oid) || {}, n = issNth(c.oid), cm = claimOrdMem.get(c.oid); if (!cm) setTimeout(() => claimOrdLoad(c.oid), 0);
   const o = (cm && cm.o) || c.ord, wait = '<span class="iss-kvw">불러오는 중…</span>', nm = w.receiver || isvNm(c), pos = c.cat === 'claim' ? claimBatch(c.oid, c.item) : null, co = o ? ((o.items || []).find(i => i.shipping_company_name) || {}).shipping_company_name || '' : '';
   const pv = v => v ? '' : w.busy ? wait : w.no ? '관리자만 볼 수 있어요' : w.err ? esc(w.err) : '-', R = [['손님', (nm ? esc(nm) : w.busy ? wait : '-') + (n ? `<em>${n === 1 ? '첫 주문' : n + '번째 주문'}</em>` : '')]];
   if (!w.off) R.push(['전화', w.phone ? `<a href="tel:${esc(String(w.phone).replace(/[^0-9+]/g, ''))}">${esc(w.phone)}</a>` : pv(), !w.phone], ['주소', w.address ? esc(w.address) : pv(), !w.address]);
   R.push(['주문', `<span class="nw">${esc(c.oid)}</span><span class="nw"><button type="button" class="iczno" data-isscopy="${esc(c.oid)}" aria-label="주문번호 복사">복사</button>${c.ch ? `<em>${esc(c.ch)}</em>` : ''}</span>`]);
   R.push(['결제', o && o.payment != null ? issWon(o.payment) + `<em>${esc((o.payment_method_name || []).join(', '))}</em>` : cm && cm.err ? esc(cm.err) : c24Cfg().worker && window.h5Fb ? wait : '-', !(o && o.payment != null)]);
   R.push(['송장', (c.trk ? (co ? esc(co) + ' ' : '') + `<span class="nw">${esc(wbFmt(c.trk))}</span>` : c.x.ctype === '취소' ? '송장 전 취소 (아직 안 나감)' : '-') + (pos ? `<em>${esc(pos)}</em>` : ''), !c.trk]);
-  return `<div class="isv-ft">${R.map(([a, b, no]) => `<div><span>${a}</span><b${no ? ' class="no"' : ''}>${b}</b></div>`).join('')}</div>`; }
-const isvHead = c => `<div class="isv-d1"><span>${isvKH(c)}<span class="isv-ag nw">${isvSd(c.day)} ${esc(hhmm(c.x.at))}</span></span>${isvStH(c)}</div><h2>${esc(c.title)}${c.qty ? `<small>${esc(c.qty)}</small>` : ''}</h2>${c.why ? `<p class="isv-why">${esc(c.why)}</p>` : ''}${c.ph.length ? `<div class="isv-phs">${photoThumbs(c.ph)}</div>` : ''}`;
+  return `<div class="isv-ft">${R.map(([a, b, no]) => `<div><span>${a}</span><b${no ? ' class="no"' : ''}>${b}</b></div>`).join('')}${why}</div>`; }
+const isvHead = c => `<div class="isv-d1"><span>${isvKH(c)}<span class="isv-ag nw">${isvSd(c.day)} ${esc(hhmm(c.x.at))}</span></span>${isvStH(c)}</div><h2>${esc(c.title)}${c.qty ? `<small>${esc(c.qty)}</small>` : ''}</h2>${c.ph.length ? `<div class="isv-phs">${photoThumbs(c.ph)}</div>` : ''}`;
 function isvSync() {   // 카페24에서 가져온 때 · 문제가 있으면 한 줄로
   const b = $('isv-sync'), m = $('isv-sm'); if (!b) return; const ok = document.body.classList.contains('fbmode') && typeof c24Cfg === 'function' && c24Cfg().worker, L = claimLast(), bad = !claimBusy && /못|오류|실패|주세요/.test(claimMsg || '') ? claimMsg : '';
   b.classList.toggle('hidden', !ok); b.disabled = claimBusy; b.querySelector('span').textContent = claimBusy ? '가져오는 중' : L.at ? (isoDate(new Date(L.at)) === isvTd() ? '' : isvSd(isoDate(new Date(L.at))) + ' ') + hhmm(L.at) + ' 확인' : ''; b.title = '카페24에서 지금 가져오기 · 최근 14일을 30분마다 저절로 확인해요';
@@ -19666,7 +19666,8 @@ const H5_NEWS = [
   { id: '2026-12-31', items: [
     { tab: 'run', t: '예보 날짜를 도착일에 맞췄어요', d: '엑셀 파일을 직접 올려도, 사이트를 켜 둔 채 밤 12시가 지나도, 다른 날 보낼 농장 택배 엑셀도 모두 보내는 날의 다음날(도착일) 예보로 나와요. 농장 택배 엑셀 비고에 빠져 있던 추운 날 표시([-4도])도 이제 들어가요.', q: '도착일' },
     { tab: 'issue', t: '처리한 이슈가 늘 펼쳐져 있어요', d: '컴퓨터 이슈 화면에서 칸 맨 아래 [처리한 이슈]를 누르지 않아도 바로 보여요. 많으면 그 안에서 내려 봐요.', q: '처리한 이슈' },
-    { tab: 'issue', t: '이슈 달력이 고른 탭 것만 보여줘요', d: '컴퓨터 이슈 화면에서 [카페24 이슈]를 누르면 달력에 카페24 이슈만, [품목 이슈]를 누르면 품목 이슈만 표시돼요.', q: '이슈' }
+    { tab: 'issue', t: '이슈 달력이 고른 탭 것만 보여줘요', d: '컴퓨터 이슈 화면에서 [카페24 이슈]를 누르면 달력에 카페24 이슈만, [품목 이슈]를 누르면 품목 이슈만 표시돼요.', q: '이슈' },
+    { tab: 'issue', t: '이슈 사유가 결제 · 송장 아래로 갔어요', d: '이슈를 누르면 손님 · 주문 · 결제 · 송장이 먼저 나오고, 그 바로 아래에 사유가 나와요. 휴대폰도 같아요.', q: '이슈' }
   ] },
   { id: '2026-12-30', items: [
     { tab: 'crm', t: '챙길 손님을 순서대로 챙겨요', d: '고객 관리 › 챙길 손님이 손님 고르기 → 지난 주문 보기 → 연락하기 → 결과 적기 차례로 바뀌었어요. ＋를 누르면 여러 명을 골라 문자를 한 번에 보내고, 결과를 한꺼번에 적어요. 안 받으신 분은 정한 날에 다시 나와요. 휴대폰에서는 한 단계씩 넘겨요.', q: '챙길 손님' }
@@ -23442,7 +23443,6 @@ html.dark :is(#isv,#isv-dw,#isv-pn){--kc:#a9b2bd;--kr:#ee9780;--ke:#8dbcf0;--kp:
 .isv-tb>:is(#isv-pn,#isv-dw){position:relative;margin:0 0 12px;padding:22px 24px;border:1.5px solid var(--ink);border-radius:14px;background:var(--card)}#isv-pn{container:pn/inline-size}#isv-pn .isv-d{border:0;padding:0;background:none}#isv-dh{padding-right:48px}
 .isv-d1{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:8px}.isv-d1>span:first-child{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;min-width:0}
 .isv-d h2{font-size:19px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}.isv-d h2 small{font-size:15px;font-weight:600;color:var(--mute);margin-left:6px}
-#isv-pn .isv-why{margin-top:10px;padding:11px 13px;border-radius:12px;background:var(--soft);font-size:15px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-line}
 .isv-phs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.isv-phs .iss-ph{width:84px;height:84px;border-radius:10px;overflow:hidden;padding:0;border:1px solid var(--line);cursor:pointer}.isv-phs img{width:100%;height:100%;object-fit:cover;display:block}
 .isv-ft{margin-top:14px}.isv-ft>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}.isv-ft>div>span{font-size:13px;color:var(--mute)}.isv-ft b{font-weight:600;overflow-wrap:anywhere;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}.isv-ft b.no{font-weight:500;color:var(--mute)}.isv-ft a{color:inherit;text-decoration:none}.isv-ft em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}.isv-ft button{vertical-align:middle;border:0;background:none;color:var(--acc);font-size:12.5px;font-weight:700;padding:4px 6px;margin:-4px 0;cursor:pointer;white-space:nowrap}
 .isv-mm{margin-top:8px;border:0;background:none;color:var(--mute);font-size:13.5px;font-weight:600;padding:8px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.isv-mm svg{width:16px;height:16px}.isv-mm:hover{color:var(--ink)}
@@ -23473,12 +23473,12 @@ html.dark :is(#isv,#isv-dw,#isv-pn){--kc:#a9b2bd;--kr:#ee9780;--ke:#8dbcf0;--kp:
 #isv-pn #isv-d>.isv-dock:not(:has(>#issModal.hidden)),#isv-pn #isv-dock #issModal:not(.hidden),#isv-pn #isv-dock #issModal:not(.hidden) .iss-mbox{display:contents!important}
 #isv-pn #isv-d :is(#isv-dh,#isv-df,#isv-ms,.iss-ord,.iss-prev,.iss-form,.iss-mh){flex:1 1 100%;min-width:0;margin:0}
 #isv-pn #isv-dh{--k:var(--ki)}#isv-pn #isv-dh:has(.isv-kc){--k:var(--kc)}#isv-pn #isv-dh:has(.isv-kr){--k:var(--kr)}#isv-pn #isv-dh:has(.isv-ke){--k:var(--ke)}#isv-pn #isv-dh:has(.isv-kp){--k:var(--kp)}
-#isv-pn #isv-d>#isv-dh{margin:0 -16px;flex-basis:calc(100% + 32px);padding:9px 54px 10px 16px;background:var(--k);color:var(--card)}#isv-pn #isv-dh :is(.isv-d1,.isv-d1 *,h2,h2 small,.isv-why){color:inherit!important}
-#isv-pn #isv-dh h2{font-size:16.5px}#isv-pn #isv-dh h2 small{font-size:13.5px}#isv-pn #isv-dh .isv-why{margin:1px 0 0;padding:0;background:none;font-size:14px;line-height:1.5}
+#isv-pn #isv-d>#isv-dh{margin:0 -16px;flex-basis:calc(100% + 32px);padding:9px 54px 10px 16px;background:var(--k);color:var(--card)}#isv-pn #isv-dh :is(.isv-d1,.isv-d1 *,h2,h2 small){color:inherit!important}
+#isv-pn #isv-dh h2{font-size:16.5px}#isv-pn #isv-dh h2 small{font-size:13.5px}
 #isv-pn #isv-df{order:1}#isv-pn .iss-prev{order:2}#isv-pn .iss-proc{order:3;flex:3 1 174px}#isv-pn .iss-sms{order:4;flex:1 1 54px}#isv-pn #isv-dock .iss-rw{order:5;flex:2 1 144px;padding:0!important;border:0!important}#isv-pn #isv-ms{order:6}#isv-pn #isv-dock .iss-ord{order:7}#isv-pn #isv-d::after{content:'';order:8;flex:1 1 100%;margin-bottom:-8px}#isv-pn #isv-dock .iss-list{order:9;flex:1 1 100%;min-width:0;margin:0}#isv-pn #isv-dock[data-one="1"] .iss-list{flex:1 1 180px}#isv-pn #isv-mm{order:10;margin:0;padding:5px 0;font-size:13px;white-space:nowrap}#isv-pn #isv-dock :is(.iss-form,.iss-mh){order:11}
 #isv-pn #isv-dock :is(.iss-proc:has(.ip-h~*),.iss-sms:not(:has(>.ism-b:only-child)),.iss-rw:not(:has(>.rw-h:only-child))){flex:1 1 100%}
 #isv-pn .isv-ft{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}#isv-pn .isv-ft>div{border:0;margin:0;padding:3px 0;font-size:13.5px}
-#isv-pn .isv-ft button{padding-left:0;margin-right:2px}#isv-pn .ip-seg{gap:6px}#isv-pn .rw-h{margin:0;flex-wrap:nowrap;gap:6px}#isv-pn .rw-h>b{font-size:12.5px;white-space:nowrap}#isv-pn .rw-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-width:0}#isv-pn .iss-cl .iss-nf{margin:0;padding:0}#isv-pn .iss-nf .ibtn.sm{width:28px;height:28px}
+#isv-pn .isv-ft>.isv-wy{grid-column:1/-1;margin-top:5px;padding-top:8px;border-top:1px solid var(--line)}#isv-pn .isv-ft>.isv-wy:only-child{margin-top:0;padding-top:3px;border-top:0}#isv-pn .isv-wy b{white-space:pre-line}#isv-pn .isv-ft button{padding-left:0;margin-right:2px}#isv-pn .ip-seg{gap:6px}#isv-pn .rw-h{margin:0;flex-wrap:nowrap;gap:6px}#isv-pn .rw-h>b{font-size:12.5px;white-space:nowrap}#isv-pn .rw-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-width:0}#isv-pn .iss-cl .iss-nf{margin:0;padding:0}#isv-pn .iss-nf .ibtn.sm{width:28px;height:28px}
 #isv-pn #isv-d :is(.ip-seg button,.ism-b,.rw-seg button){height:54px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:9px;background:var(--soft);font-size:12.5px;padding:0 2px;white-space:nowrap}#isv-pn #isv-d :is(.ip-seg button,.ism-b,.rw-seg button):hover{border-color:var(--acc)}#isv-pn .ism-b svg{width:18px;height:18px}
 #isv-pn #isv-d .rw-seg button.on.ret{border-color:var(--cret);background:var(--tret);color:var(--cret)}#isv-pn #isv-d .rw-seg button.on.wst{border-color:var(--cwst);background:var(--twst);color:var(--cwst)}
 #isv-pn :is(.ip-seg,.rw-seg) button::before{content:'';width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
@@ -24124,9 +24124,9 @@ body.mbx-on #issModal.iss-m :is(.ip-seg,.rw-seg) button{min-width:0;height:48px;
 body.mbx-on #issModal.iss-m .ip-seg button.on{background:var(--gr);border-color:var(--gr);color:#fff}
 body.mbx-on #issModal.iss-m .ip-sv{display:flex;align-items:center;justify-content:center;width:100%;height:48px}
 body.mbx-on #issModal.iss-m .ip-row{flex-wrap:wrap}body.mbx-on #issModal.iss-m .ip-row>*{flex:1 1 100%;width:100%;min-height:46px}body.mbx-on #issModal.iss-m .ip-row .btn{background:var(--fld)!important;justify-content:center}
-body.mbx-on #issModal.iss-m .iss-list{order:4;display:flex;flex-direction:column;gap:8px;max-height:none;overflow:visible}body.mbx-on #issModal.iss-m .iss-list.hidden{display:none}
+body.mbx-on #issModal.iss-m .iss-list{order:5;display:flex;flex-direction:column;gap:8px;max-height:none;overflow:visible}body.mbx-on #issModal.iss-m .iss-list.hidden{display:none}
 body.mbx-on #issModal.iss-m .iss-note{margin:0;border:0;background:var(--fld)}body.mbx-on #issModal.iss-m .iss-note p{font-size:15.5px}
-body.mbx-on #issModal.iss-m .ic-two{order:5;flex:none;margin:0;border-color:var(--line)}body.mbx-on #issModal.iss-m .ic-two>div+div{border-color:var(--line)}
+body.mbx-on #issModal.iss-m .ic-two{order:4;flex:none;margin:0;border-color:var(--line)}body.mbx-on #issModal.iss-m .ic-two>div+div{border-color:var(--line)}
 body.mbx-on #issModal.iss-m .iss-kvw{font-size:14px}
 body.mbx-on #issModal.iss-m :is(.ic-two,.ic-two>div){grid-template-columns:minmax(0,1fr)}body.mbx-on #issModal.iss-m .ic-two{overflow-wrap:anywhere}body.mbx-on #issModal.iss-m .ic-two>div+div{border-left:0;border-top:1px solid var(--line)}body.mbx-on #issModal.iss-m .ic-ln>span{min-width:0}body.mbx-on #issModal.iss-m .ip-ok{margin:0}
 body.mbx-on #issModal.iss-m .iss-ord{order:6;border:0;background:var(--fld)}
